@@ -297,3 +297,57 @@ The teammate's JSON (courses, topics, skills, questions, notes, sources) becomes
 | method | syllabus / manual / llm / fts / dense / keyword | How it was made |
 | evidence | source ID + page + quote | What backs it |
 | version | build or prompt version | Lets us roll back and compare |
+
+## 10. Insights and open discussion (2026-11-11)
+
+These are lessons from the experiments and the team discussions so far. Each item is either a measured result (with its number) or marked as untested.
+
+### 10.1 Build order and query flow
+
+- **Building:** text and chunks → knowledge graph → skill-to-chunk links (full-text + dense + RAPTOR summaries) → embeddings with graph context headers → AGE view. The graph comes before the embeddings because the headers need it.
+- **Answering:**
+  1. Graph first: map the query to skills and courses, and classify its intent.
+  2. In parallel: keyword search and dense search, filtered and expanded through the graph. Add RAPTOR summaries for broad queries; use graph traversal for prerequisite and path queries.
+  3. Merge with RRF.
+  4. Rerank and remove duplicates.
+  5. Graph again: expand summaries to leaf chunks, and attach the skill, prerequisites (trusted links only), related PYQs and trust labels.
+- **Output:** cited pages + skill context + prerequisite path + practice questions, with every item labelled by trust.
+
+### 10.2 GraphRAG vs RAPTOR
+
+- We keep GraphRAG's **local search pattern** (query → entities → neighbours → evidence).
+- We skip its **community summaries** at first. They duplicate the curated topic hierarchy, cost many LLM calls, and could be mistaken for official groupings. Revisit only if whole-programme questions fail on 5a.
+- We skip GraphRAG's **LLM entity extraction as the backbone**. The skill list comes from syllabi and the teammate's graph, which are reviewable. An LLM may propose new skills, as `proposed`.
+- **RAPTOR has two jobs:**
+  - Retrieval for broad queries.
+  - A **bridge for linking**: summaries match skill names better than raw slides do, and their leaf chunks inherit candidate `covers` links. This is untested; it's the next experiment (CS2101: full-text vs +dense vs +RAPTOR coverage and a 20-link precision check).
+- Summaries are never cited. Answers always expand to leaf pages.
+
+### 10.3 What the measurements taught us
+
+| Finding | Number | Implication |
+| --- | --- | --- |
+| Queries seeded from page text flatter full-text search | Full-text recall@5 0.92 vs dense 0.52 | No retrieval claim counts until 5a (student-style questions) |
+| Evidence linking is the weak link, not structure | 40% of skills with a lecture page; 41% of path steps with a resource | Fix linking before RAPTOR retrieval or ALUs |
+| Prerequisite chains pull in invented skills | 64% of the 3-course subset is `inferred`, vs 20% of the whole graph | Review `requires` before enforcing any of them |
+| Variable-length graph walks are slow in AGE | 110–270 ms for chain queries vs 1–3 ms for one-hop | Precompute closures in SQL, or run chains in NetworkX |
+| Trust labels work end to end | Credits came back verified/academic; prerequisite came back unreviewed and not enforced | Keep `layer`/`status` on every edge |
+| CSE OCR need | 4,846 pages (4,128 slides, 665 PYQ pages; 94 done) out of about 20,630 overall | OCR the PYQs first (about $1.70); sample 50 slides before paying for the rest |
+
+### 10.4 Things to keep true as the team scales up
+
+- **A better model makes better guesses, not facts.** High-cost LLM and OCR output still enters as `inferred/proposed`, and promotion needs a review with a quote.
+- **Keep one eval set across teams.** Internal and external data runs must report on the same 5a questions and bars, or the results can't be compared.
+- **Embeddings go behind LiteLLM** (PS 5) so the model can be swapped by config. Re-embed whenever the header format or the model changes, and store the model name per vector.
+- **The reranker must fit the brief:** CPU only, inside the image limit, no extra egress. Otherwise it runs through the provider.
+- **One chunking for everyone.** The teammate's `note` items map to KB chunks by stable ID, so we never have two ways of cutting the same slides.
+- **Anonymity:** source metadata (titles, paths) gets checked before anything ships.
+- **Machine limits:** run one heavy job at a time, and reboot before long jobs (committed memory reached about 76 of 91 GB).
+
+### 10.5 Open questions for the tech lead and the product lead
+
+1. Written confirmation that the database is outside the 5 GB limit (D003).
+2. Do skills, ALUs and learning outcomes become product concepts? Phases 6a and 7a depend on this.
+3. Which embedding model and reranker are served through LiteLLM?
+4. Who reviews the proposed links, and how many per week?
+5. Pay for slide OCR, or treat image-heavy slides as low priority?
