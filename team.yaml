@@ -36,7 +36,7 @@ team:
     areas: []
     first_task:    # product lead fills: a T-number from ops/tasks or one line
     setup: 2026-11-10
-    onboarded:
+    onboarded: 2026-11-10
 
   - name: Sarvesh
     handle: tech-2
