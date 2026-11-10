@@ -214,3 +214,86 @@ AGE graph `kb` is rebuilt from `kg_edges` by `kb graph build`. Vertices carry `i
 - **Concept sign-off:** the product lead hasn't yet agreed to skills and ALUs, and Phases 6a/7a are blocked on it.
 - **Query leakage:** every earlier retrieval number came from queries derived from page text. Only 5a fixes this.
 - **LLM budget:** about 1,000 requests a day on free tiers. 7a and 7b must batch and cache.
+
+## 8. Proposed edits to this plan (2026-11-10, not yet applied above)
+
+These come from the measured weak spots and the review of the teammate's KG schema. Each one becomes a phase or a change above once the tech lead says yes.
+
+### 8.1 Dense search is weak, so add phase 5c: dense improvements
+
+**Evidence:** dense recall@5 was 0.52, against 0.92 for full-text, on the 276-doc slice (I003). The queries came from page text, which favours full-text, so phase 5a (student-style questions) has to come first to measure the real gap.
+
+| # | Change | Why | Cost | Keep if |
+| --- | --- | --- | --- | --- |
+| 1 | Context header on each chunk before embedding (course · module · linked skills) | Short slide chunks have almost no meaning on their own | One re-embedding run, no LLM | Dense recall@5 +0.1 on 5a |
+| 2 | Chunk at slide or section boundaries; strip repeated headers, footers and OCR junk | Mixed-topic chunks give muddy vectors | Re-chunk + re-embed | Same as above |
+| 3 | Stronger embedding model served through LiteLLM (BGE / E5 / GTE class) | MiniLM is small and weak on maths and code | Re-embed; config only | Beats MiniLM on 5a |
+| 4 | Query expansion through the graph (skill names, aliases, parent topic) | Matches student wording to course vocabulary | Graph lookup per query | Paraphrase recall rises |
+| 5 | HyDE: search with a short LLM-written answer | Answers look more like slides than questions do | One LLM call per query | Only if 1–4 aren't enough |
+| 6 | Multiple vectors: raw chunk + summary + "questions it answers" | Several ways in to the same page | LLM per chunk; pilot on one course | Measured gain on 5a |
+| 7 | Filter before search by course, module or skill | Fewer wrong neighbours | Free once the graph exists | Precision@5 rises |
+| 8 | Remove near-duplicates in the top k | Duplicate decks crowd the results | Cheap | Always on |
+
+### 8.2 Add reranking (not in the plan until now)
+
+- **Where:** after the hybrid RRF and before the evidence merge (section 2.2).
+- **What:** a cross-encoder rescoring the top 20–30 results against the query.
+- **Constraints (PS 5–6):** CPU only, inside the image limit, no extra network calls. Otherwise it goes through the provider via LiteLLM.
+- **Bar:** keep it if MRR on 5a rises by 0.05 or more while p95 latency stays acceptable.
+
+### 8.3 Fix evidence linking before RAPTOR
+
+Experiment A/D results: lecture evidence reaches only 40% of skills, and only 41% of sequence steps have a resource. Phase 6c moves ahead of 7b. Full-text, dense and synonyms each propose `covers` links, all as `proposed`, followed by a 30-link spot check.
+
+### 8.4 Align with the teammate's KG schema
+
+The teammate's JSON (courses, topics, skills, questions, notes, sources) becomes the editable source, and `004_graph.sql` loads it. The changes we ask for:
+
+1. `status` + `method` on every link. Only reviewed or verified `requires` links are enforced, and only reviewed `tests` links count toward mastery.
+2. Page or slide locators (plus a question number and a short quote) on notes and questions, not just the file.
+3. Answer key, type, marks, exam/year and parent question on questions. Generated questions carry the model, the prompt version and a checked answer.
+4. Source ID = file sha256 (same as `documents`). Stable note IDs (sha + page + position), mapped to KB chunks.
+5. A `role` on `covers` (introduces / explains / example / practice), and one primary skill on `tests` (at most 3 in total).
+6. Written rule for topic mastery when `requires` points to a topic. Canonical skill IDs for duplicates.
+7. An anonymity check in `build.py` for source metadata.
+8. Later: domains and cross-course macro skills (D004). ALUs and outcomes wait for the product lead.
+
+### 8.5 Revised order
+
+5a → 6c (linking) → 5c + 8.2 (dense + rerank) → 6a/6b → 7b (RAPTOR) → 7a → 8.
+
+## 9. KG labels and links (teammate schema + proposed additions)
+
+### 9.1 Node types
+
+| Type | What it is | Defined in | Proposed additions |
+| --- | --- | --- | --- |
+| course | One syllabus course | `kg/*/courses/*.json` (exists) | Map to `courses` (code + curriculum version) |
+| topic | Node with children; top-level = module | same (exists) | — |
+| skill | Leaf node; the only thing mastery is tracked on | same (exists) | Canonical ID for duplicates |
+| question | A PYQ or derived question, or one sub-part | new: `kg/*/questions/<COURSE>.json` | answer, type, marks, exam/year, parent, page, number |
+| note | A small notes chunk (slide or page section) | new: `kg/*/notes/<COURSE>.json` | page/slide, stable ID, KB chunk ID |
+| source | One original file; metadata only | new: `kg/sources.json` | ID = sha256; anonymity check |
+| domain *(later)* | Cross-course area (Computing, Mathematics) | D004 | Many-to-many with topics |
+
+### 9.2 Link types
+
+| Link | From | To | Rule (`build.py`) | Proposed additions |
+| --- | --- | --- | --- | --- |
+| part_of | skill or topic | topic or course | exists | status, method |
+| requires | skill | skill or topic | exists; same or earlier semester | status, method, source quote; enforced only when reviewed/verified |
+| tests | question | leaf skill | 1 or more; a topic is rejected | primary flag, max 3, status, method |
+| covers | note | leaf skill | 1 or more | role, status, method |
+| derived_from | question | note | required for derived questions, forbidden for PYQs | generator model + prompt version |
+| from_source | question or note | source | required; the source must exist | page/slide locator |
+| in_domain *(later)* | topic or skill | domain | many-to-many | layer = curated |
+
+### 9.3 Labels on every link (proposed)
+
+| Field | Values | Meaning |
+| --- | --- | --- |
+| layer | academic / curated / inferred | Where it came from |
+| status | proposed / reviewed / verified / contested / rejected | How far we trust it |
+| method | syllabus / manual / llm / fts / dense / keyword | How it was made |
+| evidence | source ID + page + quote | What backs it |
+| version | build or prompt version | Lets us roll back and compare |
