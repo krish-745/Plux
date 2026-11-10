@@ -23,6 +23,7 @@ Not set yet. One owner per stream, with the streams it feeds.
 
 | Stream | Owner | Feeds | Target level | Now | Evidence for "now" |
 | --- | --- | --- | --- | --- | --- |
+| Knowledge base (T001) | tech-3 | diagnose, plan, tutor, practice | 2 | Phases 0-1 done, 2-3 in progress | `ops/tasks/T001-kb-v1.md`, `ops/decisions/D001-kb-v1-stack.md` |
 
 ## Ambition levels
 
