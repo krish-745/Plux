@@ -33,6 +33,15 @@ from app.models import (
     SkillState,
 )
 
+AUTO_TAG_MIN = 0.5  # auto tags below this confidence are suggestions only
+
+
+def tag_counts(tag_source: str, confidence: float) -> bool:
+    """Seed and manual tags count; auto tags count above AUTO_TAG_MIN; rejected never."""
+    if tag_source == "rejected":
+        return False
+    return tag_source != "auto" or confidence >= AUTO_TAG_MIN
+
 
 def nid(kind: str, key: str) -> str:
     return f"{kind}:{key}"
@@ -73,6 +82,8 @@ class GraphStore:
             (ResourceSkill, "resource", "resource_id"),
         ):
             for row in session.scalars(select(model).order_by(getattr(model, key), model.skill_id)):
+                if not tag_counts(row.tag_source, row.confidence):
+                    continue
                 g.add_edge(nid(kind, getattr(row, key)), nid("skill", row.skill_id), kind="teaches",
                            confidence=row.confidence)
         for gs in session.scalars(select(GoalSkill).order_by(GoalSkill.goal_id, GoalSkill.skill_id)):
