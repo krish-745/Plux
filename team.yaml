@@ -14,16 +14,16 @@
 team:
   - name: Vinay
     handle: tech-lead
-    role: Tech lead and PS lead
+    role: "Tech lead and PS lead; stream 6 (the Professor). Manages research and engineers"
     lead: true
     areas: [architecture, backend, models, evals]
-    first_task:
+    first_task: T008
     setup:
     onboarded:
 
   - name: Chaitanya
     handle: product-lead
-    role: PS lead (product, design, frontend, team systems)
+    role: "PS lead; stream 1 (product and UI). tech-pm reports here"
     lead: true
     areas: [product, design, frontend, survey, team-systems, pitch]
     first_task:
@@ -32,31 +32,32 @@ team:
 
   - name: Krish
     handle: tech-1
-    role: Tech         # stated by the member; product lead to refine
+    role: "Engineer, stream 4 (graph and retrieval). Reports to tech-lead"
     areas: []
-    first_task:    # product lead fills: a T-number from ops/tasks or one line
+    first_task: T006
     setup: 2026-11-10
     onboarded: 2026-11-10
 
   - name: Sarvesh
     handle: tech-2
-    role: Tech         # stated by the member; product lead to refine
+    role: "Research, stream 5 (algorithms: planner, mastery, adaptation, personalisation). Reports to tech-lead"
     areas: []
-    first_task:    # product lead fills: a T-number from ops/tasks or one line
+    first_task: T007
     setup:
     onboarded:
 
   - name: Pranjal Kukreja
     handle: tech-3
-    role: Tech         # stated by the member; product lead to refine
+    role: "Engineer, stream 3 (sources and catalogue), then stream 7 (runtime and platform). Reports to tech-lead"
     areas: [web-scraping, personalisation, knowledge-base]
-    first_task:    # product lead fills: a T-number from ops/tasks or one line
+    first_task: T009
     setup: 2026-11-10
     onboarded: 2026-11-10
 
   - name: Aditya
-    role: techPM
-    areas: []
-    first_task:    # product lead fills: a T-number from ops/tasks or one line
+    handle: tech-pm
+    role: "Technical PM, stream 2 (truth: evals and knowledge-base quality). Reports to product-lead"
+    areas: [evals, knowledge-base-quality, schema-review, ops]
+    first_task: T005
     setup: 2026-11-10
     onboarded: 2026-11-10

@@ -1,0 +1,89 @@
+# Which stream owns which paths (D007). First matching pattern wins.
+# Others may read these paths; to change one, file a task to its owner.
+# scripts/overlap-check.sh reads this file.
+
+streams:
+  1: {name: product-and-ui, owner: product-lead}
+  2: {name: truth, owner: tech-pm}
+  3: {name: sources-and-catalogue, owner: tech-3}
+  4: {name: graph-and-retrieval, owner: tech-1}
+  5: {name: algorithms, owner: tech-2}
+  6: {name: professor, owner: tech-lead}
+  7: {name: runtime-and-platform, owner: tech-3}
+
+# Shared by everyone; never counted as an overlap.
+shared:
+  - ops/*
+  - team.yaml
+  - CLAUDE.md
+  - AGENTS.md
+  - .claude/*
+  - .entire/*
+  - .gitignore
+  - docs/PS.md
+  - docs/anonymity.md
+  - docs/ps-checklist.md
+  - docs/reading/*
+  - docs/SETUP.md
+  - docs/references/*
+  - scripts/*
+
+paths:
+  # the app skeleton started on wbs/5.1-research: each folder goes to its stream
+  - {glob: "app/planner/*", stream: 5}
+  - {glob: "app/validator/*", stream: 5}
+  - {glob: "app/graph/*", stream: 4}
+  - {glob: "app/llm/*", stream: 6}
+  - {glob: "seed/*", stream: 3}
+  - {glob: "alembic/*", stream: 7}
+  - {glob: "alembic.ini", stream: 7}
+  - {glob: "docker-compose.yml", stream: 7}
+  - {glob: "pyproject.toml", stream: 7}
+  - {glob: "Makefile", stream: 7}
+  - {glob: "Dockerfile", stream: 7}
+  - {glob: ".env.example", stream: 7}
+  - {glob: "tests/test_parse.py", stream: 5}
+  - {glob: "tests/test_tagging.py", stream: 5}
+  - {glob: "tests/test_data_graph.py", stream: 4}
+  - {glob: "tests/*", stream: 7}
+  - {glob: "docs/DECISIONS.md", stream: 5}
+  # 2 truth
+  - {glob: "evals/*", stream: 2}
+  - {glob: "kb/src/kb/eval/*", stream: 2}
+  # 6 professor (the only LLM wrapper)
+  - {glob: "kb/src/kb/llm.py", stream: 6}
+  - {glob: "kb/tests/test_llm.py", stream: 6}
+  - {glob: "professor/*", stream: 6}
+  - {glob: "prompts/*", stream: 6}
+  # 4 graph and retrieval
+  - {glob: "kg/*", stream: 4}
+  - {glob: "kb/src/kb/retrieval.py", stream: 4}
+  - {glob: "kb/src/kb/load.py", stream: 4}
+  - {glob: "kb/migrations/003_retrieval.sql", stream: 4}
+  - {glob: "kb/tests/test_age_pgvector.py", stream: 4}
+  - {glob: "kb/tests/test_load.py", stream: 4}
+  - {glob: "kb/cse_kbv1.md", stream: 4}
+  - {glob: "experiments/mlkg/*", stream: 4}
+  - {glob: "experiments/MULTILEVEL_KG_EXPERIMENT.md", stream: 4}
+  # 7 runtime and platform
+  - {glob: "kb/compose.kb.yaml", stream: 7}
+  - {glob: "kb/docker/*", stream: 7}
+  - {glob: "compose*.yaml", stream: 7}
+  - {glob: "docker/*", stream: 7}
+  - {glob: "api/*", stream: 7}
+  - {glob: "app/*", stream: 7}
+  - {glob: "admin/*", stream: 7}
+  - {glob: ".github/*", stream: 7}
+  # 3 sources and catalogue (and the rest of the kb package)
+  - {glob: "scraping/*", stream: 3}
+  - {glob: "docs/sources/*", stream: 3}
+  - {glob: "kb/*", stream: 3}
+  # 5 algorithms
+  - {glob: "engine/*", stream: 5}
+  - {glob: "experiments/*", stream: 5}
+  # 1 product and UI
+  - {glob: "frontend/*", stream: 1}
+  - {glob: "web/*", stream: 1}
+  - {glob: "design/*", stream: 1}
+  - {glob: "docs/product.md", stream: 1}
+  - {glob: "docs/product/*", stream: 1}

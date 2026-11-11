@@ -21,6 +21,7 @@ The PS beats everything else, and a dated decision beats an older doc line until
 - **Start** with `git pull` and the `team-ops` standup (under 10 lines). The first block of every session is real work; coordination stays at the edges.
 - **Send reading to Haiku.** Web research, paper and page extraction, and broad searches of the codebase or docs go to subagents with `model: haiku` (Explore for the repo, general-purpose for the web). Run several at once, and have each return its conclusions with sources, not raw dumps. Judgement, writing and edits stay in the main session. Interview recordings and transcripts never go to any agent in a repo session.
 - **Recall, then read.** Ask the brain first (`entire brain recall "<question>" --json`, free and local), then open only the file you need. `scripts/context-budget.sh` keeps every doc loadable.
+- **Stay in your stream** (D007). Each path has one owning stream (`ops/streams.yaml`). Work on a `wbs/<stream>.<package>-<slug>` branch, link it to your stream's trail (`entire trail link`), and run `scripts/overlap-check.sh` before opening one. To change another stream's paths, file a task to its owner.
 - **Take a task** from `ops/tasks/`. It says when it's done. Find or write the check first (a test or eval), then build in small steps until it passes.
 - **Link, don't copy.** Skills, tasks and notes point to the doc that holds a fact. Never restate it.
 - **No inherited spec.** The product is the team's to define. Don't assume a feature or concept exists until the team agrees it. The PS leads run `scripts/bias-check.sh` to keep an earlier private draft from leaking in.
@@ -37,6 +38,8 @@ Skills: `team-ops` (start, end, tasks), `pulse` (a lead's check-in), `product` (
 
 - Paste API keys, student names, roll numbers, grades or interview answers into a session. Every teammate can read every transcript.
 - Commit `.env`, `.env.local` or any key.
+- Add `Co-Authored-By` lines to commit messages (`docs/anonymity.md`).
+- Send an exam paper, answer script or any non-notes file to an outside service (D006).
 - Write a person's name outside `team.yaml`. Use their handle or role (product lead, tech lead).
 - Put the institute's name, members' names, roll numbers, personal emails, usernames or paths into anything that ships. `scripts/anonymity-check.sh` must pass before a submission push.
 - Add an outbound network call other than the LLM provider through LiteLLM (PS section 5). The CI egress test enforces it once it exists.
