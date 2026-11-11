@@ -33,7 +33,7 @@ A **trail** is one piece of build work that lives longer than a session (a surve
 - Create: `entire trail create` (it publishes a branch, so confirm with the owner first).
 - See them: `entire trail list --project et/funda`, `entire trail show <n>`.
 - Discuss across sessions: `entire trail comment` (comments are for people). Agent feedback goes in as findings: `entire trail finding`. Keep the trail description current with `entire trail update`, and always give the trail's full URL when you mention it. Pick up someone's work: `entire trail resume` / `entire trail checkout`.
-- **Approval = PS-lead sign-off.** Merges that change what students see need the product lead's approval; architecture changes need the tech lead's (`entire trail approve`).
+- **Approvals and merges follow D008:** who approves, the tech-pm quality gate, and only a PS lead runs `entire trail merge`.
 
 ## Before merging
 

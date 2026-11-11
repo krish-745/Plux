@@ -14,7 +14,7 @@ At session start (team-ops standup, step 1):
 
 Matching a newcomer: match their stated role to an open slot in `team.yaml` that the product lead filled with `role` and `first_task`. If two slots fit or none fits, show the open slots and ask them to pick. Never guess. If no slots have roles yet, record their name and stated role, and say their first task will come from the product lead (add it to `ops/status.md` open decisions, owner the product lead).
 
-Write their `name` into the slot right after the introduction, so every later session recognises them by name. Don't record emails: everyone commits as the shared submission identity (`docs/anonymity.md`), so check in the setup step that `git config user.name` is `IIT_5709` and `git config user.email` is `iit5709.interiittech15.0@gmail.com` in this repo.
+Write their `name` into the slot right after the introduction, and run `git config funda.handle <handle>` on their laptop, so every later session recognises them. Don't record emails: everyone commits as the shared submission identity (`docs/anonymity.md`), so check in the setup step that `git config user.name` is `IIT_5709` and `git config user.email` is `iit5709.interiittech15.0@gmail.com` in this repo.
 
 ## The messages
 
