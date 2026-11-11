@@ -1,0 +1,18 @@
+# SAMPLE DATA: invented courses, not a real catalogue
+code,title,credits,weekly_hours,format,difficulty,source,programme,is_core,min_cgpa,min_year,description
+CS101,Introduction to Programming,4,6,lab,2,institute,CSE,true,,,Python basics debugging recursion and git
+MA101,Discrete Mathematics,4,5,lecture,3,institute,CSE,true,,,Logic proofs and counting
+CS102,Data Structures,4,6,lab,3,institute,CSE,true,,,Lists trees hashing sorting and OOP
+CS201,Design and Analysis of Algorithms,4,6,lecture,4,institute,CSE,true,,,Graphs dynamic programming greedy and complexity
+MA201,Probability and Statistics,4,5,lecture,3,institute,CSE,true,,,Probability statistics and linear algebra for computing
+CS203,Operating Systems,4,6,lecture,4,institute,CSE,true,,,Processes memory concurrency and file systems
+CS202,Database Systems,3,5,lecture,3,institute,CSE,false,,,SQL schema design and transactions
+CS204,Computer Networks,3,5,lecture,3,institute,CSE,false,,,TCP/IP and HTTP
+CS301,Software Engineering,3,6,project,3,institute,CSE,false,,,Process testing architecture in a team project
+CS302,Web Development,3,5,project,2,institute,CSE,false,,,Frontend HTTP and API design
+CS303,Machine Learning,4,6,lecture,4,institute,CSE,false,7.0,,Supervised learning and model evaluation
+CS304,Distributed Systems,3,5,lecture,5,institute,CSE,false,,3,Consensus replication and scale
+CS305,Cloud Computing,3,5,lab,3,institute,CSE,false,,,Containers deployment and scaling
+HS201,Product Management,3,4,project,2,institute,CSE,false,,,User research metrics and prioritisation
+OC101,System Design Fundamentals (online),2,3,online,2,open,,false,,,Online course on designing scalable systems
+OC102,Coding Interview Preparation (online),2,3,online,2,goal-prep,,false,,,Online course of timed DSA practice

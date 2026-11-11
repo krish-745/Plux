@@ -1,0 +1,16 @@
+# SAMPLE DATA: official prerequisites (hard)
+course_code,prereq_code,kind
+CS102,CS101,prereq
+CS201,CS102,prereq
+CS201,MA101,prereq
+CS202,CS102,prereq
+CS203,CS102,prereq
+CS204,CS203,prereq
+CS301,CS102,prereq
+CS302,CS101,prereq
+CS303,CS201,prereq
+CS303,MA201,prereq
+CS304,CS203,prereq
+CS304,CS204,prereq
+CS305,CS203,prereq
+OC102,CS102,prereq
