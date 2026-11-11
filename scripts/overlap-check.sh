@@ -8,7 +8,7 @@
 #   WARN  a path no stream owns (add it to ops/streams.yaml)
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
-git fetch -q origin 2>/dev/null || echo "warn: fetch failed, using local refs"
+git fetch -q --prune origin 2>/dev/null || echo "warn: fetch failed, using local refs"
 python3 - <<'EOF'
 import fnmatch, re, subprocess, sys
 from collections import defaultdict
