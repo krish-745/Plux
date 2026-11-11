@@ -90,3 +90,9 @@ def test_department_comes_from_any_copy_of_the_file(tmp_path):
     other = dict(_row("dup", "NOTES", ".jpg", department="CS"), canonical=False, rel_path="B.Tech/CS/dup.jpg")
     chandra, _ = plan(_inventory(tmp_path, [canon, other]), tmp_path, tmp_path, -1, {"CS"})
     assert [s for s, _, _ in chandra] == ["dup"]
+
+
+def test_route_all_sends_every_page_to_datalab(tmp_path):
+    chandra, local = plan(_inventory(tmp_path, ROUTE_ROWS), tmp_path, tmp_path, -1, route="all")
+    assert {s for s, _, _ in chandra} == {"notes_pdf", "notes_img", "pyq_pdf", "pyq_img", "tut_img"}
+    assert local == []

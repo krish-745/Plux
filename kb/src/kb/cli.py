@@ -43,10 +43,11 @@ def main(argv=None) -> int:
         raw = s.kb_ocr_depts if args.depts is None else args.depts
         depts = None if raw.strip().upper() in ("", "ALL") else {d.strip().upper() for d in raw.split(",") if d.strip()}
         rep = {}
-        c, l = ocr.plan(inv, s.kb_data_root, s.kb_work_dir, s.kb_chandra_max_pages, depts, rep)
+        c, l = ocr.plan(inv, s.kb_data_root, s.kb_work_dir, s.kb_chandra_max_pages, depts, rep,
+                        s.kb_ocr_route)
         if args.limit:
             c, l = c[:args.limit], l[:args.limit]
-        print({"depts": sorted(depts) if depts else "all", "pending_pages": rep["pages"],
+        print({"route": s.kb_ocr_route, "depts": sorted(depts) if depts else "all", "pending_pages": rep["pages"],
                "files_skipped_no_dept": rep["files_no_dept"], "chandra_pages": len(c), "local_pages": len(l),
                "chandra_cost_usd_est": round(len(c) * 0.003, 2)}, flush=True)
         if args.engine == "chandra":

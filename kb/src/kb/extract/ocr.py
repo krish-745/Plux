@@ -1,7 +1,7 @@
 """OCR router for pages without a text layer. Idempotent, resumable, optionally capped.
 
-Routes (D002; D006 reverted by D007): scanned NOTES pages and every photo -> Chandra (Datalab) fast;
-the rest -> local RapidOCR. BOOK is never OCR'd. An optional department filter limits the run.
+Routes (D007): KB_OCR_ROUTE=all sends every scanned page and photo to Chandra (Datalab) fast.
+KB_OCR_ROUTE=d002: scanned NOTES pages and every photo -> Datalab; the rest -> local RapidOCR. BOOK is never OCR'd. An optional department filter limits the run.
 Output: <work>/ocr/<sha256>/<page>.json {text, extractor, cost_cents}.
 """
 import json
@@ -44,9 +44,10 @@ def _src_path(r, data_root: Path, work_dir: Path) -> Path:
 
 
 def plan(inv: pd.DataFrame, data_root: Path, work_dir: Path, chandra_cap: int,
-         depts: set[str] | None = None, report: dict | None = None):
+         depts: set[str] | None = None, report: dict | None = None, route: str = "d002"):
     """Returns (chandra_jobs, local_jobs); each job = (sha, abs_path, page or 0 for an image).
 
+    route: "d002" = notes and photos to Datalab, the rest local; "all" = every page to Datalab.
     chandra_cap: -1 = unlimited, 0 = none. depts: keep only these departments (None = all).
     report, if given, is filled with pending page counts per department and engine, plus
     the number of files skipped because no department could be found.
@@ -85,7 +86,8 @@ def plan(inv: pd.DataFrame, data_root: Path, work_dir: Path, chandra_cap: int,
         jobs = [j for j in jobs if not (work_dir / "ocr" / j[0] / f"{j[2]}.json").exists()]
         if not jobs:
             continue
-        engine = "chandra" if (r.doc_type in CHANDRA_TYPES or r.ext in IMG_EXT) else "local"
+        to_datalab = route == "all" or r.doc_type in CHANDRA_TYPES or r.ext in IMG_EXT
+        engine = "chandra" if to_datalab else "local"
         (chandra if engine == "chandra" else local).append((r.doc_type, jobs))
         key = f"{d or '?'}:{engine}"
         rep["pages"][key] = rep["pages"].get(key, 0) + len(jobs)
