@@ -229,7 +229,7 @@ diagnostic:
   source: diagnostic
   strength: strong
   as_of: '2026-11-01'
-- card: framing_problem
+- card: framing_a_problem
   score_pct: 34
   source: diagnostic
   strength: strong

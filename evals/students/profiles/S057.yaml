@@ -251,7 +251,7 @@ courses_outside_kb: 0
 backlogs: []
 goal:
   type: startup
-  journey: product
+  journey: founder
   statement: Build and launch my own venture
   certainty: dual_with_fallback
   fallback:
@@ -269,7 +269,7 @@ interests:
   strength: weak
   as_of: '2026-11-01'
 skill_claims:
-- card: picking_segment
+- card: picking_a_segment
   level: beginner
   source: self_declared
   strength: weak

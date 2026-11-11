@@ -112,7 +112,7 @@ goal:
   certainty: dual_with_fallback
   fallback:
     type: startup
-    journey: product
+    journey: founder
   history: []
   weeks_to_target: 104
   supported: false

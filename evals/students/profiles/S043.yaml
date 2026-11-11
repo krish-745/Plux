@@ -276,7 +276,7 @@ courses_outside_kb: 0
 backlogs: []
 goal:
   type: startup
-  journey: product
+  journey: founder
   statement: Build and launch my own venture
   certainty: undecided
   fallback: null

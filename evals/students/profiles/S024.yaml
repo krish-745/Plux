@@ -113,7 +113,7 @@ goal:
   certainty: dual_with_fallback
   fallback:
     type: product_role
-    journey: product
+    journey: founder
   history: []
   weeks_to_target: 36
   supported: true

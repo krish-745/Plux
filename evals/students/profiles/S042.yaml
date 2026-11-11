@@ -112,7 +112,7 @@ goal:
   certainty: dual_with_fallback
   fallback:
     type: startup
-    journey: product
+    journey: founder
   history: []
   weeks_to_target: 104
   supported: true
@@ -125,7 +125,7 @@ interests:
   strength: weak
   as_of: '2026-11-01'
 skill_claims:
-- card: framing_problem
+- card: framing_a_problem
   level: beginner
   source: self_declared
   strength: weak

@@ -107,7 +107,7 @@ courses_outside_kb: 15
 backlogs: []
 goal:
   type: product_role
-  journey: product
+  journey: founder
   statement: An associate product manager role
   certainty: clear
   fallback: null

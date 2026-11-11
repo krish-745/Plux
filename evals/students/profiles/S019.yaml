@@ -19,7 +19,7 @@ courses_outside_kb: 15
 backlogs: []
 goal:
   type: startup
-  journey: product
+  journey: founder
   statement: Build and launch my own venture
   certainty: undecided
   fallback: null
@@ -35,7 +35,7 @@ interests:
   strength: weak
   as_of: '2026-11-01'
 skill_claims:
-- card: framing_problem
+- card: framing_a_problem
   level: beginner
   source: self_declared
   strength: weak

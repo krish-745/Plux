@@ -81,8 +81,8 @@ PROGRAMMES = {
 GOALS = {  # goal type -> (journey or None, one-line statement)
     "sde": ("sde", "A software engineering role at placements"),
     "ai_engineer": ("ai", "An AI or ML engineering role"),
-    "product_role": ("product", "An associate product manager role"),
-    "startup": ("product", "Build and launch my own venture"),
+    "product_role": ("founder", "An associate product manager role"),
+    "startup": ("founder", "Build and launch my own venture"),
     "designer": ("designer", "A product or UX design role with a portfolio"),
     "finance_consulting": (None, "A finance or consulting role"),
     "civil_services": (None, "Clear the UPSC civil services exam"),
@@ -150,7 +150,7 @@ def draw_hidden(rng: random.Random, spec: dict) -> dict:
         "design": 0.05 * year,
     }
     dom_journey = {"tech": "sde", "systems": "sde", "build": "sde", "maths": "ai", "ml": "ai",
-                   "product": "product", "business": "product", "design": "designer"}
+                   "product": "founder", "business": "founder", "design": "designer"}
     mastery = {}
     for c, d in CARDS["cards"].items():
         dom = d["domain"]
@@ -622,7 +622,7 @@ def named_specs():
             "edges": ["late_joiner", "leadership_meetings"], "appendix_a": "startup", "stated_hours": 8, "cgpa": 8.1,
             "mastery_pin": {**{c: 0.88 for c in ("arrays", "recursion", "search_trees", "graphs", "scheduling",
                                                  "databases", "networks", "code_review", "timed_sets")},
-                            **{c: 0.15 for c in ("framing_problem", "customer_interviews", "picking_segment",
+                            **{c: 0.15 for c in ("framing_a_problem", "customer_interviews", "picking_a_segment",
                                                  "unit_economics", "getting_users", "pitching")}},
             "dims": {"evidence": "all_self_declared", "budget": "small_paid", "consistency": "steady",
                      "disruptor": "leadership_meetings", "certainty": "clear", "resource_style": "text_first",
@@ -671,9 +671,23 @@ def build(sid, spec, rng):
         "withheld": spec.pop("_withheld", None),  # what the student hasn't shared yet; hand it back when the app asks
         "goal_weeks_needed": weeks_needed(h, j) if j else None,
         "goal_reachable": (weeks_needed(h, j) <= vis["goal"]["weeks_to_target"]) if j else None,
-        "answer_model": "P(correct) = 0.2 + 0.8 / (1 + exp(-8 * (mastery - difficulty)))",
+        "sim": sim_params(sid, spec, h),  # read by evals/sim; see evals/sim/README.md
     }
     return vis, hidden
+
+
+def sim_params(sid, spec, h):
+    """Behaviour the simulator plays out. Own random stream, so adding it moved no other value."""
+    r = random.Random(f"{SEED}-{sid}-sim")
+    lapse = h["weekly_lapse_prob"]
+    weak = sorted(c for c, m in h["mastery"].items() if 0.15 <= m <= 0.6)
+    return {
+        "half_life_days": round(r.uniform(10, 45) * (0.7 if lapse >= 0.4 else 1.0), 1),
+        "retained_floor": round(r.uniform(0.3, 0.6), 2),  # share of mastery that never decays
+        "learning_rate": round(r.uniform(0.02, 0.06) * h["pace"], 3),  # ~20-40 questions to close a gap
+        "hint_propensity": round(r.uniform(0.2, 0.7) if spec["dims"]["consistency"] != "steady" else r.uniform(0.1, 0.4), 2),
+        "misconceptions": {c: r.randint(2, 4) for c in r.sample(weak, min(len(weak), r.randint(0, 2)))},
+    }
 
 
 def dump(path: Path, obj):

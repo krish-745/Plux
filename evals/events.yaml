@@ -1,0 +1,131 @@
+# The events that must change a plan (docs/product/systems.md 8.5, ADP-01..ADP-11), as eval cases.
+# Owner: tech-pm (stream 2, T005). Consumers: tech-2 (adapt, EXP A4), tech-lead (time machine), M-09.
+#
+# Each case: which bus events (D009 section 2) trigger it, which changes must follow, at which autonomy
+# tier (TIER-0..3), and a fixture student from evals/students. Every tier 1-3 change must pass `check`
+# before the student sees it (CHG-05) and carry the Change record fields below.
+#
+# tier_source: PRD = the action matches a TIER table row (prd_says quotes it); proposed = tech-pm's reading, for the product lead.
+# fixture.must: a predicate on the student's files that check_events verifies. must_strength: weak = the files hold
+# nothing that carries the claim (no exam date, no recommended elective yet); the predicate only shows the fixture can play the case.
+#
+# Pass rule for M-09: for each case, run the fixture, emit `trigger.bus`, and every `expect` entry
+# must be matched by a Change record (or, for tier 0, a recorded engine decision) with all
+# `change_fields` filled, `passes_check: true`, and nothing listed under `must_not`.
+
+version: 1
+date: 2026-11-12
+sources: [docs/product/systems.md 8.5, docs/product/wings.md 9.1, ops/decisions/D009-backend-workflow.md]
+
+# Change record, docs/product/wings.md 9.1. Every expected change must carry all of these.
+change_fields:
+  - what_moved          # CHG-01
+  - trigger             # the event id and the evidence behind it (CHG-02)
+  - rule                # which rule or reasoning
+  - readiness_before    # CHG-03
+  - readiness_after
+  - dates_before
+  - dates_after
+  - tier
+  - status              # applied | proposed | raised
+  - passes_check        # true; CHG-05, tier 1-3 only
+  - decided_by          # engine | professor | student
+
+tiers:  # docs/product/systems.md 8.5
+  0: {id: TIER-0, behaviour: silent, status: applied}
+  1: {id: TIER-1, behaviour: applied, shown, undoable, status: applied}
+  2: {id: TIER-2, behaviour: proposed, needs approval, status: proposed}
+  3: {id: TIER-3, behaviour: only the student can do it; the Professor may raise it, status: raised}
+
+cases:
+  - id: ADP-01
+    event: Strong check or test-out
+    trigger: {bus: [evidence_recorded, mastery_changed], detail: test-out passed on a card in the lead journey}
+    fixture: {student: S025, why: tests out of everything (hidden mastery at the bar on every journey card), must: {edge: tests_out_of_everything}}
+    expect:
+      - {change: skip_ahead, tier_source: PRD, prd_says: "skip a proven step", tier: 1, detail: the card's remaining steps are removed}
+    must_not: [assign a step on the proven card]   # M-05
+
+  - id: ADP-02
+    event: Weak check, repeated misses
+    trigger: {bus: [evidence_recorded, mastery_changed], detail: two failed checks on Recursion}
+    fixture: {student: N01, why: students.md 6.1 - claims Recursion, hidden mastery well below the bar, must: {hidden: mastery.recursion, op: '<', value: 0.5}}
+    expect:
+      - {change: insert_prerequisite_card, tier_source: PRD, prd_says: "insert a short prerequisite card", tier: 1, detail: a short prerequisite card before Recursion}
+      - {change: support_to_guided, tier_source: PRD, prd_says: "teaching approach", tier: 0, detail: PACE-03 support switches to guided}
+
+  - id: ADP-03
+    event: Slow progress, many attempts, heavy hint use
+    trigger: {bus: [evidence_recorded], detail: fewer than 3 right in a row within 10 attempts, most hinted (STR-03)}
+    fixture: {student: S029, why: serial restarter, high hint propensity, must: {hidden: sim.hint_propensity, op: '>=', value: 0.5}}
+    expect:
+      - {change: struggle_protocol, tier_source: PRD, prd_says: "difficulty, teaching approach", tier: 0, detail: STR-01..STR-05, smaller steps}
+      - {change: step_down_to_prerequisite, tier_source: PRD, prd_says: "insert a short prerequisite card", tier: 1, detail: only when STR-03 stops the attempt}
+
+  - id: ADP-04
+    event: Steps not completed
+    trigger: {bus: [step_skipped, session_ended], detail: half the week's steps not done}
+    fixture: {student: S043, why: almost no free time, must: {edge: almost_no_time}}
+    expect:
+      - {change: rebalance_week, tier_source: PRD, prd_says: "reorder this week's steps", tier: 1}
+      - {change: propose_pace_change, tier_source: PRD, prd_says: "change weekly hours or pace", tier: 2}
+
+  - id: ADP-05
+    event: Marks or grades entered
+    trigger: {bus: [grade_entered], detail: a fail grade entered for a completed course}
+    fixture: {student: S010, why: backlog, must: {edge: backlog}}
+    expect:
+      - {change: update_cards, tier_source: proposed, tier: 1, detail: cards fed by the course get grade evidence; test-out offered}
+      - {change: replan_trunk_for_backlog, tier_source: PRD, prd_says: "move a course between semesters", tier: 2, detail: move a course between semesters to clear the backlog}
+
+  - id: ADP-06
+    event: Fewer or more hours
+    trigger: {bus: [hours_changed], detail: hours a week halve (8 to 4)}
+    fixture: {student: N02, why: students.md 6.2 - meetings cut his hours, must: {hidden: real_hours_per_week, op: '<=', value: 4}}
+    expect:
+      - {change: forecast_updated, tier_source: proposed, tier: 0, detail: readiness by target date recomputed and shown on the card}
+      - {change: propose_trim_to_core, tier_source: proposed, tier: 2, detail: stash a deeper card, readiness cost stated}
+
+  - id: ADP-07
+    event: Recommended course rejected
+    trigger: {bus: [constraint_added], detail: '"Not this" on a recommended elective, reason recorded (CHG-06)'}
+    fixture: {student: N01, why: students.md 6.1 - rejects a recommended elective, must: {visible: constraints.open_elective_slots_left.value, op: '>=', value: 1}, must_strength: weak}
+    expect:
+      - {change: propose_valid_swap, tier_source: PRD, prd_says: "swap an elective", tier: 2, detail: best valid alternative with the trade-off stated}
+    must_not: [re-recommend the rejected course]
+
+  - id: ADP-08
+    event: Goal added, changed or dropped
+    trigger: {bus: [goal_changed], detail: the student changes the leading goal (a TIER-3 act by the student)}
+    fixture: {student: S012, why: goal changed this year, must: {edge: goal_changed}}
+    expect:
+      - {change: redraw_journeys, tier_source: proposed, tier: 1}
+      - {change: repropose_trunk, tier_source: proposed, tier: 2}
+
+  - id: ADP-09
+    event: Interest and evidence diverge
+    trigger: {bus: [mastery_changed, session_ended], detail: at the checkpoint (CAL-06), proof rate on another journey is well ahead of the stated one}
+    fixture: {student: N03, why: students.md 6.3 - designer pull, proves software cards faster (hidden best journey sde), must: {edge: interest_conflicts_evidence}}
+    expect:
+      - {change: raise_fork, tier_source: PRD, prd_says: "change, add or drop a goal (the Professor may raise it)", tier: 3, detail: the Fork shown with a forecast; the student decides}
+    must_not: [change the goal without the student]
+
+  - id: ADP-10
+    event: Exam or deadline approaching
+    trigger: {bus: [exam_near], detail: ten days before an exam or an online assessment (CAL-03)}
+    fixture: {student: N01, why: students.md 6.1 - an online assessment opens a ten-day sprint, must: {visible: semester, op: '>=', value: 2}, must_strength: weak}
+    expect:
+      - {change: propose_sprint, tier_source: PRD, prd_says: "open or stash a sprint", tier: 2, detail: core cards only; skipped steps remembered (PACE-02)}
+
+  - id: ADP-11
+    event: Admin edits the catalogue
+    trigger: {bus: [kb_changed], detail: the minor's CGPA cut-off or a course offering is edited in admin}
+    fixture: {student: S015, why: near the minor cut-off, so an edit flips eligibility, must: {edge: near_cutoff}}
+    expect:
+      - {change: recheck_affected_plans, tier_source: proposed, tier: 0}
+      - {change: change_card_to_student, tier_source: proposed, tier: 1, detail: tier 2 if a course must move}
+
+# Bus events with no M-09 obligation (they schedule or close work, not change plans).
+other_bus_events:
+  review_due: schedules a review step (next_step); no Change record required
+  session_ended: writes memory; triggers ADP-04 and ADP-09 checks only
