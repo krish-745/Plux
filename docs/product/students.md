@@ -1,0 +1,89 @@
+---
+stream: 1
+owner: product-lead
+sections: "§6"
+read_when: "You need the three students: demo beats, fixtures, persona evals"
+depends_on: "loop, surfaces"
+---
+<!-- prd:10 -->
+## 6. Three students
+
+We build for three specific students. They differ in programme, year, goal, how settled the goal is, and what goes wrong. Together they cover the PS's "two or three dissimilar goals", two of its four Appendix A personas (the switch to software, and the startup) plus a design goal from our own discussions, and beginner, intermediate and advanced proficiency.
+
+Names are invented. The 60 synthetic profiles (section 10) are variations and edge cases around these three.
+
+### 6.1 Riya, the switcher
+
+| | |
+| --- | --- |
+| **Programme, year** | B.Tech Mechanical, Year 2, Semester 3 |
+| **CGPA** | 7.4 |
+| **Journeys** | Software engineer (leading), AI engineer (exploring) |
+| **Free time** | 8 hours a week; best in 20-minute blocks after class |
+| **Has done** | Introductory Programming (B), Maths I and II, first-year core |
+| **Starts at** | Beginner. Claims Arrays and Recursion; tests show Arrays only |
+| **Constraints** | 2 open-elective slots left; 6 credits of headroom next semester; a computing minor needs a CGPA she is just short of |
+
+**Why she is hard.** Her programme teaches no computing fundamentals, so everything must come through open electives, an online-credit course and her own hours. She is one tenth of a point from minor eligibility. Sources for fundamentals are scattered and she loses time judging them, so she drifts back to coding practice because it has a list.
+
+**What she needs from each stage.**
+- **Plan:** an ordered route (programming, data structures, databases, operating systems) that fits two elective slots and the credit cap, with the minor shown honestly as "not possible yet, here is the best valid alternative, and here is the CGPA that would unlock it".
+- **Do:** guided Board sessions for fundamentals she has never seen; a single named source per card for the rest.
+- **Prove:** past-paper checks from the computing department's papers, even though she is not in that department.
+- **Adapt:** a weak check on Recursion inserts a prerequisite card; she rejects a recommended elective and gets a valid swap; an online assessment opens a ten-day sprint that is stashed afterwards; at the Year 2 checkpoint the Fork shows that her two journeys share seven cards.
+
+**Her bar.** 70% on a timed medium set, one deployed project, two mock rounds cleared on the rubric. [prototype bars]
+
+**Great looks like.** In her words to a junior: "It told me which two electives to take and why, a year before my seniors would have."
+
+### 6.2 Kabir, the builder
+
+| | |
+| --- | --- |
+| **Programme, year** | B.Tech Computer Science, Year 3, Semester 5 |
+| **CGPA** | 8.1 |
+| **Journey** | Founder-ready (committed). Short-term: an associate product role at placements. Long-term: his own venture |
+| **Free time** | 8 hours a week on paper; two positions of responsibility cut it to 4 in practice |
+| **Has done** | Core computing courses through Semester 4; a design-thinking elective |
+| **Starts at** | Advanced on technical cards, beginner on Customers and Business |
+| **Constraints** | Meetings that land without warning; wants to keep CGPA above 8 |
+
+**Why he is hard.** He joins late, so Funda knows nothing of his first two years. Much of what he must learn sits outside the institute's catalogue, and much of his proof is outside the product (talking to real users, the incubation cell). His time collapses mid-semester.
+
+**What he needs from each stage.**
+- **Plan:** a story-based intake ("tell me what you have done so far") turned into claims he confirms one by one; a transcript that lets him test out of technical cards in minutes; a plan that weights outside resources more heavily, all from the knowledge base.
+- **Do:** mostly free support. Outside steps such as "run five customer interviews by Friday" and "visit the incubation cell", which the PS says sit outside what the buddy tracks.
+- **Prove:** return checks on outside work; rubric-graded write-ups; a build milestone ("ten real users is the bar"). [prototype bar]
+- **Adapt:** his hours halve, the forecast drops, and the Professor proposes cutting to core cards and stashing a deeper card, with the readiness cost stated.
+
+**His bar.** Two write-ups at 8 of 10 on the rubric, a first version with ten real users, one pitch scored on the rubric, two mock investor rounds. [prototype bars]
+
+**Great looks like.** "When my week blew up it re-planned around my meetings and told me exactly what I was giving up."
+
+### 6.3 Meher, the explorer
+
+| | |
+| --- | --- |
+| **Programme, year** | B.Tech Computer Science, Year 1, Semester 2 |
+| **CGPA** | 8.4 after one semester |
+| **Journeys** | Designer (her stated pull), Software engineer (because everyone around her is), Product (curious) |
+| **Free time** | 6 hours a week, irregular |
+| **Has done** | First-semester common courses; posters and stage design for the institute fest through the design club |
+| **Starts at** | Intermediate on programming, untested everywhere else |
+| **Constraints** | First open-elective slot arrives next semester; the institute offers very few design courses |
+
+**Why she is hard.** She has three goals and no assessed evidence on any. Her main stated goal lies mostly outside the catalogue: the institute has a design-thinking elective and a design club, and little else, so Funda can only give a partial route and must say so. Her design work so far is real but unassessed (club work, which Funda cannot see). Like several students we interviewed, she starts with energy and stops when exams come. Her stated interest and her evidence will disagree.
+
+**What she needs from each stage.**
+- **Plan:** three trial hands; shared cards first (three Designer cards also count for Product); the design-thinking elective recommended for next semester by code; a plain statement of which Designer cards no institute course teaches, and where each one can be learned instead.
+- **Do:** short steps that survive an irregular week; guided Board sessions on the Seeing cards; outside steps pointing to open design guides and public tool tutorials held as links, and to the design club's real work for the fest.
+- **Prove:** Board checks where code computes the answer (contrast ratio, spacing, target size, reading order); return checks that turn club work into evidence; a case study scored on a rubric.
+- **Adapt:** she spends most of her free hours on Designer cards while proving Software cards twice as fast, which opens the Fork. She chooses to lead with one and keep one on the side. A semester later she changes her mind, and the change is one more version.
+
+**Her bar.** Every Seeing card proven; one case study at 8 of 10 on the rubric; two design critique rounds cleared. [new; untested]
+
+**Great looks like.** "It never told me to pick one. It showed me what I was actually doing and let me decide."
+
+---
+
+<!-- /prd:10 -->

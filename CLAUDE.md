@@ -1,12 +1,13 @@
 # Funda
 
-Our Inter IIT Tech Meet 15.0 entry for Adobe's "Personalised Learning Buddy for Students" (`docs/PS.md`). What we build is still open: the team is gathering ideas and talking to students, and will write the product docs together.
+Our Inter IIT Tech Meet 15.0 entry for Adobe's "Personalised Learning Buddy for Students" (`docs/PS.md`). What we build is defined in `docs/product.md` (v0.2, open to proposals through D008); the team keeps shaping it with students.
 
 ## Where truth lives
 
 | Where | What | Who changes it |
 | --- | --- | --- |
 | `docs/PS.md` | Adobe's brief, verbatim: hard constraints (section 5), deliverables (6), rubric (7) | Nobody |
+| `docs/product.md` | The product definition: an index, with parts in `docs/product/` (load only the one you need) | The product lead; anyone proposes (D008) |
 | `docs/anonymity.md` | The organisers' anonymity rules for anything we submit | Nobody |
 | `docs/ps-checklist.md` | The brief line by line: deliverables, the small asks, constraint gotchas | Anyone, when the PS is re-read |
 | `docs/reading/` | Reading lists by area, each with patterns to follow, sources and open tensions | Anyone |

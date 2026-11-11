@@ -2,7 +2,7 @@
 id: T002
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: product
 feeds: [all]
 assigned_by: product-lead
@@ -24,3 +24,8 @@ Ideas, best first:
 7. **Dated decisions** (section 15) go to `ops/decisions/` and `entire brain remember`, not PRD prose.
 
 **Done when** `scripts/context-budget.sh` passes, the index is under 10 KB, and every requirement carries an ID.
+
+## Progress (2026-11-11)
+
+- Done: idea 1. `docs/product.md` is a 9 KB index with a "Read this when" table; the rest is in `docs/product/` (11 files, section numbers kept). `scripts/product-full.sh` rebuilds the whole PRD, checked byte-for-byte against v0.2. `scripts/context-budget.sh` passes.
+- Next: requirement IDs (idea 3). Propose the scheme on 8.5 first (tech-pm needs it for `evals/events.yaml`), get a yes, then tag the rest. Then ideas 2, 4-7.
