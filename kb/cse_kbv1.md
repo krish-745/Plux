@@ -10,7 +10,7 @@ This is the CSE slice of [`plan_kbv1.md`](plan_kbv1.md). It takes the teammate's
 | --- | --- | --- | --- |
 | 1 | No database server; the app loads `out/graph.json` | D001/D003: Postgres + AGE + pgvector | Both. `kg/*.json` is the reviewed, editable source; `build.py` validates it and loads Postgres. `out/graph.json` + `out/index.json` are an export (plan_kbv1 §8.4) |
 | 2 | Layout tool chosen by a spike (Marker/Docling) | D002: text layer → Chandra `fast` for notes/photos → local RapidOCR | Chandra is **already running on every CSE PDF and image**, so it is the de facto tool. The spike becomes a quality check on Chandra's output (§4 step ②) |
-| 3 | Handwriting and photos go to a vision LLM | D002: exam papers stay local; Chandra data not shipped; retention terms unconfirmed | **Resolved by D006 (2026-11-11):** only scanned NOTES go to Chandra; exam papers, answer scripts and images of any other type stay on local OCR. `kb/tests/test_ocr_route.py` enforces it |
+| 3 | Handwriting and photos go to a vision LLM | D002: exam papers stay local; Chandra data not shipped; retention terms unconfirmed | **D006 (2026-11-11) reverted by D007 (2026-11-12):** back to D002: scanned NOTES and every photo (any type) go to Datalab; scanned PDF pages of papers stay local. `kb/tests/test_ocr_route.py` pins it |
 | 4 | Chandra cap | D002: `KB_CHANDRA_MAX_PAGES` = 2,500 (≈ $7.50); 713 already used | CSE needs ≈ 1,763 pages, so 713 + 1,763 ≈ 2,476. It may hit the cap if any non-CSE pages are in the run |
 | 5 | "Mastery tracked on skills" | plan_kbv1 §7: the product lead hasn't agreed skills/ALUs as product concepts | The graph stores the `tests` weights a mastery model would need. How mastery is computed is the product lead's call, not this plan's |
 

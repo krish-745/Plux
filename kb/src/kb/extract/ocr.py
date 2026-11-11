@@ -1,12 +1,13 @@
-"""OCR router for pages without a text layer. Idempotent, budget-capped, resumable.
+"""OCR router for pages without a text layer. Idempotent, resumable, optionally capped.
 
-Routes (D002, narrowed by D006): only scanned NOTES (pages or photos) -> Chandra fast (capped);
-everything else, including any exam paper, answer script or image of another type -> local RapidOCR.
-BOOK is never OCR'd. Output: <work>/ocr/<sha256>/<page>.json {text, extractor, cost_cents}.
+Routes (D002; D006 reverted by D007): scanned NOTES pages and every photo -> Chandra (Datalab) fast;
+the rest -> local RapidOCR. BOOK is never OCR'd. An optional department filter limits the run.
+Output: <work>/ocr/<sha256>/<page>.json {text, extractor, cost_cents}.
 """
 import json
+import re
 import time
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +16,25 @@ LOCAL_ORDER = ["PYQ", "QUESTION_BANK", "TUTORIAL", "ASSIGNMENT", "LAB_ASSIGNMENT
                "NOTES", "LECTURE_SLIDE", None]
 CHANDRA_TYPES = {"NOTES"}
 IMG_EXT = {".jpg", ".jpeg", ".png"}
+DEPT_ALIASES = {"CSE": "CS", "HSS": "HS"}
+_CODE_PREFIX = re.compile(r"^\s*([A-Za-z]{2})\s*-?\s*\d")
+
+
+def _str(v) -> str:
+    return "" if v is None or (isinstance(v, float) and pd.isna(v)) else str(v).strip()
+
+
+def dept_of(r) -> str:
+    """Department code (CS, ME, HS, ...) from the inventory row, else from a course-code prefix."""
+    d = _str(getattr(r, "department", None)).upper()
+    if d:
+        return DEPT_ALIASES.get(d, d)
+    for col in ("course_code", "course_raw"):
+        m = _CODE_PREFIX.match(_str(getattr(r, col, None)))
+        if m:
+            d = m.group(1).upper()
+            return DEPT_ALIASES.get(d, d)
+    return ""
 
 
 def _src_path(r, data_root: Path, work_dir: Path) -> Path:
@@ -23,13 +43,27 @@ def _src_path(r, data_root: Path, work_dir: Path) -> Path:
     return data_root / r.rel_path
 
 
-def plan(inv: pd.DataFrame, data_root: Path, work_dir: Path, chandra_cap: int):
-    """Returns (chandra_jobs, local_jobs); each job = (sha, abs_path, page or 0 for an image)."""
+def plan(inv: pd.DataFrame, data_root: Path, work_dir: Path, chandra_cap: int,
+         depts: set[str] | None = None, report: dict | None = None):
+    """Returns (chandra_jobs, local_jobs); each job = (sha, abs_path, page or 0 for an image).
+
+    chandra_cap: -1 = unlimited, 0 = none. depts: keep only these departments (None = all).
+    report, if given, is filled with pending page counts per department and engine, plus
+    the number of files skipped because no department could be found.
+    """
     ex = work_dir / "extracted"
     sel = inv[inv.canonical & inv.exclude_reason.isna() & inv.error.isna()]
+    rep = report if report is not None else {}
+    rep.setdefault("pages", {})
+    rep.setdefault("files_no_dept", 0)
     chandra, local = [], []
-    for _, r in sel.iterrows():
+    for r in sel.itertuples(index=False):
         if r.doc_type == "BOOK":
+            continue
+        d = dept_of(r)
+        if depts is not None and d not in depts:
+            if not d:
+                rep["files_no_dept"] += 1
             continue
         p = _src_path(r, data_root, work_dir)
         if r.ext in IMG_EXT:
@@ -40,18 +74,20 @@ def plan(inv: pd.DataFrame, data_root: Path, work_dir: Path, chandra_cap: int):
         else:
             continue
         jobs = [j for j in jobs if not (work_dir / "ocr" / j[0] / f"{j[2]}.json").exists()]
-        # D006: type alone decides. An image is not a reason to send a file out.
-        if r.doc_type in CHANDRA_TYPES:
-            chandra.append((r.doc_type, jobs))
-        else:
-            local.append((r.doc_type, jobs))
-    flat_c = [j for _, js in chandra for j in js][:chandra_cap]
+        if not jobs:
+            continue
+        engine = "chandra" if (r.doc_type in CHANDRA_TYPES or r.ext in IMG_EXT) else "local"
+        (chandra if engine == "chandra" else local).append((r.doc_type, jobs))
+        key = f"{d or '?'}:{engine}"
+        rep["pages"][key] = rep["pages"].get(key, 0) + len(jobs)
+    all_c = [j for _, js in chandra for j in js]
+    flat_c = all_c if chandra_cap < 0 else all_c[:chandra_cap]
     order = {t: i for i, t in enumerate(LOCAL_ORDER)}
     local.sort(key=lambda x: order.get(x[0], len(order)))
     flat_l = [j for _, js in local for j in js]
-    # notes beyond the cap fall back to local OCR
-    capped = {j for j in flat_c}
-    flat_l += [j for _, js in chandra for j in js if j not in capped]
+    # pages beyond the cap fall back to local OCR
+    capped = set(flat_c)
+    flat_l += [j for j in all_c if j not in capped]
     return flat_c, flat_l
 
 
@@ -72,53 +108,149 @@ def _save(work_dir: Path, sha: str, page: int, text: str, extractor: str, cents:
     tmp.replace(d / f"{page}.json")
 
 
-def run_chandra(jobs, work_dir: Path, api_key: str, concurrency: int = 4) -> dict:
+def _status(e) -> int | None:
+    return getattr(e, "status_code", None)
+
+
+_QUOTA_WORDS = ("quota", "credit", "limit", "balance", "payment", "exceed")
+
+
+def _is_exhausted(e) -> bool:
+    """The key can't go on: rejected (401/403), out of credit (402), or a 429 that names a quota."""
+    s = _status(e)
+    if s in (401, 402, 403):
+        return True
+    return s == 429 and any(w in str(e).lower() for w in _QUOTA_WORDS)
+
+
+def _is_transient(e) -> bool:
+    s = _status(e)
+    name = type(e).__name__
+    return s == 429 or (s is not None and s >= 500) or name == "DatalabTimeoutError" or (
+        s is None and name == "DatalabAPIError")
+
+
+def _default_client(key: str):
+    from datalab_sdk import AsyncDatalabClient
+    return AsyncDatalabClient(api_key=key)
+
+
+async def _convert(client, png: Path):
+    from datalab_sdk import ConvertOptions
+    r = await client.convert(str(png), options=ConvertOptions(
+        mode="fast", output_format="markdown", disable_image_extraction=True))
+    return r.markdown or "", (r.cost_breakdown or {}).get("final_cost_cents", 0) or 0
+
+
+def run_chandra(jobs, work_dir: Path, keyring, concurrency: int = 4, make_client=_default_client,
+                convert=_convert, max_transient: int = 6, backoff: float = 2.0, log_every: int = 25) -> dict:
+    """OCR jobs through Datalab. When the key is exhausted the run pauses, asks the keyring for a
+    new key (paste or edit the key file), and carries on. Finished pages are never redone."""
     import asyncio
 
-    from datalab_sdk import AsyncDatalabClient, ConvertOptions
-    stats = {"done": 0, "failed": 0, "cents": 0.0}
+    from .keys import mask
+    stats = {"done": 0, "failed": 0, "cents": 0.0, "keys_used": 0}
+    fail_log = work_dir / "ocr" / "_failed.jsonl"
+    todo = [j for j in jobs if not (work_dir / "ocr" / j[0] / f"{j[2]}.json").exists()]
+    if not todo:
+        return stats
 
     async def main():
+        st = {"key": keyring.current()}
+        st["client"] = make_client(st["key"])
+        if hasattr(st["client"], "__aenter__"):
+            await st["client"].__aenter__()
+        print(f"[ocr] {len(todo)} pages to send; key {mask(st['key'])}", flush=True)
+        ready = asyncio.Event()
+        ready.set()
+        swap = asyncio.Lock()
         sem = asyncio.Semaphore(concurrency)
-        async with AsyncDatalabClient(api_key=api_key) as client:
-            async def one(j):
-                sha, path, page = j
-                async with sem:
-                    for attempt in range(3):
-                        tmp = work_dir / "ocr" / "_tmp" / f"{sha}_{page}.png"
-                        try:
-                            tmp.parent.mkdir(parents=True, exist_ok=True)
-                            tmp.write_bytes(_render(path, page))
-                            r = await client.convert(str(tmp), options=ConvertOptions(
-                                mode="fast", output_format="markdown", disable_image_extraction=True))
-                            cents = (r.cost_breakdown or {}).get("final_cost_cents", 0) or 0
-                            _save(work_dir, sha, page, r.markdown or "", "chandra-fast", cents)
-                            stats["done"] += 1
-                            stats["cents"] += cents
-                            if stats["done"] % 100 == 0:
-                                print(f"  chandra {stats['done']}/{len(jobs)} cents {stats['cents']:.1f}", flush=True)
-                            return
-                        except Exception:
-                            await asyncio.sleep(2 ** attempt * 2)
-                        finally:
-                            tmp.unlink(missing_ok=True)
-                    stats["failed"] += 1
-            await asyncio.gather(*(one(j) for j in jobs))
+
+        async def exhausted(bad_key, err):
+            async with swap:
+                if st["key"] != bad_key:
+                    return  # another page already swapped the key
+                ready.clear()
+                keyring.mark_spent(bad_key)
+                reason = (f"Key {mask(bad_key)} stopped working (HTTP {_status(err)}: "
+                          f"{type(err).__name__}) after {stats['done']} pages done this run.")
+                new = await asyncio.to_thread(keyring.wait_for_new, reason)
+                old = st["client"]
+                if hasattr(old, "close"):
+                    try:
+                        await old.close()
+                    except Exception:  # noqa: BLE001
+                        pass
+                st["key"], st["client"] = new, make_client(new)
+                if hasattr(st["client"], "__aenter__"):
+                    await st["client"].__aenter__()
+                ready.set()
+
+        def fail(sha, page, err):
+            stats["failed"] += 1
+            fail_log.parent.mkdir(parents=True, exist_ok=True)
+            with fail_log.open("a") as f:
+                f.write(json.dumps({"sha": sha, "page": page, "error": type(err).__name__,
+                                    "status": _status(err), "msg": str(err)[:200]}) + "\n")
+
+        async def one(j):
+            sha, path, page = j
+            transient = 0
+            async with sem:
+                while True:
+                    await ready.wait()
+                    key, client = st["key"], st["client"]
+                    tmp = work_dir / "ocr" / "_tmp" / f"{sha}_{page}.png"
+                    try:
+                        tmp.parent.mkdir(parents=True, exist_ok=True)
+                        tmp.write_bytes(_render(path, page))
+                        text, cents = await convert(client, tmp)
+                        _save(work_dir, sha, page, text, "chandra-fast", cents)
+                        stats["done"] += 1
+                        stats["cents"] += cents
+                        if stats["done"] % log_every == 0:
+                            print(f"[ocr] chandra {stats['done']}/{len(todo)} failed {stats['failed']} "
+                                  f"cents {stats['cents']:.1f} key {mask(st['key'])}", flush=True)
+                        return
+                    except Exception as e:  # noqa: BLE001
+                        if _is_exhausted(e):
+                            await exhausted(key, e)
+                            continue
+                        if _is_transient(e) and transient < max_transient:
+                            transient += 1
+                            await asyncio.sleep(backoff * 2 ** transient)
+                            continue
+                        fail(sha, page, e)
+                        return
+                    finally:
+                        tmp.unlink(missing_ok=True)
+
+        try:
+            await asyncio.gather(*(one(j) for j in todo))
+        finally:
+            if hasattr(st["client"], "close"):
+                try:
+                    await st["client"].close()
+                except Exception:  # noqa: BLE001
+                    pass
 
     import sys
     if sys.platform == "win32":
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())  # avoids WinError 995 aborts
-    todo = list(jobs)
-    for _ in range(8):  # outer retries: finished pages are skipped, so a crash only costs the in-flight ones
+    for _ in range(8):  # outer retries after a crash: finished pages are skipped
         todo = [j for j in todo if not (work_dir / "ocr" / j[0] / f"{j[2]}.json").exists()]
         if not todo:
             break
-        jobs = todo
         try:
             asyncio.run(main())
-        except BaseException as e:  # noqa: BLE001
-            print(f"  chandra crashed ({type(e).__name__}); retrying", flush=True)
+            break
+        except KeyboardInterrupt:
+            print("\n[ocr] Stopped. Finished pages are saved; run the same command to resume.", flush=True)
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"[ocr] chandra crashed ({type(e).__name__}); retrying", flush=True)
             time.sleep(5)
+    stats["keys_used"] = keyring.used
     return stats
 
 

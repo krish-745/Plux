@@ -8,8 +8,10 @@ class Settings(BaseSettings):
     kb_data_root: Path | None = None
     kb_work_dir: Path | None = None
     database_url: str = "postgresql://kb:kb@localhost:5432/kb"
-    kb_chandra_max_pages: int = 0
-    chandra_api_key: str = ""
+    kb_chandra_max_pages: int = 0  # -1 = unlimited, 0 = none
+    chandra_api_key: str = ""  # legacy; prefer KB_DATALAB_KEY_FILE so the key can be swapped mid-run
+    kb_datalab_key_file: Path | None = None
+    kb_ocr_depts: str = ""  # e.g. "CS,ME,HS"; empty = all departments
     kb_llm_daily_cap: int = 1000
     kb_llm_rpm: int = 10
     llm_model: str = ""

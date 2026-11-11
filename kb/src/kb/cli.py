@@ -15,6 +15,7 @@ def main(argv=None) -> int:
     oc.add_argument("engine", choices=["plan", "chandra", "local"])
     oc.add_argument("--workers", type=int, default=10)
     oc.add_argument("--limit", type=int, default=0)
+    oc.add_argument("--depts", type=str, default=None, help="e.g. CS,ME,HS (default KB_OCR_DEPTS; ALL = every dept)")
     ld = sub.add_parser("load", help="migrate and load documents, pages and the catalogue into Postgres")
     ld.add_argument("--courses-json", type=str, default="")
     args = ap.parse_args(argv)
@@ -39,15 +40,24 @@ def main(argv=None) -> int:
         import pandas as pd
         from .extract import ocr
         inv = pd.read_csv(s.kb_work_dir / "manifests" / "inventory.csv")
-        c, l = ocr.plan(inv, s.kb_data_root, s.kb_work_dir, s.kb_chandra_max_pages)
+        raw = s.kb_ocr_depts if args.depts is None else args.depts
+        depts = None if raw.strip().upper() in ("", "ALL") else {d.strip().upper() for d in raw.split(",") if d.strip()}
+        rep = {}
+        c, l = ocr.plan(inv, s.kb_data_root, s.kb_work_dir, s.kb_chandra_max_pages, depts, rep)
         if args.limit:
             c, l = c[:args.limit], l[:args.limit]
-        if args.engine == "plan":
-            print({"chandra_pages": len(c), "local_pages": len(l),
-                   "chandra_cost_usd": round(len(c) * 0.003, 2)})
-        elif args.engine == "chandra":
-            print(ocr.run_chandra(c, s.kb_work_dir, s.chandra_api_key))
-        else:
+        print({"depts": sorted(depts) if depts else "all", "pending_pages": rep["pages"],
+               "files_skipped_no_dept": rep["files_no_dept"], "chandra_pages": len(c), "local_pages": len(l),
+               "chandra_cost_usd_est": round(len(c) * 0.003, 2)}, flush=True)
+        if args.engine == "chandra":
+            from .extract.keys import KeyRing
+            key_file = s.kb_datalab_key_file
+            if key_file is None:
+                print("Set KB_DATALAB_KEY_FILE in kb/.env (a file holding DATALABS_SECRET_KEY=...)", file=sys.stderr)
+                return 2
+            ring = KeyRing(key_file, s.kb_work_dir / "ocr" / "_spent_keys")
+            print(ocr.run_chandra(c, s.kb_work_dir, ring))
+        elif args.engine == "local":
             print(ocr.run_local(l, s.kb_work_dir, args.workers))
     if args.cmd == "load":
         import pandas as pd
