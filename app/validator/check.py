@@ -97,6 +97,7 @@ def load_facts(session: Session, student_id: str) -> Facts:
 
 def validate_plan(session: Session, req: PlanRequest, plan: PlanContent) -> list[Violation]:
     f = load_facts(session, req.student_id)
+    f.passed |= set(req.assume_passed)
     rules = f.rules + [(f"request:{i}", r.kind.value, r.params(), r.kind.value) for i, r in enumerate(req.rules)]
     v: list[Violation] = []
     v += _check_header(f, req, plan)

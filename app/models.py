@@ -236,6 +236,7 @@ class PlanItem(Base):
     frozen: Mapped[bool] = mapped_column(Boolean, default=False)
     covers: Mapped[list[str]] = mapped_column(JSON, default=list)
     serves_goals: Mapped[list[str]] = mapped_column(JSON, default=list)
+    reason: Mapped[str] = mapped_column(String(20), default="")
 
 
 # Load order for seeding and truncation (parents first).

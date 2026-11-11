@@ -178,7 +178,10 @@ def build_problem(session: Session, graph: GraphStore, req: PlanRequest) -> Prob
                            c.min_cgpa, c.min_year, c.programme, frozenset(graph.skills_for_course(c.code)))
         for c in session.scalars(select(Course).order_by(Course.code))
     }
-    completed = set(passed_courses(session, student.id))
+    unknown_assumed = [c for c in req.assume_passed if c not in all_codes]
+    if unknown_assumed:
+        raise KeyError(f"unknown courses {unknown_assumed}")
+    completed = set(passed_courses(session, student.id)) | set(req.assume_passed)
     tested_out = {c for c, info in courses.items() if c not in completed and info.skills and info.skills <= mastered}
     goal_skills = {g: graph.skills_for_goal(g) for g in sorted(req.goal_ids)}
     gap_weights: dict[str, int] = {}

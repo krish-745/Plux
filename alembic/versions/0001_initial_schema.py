@@ -226,6 +226,7 @@ def upgrade() -> None:
     sa.Column('frozen', sa.Boolean(), nullable=False),
     sa.Column('covers', sa.JSON(), nullable=False),
     sa.Column('serves_goals', sa.JSON(), nullable=False),
+    sa.Column('reason', sa.String(length=20), nullable=False),
     sa.ForeignKeyConstraint(['course_code'], ['course.code'], ),
     sa.ForeignKeyConstraint(['plan_id'], ['plan.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')

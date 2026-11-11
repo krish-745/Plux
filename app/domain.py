@@ -37,6 +37,8 @@ class PlanRequest(BaseModel):
     focus_skill_ids: list[str] = Field(default_factory=list)
     weights: Weights = Field(default_factory=Weights)
     keep: list[KeepItem] = Field(default_factory=list)  # pinned items (re-planning)
+    # Courses taken in frozen past terms with no grade recorded yet: counted as passed, teach nothing.
+    assume_passed: list[str] = Field(default_factory=list)
 
     def model_post_init(self, _ctx: Any) -> None:
         if self.preferred_formats is not None:
@@ -55,7 +57,7 @@ class PlanItem(BaseModel):
     timeslot: str | None
     covers: list[str]  # goal skills this course teaches that the student hasn't mastered
     serves_goals: list[str]
-    reason: str  # goal | core | prerequisite | required | filler | kept
+    reason: str  # goal | core | prerequisite | required | filler | kept; frozen history: taken | failed
     frozen: bool = False
 
 
