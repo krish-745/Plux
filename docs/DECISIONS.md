@@ -17,7 +17,7 @@ Choices made while building the baseline Personalise pipeline from the tech-2 bu
 3. **Mastery is derived from evidence, deterministically.** A passed course (score ≥ 0.4) gives its skills mastery equal to the score; a quiz gives its score; a claim is capped at 0.3. A skill is mastered at ≥ 0.7. Claims never master (product principle 1, "proof over claims").
 4. **Terms are integers 1..8**, mapped to names and dates in `calendar`. A course's `min_year` is checked against `ceil(term / 2)`.
 5. **Timeslots are a table** (`days`, `start_hour`, `end_hour`), and an offering points to one. Online courses have no slot and never clash.
-6. **Milestones** are hard: a milestone's skill must be taught by a course planned within `within_terms` terms of the plan start.
+6. **Milestones** name a goal skill that should be taught by a course planned within `within_terms` terms of the plan start. When they are enforced: see 12.
 7. **Local tests run on SQLite and compose runs on Postgres.** The models use only portable types (JSON, not JSONB). The dev machine had no Docker, so the compose path hasn't been run here yet.
 
 ## LLM edge
