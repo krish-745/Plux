@@ -8,7 +8,7 @@
 #   WARN  a path no stream owns (add it to ops/streams.yaml)
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
-git fetch -q origin 2>/dev/null || echo "warn: fetch failed, using local refs"
+git fetch -q --prune origin 2>/dev/null || echo "warn: fetch failed, using local refs"
 python3 - <<'EOF'
 import fnmatch, re, subprocess, sys
 from collections import defaultdict
@@ -53,6 +53,22 @@ for f, bs in sorted(touched.items()):
     if len(bs) > 1:
         print(f"FAIL {f} is changed on {', '.join(sorted(bs))}")
         fail = 1
+# duplicate task or decision numbers: FAIL on main, WARN between branches
+def ids(ref):
+    out = {}
+    for f in git("ls-tree", "--name-only", ref, "ops/tasks/", "ops/decisions/").split():
+        m = re.match(r"ops/(tasks|decisions)/([TD]\d+)-", f)
+        if m: out.setdefault(m.group(2), set()).add(f)
+    return out
+main_ids = ids("origin/main")
+for i, fs in sorted(main_ids.items()):
+    if len(fs) > 1:
+        print(f"FAIL {i} is used twice on main: {', '.join(sorted(fs))}"); fail = 1
+for b in branches:
+    for i, fs in ids(b).items():
+        new = fs - main_ids.get(i, set())
+        if new and i in main_ids:
+            print(f"WARN {b.removeprefix('origin/')}: {i} also names {', '.join(sorted(new))}; renumber before merging")
 print("overlap check: FAIL" if fail else "overlap check ok")
 sys.exit(fail)
 EOF

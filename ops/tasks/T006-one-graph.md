@@ -2,12 +2,12 @@
 id: T006
 type: task
 owner: tech-1
-status: open
+status: doing
 stream: 4
 feeds: [2, 5, 6]
 assigned_by: product-lead
 links: [D004, D005, D007]
-updated: 2026-11-11
+updated: 2026-11-12
 ---
 # T006: Merge the two skill graphs into one
 

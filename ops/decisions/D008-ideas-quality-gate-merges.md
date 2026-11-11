@@ -31,3 +31,8 @@ evidence: product-lead's intake question of 2026-11-11; dry run of `entire trail
 - A change needs the approval of tech-lead (architecture, code), plus product-lead's approval when students see the change, plus tech-pm's when the change is to a schema or an eval.
 - **The stream owner asks; a PS lead merges.** Only the product lead or the tech lead runs `entire trail merge`, after `entire trail merge --dry-run` is clean, `entire trail approvals` lists the approvals and `entire trail finding list` shows no open `high` finding. No `--force`, unless both leads agree and say why on the trail.
 - **Entire enforces this** (gates on since 2026-11-11): 1 approval, author's own approval doesn't count, approvals reset on push, no open finding of severity high or above, branch up to date with main. Bypass: the two PS leads only. Checks on main stay off until CI exists (stream 7). Which lead must approve is still D008's rule, not the tool's.
+
+## Sign-off
+
+- product-lead: yes, as written (2026-11-12).
+- tech-lead: pending. Set `status: agreed` once this says yes.

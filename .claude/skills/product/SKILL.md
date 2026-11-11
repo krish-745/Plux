@@ -5,7 +5,7 @@ description: Thinking partner on product questions, and research with real stude
 
 # product: think with people, and let students change our minds
 
-There's no product spec in this repo yet; the team writes it. Until then, don't assume a feature or principle exists. Ask, and check the brief (`docs/PS.md`).
+The product definition is `docs/product.md` (v0.2, still open): an index plus parts in `docs/product/`; load only the part its "Read this when" table names. Don't assume a feature or principle beyond it. Changes go through D008: propose on trail #4, the product lead decides and edits.
 
 Four standing rules:
 - **Never cut what the product lead asked for.** Make the improvements, then list each cut you'd propose with its cost and saving. The product lead decides.

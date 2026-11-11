@@ -6,7 +6,7 @@ status: doing
 stream: 5
 feeds: [4, 6, 7]
 assigned_by: product-lead
-links: [D007]
+links: [D007, D010]
 updated: 2026-11-11
 ---
 # T007: Propose how skills roll up to cards, and the engine's interfaces

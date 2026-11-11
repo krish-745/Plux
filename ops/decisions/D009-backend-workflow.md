@@ -4,12 +4,12 @@ type: decision
 date: 2026-11-11
 owner: tech-lead
 status: proposed (tech-lead signs off; slots marked EXP are settled by T010 on 2026-11-17)
-evidence: docs/product.md sections 4, 8, 9; D001-D007; ops/handoffs/2026-11-11-product-lead-branch-reorg.md
+evidence: docs/product.md sections 4, 8, 9; D003-D007; ops/handoffs/2026-11-11-product-lead-branch-reorg.md
 ---
 
 # D009: The backend workflow
 
-**Problem.** D007 gives every stream an owner, but nothing says how the streams' parts run together for one student. `wbs/5.1-research` has built a planner on its own stack, which differs from D001 and D005. Without one picture, each stream will build to its own.
+**Problem.** D007 gives every stream an owner, but nothing says how the streams' parts run together for one student. `wbs/5.1-research` has built a planner on its own stack, which differs from D005. Without one picture, each stream will build to its own.
 
 **Decision.** One backend in five layers, three shared records and one event bus. The LLM proposes, code checks, and the student decides (`docs/product.md` principle 3). Where the best strategy isn't known yet, the slot is marked **EXP**, and T010 decides it by experiment.
 
@@ -17,7 +17,7 @@ evidence: docs/product.md sections 4, 8, 9; D001-D007; ops/handoffs/2026-11-11-p
 
 ```
  OFFLINE BUILD (streams 3, 4)                         EVAL (stream 2)
- sources → registry → extract/OCR (D006)              simulator + gold sets + events.yaml
+ sources → registry → extract/OCR                    simulator + gold sets + events.yaml
    → catalogue + rules as data → kg/*.json (reviewed)    gates every merge (trail findings)
    → build.py → Postgres: AGE graph + pgvector + FTS        ▲
    → question bank + tags + item difficulty                 │ runs against everything below
