@@ -1,7 +1,7 @@
 ---
 id: status
 type: status
-updated: 2026-11-11
+updated: 2026-11-12
 ---
 # Status
 
@@ -54,3 +54,10 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | Question | Owner |
 | --- | --- |
 | Agree D008 (how ideas reach the PRD, who merges): product-lead said yes 2026-11-12 | tech-lead |
+| Card list (PRD Appendix A). Default: 37 listed, about 35 after two cuts. Other choice: dropping Working in a design tool, Networks, Picking a segment, Getting users and Statistics leaves 32, near the PS's 20 to 30, with thinner journeys. Stream 2's `evals/students/cards.yaml` and stream 5's card sample follow this list | product-lead, tech-lead |
+| AI engineer as its own journey. Default: yes, sharing 7 cards with Software engineer. Other choice: folding it in removes the cheapest explore-then-converge demo | product-lead, tech-lead |
+| Which 12 cards go deep on the Board. Default: the list in PRD 10.1 (SCP-13) | product-lead |
+| Medium evidence earns half points. Default: yes. Other choice: the prototype pays 10 either way | product-lead, tech-lead |
+| Mock rounds in the MVP. Default: text-based, rubric-scored. Other choice: leaving them out weakens the PS's placement-readiness example | product-lead, tech-lead |
+| Cut-offs for strong and medium grades. Default: set from the institute's grading scale | product-lead, tech-lead |
+| Build-order dates. Default: PRD 10.2 slices (17 Nov, 23 Nov, 29 Nov, 4 Dec) | product-lead, tech-lead |
