@@ -42,3 +42,9 @@ Choices made while building the baseline Personalise pipeline from the tech-2 bu
 19. **Repairs are verified, not suggested.** Each repair is re-solved before it's shown, and the result goes in `verified`. Only the student's own rules, the hours cap, milestones and kept items are `relax`. Institute rules, core courses and prerequisites are `request_exception`, because a student can't waive them. Extending the horizon by one term is offered when the calendar allows it.
 20. **Words come from the data.** `Infeasibility.summary` is a deterministic template over the structured conflict and repairs. The LLM may only rephrase that data, with the checker from Phase 8.
 21. **Timeouts aren't conflicts.** If no answer comes within the deterministic time limit, the status is `UNKNOWN`, the conflict is empty, and the response says so instead of blaming a rule.
+
+## Validator
+
+22. **Independence is enforced, not promised.** `app/validator/` reads the raw tables with its own queries and restates the few policies it needs (pass mark 0.4, auto-tag threshold 0.5, test-out, year = ceil(term/2)) instead of importing them. A test fails if it imports `app.planner`, `app.graph` or OR-Tools. Restating policy means a policy change has to be made in two places. That is the price of a second opinion, and the planner/validator agreement tests catch drift.
+23. **What it checks:** catalogue membership, window, offering, timeslot and catalogue details (tamper), duplicates, already passed, mastered content, prerequisites (with coreqs and test-out), CGPA/year/programme eligibility, the hours cap, slot clashes, term summaries, every institute, stored and request rule, core courses, reachable milestones and kept items.
+24. **Property test.** 40 seeded random requests (random students, goals, horizons and rule mixes): every plan the planner returns validates clean. Each violation kind also has a perturbation test that breaks a valid plan in one way.
