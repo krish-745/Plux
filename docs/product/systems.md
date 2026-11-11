@@ -53,7 +53,7 @@ depends_on: "loop"
 
 **PTS-07** **Spending.** Deeper cards [prototype prices 80 to 200], and later, cosmetic things for the Professor. Points cannot buy proof and never unlock a core or support card. [prototype rule, confirmed]
 
-**PTS-08** **Hints do not cost points.** We discussed charging for hints. The better mechanism is already in the design: a hint lowers evidence strength, which halves the points earned. The incentive is identical and help is never behind a price.
+**PTS-08** **Hints do not cost points.** A hint lowers evidence strength, which halves the points earned. Why: why.md, §8.2.
 
 **Streak.**
 - **PTS-09** A day counts when the student passes at least one check or holds one review. Five minutes is enough.
@@ -63,11 +63,11 @@ depends_on: "loop"
 
 **PTS-13** **The real scoreboard** is the readiness ring. Points and streaks sit on top of it.
 
-**PTS-14** **Paying.** The only thing a student spends in Funda is time. Nothing is sold. (This settles the open question of "how much the user can pay".)
+**PTS-14** **Paying.** The only thing a student spends in Funda is time. Nothing is sold. Why: why.md, §8.2.
 
 ### 8.3 Pace and support
 
-**PACE-01** We discussed many modes: learn, practice, revision, pressure, guided, free. They reduce to two dials and one derived state. There is no mode selector.
+**PACE-01** Two dials and one derived state. There is no mode selector. Why: why.md, §8.3.
 
 | ID | Dial | Applies to | Values | Meaning |
 | --- | --- | --- | --- | --- |
@@ -130,7 +130,7 @@ An outside step is a plan step done away from Funda: a section of an online cour
 | ADP-10 | Exam or deadline approaching | Sprint proposed |
 | ADP-11 | Admin edits the catalogue | Affected plans re-checked; change card to each student |
 
-**The struggle protocol.** [new] Our team's observation was that every skill has a hill where most people quit, and that getting over it with a hand held is what makes the rest enjoyable.
+**The struggle protocol.** [new] Why: why.md, §8.5.
 
 1. **STR-01** The hint ladder.
 2. **STR-02** After a walk-through, one unseen variant alone. Passing earns strong evidence.
