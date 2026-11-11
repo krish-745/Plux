@@ -123,3 +123,13 @@ def test_export_md_mirrors_tree_with_page_markers(tmp_path):
     docs.export_md(inv, tmp_path, out, {"CS"}, txt=True)
     t = (out / "Old Question Papers/B.Tech/CS/CS -101/1.txt").read_text()
     assert "Figure: a tree" in t and "**" not in t
+
+
+def test_export_md_keeps_both_files_when_names_clash(tmp_path):
+    rows = [_row("p", ".pdf", "HS/deck.pdf"), _row("x", ".pptx", "HS/deck.pptx")]
+    inv = _inv(tmp_path, rows, {"p": 1})
+    docs.save_page(tmp_path, "p", 1, "from pdf", "chandra-fast-v2", 0, "")
+    docs.save_page(tmp_path, "x", 1, "from pptx", "chandra-fast-v2", 0, "")
+    assert docs.export_md(inv, tmp_path, tmp_path / "md", None) == 2
+    assert "from pdf" in (tmp_path / "md/HS/deck.pdf.md").read_text()
+    assert "from pptx" in (tmp_path / "md/HS/deck.pptx.md").read_text()

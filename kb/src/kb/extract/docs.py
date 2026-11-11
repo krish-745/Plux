@@ -184,7 +184,13 @@ def export_md(inv: pd.DataFrame, work_dir: Path, out_dir: Path, depts: set[str] 
               txt: bool = False) -> int:
     """One .md (or .txt) per document that has OCR output, mirroring the source folder tree."""
     written = 0
-    for r, d in _selected(inv, depts):
+    items = list(_selected(inv, depts))
+    # two files can share a name but not an extension (deck.pdf and deck.pptx): keep the extension then
+    stems = {}
+    for r, _ in items:
+        k = str(Path(r.rel_path.replace("!/", "/")).with_suffix(""))
+        stems[k] = stems.get(k, 0) + 1
+    for r, d in items:
         src = work_dir / "ocr" / r.sha256
         files = sorted(src.glob("*.json"), key=lambda p: int(p.stem)) if src.exists() else []
         if not files:
@@ -205,7 +211,9 @@ def export_md(inv: pd.DataFrame, work_dir: Path, out_dir: Path, depts: set[str] 
             body += [f"<!-- page {p} -->", "", pages[p]["text"], ""]
         text = "\n".join(body).rstrip() + "\n"
         rel = Path(r.rel_path.replace("!/", "/"))
-        dest = out_dir / rel.with_suffix(".txt" if txt else ".md")
+        ext = ".txt" if txt else ".md"
+        clash = stems[str(rel.with_suffix(""))] > 1
+        dest = out_dir / (rel.parent / (rel.name + ext) if clash else rel.with_suffix(ext))
         if txt:
             text = _to_txt(text)
         dest.parent.mkdir(parents=True, exist_ok=True)
