@@ -14,6 +14,7 @@ import './dialkit.css'
 import './transitions.css'
 import './bencho.css'
 import './base.css'
+import '@/mvp/mvp.css'
 import './theme'
 import { DialRoot } from 'dialkit'
 import { useEffect, useState } from 'react'
@@ -28,6 +29,9 @@ import YouScreen from './YouScreen'
 import { Transition } from './Transition'
 import { cx } from './cx'
 import { useDials } from './dials'
+import AdminScreen from '@/mvp/AdminScreen'
+import ForkScreen from '@/mvp/ForkScreen'
+import { Mvp } from '@/mvp/edition'
 
 const SCREENS = [
   { id: 'landing', label: 'Landing', c: LandingScreen },
@@ -37,25 +41,29 @@ const SCREENS = [
   { id: 'you', label: 'You', c: YouScreen },
   { id: 'board', label: 'Board', c: LearnBoard }
 ]
-const read = () => (SCREENS.some((s) => `#${s.id}` === location.hash) ? location.hash.slice(1) : 'landing')
+/* Only on /mvp: the checkpoint screen and the admin page. */
+const MVP_SCREENS = [...SCREENS, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }]
+const read = (list: typeof SCREENS) => (list.some((s) => `#${s.id}` === location.hash) ? location.hash.slice(1) : 'landing')
 
-/** The prototype: one page, a screen per hash, as base.html was. */
-export default function App() {
+/** The prototype: one page, a screen per hash, as base.html was. With `mvp`, the same screens plus what the PRD's MVP adds. */
+export default function App({ mvp = false }: { mvp?: boolean }) {
   useDials()
-  const [screen, setScreen] = useState(read)
+  const list = mvp ? MVP_SCREENS : SCREENS
+  const [screen, setScreen] = useState(() => read(list))
   useEffect(() => {
     const sync = () => {
-      setScreen(read())
+      setScreen(read(list))
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  const Current = SCREENS.find((s) => s.id === screen)!.c
-  const inApp = ['today', 'map', 'you'].includes(screen)
+  const Current = list.find((s) => s.id === screen)!.c
+  const inApp = ['today', 'map', 'you', 'fork'].includes(screen)
 
   return (
-    <>
+    <Mvp.Provider value={mvp}>
       {inApp && (
         <div className="app-stage">
           <Sky />
@@ -66,13 +74,14 @@ export default function App() {
         <Current key={screen} />
       </Transition>
       <nav className="proto" aria-label="Prototype screens">
-        {SCREENS.map((s) => (
+        {mvp && <span className="mv-badge-nav">MVP</span>}
+        {list.map((s) => (
           <a key={s.id} href={`#${s.id}`} className={cx({ on: screen === s.id })}>
             {s.label}
           </a>
         ))}
       </nav>
       <DialRoot position="bottom-right" theme="dark" defaultOpen={false} />
-    </>
+    </Mvp.Provider>
   )
 }

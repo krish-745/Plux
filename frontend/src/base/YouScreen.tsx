@@ -9,6 +9,8 @@ import { PROOF_WORD, activeSkills, journey, persona } from './journey'
 import { reveal } from './reveal'
 import { useTrack } from './store'
 import { COLOURS, setAccent, theme } from './theme'
+import { useMvp } from '@/mvp/edition'
+import { Contest, Heatmap, Observations, SOURCES } from '@/mvp/YouMore'
 
 type Know = { k: string; v: string; i: string; c: string }
 const knowsFor = (): Know[] => {
@@ -24,6 +26,7 @@ const BAR = { proven: 0.92, fading: 0.55, practising: 0.42, claimed: 0.12, new: 
 
 export default function YouScreen() {
   useTrack(journey, theme)
+  const mvp = useMvp()
   const [knows, setKnows] = useState(knowsFor)
   const key = `${journey.personaId}|${persona().aim}`
   const seen = useRef(key)
@@ -35,7 +38,7 @@ export default function YouScreen() {
   const proof = activeSkills()
     .filter((s) => s.proof !== 'new')
     .slice(0, 5)
-    .map((s) => ({ t: s.t, s: PROOF_WORD[s.proof], v: BAR[s.proof] }))
+    .map((s) => ({ t: s.t, s: PROOF_WORD[s.proof], v: BAR[s.proof], skill: s }))
   const guide = useRef<GuideHandle>(null)
   const [editing, setEditing] = useState('')
   const [draft, setDraft] = useState('')
@@ -61,7 +64,7 @@ export default function YouScreen() {
   }
 
   return (
-    <main className="scene you">
+    <main className={cx('scene you', { mv: mvp })}>
       <aside className="you-left">
         <TiltCard width={320} height={400} corner={28}>
           <div className="me">
@@ -109,6 +112,11 @@ export default function YouScreen() {
               ) : (
                 <>
                   <b>{n.v}</b>
+                  {mvp && SOURCES[n.k] && (
+                    <small className="mv-src-line" data-req="YOU-01">
+                      {SOURCES[n.k]!.src} · <i data-str={SOURCES[n.k]!.str}>{SOURCES[n.k]!.str}</i>
+                    </small>
+                  )}
                   <span className="know-acts">
                     <button className="pill small ghosted" onClick={() => edit(n.k, n.v)}>
                       <Icon name="pen" size={13} /> Edit
@@ -123,7 +131,10 @@ export default function YouScreen() {
           ))}
         </TransitionGroup>
 
+        {mvp && <Observations />}
+
         <h3>Proof so far</h3>
+        {mvp && <Heatmap />}
         <div className="proof">
           {proof.map((p, i) => (
             <div key={p.t} className="proof-item">
@@ -132,6 +143,7 @@ export default function YouScreen() {
                 <u style={{ '--v': p.v, '--d': `${500 + i * 90}ms` } as CSSProperties} />
               </i>
               <small>{p.s}</small>
+              {mvp && <Contest skill={p.skill} />}
             </div>
           ))}
         </div>

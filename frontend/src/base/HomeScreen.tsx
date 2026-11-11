@@ -15,15 +15,35 @@ import type { MoodId } from './moods'
 import { reveal } from './reveal'
 import { useTrack } from './store'
 import { askProfessor, feel, rest } from './theme'
+import ChangeCards from '@/mvp/ChangeCards'
+import OutsideStep from '@/mvp/OutsideStep'
+import { useMvp } from '@/mvp/edition'
+
+/* HOME-01, MVP only: "something else" offers two alternatives, never a list. */
+const ELSE: Record<string, { title: string; why: string; cta: string; mood: MoodId }[]> = {
+  sde: [
+    { title: 'Keep your Recursion card', why: 'It fades before Friday. Ten minutes on base cases keeps it.', cta: 'Start, 10 min', mood: 'notYet' },
+    { title: 'One Scheduling question', why: 'The OS mid-sem is in 19 days. One question keeps it warm.', cta: 'Start, 5 min', mood: 'deadline' }
+  ],
+  pm: [
+    { title: 'Keep your Metrics card', why: 'It fades this week. Ten minutes on retention keeps it.', cta: 'Start, 10 min', mood: 'notYet' },
+    { title: 'Script your next interview', why: 'Two down, three to go by Friday. Five questions, none leading.', cta: 'Start, 10 min', mood: 'deadline' }
+  ]
+}
 
 /* The pile leads with what wants attention: fading first, then what you're working on, then what you've earned. */
 const ORDER: Record<Skill['proof'], number> = { fading: 0, practising: 1, proven: 2, claimed: 3, new: 4 }
 
 export default function HomeScreen() {
   useTrack(journey)
+  const mvp = useMvp()
   const [picked, setPicked] = useState('bus')
+  const [other, setOther] = useState<number | null>(null)
+  const [offering, setOffering] = useState(false)
   const p = persona()
-  const now = p.steps.find((t) => t.id === picked)!
+  const base = p.steps.find((t) => t.id === picked)!
+  const now = mvp && other !== null ? { ...base, ...ELSE[p.id]![other]!, id: `else-${other}` } : base
+  const later = mvp ? p.later.filter((r) => r.id !== 'moved' && r.id !== 'midsem' && r.id !== 'talks') : p.later
   const options = p.steps.map(({ id, label }) => ({ id, label }))
   const [aside, setAside] = useState('')
   const said = aside || now.why
@@ -33,6 +53,7 @@ export default function HomeScreen() {
 
   function pick(id: string) {
     setPicked(id)
+    setOther(null)
     rest(p.steps.find((t) => t.id === id)!.mood)
   }
   function touch(say: string, mood: MoodId, e: React.SyntheticEvent) {
@@ -54,8 +75,10 @@ export default function HomeScreen() {
   return (
     <main className="home">
       <section className="h-side h-later" aria-label="Coming up">
+        {mvp && <ChangeCards />}
         <h2>Coming up</h2>
-        {p.later.map((r) => (
+        {mvp && <OutsideStep />}
+        {later.map((r) => (
           <a key={r.id} className="row-card" href={`#${r.href}`} onPointerEnter={(e) => touch(r.say, r.mood, e)} onPointerLeave={untouch} onFocus={(e) => touch(r.say, r.mood, e)} onBlur={untouch}>
             <span className="row-face">
               <Face mood={r.mood} size={44} />
@@ -67,6 +90,18 @@ export default function HomeScreen() {
             <Icon name="chev" size={18} className="row-go" />
           </a>
         ))}
+        {mvp && (
+          <a className="row-card" href="#fork" data-req="HOME-08" onPointerEnter={(e) => touch('Semester ends soon. We’ll look at both journeys together.', 'asking', e)} onPointerLeave={untouch}>
+            <span className="row-face">
+              <Face mood="asking" size={44} />
+            </span>
+            <span className="row-copy">
+              <b>Checkpoint in 5 days</b>
+              <small>End of Sem 5: choose how your journeys share the week</small>
+            </span>
+            <Icon name="chev" size={18} className="row-go" />
+          </a>
+        )}
       </section>
 
       <section className="h-centre">
@@ -86,6 +121,35 @@ export default function HomeScreen() {
             </svg>
           </span>
         </a>
+        {mvp && (
+          <div className="mv-else" data-req="HOME-01">
+            {offering ? (
+              ELSE[p.id]!.map((o, i) => (
+                <button
+                  key={o.title}
+                  className="mv-else-opt fade-up"
+                  onClick={() => {
+                    setOther(i)
+                    setOffering(false)
+                    rest(o.mood)
+                  }}
+                >
+                  <b>{o.title}</b>
+                  <small>{o.cta.replace('Start, ', '')}</small>
+                </button>
+              ))
+            ) : (
+              <button className="mv-else-btn" onClick={() => setOffering(true)}>
+                {other === null ? 'Something else' : 'Show me other options'}
+              </button>
+            )}
+            {other !== null && !offering && (
+              <button className="mv-else-btn" onClick={() => setOther(null)}>
+                Back to my step
+              </button>
+            )}
+          </div>
+        )}
 
         <div className="h-ask">
           <div className="h-bar">

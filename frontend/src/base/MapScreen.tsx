@@ -11,6 +11,9 @@ import { journey, persona, readiness } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { feel, rest } from './theme'
+import History from '@/mvp/History'
+import { useMvp } from '@/mvp/edition'
+import { find, forecast, isOn, log, redo, undo } from '@/mvp/log'
 
 type State = 'proven' | 'going' | 'new' | 'shaky'
 interface Skill { id: string; label: string; x: number; y: number; state: State; ev: string }
@@ -23,6 +26,9 @@ const sems = (moved: boolean): { n: string; tag: string; c: string; done: string
   { n: 'Sem 6', tag: 'Planned', c: 'next', done: 'Starts in January', list: [{ t: 'Networks', s: 'new' }, ...(moved ? [] : [{ t: 'Databases', s: 'new', moved: true }]), { t: 'System Design', s: 'new' }] },
   { n: 'Sem 7', tag: 'Planned', c: 'next', done: 'Before placements', list: [{ t: 'Interview sprint', s: 'new' }] }
 ]
+
+/* PLAN-02, MVP only: which cards each course token feeds. */
+const FEEDS: Record<string, string> = { 'Discrete Maths': 'Proofs', Programming: 'Arrays', 'Data Structures': 'Recursion, Search trees', 'Operating Systems': 'Scheduling', Databases: 'Databases', Networks: 'Networks', 'System Design': 'System design', 'Interview sprint': 'Timed sets, Mock rounds' }
 
 const SKILLS: Skill[] = [
   { id: 'a', label: 'Arrays', x: 80, y: 70, state: 'proven', ev: '5 of 5 without hints. Strong evidence.' },
@@ -45,17 +51,23 @@ const link = (a: string, b: string) => {
 const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening', shaky: 'notYet', new: 'notStarted' }
 
 export default function MapScreen() {
-  useTrack(journey)
-  const [zoom, setZoom] = useState<'tree' | 'journey' | 'skills'>('tree')
-  const [moved, setMoved] = useState(true)
+  useTrack(journey, log)
+  const mvp = useMvp()
+  const [zoom, setZoom] = useState<'tree' | 'journey' | 'skills' | 'history'>('tree')
+  const [mine, setMoved] = useState(true)
+  /* On /mvp the Databases move is a real entry in the change log, so Undo on Home moves it here too. */
+  const moved = mvp ? isOn('db-move') : mine
   const [sel, setSel] = useState<Skill | null>(null)
   const page = useRef<HTMLElement>(null)
   const p = persona()
 
   /* The degree and skill maps are only written out for the software path so far. */
-  const views = journey.personaId === 'sde' ? [{ id: 'tree', label: 'Journey' }, { id: 'journey', label: 'Degree' }, { id: 'skills', label: 'Skills' }] : [{ id: 'tree', label: 'Journey' }]
+  const base = journey.personaId === 'sde' ? [{ id: 'tree', label: 'Journey' }, { id: 'journey', label: 'Degree' }, { id: 'skills', label: 'Skills' }] : [{ id: 'tree', label: 'Journey' }]
+  const views = mvp ? [...base, { id: 'history', label: 'History' }] : base
+  const ready = readiness()
+  const f = forecast(ready)
   function setView(v: string) {
-    setZoom(v as 'tree' | 'journey' | 'skills')
+    setZoom(v as 'tree' | 'journey' | 'skills' | 'history')
     if (v !== 'skills') setSel(null)
     feel(v === 'skills' ? 'solid' : 'replan')
   }
@@ -65,7 +77,10 @@ export default function MapScreen() {
   const q = () => page.current?.querySelector<HTMLElement>('[data-c="Databases"]')
   function toggleMove() {
     flip.current = q()?.getBoundingClientRect() ?? null
-    setMoved((m) => !m)
+    if (mvp) {
+      if (moved) undo('db-move')
+      else if (find('db-move')) redo('db-move')
+    } else setMoved((m) => !m)
   }
   useLayoutEffect(() => {
     const a = flip.current
@@ -95,16 +110,24 @@ export default function MapScreen() {
         <div>
           <p className="h-goal">
             {p.aim}, by {p.by}
+            {mvp && (
+              <span className="mv-forecast" data-req="PLAN-05">
+                {' '}
+                · Likely {f.lo}–{f.hi}% by then, at 6 hours a week
+              </span>
+            )}
           </p>
           <h1>
-            <SwapText text={zoom === 'tree' ? `${p.goal}, ${readiness()}% there` : zoom === 'journey' ? 'Your whole degree' : 'Data Structures, skill by skill'} />
+            <SwapText text={zoom === 'tree' ? `${p.goal}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
           </h1>
         </div>
         <Tabs label="Plan view" options={views} value={zoom} onChange={setView} />
       </header>
 
       <Transition name="board-swap" mode="out-in">
-        {zoom === 'tree' ? (
+        {zoom === 'history' ? (
+          <History key="h" />
+        ) : zoom === 'tree' ? (
           <JourneyTree key="t" />
         ) : zoom === 'journey' ? (
           <div key="j" className="degree">
@@ -120,6 +143,7 @@ export default function MapScreen() {
                     <span>
                       <b>{c.t}</b>
                       <small>{WORDS[c.s]}</small>
+                      {mvp && FEEDS[c.t] && <small className="mv-feeds">Feeds {FEEDS[c.t]}</small>}
                     </span>
                     {'open' in c && <Icon name="chev" size={16} />}
                   </button>

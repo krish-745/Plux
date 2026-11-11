@@ -17,6 +17,8 @@ import { cx } from './cx'
 import { award as prove, journey } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
+import { useMvp } from '@/mvp/edition'
+import { record } from '@/mvp/log'
 import { useTrack } from './store'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
@@ -81,7 +83,10 @@ function createBoard() {
     pointing: null as { x: number; y: number } | null,
     stageBox: { w: 1200, h: 800 },
     earned: 0,
-    nailed: false
+    nailed: false,
+    /* MVP: how far up the hint ladder the student went (BRD-15). 0 is none, 4 is "just show me". */
+    hint: 0,
+    flagKind: ''
   })
   const face = { current: null as GuideHandle | null }
   const stageEl = { current: null as HTMLElement | null }
@@ -264,6 +269,7 @@ function createBoard() {
     S.dim = S.showScaffold = S.lit = S.ladderMiss = false
     S.picked = null
     S.ladderAt = 0
+    S.hint = 0
     S.ring = S.pencil = S.pointing = null
     S.beatAt = 0
     S.beatFill = 0
@@ -446,8 +452,8 @@ function createBoard() {
     if (!replay) face.current?.feel(S.ladderAt === 0 ? 'firstTry' : 'right')
     if (!replay) {
       /* Right without help moves the card. Right after a walk-through still pays, but the card waits for a clean one. */
-      S.nailed = S.ladderAt === 0
-      award(10, 'placed', S.nailed ? 'Placed 7 first try, no hints' : 'One right placement after a walk-through', S.nailed)
+      S.nailed = S.ladderAt === 0 && !S.hint
+      award(10, 'placed', S.nailed ? 'Placed 7 first try, no hints' : S.hint ? 'Placed 7 with help' : 'One right placement after a walk-through', S.nailed)
     }
     await say('Right of 6. Smaller than 8, bigger than 3, bigger than 6.', id, [0.4, 1])
     await sayBack(id)
@@ -460,6 +466,41 @@ function createBoard() {
     beat(6)
     focusInput()
     await say('Last thing. Say the rule back in one line, your own words.', id, [0, 0.25])
+  }
+
+  /**
+   * BRD-15 / STR-01, MVP only: a nudge, then one worked step, then the full walk-through. "Just show me" is always
+   * there. Help lowers how strong the evidence is; it never costs points and is never refused.
+   */
+  const HINTS = ['Start at the top. Is 7 bigger or smaller than 8?', '7 is smaller than 8, so it goes left, to 3. Now: 7 against 3?']
+  function help(level: 1 | 2 | 3) {
+    if (S.stage !== 'ask') return
+    S.hint = Math.max(S.hint, level)
+    face.current?.feel('listening')
+    if (level < 3) {
+      S.interject = HINTS[level - 1]!
+      S.transcript.push(S.interject)
+      setTimeout(() => S.interject === HINTS[level - 1] && (S.interject = ''), 4200)
+      return
+    }
+    const id = ++run
+    S.stage = 'none'
+    S.showSlots = false
+    S.dim = true
+    walkDown(id).catch((e) => {
+      if (e !== stale) throw e
+    })
+  }
+  function showMe() {
+    if (S.stage !== 'ask' && S.stage !== 'ladder') return
+    S.hint = 4
+    S.stage = 'none'
+    S.showSlots = false
+    S.showScaffold = false
+    const id = ++run
+    finish(id).catch((e) => {
+      if (e !== stale) throw e
+    })
   }
 
   /** Jumping to a chapter puts the board where that chapter starts and teaches on from there. Your words and notes stay. */
@@ -592,6 +633,9 @@ function createBoard() {
   }
   function sendFlag() {
     S.flagOpen = false
+    /* BRD-18: recorded, and visible to admins. */
+    record('flags', `Flag: ${S.flagKind || 'Something else'}`, `Board, ${BEATS[S.beatAt] ?? 'lesson'}`)
+    S.flagKind = ''
     face.current?.feel('sheepish')
     S.toast = 'Flagged. This moment goes to review with the board attached.'
     setTimeout(() => (S.toast = ''), 3000)
@@ -690,7 +734,7 @@ function createBoard() {
     S, face, stageEl, guideEl, inputEl, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
-    submit, openTyping, cycleSpeed, sendFlag, onKeyDown, onKeyUp, measure, exitBoard,
+    submit, openTyping, cycleSpeed, sendFlag, help, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder
   }
 }
@@ -698,6 +742,7 @@ function createBoard() {
 export default function LearnBoard() {
   const [b] = useState(createBoard)
   const S = b.S
+  const mvp = useMvp()
   useTrack(S, journey)
   // Run what the script asked to do once the DOM caught up (Vue's nextTick).
   useLayoutEffect(() => b.flush())
@@ -1109,6 +1154,29 @@ export default function LearnBoard() {
               </p>
             )}
 
+            {mvp && (stage === 'ask' || stage === 'ladder') && (
+              <div className="mv-help fade-up" data-req="BRD-15" role="group" aria-label="Help">
+                <span>Stuck?</span>
+                {stage === 'ask' && (
+                  <>
+                    <button className={cx('pill small', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
+                      A nudge
+                    </button>
+                    <button className={cx('pill small', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
+                      One step
+                    </button>
+                    <button className="pill small" disabled={S.hint < 2} onClick={() => b.help(3)}>
+                      Walk me through
+                    </button>
+                  </>
+                )}
+                <button className="pill small" onClick={b.showMe}>
+                  Just show me
+                </button>
+                <small>Help never costs points. It only changes how strongly this counts.</small>
+              </div>
+            )}
+
             {stage === 'sayback' && (
               <button className={cx('pill accent check-my fade-up', { dull: !S.draft.trim() })} onClick={b.submit}>
                 Check my answer
@@ -1117,7 +1185,7 @@ export default function LearnBoard() {
 
             {S.showScaffold && (
               <div className="scaffold fade-up">
-                <p className="notyet">Not yet. Walk it down:</p>
+                <p className="notyet">{S.hint === 3 ? 'Walk it down with me:' : 'Not yet. Walk it down:'}</p>
                 {LADDER.map((r, i) => (
                   <div key={r.against} className={cx('rung', { done: i < S.ladderAt, now: i === S.ladderAt })}>
                     <span>7 vs {r.against}</span>
@@ -1156,6 +1224,14 @@ export default function LearnBoard() {
                   {S.nailed ? (
                     <p>
                       Right on the first try, with no hints. <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
+                    </p>
+                  ) : S.hint === 4 ? (
+                    <p>
+                      You asked me to show you, so this one is <b>weak evidence</b>. Next time you’ll get an unseen tree to place alone, and passing that counts as proven.
+                    </p>
+                  ) : S.hint ? (
+                    <p>
+                      Right, with a hint. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
                     </p>
                   ) : (
                     <p>
@@ -1400,7 +1476,7 @@ export default function LearnBoard() {
               <div className="chips">
                 {['Wrong', 'Confusing', 'Inappropriate', 'Something else'].map((f) => (
                   <label key={f}>
-                    <input type="radio" name="flag" />
+                    <input type="radio" name="flag" onChange={() => (S.flagKind = f)} />
                     <span>{f}</span>
                   </label>
                 ))}

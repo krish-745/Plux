@@ -1,0 +1,88 @@
+/**
+ * HOME-02: up to three change cards. Funda's own changes show Undo, proposals show Approve and Not this.
+ * "Not this" asks for the reason in one tap and offers the best valid alternative (CHG-06).
+ * Paper, like the Plan's change toast: on this app, paper means "Funda changed something".
+ */
+import { useState } from 'react'
+import Icon from '@/base/Icon'
+import { TransitionGroup } from '@/base/Transition'
+import { useTrack } from '@/base/store'
+import { feel } from '@/base/theme'
+import { NOT_THIS, TIER_WORD, approve, decline, keep, log, openChanges, undo, type Change } from './log'
+
+export default function ChangeCards() {
+  useTrack(log)
+  const list = openChanges()
+  return (
+    <section className="mv-changes" aria-label="Changes" data-req="HOME-02">
+      <h2>
+        Changes <small>{list.length ? `${list.length} to look at` : 'All seen'}</small>
+      </h2>
+      {list.length === 0 && <p className="mv-empty">Nothing new. When I move something in your plan, it shows up here first.</p>}
+      <TransitionGroup tag="div" name="forget" className="mv-change-list">
+        {list.map((c) => (
+          <ChangeCard key={c.id} c={c} />
+        ))}
+      </TransitionGroup>
+    </section>
+  )
+}
+
+function ChangeCard({ c }: { c: Change }) {
+  const [asking, setAsking] = useState(false)
+  const proposed = c.state === 'proposed'
+  return (
+    <article className="mv-change" data-tier={c.tier}>
+      <small className="mv-tier">
+        {TIER_WORD[c.tier]} · {proposed ? 'Proposed' : 'Done'}
+      </small>
+      <b>{c.title}</b>
+      <p>{c.why}</p>
+      <small className="mv-src">Based on: {c.source}</small>
+      {asking ? (
+        <div className="mv-why" role="group" aria-label="Why not?">
+          <span>Why not?</span>
+          {NOT_THIS.map((r) => (
+            <button
+              key={r}
+              className="pill small"
+              onClick={(e) => {
+                decline(c.id, r)
+                feel('replan', e.currentTarget)
+              }}
+            >
+              {r}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="mv-acts">
+          {proposed ? (
+            <>
+              <button className="pill small" onClick={(e) => (approve(c.id), feel('right', e.currentTarget))}>
+                <Icon name="check" size={14} /> Approve
+              </button>
+              <button className="pill small mv-quiet" onClick={() => setAsking(true)}>
+                Not this
+              </button>
+            </>
+          ) : (
+            <>
+              <button className="pill small" onClick={(e) => (undo(c.id), feel('replan', e.currentTarget))}>
+                <Icon name="undo" size={14} /> Undo
+              </button>
+              <button className="pill small mv-quiet" onClick={() => keep(c.id)}>
+                Keep it
+              </button>
+            </>
+          )}
+          {c.href && (
+            <a className="mv-see" href={c.href}>
+              See it
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  )
+}
