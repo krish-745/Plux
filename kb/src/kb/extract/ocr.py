@@ -1,6 +1,7 @@
 """OCR router for pages without a text layer. Idempotent, budget-capped, resumable.
 
-Routes (D002): scanned NOTES pages and photos -> Chandra fast (capped); the rest -> local RapidOCR.
+Routes (D002, narrowed by D006): only scanned NOTES (pages or photos) -> Chandra fast (capped);
+everything else, including any exam paper, answer script or image of another type -> local RapidOCR.
 BOOK is never OCR'd. Output: <work>/ocr/<sha256>/<page>.json {text, extractor, cost_cents}.
 """
 import json
@@ -39,7 +40,8 @@ def plan(inv: pd.DataFrame, data_root: Path, work_dir: Path, chandra_cap: int):
         else:
             continue
         jobs = [j for j in jobs if not (work_dir / "ocr" / j[0] / f"{j[2]}.json").exists()]
-        if r.doc_type in CHANDRA_TYPES or r.ext in IMG_EXT:
+        # D006: type alone decides. An image is not a reason to send a file out.
+        if r.doc_type in CHANDRA_TYPES:
             chandra.append((r.doc_type, jobs))
         else:
             local.append((r.doc_type, jobs))
