@@ -1,47 +1,72 @@
-# bloub: notes for Claude
+# Funda frontend: notes for agents
+
+The product's UI prototype. Next.js 16 App Router, React 19, TypeScript strict, pnpm. The decision is D011
+(`ops/decisions/`). The repo-wide rules in the root `CLAUDE.md` apply here too.
 
 ## Commands
 
 ```bash
-pnpm dev       # 5190 (set in vite.config.ts, mirrored in .claude/launch.json)
-pnpm test      # vitest
-pnpm build     # vue-tsc --noEmit && vite build
+pnpm dev        # http://localhost:5190
+pnpm test       # vitest: logic in node, screen renders in happy-dom
+pnpm typecheck  # tsc --noEmit
+pnpm build      # next build, output: standalone
 ```
 
-Vue 3.5 + Vite 8 + TS strict + Tailwind 4 (`@tailwindcss/vite` plugin, no
-`tailwind.config.js`), pnpm.
+No ESLint and no Prettier. Run `pnpm typecheck`, `pnpm test` and `pnpm build` before calling something done.
+Style: 2 spaces, single quotes, no semicolons.
 
-Style: 2 spaces, single quotes, **no semicolons**, comments in French. No ESLint
-and no Prettier: `vue-tsc` is the only gate, so run `pnpm build` before
-concluding.
+## Where things are
 
-## The most important rule
+| Path | What |
+|---|---|
+| `app/` | Routes. `/` is the prototype, `/lab` the avatar lab. Both load a client-only root (`next/dynamic`, `ssr: false`) |
+| `src/base/` | Funda's screens and components. `App.tsx` switches screens on the URL hash (`#landing`, `#welcome`, `#today`, `#map`, `#you`, `#board`) |
+| `src/base/*.css` | All styling: `base.css`, `transitions.css`, `bencho.css`, and `dialkit.css` (vendored, see below) |
+| `src/funda/` | Funda's avatar: `FundaAvatar.tsx` draws the engine on a canvas, `register.ts` swaps in Funda's head and face, `FundaLab.tsx` is the lab |
+| `src/bot/` | The avatar engine from bloub (MIT, `LICENSE`). Framework-free |
+| `src/i18n/`, `src/ui/` | bloub's translation layer, gaze and storage helpers, still used by the engine and the lab |
 
-**The bot's numeric constants are measurements taken off the reference video, not
-settings.** Gaze angles, eye sizes, radii, timings, colours: all of it comes from
-frame-by-frame analysis. Don't round them, don't simplify them, don't replace them
-with values that look tidier: it breaks the resemblance, which is the only
-success criterion here.
+## How the React code is built
 
-The verified traps that must not be "corrected" are listed in
-[docs/measurements.md](docs/measurements.md). Read it before touching a number in
+- **Shared state lives in valtio stores** (`journey.ts`, `theme.ts`, `lesson.ts`, `skyDials.ts`). Mutate them like
+  plain objects. A component that reads one calls `useTrack(store)` (`store.ts`) to re-render on change.
+- **`Transition` and `TransitionGroup` (`Transition.tsx`) apply Vue's class names** (`name-enter-from`,
+  `-enter-active`, `-leave-to`, `-move`) at the same moments, so the CSS in `transitions.css` and `base.css` is
+  written against them. Keep using those names for new motion.
+- **The lesson board (`LearnBoard.tsx`) keeps its script in one store per board**, so the async teaching loop reads
+  pause, speed and side questions live. Change it the same way: write to `S`, never to captured React state.
+- **Canvas, WebGL and timers run outside React renders** (`FundaAvatar`, `Sky`, `ASCIIWake`, `StepPlayer`). Props
+  reach their frame loops through a ref.
+- **`reactStrictMode` is off.** A second development mount would lose the sky's WebGL context.
+
+## No outbound calls (PS section 5)
+
+- Fonts come from `@fontsource` packages and `src/base/fonts/`. Never `next/font/google`.
+- `src/base/dialkit.css` is dialkit's stylesheet with its Google Fonts `@import` removed. Re-copy it the same way
+  after a dialkit upgrade.
+- `NEXT_TELEMETRY_DISABLED=1` is in every script. The Docker image needs it too.
+- The standalone build leaves out `public/` and `.next/static/`: copy them next to `server.js`.
+
+## The bot engine: the most important rule
+
+**The engine's numeric constants are measurements taken off a reference video, not settings.** Gaze angles, eye
+sizes, timings, curves: don't round them or swap in tidier values. The motion is tuned to them. Funda changes only
+the head shape and the resting face, in `src/funda/register.ts`.
+
+The verified traps are in [docs/measurements.md](docs/measurements.md). Read it before touching a number in
 `src/bot/`.
 
-One deliberate exception: **`--ink` (`styles.css`) is the interface colour, chosen,
-not measured**, a night blue. The video's black is the bot's, in `skins.ts`
-(`encre`, `#0a0a0c`). Retouching one doesn't touch the other.
+## Engine invariants worth knowing before editing
 
-## Invariants worth knowing before editing
-
-Details and the reasoning behind each are in [docs/](docs/):
+Details and the reasoning behind each are in [docs/architecture.md](docs/architecture.md).
 
 - **`src/bot/` has no framework and no clock.** `engine.sample(t)` is a pure
-  function of time. That's what makes `frozenAt`, the state board and the
-  DOM-less tests work. No real-time state, no `Date.now()`, no Vue import. And
+  function of time. That's what makes `frozenAt`, the lab's frozen thumbnails
+  and the DOM-less tests work. No real-time state, no `Date.now()`, no React import. And
   **`sample()` must not mutate**: purging a stale previous state during playback
-  makes the engine non-replayable (there's a dedicated test). Shared Vue code goes
-  in `src/ui/`.
-- **The montage holds or cuts, it never scales time** (`cycles.ts`). Hence
+  makes the engine non-replayable (there's a dedicated test). UI code more than one
+  component needs goes in `src/ui/` or `src/base/`.
+- **A cycle holds or cuts, it never scales time** (`cycles.ts`). Hence
   `MIN_BLOCK` (0.6 s) and `StateDef.minDuration`, which is read off the state's
   `pose()` constants. Fill it in for any new narrative state.
 - **All silhouettes share the same angular sampling** (`PROFILE_SAMPLES`), which is
@@ -50,9 +75,8 @@ Details and the reasoning behind each are in [docs/](docs/):
 - **The eyes are holes in a `<mask>`**, not white shapes on top. That's what makes
   them clip against the silhouette on their own.
 - **The render frame lives in `src/bot/repere.ts`**: `RAYON` (100) and `DEMI_VIEWBOX`
-  (158) define what `sample()` returns, so they can't sit in a `<script setup>` where
-  nothing can import them — `export.ts` used to redeclare one by hand. The Vue component
-  is a client of the engine, not its definition.
+  (158) define what `sample()` returns, so they live where anything can import them.
+  `FundaAvatar.tsx` is a client of the engine, not its definition.
 - **Anything sitting "on" the body must follow its real radius**: `radiusAtAngle`
   (defined in `shape.ts`, applied by `engine.ts`) for the eyes and the notification
   pastille. A new element anchored to the outline needs the same treatment.
@@ -94,37 +118,9 @@ Details and the reasoning behind each are in [docs/](docs/):
   resolves `t('states.orbit')`. Their ids are **literal unions** so the compiler
   checks that every entry has a label in all three languages. Adding a shape
   without its label doesn't compile.
-- **One state isn't measured: `swirl`**, the settings view's entry transition. It's
+- **One state isn't measured: `swirl`**, bloub's settings-view entry. It's
   deliberately outside `SEQUENCE` (a test locks that) and carries both `baseBody`
   and `baseFace`.
-- **`mediabunny` is the only dependency besides Vue, and it must stay a DYNAMIC import.**
-  It encodes the cycle's MP4 (`src/ui/video.ts`). Imported statically it adds **43 kB gzip**
-  to the initial bundle, more than the 34 kB that got `vue-i18n` rejected in favour of the
-  in-house layer. Behind `await import(...)` it costs 0.7 kB and only arrives when someone
-  exports a video. Turning it into a top-level import would silently undo that.
-- **Don't declare `role="menu"` without the keyboard contract.** Those roles *promise*
-  arrow-key navigation and focus moved into the menu on open, and they stop exposing the
-  children as ordinary buttons. Three popups declared them and implemented none of it, so
-  the Tab order didn't match what was announced — they are plain button lists now, with
-  `aria-haspopup="true"` and `aria-expanded`. `Settings.vue` shows the other route: a real
-  `radiogroup` with a moving `tabindex`. Pick one, never the label alone.
-- **64rem is the only breakpoint, and it separates two different layouts, not two sizes.**
-  Above it the scene is the three-column grid and the page never scrolls (`#app { overflow:
-  clip }`): things can float in the margins and be anchored to the window. Below it
-  everything stacks and the page scrolls for real, which breaks exactly those three
-  assumptions — so the rail becomes a top bar, the montage bar gets an opaque background
-  (without one, content scrolls visibly through it), and the wordmark returns to the flow.
-  Anything new that is `fixed`, or anchored to the bottom of `#app`, needs its own answer
-  below 64rem. `--timeline` also changes there (236 → 200 px); the fine positioning that
-  reads it lives inside the `>= 64rem` query and never sees the other value.
-- **`prefers-reduced-motion` is followed at runtime, not read once**, and it draws a line:
-  it cancels box transitions and the settings view's `swirl` entry, which are decoration;
-  it does **not** cancel the breathing, gaze drift and blinking, which are what the bot IS.
-- **A UI element that must appear once uses a `transition`, not an `animation`.** An
-  animation replays on every mount: every view change, every reload. A transition
-  doesn't run on an element's first computed style, so it stays quiet there. That's
-  why `.panneau` and `.barre-export` are built that way, and why the latter is
-  mounted-but-hidden during the arrival rather than absent.
 - **`Look` aims in ABSOLUTE terms on both axes, and the engine does the mixing**:
   only it knows the pose at instant t. `mix` and `wander` are distinct, and drift is
   added *after* the mix. **`setLook` refuses a non-finite target**: the engine keeps
@@ -136,53 +132,24 @@ Details and the reasoning behind each are in [docs/](docs/):
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | The engine, morphing, mask eyes, `Look` |
 | [docs/measurements.md](docs/measurements.md) | What was measured, the traps, regenerating `profiles.ts` |
-| [docs/intro.md](docs/intro.md) | The arrival sequence, and why it plays only `idle` |
-| [docs/interface.md](docs/interface.md) | Three-column scene, CSS traps, icons |
-| [docs/export.md](docs/export.md) | The export bar, SVG/PNG/GIF/MP4, why the still export has no GIF |
-| [docs/i18n.md](docs/i18n.md) | The hand-rolled translation layer |
-
-The README is for people arriving at the repository: what the project is, how to
-run it, the component's API. Don't duplicate it here.
+| [docs/i18n.md](docs/i18n.md) | The translation layer |
+| [docs/genui-scenes.md](docs/genui-scenes.md) | How the board's lessons become generated scenes |
 
 ## Tests
 
-`pnpm test` runs in `node` by default. **One file asks for a DOM** and says so on its first
-line (`// @vitest-environment happy-dom`): `ui/capture.test.ts`, which mounts `BloubBot.vue`
-to check the off-screen player — the exported render must be the component's own, not a
-second drawing built beside it. That is also why `vitest.config.ts` carries the Vue plugin.
-Keep the DOM per-file: a global DOM environment would slow the whole suite for one test.
-
-`capture.test.ts` is the one that catches what nothing else can — the export defects are
-invisible short of stepping through an MP4 frame by frame.
+`pnpm test` runs in `node` by default. A file that renders a component asks for a DOM on its first line
+(`// @vitest-environment happy-dom`), as `src/base/screens.test.tsx` does. Keep the DOM per file.
 
 ## Generated files
 
-`src/bot/profiles.ts` is produced by `tools/extract-profiles.py` from the video's
-frames (see [docs/measurements.md](docs/measurements.md)). Don't edit it by hand;
-regenerate it.
+`src/bot/profiles.ts` is produced by `tools/extract-profiles.py` (see [docs/measurements.md](docs/measurements.md)).
+Don't edit it by hand; regenerate it.
 
-`public/favicon.svg` is not an approximation: its circle and **both eye matrices**
-are what `engine.sample(1)` returns for `idle`, byte for byte. `favicon.ico` and
-`apple-touch-icon.png` are rasterised from it.
+`public/favicon.svg` is what `engine.sample(1)` returns for `idle`; `favicon.ico` and `apple-touch-icon.png` are
+rasterised from it.
 
-`docs/demo.gif` and `docs/states.png` are the same idea: rendered by walking
-`engine.sample(t)` and writing the SVG layers in `BloubBot.vue`'s order, then
-`rsvg-convert` + `ffmpeg`. They are **not** browser captures: the browser pane
-suspends `requestAnimationFrame` when hidden, so an animation can't be captured
-there at all. To redo them, drive the engine, don't reach for a screenshot.
+## The browser pane
 
-Same pane, related trap: when it is hidden it also **clamps `setTimeout` to ~1 s**
-and freezes CSS transitions. So no sub-second timing can be measured there: a poll
-written at 40 ms actually fires at 1 s, which reads as a delay the code never had.
-Assert on the *state* instead (a `MutationObserver` still fires; an
-`animation-delay` of `-1.5s` samples an animation mid-way while it is frozen).
-
-## Useful URLs
-
-- `#planche`: the 14 states side by side, frozen. The only safe path: it doesn't
-  depend on any montage.
-- `#arrivee`: replays the arrival. It otherwise only plays on a genuine visit, so
-  without this link you can't see it again in a session.
-- `#etat=<id>&stop`: opens one state, playback paused. It looks the state up in the
-  user's montages, which are all editable: if they've removed it everywhere, the
-  link doesn't apply.
+When the pane is hidden it suspends `requestAnimationFrame`, clamps `setTimeout` to about 1 s and freezes CSS
+transitions. Canvases then stay blank and timings read wrong. Show the pane before judging motion, or assert on
+state instead of timing.

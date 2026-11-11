@@ -1,13 +1,18 @@
-# Architecture
+# Architecture of the bot engine
+
+`src/bot/` is the avatar engine Funda took from bloub (MIT, see `LICENSE`). Funda draws it through
+`src/funda/FundaAvatar.tsx`, after `src/funda/register.ts` swaps in Funda's head and resting face. bloub's
+customiser and montage editor were not ported; the data they used (`skins.ts`, `cycles.ts`) still lives here
+because the engine reads it.
 
 ## The engine has no framework and no clock
 
 `engine.sample(t)` is a pure function of time. That is what makes the `frozenAt`
-prop, the frozen state board and the DOM-less tests possible.
+prop, the lab's frozen thumbnails and the DOM-less tests possible.
 
 So `src/bot/` must not gain internal state that depends on real time, nor
-`Date.now()`, nor a Vue import. Vue code shared between components (composables,
-display settings) goes in `src/ui/` instead.
+`Date.now()`, nor a React import. UI code that more than one component needs goes in
+`src/ui/` or `src/base/` instead.
 
 **A state change landing inside a fade blends from the frozen frame.** The engine keeps
 only one slot of history, so the origin of the new blend used to become the *full* pose of

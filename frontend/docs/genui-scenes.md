@@ -19,7 +19,7 @@ Real Manim is still fine offline, for a few pre-rendered clips of stock ideas th
 | --- | --- |
 | Mobjects | `NODES`, `EDGES`, `SLOTS`, `LADDER`, `edgePath`, `wobble` in `src/base/lesson.ts` |
 | `Write`, `Create`, `Indicate` | `draw()` and the `.ink` stroke animation |
-| Scene timeline | The `say` / `draw` / `beat` / `wait` engine in `LearnBoard.vue` |
+| Scene timeline | The `say` / `draw` / `beat` / `wait` engine in `LearnBoard.tsx` |
 | `wait_until_bookmark` | `say(text, id, [fractions])`, which fires drawing at points in a sentence |
 
 ## The architecture
@@ -38,6 +38,6 @@ Beats sync to word timings from the speech engine, the way manim-voiceover uses 
 
 ## Build order
 
-1. Move the binary search tree lesson out of `LearnBoard.vue` into one scene script, with no visible change.
+1. Move the binary search tree lesson out of `LearnBoard.tsx` into one scene script, with no visible change.
 2. Add a second scene (`Funnel`, for Metrics) from the same engine. That proves it isn't tree-only and gives the founder path a real lesson.
 3. Connect the model behind the validator, with the stock scenes as fallback.
