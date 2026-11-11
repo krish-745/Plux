@@ -29,6 +29,24 @@ shared:
   - scripts/*
 
 paths:
+  # the app skeleton started on wbs/5.1-research: each folder goes to its stream
+  - {glob: "app/planner/*", stream: 5}
+  - {glob: "app/validator/*", stream: 5}
+  - {glob: "app/graph/*", stream: 4}
+  - {glob: "app/llm/*", stream: 6}
+  - {glob: "seed/*", stream: 3}
+  - {glob: "alembic/*", stream: 7}
+  - {glob: "alembic.ini", stream: 7}
+  - {glob: "docker-compose.yml", stream: 7}
+  - {glob: "pyproject.toml", stream: 7}
+  - {glob: "Makefile", stream: 7}
+  - {glob: "Dockerfile", stream: 7}
+  - {glob: ".env.example", stream: 7}
+  - {glob: "tests/test_parse.py", stream: 5}
+  - {glob: "tests/test_tagging.py", stream: 5}
+  - {glob: "tests/test_data_graph.py", stream: 4}
+  - {glob: "tests/*", stream: 7}
+  - {glob: "docs/DECISIONS.md", stream: 5}
   # 2 truth
   - {glob: "evals/*", stream: 2}
   - {glob: "kb/src/kb/eval/*", stream: 2}
