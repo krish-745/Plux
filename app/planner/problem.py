@@ -147,7 +147,8 @@ def describe_rule(spec: RuleSpec) -> str:
         RuleKind.avoid_course: "Do not take {course_code}",
         RuleKind.require_course: "Must take {course_code}",
         RuleKind.max_online_credits: "At most {value} online credits",
-    }[spec.kind].format(**p)
+    }[spec.kind].format(**p).replace(" 1 courses", " 1 course").replace(" 1 credits", " 1 credit").replace(
+        " 1 hours", " 1 hour")
 
 
 def build_problem(session: Session, graph: GraphStore, req: PlanRequest) -> Problem:

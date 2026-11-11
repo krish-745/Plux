@@ -107,7 +107,8 @@ def rule_group(p: Problem, r: Any) -> Group:
             b.model.Add(sum(p.courses[k[0]].credits * b.x[k] for k in online) <= v).OnlyEnforceIf(lit)
     else:  # pragma: no cover - RuleKind is closed
         raise ValueError(s.kind)
-    return Group(f"rule:{r.id}", "rule", r.description, True, data, add)
+    # Only the student's own rules can be relaxed by the student; institute rules need an exception.
+    return Group(f"rule:{r.id}", "rule", r.description, r.scope == "student", data, add)
 
 
 def prereq_groups(p: Problem) -> list[Group]:

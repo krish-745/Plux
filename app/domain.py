@@ -114,7 +114,7 @@ class ConflictItem(BaseModel):
 
 
 class Repair(BaseModel):
-    action: str  # relax | extend_horizon
+    action: str  # relax | request_exception | extend_horizon
     target: str  # group id or "horizon"
     detail: str
     verified: bool  # re-solved and found feasible
@@ -123,8 +123,13 @@ class Repair(BaseModel):
 class Infeasibility(BaseModel):
     student_id: str
     goal_ids: list[str]
-    conflict: list[ConflictItem]
+    status: str  # INFEASIBLE | UNKNOWN (no answer within the deterministic time limit)
+    conflict: list[ConflictItem]  # a minimal set: drop any one and the rest can be satisfied
     repairs: list[Repair]
+    summary: str  # deterministic text built from the structured data
+
+    def canonical(self) -> str:
+        return canonical_json(self.model_dump(mode="json"))
 
 
 class Violation(BaseModel):
