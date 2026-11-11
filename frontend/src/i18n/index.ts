@@ -1,4 +1,4 @@
-import { computed, ref, watchEffect } from 'vue'
+import { proxy, subscribe } from 'valtio/vanilla'
 import { ecris, lis } from '@/ui/stockage'
 import { formePlurielle, interpoler } from './format'
 import { choisirLangue, estLangue, type Langue, tagDe } from './langues'
@@ -25,9 +25,11 @@ type Chemins<T, P extends string = ''> = {
 
 export type Cle = Chemins<typeof fr>
 
-const courante = ref<Langue>(
-  choisirLangue(lis('langue'), navigator.languages ?? [navigator.language])
-)
+const etat = proxy({
+  courante: choisirLangue(lis('langue'), navigator.languages ?? [navigator.language]) as Langue
+})
+/** Store a component tracks (`useTrack(i18n)`) to re-render when the language changes. */
+export const i18n = etat
 
 /**
  * Langue courante, en lecture et en ecriture (`v-model` compris).
@@ -37,38 +39,42 @@ const courante = ref<Langue>(
  * l'anglais pour toujours, alors que la detection doit rester une hypothese
  * qu'on refait a chaque visite tant que l'utilisateur n'a pas tranche.
  */
-export const langue = computed<Langue>({
-  get: () => courante.value,
-  set: (valeur) => {
+export const langue = {
+  get value(): Langue {
+    return etat.courante
+  },
+  set value(valeur: Langue) {
     if (!estLangue(valeur)) return
-    courante.value = valeur
+    etat.courante = valeur
     ecris('langue', valeur)
   }
-})
+}
 
-const dictionnaire = computed(() => dictionnaires[courante.value])
+const dictionnaire = () => dictionnaires[etat.courante]
 
 /** Etiquette BCP 47 de la langue courante, pour `Intl` et l'attribut `lang`. */
-const tag = computed(() => tagDe(courante.value))
+const tag = () => tagDe(etat.courante)
 
 /**
  * L'attribut `lang` du document suit la langue : c'est lui qui fait choisir la
  * bonne voix au lecteur d'ecran et les bonnes regles de cesure. Le titre de
- * l'onglet suit aussi — `index.html` ne peut en porter qu'un, statique.
+ * l'onglet, lui, reste celui de la page Next (`metadata`) : le studio bloub qui
+ * le reecrivait n'est plus la.
  */
-watchEffect(() => {
-  document.documentElement.lang = tag.value
-  document.title = t('app.title')
-})
+const suisLangue = () => {
+  document.documentElement.lang = tag()
+}
+subscribe(etat, suisLangue, true)
+suisLangue()
 
 /** Les formateurs sont chers a construire et relus a chaque image de la piste. */
 const formateurs = new Map<string, Intl.NumberFormat>()
 
 function formateur(cle: string, options: Intl.NumberFormatOptions): Intl.NumberFormat {
-  const memo = `${tag.value}:${cle}`
+  const memo = `${tag()}:${cle}`
   let f = formateurs.get(memo)
   if (!f) {
-    f = new Intl.NumberFormat(tag.value, options)
+    f = new Intl.NumberFormat(tag(), options)
     formateurs.set(memo, f)
   }
   return f
@@ -99,7 +105,7 @@ export function pourcentage(fraction: number): string {
 function brut(cle: Cle): string {
   const noeud = cle
     .split('.')
-    .reduce<unknown>((n, k) => (n as Record<string, unknown>)[k], dictionnaire.value)
+    .reduce<unknown>((n, k) => (n as Record<string, unknown>)[k], dictionnaire())
   return noeud as string
 }
 
@@ -110,7 +116,7 @@ export function t(cle: Cle, valeurs?: Record<string, string | number>): string {
 
 /** Pluriel : `n` est toujours disponible comme `{n}` dans le gabarit. */
 export function pluriel(cle: Cle, n: number, valeurs?: Record<string, string | number>): string {
-  return interpoler(formePlurielle(brut(cle), n, tag.value), { n, ...valeurs })
+  return interpoler(formePlurielle(brut(cle), n, tag()), { n, ...valeurs })
 }
 
 /**

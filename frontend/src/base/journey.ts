@@ -1,4 +1,4 @@
-import { computed, reactive, ref, watch } from 'vue'
+import { proxy, subscribe } from 'valtio/vanilla'
 import type { MoodId } from './moods'
 
 /**
@@ -46,7 +46,7 @@ const ACC = c('MG201', 'Accounting for Managers')
 const NEW = c('MIT 15.390', 'New Enterprises', true)
 const NENT = c('NPTEL', 'Entrepreneurship Essentials', true)
 
-export const PERSONAS = reactive<Record<PersonaId, Persona>>({
+const PERSONAS_SEED: Record<PersonaId, Persona> = {
   sde: {
     id: 'sde',
     goal: 'SDE-ready',
@@ -157,7 +157,7 @@ export const PERSONAS = reactive<Record<PersonaId, Persona>>({
       }
     ]
   }
-})
+}
 
 const read = (): PersonaId => {
   try {
@@ -166,36 +166,46 @@ const read = (): PersonaId => {
     return 'sde'
   }
 }
-export const personaId = ref<PersonaId>(read())
-watch(personaId, (v) => {
+/** Everything a student can change, in one store. Components call `useTrack(journey)`. */
+export const journey = proxy({
+  personas: PERSONAS_SEED,
+  personaId: read() as PersonaId,
+  streak: 6,
+  points: 340,
+  shelves: {} as Record<string, Shelf | undefined>,
+  added: {} as Record<string, boolean>
+})
+export const PERSONAS = journey.personas
+let lastPersona = journey.personaId
+subscribe(journey, () => {
+  if (journey.personaId === lastPersona) return
+  lastPersona = journey.personaId
   try {
-    localStorage.setItem('funda-persona', v)
+    localStorage.setItem('funda-persona', journey.personaId)
   } catch {
     /* private window: it just won't be remembered */
   }
 })
-export const persona = computed(() => PERSONAS[personaId.value])
+export const persona = () => journey.personas[journey.personaId]
 
 /* ── points ─────────────────────────────────────────────
    Earned only when something is tested, spent only on going deeper. They can't buy a proven card and never gate a core skill. */
-export const streak = ref(6)
-export const points = ref(340)
-export const multiplier = computed(() => multiplierAt(streak.value))
+export const multiplier = () => multiplierAt(journey.streak)
 export function multiplierAt(days: number) {
   return days >= 14 ? 1.5 : days >= 7 ? 1.3 : days >= 3 ? 1.2 : 1
 }
-export const nextMultiplier = computed(() => (streak.value >= 14 ? null : streak.value >= 7 ? { days: 14, x: 1.5 } : streak.value >= 3 ? { days: 7, x: 1.3 } : { days: 3, x: 1.2 }))
-export const earns = (s: Skill) => Math.round(10 * WEIGHT[s.weight] * multiplier.value)
-export const maths = (s: Skill) => `${WEIGHT_WORD[s.weight]} ×${WEIGHT[s.weight]} · streak ×${multiplier.value} = ${earns(s)}`
+export const nextMultiplier = () => (journey.streak >= 14 ? null : journey.streak >= 7 ? { days: 14, x: 1.5 } : journey.streak >= 3 ? { days: 7, x: 1.3 } : { days: 3, x: 1.2 })
+export const earns = (s: Skill) => Math.round(10 * WEIGHT[s.weight] * multiplier())
+export const maths = (s: Skill) => `${WEIGHT_WORD[s.weight]} ×${WEIGHT[s.weight]} · streak ×${multiplier()} = ${earns(s)}`
 
-const findSkill = (id: string) => Object.values(PERSONAS).flatMap((p) => p.branches).flatMap((b) => [...b.skills, b.more]).find((s) => s.id === id)
+const findSkill = (id: string) => Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => [...b.skills, b.more]).find((s) => s.id === id)
 const NEXT: Record<Proof, Proof> = { new: 'practising', claimed: 'practising', practising: 'proven', fading: 'proven', proven: 'proven' }
 /** A check passed: this is the only way points come in, and the only thing that moves a card forward. Returns what it paid. */
 export function award(id: string, ev: string, moves = true) {
   const s = findSkill(id)
   if (!s) return 0
   const got = earns(s)
-  points.value += got
+  journey.points += got
   if (moves) s.proof = NEXT[s.proof]
   s.ev = ev
   return got
@@ -210,20 +220,20 @@ export function setProof(id: string, proof: Proof, ev: string) {
 
 /* ── the branches you've changed ──────────────────────── */
 export type Shelf = 'archived' | 'pruned'
-const shelves = reactive<Record<string, Shelf | undefined>>({})
-const added = reactive<Record<string, boolean>>({})
+const shelves = journey.shelves
+const added = journey.added
 
 export const shelfOf = (b: Branch) => shelves[b.id]
 export const skillsOf = (b: Branch) => (added[b.more.id] ? [...b.skills, b.more] : b.skills)
 export const canExtend = (b: Branch) => !added[b.more.id]
-export const activeBranches = computed(() => persona.value.branches.filter((b) => !shelves[b.id]))
-export const shelved = computed(() => persona.value.branches.filter((b) => shelves[b.id]))
-export const activeSkills = computed(() => activeBranches.value.flatMap(skillsOf))
+export const activeBranches = () => persona().branches.filter((b) => !shelves[b.id])
+export const shelved = () => persona().branches.filter((b) => shelves[b.id])
+export const activeSkills = () => activeBranches().flatMap(skillsOf)
 
 function readinessWith(off: string | null, on: string | null = null) {
   let got = 0
   let all = 0
-  for (const b of persona.value.branches) {
+  for (const b of persona().branches) {
     const away = b.id === on ? false : b.id === off || !!shelves[b.id]
     for (const s of b.skills) {
       if (s.weight === 'stretch') continue
@@ -233,19 +243,19 @@ function readinessWith(off: string | null, on: string | null = null) {
   }
   return all ? Math.round((got / all) * 100) : 0
 }
-export const readiness = computed(() => readinessWith(null))
-export const toGo = computed(() => persona.value.branches.flatMap((b) => b.skills).filter((s) => s.weight !== 'stretch' && s.proof !== 'proven').length)
-export const proven = computed(() => activeSkills.value.filter((s) => s.proof === 'proven').length)
+export const readiness = () => readinessWith(null)
+export const toGo = () => persona().branches.flatMap((b) => b.skills).filter((s) => s.weight !== 'stretch' && s.proof !== 'proven').length
+export const proven = () => activeSkills().filter((s) => s.proof === 'proven').length
 
 export interface Impact { title: string; line: string; ok: boolean; cta: string }
 export function impactOf(b: Branch, action: Shelf | 'restore'): Impact {
-  const now = readiness.value
-  if (action === 'restore') return { title: `Bring back ${b.t}?`, line: `${persona.value.goal} goes from ${now}% to ${readinessWith(null, b.id)}%. Your evidence was kept.`, ok: true, cta: 'Bring it back' }
+  const now = readiness()
+  if (action === 'restore') return { title: `Bring back ${b.t}?`, line: `${persona().goal} goes from ${now}% to ${readinessWith(null, b.id)}%. Your evidence was kept.`, ok: true, cta: 'Bring it back' }
   const after = readinessWith(b.id)
-  const blocker = activeBranches.value.find((x) => x.needs?.includes(b.id))
+  const blocker = activeBranches().find((x) => x.needs?.includes(b.id))
   if (action === 'pruned' && blocker) return { title: `I can’t cut ${b.t}`, line: `${blocker.t} is built on it. You can archive it for now, or cut ${blocker.t} first.`, ok: false, cta: 'Archive instead' }
-  if (action === 'archived') return { title: `Archive ${b.t}?`, line: `${persona.value.goal} pauses at ${after}% and these cards stop fading. You can bring it back any time.`, ok: true, cta: 'Archive' }
-  return { title: `Cut ${b.t} from the plan?`, line: `${persona.value.goal} would stop at ${after}%${b.credits ? `, and ${b.credits} credits free up` : ''}. Your cards stay in your collection.`, ok: true, cta: 'Cut it' }
+  if (action === 'archived') return { title: `Archive ${b.t}?`, line: `${persona().goal} pauses at ${after}% and these cards stop fading. You can bring it back any time.`, ok: true, cta: 'Archive' }
+  return { title: `Cut ${b.t} from the plan?`, line: `${persona().goal} would stop at ${after}%${b.credits ? `, and ${b.credits} credits free up` : ''}. Your cards stay in your collection.`, ok: true, cta: 'Cut it' }
 }
 export function shelve(b: Branch, to: Shelf) {
   shelves[b.id] = to
@@ -256,10 +266,10 @@ export function restore(b: Branch) {
 /** Buys a deeper card onto a branch. It says no when you're short, and nothing else costs points. */
 export function extend(b: Branch) {
   const price = b.more.price ?? 0
-  if (added[b.more.id] || points.value < price) return false
-  points.value -= price
+  if (added[b.more.id] || journey.points < price) return false
+  journey.points -= price
   added[b.more.id] = true
   return true
 }
 /** The next deeper chapter on offer: the first branch that can still grow. */
-export const nextUnlock = computed(() => activeBranches.value.filter(canExtend).map((b) => b.more)[0] ?? null)
+export const nextUnlock = () => activeBranches().filter(canExtend).map((b) => b.more)[0] ?? null

@@ -1,10 +1,10 @@
 /** DialKit: one panel tunes every screen, because everything reads these CSS variables. Dev tool only. */
-import { useDialKit } from 'dialkit/vue'
-import { watchEffect } from 'vue'
-import { lineWobble } from './lesson'
+import { useDialKit } from 'dialkit'
+import { useEffect } from 'react'
+import { lesson } from './lesson'
 import { BUTTON_STYLES, PALETTES } from './palettes'
-import { skyDials } from './sky'
-import { buttonStyle, paletteId } from './theme'
+import { skyDials } from './skyDials'
+import { theme } from './theme'
 
 export const BOARD_FONTS: Record<string, string> = {
   /* The look of a Manim scene: TeX-like serif on clean strokes. System faces only, nothing fetched. */
@@ -94,11 +94,11 @@ export function useDials() {
     }
   })
 
-  watchEffect(() => {
+  useEffect(() => {
     const s = document.documentElement.style
-    const d = v.value
-    paletteId.value = d.Theme.Palette as string
-    buttonStyle.value = d.Theme['Button style'] as string
+    const d = v
+    theme.paletteId = d.Theme.Palette as string
+    theme.buttonStyle = d.Theme['Button style'] as string
     const k = d.Sky
     Object.assign(skyDials, { scale: k.Scale, warp: k.Warp, wind: k.Wind, speed: k.Speed, direction: k.Direction, noise: k.Noise, crest: k.Crest, custom: k['Use my colours'], colors: [k.Deep, k.Mid, k.Bright, k.Cloud] })
     s.setProperty('--sky-soften', `${k.Soften}px`)
@@ -136,6 +136,6 @@ export function useDials() {
     s.setProperty('--board-scale', String(d.Board['Text size']))
     s.setProperty('--board-word', `${d.Board['Word gap']}em`)
     s.setProperty('--board-letter', `${d.Board['Letter gap']}em`)
-    lineWobble.value = d.Board['Line wobble'] as number
-  })
+    lesson.lineWobble = d.Board['Line wobble'] as number
+  }, [v])
 }

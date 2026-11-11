@@ -10,3 +10,10 @@ CLAUDE.local.md
 # carnet de travail interne, en francais et decrivant des bugs non corriges :
 # il vit sur le disque, rien n'en sort
 tasks/
+
+# Next.js
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*

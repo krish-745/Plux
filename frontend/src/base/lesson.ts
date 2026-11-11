@@ -1,7 +1,7 @@
-import { ref } from 'vue'
+import { proxy } from 'valtio/vanilla'
 
 /** How uneven the drawn lines are. DialKit tunes this live. */
-export const lineWobble = ref(1)
+export const lesson = proxy({ lineWobble: 1 })
 
 /** The lesson's chapters. The plan decides these; here they are written out for the sample lesson. */
 export const CHAPTERS: { t: string; d: string; mins: number }[] = [
@@ -124,7 +124,7 @@ export function edgePath(from: string, to: string, slot?: { x: number; y: number
   const sy = a.y + uy * R
   const ex = b.x - ux * R
   const ey = b.y - uy * R
-  const bow = Math.sin(a.x + b.y) * 5 * lineWobble.value
+  const bow = Math.sin(a.x + b.y) * 5 * lesson.lineWobble
   return `M${sx} ${sy}Q${(sx + ex) / 2 - uy * bow} ${(sy + ey) / 2 + ux * bow} ${ex} ${ey}`
 }
 
@@ -133,7 +133,7 @@ export function wobble(cx: number, cy: number, r: number, seed: number) {
   const n = 12
   const pts = Array.from({ length: n }, (_, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2
-    const rr = r + Math.sin(seed * 1.7 + i * 2.3) * 1.5 * lineWobble.value
+    const rr = r + Math.sin(seed * 1.7 + i * 2.3) * 1.5 * lesson.lineWobble
     return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr] as const
   })
   const mid = (p: readonly [number, number], q: readonly [number, number]) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]

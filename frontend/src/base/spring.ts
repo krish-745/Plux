@@ -1,5 +1,5 @@
-/** Shared by CardStack and TiltCard. From Bencho (MIT, bencho.dev/licence), moved from React hooks to a Vue composable. */
-import { onBeforeUnmount, ref, watch } from 'vue'
+/** Shared by CardStack and TiltCard. From Bencho (MIT, bencho.dev/licence), moved from React hooks to a Vue composable, and back to a hook for Next.js. */
+import { useEffect, useRef, useState } from 'react'
 
 /* ── inlined from lab/spring ──────────────────────── */
 /* ── one spring, for everything that settles ───────────────
@@ -70,40 +70,44 @@ const springOf = (tune: number) => ({
 /* Units matter. The snap threshold is absolute, so a caller
    works in pixels or in 0..100 — a spring driven over 0..1
    would be "settled" before it had visibly moved. */
-export function useSpring(target: () => number, tune: () => number, instant = false) {
-  const at = ref(target());
-  let cur = target();
-  let vel = 0;
-  let raf = 0;
-  watch([target, tune], ([t, knob]) => {
-    cancelAnimationFrame(raf);
-    if (instant) {
-      cur = t;
-      vel = 0;
-      at.value = t;
+export function useSpring(target: number, tune: number, instant = false) {
+  const [at, setAt] = useState(target);
+  const st = useRef({ cur: target, vel: 0, raf: 0, first: true });
+  useEffect(() => {
+    const m = st.current;
+    if (m.first) {
+      m.first = false;
       return;
     }
-    const { k, d } = springOf(knob);
+    cancelAnimationFrame(m.raf);
+    if (instant) {
+      m.cur = target;
+      m.vel = 0;
+      setAt(target);
+      return;
+    }
+    const t = target;
+    const { k, d } = springOf(tune);
     let prev = 0;
     const tick = (now: number) => {
       const dt = prev ? clamp((now - prev) / 16.67, 0, 2.5) : 1;
       prev = now;
-      vel += (t - cur) * k * dt;
-      vel *= Math.pow(d, dt);
-      cur += vel * dt;
-      if (Math.abs(t - cur) < 0.02 && Math.abs(vel) < 0.02) {
-        cur = t;
-        vel = 0;
-        at.value = t;
-        raf = 0;
+      m.vel += (t - m.cur) * k * dt;
+      m.vel *= Math.pow(d, dt);
+      m.cur += m.vel * dt;
+      if (Math.abs(t - m.cur) < 0.02 && Math.abs(m.vel) < 0.02) {
+        m.cur = t;
+        m.vel = 0;
+        setAt(t);
+        m.raf = 0;
         return;
       }
-      at.value = cur;
-      raf = requestAnimationFrame(tick);
+      setAt(m.cur);
+      m.raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-  });
-  onBeforeUnmount(() => cancelAnimationFrame(raf));
+    m.raf = requestAnimationFrame(tick);
+  }, [target, tune, instant]);
+  useEffect(() => () => cancelAnimationFrame(st.current.raf), []);
   return at;
 }
 

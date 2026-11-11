@@ -1,0 +1,141 @@
+/** You: your own professor, and everything it knows about you. */
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import Guide, { type GuideHandle } from './Guide'
+import Icon from './Icon'
+import TiltCard from './TiltCard'
+import { TransitionGroup } from './Transition'
+import { cx } from './cx'
+import { PROOF_WORD, activeSkills, journey, persona } from './journey'
+import { reveal } from './reveal'
+import { useTrack } from './store'
+import { COLOURS, setAccent, theme } from './theme'
+
+type Know = { k: string; v: string; i: string; c: string }
+const knowsFor = (): Know[] => {
+  const sde = journey.personaId === 'sde'
+  return [
+    { k: 'Goal', v: persona().aim, i: 'flag', c: 'blue' },
+    { k: 'Why', v: sde ? '“I want to build the thing, not support it.”' : '“I want to find out if people actually want this.”', i: 'spark', c: 'lav' },
+    { k: 'Best time', v: 'After class, around 20 minutes', i: 'clock', c: 'pis' },
+    { k: 'Watch out for', v: sde ? 'Turns left too early in tree problems' : 'Asks questions that lead the witness', i: 'map', c: 'mar' }
+  ]
+}
+const BAR = { proven: 0.92, fading: 0.55, practising: 0.42, claimed: 0.12, new: 0 }
+
+export default function YouScreen() {
+  useTrack(journey, theme)
+  const [knows, setKnows] = useState(knowsFor)
+  const key = `${journey.personaId}|${persona().aim}`
+  const seen = useRef(key)
+  useEffect(() => {
+    if (seen.current === key) return
+    seen.current = key
+    setKnows(knowsFor())
+  }, [key])
+  const proof = activeSkills()
+    .filter((s) => s.proof !== 'new')
+    .slice(0, 5)
+    .map((s) => ({ t: s.t, s: PROOF_WORD[s.proof], v: BAR[s.proof] }))
+  const guide = useRef<GuideHandle>(null)
+  const [editing, setEditing] = useState('')
+  const [draft, setDraft] = useState('')
+
+  function edit(k: string, v: string) {
+    setEditing(k)
+    setDraft(v)
+    guide.current?.settle('listening')
+  }
+  function save(i: number) {
+    if (draft.trim()) setKnows((list) => list.map((n, j) => (j === i ? { ...n, v: draft.trim() } : n)))
+    setEditing('')
+    guide.current?.settle(null)
+    guide.current?.feel('saved')
+  }
+  function forget(i: number) {
+    setKnows((list) => list.filter((_, j) => j !== i))
+    guide.current?.feel('forgot')
+  }
+  function colour(id: string) {
+    setAccent(id)
+    guide.current?.react('cheer')
+  }
+
+  return (
+    <main className="scene you">
+      <aside className="you-left">
+        <TiltCard width={320} height={400} corner={28}>
+          <div className="me">
+            <h4>
+              Riya’s
+              <br />
+              Funda
+            </h4>
+            <small>{persona().aim}</small>
+            <div className="me-disc">
+              <Guide ref={guide} size={168} tone="Moon" />
+            </div>
+          </div>
+        </TiltCard>
+        <div className="swatches" role="radiogroup" aria-label="Your colour">
+          {COLOURS().map((c) => (
+            <button key={c.id} className={cx('swatch', { on: theme.accentId === c.id })} role="radio" aria-checked={theme.accentId === c.id} aria-label={c.label} style={{ background: c.dot }} onClick={() => colour(c.id)} />
+          ))}
+        </div>
+      </aside>
+
+      <section className="you-right">
+        <div ref={reveal} className="t-stagger">
+          <h1 className="t-stagger-line t-stagger-line--1">What I know about you</h1>
+          <p className="lead t-stagger-line t-stagger-line--2">Everything here shapes your plan. Change or remove anything.</p>
+        </div>
+        <TransitionGroup tag="ul" name="forget" className="knows">
+          {knows.map((n, i) => (
+            <li key={n.k} className={n.c}>
+              <span className="know-i">
+                <Icon name={n.i} size={18} />
+              </span>
+              <small>{n.k}</small>
+              {editing === n.k ? (
+                <form
+                  className="know-edit"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    save(i)
+                  }}
+                >
+                  <input value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={n.k} autoFocus />
+                  <button className="pill small paper">Save</button>
+                </form>
+              ) : (
+                <>
+                  <b>{n.v}</b>
+                  <span className="know-acts">
+                    <button className="pill small ghosted" onClick={() => edit(n.k, n.v)}>
+                      <Icon name="pen" size={13} /> Edit
+                    </button>
+                    <button className="pill small ghosted" onPointerEnter={() => guide.current?.feel('forgetting')} onClick={() => forget(i)}>
+                      Forget
+                    </button>
+                  </span>
+                </>
+              )}
+            </li>
+          ))}
+        </TransitionGroup>
+
+        <h3>Proof so far</h3>
+        <div className="proof">
+          {proof.map((p, i) => (
+            <div key={p.t} className="proof-item">
+              <b>{p.t}</b>
+              <i>
+                <u style={{ '--v': p.v, '--d': `${500 + i * 90}ms` } as CSSProperties} />
+              </i>
+              <small>{p.s}</small>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
+  )
+}
