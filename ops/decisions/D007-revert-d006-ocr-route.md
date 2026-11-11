@@ -17,3 +17,10 @@ reverts: D006 (commit ca890e3, 2026-11-11)
 **Accepted risk:** scanned exam papers, answer scripts and photos can show a student's handwritten name, and all of them now leave the machine for Datalab. `docs/anonymity.md` covers what we ship, not build-time services, so no submission rule is broken, but it is a privacy cost D006 was there to avoid.
 
 **Check:** `kb/tests/test_ocr_route.py` pins the D002 routing, the department filter and the cap.
+
+## Update 2026-11-12 (later): every page, figure descriptions, readable .md
+
+- **Scope:** every page of the CS/ME/HS PDFs, not just scanned ones, plus photos and slide decks: 15,483 pages in 1,665 requests, about $20.60 at `fast`. Text-layer pages are included so their diagrams get described.
+- **How:** each PDF is sent in chunks of up to 25 pages with `paginate=True` and fenced synthetic image captions, then split back into pages. This took 29 pages in 6 s, against 22 pages a minute for per-page PNGs.
+- **Mode:** a spike on 3 diagram pages compared four settings. `fast` with images on describes figures at the same 0.133¢ a page; `balanced` (0.40¢) also describes vector diagrams on slides, but its scanned-drawing captions were worse; `chart_understanding` added cost and changed nothing.
+- **Output:** one `.md` per document under `~/funda-kb-work/md/`, mirroring the source tree, with `<!-- page N -->` markers and `> **Figure:**` blocks. The first per-page run (550 pages, no captions) is kept in `ocr_v1_nocaptions/`.

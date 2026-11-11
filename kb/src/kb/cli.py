@@ -12,9 +12,11 @@ def main(argv=None) -> int:
     ex = sub.add_parser("extract-text", help="extract born-digital page text (no OCR, no network)")
     ex.add_argument("--workers", type=int, default=8)
     oc = sub.add_parser("ocr", help="OCR pages without a text layer (chandra: capped; local: free)")
-    oc.add_argument("engine", choices=["plan", "chandra", "local"])
+    oc.add_argument("engine", choices=["plan", "chandra", "local", "export-md"])
     oc.add_argument("--workers", type=int, default=10)
     oc.add_argument("--limit", type=int, default=0)
+    oc.add_argument("--concurrency", type=int, default=8)
+    oc.add_argument("--txt", action="store_true", help="export-md: also write .txt files")
     oc.add_argument("--depts", type=str, default=None, help="e.g. CS,ME,HS (default KB_OCR_DEPTS; ALL = every dept)")
     ld = sub.add_parser("load", help="migrate and load documents, pages and the catalogue into Postgres")
     ld.add_argument("--courses-json", type=str, default="")
@@ -42,6 +44,37 @@ def main(argv=None) -> int:
         inv = pd.read_csv(s.kb_work_dir / "manifests" / "inventory.csv")
         raw = s.kb_ocr_depts if args.depts is None else args.depts
         depts = None if raw.strip().upper() in ("", "ALL") else {d.strip().upper() for d in raw.split(",") if d.strip()}
+        out_dir = s.kb_ocr_out_dir or (s.kb_work_dir / "md")
+        if args.engine == "export-md":
+            from .extract import docs
+            n = docs.export_md(inv, s.kb_work_dir, out_dir, depts)
+            if args.txt:
+                docs.export_md(inv, s.kb_work_dir, out_dir, depts, txt=True)
+            print(f"wrote {n} documents to {out_dir}")
+            return 0
+        if s.kb_ocr_route == "all":
+            from .extract import docs
+            rep = {}
+            jobs, total = docs.plan_docs(inv, s.kb_data_root, s.kb_work_dir, depts, s.kb_ocr_chunk, rep)
+            if args.limit:
+                jobs = jobs[:args.limit]
+                total = sum((j[2][1] - j[2][0] + 1) if j[2] else 1 for j in jobs)
+            print({"route": "all (whole documents)", "mode": s.kb_ocr_mode, "depts": sorted(depts) if depts else "all",
+                   "pending_pages": rep["pages"], "pdfs_without_meta": rep["pdf_without_meta"],
+                   "requests": len(jobs), "pages": total,
+                   "cost_usd_est": round(total * (0.00133 if s.kb_ocr_mode == "fast" else 0.004), 2)}, flush=True)
+            if args.engine == "chandra":
+                from .extract.keys import KeyRing
+                if s.kb_datalab_key_file is None:
+                    print("Set KB_DATALAB_KEY_FILE in kb/.env (a file holding DATALABS_SECRET_KEY=...)", file=sys.stderr)
+                    return 2
+                ring = KeyRing(s.kb_datalab_key_file, s.kb_work_dir / "ocr" / "_spent_keys")
+                proc = docs.make_process(docs.datalab_convert(s.kb_ocr_mode, s.kb_ocr_extras), s.kb_ocr_mode)
+                print(ocr.run_chandra(jobs, s.kb_work_dir, ring, concurrency=args.concurrency, process=proc,
+                                      is_done=docs.job_done, total_pages=total), flush=True)
+                n = docs.export_md(inv, s.kb_work_dir, out_dir, depts)
+                print(f"[ocr] wrote {n} readable documents to {out_dir}", flush=True)
+            return 0
         rep = {}
         c, l = ocr.plan(inv, s.kb_data_root, s.kb_work_dir, s.kb_chandra_max_pages, depts, rep,
                         s.kb_ocr_route)
@@ -57,7 +90,7 @@ def main(argv=None) -> int:
                 print("Set KB_DATALAB_KEY_FILE in kb/.env (a file holding DATALABS_SECRET_KEY=...)", file=sys.stderr)
                 return 2
             ring = KeyRing(key_file, s.kb_work_dir / "ocr" / "_spent_keys")
-            print(ocr.run_chandra(c, s.kb_work_dir, ring))
+            print(ocr.run_chandra(c, s.kb_work_dir, ring, concurrency=args.concurrency))
         elif args.engine == "local":
             print(ocr.run_local(l, s.kb_work_dir, args.workers))
     if args.cmd == "load":

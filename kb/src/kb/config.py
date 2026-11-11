@@ -12,6 +12,10 @@ class Settings(BaseSettings):
     chandra_api_key: str = ""  # legacy; prefer KB_DATALAB_KEY_FILE so the key can be swapped mid-run
     kb_datalab_key_file: Path | None = None
     kb_ocr_route: str = "d002"  # "all" = every scanned page to Datalab (D007)
+    kb_ocr_mode: str = "fast"  # Datalab mode for route=all (spike 2026-11-12: fast describes figures at 0.133c/page)
+    kb_ocr_extras: str = ""
+    kb_ocr_chunk: int = 25  # pages per request for route=all
+    kb_ocr_out_dir: Path | None = None  # readable .md export; default <work>/md
     kb_ocr_depts: str = ""  # e.g. "CS,ME,HS"; empty = all departments
     kb_llm_daily_cap: int = 1000
     kb_llm_rpm: int = 10
