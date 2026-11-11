@@ -8,7 +8,7 @@ plan holds. If they disagree, the plan is refused.
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
@@ -51,6 +51,7 @@ class Facts:
     passed: set[str]
     mastered: set[str]
     rules: list[tuple[str, str, dict, str]]  # (id, kind, params, description)
+    milestones: list[Milestone] = field(default_factory=list)  # every goal's; filtered per request
 
     def tested_out(self, code: str) -> bool:
         s = self.skills.get(code, set())
@@ -92,12 +93,17 @@ def load_facts(session: Session, student_id: str) -> Facts:
         passed=passed,
         mastered=mastered,
         rules=rules,
+        milestones=list(session.scalars(select(Milestone).order_by(Milestone.id))),
     )
 
 
 def validate_plan(session: Session, req: PlanRequest, plan: PlanContent) -> list[Violation]:
-    f = load_facts(session, req.student_id)
-    f.passed |= set(req.assume_passed)
+    return validate(load_facts(session, req.student_id), req, plan)
+
+
+def validate(facts: Facts, req: PlanRequest, plan: PlanContent) -> list[Violation]:
+    """Pure: every hard constraint, from facts already loaded. Same facts, request and plan, same list."""
+    f = replace(facts, passed=facts.passed | set(req.assume_passed))
     rules = f.rules + [(f"request:{i}", r.kind.value, r.params(), r.kind.value) for i, r in enumerate(req.rules)]
     v: list[Violation] = []
     v += _check_header(f, req, plan)
@@ -106,7 +112,7 @@ def validate_plan(session: Session, req: PlanRequest, plan: PlanContent) -> list
     v += _check_terms(f, plan)
     v += _check_rules(f, plan, rules)
     v += _check_core(f, req, plan)
-    v += _check_milestones(session, f, req, plan)
+    v += _check_milestones(f, req, plan)
     v += _check_keep(req, plan)
     return sorted(v, key=lambda x: (x.kind, x.term or 0, x.course_code or "", x.detail))
 
@@ -282,10 +288,10 @@ def _eligible(f: Facts, code: str, t: int) -> bool:
             and (not c.programme or c.programme == f.student.programme))
 
 
-def _check_milestones(session: Session, f: Facts, req: PlanRequest, plan: PlanContent) -> list[Violation]:
+def _check_milestones(f: Facts, req: PlanRequest, plan: PlanContent) -> list[Violation]:
     w = _window(f, req)
     v = []
-    for m in session.scalars(select(Milestone).where(Milestone.goal_id.in_(req.goal_ids)).order_by(Milestone.id)):
+    for m in (m for m in f.milestones if m.goal_id in req.goal_ids):
         if m.skill_id in f.mastered:
             continue
         deadline = w.start + m.within_terms - 1
