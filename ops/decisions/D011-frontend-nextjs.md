@@ -14,7 +14,7 @@ evidence: branch wbs/1.1-ui-prototype (commit 334291d); docs/PS.md section 5
 **Why.** The product lead chose Next.js for the product's frontend.
 
 **What it holds us to.**
-- `output: "standalone"` in `next.config.ts`, so stream 7 can copy `.next/standalone` into the image under the 5 GB cap.
+- `output: "standalone"` in `next.config.ts`, so stream 7 can copy `.next/standalone` into the image under the 5 GB cap (about 40 MB today). The standalone folder leaves out `public/` and `.next/static/`: copy them in beside `server.js`, or the page loads without styles, fonts or icons.
 - No outbound calls (PS section 5). Fonts are bundled from `@fontsource`, never `next/font/google`. `NEXT_TELEMETRY_DISABLED=1` is set in every script, and the image should set it too. No CDN assets.
 - The bot engine (`frontend/src/bot`) is bloub's and stays under its MIT licence (`frontend/LICENSE`).
 
