@@ -119,7 +119,7 @@ The PS requires an admin page and a database viewer. Why: why.md, §7.6.
 - **ADM-01** **Catalogue.** View and edit courses, rules, cards, questions, resources, places.
 - **ADM-02** **Impact preview.** Before saving an edit: "this affects 12 plans". After saving, every affected plan is re-checked and those students get a change card.
 - **ADM-03** **Students.** View and edit any profile, scores and evidence; see the plan history with reasons.
-- **ADM-04** **Time machine.** Move a student forward in time and inject events: a weak or strong quiz, entered grades, a goal change, fewer hours, a moved course. Why: why.md, §7.6.
+- **ADM-04** **Time machine.** Move a student forward in time and inject events: a weak or strong check, entered grades, a goal change, fewer hours, a moved course. Why: why.md, §7.6.
 - **ADM-05** **Reset.** Return everything to the seed state.
 
 **ADM-06** Admin can be plain. It must be correct.
