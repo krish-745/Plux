@@ -9,8 +9,8 @@ Coordination is at most a tenth of a session. Be brief, batch questions, then ge
 
 ## Start
 
-1. **Who is here?** `git config user.email` against `team.yaml`. Onboarded: go on. Not onboarded: run `references/onboarding.md` instead. Never guess who someone is.
-2. **Pull state:** `git pull`, `ops/status.md`, their open tasks, handoffs since their last one, `entire dispatch --since <last handoff>`, their stream's trail (`entire trail show <n>`, numbers in `ops/status.md`), `scripts/overlap-check.sh`, and one `entire brain brief "<what they're about to do>" --json`. Report any FAIL from the overlap check first. If Entire isn't set up here, say so in one line.
+1. **Who is here?** `git config funda.handle` (local to this laptop, never committed). Everyone commits as the shared identity, so the email can't tell people apart. Blank: list the handles in `team.yaml`, ask which is theirs, then `git config funda.handle <handle>`. Never guess. Onboarded: go on. Not onboarded: run `references/onboarding.md` instead.
+2. **Pull state:** `git fetch origin`. `ops/` lives on main, so tasks and decisions are only current there. On `main`: `git pull`. On a `wbs/` branch with a clean tree: `git merge origin/main` (brings the tasks in and keeps the branch up to date for the merge gate). On an old pre-D007 branch: move them to their `wbs/` branch (`ops/handoffs/2026-11-11-product-lead-branch-reorg.md`). Then read `ops/status.md`, their open tasks, handoffs since their last one, `entire dispatch --since <last handoff>`, their stream's trail (`entire trail show <n>`, numbers in `ops/status.md`), `scripts/overlap-check.sh`, and one `entire brain brief "<what they're about to do>" --json`. Report any FAIL from the overlap check first. If Entire isn't set up here, say so in one line.
 3. **Reply in under 10 lines,** dropping anything with nothing new: the stand-in report if an agent worked their stream (`references/stand-in-shift.md`), their tasks by priority, up to 3 findings from streams that feed theirs, anything waiting on them, the coaching mode if it isn't steady (`references/coaching.md`). Then propose the next piece of real work and start it.
 
 ## Notes and dumps
@@ -44,7 +44,7 @@ The map is in `ops/status.md` (D007): seven streams, one owner each, paths in `o
 2. **Brain:** remember the session's decisions.
 3. **One compound question:** "What went wrong or slow that a check would have caught?" Propose the check first (a test, a lint rule, a hook). Propose a line in a skill or CLAUDE.md only when no check can do it.
 4. Update the coaching state (`references/coaching.md`). Offer a stand-in shift if well-scoped work is left.
-5. Commit with `ops: handoff (<handle>)` and push.
+5. Commit with `ops: handoff (<handle>)` and push **to main**. On a `wbs/` branch: commit the code there first, then `git switch main && git pull`, commit the ops files, push, and `git switch -` back.
 
 If they're in a hurry, write the handoff and skip the rest.
 

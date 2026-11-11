@@ -18,7 +18,7 @@ The PS beats everything else, and a dated decision beats an older doc line until
 
 ## How to work
 
-- **Start** with `git pull` and the `team-ops` standup (under 10 lines). The first block of every session is real work; coordination stays at the edges.
+- **Start** with the `team-ops` standup (it fetches main, where `ops/` lives, and knows who you are from `git config funda.handle`) (under 10 lines). The first block of every session is real work; coordination stays at the edges.
 - **Send reading to Haiku.** Web research, paper and page extraction, and broad searches of the codebase or docs go to subagents with `model: haiku` (Explore for the repo, general-purpose for the web). Run several at once, and have each return its conclusions with sources, not raw dumps. Judgement, writing and edits stay in the main session. Interview recordings and transcripts never go to any agent in a repo session.
 - **Recall, then read.** Ask the brain first (`entire brain recall "<question>" --json`, free and local), then open only the file you need. `scripts/context-budget.sh` keeps every doc loadable.
 - **Stay in your stream** (D007). Each path has one owning stream (`ops/streams.yaml`). Work on a `wbs/<stream>.<package>-<slug>` branch, link it to your stream's trail (`entire trail link`), and run `scripts/overlap-check.sh` before opening one. To change another stream's paths, file a task to its owner.
