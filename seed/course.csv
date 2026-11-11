@@ -13,6 +13,7 @@ CS302,Web Development,3,5,project,2,institute,CSE,false,,,Frontend HTTP and API 
 CS303,Machine Learning,4,6,lecture,4,institute,CSE,false,7.0,,Supervised learning and model evaluation
 CS304,Distributed Systems,3,5,lecture,5,institute,CSE,false,,3,Consensus replication and scale
 CS305,Cloud Computing,3,5,lab,3,institute,CSE,false,,,Containers deployment and scaling
+CS306,Competitive Programming,3,5,lab,3,institute,CSE,false,,,Timed algorithmic problem solving on graphs and dynamic programming
 HS201,Product Management,3,4,project,2,institute,CSE,false,,,User research metrics and prioritisation
 OC101,System Design Fundamentals (online),2,3,online,2,open,,false,,,Online course on designing scalable systems
 OC102,Coding Interview Preparation (online),2,3,online,2,goal-prep,,false,,,Online course of timed DSA practice

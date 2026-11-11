@@ -23,3 +23,15 @@ Choices made while building the baseline Personalise pipeline from the tech-2 bu
 ## LLM edge
 
 8. **LiteLLM's network price-map fetch is disabled** (`LITELLM_LOCAL_MODEL_COST_MAP=True`, set in `app/config.py` and the Dockerfile). Without it, importing LiteLLM makes an outbound call that isn't to the model provider.
+
+## Planner (CP-SAT)
+
+9. **Test-out counts.** A course whose every skill the student has already proven is never planned, and it counts as passed when it is another course's prerequisite. This is the "no already-mastered content" rule; a real institute may need a formal waiver, so revisit with real rules.
+10. **Core courses are hard** when they are offered in the planning window: an unpassed core course must be planned. A core course the student can't take (CGPA, year) makes the plan infeasible, and the conflict says why.
+11. **Filler courses exist only for minimum credits.** Without a `min_credits_per_term` rule, courses that teach no goal skill are pruned. With one, the eligible courses stay in as fillers with a penalty, because a goal plan alone can't always reach the minimum load. The sample catalogue is small, so the sample minimum is 6 credits.
+12. **Milestones are hard only when reachable.** If some eligible offering could meet a milestone, it is enforced. If none can (no eligible course teaches the skill by the deadline), the plan still comes back, and the milestone is marked `unreachable` with the reason. One ineligible course shouldn't erase the whole plan.
+13. **Student rules can only tighten.** They are added to the institute rules, never in place of them, so "max credits 99" doesn't lift the institute cap.
+14. **Online credits** are capped across the planned window only; earlier online credits aren't counted yet.
+15. **Objective** (integer weights, set per request in `Weights`): +coverage × goal-skill weight for each gap skill covered; +format for each course in a preferred format; −risk × difficulty × (10 − CGPA, at least 1); −time × terms of delay; −filler for each filler course. A focus skill adds 2 to its weight.
+16. **Determinism.** One worker, seed 0, a deterministic time limit (`SOLVER_DETERMINISTIC_TIME`, default 10) and no wall-clock limit. Variables, groups and outputs are built in sorted order, and the plan is serialised as canonical JSON. Two separate processes gave the same SHA-256.
+17. **Constraint groups.** Every relaxable hard constraint (each rule, the hours cap, each core course, each prerequisite edge, each milestone, each kept item) gets its own enforcement literal and is passed as a CP-SAT assumption. The same model then explains infeasibility (Phase 5). Being offered, taking a course at most once, and timeslot clashes are always on, because they are facts and not rules.
