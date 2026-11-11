@@ -61,3 +61,9 @@ Choices made while building the baseline Personalise pipeline from the tech-2 bu
 29. **The LLM sees facts, not the database.** `plan_facts` builds a small JSON from the stored plan: goals, terms, courses with plain-word reasons, coverage counts, uncovered skills with reasons, milestones, frozen history and the diff. The narrative is written from that alone.
 30. **The checker allows only what the facts contain.** Every course code (case- and hyphen-normalised) and every number in the text must appear in the facts JSON. That includes codes named in "not covered" reasons, so the text can say why CS304 is out of reach without suggesting it. The text gets one retry with the offending tokens named, then the deterministic template takes over. The template is built from the same facts, and a test checks that it always passes the checker.
 31. **No LLM, no problem.** With `LLM_MODEL` unset, explanations come from the template and make no calls. The template is in-product copy, so it still needs a `/humanizer` pass before the demo.
+
+## Pipeline
+
+32. **One entry point.** `app/pipeline.py: personalise(student, text)` runs parse → plan or explain → validate → store → narrate, and counts LLM calls. A vague goal or an unknown course code stops at a clarifying question, and nothing is stored.
+33. **Closed world is checked on the way out.** Any course-code token in the result that isn't in the catalogue raises `ClosedWorldBreach`. That guard caught two leaks while it was being built, and both were fixed at the source: clarifications no longer echo the unknown code, and rejected LLM narratives are kept only as a count.
+34. **Skipped for now, at the requester's call:** the HTTP API (Phase 9), the admin page and the eval harness (Phase 10). The pipeline function is what they would call.

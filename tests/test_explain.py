@@ -41,7 +41,7 @@ def test_llm_text_accepted(plan: PlanContent, graph: GraphStore) -> None:
 def test_hallucination_retried_then_template(plan: PlanContent, graph: GraphStore) -> None:
     llm = FakeLLM(text_reply=["Take ZZ101 first.", "Take ZZ101 and 3 more courses in 99 days."])
     out = explain_plan(plan, graph, llm)
-    assert out.source == "template" and len(out.rejected) == 2
+    assert out.source == "template" and out.rejected_attempts == 2
     assert "ZZ101" not in out.text and check_text(out.text, plan_facts(plan, graph)).ok
 
 
@@ -49,7 +49,7 @@ def test_retry_succeeds(plan: PlanContent, graph: GraphStore) -> None:
     code = plan.items[-1].course_code
     llm = FakeLLM(text_reply=["Take ZZ101.", f"Finish with {code}."])
     out = explain_plan(plan, graph, llm)
-    assert out.source == "llm" and len(out.rejected) == 1 and len(llm.calls) == 2
+    assert out.source == "llm" and out.rejected_attempts == 1 and len(llm.calls) == 2
 
 
 def test_no_llm_uses_template(plan: PlanContent, graph: GraphStore) -> None:
@@ -85,4 +85,4 @@ def test_infeasibility_llm_checked(session: Session, graph: GraphStore) -> None:
     llm = FakeLLM(text_reply=["Drop to 0 courses and take MA999.", "Your 1-course limit clashes with the "
                                                                     "6-credit minimum."])
     e = explain_infeasibility(out, graph, llm)
-    assert e.source == "llm" and len(e.rejected) == 1
+    assert e.source == "llm" and e.rejected_attempts == 1

@@ -67,11 +67,12 @@ def unknown_course_mentions(text: str, cat: Catalogue) -> list[str]:
 
 
 def _unknown_code_clarification(codes: list[str], cat: Catalogue) -> Clarification:
-    listed = ", ".join(codes)
+    # The unknown code is not echoed: no course code outside the catalogue may appear in any output.
+    n = len(codes)
     return Clarification(
-        question=f"I can't find {listed} in this institute's catalogue. Which course did you mean? "
-        f"You can pick from the catalogue by code.",
-        reason=f"unknown course code: {listed}",
+        question=("One course code you mentioned isn't" if n == 1 else f"{n} course codes you mentioned aren't")
+        + " in this institute's catalogue. Which course did you mean? You can pick one from the catalogue.",
+        reason="unknown_course_code",
     )
 
 

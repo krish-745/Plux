@@ -28,7 +28,7 @@ class CheckResult(BaseModel):
 class Explanation(BaseModel):
     text: str
     source: str  # llm | template
-    rejected: list[CheckResult] = []
+    rejected_attempts: int = 0  # the offending tokens stay internal: they may name codes outside the data
 
 
 # --- facts ---------------------------------------------------------------------------------------
@@ -170,9 +170,9 @@ def _narrate(facts: dict[str, Any], system: str, template: str, llm: LLMClient |
         text = llm.complete_text(system=system, user=prompt).strip()
         result = check_text(text, facts)
         if result.ok and text:
-            return Explanation(text=text, source="llm", rejected=rejected)
+            return Explanation(text=text, source="llm", rejected_attempts=len(rejected))
         rejected.append(result)
-    return Explanation(text=template, source="template", rejected=rejected)
+    return Explanation(text=template, source="template", rejected_attempts=len(rejected))
 
 
 def explain_plan(plan: PlanContent, graph: GraphStore, llm: LLMClient | None, *,

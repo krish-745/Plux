@@ -48,7 +48,8 @@ def test_parse_goal_empty_goal_asks(graph: GraphStore) -> None:
 def test_unknown_course_code_never_reaches_llm(graph: GraphStore) -> None:
     llm = FakeLLM()  # would raise if called
     out = parse_goal("SDE, and I must take CS999", graph, llm)
-    assert out.clarification and "CS999" in out.clarification.question
+    assert out.clarification and "catalogue" in out.clarification.question
+    assert "CS999" not in out.model_dump_json()  # never echoed
     assert llm.calls == []
 
 
