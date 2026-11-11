@@ -49,7 +49,7 @@ def main(argv=None) -> int:
             c, l = c[:args.limit], l[:args.limit]
         print({"route": s.kb_ocr_route, "depts": sorted(depts) if depts else "all", "pending_pages": rep["pages"],
                "files_skipped_no_dept": rep["files_no_dept"], "chandra_pages": len(c), "local_pages": len(l),
-               "chandra_cost_usd_est": round(len(c) * 0.003, 2)}, flush=True)
+               "chandra_cost_usd_est": round(len(c) * 0.00133, 2)}, flush=True)
         if args.engine == "chandra":
             from .extract.keys import KeyRing
             key_file = s.kb_datalab_key_file
