@@ -6,8 +6,8 @@ streams:
   1: {name: product-and-ui, owner: product-lead}
   2: {name: truth, owner: tech-pm}
   3: {name: sources-and-catalogue, owner: tech-3}
-  4: {name: graph-and-retrieval, owner: eng}
-  5: {name: algorithms, owner: research}
+  4: {name: graph-and-retrieval, owner: tech-1}
+  5: {name: algorithms, owner: tech-2}
   6: {name: professor, owner: tech-lead}
   7: {name: runtime-and-platform, owner: tech-3}
 

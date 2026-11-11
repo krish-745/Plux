@@ -20,8 +20,8 @@ Every path and artefact belongs to exactly one stream (`ops/streams.yaml`). Othe
 | 1 | Product and UI | product-lead | Research, features, priorities, design, all frontend code |
 | 2 | Truth | tech-pm | Every eval and gold set, the knowledge-base quality gate, schema review, ops hygiene |
 | 3 | Sources and catalogue | tech-3 | Raw data, licences, the one source registry, OCR and extraction, courses, rules, minors, calendar |
-| 4 | Graph and retrieval | eng (see `team.yaml`) | Skill-graph schema, skill-to-card links, question and note links, chunks, embeddings, AGE and pgvector, retrieval API |
-| 5 | Algorithms | research (see `team.yaml`) | Rule checker, planner, diagnostic, mastery model, next step, adaptation, forecast, the Fork |
+| 4 | Graph and retrieval | tech-1 | Skill-graph schema, skill-to-card links, question and note links, chunks, embeddings, AGE and pgvector, retrieval API |
+| 5 | Algorithms | tech-2 | Rule checker, planner, diagnostic, mastery model, next step, adaptation, forecast, the Fork |
 | 6 | The Professor | tech-lead | The one LLM gateway, conversation, memory, context per call, lesson generation, open-answer grading, guardrails |
 | 7 | Runtime and platform | stream 3's owner from about 17 Nov | API, shared records, events, Board runtime, admin, time machine, Docker, egress test, CI |
 

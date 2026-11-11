@@ -1,7 +1,7 @@
 ---
 id: T006
 type: task
-owner: eng (stream 4)
+owner: tech-1
 status: open
 stream: 4
 feeds: [2, 5, 6]
