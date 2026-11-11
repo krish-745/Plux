@@ -54,4 +54,3 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | Question | Owner |
 | --- | --- |
 | Agree D008 (how ideas reach the PRD, who merges) | product-lead, tech-lead |
-| Turn on Entire's merge gates (required approval, open findings, up to date) for this repo; until then they are a convention (D008) | product-lead |
