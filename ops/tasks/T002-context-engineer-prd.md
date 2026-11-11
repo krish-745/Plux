@@ -1,5 +1,5 @@
 ---
-id: T001
+id: T002
 type: task
 owner: product-lead
 status: open
@@ -15,8 +15,8 @@ updated: 2026-11-11
 
 Ideas, best first:
 
-1. **Index and split.** Keep `docs/product.md` near 8 KB (north star, principles, vocabulary, loop, stream map, "read this when" table, Not doing). Move the rest to `docs/product/`, one file per surface, system and topic, each with `stream`, `read_when` and `depends_on` frontmatter. A script can concatenate them for human reading.
-2. **What versus why.** Requirements files say only what must be true; the reasoning and history (4.6, the hints debate, Appendix B) go to `docs/product/why.md`.
+1. **Index and split.** Keep `docs/product.md` near 8 KB (north star, principles, vocabulary, loop, stream map, "read this when" table, Not doing). Move the rest to a new docs/product/ folder, one file per surface, system and topic, each with `stream`, `read_when` and `depends_on` frontmatter. A script can concatenate them for human reading.
+2. **What versus why.** Requirements files say only what must be true; the reasoning and history (4.6, the hints debate, Appendix B) go to a new docs/product/why.md.
 3. **Requirement IDs.** Every "must" gets a stable ID (e.g. `ADP-07`, measures `M-01`). Tasks, evals and commits cite it, so eval coverage can be reported per requirement.
 4. **Tables that are data become data** once schemas exist: Appendix A cards, proof states and strengths, points, autonomy tiers, the 8.5 events table, calendar phases. The doc links to them.
 5. **The three students become fixtures** with expected outcomes per gear, so the demo beats double as end-to-end tests.
