@@ -1,7 +1,7 @@
 ---
 id: T007
 type: task
-owner: research
+owner: tech-2
 status: open
 stream: 5
 feeds: [4, 6, 7]

@@ -32,17 +32,17 @@ team:
 
   - name: Krish
     handle: tech-1
-    role: "Stream 4 engineer or stream 5 research: product-lead to confirm. Reports to tech-lead"
+    role: "Engineer, stream 4 (graph and retrieval). Reports to tech-lead"
     areas: []
-    first_task:    # product lead fills: a T-number from ops/tasks or one line
+    first_task: T006
     setup: 2026-11-10
     onboarded: 2026-11-10
 
   - name: Sarvesh
     handle: tech-2
-    role: "Stream 4 engineer or stream 5 research: product-lead to confirm. Reports to tech-lead"
+    role: "Research, stream 5 (algorithms: planner, mastery, adaptation, personalisation). Reports to tech-lead"
     areas: []
-    first_task:    # product lead fills: a T-number from ops/tasks or one line
+    first_task: T007
     setup:
     onboarded:
 

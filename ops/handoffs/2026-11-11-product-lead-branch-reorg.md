@@ -32,4 +32,4 @@ git cherry-pick <your-unpushed-commits>
 - First tasks: T005 (tech-pm), T006 (stream 4), T007 (research), T008 (tech-lead), T009 (tech-3). T003: strip `Co-Authored-By` lines before submission; stop adding them now.
 - My T001 became T002, because `kb/v1` already had a T001.
 
-**Half-done:** tech-1 and tech-2 are not yet mapped to stream 4 (engineer) and stream 5 (research) in `team.yaml`; the product lead will confirm.
+**Roles:** tech-1 owns stream 4 (graph and retrieval); tech-2 owns stream 5 (research).
