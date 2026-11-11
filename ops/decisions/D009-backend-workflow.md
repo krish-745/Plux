@@ -1,5 +1,5 @@
 ---
-id: D008
+id: D009
 type: decision
 date: 2026-11-11
 owner: tech-lead
@@ -7,7 +7,7 @@ status: proposed (tech-lead signs off; slots marked EXP are settled by T010 on 2
 evidence: docs/product.md sections 4, 8, 9; D001-D007; ops/handoffs/2026-11-11-product-lead-branch-reorg.md
 ---
 
-# D008: The backend workflow
+# D009: The backend workflow
 
 **Problem.** D007 gives every stream an owner, but nothing says how the streams' parts run together for one student. `wbs/5.1-research` has built a planner on its own stack, which differs from D001 and D005. Without one picture, each stream will build to its own.
 

@@ -6,12 +6,12 @@ status: open
 stream: 2
 feeds: [4, 5, 6]
 assigned_by: tech-lead
-links: [D008, D007, docs/product.md]
+links: [D009, D007, docs/product.md]
 updated: 2026-11-11
 ---
-# T010: Strategy experiments that settle D008's EXP slots
+# T010: Strategy experiments that settle D009's EXP slots
 
-Every slot marked **EXP** in D008 gets an experiment: at least 3 strategies (one the simplest baseline), the same harness, fixed seeds, one-page report. The tech lead picks the winners on 2026-11-17, and D008 is updated with them.
+Every slot marked **EXP** in D009 gets an experiment: at least 3 strategies (one the simplest baseline), the same harness, fixed seeds, one-page report. The tech lead picks the winners on 2026-11-17, and D009 is updated with them.
 
 ## Rules
 
@@ -22,7 +22,7 @@ Every slot marked **EXP** in D008 gets an experiment: at least 3 strategies (one
 
 ## Report (one page)
 
-`Question · Strategies · Setup (harness version, seed, n, model) · Results table · Cost · 3 worst cases · Recommendation + confidence · What changes in D008 or docs/product.md`
+`Question · Strategies · Setup (harness version, seed, n, model) · Results table · Cost · 3 worst cases · Recommendation + confidence · What changes in D009 or docs/product.md`
 
 ## Experiments
 
@@ -51,6 +51,6 @@ Every slot marked **EXP** in D008 gets an experiment: at least 3 strategies (one
 | 12–15 Nov | Runs |
 | 15 Nov, 23:00 | All reports in `ops/insights/` |
 | 16 Nov | Tech-lead review; reruns where results are unclear |
-| 17 Nov | Winners written into D008; slice 1 builds on them |
+| 17 Nov | Winners written into D009; slice 1 builds on them |
 
-**Done when** every EXP slot in D008 names a winner (or "baseline, no clear winner") with a link to its report.
+**Done when** every EXP slot in D009 names a winner (or "baseline, no clear winner") with a link to its report.
