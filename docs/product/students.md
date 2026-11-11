@@ -84,6 +84,27 @@ Names are invented. The 60 synthetic profiles (section 10) are variations and ed
 
 **Great looks like.** "It never told me to pick one. It showed me what I was actually doing and let me decide."
 
+### 6.4 Expected outcomes per gear
+
+What an eval should see when each student runs through each gear. Every row restates lines above or in sections 4, 5, 8 and 11, named in the last column, so it adds no new requirement. The fixtures are stream 2's `evals/students/named/N01.yaml` to `N03.yaml` (on `wbs/2.1-synthetic-profiles` until it merges). Stream 2 agreeing to these rows is tracked in T005.
+
+| Student | Gear | Given | Expected | From |
+| --- | --- | --- | --- | --- |
+| Riya (N01) | Session | Claims Arrays and Recursion | Within ten minutes Arrays is proven and Recursion drops to Practising; the Professor names the evidence | STU-04, LOOP-05, LOOP-06, DEMO-01 |
+| Riya (N01) | Week | A weak Recursion check | A prerequisite card is inserted, support switches to guided, and a change card says why | STU-04, ADP-02, DEMO-04 |
+| Riya (N01) | Week | She rejects a recommended elective | One tap for the reason, then a valid swap with the trade-off stated | STU-04, ADP-07, CHG-06, DEMO-05 |
+| Riya (N01) | Semester | Registration, 2 open-elective slots, 6 credits of headroom | Electives by code inside both limits; the minor shown as not possible yet, with the best valid option and the CGPA that would unlock it | STU-01, PROF-08, DEMO-02 |
+| Riya (N01) | Semester | An online assessment ahead | A ten-day sprint opens, then is stashed afterwards | STU-04, ADP-10 |
+| Riya (N01) | Semester | The Year 2 checkpoint | The Fork shows her two journeys share seven cards | STU-04, EXP-07 |
+| Kabir (N02) | Session | A late joiner, no history | Story intake turned into claims he confirms one by one; his transcript lets him test out of technical cards in minutes | STU-06, ONB-16, CARD-12 |
+| Kabir (N02) | Week | An outside step ("five customer interviews by Friday") ticked | Weak evidence until a return check passes, then proof | STU-07, STU-08, OUT-03, OUT-04 |
+| Kabir (N02) | Week | His hours fall from 8 to 4 | The forecast drops; the Professor proposes trimming to core cards and stashing a deeper card, with the readiness cost, waiting for his approval | STU-09, ADP-06, TIER-2, DEMO-07 |
+| Meher (N03) | Session | "Not sure" across three goals | Trial hands for three journeys, shared cards first | STU-11, EXP-03, EXP-05, EXP-07 |
+| Meher (N03) | Session | A Seeing card on the Board | The answer is computed by code (contrast, spacing, target size, reading order) | STU-13, BRD-12 |
+| Meher (N03) | Semester | Next semester's registration | The design-thinking elective recommended by code; a plain list of Designer cards no course teaches, with where each can be learned | STU-11, PROF-09 |
+| Meher (N03) | Semester | Most hours on Designer, Software cards proven twice as fast | The Fork opens with three paths and a recommendation; she leads with one and keeps one on the side; Funda never chooses for her | STU-14, ADP-09, FORK-07, FORK-09, DEMO-08 |
+| Meher (N03) | Semester | She changes her mind a semester later | The change is one more version; nothing is deleted | STU-14, EXP-04, EXP-10 |
+
 ---
 
 <!-- /prd:10 -->
