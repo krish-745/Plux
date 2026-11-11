@@ -3,7 +3,7 @@ id: D005
 type: decision
 date: 2026-11-11
 owner: tech lead
-status: proposed; tech lead to confirm
+status: agreed
 source: KG store comparison against docs/PS.md, session on 2026-11-11
 confirms: D001 item 2 (store), D003, D004 storage split
 ---
