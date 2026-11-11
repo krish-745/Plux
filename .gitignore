@@ -7,3 +7,13 @@
 .anonymity-local
 .bias-local
 .coach-local.yaml
+
+# local python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.db
+data/cache/
+evals/out/
