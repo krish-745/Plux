@@ -15,7 +15,7 @@ feeds: [1, 2, 3, 4, 5, 6, 7]
 | `nihar/rawData` | `wbs/3.3-source-registry` | 3, trail #1 | Same commits |
 | `crash` | `wbs/4.1-skill-graph` | 4, trail #2 | Same commits |
 | `SpiderMan` | `wbs/5.1-research` | 5, trail #3 | Same commits, including the four planner commits pushed during the move (tag `archive/2026-11-11/SpiderMan-2`). Switch to the new branch before your next push. The app skeleton maps to several streams in `ops/streams.yaml`; see the finding on trail #3 |
-| `AmericanCap` | merged into `main` | 2 | D001-D004 now on main |
+| `AmericanCap` | merged into `main` | 2 | D003-D004 now on main |
 
 **If you have local commits on an old branch**, move them over before pushing, or the old name comes back:
 

@@ -5,7 +5,7 @@ date: 2026-11-11
 owner: tech lead
 status: agreed
 source: KG store comparison against docs/PS.md, session on 2026-11-11
-confirms: D001 item 2 (store), D003, D004 storage split
+confirms: D003, D004 storage split
 ---
 
 # D005: Store the KG in Apache AGE on Postgres, not Neo4j
