@@ -83,3 +83,10 @@ def test_no_filter_keeps_everything(tmp_path):
     rows = [_row("ee", "NOTES", ".jpg", department="EE"), _row("x", "NOTES", ".jpg")]
     chandra, _ = plan(_inventory(tmp_path, rows), tmp_path, tmp_path, -1, None)
     assert len(chandra) == 2
+
+
+def test_department_comes_from_any_copy_of_the_file(tmp_path):
+    canon = _row("dup", "NOTES", ".jpg")  # flat-bucket copy: no department, picked as canonical
+    other = dict(_row("dup", "NOTES", ".jpg", department="CS"), canonical=False, rel_path="B.Tech/CS/dup.jpg")
+    chandra, _ = plan(_inventory(tmp_path, [canon, other]), tmp_path, tmp_path, -1, {"CS"})
+    assert [s for s, _, _ in chandra] == ["dup"]

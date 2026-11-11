@@ -80,14 +80,30 @@ def test_plain_rate_limit_retries_same_key_without_pausing(setup):
 
     async def convert(client, png):
         seen["n"] += 1
-        if seen["n"] in (2, 5):
+        if seen["n"] == 2:
             raise DatalabRateLimitError("Too many requests", 429)
+        if seen["n"] == 5:
+            raise DatalabRateLimitError("Rate limit exceeded, retry later", 429)
         return "t", 0
 
     stats = ocr.run_chandra(jobs, work, ring, concurrency=1, make_client=_client, convert=convert,
                             backoff=0.001)
     assert stats["done"] == 10
     assert "Paused" not in out.getvalue()
+    assert not ring.is_spent(KEY_A)
+
+
+def test_429_naming_credits_counts_as_exhausted(setup):
+    work, key_file, ring, jobs, _ = setup
+
+    async def convert(client, png):
+        if client["key"] == KEY_A:
+            raise DatalabRateLimitError("Monthly credit quota used up", 429)
+        return "t", 0
+
+    _swap_file_later(key_file, KEY_B)
+    stats = ocr.run_chandra(jobs[:3], work, ring, concurrency=1, make_client=_client, convert=convert)
+    assert stats["done"] == 3 and ring.is_spent(KEY_A)
 
 
 def test_other_errors_are_logged_not_silent(setup):

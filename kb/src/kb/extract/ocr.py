@@ -56,11 +56,20 @@ def plan(inv: pd.DataFrame, data_root: Path, work_dir: Path, chandra_cap: int,
     rep = report if report is not None else {}
     rep.setdefault("pages", {})
     rep.setdefault("files_no_dept", 0)
+    # A file can sit in several folders; dedup may pick a copy with no department (the flat
+    # bucket), so take the department from any copy of the same file.
+    sha_dept = {}
+    for r in inv.itertuples(index=False):
+        d = dept_of(r)
+        if d and not sha_dept.get(r.sha256):
+            sha_dept[r.sha256] = d
+        elif d and depts is not None and d in depts and sha_dept[r.sha256] not in depts:
+            sha_dept[r.sha256] = d
     chandra, local = [], []
     for r in sel.itertuples(index=False):
         if r.doc_type == "BOOK":
             continue
-        d = dept_of(r)
+        d = sha_dept.get(r.sha256, "")
         if depts is not None and d not in depts:
             if not d:
                 rep["files_no_dept"] += 1
@@ -112,7 +121,8 @@ def _status(e) -> int | None:
     return getattr(e, "status_code", None)
 
 
-_QUOTA_WORDS = ("quota", "credit", "limit", "balance", "payment", "exceed")
+# Words that mean the account is out, not just "slow down". Not "limit"/"exceed": "Rate limit exceeded" is transient.
+_QUOTA_WORDS = ("quota", "credit", "balance", "payment", "insufficient")
 
 
 def _is_exhausted(e) -> bool:
@@ -128,6 +138,24 @@ def _is_transient(e) -> bool:
     name = type(e).__name__
     return s == 429 or (s is not None and s >= 500) or name == "DatalabTimeoutError" or (
         s is None and name == "DatalabAPIError")
+
+
+async def _in_daemon_thread(fn, *args):
+    """Like asyncio.to_thread, but a daemon thread, so Ctrl-C during a pause exits at once."""
+    import asyncio
+    import threading
+    loop = asyncio.get_running_loop()
+    fut = loop.create_future()
+
+    def run():
+        try:
+            res = fn(*args)
+            loop.call_soon_threadsafe(lambda: fut.done() or fut.set_result(res))
+        except BaseException as e:  # noqa: BLE001
+            loop.call_soon_threadsafe(lambda: fut.done() or fut.set_exception(e))
+
+    threading.Thread(target=run, daemon=True).start()
+    return await fut
 
 
 def _default_client(key: str):
@@ -174,7 +202,7 @@ def run_chandra(jobs, work_dir: Path, keyring, concurrency: int = 4, make_client
                 keyring.mark_spent(bad_key)
                 reason = (f"Key {mask(bad_key)} stopped working (HTTP {_status(err)}: "
                           f"{type(err).__name__}) after {stats['done']} pages done this run.")
-                new = await asyncio.to_thread(keyring.wait_for_new, reason)
+                new = await _in_daemon_thread(keyring.wait_for_new, reason)
                 old = st["client"]
                 if hasattr(old, "close"):
                     try:
