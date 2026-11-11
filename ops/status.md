@@ -1,7 +1,7 @@
 ---
 id: status
 type: status
-updated: 2026-11-10
+updated: 2026-11-11
 ---
 # Status
 
@@ -37,10 +37,10 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 
 | Level | Name | What it means here | Mindset | You know you're here when |
 | --- | --- | --- | --- | --- |
-| 1 | Floor | [#4](https://entire.com/et/funda/-/trails/4) | Meets every PS requirement and runs on a clean machine | **Make it work.** Cut anything not required; boring tech; no polish | `docker compose up` works, the core journey runs for one goal, every hard-constraint box is ticked |
-| 2 | Contender | [#5](https://entire.com/et/funda/-/trails/5) | Correct and evidenced; a judge can't find a hole | **Make it right.** Evals, sources, edge cases, real student evidence behind every feature | Evals green on all profiles; 20+ coded interviews; every fact traceable |
-| 3 | Winner | [#1](https://entire.com/et/funda/-/trails/1) | One memorable moment per rubric line; the story lands in 4 minutes | **Make it unforgettable.** Taste, motion, narrative; ruthless editing of the demo | Strangers remember a specific moment a day later; a usability test with 5+ students is smooth |
-| 4 | Beyond | [#2](https://entire.com/et/funda/-/trails/2) | Adobe could imagine piloting it | **Make it matter.** Distribution, fit, a credible next step | A judge asks "what would it take to run this with real students?" |
+| 1 | Floor | Meets every PS requirement and runs on a clean machine | **Make it work.** Cut anything not required; boring tech; no polish | `docker compose up` works, the core journey runs for one goal, every hard-constraint box is ticked |
+| 2 | Contender | Correct and evidenced; a judge can't find a hole | **Make it right.** Evals, sources, edge cases, real student evidence behind every feature | Evals green on all profiles; 20+ coded interviews; every fact traceable |
+| 3 | Winner | One memorable moment per rubric line; the story lands in 4 minutes | **Make it unforgettable.** Taste, motion, narrative; ruthless editing of the demo | Strangers remember a specific moment a day later; a usability test with 5+ students is smooth |
+| 4 | Beyond | Adobe could imagine piloting it | **Make it matter.** Distribution, fit, a credible next step | A judge asks "what would it take to run this with real students?" |
 
 ## Counts
 
@@ -53,6 +53,5 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 
 | Question | Owner |
 | --- | --- |
-| Role, areas and first task for tech-1 (joined 2026-11-09 as "Tech") | product-lead |
-| Role, areas and first task for tech-2 (joined 2026-11-10 as "Tech") | product-lead |
-| Role, areas and first task for tech-3 (joined 2026-11-10 as "Tech"; says web scraping, personalisation, knowledge base) | product-lead |
+| Agree D008 (how ideas reach the PRD, who merges) | product-lead, tech-lead |
+| Turn on Entire's merge gates (required approval, open findings, up to date) for this repo; until then they are a convention (D008) | product-lead |

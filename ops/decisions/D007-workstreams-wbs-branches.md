@@ -38,6 +38,6 @@ Reporting: tech-pm reports to product-lead. Research and the engineers report to
 ## Entire
 
 - One project trail per stream. Every `wbs/` branch is linked to its stream's trail as a change.
-- tech-pm posts eval results on a change as `entire trail finding`. A regression finding blocks the merge until tech-pm approves.
+- tech-pm posts eval results on a change as `entire trail finding`. A regression finding blocks the merge; who merges and how is in D008 (until Entire's gates are switched on, that block is a convention).
 - Decisions go to `ops/decisions/` and to the brain with `entire brain remember "<one sentence> (Dxxx)" --path <category.sub.type>`.
 - Agents start with `entire brain brief "<task>" --json` and `entire trail show` for their stream.
