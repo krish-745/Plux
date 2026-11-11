@@ -17,7 +17,7 @@ evidence: docs/product.md sections 4, 8, 9; D001-D007; ops/handoffs/2026-11-11-p
 
 ```
  OFFLINE BUILD (streams 3, 4)                         EVAL (stream 2)
- sources → registry → extract/OCR (D006)              simulator + gold sets + events.yaml
+ sources → registry → extract/OCR                    simulator + gold sets + events.yaml
    → catalogue + rules as data → kg/*.json (reviewed)    gates every merge (trail findings)
    → build.py → Postgres: AGE graph + pgvector + FTS        ▲
    → question bank + tags + item difficulty                 │ runs against everything below

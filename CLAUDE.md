@@ -41,7 +41,7 @@ Skills: `team-ops` (start, end, tasks), `pulse` (a lead's check-in), `product` (
 - Paste API keys, student names, roll numbers, grades or interview answers into a session. Every teammate can read every transcript.
 - Commit `.env`, `.env.local` or any key.
 - Add `Co-Authored-By` lines to commit messages (`docs/anonymity.md`).
-- Send an exam paper, answer script or any non-notes file to an outside service (D006).
+- Send an exam paper, answer script or any non-notes file to an outside service.
 - Write a person's name outside `team.yaml`. Use their handle or role (product lead, tech lead).
 - Put the institute's name, members' names, roll numbers, personal emails, usernames or paths into anything that ships. `scripts/anonymity-check.sh` must pass before a submission push.
 - Add an outbound network call other than the LLM provider through LiteLLM (PS section 5). The CI egress test enforces it once it exists.

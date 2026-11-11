@@ -10,7 +10,7 @@ feeds: [1, 2, 3, 4, 5, 6, 7]
 
 | Old branch | New branch | Stream and trail | What changed |
 | --- | --- | --- | --- |
-| `kb/v1` | `wbs/3.1-kb-ingest` | 3, trail #1 | One commit added: only scanned notes go to outside OCR (D006), with `kb/tests/test_ocr_route.py` |
+| `kb/v1` | `wbs/3.1-kb-ingest` | 3, trail #1 | One commit added: only scanned notes go to outside OCR, with `kb/tests/test_ocr_route.py` |
 | `Fruit` | `wbs/3.2-site-scraper` | 3, trail #1 | Same commits |
 | `nihar/rawData` | `wbs/3.3-source-registry` | 3, trail #1 | Same commits |
 | `crash` | `wbs/4.1-skill-graph` | 4, trail #2 | Same commits |
@@ -27,7 +27,7 @@ git cherry-pick <your-unpushed-commits>
 
 **What else landed on main**
 
-- D006: no exam paper, answer script or non-notes file goes to an outside service. Follow-up in T004.
+- Privacy rule: no exam paper, answer script or non-notes file goes to an outside service. Follow-up in T004.
 - D007: seven streams, `ops/streams.yaml`, `scripts/overlap-check.sh`, one trail per stream (numbers in `ops/status.md`).
 - First tasks: T005 (tech-pm), T006 (stream 4), T007 (research), T008 (tech-lead), T009 (tech-3). T003: strip `Co-Authored-By` lines before submission; stop adding them now.
 - My T001 became T002, because `kb/v1` already had a T001.
