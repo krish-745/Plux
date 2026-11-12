@@ -24,3 +24,9 @@ reverts: D006 (commit ca890e3, 2026-11-11)
 - **How:** each PDF is sent in chunks of up to 25 pages with `paginate=True` and fenced synthetic image captions, then split back into pages. This took 29 pages in 6 s, against 22 pages a minute for per-page PNGs.
 - **Mode:** a spike on 3 diagram pages compared four settings. `fast` with images on describes figures at the same 0.133¢ a page; `balanced` (0.40¢) also describes vector diagrams on slides, but its scanned-drawing captions were worse; `chart_understanding` added cost and changed nothing.
 - **Output:** one `.md` per document under `~/funda-kb-work/md/`, mirroring the source tree, with `<!-- page N -->` markers and `> **Figure:**` blocks. The first per-page run (550 pages, no captions) is kept in `ocr_v1_nocaptions/`.
+
+## Update 2026-11-12: More Data folder
+
+The extra B.Tech folder (semesters 3–7: ME, HS, CS, CE, MH) goes through the same Datalab route.
+- Books are included there on purpose (tech-3), as is students' own lab and project work.
+- Output is sorted by department, course and type under `md/More Data/B.Tech`, outside the repo.

@@ -9,7 +9,7 @@ from datalab_sdk.exceptions import (DatalabAuthenticationError, DatalabPaymentRe
                                     DatalabRateLimitError)
 
 from kb.extract import ocr
-from kb.extract.keys import KeyRing, read_key_file, write_key_file
+from kb.extract.keys import KeyRing, add_key_to_file, read_key_file, read_keys, write_key_file
 
 KEY_A = "sk_test_AAAAAAAAAAAAAAAA1111"
 KEY_B = "sk_test_BBBBBBBBBBBBBBBB2222"
@@ -135,4 +135,57 @@ def test_pasted_key_is_saved_to_file(setup):
     ring._typed.put(KEY_B)
     ring.interactive = False
     assert ring.wait_for_new("test") == KEY_B
-    assert read_key_file(key_file)[1] == KEY_B
+    assert read_keys(key_file) == [KEY_A, KEY_B]  # appended, the old key line is kept
+    assert "OTHER=1" in key_file.read_text()
+
+
+KEY_C = "sk_test_CCCCCCCCCCCCCCCC3333"
+
+
+def test_key_list_formats_parse_the_same(tmp_path):
+    a, b = tmp_path / "a.env", tmp_path / "b.env"
+    a.write_text(f'DATALABS_SECRET_KEYS="{KEY_A}, {KEY_B},{KEY_C}"\nOTHER=1\n')
+    b.write_text(f"DATALABS_SECRET_KEY={KEY_A}\nexport DATALABS_SECRET_KEY_2={KEY_B}\n"
+                 f"DATALABS_SECRET_KEY_3={KEY_C}\nDATALABS_SECRET_KEY_4={KEY_A}\n")
+    assert read_keys(a) == read_keys(b) == [KEY_A, KEY_B, KEY_C]
+    assert read_key_file(b) == ("DATALABS_SECRET_KEY", KEY_A)  # old single-key reader still works
+    add_key_to_file(b, "sk_test_DDDD4444")
+    assert "DATALABS_SECRET_KEY_5=sk_test_DDDD4444" in b.read_text()
+
+
+def test_key_list_switches_with_no_pause(setup):
+    work, key_file, ring, jobs, out = setup
+    key_file.write_text(f"DATALABS_SECRET_KEYS={KEY_A},{KEY_B},{KEY_C}\n")
+    seen = []
+
+    async def convert(client, png):
+        seen.append(client["key"])
+        if client["key"] in (KEY_A, KEY_B) and len(seen) >= 3:
+            raise DatalabPaymentRequiredError("Out of credits", 402)
+        return "text", 0.3
+
+    stats = ocr.run_chandra(jobs, work, ring, concurrency=1, make_client=_client, convert=convert,
+                            backoff=0.01)
+    assert stats["done"] == 10 and stats["failed"] == 0
+    log = out.getvalue()
+    assert "Paused" not in log and "Switching to key …2222" in log and "Switching to key …3333" in log
+    assert ring.counts() == (1, 3)
+
+
+def test_all_keys_spent_pauses_until_one_is_added(setup):
+    work, key_file, ring, jobs, out = setup
+    key_file.write_text(f"DATALABS_SECRET_KEYS={KEY_A},{KEY_B}\n")
+
+    async def convert(client, png):
+        if client["key"] != KEY_C:
+            raise DatalabPaymentRequiredError("Out of credits", 402)
+        return "text", 0.3
+
+    def later():
+        time.sleep(0.3)
+        add_key_to_file(key_file, KEY_C)
+    threading.Thread(target=later, daemon=True).start()
+    stats = ocr.run_chandra(jobs, work, ring, concurrency=1, make_client=_client, convert=convert,
+                            backoff=0.01)
+    assert stats["done"] == 10 and stats["failed"] == 0
+    assert "Every key in the file is spent" in out.getvalue() and "Paused" in out.getvalue()

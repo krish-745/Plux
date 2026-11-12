@@ -14,7 +14,7 @@ import pandas as pd
 from .ocr import _src_path, sha_departments
 
 PDF_EXT = {".pdf"}
-WHOLE_EXT = {".jpg", ".jpeg", ".png", ".pptx", ".ppt"}
+WHOLE_EXT = {".jpg", ".jpeg", ".png", ".pptx", ".ppt", ".docx", ".doc"}
 EXTRACTOR = "chandra-{mode}-v2"
 
 _SEP = re.compile(r"^\{(\d+)\}-{8,}[ \t]*$", re.M)
@@ -96,11 +96,11 @@ def job_done(work_dir: Path, job) -> bool:
 
 
 # -- planning ------------------------------------------------------------------
-def _selected(inv: pd.DataFrame, depts: set[str] | None):
+def _selected(inv: pd.DataFrame, depts: set[str] | None, include_books: bool = False):
     sha_dept = sha_departments(inv, depts)
     sel = inv[inv.canonical & inv.exclude_reason.isna() & inv.error.isna()]
     for r in sel.itertuples(index=False):
-        if r.doc_type == "BOOK":
+        if r.doc_type == "BOOK" and not include_books:
             continue
         d = sha_dept.get(r.sha256, "")
         if depts is not None and d not in depts:
@@ -110,13 +110,13 @@ def _selected(inv: pd.DataFrame, depts: set[str] | None):
 
 
 def plan_docs(inv: pd.DataFrame, data_root: Path, work_dir: Path, depts: set[str] | None,
-              chunk: int = 25, report: dict | None = None):
+              chunk: int = 25, report: dict | None = None, include_books: bool = False):
     """Returns (jobs, pending_pages). Job = (sha, path, (first, last) or None for a whole file)."""
     rep = report if report is not None else {}
     rep.setdefault("pages", {})
     rep.setdefault("pdf_without_meta", 0)
     jobs, total = [], 0
-    for r, d in _selected(inv, depts):
+    for r, d in _selected(inv, depts, include_books):
         path = str(_src_path(r, data_root, work_dir))
         if r.ext in PDF_EXT:
             meta = work_dir / "extracted" / f"{r.sha256}.meta.json"
@@ -180,15 +180,23 @@ def _to_txt(md: str) -> str:
     return md
 
 
+TYPE_LABELS = {"BOOK": "Books", "LECTURES": "Lectures", "NOTES": "Lectures", "LECTURE_SLIDE": "Slides",
+               "SLIDES": "Slides", "PYQ": "PYQs"}
+
+
 def export_md(inv: pd.DataFrame, work_dir: Path, out_dir: Path, depts: set[str] | None,
-              txt: bool = False) -> int:
-    """One .md (or .txt) per document that has OCR output, mirroring the source folder tree."""
+              txt: bool = False, dest=None, include_books: bool = False) -> int:
+    """One .md (or .txt) per document that has OCR output, mirroring the source folder tree.
+    `dest(row, dept) -> relative Path` (with the source file name) overrides the mirrored path."""
     written = 0
-    items = list(_selected(inv, depts))
+    items = list(_selected(inv, depts, include_books))
+
+    def target(r, d) -> Path:
+        return Path(dest(r, d)) if dest else Path(r.rel_path.replace("!/", "/"))
     # two files can share a name but not an extension (deck.pdf and deck.pptx): keep the extension then
     stems = {}
-    for r, _ in items:
-        k = str(Path(r.rel_path.replace("!/", "/")).with_suffix(""))
+    for r, d in items:
+        k = str(target(r, d).with_suffix(""))
         stems[k] = stems.get(k, 0) + 1
     for r, d in items:
         src = work_dir / "ocr" / r.sha256
@@ -203,21 +211,22 @@ def export_md(inv: pd.DataFrame, work_dir: Path, out_dir: Path, depts: set[str] 
         extractor = sorted({p["extractor"] for p in pages.values()})
         name = Path(r.rel_path.replace("!/", "/")).name
         done = f"pages {len(pages)} of {n_total}" if n_total else f"pages {len(pages)}"
+        kind = f" · Type: {TYPE_LABELS.get(r.doc_type, 'Other')}" if dest else ""
         body = [f"# {name}", "",
-                f"Source: `{r.rel_path}` · Department: {d or '?'} · {done} · OCR: {', '.join(extractor)}", ""]
+                f"Source: `{r.rel_path}` · Department: {d or '?'}{kind} · {done} · OCR: {', '.join(extractor)}", ""]
         for p in sorted(pages):
             if pages[p].get("merged_into"):
                 continue
             body += [f"<!-- page {p} -->", "", pages[p]["text"], ""]
         text = "\n".join(body).rstrip() + "\n"
-        rel = Path(r.rel_path.replace("!/", "/"))
+        rel = target(r, d)
         ext = ".txt" if txt else ".md"
         clash = stems[str(rel.with_suffix(""))] > 1
-        dest = out_dir / (rel.parent / (rel.name + ext) if clash else rel.with_suffix(ext))
+        f = out_dir / (rel.parent / (rel.name + ext) if clash else rel.with_suffix(ext))
         if txt:
             text = _to_txt(text)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        if not dest.exists() or dest.read_text(encoding="utf-8") != text:
-            dest.write_text(text, encoding="utf-8")
+        f.parent.mkdir(parents=True, exist_ok=True)
+        if not f.exists() or f.read_text(encoding="utf-8") != text:
+            f.write_text(text, encoding="utf-8")
         written += 1
     return written

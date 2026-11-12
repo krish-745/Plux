@@ -235,7 +235,7 @@ def run_chandra(jobs, work_dir: Path, keyring, concurrency: int = 4, make_client
                 keyring.mark_spent(bad_key)
                 reason = (f"Key {mask(bad_key)} stopped working (HTTP {_status(err)}: "
                           f"{type(err).__name__}) after {stats['done']} pages done this run.")
-                new = await _in_daemon_thread(keyring.wait_for_new, reason)
+                new = await _in_daemon_thread(keyring.next_key, reason)
                 old = st["client"]
                 if hasattr(old, "close"):
                     try:
@@ -304,6 +304,7 @@ def run_chandra(jobs, work_dir: Path, keyring, concurrency: int = 4, make_client
             break
         except KeyboardInterrupt:
             print("\n[ocr] Stopped. Finished pages are saved; run the same command to resume.", flush=True)
+            stats["stopped"] = True
             break
         except Exception as e:  # noqa: BLE001
             print(f"[ocr] chandra crashed ({type(e).__name__}); retrying", flush=True)

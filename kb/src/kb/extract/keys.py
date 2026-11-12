@@ -1,10 +1,15 @@
 """Datalab API key holder that can be swapped mid-run.
 
-The key lives in a dotenv-style file outside the repo (KB_DATALAB_KEY_FILE). When a key is
-exhausted, the OCR run calls `wait_for_new`, which blocks until either:
+The keys live in a dotenv-style file outside the repo (KB_DATALAB_KEY_FILE). It can hold one key
+or a list, used in file order:
+    DATALABS_SECRET_KEYS=key1,key2,key3
+    DATALABS_SECRET_KEY=key1
+    DATALABS_SECRET_KEY_2=key2
+When a key is exhausted the run moves to the next unspent key in the file with no pause
+(`next_key`). Only when every key is spent does it call `wait_for_new`, which blocks until either:
   - the user pastes a new key at the hidden prompt (interactive terminal), or
-  - the key file is saved with a key that has not been spent.
-A pasted key is written back to the file (mode 600) so a restart picks it up. Spent keys are
+  - the key file is saved with a key that has not been spent (edit a key or add one to the list).
+A pasted key is appended to the file (mode 600) so a restart picks it up. Spent keys are
 remembered only as SHA-256 hashes. The key itself is never printed; logs show `…last4`.
 """
 import atexit
@@ -12,6 +17,7 @@ import getpass
 import hashlib
 import os
 import queue
+import re
 import sys
 import threading
 from pathlib import Path
@@ -45,6 +51,54 @@ def read_key_file(path: Path) -> tuple[str, str]:
     return next((n for n in KEY_NAMES if n in found), KEY_NAMES[0]), ""
 
 
+_NAME_RE = re.compile(r"^(%s)S?(_\d+)?$" % "|".join(KEY_NAMES))
+
+
+def read_keys(path: Path) -> list[str]:
+    """Every key in the file, in file order, without blanks or duplicates. A variable named
+    like a key name (plural, or with a _N suffix) may hold one key or a comma-separated list."""
+    if not path.exists():
+        return []
+    out: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, val = line.split("=", 1)
+        name = name.strip().removeprefix("export ").strip()
+        if not _NAME_RE.match(name):
+            continue
+        for k in val.strip().strip('"').strip("'").split(","):
+            k = k.strip().strip('"').strip("'")
+            if k and k not in out:
+                out.append(k)
+    return out
+
+
+def add_key_to_file(path: Path, key: str) -> None:
+    """Append a key as the next numbered DATALABS_SECRET_KEY_N line, keeping every other line."""
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    if key in read_keys(path):
+        return
+    n = 2
+    names = {ln.split("=", 1)[0].strip().removeprefix("export ").strip() for ln in lines if "=" in ln}
+    if KEY_NAMES[0] in names:
+        while f"{KEY_NAMES[0]}_{n}" in names:
+            n += 1
+        name = f"{KEY_NAMES[0]}_{n}"
+    else:
+        name = KEY_NAMES[0]
+    _write_lines(path, lines + [f"{name}={key}"])
+
+
+def _write_lines(path: Path, lines: list[str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    os.chmod(tmp, 0o600)
+    tmp.replace(path)
+
+
 def write_key_file(path: Path, key: str) -> None:
     """Replace the key line in place, keeping every other line."""
     name, _ = read_key_file(path)
@@ -59,11 +113,7 @@ def write_key_file(path: Path, key: str) -> None:
             out.append(line)
     if not done:
         out.append(f"{name}={key}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text("\n".join(out) + "\n", encoding="utf-8")
-    os.chmod(tmp, 0o600)
-    tmp.replace(path)
+    _write_lines(path, out)
 
 
 class KeyRing:
@@ -95,8 +145,24 @@ class KeyRing:
             f.write(h + "\n")
 
     def _file_key(self) -> str:
-        _, key = read_key_file(self.key_file)
-        return key if key and not self.is_spent(key) else ""
+        """The first unspent key in the file, or ""."""
+        return next((k for k in read_keys(self.key_file) if not self.is_spent(k)), "")
+
+    def counts(self) -> tuple[int, int]:
+        """(unspent, total) keys in the file."""
+        keys = read_keys(self.key_file)
+        return sum(1 for k in keys if not self.is_spent(k)), len(keys)
+
+    def next_key(self, reason: str) -> str:
+        """After a key is marked spent: the next unspent key in the file, or wait for one."""
+        key = self._file_key()
+        if key:
+            left, total = self.counts()
+            print(f"[ocr] {reason}\n[ocr] Switching to key {mask(key)} ({left} of {total} keys left).",
+                  file=self.out, flush=True)
+            self.used += 1
+            return key
+        return self.wait_for_new(reason + " Every key in the file is spent.")
 
     def current(self) -> str:
         """The usable key from the file, or block until one is supplied."""
@@ -149,7 +215,7 @@ class KeyRing:
             if self.is_spent(typed):
                 print(f"[ocr] Key {mask(typed)} is already spent. Try another.", file=self.out, flush=True)
                 continue
-            write_key_file(self.key_file, typed)
-            print(f"[ocr] Saved key {mask(typed)} to {self.key_file}. Resuming.", file=self.out, flush=True)
+            add_key_to_file(self.key_file, typed)
+            print(f"[ocr] Added key {mask(typed)} to {self.key_file}. Resuming.", file=self.out, flush=True)
             self.used += 1
             return typed

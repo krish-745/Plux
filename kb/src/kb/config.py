@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     kb_ocr_chunk: int = 25  # pages per request for route=all
     kb_ocr_out_dir: Path | None = None  # readable .md export; default <work>/md
     kb_ocr_depts: str = ""  # e.g. "CS,ME,HS"; empty = all departments
+    kb_more_root: Path | None = None  # extra B.Tech material for `kb ocr more`; default <data root>/Moreeee Data
     kb_llm_daily_cap: int = 1000
     kb_llm_rpm: int = 10
     llm_model: str = ""

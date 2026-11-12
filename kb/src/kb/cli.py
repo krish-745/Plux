@@ -12,11 +12,14 @@ def main(argv=None) -> int:
     ex = sub.add_parser("extract-text", help="extract born-digital page text (no OCR, no network)")
     ex.add_argument("--workers", type=int, default=8)
     oc = sub.add_parser("ocr", help="OCR pages without a text layer (chandra: capped; local: free)")
-    oc.add_argument("engine", choices=["plan", "chandra", "local", "export-md"])
+    oc.add_argument("engine", choices=["plan", "chandra", "local", "export-md", "more", "more-plan"])
     oc.add_argument("--workers", type=int, default=10)
     oc.add_argument("--limit", type=int, default=0)
     oc.add_argument("--concurrency", type=int, default=8)
     oc.add_argument("--txt", action="store_true", help="export-md: also write .txt files")
+    oc.add_argument("--watch", action="store_true", help="more: keep watching the folder for new files")
+    oc.add_argument("--interval", type=float, default=60, help="more --watch: seconds between scans")
+    oc.add_argument("--min-age", type=float, default=60, help="more: skip files changed in the last N seconds")
     oc.add_argument("--depts", type=str, default=None, help="e.g. CS,ME,HS (default KB_OCR_DEPTS; ALL = every dept)")
     ld = sub.add_parser("load", help="migrate and load documents, pages and the catalogue into Postgres")
     ld.add_argument("--courses-json", type=str, default="")
@@ -38,6 +41,26 @@ def main(argv=None) -> int:
         from .extract.textlayer import run
         inv = pd.read_csv(s.kb_work_dir / "manifests" / "inventory.csv")
         print(run(inv, s.kb_data_root, s.kb_work_dir, args.workers))
+    if args.cmd == "ocr" and args.engine in ("more", "more-plan"):
+        from .extract import docs, more
+        from .extract.keys import KeyRing
+        root = s.kb_more_root or (s.kb_data_root / "Moreeee Data")
+        out_dir = s.kb_ocr_out_dir or (s.kb_work_dir / "md")
+        if args.engine == "more" and s.kb_datalab_key_file is None:
+            print("Set KB_DATALAB_KEY_FILE in kb/.env (a file holding DATALABS_SECRET_KEY(S)=...)", file=sys.stderr)
+            return 2
+        ring = KeyRing(s.kb_datalab_key_file, s.kb_work_dir / "ocr" / "_spent_keys") if s.kb_datalab_key_file else None
+        kw = dict(more_root=root, work_dir=s.kb_work_dir, out_dir=out_dir, ring=ring,
+                  process=docs.make_process(docs.datalab_convert(s.kb_ocr_mode, s.kb_ocr_extras), s.kb_ocr_mode),
+                  chunk=s.kb_ocr_chunk, concurrency=args.concurrency, limit=args.limit or None,
+                  min_age=args.min_age, cost_per_page=0.00133 if s.kb_ocr_mode == "fast" else 0.004)
+        if args.engine == "more-plan":
+            more.run_more_once(plan_only=True, **kw)
+        elif args.watch:
+            more.watch_more(args.interval, **kw)
+        else:
+            more.run_more_once(force_export=True, **kw)
+        return 0
     if args.cmd == "ocr":
         import pandas as pd
         from .extract import ocr
