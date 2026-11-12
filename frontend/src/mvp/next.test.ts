@@ -41,3 +41,19 @@ describe('the calendar (CAL)', () => {
     expect(daysToExam(9)).toBe(10)
   })
 })
+
+import { weekPlan } from './next'
+describe('the week (PLAN-04)', () => {
+  const ranked = rank([c('sched', 'practising', { sprintIn: 8 }), c('recursion', 'fading'), c('bst', 'practising'), c('graphs', 'new')], 30, true)
+  it('puts a sprint card on every day and stays inside the hours given', () => {
+    const w = weekPlan(ranked, 0, 4)
+    expect(w).toHaveLength(7)
+    expect(w.every((d) => d.picks.some((p) => p.id === 'sched'))).toBe(true)
+    expect(w.reduce((s, d) => s + d.minutes, 0)).toBeLessThanOrEqual(240)
+  })
+  it('spreads the rest in rank order, never more than an hour a day', () => {
+    const w = weekPlan(ranked, 0, 6)
+    expect(w.every((d) => d.minutes <= 60)).toBe(true)
+    expect(w.flatMap((d) => d.picks.map((p) => p.id)).filter((id) => id !== 'sched')).toEqual(['recursion', 'bst', 'graphs'])
+  })
+})

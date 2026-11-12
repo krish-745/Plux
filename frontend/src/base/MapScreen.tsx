@@ -11,9 +11,12 @@ import { journey, persona, readiness } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { feel, rest } from './theme'
+import { TodayView, WeekView } from '@/mvp/Distance'
 import History from '@/mvp/History'
 import { useMvp } from '@/mvp/edition'
 import { find, forecast, isOn, log, redo, undo } from '@/mvp/log'
+import { exploring } from '@/mvp/next'
+import { JOURNEY_NAME } from '@/mvp/readiness'
 
 type State = 'proven' | 'going' | 'new' | 'shaky'
 interface Skill { id: string; label: string; x: number; y: number; state: State; ev: string }
@@ -53,7 +56,8 @@ const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening'
 export default function MapScreen() {
   useTrack(journey, log)
   const mvp = useMvp()
-  const [zoom, setZoom] = useState<'tree' | 'journey' | 'skills' | 'history'>('tree')
+  type Zoom = 'today' | 'week' | 'tree' | 'journey' | 'skills' | 'history'
+  const [zoom, setZoom] = useState<Zoom>('tree')
   const [mine, setMoved] = useState(true)
   /* On /mvp the Databases move is a real entry in the change log, so Undo on Home moves it here too. */
   const moved = mvp ? isOn('db-move') : mine
@@ -63,11 +67,15 @@ export default function MapScreen() {
 
   /* The degree and skill maps are only written out for the software path so far. */
   const base = journey.personaId === 'sde' ? [{ id: 'tree', label: 'Journey' }, { id: 'journey', label: 'Degree' }, { id: 'skills', label: 'Skills' }] : [{ id: 'tree', label: 'Journey' }]
-  const views = mvp ? [...base, { id: 'history', label: 'History' }] : base
+  /* PLAN-04 on /mvp: four reading distances, nearest first (today, this week, this semester, the degree), then the
+     change history. The skill map stays one tap away from its course. */
+  const views = mvp
+    ? [{ id: 'today', label: 'Today' }, { id: 'week', label: 'This week' }, { id: 'tree', label: 'This semester' }, ...(journey.personaId === 'sde' ? [{ id: 'journey', label: 'Degree' }] : []), { id: 'history', label: 'History' }]
+    : base
   const ready = readiness()
   const f = forecast(ready)
   function setView(v: string) {
-    setZoom(v as 'tree' | 'journey' | 'skills' | 'history')
+    setZoom(v as Zoom)
     if (v !== 'skills') setSel(null)
     feel(v === 'skills' ? 'solid' : 'replan')
   }
@@ -104,8 +112,22 @@ export default function MapScreen() {
   }
   useEffect(() => () => rest(null), [])
 
+  /* PLAN-01: one tab per open journey. It moves the focus everywhere, since Home and Plan read the same journey. */
+  const journeys = mvp && exploring() ? (['sde', 'pm'] as const) : null
+  function focus(id: string) {
+    if (id === journey.personaId) return
+    journey.personaId = id as 'sde' | 'pm'
+    if (id !== 'sde' && zoom === 'journey') setZoom('tree')
+    feel('replan')
+  }
+
   return (
     <main ref={page} className="scene plan">
+      {journeys && (
+        <div className="mv-journeys" data-req="PLAN-01">
+          <Tabs label="Journey" options={journeys.map((id) => ({ id, label: JOURNEY_NAME[id] }))} value={journey.personaId} quiet onChange={focus} />
+        </div>
+      )}
       <header className="plan-head">
         <div>
           <p className="h-goal">
@@ -118,24 +140,28 @@ export default function MapScreen() {
             )}
           </p>
           <h1>
-            <SwapText text={zoom === 'tree' ? `${p.goal}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
+            <SwapText text={zoom === 'today' ? 'Today, by the time you have' : zoom === 'week' ? 'This week' : zoom === 'tree' ? `${p.goal}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
           </h1>
         </div>
         <Tabs label="Plan view" options={views} value={zoom} onChange={setView} />
       </header>
 
       <Transition name="board-swap" mode="out-in">
-        {zoom === 'history' ? (
+        {zoom === 'today' ? (
+          <TodayView key="d" />
+        ) : zoom === 'week' ? (
+          <WeekView key="w" />
+        ) : zoom === 'history' ? (
           <History key="h" />
         ) : zoom === 'tree' ? (
           <JourneyTree key="t" />
         ) : zoom === 'journey' ? (
           <div key="j" className="degree">
             {sems(moved).map((s) => (
-              <section key={s.n} className={cx('term', s.c)}>
+              <section key={s.n} className={cx('term', s.c, { 'mv-provisional': mvp && s.c === 'next' && s.n !== 'Sem 6' })}>
                 <header>
                   <h2>{s.n}</h2>
-                  <small>{s.tag}</small>
+                  <small>{mvp && s.c === 'next' && s.n !== 'Sem 6' ? 'Provisional' : s.tag}</small>
                 </header>
                 {s.list.map((c) => (
                   <button key={c.t} className={cx('course', { moved: c.moved && moved, opens: 'open' in c })} data-c={c.t} onClick={c.open ? () => setZoom('skills') : undefined}>

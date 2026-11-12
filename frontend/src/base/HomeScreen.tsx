@@ -213,7 +213,7 @@ export default function HomeScreen() {
                 <b>
                   {JOURNEY_NAME[id]}, {readinessOf(id)}%
                 </b>
-                <small>{i === 0 ? `Leading · ${toGo()} skills to go` : 'Exploring · counts what you share'}</small>
+                <small>{i === 0 ? `In focus · ${toGo()} skills to go` : 'Also open · switch on Plan'}</small>
               </span>
               <Icon name="chev" size={18} className="row-go" />
             </a>

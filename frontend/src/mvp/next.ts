@@ -77,3 +77,44 @@ export function wordsFor(p: Pick) {
     p.why === 'sprint' ? `The exam is in ${p.sprintIn} days. ${p.ev}.` : p.why === 'review' ? `${p.ev}. A short review keeps it.` : p.why === 'unblocks' ? `${p.unblocks} cards wait on this branch. ${p.ev}.` : `${p.ev}.`
   return { title, why, cta: `Start, ${p.minutes} min` }
 }
+
+/* ── the week (PLAN-04): the same ranking, spread over the days ─────────── */
+
+export interface Session { day: number; picks: Pick[]; minutes: number }
+const SIZE: Record<Proof, number> = { new: 30, claimed: 20, practising: 15, fading: 10, proven: 0 }
+
+/**
+ * A week of sessions from the ranked cards, within the hours the student gave. A sprint card comes every day; the
+ * rest go round in rank order, one or two a day. Pure: same cards and budget, same week.
+ */
+export function weekPlan(ranked: Pick[], from: number, hours = 6): Session[] {
+  const budget = hours * 60
+  const sprint = ranked.filter((p) => p.why === 'sprint')
+  const rest = ranked.filter((p) => p.why !== 'sprint')
+  const days: Session[] = Array.from({ length: 7 }, (_, i) => ({ day: from + i, picks: [], minutes: 0 }))
+  let used = 0
+  for (const d of days)
+    for (const s of sprint) {
+      if (used + 20 > budget) break
+      d.picks.push({ ...s, minutes: 20 })
+      d.minutes += 20
+      used += 20
+    }
+  let i = 0
+  for (const p of rest) {
+    const m = SIZE[p.proof]
+    if (!m || used + m > budget) continue
+    let placed = false
+    for (let k = 0; k < 7 && !placed; k++) {
+      const d = days[(i + k) % 7]!
+      if (d.minutes + m <= 60) {
+        d.picks.push({ ...p, minutes: m })
+        d.minutes += m
+        used += m
+        placed = true
+        i = (i + k + 1) % 7
+      }
+    }
+  }
+  return days
+}
