@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
+import Tabs from './Tabs'
 import TiltCard from './TiltCard'
 import { TransitionGroup } from './Transition'
 import { cx } from './cx'
@@ -29,6 +30,9 @@ export default function YouScreen() {
   useTrack(journey, theme)
   const mvp = useMvp()
   const [knows, setKnows] = useState(knowsFor)
+  /* /mvp: one question per view, like the Board. What I know is first because it's what the student can correct. */
+  const [part, setPart] = useState<'know' | 'proof' | 'noticed' | 'sound'>('know')
+  const show = (k: typeof part) => !mvp || part === k
   const key = `${journey.personaId}|${persona().aim}`
   const seen = useRef(key)
   useEffect(() => {
@@ -92,6 +96,23 @@ export default function YouScreen() {
           <h1 className="t-stagger-line t-stagger-line--1">What I know about you</h1>
           <p className="lead t-stagger-line t-stagger-line--2">Everything here shapes your plan. Change or remove anything.</p>
         </div>
+        {mvp && (
+          <div className="mv-you-nav">
+            <Tabs
+              label="About you"
+              options={[
+                { id: 'know', label: 'What I know' },
+                { id: 'proof', label: 'Your proof' },
+                { id: 'noticed', label: 'What I’ve noticed' },
+                { id: 'sound', label: 'How I sound' }
+              ]}
+              value={part}
+              quiet
+              onChange={(v) => setPart(v as typeof part)}
+            />
+          </div>
+        )}
+        {show('know') && (
         <TransitionGroup tag="ul" name="forget" className="knows">
           {knows.map((n, i) => (
             <li key={n.k} className={n.c}>
@@ -131,9 +152,12 @@ export default function YouScreen() {
             </li>
           ))}
         </TransitionGroup>
+        )}
 
-        {mvp && <Observations />}
+        {mvp && part === 'noticed' && <Observations />}
 
+        {show('proof') && (
+        <>
         <h3>Proof so far</h3>
         {mvp && <Heatmap />}
         <div className="proof">
@@ -148,7 +172,9 @@ export default function YouScreen() {
             </div>
           ))}
         </div>
-        {mvp && <VoicePick />}
+        </>
+        )}
+        {mvp && part === 'sound' && <VoicePick />}
       </section>
     </main>
   )

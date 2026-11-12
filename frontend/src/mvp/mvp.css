@@ -380,3 +380,7 @@
 .mv-sc-meta span { display: inline-flex; align-items: center; gap: 1cqw; }
 .mv-sc .sc-courses i { font-size: max(11px, 4.8cqw); }
 .mv-sc .sc-go { min-height: 40px; }
+
+/* ── You (backlog 7): one question per view ── */
+.mv-you-nav { margin: 18px 0 6px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.you.mv .mv-voice { margin-top: 16px; }

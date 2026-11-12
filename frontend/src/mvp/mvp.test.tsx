@@ -95,7 +95,11 @@ describe('/mvp screens', () => {
   it('You shows sources, observations and contest', () => {
     mvp(<YouScreen />)
     expect(screen.getByText('You said, 3 Nov', { exact: false })).toBeTruthy()
-    expect(screen.getByText('What I’ve noticed')).toBeTruthy()
+    // One question per view: proof and observations sit on their own tabs.
+    expect(screen.queryByRole('button', { name: 'This is wrong' })).toBeNull()
+    fireEvent.click(screen.getByRole('tab', { name: 'What I’ve noticed' }))
+    expect(screen.getAllByText('What I’ve noticed').length).toBeGreaterThan(1)
+    fireEvent.click(screen.getByRole('tab', { name: 'Your proof' }))
     expect(screen.getAllByRole('button', { name: 'This is wrong' }).length).toBeGreaterThan(0)
     fireEvent.click(screen.getAllByRole('button', { name: 'I know this' })[0]!)
     expect(screen.getByRole('dialog')).toBeTruthy()
