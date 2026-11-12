@@ -391,3 +391,13 @@
 /* The Boards drawer's lesson rows are links on /mvp. */
 [data-edition='mvp'] a.board-row { line-height: 36px; text-decoration: none; }
 [data-edition='mvp'] a.board-row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+
+/* B5: the Board's picker. Starter questions are links here, styled as the original's chips; each row carries one tag
+   saying why this lesson now. */
+[data-edition='mvp'] .any a { display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 80px; background: var(--glass); border: 1px solid var(--glass-line); color: var(--soft); font-size: 13.5px; font-weight: 700; text-decoration: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); transition: color 150ms ease, background-color 150ms ease, transform 150ms var(--ease-settle); }
+@media (hover: hover) { [data-edition='mvp'] .any a:hover { color: var(--text); background: rgb(255 255 255 / 0.16); } }
+[data-edition='mvp'] .any a:active { transform: scale(0.97); }
+[data-edition='mvp'] .any a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.mv-why { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 8px; vertical-align: 2px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--soft); background: rgb(var(--paper-rgb) / 0.08); white-space: nowrap; }
+.mv-why.first { color: var(--accent-ink); background: var(--accent); }
+@media (max-width: 600px) { .mv-why { display: table; margin: 4px 0 2px; } }

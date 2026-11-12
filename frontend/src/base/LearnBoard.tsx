@@ -1250,12 +1250,22 @@ export default function LearnBoard({ card }: { card?: string }) {
                         <Dim name={l.art} size={56} />
                       </span>
                       <span className="row-copy">
-                        <b>{l.title}</b>
-                        <small>{i === 0 ? `Start here: ${l.why}` : l.why}</small>
+                        <b>
+                          {l.topic}
+                          {l.why && <em className={cx('mv-why', { first: i === 0 })}>{l.why}</em>}
+                        </b>
+                        <small>{l.line}</small>
                       </span>
                       <span className="row-c">
                         <Icon name="chev" size={16} />
                       </span>
+                    </a>
+                  ))}
+                </div>
+                <div className="any fade-up" style={{ '--i': 7 } as CSSProperties}>
+                  {STARTERS.map((t) => (
+                    <a key={t.t} href={`#board/${t.card}`}>
+                      {t.t}
                     </a>
                   ))}
                 </div>
@@ -1827,18 +1837,28 @@ type Board = ReturnType<typeof createBoard>
 const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack' }
 const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium', weak: 'Weak' }
 
-/** The new-board list on /mvp: the lesson the plan picks first, then the others in this journey. */
+/** The new-board list on /mvp (review B5): rows titled by the topic the student knows, the question as the line under
+ * it, and one tag saying why this one now. The plan's pick comes first, then the others in this journey. */
 function lessonCards() {
   const mine = journey.personas[journey.personaId].branches.flatMap((b) => b.skills)
   const top = rank(candidates(), 30, exploring()).find((p) => stockFor(p.id))
   const rest = STOCK.filter((s) => s.card !== top?.id && mine.some((m) => m.id === s.card))
-  return [...(top ? [stockFor(top.id)!] : []), ...rest]
-    .slice(0, 4)
-    .map((s, i) => {
-      const m = mine.find((x) => x.id === s.card)
-      return { card: s.card, title: s.title, art: ART[s.kind] ?? 'tree', why: i === 0 && top ? `${top.t}, the step your plan picks` : m ? `${m.t}: ${m.ev}` : 'Not in your plan yet' }
-    })
+  return [...(top ? [stockFor(top.id)!] : []), ...rest].slice(0, 3).map((s, i) => {
+    const m = mine.find((x) => x.id === s.card)
+    const q = s.title.charAt(0).toLowerCase() + s.title.slice(1)
+    const started = !!m && m.proof !== 'new'
+    const why =
+      i === 0 && top ? 'Your plan’s pick' : m?.proof === 'practising' ? 'One more to prove it' : m?.proof === 'fading' ? 'Fading' : m?.proof === 'proven' ? 'Proven' : m ? 'New' : ''
+    return { card: s.card, topic: m?.t ?? s.title, line: `${started ? 'Continue' : 'Start'}: ${q}`, art: ART[s.kind] ?? 'tree', why }
+  })
 }
+/** The original's three starter questions, kept under the list. Live lessons aren't connected, so each opens the
+ * checked lesson that answers it. */
+const STARTERS = [
+  { t: 'What does a WHERE return?', card: 'sql' },
+  { t: 'Why does recursion need a base case?', card: 'recursion' },
+  { t: 'Can everyone read this text?', card: 'contrast' }
+]
 
 /** A rule as chalk: words in *stars* are underlined, like the original's "Smaller goes left". */
 const chalk = (rule: string) => rule.split('*').map((w, i) => (i % 2 ? <mark key={i}>{w}</mark> : w))
