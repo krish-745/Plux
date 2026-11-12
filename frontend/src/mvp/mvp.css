@@ -339,3 +339,14 @@
   [data-edition='mvp'] .home.mv-solo .mv-strip { margin-top: 12px; }
   [data-edition='mvp'] .home.mv-sub { padding-top: 84px; }
 }
+
+/* ── Landing (backlog 2): the loop in three steps, one working change ── */
+.mv-loop { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 72px 24px 24px; display: grid; gap: 24px; justify-items: center; }
+.mv-loop h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+.mv-loop ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.mv-loop li { position: relative; display: grid; justify-items: start; gap: 6px; padding: 20px; border-radius: 24px; background: var(--row); border: 0.5px solid var(--row-line); }
+.mv-loop li b { font-size: 19px; line-height: 1.25; }
+.mv-loop li small { font-size: 15px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.mv-loop-n { position: absolute; top: 16px; right: 18px; font-size: 13px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+.mv-loop-change { width: min(440px, 100%); }
+@media (max-width: 760px) { .mv-loop ol { grid-template-columns: minmax(0, 1fr); } }

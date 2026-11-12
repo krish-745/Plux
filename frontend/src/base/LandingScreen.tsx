@@ -10,6 +10,7 @@ import Stream from './Stream'
 import { cx } from './cx'
 import type { MoodId } from './moods'
 import { reveal } from './reveal'
+import { useMvp } from '@/mvp/edition'
 
 /* The hero is a real exchange: the board and the professor's face move with each line. */
 const SCRIPT: { line: string; mood: MoodId; at: number }[] = [
@@ -57,7 +58,16 @@ const CHANGES: { t: string; s: string; mood: MoodId }[] = [
   { t: 'OS mid-sem is in 19 days', s: 'I’ve started saving time for it.', mood: 'deadline' }
 ]
 
+/* /mvp: the loop in three steps, each a real moment from the product, instead of five long sections. */
+const LOOP: { n: string; t: string; s: string; mood: MoodId }[] = [
+  { n: '1', t: 'One next step', s: 'For the time you have, with the reason it was chosen. Never a list of ten.', mood: 'listening' },
+  { n: '2', t: 'Prove it on the board', s: 'A short lesson, then one you do alone. Only that counts as proof.', mood: 'proven' },
+  { n: '3', t: 'The plan keeps up', s: 'When the evidence changes, so does the plan. It says what, why, and lets you undo it.', mood: 'replan' }
+]
+
 export default function LandingScreen() {
+  const mvp = useMvp()
+  const [undone, setUndone] = useState(false)
   const [beat, setBeat] = useState(-1)
   const heroLine = SCRIPT[beat]?.line ?? ''
   const heroMood: MoodId = SCRIPT[beat]?.mood ?? 'thinking'
@@ -151,6 +161,32 @@ export default function LandingScreen() {
         </div>
       </section>
 
+      {mvp ? (
+        <section className="mv-loop" aria-labelledby="mv-loop-h">
+          <h2 id="mv-loop-h">How it works</h2>
+          <ol>
+            {LOOP.map((l) => (
+              <li key={l.n}>
+                <span className="mv-loop-n">{l.n}</span>
+                <Face mood={l.mood} size={44} />
+                <b>{l.t}</b>
+                <small>{l.s}</small>
+              </li>
+            ))}
+          </ol>
+          <article className="mv-change mv-loop-change" data-tier="2">
+            <span className="mv-tier">Plan change · {undone ? 'you undid it' : 'done by Funda'}</span>
+            <b>{undone ? 'Databases is back in Sem 6' : 'I moved Databases up to Sem 5'}</b>
+            <p>{undone ? 'Your call. I’ll ask again only if the evidence changes.' : 'You said backend at a product company, and backend rounds test SQL early.'}</p>
+            <div className="mv-acts">
+              <button className="pill small mv-quiet" onClick={() => setUndone((u) => !u)}>
+                <Icon name="undo" size={14} /> {undone ? 'Put it back' : 'Undo'}
+              </button>
+            </div>
+          </article>
+        </section>
+      ) : (
+      <>
       <section className="land-moods">
         <div className="lm-stage">
           <Guide mood={now.mood} size={220} tone="Moon" idle={false} />
@@ -226,6 +262,9 @@ export default function LandingScreen() {
           />
         </div>
       </section>
+
+      </>
+      )}
 
       <section className="land-faq">
         <h2>Fair questions</h2>
