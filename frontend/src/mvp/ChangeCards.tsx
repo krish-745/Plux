@@ -5,6 +5,7 @@
  */
 import { useState } from 'react'
 import Icon from '@/base/Icon'
+import { cx } from '@/base/cx'
 import { TransitionGroup } from '@/base/Transition'
 import { useTrack } from '@/base/store'
 import { feel } from '@/base/theme'
@@ -28,17 +29,18 @@ export default function ChangeCards() {
   )
 }
 
-function ChangeCard({ c }: { c: Change }) {
+/** One change, decided in place. `compact` is Today's peek: one reason line and no source. */
+export function ChangeCard({ c, compact = false }: { c: Change; compact?: boolean }) {
   const [asking, setAsking] = useState(false)
   const proposed = c.state === 'proposed'
   return (
-    <article className="mv-change" data-tier={c.tier}>
+    <article className={cx('mv-change', { compact })} data-tier={c.tier}>
       <small className="mv-tier">
         {TIER_WORD[c.tier]} · {proposed ? 'Proposed' : 'Done'}
       </small>
       <b>{c.title}</b>
       <p>{c.why}</p>
-      <small className="mv-src">Based on: {c.source}</small>
+      {!compact && <small className="mv-src">Based on: {c.source}</small>}
       {asking ? (
         <div className="mv-why" role="group" aria-label="Why not?">
           <span>Why not?</span>
@@ -76,7 +78,7 @@ function ChangeCard({ c }: { c: Change }) {
               </button>
             </>
           )}
-          {c.href && (
+          {c.href && !compact && (
             <a className="mv-see" href={c.href}>
               See it
             </a>

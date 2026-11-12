@@ -13,7 +13,7 @@ import CheckSheet from './CheckSheet'
 import { TEST_OUT } from './checks'
 import { dayLabel, log, provenBy, record } from './log'
 
-const STEPS = {
+export const STEPS = {
   sde: { t: 'Watch MIT 6.006, lecture 5', where: 'Binary search trees, 50 min on MIT OpenCourseWare', due: 1, skill: 'bst', card: 'Search trees' },
   pm: { t: 'Sit in on one user interview', where: 'At the incubator, any slot this week', due: 2, skill: '', card: '' }
 }

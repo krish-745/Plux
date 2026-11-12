@@ -19,9 +19,10 @@ import { askProfessor, feel, rest } from './theme'
 import CalendarStep from '@/mvp/CalendarStep'
 import ChangeCards from '@/mvp/ChangeCards'
 import OutsideStep from '@/mvp/OutsideStep'
+import PeekTiles from '@/mvp/PeekTiles'
 import { PHASE_WORD, SEM_END, phaseOn } from '@/mvp/calendar'
 import { useMvp } from '@/mvp/edition'
-import { log, openChanges } from '@/mvp/log'
+import { log } from '@/mvp/log'
 import { RULE_WORD, candidates, exploring, rank, wordsFor } from '@/mvp/next'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
 import { stockFor } from '@/scenes/stock'
@@ -195,19 +196,7 @@ export default function HomeScreen() {
         </>
         )}
 
-        {view === '' && (
-          <nav className="mv-strip" aria-label="More on Today">
-            <a href="#today/changes">
-              <b>{openChanges().length}</b> {openChanges().length === 1 ? 'change' : 'changes'} to look at
-            </a>
-            <a href="#today/coming">
-              <b>{later.length + 2}</b> coming up
-            </a>
-            <a href="#today/cards">
-              <b>{proven()}</b> cards proven
-            </a>
-          </nav>
-        )}
+        {view === '' && <PeekTiles coming={later.length + 2} />}
 
         {!mvp && (
         <div className="h-ask">
