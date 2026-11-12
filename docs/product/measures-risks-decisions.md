@@ -46,26 +46,14 @@ We do not use streak length or time in app as a success measure.
 | A design journey reads as flattering a panel that builds design tools | It is one of four journeys on the same loop, and the demo leads with the student's problem, never the tools |
 | Explore then converge has no outside evidence | Section 5.9; the Fork is required by the PS regardless |
 | Points and streaks read as unserious to the panel | Points come only from proof; lead with readiness, not points |
-| Thirty-five cards is too much question-writing | Trim list in section 15 |
+| Thirty-five cards is too much question-writing | Trim list in the card-list question, `ops/status.md` |
 | Anonymity slips in a screenshot or seed file | Run the anonymity script on every shipped artefact; check images by eye |
 
 ---
 
 ## 15. Open decisions
 
-For the product lead and tech lead. Each has a default this document assumes.
-
-| # | Decision | Default assumed here | Cost of the other choice |
-| --- | --- | --- | --- |
-| 1 | The third goal family | **Decided 2026-11-11 by the product lead: Design and UX.** | Given up: the PS's own civil-services worked example, and Appendix A coverage is two of four. Civil services is sequenced in Later |
-| 2 | Card list (Appendix A) | 37 listed, about 35 after two cuts | Dropping Working in a design tool, Networks, Picking a segment, Getting users and Statistics leaves 32, close to the PS's indicative 20 to 30, at the price of thinner journeys |
-| 3 | AI engineer as its own journey | Yes, sharing 7 cards with Software engineer | Folding it into Software engineer removes the cheapest explore-then-converge demo |
-| 4 | Which 12 cards go deep on the Board | The list in section 10.1 | None; a choice for the product lead |
-| 5 | Medium evidence earns half points | Yes | The prototype pays 10 either way |
-| 6 | Mock rounds in the MVP | Text-based, rubric-scored | Leaving them out weakens the PS's placement-readiness example |
-| 7 | Cut-offs for strong and medium grades | To be set from the institute's grading scale | none |
-| 8 | Build-order dates | Section 10.2 | none |
-| 9 | Wing owners | Not set | Nobody can start |
+Moved out of the PRD (T011 idea 7). The one settled row is D012 (`ops/decisions/D012-third-goal-family-design.md`): the third goal family is Design and UX. The open ones, each with the default this document assumes, are in the open questions of `ops/status.md`. Wing owners are settled by D007's streams.
 
 ---
 

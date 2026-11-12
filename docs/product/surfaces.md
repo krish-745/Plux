@@ -64,11 +64,11 @@ Four screens and one agent. Navigation is Today, Plan, Board, You. [prototype]
 
 **BRD-09** A 30-minute session ends with past papers ("Trees, then four past papers"). [prototype step]
 
-**Live-generated, code-checked.** [new] This settles the question of scripted versus generated lessons.
+**Live-generated, code-checked.** [new] Why: why.md, §7.3.
 
 - **BRD-10** Lessons are **not scripted**. When the student opens a card, the model writes that lesson at that moment: which components to use, what values, what to say, shaped by the student's goal, level and past mistakes, and drawn from the knowledge base's material for that card.
 - **BRD-11** The model writes the lesson as a scene made of parts from a fixed component library (tree, array, table, code, equation, screen, quote, matrix and so on). A scene that does not fit the library is regenerated.
-- **BRD-12** **The correct answer to every exercise is worked out by the component's own code, never taken on the model's word.** The tree component knows where 7 goes; the table component runs the query; the equation component computes the value; the screen component measures contrast, spacing and target size on a mock interface the student edits. A weak model can produce a dull lesson. It cannot mark a right answer wrong.
+- **BRD-12** **The correct answer to every exercise is worked out by the component's own code, never taken on the model's word.** The tree component knows where 7 goes; the table component runs the query; the equation component computes the value; the screen component measures contrast, spacing and target size on a mock interface the student edits. Why: why.md, §7.3.
 - **BRD-13** Open answers ("say it back") are graded against a fixed checklist, several times, and count only when the gradings agree.
 - **BRD-14** If live generation fails twice, the student gets a stock scene for that card: one generated earlier by the same pipeline and verified. They are never left with an error.
 
@@ -113,13 +113,13 @@ Four screens and one agent. Navigation is Today, Plan, Board, You. [prototype]
 
 ### 7.6 Admin
 
-The PS requires an admin page and a database viewer, and Adobe said it will test with it: add a course, ask for a plan, see whether the course is used.
+The PS requires an admin page and a database viewer. Why: why.md, §7.6.
 
 **MVP contents.**
 - **ADM-01** **Catalogue.** View and edit courses, rules, cards, questions, resources, places.
 - **ADM-02** **Impact preview.** Before saving an edit: "this affects 12 plans". After saving, every affected plan is re-checked and those students get a change card.
 - **ADM-03** **Students.** View and edit any profile, scores and evidence; see the plan history with reasons.
-- **ADM-04** **Time machine.** Move a student forward in time and inject events: a weak or strong quiz, entered grades, a goal change, fewer hours, a moved course. This is how adaptation is demonstrated without months of real use, which the PS explicitly asks for.
+- **ADM-04** **Time machine.** Move a student forward in time and inject events: a weak or strong check, entered grades, a goal change, fewer hours, a moved course. Why: why.md, §7.6.
 - **ADM-05** **Reset.** Return everything to the seed state.
 
 **ADM-06** Admin can be plain. It must be correct.

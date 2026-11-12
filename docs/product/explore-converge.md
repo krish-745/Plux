@@ -8,13 +8,13 @@ depends_on: "loop, systems"
 <!-- prd:09 -->
 ## 5. Explore, then converge
 
-This is our product instinct and a core idea of Funda. No published study or product we found does it [untested]. The PS requires its hardest part regardless: when stated interest and evidence diverge, "the system must surface the gap, adjust the plan to close it, and help the student reassess the goal, rather than ignore either signal".
+Why: why.md, §5.
+
+The PS requires its hardest part regardless: when stated interest and evidence diverge, "the system must surface the gap, adjust the plan to close it, and help the student reassess the goal, rather than ignore either signal".
 
 ### 5.1 The idea
 
-A first-year who is trying design, coding and event management at once is not confused. They are sampling. The usual tools punish this: each one assumes a single fixed goal, so the student either lies to the tool or gets a plan that is wrong within a month.
-
-Funda treats holding several goals as the normal early state, makes each one cheap to try, collects honest evidence on all of them, and brings the student to a well-informed choice at natural moments in the institute's calendar.
+Why: why.md, §5.1.
 
 ### 5.2 Rules
 
@@ -70,7 +70,7 @@ At a checkpoint the student sees one row per journey:
 
 ### 5.7 Committing
 
-**EXP-10** Committing is a deliberate act with its own moment ("Commit to this goal"), because a stated commitment changes behaviour. It is not a lock. A committed journey can be reopened at any checkpoint, and the change is versioned like any other.
+**EXP-10** Committing is a deliberate act with its own moment ("Commit to this goal"). It is not a lock. Why: why.md, §5.7. A committed journey can be reopened at any checkpoint, and the change is versioned like any other.
 
 ### 5.8 By year
 

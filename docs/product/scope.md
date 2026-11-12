@@ -27,7 +27,7 @@ Breadth is what exists for every item. Depth is where we go all the way.
 | SCP-11 | Synthetic students | 50 to 100 or more | 60, plus the 3 in section 6 | Edge cases below |
 | SCP-12 | Board components | none | 8 | Each with a computed answer |
 
-Thirty-five cards is above the PS's indicative 20 to 30. That is deliberate (four journeys in the prototype's card style) and the leads can trim it; see section 15.
+Why: why.md, §10.1.
 
 **SCP-13** **The 12 deep cards.** Recursion, Search trees, Scheduling, Databases; Linear algebra, Evaluating a model; Framing a problem, Metrics, Prioritising, Unit economics; Visual hierarchy, Colour and contrast. [proposed]
 
