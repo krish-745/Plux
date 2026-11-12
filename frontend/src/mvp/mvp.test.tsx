@@ -58,8 +58,14 @@ describe('/mvp screens', () => {
   it('Today’s first screen is the step alone; the rest are one tap away', () => {
     location.hash = 'today'
     const first = mvp(<HomeScreen />)
+    // Review H1: three peek tiles, each showing its one item. The change waiting on you is decided in place.
     expect(screen.queryByText('I moved Databases up to Sem 5')).toBeNull()
-    expect(screen.getByRole('link', { name: /3 changes to look at/ })).toBeTruthy()
+    expect(screen.getByText('Start an OS sprint on Monday')).toBeTruthy()
+    expect(screen.getByRole('link', { name: '2 more changes' })).toBeTruthy()
+    expect(screen.getByText('Watch MIT 6.006, lecture 5')).toBeTruthy()
+    expect(screen.getByText(/Backend engineer, \d+%/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Approve/ }))
+    expect(screen.queryByText('Start an OS sprint on Monday')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Something else' }))
     expect(screen.getByText('Keep your Recursion card')).toBeTruthy()
     first.unmount()
