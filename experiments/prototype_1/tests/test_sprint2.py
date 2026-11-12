@@ -147,7 +147,7 @@ def test_micro_layer_from_kg_reads_real_shape():
 
 
 def test_micro_layer_from_real_kg_if_pulled():
-    from experiments.kg import kglib
+    kglib = pytest.importorskip("experiments.kg.kglib", reason="experiments/kg not present")
 
     if not (kglib.BASE / "SOURCE.json").exists():
         pytest.skip("run experiments/kg/pull.sh")
