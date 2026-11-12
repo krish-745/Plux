@@ -1252,7 +1252,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                       <span className="row-copy">
                         <b>
                           {l.topic}
-                          {l.why && <em className={cx('mv-why', { first: i === 0 })}>{l.why}</em>}
+                          {l.why && <em className={cx('mv-row-why', { first: i === 0 })}>{l.why}</em>}
                         </b>
                         <small>{l.line}</small>
                       </span>
