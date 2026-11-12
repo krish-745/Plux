@@ -74,16 +74,18 @@ The Nov 10 gold files were never found on any machine, so the gold set was rebui
 | Scanned slides | 2 | 1.000 | Clean digital slides saved as images |
 | Scanned tutorials | 4 | 0.925 | Two truss pages score 0.84 to 0.86 only because Chandra includes the IIT Patna logo text, which the references leave out |
 | **All scanned** | **14** | **0.974** | Bar 0.85: met |
-| Text-layer pages | 11 | 0.773 | Lower bound, see below |
+| Text-layer pages | 11 | 0.977 | Against checked references; 0.773 against the raw text layer. Bar 0.90: met |
+| **All pages** | **25** | **0.975** | |
 
-**The text layer is not ground truth.** On 4 of the 11 text-layer pages, Chandra is right and the reference is wrong:
+**The text layer is not ground truth.** It was wrong or incomplete on 7 of the 11 text-layer pages, so those references were checked against the page images too, using the text layer (not Chandra) as the draft:
 
-- `pyq_text_01`: the text layer is an old scanner OCR ("C0Cl", "L2xB"); Chandra reads "C0C1", "12x8".
-- `pyq_text_03`: the header is an image, so the text layer doesn't have it.
+- `pyq_text_01`, `pyq_text_02`, `pyq_text_03`: the text layer is an old scanner OCR ("L2xB" for "12x8", "intemet", out-of-order blocks). One of them misses a whole question.
 - `slide_text_02`: the text layer turns the equations into stray symbols.
-- `lab_text_03`: the text layer skips a grid figure that Chandra transcribes as a table.
+- `slide_text_04`, `lab_text_02`, `lab_text_03`: the text layer skips text inside figures (rotated labels, diagram labels, three character grids).
 
-The other 7 pages score 0.82 to 1.00. The 0.90 bar for text-layer pages can't be judged until those references are checked the same way as the scanned ones.
+Chandra's own misses on these pages: it "corrects" the slide's spelling "Aggregration", reads `.asciiz "CS2102"` as `.asciir "CS2100"`, and leaves out the diagram labels on `slide_text_02`.
+
+The scorer had a bug from the first fix: its HTML-tag rule treated code such as `Year<2005) ... >` as a tag and deleted the text between. It now matches real tags only, and also ignores code-fence languages and LaTeX `aligned` environments.
 
 **Limits**
 
@@ -94,6 +96,6 @@ The other 7 pages score 0.82 to 1.00. The 0.90 bar for text-layer pages can't be
 
 **Next**
 
-1. Check the text-layer references against the page images and rescore.
-2. tech-3 signs off the open points in `reference/STATUS.md`.
-3. Rerun RapidOCR on v2 for the route comparison.
+1. tech-3 signs off the open points in `reference/STATUS.md`.
+2. Rerun RapidOCR on v2 for the route comparison.
+3. Add poorer scans to the gold set; nearly all 25 pages are clean, so these scores are near the ceiling.

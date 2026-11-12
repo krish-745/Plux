@@ -53,3 +53,16 @@ def test_dashes_inside_text_are_kept():
 def test_horizontal_rules_and_dollar_signs_do_not_count():
     assert norm("A\n\n---\n\nB") == norm("A\n\nB")
     assert norm("tangent '$F^u$'") == norm("tangent 'F<sup>u</sup>'")
+
+
+def test_comparisons_in_code_are_not_html():
+    code = "lda(x, subset=Year<2005)\nLine2: subset(Smarket,Year==2005)\nif (a > b)"
+    assert "line2" in norm(code)
+    assert norm("<b>bold</b> text") == "bold text"
+
+
+def test_code_fences_and_latex_environments_do_not_count():
+    assert norm("```c\nint x;\n```") == norm("```\nint x;\n```")
+    ref = "$M_{AB} = \\mathbf{i} \\bullet \\mathbf{M}_A$"
+    hyp = "$$\\begin{aligned} M_{AB} &= \\mathbf{i} \\cdot \\mathbf{M}_A \\\\ \\end{aligned}$$"
+    assert norm(ref) == norm(hyp)

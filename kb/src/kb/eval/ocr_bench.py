@@ -17,15 +17,17 @@ _BULLET = re.compile(r"(?m)^[ \t]*[-+*][ \t]+")                             # `-
 _LEADER = re.compile(r"(?:\\?_){3,}|\.{3,}|…")                              # dot leaders and ___ blanks
 _ESCAPE = re.compile(r"\\([_$&%#{}])")                                      # `\_`, `\$` -> `_`, `$`
 _WRAPPER = re.compile(r"\\(?:text|textbf|textit|mathrm|mathbf|boxed|operatorname)\{")
-_HTML = re.compile(r"<sup>(.*?)</sup>|<sub>(.*?)</sub>|<[^>]+>")
+_HTML = re.compile(r"<sup>(.*?)</sup>|<sub>(.*?)</sub>|</?[A-Za-z][A-Za-z0-9]*(?:\s[^<>]*)?/?>")  # real tags only, not `x<5 ... y>2`
+_FENCE = re.compile(r"(?m)^[ \t]*```.*$")                                  # code fences, with or without a language
+_ENV = re.compile(r"\\(?:begin|end)\{[a-z*]+\}|\\\\|(?<=\s)&(?=\s*[=+\-])|^&")  # \begin{aligned}, \\, alignment &
 _LATEX_SYMBOLS = {r"\times": "×", r"\cdot": "·", r"\rightarrow": "→", r"\to": "→", r"\Rightarrow": "⇒",
                   r"\leftarrow": "←", r"\alpha": "α", r"\beta": "β", r"\gamma": "γ", r"\theta": "θ",
                   r"\lambda": "λ", r"\mu": "μ", r"\pi": "π", r"\sigma": "σ", r"\leq": "≤", r"\geq": "≥",
-                  r"\neq": "≠", r"\quad": " ", r"\,": " ", r"\;": " "}
+                  r"\neq": "≠", r"\bullet": "·", r"\cdots": "...", r"\ldots": "...", r"\quad": " ", r"\,": " ", r"\;": " "}
 _LATEX_SYMBOL = re.compile("(?:" + "|".join(re.escape(k) for k in sorted(_LATEX_SYMBOLS, key=len, reverse=True))
                            + r")(?<=[^A-Za-z])|(?:" + "|".join(re.escape(k) for k in _LATEX_SYMBOLS if k[-1].isalpha())
                            + r")(?![A-Za-z])")
-_QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "−": "-", "–": "-"})
+_QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "−": "-", "–": "-", "•": "·"})
 _OPERATOR = re.compile(r"\s*([×=+])\s*")                                    # `28 × 28` == `28×28`
 
 
@@ -51,12 +53,14 @@ def norm(t: str) -> str:
     around `×`, `=`, `+` and before punctuation; straighten quotes."""
     t = _CAPTION.sub("", t)
     t = _TABLE_RULE.sub("", t)
+    t = _FENCE.sub("", t)
     t = _HEADING.sub("", t)
     t = _RULE.sub("", t)
     t = _BULLET.sub("", t)
     t = _LEADER.sub(" ", t)
     t = _HTML.sub(_html, t)
     t = _unwrap(t)
+    t = _ENV.sub(" ", t)
     t = _LATEX_SYMBOL.sub(lambda m: _LATEX_SYMBOLS[m.group(0)], t)
     t = _ESCAPE.sub(r"\1", t)
     t = t.translate(_QUOTES).replace("$", "")
