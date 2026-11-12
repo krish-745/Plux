@@ -10,6 +10,7 @@ import { reveal } from './reveal'
 import { useTrack } from './store'
 import { COLOURS, setAccent, theme } from './theme'
 import { useMvp } from '@/mvp/edition'
+import VoicePick from '@/mvp/VoicePick'
 import { Contest, Heatmap, Observations, SOURCES } from '@/mvp/YouMore'
 
 type Know = { k: string; v: string; i: string; c: string }
@@ -147,6 +148,7 @@ export default function YouScreen() {
             </div>
           ))}
         </div>
+        {mvp && <VoicePick />}
       </section>
     </main>
   )

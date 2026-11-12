@@ -229,3 +229,49 @@
 @media (max-width: 600px) {
   .mv-today li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+
+/* ── the dock's replies (PROF-03) ── */
+.mv-reply { position: absolute; bottom: calc(100% + 56px); left: 50%; translate: -50% 0; width: min(520px, calc(100vw - 32px)); max-height: min(60dvh, 520px); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 10px; padding: 16px 18px; border-radius: 24px; background: var(--ink); border: 1px solid var(--row-line); box-shadow: var(--drop), 0 24px 60px rgb(0 0 0 / 0.35); text-align: left; white-space: normal; animation: mv-up 260ms var(--ease-settle) both; z-index: 3; }
+.mv-reply header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.mv-reply header small { font-size: 13px; color: var(--faint); line-height: 1.4; }
+.mv-reply-text { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.mv-reply-cards { display: grid; gap: 6px; }
+.mv-reply-cards li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 12px; border-radius: 14px; background: var(--row); }
+.mv-reply-cards small { grid-column: 1 / -1; font-size: 13.5px; color: var(--soft); }
+.mv-proof { font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 8px; background: rgb(var(--paper-rgb) / 0.08); }
+.mv-proof.proven { color: var(--good); }
+.mv-proof.fading { color: var(--c-mar); }
+.mv-reply-step { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: 16px; background: var(--primary); color: var(--primary-ink); font-weight: 700; transition: transform 150ms var(--ease-settle); }
+.mv-reply-step:active { transform: scale(0.98); }
+.mv-reply-step span { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; white-space: nowrap; }
+.mv-cites summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--soft); min-height: 32px; display: flex; align-items: center; }
+.mv-cites ul { display: grid; gap: 4px; padding: 4px 0 0 2px; font-size: 13.5px; color: var(--soft); }
+.mv-sample { font-size: 12px; color: var(--faint); }
+@keyframes mv-up { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { @keyframes mv-up { from { opacity: 0; } to { opacity: 1; } } }
+
+/* ── You: the Professor's voice (YOU-05) ── */
+.mv-voice { margin-top: 28px; display: grid; gap: 10px; }
+.mv-voice-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mv-voice-opt { display: grid; gap: 2px; min-height: 64px; padding: 10px 14px; border-radius: 18px; text-align: left; background: var(--row); border: 1px solid var(--row-line); color: var(--text); transition: background-color 150ms ease, transform 150ms var(--ease-settle); }
+.mv-voice-opt:active { transform: scale(0.97); }
+@media (hover: hover) { .mv-voice-opt:hover { background: var(--row-up); } }
+.mv-voice-opt.on { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+.mv-voice-opt small { font-size: 13px; opacity: 0.75; }
+.mv-voice-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mv-voice-sample { font-size: 15px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.mv-voice-sample small { display: block; font-size: 12.5px; font-weight: 700; color: var(--faint); }
+@media (max-width: 600px) { .mv-voice-opts { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Onboarding: other journeys to explore (ONB-04) ── */
+.mv-also { display: grid; justify-items: center; gap: 10px; margin-top: 16px; text-align: center; animation: mv-up 260ms var(--ease-settle) both; }
+.mv-also p { font-size: 15px; color: var(--soft); text-wrap: balance; }
+.mv-also p b { color: var(--text); }
+.mv-also-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.mv-also-opt { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; font-size: 15px; font-weight: 700; color: var(--text); background: var(--row); border: 1px solid var(--row-line); transition: background-color 150ms ease, transform 150ms var(--ease-settle); }
+.mv-also-opt small { font-size: 12px; font-weight: 500; color: var(--faint); }
+.mv-also-opt.on { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+.mv-also-opt.on small { color: inherit; opacity: 0.7; }
+.mv-also-opt:disabled { opacity: 0.4; }
+.mv-also-opt:not(:disabled):active { transform: scale(0.96); }
+.mv-also-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

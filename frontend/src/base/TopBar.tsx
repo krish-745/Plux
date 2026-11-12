@@ -9,6 +9,9 @@ import { journey, multiplier, nextMultiplier, persona } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { theme } from './theme'
+import DockReply from '@/mvp/DockReply'
+import { useMvp } from '@/mvp/edition'
+import { reply as answer, type Reply } from '@/mvp/professor'
 
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
@@ -20,6 +23,9 @@ export default function TopBar({ screen }: { screen: string }) {
   const [open, setOpen] = useState(false)
   const [listening, setListening] = useState(false)
   const [draft, setDraft] = useState('')
+  const mvp = useMvp()
+  /* On /mvp the dock answers in place (PROF-03). The prototype sends every question to the Board. */
+  const [said, setSaid] = useState<{ q: string; r: Reply } | null>(null)
   // Window listeners read these between renders.
   const live = useRef({ open, draft, listening })
   live.current = { open, draft, listening }
@@ -80,6 +86,12 @@ export default function TopBar({ screen }: { screen: string }) {
 
   function go() {
     if (!draft.trim()) return
+    if (mvp) {
+      setSaid({ q: draft.trim(), r: answer(draft) })
+      setDraft('')
+      guide.current?.feel('listening', 1200)
+      return
+    }
     location.hash = 'board'
   }
   function chip(c: string) {
@@ -108,7 +120,7 @@ export default function TopBar({ screen }: { screen: string }) {
       const l = live.current
       if (!l.open || l.draft.trim() || l.listening) return
       const t = e.target as Element
-      if (!t.closest('.navp, .mascot')) conceal()
+      if (!t.closest('.navp, .mascot, .mv-reply')) conceal()
     }
     const onKey = (e: KeyboardEvent) => {
       const field = ['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)
@@ -190,6 +202,7 @@ export default function TopBar({ screen }: { screen: string }) {
       </div>
 
       <div className={cx('navp', { open, listening })}>
+        {mvp && open && said && <DockReply q={said.q} r={said.r} onClose={() => setSaid(null)} />}
         <div className="navp-chips" inert={!open}>
           {chips.map((c, i) => (
             <button key={c} type="button" style={{ '--i': i } as CSSProperties} onClick={() => chip(c)}>

@@ -11,6 +11,8 @@ import { PERSONAS, journey, persona, setProof, toGo, type PersonaId, type Proof,
 import type { MoodId } from './moods'
 import { reveal } from './reveal'
 import { useTrack } from './store'
+import { useMvp } from '@/mvp/edition'
+import { JOURNEYS, prefs, type JourneyId, type Voice } from '@/mvp/prefs'
 
 const STEPS = ['meet', 'who', 'goal', 'sharpen', 'background', 'claim', 'check', 'time', 'voice', 'reveal'] as const
 const SECTION_ENDS = [3, 7, 10]
@@ -80,7 +82,8 @@ const FLOATS = [
 ]
 
 export default function OnboardingScreen() {
-  useTrack(journey)
+  useTrack(journey, prefs)
+  const mvp = useMvp()
   const [at, setAt] = useState(0)
   const step = STEPS[at]!
   const [dir, setDir] = useState(1)
@@ -232,7 +235,14 @@ export default function OnboardingScreen() {
     guide.current?.lookAt(e.currentTarget as Element)
     guide.current?.react(beat)
   }
+  /* ONB-04 on /mvp: up to three journeys in all, the picked tile leading. "Not sure" is an answer too. */
+  function toggleAlso(id: JourneyId) {
+    prefs.notSure = false
+    if (prefs.also.includes(id)) prefs.also = prefs.also.filter((x) => x !== id)
+    else if (prefs.also.length < 2) prefs.also = [...prefs.also, id]
+  }
   function pickGoal(id: PersonaId, e: React.MouseEvent) {
+    if (mvp) prefs.also = prefs.also.filter((x) => x !== id)
     if (goal !== id) {
       setClaims([])
       setResults([])
@@ -252,6 +262,7 @@ export default function OnboardingScreen() {
   }
   function pickVoice(id: string, e: React.MouseEvent) {
     setVoice(id)
+    if (mvp) prefs.voice = id as Voice
     guide.current?.lookAt(e.currentTarget)
     guide.current?.feel(VOICE_MOOD[id]!)
   }
@@ -420,6 +431,24 @@ export default function OnboardingScreen() {
                       </button>
                     ))}
                   </div>
+                  {mvp && goal && (
+                    <div className="mv-also" data-req="ONB-04">
+                      <p id="mv-also-h">
+                        <b>{GOALS.find((g) => g.id === goal)!.t}</b> leads. Exploring anything else? Up to two more.
+                      </p>
+                      <div className="mv-also-opts" role="group" aria-labelledby="mv-also-h">
+                        {JOURNEYS.filter((j) => j.id !== goal).map((j) => (
+                          <button key={j.id} type="button" className={cx('mv-also-opt', { on: prefs.also.includes(j.id) })} aria-pressed={prefs.also.includes(j.id)} disabled={!prefs.also.includes(j.id) && prefs.also.length >= 2} onClick={() => toggleAlso(j.id)}>
+                            {j.t}
+                            {!j.planned && <small>noted for now</small>}
+                          </button>
+                        ))}
+                        <button type="button" className={cx('mv-also-opt', { on: prefs.notSure })} aria-pressed={prefs.notSure} onClick={() => ((prefs.notSure = !prefs.notSure), (prefs.also = []))}>
+                          Not sure yet
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </>
               ) : step === 'sharpen' ? (
                 <>

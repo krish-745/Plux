@@ -43,3 +43,17 @@ describe('the calendar slot (HOME-08)', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true')
   })
 })
+
+import VoicePick from './VoicePick'
+import { prefs } from './prefs'
+describe('voice (YOU-05)', () => {
+  it('is one choice of three, and the sample follows it', async () => {
+    const { fireEvent } = await import('@testing-library/react')
+    render(<VoicePick />)
+    fireEvent.click(screen.getByRole('radio', { name: /Crisp/ }))
+    expect(screen.getByRole('radio', { name: /Crisp/ }).getAttribute('aria-checked')).toBe('true')
+    expect(screen.getByRole('radio', { name: /Warm/ }).getAttribute('aria-checked')).toBe('false')
+    expect(screen.getByText(/Wrong turn at 3/)).toBeTruthy()
+    prefs.voice = 'Warm'
+  })
+})
