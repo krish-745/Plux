@@ -45,7 +45,6 @@ text.sb-text { fill: var(--soft); }
 .mv-rung { display: block; }
 .mv-rung span { display: block; }
 .scaffold .pill.matte { margin-top: 10px; font-family: var(--ui); }
-.mv-board-seam { max-width: 560px; margin: 14px auto 0; font-size: 13.5px; line-height: 1.5; color: var(--faint); text-align: center; text-wrap: balance; }
 
 /* The drawing always fits the chalk page (review B2): nothing scrolls sideways or hides under the toolbar. On a phone
    it scales down, so its small labels are drawn larger to stay readable. */

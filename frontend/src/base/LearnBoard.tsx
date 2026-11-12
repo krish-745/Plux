@@ -1259,9 +1259,6 @@ export default function LearnBoard({ card }: { card?: string }) {
                     </a>
                   ))}
                 </div>
-                <p className="mv-board-seam fade-up" style={{ '--i': 7 } as CSSProperties}>
-                  Lessons written live for you aren’t connected yet. These were written and checked ahead of time.
-                </p>
               </>
             ) : (
             <div className="cards">
@@ -1867,7 +1864,7 @@ function LessonRows({ b }: { b: Board }) {
           ))}
         </section>
       ))}
-      <p className="muted">Each one is a checked lesson. Lessons written for you show up here once the Professor is connected.</p>
+      <p className="muted">Boards you start with your own question show up here.</p>
     </>
   )
 }
