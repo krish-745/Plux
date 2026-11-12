@@ -19,11 +19,15 @@ export type Reply =
   | { kind: 'lesson'; text: string; card: string; title: string; cites: string[] }
   | { kind: 'decline'; text: string; cites: string[] }
 
-/** The rules the dock can name when something isn't possible (PROF-08). Sample rules, as the knowledge base will hold them. */
+/** The rules the dock can name when something isn't possible (PROF-08). These are sample rules, labelled as such,
+ *  until the knowledge base (stream 3) holds the institute's own (PRN-02). */
 export const RULES = {
-  creditCap: { id: 'R-03', t: 'At most 24 credits a semester', source: 'Academic rules, section 4.2' },
-  examAttendance: { id: 'R-07', t: 'Mid-sems can’t be skipped; a missed one needs a medical certificate', source: 'Examination rules, section 2.1' }
+  creditCap: { id: 'R-03', t: 'At most 24 credits a semester', source: 'Sample rule, not yet from the institute’s rulebook' },
+  examAttendance: { id: 'R-07', t: 'Mid-sems can’t be skipped; a missed one needs a medical certificate', source: 'Sample rule, not yet from the institute’s rulebook' },
+  pastTerm: { id: 'R-01', t: 'A finished semester can’t be changed', source: 'Sample rule, not yet from the institute’s rulebook' }
 }
+/** Sem 5 is the current one in the sample data. */
+const CURRENT_SEM = 5
 
 const allCards = () => Object.values(PERSONAS).flatMap((p) => p.branches.flatMap((b) => [...b.skills, b.more]))
 const ref = (s: { id: string; t: string; proof: Proof; ev: string }): CardRef => ({ id: s.id, t: s.t, proof: s.proof, ev: s.ev })
@@ -64,8 +68,12 @@ export function reply(raw: string): Reply {
   if (move) {
     const what = cardIn(move[2]!) ?? (move[2]!.includes('database') ? { t: 'Databases' } : move[2]!.includes('network') ? { t: 'Networks' } : null)
     if (what) {
-      const change = add({ tier: 2, title: `${move[1]![0]!.toUpperCase()}${move[1]!.slice(1)} ${what.t}${move[3] ? ` to ${move[3]}` : ''}`, why: 'You asked for it in chat. Nothing else in the plan breaks; the readiness forecast drops about 2 points.', source: 'You said, in the dock', state: 'proposed' })
-      return { kind: 'change', text: opener(v, 'I can do that. Here’s the change; it waits for your yes.', 'Drafted. Approve it on Home.', 'Drafted, with what it costs. Your call.'), change, cites: ['Your plan', 'Credit and prerequisite rules, checked'] }
+      // PRN-03: the one check that runs here in code is the semester; credits and prerequisites wait for the planner.
+      const sem = Number(move[3]?.match(/sem(?:ester)?\s*(\d)/)?.[1])
+      if (sem && sem < CURRENT_SEM)
+        return { kind: 'decline', text: `I can’t move it to Sem ${sem}: ${RULES.pastTerm.t.toLowerCase()} (${RULES.pastTerm.id}). The nearest I can do is Sem ${CURRENT_SEM}, which is this one.`, cites: [`${RULES.pastTerm.id}, ${RULES.pastTerm.source}`] }
+      const change = add({ tier: 2, title: `${move[1]![0]!.toUpperCase()}${move[1]!.slice(1)} ${what.t}${move[3] ? ` to ${move[3]}` : ''}`, why: `You asked for it in chat. I checked that ${sem ? `Sem ${sem} hasn’t happened yet` : 'it’s a change to a term still ahead'}; credits and prerequisites get checked once the planner is connected, so this waits for your yes.`, source: 'You said, in the dock', state: 'proposed' })
+      return { kind: 'change', text: opener(v, 'Here’s the change, drafted; it waits for your yes.', 'Drafted. Approve it on Home.', 'Drafted. Your call.'), change, cites: ['Your plan', `${RULES.pastTerm.id}, ${RULES.pastTerm.source}`] }
     }
   }
 

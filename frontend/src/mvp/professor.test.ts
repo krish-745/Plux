@@ -51,6 +51,12 @@ describe('the dock (PROF-02..10)', () => {
     expect(r.kind).not.toBe('change')
     expect(log.changes.length).toBe(before)
   })
+  it('a move into a finished semester is refused with the rule; no rule is claimed that didn’t run', () => {
+    expect(reply('move databases to sem 4').text).toMatch(/R-01/)
+    const r = reply('move databases to sem 6')
+    expect(r.cites.join(' ')).not.toMatch(/prerequisite rules, checked/i)
+    expect(r.kind === 'change' && r.change.why).toMatch(/checked that Sem 6 hasn’t happened yet/)
+  })
   it('what isn’t possible names the rule and the nearest option', () => {
     const r = reply('can I take 30 credits this sem')
     expect(r.kind).toBe('decline')
