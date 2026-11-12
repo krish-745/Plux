@@ -95,6 +95,11 @@ describe('the validator', () => {
     expect(validateScene({ ...good, beats: [{ say: 'x', draw: ['n99'] }, ...good.beats] }).ok).toBe(false)
     expect(validateScene({ ...good, variant: { ...good.variant, data: good.data } }).ok).toBe(false)
   })
+  it('keeps the rule to one short chalk line with its key terms underlined (review B4)', () => {
+    expect(validateScene({ ...good, rule: 'Smaller goes left, bigger goes right, at every node on the way down.' }).ok).toBe(false)
+    expect(validateScene({ ...good, rule: 'Smaller goes left. Bigger goes right.' }).ok).toBe(false)
+    expect(validateScene({ ...good, rule: 'Smaller goes *left*. Bigger goes *right*.' }).ok).toBe(true)
+  })
   it('rejects a trap that gives the right answer', () => {
     const unit = STOCK.find((s) => s.card === 'unit')!
     const d = unit.data as { traps: { expr: string; why: string }[] }

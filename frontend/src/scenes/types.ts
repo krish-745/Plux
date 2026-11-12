@@ -39,7 +39,8 @@ export interface Scene {
   data: unknown
   /** BRD-02 to BRD-05: why, build, rule, your turn. The arc's chapters are read off the beats in order. */
   beats: Beat[]
-  /** BRD-04: the idea stated once, plainly. */
+  /** BRD-04: the idea stated once, plainly, as one short chalk line (at most 9 words). Key terms go in *stars* and are
+   * underlined on the board, as in the original's "Smaller goes *left*. Bigger goes *right*." */
   rule: string
   /** BRD-07: an unseen variant, answered with no help. */
   variant: { data: unknown; ask: Ask; say: string }

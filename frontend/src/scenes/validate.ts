@@ -38,6 +38,8 @@ export function validateScene(raw: unknown): Checked {
   const kind = raw.kind as Kind
   const c = componentOf<unknown>(kind)
   if (!str(raw.card, 30) || !str(raw.title, 80) || !str(raw.rule, 200)) errors.push('A scene needs a card, a title and a rule')
+  else if (String(raw.rule).replace(/\*/g, '').trim().split(/\s+/).length > 9) errors.push('The rule is one short chalk line: 9 words at most')
+  else if (!/\*[^*]+\*/.test(String(raw.rule))) errors.push('The rule underlines its key terms: put them in *stars*')
 
   const dataErrs = c.check(raw.data)
   if (dataErrs.length) return { ok: false, errors: [...errors, ...dataErrs] }

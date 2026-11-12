@@ -17,7 +17,7 @@ export const STOCK: Scene[] = [
       { say: 'The whole rule: smaller goes left, bigger goes right. At every node, not just the top.', mark: ['n8'] },
       { say: 'Now 7 arrives. Where does it land?', ask: { q: 'place', prompt: 'Tap where 7 goes.', claimed: 's6R' } }
     ],
-    rule: 'Smaller goes left, bigger goes right, at every node on the way down.',
+    rule: 'Smaller goes *left*. Bigger goes *right*.',
     variant: { data: { keys: [20, 12, 30, 25, 40], insert: 27 }, ask: { q: 'place', prompt: 'Where does 27 go?' }, say: 'A new tree, no help this time. Where does 27 go?' },
     sayBack: { prompt: 'In one line: how do you find where a new key goes?', checklist: [
       { id: 'cmp', label: 'Compares at each node', any: ['compare', 'each node', 'every node', 'at each', 'check'] },
@@ -34,7 +34,7 @@ export const STOCK: Scene[] = [
       { say: 'The rule: compare the share each step keeps, not the raw drop. Big numbers shrink the most just by being big.' },
       { say: 'Which step leaks worst?', ask: { q: 'leak', prompt: 'Tap the step that loses the biggest share.', claimed: 't2' } }
     ],
-    rule: 'Find the step that keeps the smallest share of the people who reached it. Fix that one first.',
+    rule: 'Fix the step with the *smallest share* first.',
     variant: { data: { stages: [{ label: 'Saw the ad', n: 5000 }, { label: 'Opened', n: 900 }, { label: 'Paid', n: 600 }] }, ask: { q: 'leak', prompt: 'Which step leaks worst?' }, say: 'A different product. On your own: where’s the leak?' },
     sayBack: { prompt: 'In one line: how do you find the step to fix first?', checklist: [
       { id: 'share', label: 'Compares shares or rates', any: ['share', 'rate', 'percent', '%', 'ratio', 'proportion'] },
@@ -51,7 +51,7 @@ export const STOCK: Scene[] = [
       { say: 'The rule: go down until the base case answers, then multiply your way back up.', mark: ['f3'] },
       { say: 'So what does the top call return?', ask: { q: 'value', prompt: 'What does factorial(4) return?', claimed: 'v:24' } }
     ],
-    rule: 'Calls stack up until the base case answers; then each frame finishes on the way back up.',
+    rule: 'Down to the *base case*, then back *up*.',
     variant: { data: { fn: 'sum', args: [5] }, ask: { q: 'value', prompt: 'What does sum(5) return?' }, say: 'A different function. No help: what does sum(5) return?' },
     sayBack: { prompt: 'In one line: how does a recursive call get its answer?', checklist: [
       { id: 'base', label: 'Names the base case', any: ['base case', 'base', 'stops'] },
@@ -68,7 +68,7 @@ export const STOCK: Scene[] = [
       { say: 'The rule for shortest job first: when the CPU frees up, run the shortest job that has already arrived. No interrupting.' },
       { say: 'Work out the average wait.', ask: { q: 'wait', prompt: 'What’s the average waiting time?', claimed: 'v:5' } }
     ],
-    rule: 'When the CPU frees up, run the shortest job that has arrived. Wait = finish − arrival − burst.',
+    rule: 'Run the *shortest* job that has *arrived*.',
     variant: { data: { procs: [{ id: 'A', arrive: 0, burst: 5 }, { id: 'B', arrive: 1, burst: 2 }, { id: 'C', arrive: 2, burst: 6 }], policy: 'sjf' }, ask: { q: 'wait', prompt: 'Average waiting time?' }, say: 'New jobs, same rule, on your own.' },
     sayBack: { prompt: 'In one line: how does shortest job first pick?', checklist: [
       { id: 'short', label: 'Shortest burst', any: ['shortest', 'smallest', 'least time', 'quickest'] },
@@ -85,7 +85,7 @@ export const STOCK: Scene[] = [
       { say: 'The rule: WHERE tests every row on its own. A row comes back only if the test is true for it. Watch the edges.' },
       { say: 'How many rows come back?', ask: { q: 'count', prompt: 'How many rows does this return?', claimed: 'v:3' } }
     ],
-    rule: 'WHERE tests each row on its own; only rows where the test is true come back. Mind >= versus >.',
+    rule: 'WHERE tests *each row* alone. Mind the *edge*.',
     variant: { data: { name: 'courses', cols: ['code', 'credits', 'sem'], rows: [['CS201', 4, 3], ['CS204', 4, 4], ['MA102', 3, 2], ['HS101', 2, 1]], where: { col: 'credits', op: '>', value: 3 } }, ask: { q: 'count', prompt: 'How many rows come back?' }, say: 'A new table. On your own: how many rows?' },
     sayBack: { prompt: 'In one line: what does WHERE do?', checklist: [
       { id: 'row', label: 'Row by row', any: ['each row', 'every row', 'row'] },
@@ -101,7 +101,7 @@ export const STOCK: Scene[] = [
       { say: 'The rule: reach times impact, divided by effort. Big reach alone doesn’t win.' },
       { say: 'Which idea scores highest?', ask: { q: 'top', prompt: 'Tap the idea to build first.', claimed: 'r3' } }
     ],
-    rule: 'Score = reach × impact ÷ effort. Build the highest score first.',
+    rule: '*Reach × impact ÷ effort*. Highest goes first.',
     variant: { data: { name: 'ideas', cols: ['idea', 'reach', 'impact', 'effort'], rows: [['Reminders', 700, 1, 1], ['Mock tests', 300, 3, 2], ['Leaderboard', 800, 1, 3]], score: { mul: ['reach', 'impact'], div: 'effort' } }, ask: { q: 'top', prompt: 'Which first?' }, say: 'New ideas, no help: which goes first?' },
     sayBack: { prompt: 'In one line: how do you pick what to build first?', checklist: [
       { id: 'reach', label: 'Reach and impact', any: ['reach', 'impact', 'people'] },
@@ -117,7 +117,7 @@ export const STOCK: Scene[] = [
       { say: 'The rule: lifetime value is what you keep per month times how long they stay. Divide by what it cost to win them. Above 3 is healthy.' },
       { say: 'Work it out.', ask: { q: 'value', prompt: 'What’s LTV ÷ CAC?', claimed: 'v:3' } }
     ],
-    rule: 'LTV = price × margin × months. Healthy when LTV ÷ CAC is 3 or more.',
+    rule: 'Healthy when *LTV ÷ CAC* is *3* or more.',
     variant: { data: { name: 'LTV ÷ CAC', expr: 'price * margin * months / cac', vars: { price: 200, margin: 0.5, months: 12, cac: 400 }, traps: [{ expr: 'price * months / cac', why: 'That leaves out the margin.' }] }, ask: { q: 'value', prompt: 'LTV ÷ CAC?' }, say: 'A cheaper plan. On your own.' },
     sayBack: { prompt: 'In one line: when is a customer worth winning?', checklist: [
       { id: 'ltv', label: 'Lifetime value', any: ['lifetime', 'ltv', 'over time', 'months'] },
@@ -134,7 +134,7 @@ export const STOCK: Scene[] = [
       { say: 'The rule: precision asks, of what it flagged, how much was right. True positives over everything it flagged.' },
       { say: 'What’s the precision?', ask: { q: 'value', prompt: 'Precision = ?', claimed: 'v:0.8' } }
     ],
-    rule: 'Precision = TP ÷ (TP + FP): of what it flagged, how much was right.',
+    rule: 'Precision: of the *flagged*, how many were *right*.',
     variant: { data: { name: 'Precision', expr: 'tp / (tp + fp)', vars: { tp: 18, fp: 2, fn: 12 }, traps: [{ expr: 'tp / (tp + fn)', why: 'That’s recall.' }] }, ask: { q: 'value', prompt: 'Precision = ?' }, say: 'A new model. No help.' },
     sayBack: { prompt: 'In one line: what does precision measure?', checklist: [
       { id: 'flag', label: 'Of what it flagged', any: ['flagged', 'predicted', 'said yes', 'positive'] },
@@ -150,7 +150,7 @@ export const STOCK: Scene[] = [
       { say: 'The rule: a row of A goes across, a column of B goes down. Multiply the pairs and add.' },
       { say: 'Top-right cell of the product?', ask: { q: 'cell', at: [0, 1], prompt: 'What goes in row 1, column 2?', claimed: 'v:10' } }
     ],
-    rule: 'Cell (r, c) of A·B = row r of A times column c of B, pair by pair, added.',
+    rule: 'A *row* times a *column*, pair by pair, added.',
     variant: { data: { a: [[1, 2, 0], [3, 1, 1]], b: [[2, 1], [0, 1], [4, 3]] }, ask: { q: 'cell', at: [1, 0], prompt: 'Row 2, column 1?' }, say: 'Bigger matrices. On your own.' },
     sayBack: { prompt: 'In one line: how do you get one cell of A times B?', checklist: [
       { id: 'row', label: 'Row of A', any: ['row'] },
@@ -167,7 +167,7 @@ export const STOCK: Scene[] = [
       { say: 'The rule: body text needs a contrast ratio of 4.5 to 1. Large text needs 3 to 1. Measure it, don’t eyeball it.' },
       { say: 'Does it pass?', ask: { q: 'pass', prompt: 'Does this pass WCAG AA?', claimed: 'fail' } }
     ],
-    rule: 'Body text needs 4.5 : 1, large text 3 : 1. Measure the ratio; your screen lies.',
+    rule: 'Body text needs *4.5:1*, large text *3:1*.',
     variant: { data: { fg: '#ffffff', bg: '#2f6fd6', size: 'large', sample: 'Start, 10 min' }, ask: { q: 'pass', prompt: 'Pass or fail?' }, say: 'A button label, large text. On your own.' },
     sayBack: { prompt: 'In one line: how do you know text is readable enough?', checklist: [
       { id: 'ratio', label: 'Contrast ratio', any: ['ratio', 'contrast'] },

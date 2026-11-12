@@ -694,7 +694,7 @@ function createBoard(mvp = false) {
     face.current?.feel('listening')
     if (S.scene) {
       if (level < 3) {
-        S.interject = level === 1 ? `The rule: ${sc().rule}` : sWalkLines()[0]!
+        S.interject = level === 1 ? `The rule: ${sc().rule.replace(/\*/g, '')}` : sWalkLines()[0]!
         S.transcript.push(S.interject)
         const said = S.interject
         setTimeout(() => S.interject === said && (S.interject = ''), 4800)
@@ -1835,6 +1835,9 @@ function lessonCards() {
     })
 }
 
+/** A rule as chalk: words in *stars* are underlined, like the original's "Smaller goes left". */
+const chalk = (rule: string) => rule.split('*').map((w, i) => (i % 2 ? <mark key={i}>{w}</mark> : w))
+
 /** The Boards drawer on /mvp: every checked lesson, grouped by course, the open one marked. */
 function LessonRows({ b }: { b: Board }) {
   const S = b.S
@@ -1893,7 +1896,7 @@ function ScenePage({ b }: { b: Board }) {
       <div className={cx('mv-scene', { dim: S.dim })}>
         <SceneView parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
       </div>
-      {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{scene.rule}</p>}
+      {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (
         <div className="mv-scene-ask fade-up">
           <p className="mv-scene-q">{ask.prompt}</p>
