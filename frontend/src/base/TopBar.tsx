@@ -24,6 +24,15 @@ export default function TopBar({ screen }: { screen: string }) {
   const [listening, setListening] = useState(false)
   const [draft, setDraft] = useState('')
   const mvp = useMvp()
+  /* Today's subpages (#today/changes…) are their own pages: the professor leaves the centre there (review H2). */
+  const subOf = () => (typeof location === 'undefined' ? '' : (location.hash.split('/')[1] ?? ''))
+  const [sub, setSub] = useState(subOf)
+  useEffect(() => {
+    const sync = () => setSub(subOf())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  const home = screen === 'today' && !(mvp && sub)
   /* On /mvp the dock answers in place (PROF-03). The prototype sends every question to the Board. */
   const [said, setSaid] = useState<{ q: string; r: Reply } | null>(null)
   // Window listeners read these between renders.
@@ -152,7 +161,7 @@ export default function TopBar({ screen }: { screen: string }) {
   const next = nextMultiplier()
   return (
     <>
-      <header className={cx('top', { 'no-m': screen === 'today' })}>
+      <header className={cx('top', { 'no-m': home })}>
         <a href="#today" className="mark" aria-label="Funda home">
           <Logo height={26} />
         </a>
@@ -186,8 +195,8 @@ export default function TopBar({ screen }: { screen: string }) {
         </div>
       </header>
 
-      <button className={cx('mascot', { centre: screen === 'today' })} aria-label="Ask your professor" onClick={toggle}>
-        <Guide ref={guide} size={132} tone="Moon" wakeGlyph={screen === 'today' ? 5.5 : 8.5} />
+      <button className={cx('mascot', { centre: home })} aria-label="Ask your professor" onClick={toggle}>
+        <Guide ref={guide} size={132} tone="Moon" wakeGlyph={home ? 5.5 : 8.5} />
       </button>
 
       {/* After Nexus Loop's veil: a bloom anchored at the bottom centre that rises over the whole page, a band of the palette riding its edge, a little chalk dust going up with it. */}
