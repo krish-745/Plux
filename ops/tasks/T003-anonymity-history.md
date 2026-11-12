@@ -25,3 +25,5 @@ Still open: "done when" needs a submission branch, and that comes at hand-in.
   1. Which internal files come out of the submitted tree? The snapshot still holds `docs/anonymity.md` (marked never-ship), `team.yaml`, `ops/`, `.claude/` and `.entire/`. The check skips the first two.
   2. Someone with the private terms creates `.anonymity-local`. Without it the surname, username and institute checks don't run.
   3. How is it handed in: a pushed branch, a fresh repo or a zip? A zip with `.git` would carry every other branch and the `archive/*` and `backup/*` tags, which still hold trailers.
+
+**Note (product-lead session, 2026-11-12):** two more trailers reached main after this task opened (`01cada0`, `9ba7ecf`). Branch `shared/agent-checks` turns attribution off in `.claude/settings.json` and adds a hook that refuses such commits. See `ops/insights/2026-11-12-agent-usage.md`.

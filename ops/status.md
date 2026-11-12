@@ -54,6 +54,7 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | Question | Owner |
 | --- | --- |
 | Agree D008 (how ideas reach the PRD, who merges): product-lead said yes 2026-11-12 | tech-lead |
+| Who owns `pipeline/` (31 files on `wbs/4.1-skill-graph`, no stream in `ops/streams.yaml`)? And should `wbs/3.1-kb-ingest` merge before `wbs/4.1`, which copies its `kb/` files? | tech-lead |
 | Card list (PRD Appendix A). Default: 37 listed, about 35 after two cuts. Other choice: dropping Working in a design tool, Networks, Picking a segment, Getting users and Statistics leaves 32, near the PS's 20 to 30, with thinner journeys. Stream 2's `evals/students/cards.yaml` and stream 5's card sample follow this list | product-lead, tech-lead |
 | AI engineer as its own journey. Default: yes, sharing 7 cards with Software engineer. Other choice: folding it in removes the cheapest explore-then-converge demo | product-lead, tech-lead |
 | Which 12 cards go deep on the Board. Default: the list in PRD 10.1 (SCP-13) | product-lead |
