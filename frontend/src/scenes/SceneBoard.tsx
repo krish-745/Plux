@@ -9,6 +9,7 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { award, setProof } from '@/base/journey'
 import { add, record } from '@/mvp/log'
+import { prefs } from '@/mvp/prefs'
 import { componentOf, reveal } from './components'
 import SceneView from './SceneView'
 import type { Loaded } from './source'
@@ -17,7 +18,7 @@ import { gradeSayBack } from './validate'
 
 export type Strength = 'strong' | 'medium' | 'weak'
 export interface Evidence { what: string; strength: Strength; right: boolean }
-type Stage = 'play' | 'ask' | 'wrong' | 'walk' | 'right' | 'shown' | 'variant-intro' | 'variant' | 'variant-done' | 'sayback' | 'done'
+type Stage = 'intro' | 'play' | 'ask' | 'wrong' | 'walk' | 'right' | 'shown' | 'variant-intro' | 'variant' | 'variant-done' | 'sayback' | 'done'
 
 export const ARC = ['Why this matters', 'Build it', 'The rule', 'Your turn', 'Walk it', 'On your own', 'Say it back']
 const HINTS = ['A nudge', 'One step', 'Walk me through it'] as const
@@ -38,7 +39,8 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
   const scene: Scene = loaded.scene
   const comp = componentOf<unknown>(scene.kind)
   const guide = useRef<GuideHandle>(null)
-  const [stage, setStage] = useState<Stage>('play')
+  /* The first lesson a student opens says how lessons work, once (Board first run). */
+  const [stage, setStage] = useState<Stage>(prefs.seenLesson ? 'play' : 'intro')
   const [beat, setBeat] = useState(0)
   const [paused, setPaused] = useState(false)
   const [line, setLine] = useState(scene.beats[0]!.say)
@@ -55,7 +57,7 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
   /* When the control that had focus goes away (an answered choice, a finished step), hand focus to what comes next
      instead of dropping it back to the top of the page. */
   useEffect(() => {
-    if (stage === 'play' || document.activeElement !== document.body) return
+    if (stage === 'play' || stage === 'intro' || document.activeElement !== document.body) return
     controls.current?.querySelector<HTMLElement>('textarea, button:not(:disabled), a')?.focus({ preventScroll: true })
   }, [stage])
 
@@ -72,6 +74,7 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
   const answered = stage === 'right' || stage === 'shown' || stage === 'variant-done' || stage === 'sayback' || stage === 'done'
   const shown = useMemo(() => {
     if (stage === 'play') return new Set(scene.beats.slice(0, beat + 1).flatMap((b) => b.draw ?? []))
+    if (stage === 'intro') return new Set<string>()
     return new Set(parts.filter((p) => p.t !== 'slot' && (answered || !p.secret)).map((p) => p.id))
   }, [stage, scene.beats, beat, parts, answered])
   const marked = new Set(stage === 'play' ? scene.beats[beat]!.mark ?? [] : [])
@@ -93,7 +96,7 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
     return () => clearTimeout(t)
   }, [stage, beat, paused, scene.beats])
 
-  const chapter = stage === 'play' ? Math.min(beat, 2) : stage === 'walk' || stage === 'wrong' ? 4 : variant ? (stage === 'sayback' || stage === 'done' ? 6 : 5) : stage === 'variant-intro' ? 5 : 3
+  const chapter = stage === 'intro' ? 0 : stage === 'play' ? Math.min(beat, 2) : stage === 'walk' || stage === 'wrong' ? 4 : variant ? (stage === 'sayback' || stage === 'done' ? 6 : 5) : stage === 'variant-intro' ? 5 : 3
 
   function keep(e: Evidence) {
     setEvidence((list) => [...list.filter((x) => x.what !== e.what), e])
@@ -207,6 +210,24 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
             <h1>{variant ? scene.variant.ask.prompt : scene.title}</h1>
           </div>
 
+          {stage === 'intro' ? (
+            <section className="sb-first" aria-labelledby="sb-first-h">
+              <h2 id="sb-first-h">How a lesson works</h2>
+              <ol>
+                <li><b>I show it.</b> A minute or two on the board, at your pace. Pause any time.</li>
+                <li><b>You try.</b> Hints and a walk-through are always there. Using them is fine; it just counts a little less.</li>
+                <li><b>One on your own.</b> A new one, no help. Get that right and the card is proven.</li>
+              </ol>
+              <p className="sb-seam">
+                {loaded.origin === 'stock'
+                  ? 'This lesson was written and checked ahead of time. Lessons written live for you, from your goal and your mistakes, aren’t connected yet; when they are, they’ll appear here and pass the same checks.'
+                  : 'This lesson was written for you just now, then checked in code before you saw it.'}
+              </p>
+              <button className="pill accent" onClick={() => ((prefs.seenLesson = true), setStage('play'))}>
+                Start the lesson
+              </button>
+            </section>
+          ) : (
           <div className={cx('sb-frame', { asking })}>
             <SceneView
               parts={parts}
@@ -219,6 +240,7 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
               title={`${comp.name}: ${scene.title}`}
             />
           </div>
+          )}
 
           <div className="sb-voice">
             <Guide ref={guide} size={72} mood={asking ? 'asking' : 'rest'} tone="Moon" />

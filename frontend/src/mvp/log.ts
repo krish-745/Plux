@@ -150,6 +150,7 @@ export function resetAll() {
   prefs.voice = 'Warm'
   prefs.also = ['pm']
   prefs.notSure = false
+  prefs.seenLesson = false
 }
 
 /** The readiness forecast for the goal date (PLAN-05), as a range because it's an estimate. */

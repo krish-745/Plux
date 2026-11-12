@@ -14,6 +14,10 @@ describe('a lesson on the Board', () => {
     const scene = STOCK.find((s) => s.card === 'bst')!
     const before = skill('bst').proof
     render(<SceneBoard loaded={{ scene, origin: 'stock', tries: 0, errors: [] }} onExit={() => {}} />)
+    // First lesson ever: how lessons work, and where this one came from (stock, since live lessons aren't connected).
+    expect(screen.getByText('How a lesson works')).toBeTruthy()
+    expect(screen.getByText(/written and checked ahead of time/)).toBeTruthy()
+    click('Start the lesson')
     for (let i = 0; i < 4; i++) if (screen.queryByRole('button', { name: /^Next/ })) click(/^Next/)
     expect(screen.getByText('Tap where 7 goes.')).toBeTruthy()
     click('Right of 1')

@@ -9,7 +9,9 @@ import { useTrack } from '@/base/store'
 import { componentOf } from './components'
 import SceneBoard from './SceneBoard'
 import { loadScene, type Loaded } from './source'
-import { NOT_YET, STOCK } from './stock'
+import { NOT_YET, STOCK, stockFor } from './stock'
+import { candidates, exploring, rank, RULE_WORD } from '@/mvp/next'
+import { log } from '@/mvp/log'
 
 /** The four journeys of SCP-02, and which of their deep cards have a lesson. */
 const GROUPS = [
@@ -23,7 +25,9 @@ const proofOf = (card: string): Proof | null =>
 const cardOf = () => decodeURIComponent(location.hash.split('/')[1] ?? '')
 
 export default function LessonsScreen() {
-  useTrack(journey)
+  useTrack(journey, log)
+  /* Start here: the same rule Home uses, limited to cards that have a lesson. */
+  const first = rank(candidates(), 30, exploring()).find((p) => stockFor(p.id))
   const [card, setCard] = useState(cardOf)
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'missing'>('idle')
@@ -56,7 +60,17 @@ export default function LessonsScreen() {
         <small>The Board</small>
         <h1>Lessons</h1>
         <p className="muted">Each one teaches a card in seven short chapters and ends with one you do alone. Every answer is checked in code, never on the model’s word.</p>
+        <p className="sb-seam-chip" role="note">
+          <i aria-hidden="true" /> Live lessons written for you aren’t connected yet. Every lesson here was written and checked ahead of time.
+        </p>
       </header>
+      {first && (
+        <a className="sb-start" href={`#lessons/${first.id}`}>
+          <small>Start here</small>
+          <b>{stockFor(first.id)!.title}</b>
+          <span>{first.t} · {RULE_WORD[first.why]}</span>
+        </a>
+      )}
       {status === 'loading' && card && <p className="sb-loading" role="status">Setting up the board for this card…</p>}
       {status === 'missing' && (
         <p className="sb-loading" role="status">
