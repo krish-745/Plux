@@ -14,7 +14,7 @@ flowchart TB
     API --> KNOW["4A. Knowledge<br/>courses, skills, notes, questions"]
     API --> LEARN["4B. Professor turn<br/>lessons, checks, conversation"]
     API --> PLAN["4C. Engine (no LLM)<br/>rules, plan, mastery, next step, changes"]
-    KNOW --> STORE[("5. ONE PostgreSQL 16<br/>SQL + pgvector + text search<br/>+ graph: AGE or SQL (OPEN, OQ-1)")]
+    KNOW --> STORE[("5. ONE PostgreSQL 16<br/>SQL + hybrid search<br/>(keyword FTS + dense vector, cosine)<br/>+ graph: AGE or SQL (OPEN, OQ-1)")]
     LEARN --> STORE
     PLAN --> STORE
     LEARN --> AI["6. LiteLLM gateway (app/llm/)<br/>the only way to reach a model"]
@@ -56,7 +56,9 @@ flowchart TB
  | SQL: students, rules, plans, Evidence, Change,     |
  |      Fact, events                                  |
  | Graph: skills and prerequisites (AGE or SQL)       |
- | pgvector + text search: notes, windows, questions  |
+ | Hybrid search: keyword (Postgres FTS)              |
+ |   + dense vectors (pgvector, cosine)               |
+ |   over notes, windows, questions                   |
  +----------------------------------------------------+
 ```
 
@@ -106,7 +108,7 @@ This runs **offline**, before shipping and again on admin edits. It never runs w
 ```mermaid
 flowchart TD
     OPEN["Student opens today's skill"] --> LOOKUP["Graph: skill + approved prerequisites"]
-    LOOKUP --> SEARCH["Text + vector search:<br/>notes and questions"]
+    LOOKUP --> SEARCH["Hybrid search: keyword (FTS)<br/>+ dense vector (cosine):<br/>notes and questions"]
     SEARCH --> PROF["Professor (LiteLLM)<br/>explains and demonstrates"]
     PROF --> TRY["Student tries an exercise"]
     TRY --> GRADE["Grader (code) checks it"]
@@ -162,9 +164,12 @@ Evidence updates mastery straight away. A change to courses or goals is proposed
 flowchart LR
     QUESTION["Student asks"] --> CONTEXT["FastAPI knows goal,<br/>lesson and skill"]
     CONTEXT --> GRAPH["Graph picks related skills"]
-    GRAPH --> FIND["Text search on full notes<br/>+ vector search on note WINDOWS"]
-    FIND --> COLLAPSE["Windows collapse to their note<br/>(best window wins)"]
-    COLLAPSE --> GATE["Small cited context"]
+    GRAPH --> KW["Keyword search (Postgres FTS)<br/>on full notes"]
+    GRAPH --> DENSE["Dense vector search<br/>(pgvector, cosine) on note WINDOWS"]
+    DENSE --> COLLAPSE["Windows collapse to their note<br/>(best window wins)"]
+    KW --> FUSE["Hybrid merge (RRF)<br/>keyword + dense rankings"]
+    COLLAPSE --> FUSE
+    FUSE --> GATE["Small cited context"]
     GATE --> AI["LiteLLM writes the explanation"]
     AI --> ANSWER["Answer with citations"]
 ```
@@ -230,7 +235,7 @@ flowchart TB
     DB[("ONE PostgreSQL server")]
     DB --> SQL["SQL tables<br/>students, courses, rules, Evidence,<br/>Change, Fact, plans, events"]
     DB --> GR["Graph (AGE or SQL)<br/>skills, topics, prerequisites,<br/>question and note links"]
-    DB --> VECTOR["pgvector + text search<br/>notes, note windows, chunks, questions"]
+    DB --> VECTOR["Hybrid search: keyword (FTS)<br/>+ dense vector (pgvector, cosine)<br/>notes, note windows, chunks, questions"]
 ```
 
 - PostgreSQL is the one database. AGE (if kept) and pgvector are **extensions inside it**, not separate servers.
