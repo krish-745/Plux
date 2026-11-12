@@ -81,7 +81,7 @@ erDiagram
 ```
 
 - The catalogue, course prerequisites and rules are **official SQL**. A graph result is never the authority for registration.
-- KG nodes, edges, notes, questions and trust are canonical SQL. The graph (AGE or SQL) is a versioned read projection.
+- KG nodes, edges, notes, questions and trust are canonical SQL. The graph is those same tables, queried with recursive SQL (I-403); there is no separate graph copy.
 - Evidence, plans, grades and mastery live **only in SQL**. Student history never goes into shared graph vertices.
 - Windows, chunks and RAPTOR rows are derived and can be regenerated.
 - Every institutional answer cites its source and page. Every plan change cites `rule_version`, `kg_version`, evidence ids and reason codes.
@@ -156,7 +156,7 @@ The draft's `backend/app/domains/*` tree is replaced by this layout. Its interfa
 flowchart LR
     BROWSER["Browser"] --> NEXT["frontend (standalone)"]
     NEXT --> API["api: FastAPI + LiteLLM SDK"]
-    API --> PG["postgres: PG16 + pgvector (+ AGE?)"]
+    API --> PG["postgres: PG16 + pgvector + FTS"]
     API -->|"sole allowed egress"| PROVIDER["Configured provider"]
     API --> EMB["embedder: MiniLM behind LiteLLM (if served locally)"]
     WORKER["worker (same image as api)"] --> PG
@@ -166,7 +166,7 @@ flowchart LR
 ```
 
 1. **Build:** bundle JS, fonts and Python dependencies. Use the slim Postgres image (I-401), pinned by digest. **Bake model weights into the images**; nothing downloads at runtime.
-2. **First start:** DB healthy → migrations → seed (idempotent, only when empty) → graph projection and index check → API and frontend.
+2. **First start:** DB healthy → migrations → seed (idempotent, only when empty) → graph version and index check → API and frontend.
 3. **Admin edit:** validate → impact preview → commit the new version + `kb_changed` → workers re-check affected plans → change cards.
 4. **Reset:** a CLI (for example `python -m app.admin.reset_seed --confirm`; name to be decided) restores the demo state and the seed.
 5. **Egress:** only the provider route. If the embedder runs inside Compose, LiteLLM reaches it on the internal network. Nothing depends on a hosted OCR service, Google Fonts, GitHub, telemetry or hosted auth.
@@ -189,7 +189,7 @@ The draft's 11 steps, with their owners mapped to `ops/streams.yaml`:
 
 | Draft step | Stream (owner) | Draft gate | Slice |
 |---|---|---|---|
-| 1. Refs, stable IDs, trust gates, graph schema + projection | 4 (tech-1) | Tests for two programmes | 1 |
+| 1. Refs, stable IDs, trust gates, graph schema + SQL traversal functions | 4 (tech-1) | Tests for two programmes | 1 |
 | 2. Knowledge API: catalogue + graph + hybrid RAG | 4, 7 | Fetch a CS2101 skill path, notes, a reviewed question, citations | 1 |
 | 3. Profile, goals, memory, Evidence | 5, 6 | A claim is told apart from a verified attempt | 1 |
 | 4. Question validation, grading, mastery | 5 | `TESTS` weights applied; no unreviewed item proves mastery | 1 |
@@ -211,11 +211,11 @@ These were D006–D018 in the draft. They are renumbered because D007, D008, D00
 
 | ID | Question | Proposal | Who calls it |
 |---|---|---|---|
-| OQ-1 | Keep AGE or use recursive SQL? | I-401 options (a) AGE 1.6.0-rc on the slim image, (b) recursive SQL, or untested (c) AGE 1.5.0 built multi-stage | Tech lead |
+| OQ-1 | Confirm dropping AGE for recursive SQL (update D005)? | I-403 (stream 4 owner, 12 Nov) chose recursive SQL on the I-401 numbers; D005 still names AGE. Follow-ups after a yes: the AGE section of `kg/SCHEMA.md`, `kb/tests/test_age_pgvector.py`, the image without the AGE package | Tech lead |
 | OQ-2 | Record the 5 GB written answer | Update D003; plan for every image under 5 GB | D003 owner (tech-3) |
 | OQ-3 | Embedding route | MiniLM served behind LiteLLM, weights baked in; fastembed removed from the runtime | Stream 4 + stream 6 |
 | OQ-4 | Windowed note vectors as baseline (part 2 §5.3) | Accept; run the truncation test and word-piece count first | Stream 4 (tech-1) |
-| OQ-5 | Official courses vs the graph copy | Catalogue SQL owns official facts; the KG owns skills; the graph is a projection | Covered by T006 / D004 |
+| OQ-5 | Official courses vs the graph copy | Catalogue SQL owns official facts; the KG owns skills; the graph is the KG tables, queried with recursive SQL | Covered by T006 / D004 |
 | OQ-6 | Link status vs content approval | Two fields, or a documented mapping | Stream 4 |
 | OQ-7 | Review policy for generated answers | Approved before they award strong evidence | Stream 4 + tech lead |
 | OQ-8 | D002 (OCR route, embedding model) lives only on `wbs/3.1-kb-ingest` and is provisional | Merge it to main; confirm the serving path (Ollama or TEI behind LiteLLM) | Tech lead |
@@ -238,11 +238,11 @@ These were D006–D018 in the draft. They are renumbered because D007, D008, D00
 4. **Deep Knowledge Tracing** (Piech et al., NeurIPS 2015): background for state modelling. V1 uses explicit evidence rules instead, because we lack the interaction data to train one. https://arxiv.org/abs/1506.05908
 5. **Sentence-BERT** (Reimers & Gurevych, 2019): the model family behind MiniLM embeddings. The fixed input cap is why §5.3 exists. https://arxiv.org/abs/1908.10084
 
-**Implementation references:** [LiteLLM Python SDK](https://docs.litellm.ai/docs/python_sdk) · [Apache AGE](https://github.com/apache/age) · [pgvector](https://github.com/pgvector/pgvector) · [FastAPI SSE](https://fastapi.tiangolo.com/tutorial/server-sent-events/) · [all-MiniLM-L6-v2 model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+**Implementation references:** [LiteLLM Python SDK](https://docs.litellm.ai/docs/python_sdk) · [PostgreSQL `WITH RECURSIVE`](https://www.postgresql.org/docs/16/queries-with.html) · [pgvector](https://github.com/pgvector/pgvector) · [FastAPI SSE](https://fastapi.tiangolo.com/tutorial/server-sent-events/) · [all-MiniLM-L6-v2 model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 
 ## 18. Sign-off summary
 
-**Lock:** Next.js (D011) → FastAPI `app/` (D009) → PostgreSQL 16 + pgvector + FTS (+ AGE pending OQ-1) → LiteLLM gateway, around a deterministic loop: **evidence → mastery → gap → plan → next step → new evidence**.
+**Lock:** Next.js (D011) → FastAPI `app/` (D009) → PostgreSQL 16 + pgvector + FTS (graph as recursive SQL, I-403) → LiteLLM gateway, around a deterministic loop: **evidence → mastery → gap → plan → next step → new evidence**.
 
 **Reuse:** the pipeline, `kg/build.py` and the hybrid retriever on the stream 4 branches. Don't redo them.
 

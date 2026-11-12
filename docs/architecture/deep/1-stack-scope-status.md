@@ -11,10 +11,10 @@ Part of [architecture_deep_v1.md](../architecture_deep_v1.md). Status: **propose
 | Client/server data | Typed REST + streamed responses; TanStack Query only if needed | Interactive state, streamed Professor replies | Proposal |
 | Backend/API | **Python · FastAPI · Pydantic v2**, runtime root `app/` | One application, five layers | **D009** |
 | Store | **PostgreSQL 16**, one instance | Catalogue, KG, student records, events | **D005**; image per I-401 (slim, 626 MB) |
-| Graph | **Apache AGE** on that Postgres | Multi-hop skill/prerequisite queries | **Agreed (D005), reopened by I-401**: recursive SQL answered the same 30 prerequisite queries correctly and ~30× faster (0.7 ms vs 23.8 ms); the slim image ships AGE 1.6.0 **release candidate**. Tech-lead call: keep AGE or use recursive SQL (OQ-1). Postgres is the store of record either way; the engine may hold a NetworkX read cache (D009 §6) |
+| Graph | **Recursive SQL** (`WITH RECURSIVE`) on plain `kg_nodes` / `kg_edges` tables, inside SQL functions such as `prereqs(skill_id)`; cycles guarded with `CYCLE` | Multi-hop skill/prerequisite queries | **I-403 (12 Nov, stream 4 owner) drops AGE.** I-401: both answered 30/30 prerequisite queries, recursive SQL in 0.7 ms vs 23.8 ms; the slim image only ships AGE 1.6.0 **release candidate**; one copy of the data instead of tables plus a graph; plain tables in Adminer. **D005 still names AGE until the tech lead agrees (OQ-1).** If a shippable Postgres gains SQL/PGQ, `CREATE PROPERTY GRAPH` can sit over the same tables without callers changing. The engine may hold a NetworkX read cache (D009 §6) |
 | Dense search | **pgvector**, `vector(384)` (`kb/migrations/003_retrieval.sql`) | Notes, chunks, questions | Exists on stream 4 branches. `halfvec(384)` appears only in the I-401 spike; switching is a stream 4 call. Set `hnsw.ef_search ≥ 100` (I-401: default 40 missed 16% of top-10) |
 | Keyword search | Postgres FTS (`english` today; `simple` for codes/identifiers proposed in `kb/cse_kbv1.md`) | Course codes, terms, noisy OCR | Exists (`english`) |
-| Knowledge graph | Reviewed `kg/**/*.json` → `kg/build.py` → Postgres (+ AGE if kept) | Skill graph with trust labels | JSON + `build.py` + `kg/SCHEMA.md` exist on `wbs/4.1-skill-graph`; DB load is T006 |
+| Knowledge graph | Reviewed `kg/**/*.json` → `kg/build.py` → Postgres tables | Skill graph with trust labels | JSON + `build.py` + `kg/SCHEMA.md` exist on `wbs/4.1-skill-graph`; DB load is T006 |
 | Retrieval | FTS + MiniLM dense + RRF; **windowed note vectors (new baseline fix, part 2 §5.3)**; rerank and RAPTOR as pilots | Cited, skill-grounded context | Baseline exists on stream 4 branches |
 | LLM / embeddings | **LiteLLM**, one gateway at `app/llm/` (D009, T008), env-configured; `LITELLM_LOCAL_MODEL_COST_MAP=True` | All model and embedding calls | **Required (PS §5)**. **Gap today:** `kb/src/kb/retrieval.py` embeds in-process with `fastembed`, outside LiteLLM, and fastembed downloads weights on first use (an outbound call). See part 2 §5.2 |
 | Planner | OR-Tools CP-SAT + independent validator `check(plan)` | Valid schedules, blockers, repairs | D009 engine; strategy is **EXP R1** (T010, 17 Nov) |
@@ -25,7 +25,7 @@ Part of [architecture_deep_v1.md](../architecture_deep_v1.md). Status: **propose
 | Testing / eval | pytest, Playwright, API contract checks, `evals/` (stream 2), retrieval gold set (40 queries, `kb/cse_kbv1.md` step 4) | Correctness, persona journeys | Stream 2 gates merges (D009) |
 | Deployment | Docker Compose: frontend, API, worker, Postgres, Adminer | `docker compose up`, CPU-only, linux/amd64 | **Required (PS §6)**; images under 5 GB in total (§1) |
 
-**Compatibility:** pin PostgreSQL 16 (not "latest") and pin AGE and pgvector versions, in **one** image. A CI smoke test runs `CREATE EXTENSION age`, `CREATE EXTENSION vector`, a Cypher query and an HNSW vector search on a clean container (`kb/tests/test_age_pgvector.py` covers part of this). Don't assume an arbitrary prebuilt AGE image includes pgvector.
+**Compatibility:** pin PostgreSQL 16 (not "latest") and the pgvector version, in **one** image. A CI smoke test runs `CREATE EXTENSION vector`, a recursive prerequisite query and an HNSW vector search on a clean container. `kb/tests/test_age_pgvector.py` and the AGE section of `kg/SCHEMA.md` change once D005 is updated (I-403).
 
 **Architecture style:** a modular monolith. D009 names the layers: offline build, store, Professor turn, engine, workers, eval. There is one FastAPI codebase plus a worker process from the same image. `kb/` is the offline build package and never ships in the runtime image (D009 §6).
 
@@ -78,7 +78,7 @@ None of `kb/`, `kg/`, `pipeline/` or `frontend/` is on `main` yet. Each "exists"
 | `kg/{cse,aids,common}` JSON, `kg/build.py`, `kg/SCHEMA.md`, `kg/test_build.py` | `wbs/4.1-skill-graph` | Exists. 1,248 note records; notes carry ids, pages and `covers`, but no text | Repair the 22 invalid `tests` refs (handoff figure); keep `SCHEMA.md` as the loader contract |
 | `kb/` package: inventory, extract/OCR, catalogue, `load.py`, `retrieval.py`, eval, migrations `001`–`003` | `wbs/3.1-kb-ingest`, `wbs/4.1-skill-graph` | Exists. `retrieval.py` = FTS + MiniLM (fastembed) + RRF, owned by **stream 4** (`ops/streams.yaml`) | Route embeddings through LiteLLM; add windowed vectors (part 2 §5.3) |
 | `kb/plan_kbv1.md`, `kb/cse_kbv1.md` | `wbs/3.1-kb-ingest` | Proposed plans; their pipeline and retrieval extensions are not built | Follow their step order |
-| AGE + pgvector image and spike | `kg/spikes/pg_image/` on `wbs/4.1-skill-graph`; I-401 | Spike done | Stream 7 switches to the slim image, pinned by digest |
+| AGE + pgvector image and spike | `kg/spikes/pg_image/` on `wbs/4.1-skill-graph`; I-401 | Spike done | Stream 7 switches to the slim image, pinned by digest, without the AGE package (I-403) |
 | DB load of the KG (`build.py --load`) | T006 | Draft | Migrations, load, idempotency |
 | Planner, validator | `app/planner`, `app/validator` on `wbs/5.1-research` | Prototype on its own stack | Reconciled by D009 §6 |
 | Student records, mastery, tutor, adapt, admin impact | — | Product scope | D009 slices (part 4 §15) |
@@ -108,7 +108,7 @@ flowchart TB
 
     subgraph DB["One PostgreSQL 16"]
         REL[("Relational: catalogue, rules,<br/>Evidence, Change, Fact, events")]
-        GRAPH[("Skill graph: AGE or recursive SQL (OQ-1)")]
+        GRAPH[("Skill graph: kg_nodes / kg_edges,<br/>recursive SQL (I-403)")]
         VEC[("pgvector + FTS")]
     end
     ENGINE --> REL
@@ -126,8 +126,8 @@ flowchart TB
 **Authoritative boundaries**
 
 1. **Official academic facts:** catalogue and rules (`002_catalogue.sql` and later), never generated text.
-2. **Curated knowledge:** reviewed `kg/**/*.json` → canonical rows → graph projection. Every node has a stable canonical ID.
+2. **Curated knowledge:** reviewed `kg/**/*.json` → canonical `kg_nodes` / `kg_edges` rows, which are the graph (I-403). Every node has a stable canonical ID.
 3. **Student truth:** the three shared records **Evidence, Change, Fact** plus the `events` table (D009 §2). Never conversational memory alone.
 4. **Model output:** advisory text, goal parsing, lesson prose, rubric proposals. Validated before it changes state.
 
-**Placement:** the frontend never decides eligibility, mastery or rule enforcement. FastAPI serves current state and runs the Professor turn. Workers do post-commit work (projection, indexing, re-check, adapt). Postgres is one transactional store. LiteLLM is a library inside the API and the offline tools; there is no proxy container.
+**Placement:** the frontend never decides eligibility, mastery or rule enforcement. FastAPI serves current state and runs the Professor turn. Workers do post-commit work (version promotion, indexing, re-check, adapt). Postgres is one transactional store. LiteLLM is a library inside the API and the offline tools; there is no proxy container.

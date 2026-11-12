@@ -1,7 +1,7 @@
 # Funda: product V1 system architecture (deep, v1)
 
 > **Status:** proposed, 12 Nov 2026. The tech lead signs off (architecture, backend, models, data). Scope trade-offs go to both leads.
-> **Sources:** `docs/PS.md`, `docs/product.md` (+ `docs/product/`), decisions D003, D004, D005, D009, D011, insight I-401, tasks T004–T010, `kb/plan_kbv1.md` and `kb/cse_kbv1.md` (on `wbs/3.1-kb-ingest`), `kg/SCHEMA.md` and code on `wbs/4.1-skill-graph`.
+> **Sources:** `docs/PS.md`, `docs/product.md` (+ `docs/product/`), decisions D003, D004, D005, D009, D011, insights I-401 and I-403 (on `wbs/4.1-skill-graph`), tasks T004–T010, `kb/plan_kbv1.md` and `kb/cse_kbv1.md` (on `wbs/3.1-kb-ingest`), `kg/SCHEMA.md` and code on `wbs/4.1-skill-graph`.
 > **Rule:** where this doc and a dated decision disagree, the decision wins. The drift is listed below so nothing gets resolved silently.
 > **Versions:** "Funda V1" is the product release. Plan versions 1 → 2 → 3 are snapshots of one student's plan **inside** V1.
 
@@ -12,7 +12,7 @@ New to the system? Start with [architecture_overview_v1.md](architecture_overvie
 | Part | Sections | What's in it |
 |---|---|---|
 | [1. Stack, scope, status](deep/1-stack-scope-status.md) | §0–§3 | Stack table, PS constraints (5 GB, egress), what exists on which branch, the end-to-end diagram |
-| [2. Knowledge and retrieval](deep/2-knowledge-retrieval.md) | §4–§5 | KG lifecycle, projection contract, trust rules, notes/chunks/windows, retrieval, **embedding window fix (§5.3)**, pilots |
+| [2. Knowledge and retrieval](deep/2-knowledge-retrieval.md) | §4–§5 | KG lifecycle, load contract, trust rules, notes/chunks/windows, retrieval, **embedding window fix (§5.3)**, pilots |
 | [3. Student model, planning, tutor, adaptation](deep/3-learning-planning-adaptation.md) | §6–§9 | Evidence and mastery, `plan`/`check`/`next_step`, the Professor turn and Board, events and change cards |
 | [4. Contracts, ops, build order](deep/4-contracts-ops-build.md) | §10–§18 | API map, schema alignment, code layout, gates, deployment, D009 slices, open items OQ-1–13, research, summary |
 
@@ -23,8 +23,8 @@ The draft was written outside the repo from a handoff and two attachments. v1 ch
 | # | Draft said | Repo says | v1 does |
 |---|---|---|---|
 | 1 | 5 GB "open interpretation"; budget the DB image too | I-401 records the organisers' **written** answer: all images count, the data volume doesn't. D003 is stale | States the rule, cites I-401, flags D003 (OQ-2) |
-| 2 | AGE "locked (D005)" | I-401: recursive SQL is correct and ~30× faster at our size; the slim image ships AGE 1.6.0-rc | AGE is "agreed, reopened"; tech-lead call (OQ-1) |
-| 3 | Postgres image unspecified | Current 3.22 GB; slim `pgvector:pg16` + `postgresql-16-age` 626 MB passes all checks | Slim image, pinned by digest |
+| 2 | AGE "locked (D005)" | I-401: recursive SQL is correct and ~30× faster at our size; the slim image ships AGE 1.6.0-rc. I-403 (stream 4 owner, 12 Nov): use recursive SQL, drop AGE | Recursive SQL on plain tables, per I-403. D005 still names AGE until the tech lead agrees (OQ-1) |
+| 3 | Postgres image unspecified | Current 3.22 GB; slim `pgvector:pg16` + `postgresql-16-age` 626 MB passes all checks | Slim image, pinned by digest, without the AGE package (I-403) |
 | 4 | Open items numbered D006–D018 | D007, D008, D009, D011 already exist | Renumbered OQ-1–13 |
 | 5 | `backend/app/domains/*`, own interface names, 12 uppercase events | D009 fixes the `app/` and `kb/` roots, engine function names, three shared records (Evidence, Change, Fact) and 11 snake_case events | Defers to D009; draft names mapped (part 4 §12, part 3 §9) |
 | 6 | `halfvec(384)` | `003_retrieval.sql` uses `vector(384)`; `halfvec` appears only in the I-401 spike | `vector(384)` |

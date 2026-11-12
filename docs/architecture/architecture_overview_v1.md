@@ -14,7 +14,7 @@ flowchart TB
     API --> KNOW["4A. Knowledge<br/>courses, skills, notes, questions"]
     API --> LEARN["4B. Professor turn<br/>lessons, checks, conversation"]
     API --> PLAN["4C. Engine (no LLM)<br/>rules, plan, mastery, next step, changes"]
-    KNOW --> STORE[("5. ONE PostgreSQL 16<br/>SQL + hybrid search<br/>(keyword FTS + dense vector, cosine)<br/>+ graph: AGE or SQL (OPEN, OQ-1)")]
+    KNOW --> STORE[("5. ONE PostgreSQL 16<br/>SQL + hybrid search<br/>(keyword FTS + dense vector, cosine)<br/>+ graph: plain tables, recursive SQL<br/>(I-403; D005 update pending)")]
     LEARN --> STORE
     PLAN --> STORE
     LEARN --> AI["6. LiteLLM gateway (app/llm/)<br/>the only way to reach a model"]
@@ -55,7 +55,7 @@ flowchart TB
  |                    POSTGRESQL 16                   |
  | SQL: students, rules, plans, Evidence, Change,     |
  |      Fact, events                                  |
- | Graph: skills and prerequisites (AGE or SQL)       |
+ | Graph: kg_nodes + kg_edges, recursive SQL          |
  | Hybrid search: keyword (Postgres FTS)              |
  |   + dense vectors (pgvector, cosine)               |
  |   over notes, windows, questions                   |
@@ -101,7 +101,7 @@ flowchart LR
     PG --> WEB["FastAPI serves<br/>Desk, Board, Plan, engine"]
 ```
 
-This runs **offline**, before shipping and again on admin edits. It never runs when a student opens the app. Keep the existing scripts. Still to build: the DB load, the graph projection, query APIs, **embeddings routed through LiteLLM** (today they run in-process; OQ-3) and **windowed note vectors** (section G). Rerank and RAPTOR remain **PILOTS**. Detail: [part 1 §2](deep/1-stack-scope-status.md#2-current-state-vs-remaining-v1-work), [part 2](deep/2-knowledge-retrieval.md).
+This runs **offline**, before shipping and again on admin edits. It never runs when a student opens the app. Keep the existing scripts. Still to build: the DB load, the graph query functions, query APIs, **embeddings routed through LiteLLM** (today they run in-process; OQ-3) and **windowed note vectors** (section G). Rerank and RAPTOR remain **PILOTS**. Detail: [part 1 §2](deep/1-stack-scope-status.md#2-current-state-vs-remaining-v1-work), [part 2](deep/2-knowledge-retrieval.md).
 
 ## D. A lesson on the Board
 
@@ -188,7 +188,7 @@ flowchart LR
     SYNC --> ALERT["Affected students get change cards"]
 ```
 
-A skill-edge edit flows through the reviewed KG and its projection; a credit-rule edit updates the official SQL rules. Admin actions need a role and leave an audit record.
+A skill-edge edit flows through the reviewed KG into a new graph version; a credit-rule edit updates the official SQL rules. Admin actions need a role and leave an audit record.
 
 ## I. Every screen talks to one API
 
@@ -213,7 +213,7 @@ flowchart TB
     API --> STUDENT["Student: Evidence, Fact, Change"]
     API --> KNOW["KG + searchable content"]
     API --> PLAN["Rules + engine + adaptation"]
-    STUDENT --> DB[("PostgreSQL + pgvector (+ AGE?)")]
+    STUDENT --> DB[("PostgreSQL + pgvector + FTS")]
     KNOW --> DB
     PLAN --> DB
 ```
@@ -234,11 +234,11 @@ flowchart TB
 flowchart TB
     DB[("ONE PostgreSQL server")]
     DB --> SQL["SQL tables<br/>students, courses, rules, Evidence,<br/>Change, Fact, plans, events"]
-    DB --> GR["Graph (AGE or SQL)<br/>skills, topics, prerequisites,<br/>question and note links"]
+    DB --> GR["Graph: plain kg_nodes / kg_edges,<br/>recursive SQL (I-403)<br/>skills, topics, prerequisites,<br/>question and note links"]
     DB --> VECTOR["Hybrid search: keyword (FTS)<br/>+ dense vector (pgvector, cosine)<br/>notes, note windows, chunks, questions"]
 ```
 
-- PostgreSQL is the one database. AGE (if kept) and pgvector are **extensions inside it**, not separate servers.
+- PostgreSQL is the one database. pgvector is an **extension inside it**, and the graph is plain tables queried with recursive SQL (I-403), so there is no separate graph server and no second graph copy.
 - The browser never queries the database; FastAPI does.
 - LiteLLM connects to the AI model for explanations **and embeddings**. It is never the source of rules or of proof.
 - Reviewed `kg/**/*.json` in git is the seed. Postgres is its runtime copy plus versioned admin edits. Student data lives only in Postgres.

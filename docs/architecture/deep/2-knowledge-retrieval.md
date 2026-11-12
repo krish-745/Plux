@@ -16,7 +16,7 @@ flowchart LR
     JSON --> BUILD["kg/build.py --validate / --load<br/>TO BUILD: versioned load (T006)"]
     BUILD --> CAT["Catalogue / KB tables"]
     BUILD --> RELKG["TO BUILD: kg nodes / edges / notes / questions rows"]
-    RELKG --> PROJ["TO BUILD: graph projection (AGE or SQL, OQ-1)"]
+    RELKG --> PROJ["TO BUILD: SQL traversal functions<br/>(recursive SQL, I-403)"]
     CAT --> IDX["Exists: FTS + MiniLM + RRF"]
     RELKG --> IDX
     IDX --> WIN["TO BUILD: windowed note vectors (§5.3)"]
@@ -31,7 +31,7 @@ flowchart LR
 
 **Never run the OCR/LLM ingestion chain at startup.** Ship reviewed seed artifacts and indexes. At runtime the system only validates, loads, migrates and serves. **Exam-paper OCR is in drift:** D002 kept exam papers local; D006 (`wbs/5.1-research`) said no exam papers go to outside services; a second "D007" on `wbs/3.1-kb-ingest` reverts D006 and sends every scanned page, exam papers included, to Datalab. `CLAUDE.md` says never to send an exam paper to an outside service. This doc proposes the draft's line: **stop unredacted off-site exam-paper processing until the tech lead confirms in writing**, and use local or redacted OCR meanwhile (T004, OQ-12). Content not cleared for redistribution is never bundled as raw text or PDFs.
 
-### 4.2 One canonical relational graph, one projection
+### 4.2 One relational graph, no second copy (I-403)
 
 T006 owns the table design. The rows below are the draft's proposal for T006 to accept or change.
 
@@ -41,23 +41,22 @@ T006 owns the table design. The rows below are the draft's proposal for T006 to 
 | `kg_edges` | `id`, `from_id`, `to_id`, `edge_type`, `weight`, `layer`, `status`, `method`, `source_ref`, `version` | Curated KG |
 | `kg_questions`, `kg_stems` | Format, stem, marks, provenance, answer + rubric (restricted) | Assessment content |
 | `kg_notes` + note↔chunk link | Parent note, role, pages; links to `chunks` and **note windows (§5.3)** | Teaching content |
-| `kg_versions`, projection state | Content hash, graph name, checksum, active flag | Loader / worker |
+| `kg_versions` | Content hash, checksum, active flag | Loader / worker |
 | `documents`, `document_pages`, `chunks` | Provenance and the retrieval index (`001`, `003`) | Exists |
 | `raptor_*` | Derived summary tree, only if the pilot passes (`plan_kbv1` names `006_raptor.sql`) | Derived index |
 
-**Projection contract (holds for AGE or for recursive SQL):**
+**Load contract:**
 
 ```text
 Reviewed JSON + approved admin overlay
-  → validated canonical relational graph
-  → post-commit projection job(version)
-  → versioned graph (e.g. funda_kg_v0007; AGE names need ≥ 3 chars)
+  → validate refs, stable IDs, trust gates
+  → load kg_nodes / kg_edges rows under a new version
   → compare counts / edges / checksum
   → atomically promote the active version
-  → readers see only the active version
+  → SQL traversal functions read only the active version
 ```
 
-If the tech lead drops AGE (OQ-1), "projection" becomes indexed `kg_edges` plus recursive CTEs, and the contract is otherwise unchanged. The loader is idempotent on the content hash. Admin overlays are versioned separately, and a reset restores the seed on purpose.
+With recursive SQL (I-403) the tables are the graph: no AGE copy to rebuild after a load, and no drift after admin edits. Callers in streams 5 and 6 use the SQL functions and never see the query language. If the tech lead keeps AGE instead (OQ-1), a versioned AGE projection goes back in after the load step (AGE graph names need ≥ 3 chars). The loader is idempotent on the content hash. Admin overlays are versioned separately, and a reset restores the seed on purpose.
 
 **Edge direction** (matches `kg/SCHEMA.md`): `Skill → PART_OF → Topic → PART_OF → Course`. `Skill A requires B` means A depends on B. `requires` joins leaf skills only, and the target must be taught in the same or an earlier semester.
 
