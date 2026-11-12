@@ -4,7 +4,7 @@
 # streams with ops/streams.yaml.
 #   FAIL  the same file is changed differently on two open branches (two people doing one thing)
 #   NOTE  the same file is identical on two branches, or one branch is stacked on the other: merge one first
-#   WARN  a branch changes ops/ files: ops/ lives on main, so the standup never sees them there
+#   WARN  a branch has ops/ files main has never had: standups read main, so they go unseen
 #   WARN  a branch carries commits already on main under another ID (cut from a stale base)
 #   WARN  a wbs/<n>.* branch edits paths another stream owns (file a task to that owner instead)
 #   WARN  an open branch that does not follow wbs/<stream>.<package>-<slug>
@@ -31,7 +31,13 @@ branches = [b.strip() for b in git("for-each-ref", "--format=%(refname:short)", 
             if b not in ("origin/main", "origin/HEAD", "origin")]
 fail = 0
 touched = defaultdict(dict)   # file -> {branch: blob at branch tip}
-def blob(ref, f): return git("rev-parse", "-q", "--verify", f"{ref}:{f}").strip() or "deleted"
+trees = {}
+def blob(ref, f):  # one ls-tree per ref, cached
+    if ref not in trees:
+        trees[ref] = dict(l.split(" ", 2)[2].split("\t", 1)[::-1] for l in git("ls-tree", "-r", ref).splitlines())
+    return trees[ref].get(f, "deleted")
+# ops/ paths main has ever had: a file main dropped on purpose (D001, D002) is not "missing from main"
+ever_on_main = set(git("log", "origin/main", "--format=", "--name-only", "--", "ops/").split())
 for b in branches:
     name = b.removeprefix("origin/")
     base = git("merge-base", "origin/main", b).strip()
@@ -39,10 +45,11 @@ for b in branches:
     m = re.match(r"wbs/(\d+)\.\d+-[a-z0-9-]+$", name)
     if not m:
         print(f"WARN {name}: not a wbs/<stream>.<package>-<slug> branch")
-    ops = [f for f in files if f.startswith("ops/") and blob(b, f) != blob("origin/main", f)]
+    ops = [f for f in files if f.startswith("ops/") and f not in ever_on_main and blob(b, f) != "deleted"]
     if ops:
-        print(f"WARN {name}: changes {len(ops)} ops/ file(s) that are not on main ({', '.join(ops[:3])}"
-              f"{', ...' if len(ops) > 3 else ''}); commit them on main so standups see them")
+        print(f"WARN {name}: has {len(ops)} ops/ file(s) main has never had ({', '.join(ops[:3])}"
+              f"{', ...' if len(ops) > 3 else ''}); standups read main, so move them there, "
+              f"or delete them from the branch if main dropped them on purpose")
     stale = [l for l in git("cherry", "origin/main", b).splitlines() if l.startswith("-")]
     if stale:
         print(f"WARN {name}: carries {len(stale)} commit(s) already on main under another ID (stale base); "
@@ -64,10 +71,14 @@ for b in branches:
         foreign = {s: n for s, n in streams.items() if s != int(m.group(1))}
         for s, n in sorted(foreign.items()):
             print(f"WARN {name}: edits {n} file(s) owned by stream {s} ({cfg['streams'][s]['name']})")
+from functools import lru_cache
+@lru_cache(None)
 def inside(a, b):  # branch a is fully contained in branch b (b was cut from a)
     return subprocess.run(["git", "merge-base", "--is-ancestor", f"origin/{a}", f"origin/{b}"]).returncode == 0
+@lru_cache(None)
+def depth(x): return int(git("rev-list", "--count", f"origin/{x}"))
 def stacked(bs):
-    bs = sorted(bs, key=lambda x: int(git("rev-list", "--count", f"origin/{x}")))
+    bs = sorted(bs, key=depth)
     return all(inside(x, y) for x, y in zip(bs, bs[1:]))
 same, stack, clash = defaultdict(int), defaultdict(int), defaultdict(list)
 for f, bs in sorted(touched.items()):
