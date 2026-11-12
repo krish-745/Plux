@@ -65,6 +65,10 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
     return () => window.removeEventListener('hashchange', sync)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+  /* /mvp's phone layout (mvp.css) is scoped to this, so the prototype at / stays exactly as it was. */
+  useEffect(() => {
+    document.documentElement.dataset.edition = mvp ? 'mvp' : 'proto'
+  }, [mvp])
   const Current = list.find((s) => s.id === screen)!.c
   const inApp = ['today', 'map', 'you', 'fork'].includes(screen)
 

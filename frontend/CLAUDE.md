@@ -19,10 +19,12 @@ Style: 2 spaces, single quotes, no semicolons.
 
 | Path | What |
 |---|---|
-| `app/` | Routes. `/` is the prototype, `/lab` the avatar lab. Both load a client-only root (`next/dynamic`, `ssr: false`) |
+| `app/` | Routes. `/` is the frozen prototype, `/mvp` the PRD's MVP on sample data, `/lab` the avatar lab. All load a client-only root (`next/dynamic`, `ssr: false`) |
 | `src/base/` | Funda's screens and components. `App.tsx` switches screens on the URL hash (`#landing`, `#welcome`, `#today`, `#map`, `#you`, `#board`) |
 | `src/base/*.css` | All styling: `base.css`, `transitions.css`, `bencho.css`, and `dialkit.css` (vendored, see below) |
 | `src/funda/` | Funda's avatar: `FundaAvatar.tsx` draws the engine on a canvas, `register.ts` swaps in Funda's head and face, `FundaLab.tsx` is the lab |
+| `src/mvp/` | What `/mvp` adds, behind `useMvp()`: the change log (`log.ts`), the next-step rule (`next.ts`), the institute calendar, the dock's sample replies (`professor.ts`), the Fork and Admin screens |
+| `src/scenes/` | The Board's generated lessons: the scene contract (`types.ts`), eight components that compute their own answers, the validator, stock scenes and the player. Framework-free except the `.tsx` files |
 | `src/bot/` | The avatar engine from bloub (MIT, `LICENSE`). Framework-free |
 | `src/i18n/`, `src/ui/` | bloub's translation layer, gaze and storage helpers, still used by the engine and the lab |
 
@@ -38,6 +40,18 @@ Style: 2 spaces, single quotes, no semicolons.
 - **Canvas, WebGL and timers run outside React renders** (`FundaAvatar`, `Sky`, `ASCIIWake`, `StepPlayer`). Props
   reach their frame loops through a ref.
 - **`reactStrictMode` is off.** A second development mount would lose the sky's WebGL context.
+
+## The MVP route
+
+- **`/` stays exactly as it is.** Everything new is on `/mvp`, read through `useMvp()`, styled in `mvp.css` with `mv-`
+  classes, and `[data-edition='mvp']` for page-wide rules such as the phone layout.
+- **Rules live in code and have tests.** The next step (HOME-09) is `rank()` in `next.ts`; readiness, the calendar,
+  the week and the dock's replies are pure functions. No model decides any of them.
+- **A lesson is a scene, not a script.** A model will write the JSON; code lays it out, works out every answer and
+  rejects a scene that disagrees (`validateScene`). Don't add a component without its own `answer`, `why` and
+  `walk`, and a stock scene that passes the validator. The frontend never calls a model.
+- **Craft numbers come from the `ui-craft` skill** (`.claude/skills/ui-craft/`). Load it with `design` before
+  writing CSS, motion or copy, and run its review before calling UI done.
 
 ## No outbound calls (PS section 5)
 

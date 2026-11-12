@@ -275,3 +275,42 @@
 .mv-also-opt:disabled { opacity: 0.4; }
 .mv-also-opt:not(:disabled):active { transform: scale(0.96); }
 .mv-also-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Phones (/mvp only; the prototype at / is unchanged). The three columns stack, the step comes first, nothing
+      scrolls sideways at 375px (ui-craft: reflow at 320px). ── */
+@media (max-width: 900px) {
+  [data-edition='mvp'] .scene { padding: 88px 16px 140px; }
+  [data-edition='mvp'] .home { grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding: 0 16px 150px; min-height: 0; }
+  [data-edition='mvp'] .h-centre { order: -1; padding-top: 272px; }
+  [data-edition='mvp'] .top { padding: 14px 84px 14px 16px; }
+  [data-edition='mvp'] .top.no-m { padding-inline: 16px; }
+  [data-edition='mvp'] .h-side { margin-top: 0; }
+  /* The fanned card stack spreads past a phone's edge; keep it inside its column. */
+  [data-edition='mvp'] .h-cards { overflow-x: clip; }
+  /* The tilt card's 3D edge can poke a few pixels out; never let that become a sideways scroll. */
+  [data-edition='mvp'] body { overflow-x: clip; }
+  [data-edition='mvp'] .h-centre .pill.go { min-width: 0; width: 100%; max-width: 360px; }
+  [data-edition='mvp'] .h-say h1 { font-size: 34px; }
+  [data-edition='mvp'] .you { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  [data-edition='mvp'] .you-left { position: static; justify-self: center; max-width: 100%; }
+  [data-edition='mvp'] .plan-head { flex-direction: column; align-items: stretch; gap: 14px; }
+  [data-edition='mvp'] .plan-head .t-tabs, [data-edition='mvp'] .mv-journeys .t-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  [data-edition='mvp'] .degree { grid-template-columns: minmax(0, 1fr); }
+  [data-edition='mvp'] .jt { padding-left: 0; }
+  [data-edition='mvp'] .jt-branch { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  [data-edition='mvp'] .term { min-height: 0; }
+  [data-edition='mvp'] .mv-fork-grid { grid-template-columns: minmax(0, 1fr); }
+  /* The streak popover is a hover detail; on a phone it only pushes the page wide. */
+  [data-edition='mvp'] .top .m-pop { display: none !important; }
+  [data-edition='mvp'] .plan-diff { left: 16px; right: 16px; width: auto; margin-left: 0; }
+  /* Admin tables keep their columns and scroll inside themselves. */
+  [data-edition='mvp'] .mv-table { display: block; overflow-x: auto; overscroll-behavior-x: contain; }
+  /* The prototype's screen switcher (not product UI) scrolls inside itself. */
+  [data-edition='mvp'] .proto { max-width: calc(100vw - 88px); overflow-x: auto; scrollbar-width: none; }
+}
+
+/* Branch actions appear on hover on a desktop; a touch screen has no hover, so they stay visible there (ui-craft:
+   no hover-only paths). */
+@media (hover: none) {
+  [data-edition='mvp'] .jt-acts { opacity: 1; translate: 0 0; }
+}
