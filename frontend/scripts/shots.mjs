@@ -63,9 +63,10 @@ async function connect() {
   return {
     send,
     once,
-    close() {
+    async close() {
       ws.close()
-      proc.kill()
+      // Chrome writes its profile until it exits, so wait for that before removing it.
+      await new Promise((r) => (proc.once('exit', r), proc.kill()))
       rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
     }
   }
@@ -147,7 +148,7 @@ async function main() {
       }
     }
   } finally {
-    c.close()
+    await c.close()
   }
   console.log(`\n${SCREENS.length * SIZES.length} shots in ${OUT}`)
   if (misses.length) console.log(`Missing on this build:\n  ${misses.join('\n  ')}`)
