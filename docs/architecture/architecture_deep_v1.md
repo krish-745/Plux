@@ -39,16 +39,24 @@ The draft was written outside the repo from a handoff and two attachments. v1 ch
 | 15 | Mastery states, CP-SAT, ranker presented as decided | D009 EXP slots (R1, A1–A6, M1, P1–P3) are settled by T010 on 17 Nov; `next_step` is a fixed rule | Defaults named; T010 decides |
 | 16 | Every discretionary change is a proposal | HOME-02: applied changes show Undo, proposed ones show Approve / Not this; autonomy tiers (D009) | Aligned |
 | 17 | Parent/child chunking is an eval-gated pilot | Notes run up to 600 words and page chunks ~250–400 words, but MiniLM reads ~256 word pieces | **Windowed vectors become a baseline fix** (part 2 §5.3, OQ-4) |
-| 18 | Build order as 11 undated steps | D009 §7: four dated slices (17 Nov – 4 Dec) | Steps folded into slices |
+| 18 | Build order as 11 undated steps | D009 §7: four dated slices (17 Nov – 4 Dec) | Slices are the plan; the 11 steps are kept, with owners, as a mapping (part 4 §15) |
+| 19 | D002 cited as a default | D002 exists only on `wbs/3.1-kb-ingest` (provisional): MiniLM recall@5 0.80 vs BM25 0.92, so retrieval is always hybrid | Cited; merge to main (OQ-8) |
+| 20 | "Stop unredacted external exam-paper OCR" | D002/D006 keep exam papers local; the branch D007 sends them to Datalab and reuses the number D007; `CLAUDE.md` forbids it | Kept the draft's line as the proposal; flagged (OQ-12) |
+| 21 | Ranker unspecified | `next_step` order differs between D009 §4 and HOME-09 | Flagged (OQ-14) |
+| 22 | Board steps teach → example → guided → independent | BRD-02–08 arc; component code computes answers (BRD-12) | Product arc cited (part 1 §1, part 3 §8) |
+
+Nothing from the draft was dropped silently. Where D009 or the product docs replaced a draft item, the draft version is kept and labelled as a proposal (event JSON, persistence tables, the Desk card example, the LLM/code table, the 11 steps).
 
 ## The embedding-window question (answer in short)
 
-A teammate asked whether MiniLM truncation hides the second half of long notes. **Yes, and it is wider than notes:** the baseline page chunks (~1,500–2,000 chars) sit at or past the cap too.
+A teammate asked whether MiniLM truncation hides the second half of long notes. **Very likely, and if so it's wider than notes.**
 
-The fix they proposed (≈150-word windows, several vectors per note, any matching window returns the whole note) is right and cheap. v1 adopts it as a baseline fix, with three additions:
+The model card confirms that, by default, input longer than **256 word pieces** (~200 words) is truncated, and that the model was trained on 128. Our code embeds through fastembed, whose cap has not been checked yet; a tail-change test settles it. If the cap applies, the baseline page chunks (~1,500–2,000 chars) are at or past it too.
+
+The fix they proposed (≈150-word windows, several vectors per note, any matching window returns the whole note) is right and cheap. v1 adopts it as a baseline fix once the test confirms a cap, with three additions:
 
 1. Dense hits **collapse to the parent note before RRF**.
 2. Windows are sized in **word pieces including the context header**, not in words.
-3. The embedder's real cap is confirmed with a tail-change test.
+3. The embedder's real cap is confirmed first.
 
 How many notes are over the limit is **not measured yet**, because note text isn't in git; part 2 §5.3 gives the count to run. Full write-up: [part 2 §5.3](deep/2-knowledge-retrieval.md#53-the-embedding-window-limit-windowed-note-vectors-new-in-v1).

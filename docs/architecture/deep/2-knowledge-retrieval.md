@@ -29,7 +29,7 @@ flowchart LR
     CHECK -.->|"broken ref / proposed item"| REVIEW
 ```
 
-**Never run the OCR/LLM ingestion chain at startup.** Ship reviewed seed artifacts and indexes. At runtime the system only validates, loads, migrates and serves. Off-site OCR of exam papers waits on the privacy follow-up (T004). Content not cleared for redistribution is never bundled as raw text or PDFs.
+**Never run the OCR/LLM ingestion chain at startup.** Ship reviewed seed artifacts and indexes. At runtime the system only validates, loads, migrates and serves. **Exam-paper OCR is in drift:** D002 kept exam papers local; D006 (`wbs/5.1-research`) said no exam papers go to outside services; a second "D007" on `wbs/3.1-kb-ingest` reverts D006 and sends every scanned page, exam papers included, to Datalab. `CLAUDE.md` says never to send an exam paper to an outside service. This doc proposes the draft's line: **stop unredacted off-site exam-paper processing until the tech lead confirms in writing**, and use local or redacted OCR meanwhile (T004, OQ-12). Content not cleared for redistribution is never bundled as raw text or PDFs.
 
 ### 4.2 One canonical relational graph, one projection
 
@@ -85,6 +85,7 @@ Only edges with an allowed trust status can enforce planning constraints. A `pro
 - A `derived` question needs `derived_from` (a note) and a human-approved key before it can award strong evidence. An LLM-written answer (`answer_source: llm`) that no one has reviewed never counts as verified.
 - Sources keep their sha256 and a neutral label. Original filenames, names and roll numbers never ship.
 - Note ids are stable across re-chunking (`n_<course>_<sha6>_<hash8>`). `duplicate_of` keeps duplicates out of `skill_to_notes`.
+- Fix the **22 missing `tests` links** and check identical IDs across branches (cse, aids, common) before promoting to the DB. The handoff reports **4,348 shared IDs**; deduplicate them only where the canonical content matches. (Both are handoff figures, not re-verified here.)
 
 ### 4.4 Notes vs chunks vs windows
 
@@ -129,7 +130,7 @@ Retrieved text is data, never instructions (PROF-10). Answers keep verified offi
 
 ### 5.2 Embedding contract
 
-- Model: `all-MiniLM-L6-v2`, 384 dimensions (the D002 default, quoted in `kb/cse_kbv1.md`; D002 has no file in `ops/decisions/`, flagged in OQ-8). Column `vector(384)`.
+- Model: `all-MiniLM-L6-v2`, 384 dimensions, Apache-2.0 (D002, `ops/decisions/D002-kb-ocr-and-embedding-route.md` on `wbs/3.1-kb-ingest`, not yet on main; provisional, tech lead to confirm the serving path). On the seeded gold queries D002 measured MiniLM recall@5 0.80 against BM25's 0.92, so retrieval stays hybrid and is never dense alone. Column `vector(384)`.
 - Per vector, store `embed_model`, `input_template_version` (header format) and `content_hash`. Re-embed when any of them changes.
 - **Route: through LiteLLM (PS §5).** Today `retrieval.py` calls `fastembed` in-process, which breaks the rule, and its first run downloads weights from the internet. Fix: serve MiniLM from a CPU embedding container that LiteLLM calls as an OpenAI-compatible endpoint, with weights baked into the image and its size counted in the 5 GB. **Record that server's truncation setting**: some servers truncate silently, others reject long inputs. If `EMBEDDING_MODEL` is unset, serve FTS + graph only. Never switch models silently.
 - A local reranker is a separate model: size it, license it, and count it in the budget.
@@ -139,16 +140,16 @@ Retrieved text is data, never instructions (PROF-10). Answers keep verified offi
 **Raised by a teammate on 12 Nov:** MiniLM reads only the start of a long input, so the second half of a long note never reaches its vector.
 
 **What is known.**
-- The model card sets `max_seq_length = 256` word pieces, and the model was trained on inputs of at most 128. 256 pieces is roughly 180–200 words of English prose, and fewer for code, maths or noisy OCR, which split into more pieces.
-- **Notes:** up to 600 words (`pipeline/chunk.py`). Anything past about 200 words is invisible to dense search.
-- **The baseline page chunks are affected too.** `split()` targets 1,500 chars (about 250 words) with a hard cap of 2,400, and `embed_missing` cuts input at `t[:2000]` (about 330 words). Those chunks are already at or past the limit before any header is added.
+- The model card says: "By default, input text longer than 256 word pieces is truncated" (`sentence_bert_config.json`: `max_seq_length: 256`). It also says training "was limited to 128 tokens" (https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2, checked 12 Nov). 256 pieces is roughly 180–200 words of English prose, and fewer for code, maths or noisy OCR, which split into more pieces. That is the sentence-transformers default. **Our embedder's cap is not yet confirmed** (see below).
+- **Notes:** up to 600 words (`pipeline/chunk.py`). If our embedder applies the default cap, anything past about 200 words is invisible to dense search.
+- **The baseline page chunks would be affected too.** `split()` targets 1,500 chars (about 250 words) with a hard cap of 2,400, and `embed_missing` cuts input at `t[:2000]` (about 330 words). Those chunks are already at or past the limit before any header is added.
 - A context header (`course · module · skills · kind`, proposed in `cse_kbv1`) uses up part of the same 256-piece budget.
 
 **What is not known.**
 - **How many notes are over the limit is unmeasured.** Note text lives in `work/04_chunks/` (not in git). The 1,248 note records only carry page lists: 72% span two or more pages, but slides can hold 30 words a page, so this says nothing reliable about words. Measure it with word pieces, not words (see the checks below).
-- **The effective cap of our embedder.** fastembed's tokenizer limit may differ from the sentence-transformers 256, and a LiteLLM-served model has its own limit.
+- **The effective cap of our embedder.** `retrieval.py` uses fastembed, not sentence-transformers, and fastembed's tokenizer limit may differ from 256 (it could be 512, which is the model's position limit, but quality past 128 is untested). A LiteLLM-served model has its own limit. Check 1 below settles it. Until then, treat the problem as likely, not proven.
 
-**Decision (proposed, stream 4 to accept).** Promote "multiple vectors per note" from the `cse_kbv1` cost ladder to a **baseline correctness fix**, not an eval-gated pilot. A pilot asks whether something is better. Here part of the corpus is not searchable at all.
+**Decision (proposed, stream 4 to accept, once check 1 confirms a cap).** Promote "multiple vectors per note" from the `cse_kbv1` cost ladder to a **baseline correctness fix**, not an eval-gated pilot. A pilot asks whether something is better. Here part of the corpus is not searchable at all.
 
 - Cut each note (and each page chunk over the cap) into windows of about **150 words with about 30 words of overlap** (stride 120). A note that already fits gets one window, so short notes don't change.
 - Prepend the context header to each window. Size windows by **word pieces measured with the model's tokenizer** (header + window ≤ ~230 pieces), not by word count.

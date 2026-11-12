@@ -80,7 +80,7 @@ flowchart LR
 | "I already know arrays" | Records a **claim** (weak), then picks a check | Fact, questions |
 | A short diagnostic | Grades it and saves evidence; it does **not** prove everything | Evidence (`diagnose`, EXP A3) |
 | "Here's your path" | Skill gaps from the graph; official rules checked by the planner | graph, rules, `plan` + `check` |
-| "You have 10 minutes, do this" | Fixed rule: review due > struggling prerequisite > next core card | `next_step` |
+| "You have 10 minutes, do this" | A fixed rule picks one step; it never waits on a model (HOME-07). The rule order is still being settled (OQ-14) | `next_step` |
 | Professor teaching | Fetches approved notes, LiteLLM explains | notes, chunks, lesson run |
 | Student answers | Graded by code where there's a key; hints recorded | Evidence |
 | "Your plan changed because…" | Re-checks the plan; applies (with Undo) or proposes a change | events, Change records |
@@ -169,7 +169,7 @@ flowchart LR
     AI --> ANSWER["Answer with citations"]
 ```
 
-**Why windows (new in v1):** the search model (MiniLM) reads only about the first 256 word pieces (~200 words) of a text. Our notes run up to 600 words, so without windows the second half of a long note is invisible to vector search. Each note is cut into ~150-word overlapping windows with one vector each, and any matching window brings back the whole note. Text search still covers the full note. How many notes are affected is **not measured yet**. Detail and checks: [part 2 §5.3](deep/2-knowledge-retrieval.md#53-the-embedding-window-limit-windowed-note-vectors-new-in-v1).
+**Why windows (new in v1):** by default the search model (MiniLM) reads only the first 256 word pieces (~200 words) of a text (model card). Our notes run up to 600 words, so the second half of a long note is likely invisible to vector search. A quick test confirms the cap of the embedder we actually run. Each note is cut into ~150-word overlapping windows with one vector each, and any matching window brings back the whole note. Text search still covers the full note. How many notes are affected is **not measured yet**. Detail and checks: [part 2 §5.3](deep/2-knowledge-retrieval.md#53-the-embedding-window-limit-windowed-note-vectors-new-in-v1).
 
 **Not every question needs AI.** "How many credits remain?" is SQL. "Can I take this minor?" is the rule checker. "Explain recursion simply" is the Professor with sources. "Why did my plan change?" is the stored Change record, optionally worded by the Professor.
 
@@ -186,6 +186,32 @@ flowchart LR
 A skill-edge edit flows through the reviewed KG and its projection; a credit-rule edit updates the official SQL rules. Admin actions need a role and leave an audit record.
 
 ## I. Every screen talks to one API
+
+Navigation is **Today, Plan, Board, You**; the Professor dock is on every screen; Admin is separate (`docs/product/surfaces.md`). The Fork opens at checkpoints.
+
+```mermaid
+flowchart TB
+    subgraph FE["NEXT.JS FRONTEND"]
+        A["Onboarding"]
+        B["Today / Desk"]
+        C["Plan: journey / degree / skills"]
+        D["Board"]
+        E["You"]
+        F["Fork · Admin · Professor dock"]
+    end
+    A --> API["FASTAPI: one API for all screens"]
+    B --> API
+    C --> API
+    D --> API
+    E --> API
+    F --> API
+    API --> STUDENT["Student: Evidence, Fact, Change"]
+    API --> KNOW["KG + searchable content"]
+    API --> PLAN["Rules + engine + adaptation"]
+    STUDENT --> DB[("PostgreSQL + pgvector (+ AGE?)")]
+    KNOW --> DB
+    PLAN --> DB
+```
 
 | Screen | The student asks | Main backend action | Detail |
 |---|---|---|---|

@@ -37,6 +37,29 @@ sequenceDiagram
     AI-->>API: Streamed text
     API->>API: validate (claim check)
     API-->>FE: Text + source cards, then return to the step
+    Student->>FE: Submit an independent answer
+    FE->>API: POST /lessons/{id}/answer
+    API->>DB: Grade by code + append Evidence + write event
+    API-->>FE: Verified feedback + updated skill state
+```
+
+**Example response: one Desk card** (proposal):
+
+```json
+{
+  "student_id": "S1024",
+  "active_plan_version": 3,
+  "next_action": {
+    "type": "independent_practice",
+    "skill_id": "DSA-001",
+    "duration_minutes": 10,
+    "reason_code": "REVIEW_DUE",
+    "explanation": "Your earlier proof is due for a retention check.",
+    "question_id": "Q-001"
+  },
+  "pending_changes": 2,
+  "knowledge_version": "v0007"
+}
 ```
 
 ## 11. Schema alignment
@@ -94,7 +117,19 @@ The draft's `backend/app/domains/*` tree is replaced by this layout. Its interfa
 
 ## 13. Model use, memory, safety, evaluation
 
-**Who decides what:** D009 §5 is the table. What it doesn't already say: intent extraction from vague goals is LLM work, but every value is validated against allowed IDs.
+**Who decides what:** D009 §5 is the authority. The draft's table, kept for quick reference:
+
+| Task | Code | LLM |
+|---|---|---|
+| Credits, CGPA, prerequisites, semester rules | **Yes** | Wording only |
+| Resolve skills and courses, retrieve evidence | **Yes** | Optional query rephrasing |
+| Lesson prose, analogies, scenes | Context policy, component library | **Yes** |
+| Grade MCQ, numeric, code, structured tasks | **Yes** (component code, BRD-12) | No |
+| Open answers ("say it back") | Checklist, repeated gradings must agree (BRD-13, EXP M1) | Proposes |
+| Mark a skill `proven` | **Yes** (policy) | No |
+| Valid candidate plans | **Yes** (`plan` + `check`) | Explains trade-offs |
+| Explain plan versions, progress | Stored Change records and Evidence | Optional wording (EXP P3) |
+| Intent from vague goals, `/btw` | Allowed IDs, schema | **Yes** (PROF-05) |
 
 **Memory layers:** (1) the working lesson state and recent turns; (2) the student card and provenance-tagged Facts; (3) authoritative Evidence, rules and plan versions in SQL, which are never inferred from chat recall.
 
@@ -141,16 +176,34 @@ flowchart LR
 
 ## 15. Build order (D009 §7 slices)
 
-| Slice | Date | Includes (draft steps folded in) | Gate |
+The slice names, dates and **plain-text** contents come from D009 §7. Items in *italics* and every gate are **proposed by this doc**, not part of D009.
+
+| Slice | Date | Contents | Gate *(proposed)* |
 |---|---|---|---|
-| 1. One card, proven | 17 Nov | KG load for one journey (T006); invalid refs fixed; questions for one card; gateway; turn (guard, route, context); `record_evidence`, `update_mastery`, `next_step`; **embedding route + windowed vectors on CS2101/CS1201** | A student proves one card from cited notes |
-| 2. One week, adapted | 23 Nov | events + workers; `adapt` for the 11 events; `check`; change cards; memory; `/btw` resume | Replaying the same events gives the same Change records |
-| 3. One semester, converged | 29 Nov | `plan` with CP-SAT; calendar; `forecast`; Fork; reviews | A persona's ineligible minor is refused with a valid alternative |
-| 4. Three students, one admin | 4 Dec | admin edit → `kb_changed` → re-check; time machine; Docker under 5 GB; egress test; pilots that passed | All three personas replay; PS §6 checklist met |
+| 1. One card, proven | 17 Nov | KG for one journey; question bank for one card; turn (guard, route, context); `record_evidence`, `update_mastery`, `next_step`; gateway. *Invalid refs fixed; embedding route + window check on CS2101/CS1201* | A student proves one card from cited notes |
+| 2. One week, adapted | 23 Nov | events + workers; `adapt` for the 11 events; `check`; change cards; memory. *`/btw` resume* | Replaying the same events gives the same Change records |
+| 3. One semester, converged | 29 Nov | `plan` with the solver; calendar; sprints; `forecast`; the Fork; reviews | A persona's ineligible minor is refused with a valid alternative |
+| 4. Three students, one admin | 4 Dec | admin edit → `kb_changed` → re-check; time machine; Docker under 5 GB; egress test. *Pilots that passed* | All three personas replay; PS §6 checklist met |
+
+The draft's 11 steps, with their owners mapped to `ops/streams.yaml`:
+
+| Draft step | Stream (owner) | Draft gate | Slice |
+|---|---|---|---|
+| 1. Refs, stable IDs, trust gates, graph schema + projection | 4 (tech-1) | Tests for two programmes | 1 |
+| 2. Knowledge API: catalogue + graph + hybrid RAG | 4, 7 | Fetch a CS2101 skill path, notes, a reviewed question, citations | 1 |
+| 3. Profile, goals, memory, Evidence | 5, 6 | A claim is told apart from a verified attempt | 1 |
+| 4. Question validation, grading, mastery | 5 | `TESTS` weights applied; no unreviewed item proves mastery | 1 |
+| 5. Rules, skill gap, CP-SAT, validator | 5 (tech-2) | Ineligible minor refused with an alternative | 3 |
+| 6. Gateway, Board controller, `/btw`, streaming | 6 (tech-lead) | A lesson completes even with the model down | 1–2 |
+| 7. Events, plan versions, change cards, Fork | 5, 7 | Same events → same proposal | 2–3 |
+| 8. Frontend wiring | 1 (product-lead), 7 | Desk, Plan, Board, You share one state | 1–4 |
+| 9. Admin impact, time machine, reset | 7 (tech-3) | An edit re-checks affected plans | 4 |
+| 10. `cse_kbv1` upgrades (answers, rubrics, windows, rerank, RAPTOR) | 4 | Gold-set evaluation; pilots never block the core | 1–4 |
+| 11. Security, provenance audit, Compose, demo video | 7, 2 | PS §6; three personas; no forbidden egress | 4 |
 
 Streams work in parallel against pinned fixtures and the API contract. Nothing waits on RAPTOR or full paper coverage.
 
-**Persona demo flows** (`docs/product/demo-and-rubric.md`): Riya (switcher: ineligible minor → valid alternative → proof); Kabir (builder: weak quiz → prerequisite repair → hours halved → approve → `/btw`); Meher (explorer: three journeys → Fork → leads with one).
+**Persona demo flows** (`docs/product/demo-and-rubric.md`, DEMO-01–09): **Riya** signs up and is checked (01), gets a plan with the minor "not possible yet" (02), has a Board lesson (03), gets a weak Recursion check three weeks on that inserts a prerequisite (04), rejects an elective (05), and sees an admin's semester move on her desk (06). **Kabir**'s hours halve and the Professor proposes trimming to core (07). **Meher** reaches the Fork and leads with one journey (08). "Why did my plan change?" is asked mid-lesson, then back to the lesson (09).
 
 ## 16. Open items for sign-off
 
@@ -165,12 +218,13 @@ These were D006–D018 in the draft. They are renumbered because D007, D008, D00
 | OQ-5 | Official courses vs the graph copy | Catalogue SQL owns official facts; the KG owns skills; the graph is a projection | Covered by T006 / D004 |
 | OQ-6 | Link status vs content approval | Two fields, or a documented mapping | Stream 4 |
 | OQ-7 | Review policy for generated answers | Approved before they award strong evidence | Stream 4 + tech lead |
-| OQ-8 | D002 has no decision file | Write D002 (model, dimensions, route), or point to where it lives | Tech lead |
+| OQ-8 | D002 (OCR route, embedding model) lives only on `wbs/3.1-kb-ingest` and is provisional | Merge it to main; confirm the serving path (Ollama or TEI behind LiteLLM) | Tech lead |
 | OQ-9 | Graph view library | Cytoscape.js / vis-network (D005) or React Flow; bundled locally | Product lead |
 | OQ-10 | Mastery states and thresholds | T007 signatures; EXP A1/A2/A3 settled by T010 | Stream 5 |
 | OQ-11 | Extra event types | T005 decides | Stream 2 |
-| OQ-12 | Exam-paper OCR and licensing in git | T004; ship only cleared text | Stream 3 |
+| OQ-12 | Exam-paper OCR: D002 / D006 keep papers local; the branch D007 (which also reuses the number D007) sends them to Datalab; `CLAUDE.md` forbids it | **Stop unredacted off-site exam-paper processing** until the tech lead confirms in writing; renumber the branch D007; ship only cleared text (T004) | Tech lead + stream 3 |
 | OQ-13 | ALUs | Deferred until the product lead agrees (D004) | Product lead |
+| OQ-14 | `next_step` order: D009 §4 vs HOME-09 | One rule, written in both places | Product lead + tech lead |
 
 **Stop-ship:** no working Postgres image under budget; invalid refs in the approved KG; a model-proposed prerequisite enforced as an official rule; an unreviewed generated question used for strong mastery; unapproved off-site processing of exam papers; no reproducible seed or reset; any forbidden runtime egress (including weight downloads); embeddings outside LiteLLM.
 
@@ -178,11 +232,13 @@ These were D006–D018 in the draft. They are renumbered because D007, D008, D00
 
 `kb/plan_kbv1.md` (on `wbs/3.1-kb-ingest`) names the paper techniques directly. The draft said that plan was missing; it isn't.
 
-1. **RAPTOR** (Sarthi et al., ICLR 2024): summary trees for broad, module-level queries. Here it is an optional per-course derived index, never a cited source. https://arxiv.org/abs/2401.18059
+1. **RAPTOR** (Sarthi et al., ICLR 2024): summary trees for broad, module-level queries. Here it is an optional per-course derived index, never a cited source. https://proceedings.iclr.cc/paper_files/paper/2024/hash/8a2acd174940dbca361a6398a4f9df91-Abstract-Conference.html
 2. **GraphRAG** (Edge et al., 2024): `plan_kbv1` uses community reports for discovery only, and its local-search pattern for prerequisite and path routing. D004 rejects it as the backbone. https://arxiv.org/abs/2404.16130
 3. **RAG** (Lewis et al., NeurIPS 2020): grounding teaching in retrieved material. https://arxiv.org/abs/2005.11401
 4. **Deep Knowledge Tracing** (Piech et al., NeurIPS 2015): background for state modelling. V1 uses explicit evidence rules instead, because we lack the interaction data to train one. https://arxiv.org/abs/1506.05908
 5. **Sentence-BERT** (Reimers & Gurevych, 2019): the model family behind MiniLM embeddings. The fixed input cap is why §5.3 exists. https://arxiv.org/abs/1908.10084
+
+**Implementation references:** [LiteLLM Python SDK](https://docs.litellm.ai/docs/python_sdk) · [Apache AGE](https://github.com/apache/age) · [pgvector](https://github.com/pgvector/pgvector) · [FastAPI SSE](https://fastapi.tiangolo.com/tutorial/server-sent-events/) · [all-MiniLM-L6-v2 model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 
 ## 18. Sign-off summary
 

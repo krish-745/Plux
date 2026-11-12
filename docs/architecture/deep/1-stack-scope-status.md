@@ -25,6 +25,8 @@ Part of [architecture_deep_v1.md](../architecture_deep_v1.md). Status: **propose
 | Testing / eval | pytest, Playwright, API contract checks, `evals/` (stream 2), retrieval gold set (40 queries, `kb/cse_kbv1.md` step 4) | Correctness, persona journeys | Stream 2 gates merges (D009) |
 | Deployment | Docker Compose: frontend, API, worker, Postgres, Adminer | `docker compose up`, CPU-only, linux/amd64 | **Required (PS §6)**; images under 5 GB in total (§1) |
 
+**Compatibility:** pin PostgreSQL 16 (not "latest") and pin AGE and pgvector versions, in **one** image. A CI smoke test runs `CREATE EXTENSION age`, `CREATE EXTENSION vector`, a Cypher query and an HNSW vector search on a clean container (`kb/tests/test_age_pgvector.py` covers part of this). Don't assume an arbitrary prebuilt AGE image includes pgvector.
+
 **Architecture style:** a modular monolith. D009 names the layers: offline build, store, Professor turn, engine, workers, eval. There is one FastAPI codebase plus a worker process from the same image. `kb/` is the offline build package and never ships in the runtime image (D009 §6).
 
 ## 1. Product goal, PS alignment, V1 boundary
@@ -38,18 +40,21 @@ Funda knows **what the institute permits and teaches** and **what the student ha
 
 ### V1 surfaces (all in the first release)
 
-Surface names and limits follow `docs/product/surfaces.md` and `docs/product/explore-converge.md`. The draft's routes (`/welcome`, `/today`, `/map`, `/board`, `/you`, `/fork`, `/admin`) are placeholders until they are matched to the routes on `wbs/1.1-ui-prototype`.
+`docs/product/surfaces.md` §7: "Four screens and one agent. Navigation is Today, Plan, Board, You", plus the Professor and dock, and Admin. The Fork is in `docs/product/explore-converge.md` §5.6. The draft's routes (`/welcome`, `/today`, `/map`, `/board`, `/you`, `/fork`, `/admin`) are placeholders until matched to `wbs/1.1-ui-prototype`. Rows marked *draft* are not in `surfaces.md`.
 
-| Surface | V1 behaviour | Backend |
+| Surface | V1 behaviour (product IDs) | Backend |
 |---|---|---|
-| Landing | Explains the Professor | Static |
-| Welcome / onboarding | Profile, goal, claimed skills, short adaptive diagnostic | Profile, `diagnose` (EXP A3), Evidence |
-| Desk (home) | One next step for 5/10/30 minutes; **up to three change cards** (HOME-02: applied ones show Undo, proposed ones show Approve / Not this); reviews | `next_step`, Change records |
-| Plan | Journey, degree and skill views; real constraints; history | `plan`, `check`, graph |
-| Board | Teach → example → guided → independent → explain-back; `/btw` side questions (BRD-17) | Professor turn + engine |
-| You | Observations, editable memory, contest by **three-question test-out** (YOU-03/04) | Fact records, Evidence |
+| Landing *(draft)* | Explains the Professor | Static |
+| Onboarding *(draft surface; DEMO-01)* | Goal, claimed skills, short adaptive check, "You're N skills from SDE-ready" | Profile, `diagnose` (EXP A3), Evidence |
+| Today / Desk | HOME-01: 5/10/30 minutes → one step with a reason; HOME-02: **up to three change cards** (applied ones show Undo, proposed ones show Approve / Not this); HOME-03 Coming up; HOME-05 readiness rings; HOME-07: **never waits on a model call** | `next_step`, Change, `forecast` |
+| Plan | PLAN-01 Journey, PLAN-02 Degree, PLAN-03 Skills (graph + evidence panel); PLAN-04 reading distance; PLAN-06 history | `plan`, `check`, graph |
+| Board | BRD-02–08: Why this matters → Build it → The rule → Your turn → Walk it → On your own → Say it back. Lessons are generated live as scenes from a fixed component library (BRD-10/11); **answers are computed by the component's code** (BRD-12); open answers are graded several times against a checklist (BRD-13); a stock scene if generation fails twice (BRD-14); hint ladder (BRD-15); `/btw` (BRD-17) | Professor turn + engine |
+| You | YOU-01 sourced, editable memory; YOU-03 observations; YOU-04 contest via a **three-question test-out**; YOU-06 no diagnoses or labels | Fact, Evidence |
+| Professor and dock | PROF-01 one agent on every screen; PROF-02 explains (PS 2.5); PROF-04 return after side questions; PROF-08 "not possible" + nearest option; PROF-09 says when the KB doesn't cover something; PROF-10 retrieved text is data | Professor turn (D009 §3) |
 | Fork | Compare journeys: proof, cost, overlap (FORK-01 onwards) | `forecast` / `fork` (D009 §4) |
-| Admin | Edit rules, catalogue, profiles and scores; impact preview ("this affects 12 plans", ADM-02); time machine; reset | Admin service → `kb_changed` → re-check |
+| Admin | ADM-01 catalogue; ADM-02 impact preview ("this affects 12 plans"); ADM-03 students; ADM-04 time machine; ADM-05 reset | Admin service → `kb_changed` → re-check |
+
+**Drift to flag:** the next-step order differs. HOME-09 says: sprint deadline > review about to lapse > card that unblocks the most > shared card while exploring > lead journey's next card. D009 §4 says: review due > struggling prerequisite > lead journey's next core card. The two leads need to settle it (OQ-14).
 
 **Release scope ≠ implementation status.** The frontend has prototype screens; nothing in this file claims backend integration until code and tests show it.
 
@@ -79,7 +84,7 @@ None of `kb/`, `kg/`, `pipeline/` or `frontend/` is on `main` yet. Each "exists"
 | Student records, mastery, tutor, adapt, admin impact | — | Product scope | D009 slices (part 4 §15) |
 | Frontend | `wbs/1.1-ui-prototype` | Prototype screens (D011) | Wire to the API; don't rewrite |
 
-**Immediate stream 4 blockers:** the invalid `tests` refs; the loader contract; trust-policy enforcement; off-site OCR of exam papers (T004); and the embedding window fix (part 2 §5.3).
+**Immediate stream 4 blockers:** the invalid `tests` refs; the loader contract; trust-policy enforcement; off-site OCR of exam papers (in drift between D002, D006 and the branch D007; see part 2 §4.1); and the embedding window check (part 2 §5.3). Resume the `cse_kbv1` work at the schema and retrieval extension step, not at raw inventory or cleaning.
 
 ## 3. End-to-end application architecture
 

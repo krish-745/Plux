@@ -41,7 +41,7 @@ flowchart TD
     NEXT --> ANSWER
 ```
 
-**Grading (D009 §5):** keyed questions (MCQ, numeric with tolerance, structured tasks, sandboxed code tests if supported) are graded by code only. For open answers the LLM **proposes** a rubric grade; code runs a stability check, and low confidence means **no update**. The student can contest. Guided attempts and hint use are recorded, and they don't count as independent proof. Answer keys and rubrics never reach student-facing retrieval.
+**Grading (D009 §5, BRD-12/13):** on the Board, the component's own code computes the correct answer. Keyed questions (MCQ, numeric with tolerance, structured tasks, sandboxed code tests if supported) are graded by code only. For open answers the LLM **proposes** a rubric grade; code runs a stability check, and low confidence means **no update**. The student can contest. Guided attempts and hint use are recorded, and they don't count as independent proof. Answer keys and rubrics never reach student-facing retrieval.
 
 **Readiness:** a transparent calculation (approved goal skills covered over required, how fresh the evidence is, unknowns shown). `forecast` gives readiness by date (Monte Carlo over the mastery model, D009 §4). No LLM-made "placement probability".
 
@@ -72,7 +72,7 @@ flowchart TD
 - **Hard constraints** (no LLM can waive them): official prerequisites, credits per semester, offerings, CGPA eligibility, programme requirements, elective slots, exclusions, available time, deadlines.
 - **Soft constraints:** goal coverage, shortest useful path, workload balance, interest, prior progress, no re-teaching proven skills, low churn.
 - The planner returns a valid plan, or a named blocker with the best valid alternative ("not possible" plus an option). It never invents a course. The LLM only parses goals and writes the reasons (D009 §4).
-- **`next_step` is a fixed rule** (D009): review due > struggling prerequisite > the lead journey's next core card.
+- **`next_step` is a fixed rule**, but two versions exist. D009: review due > struggling prerequisite > lead journey's next core card. HOME-09: sprint deadline > lapsing review > card that unblocks the most > shared card while exploring > lead journey's next card, filtered to the minutes available. Flagged as OQ-14.
 - **Source hierarchy:** official rules can block enrolment. A `requires` edge between skills can recommend preparation, never block enrolment. Students from other programmes are supported only as far as their rules are loaded; any unknown constraint is shown as unknown.
 - **Fork:** compare journeys on proof, cost and overlap (`docs/product/explore-converge.md` §5.6; EXP-07 front-loads cards shared by several journeys). `fork` / `forecast` compute it; the Professor explains it; the student chooses.
 
@@ -80,7 +80,7 @@ flowchart TD
 
 The Professor is the **turn pipeline** of D009 §3, not a free agent: guard → route → context → handler → validate → reply → emit events. The handler calls engine functions and never computes counts, eligibility, schedules or keyed grades itself. Context is a small, always-included **student card** plus tool fetches on demand (layout: **EXP P1**). Replies are scenes or components plus citations (schema in T008).
 
-The Board lesson is one handler's state machine:
+The Board lesson is one handler's state machine. The diagram below is the draft's engineering view. The product arc is BRD-02–08 (Why this matters → Build it → The rule → Your turn → Walk it → On your own → Say it back), with evidence strengths in `docs/product/surfaces.md` §7.3: "Your turn" right first try = strong, "Walk it" = medium, "On your own" = strong, "Say it back" = medium and rubric-graded. Stage names in code should follow the BRD IDs.
 
 ```mermaid
 stateDiagram-v2
@@ -119,7 +119,22 @@ The event list is **D009 §2**: `evidence_recorded`, `mastery_changed`, `goal_ch
 
 The draft listed extra types: `REVIEW_FAILED`, `COURSE_REJECTED`, `SEMESTER_ADVANCED`, `EXTERNAL_MILESTONE_VERIFIED`, `STUDENT_OVERRIDE`. Each either maps onto an existing event (for example, a rejected elective → `constraint_added`; a catalogue or rule edit → `kb_changed`) or is a proposal for T005 to add. Don't create them in code until T005 says so.
 
-Envelope fields worth keeping from the draft: `event_id`, `type`, `student_id`, `entity_id`, `occurred_at`, `idempotency_key`, `payload`, plus the versions in force (`profile_version`, `kg_version`, `rule_version`), so that replaying an event reproduces its result.
+The draft's envelope, kept as a proposal (with a D009 event name). The versions in force travel with the event, so a replay reproduces the result:
+
+```json
+{
+  "event_id": "uuid",
+  "type": "evidence_recorded",
+  "student_id": "S1024",
+  "entity_id": "attempt-005",
+  "occurred_at": "2026-11-12T10:00:00Z",
+  "idempotency_key": "assessment:attempt-005",
+  "payload": {"skill_id": "DSA-001", "score": 0.4},
+  "profile_version": 3,
+  "kg_version": "v0007",
+  "rule_version": "2026-A"
+}
+```
 
 ### Flow
 
@@ -144,6 +159,8 @@ sequenceDiagram
     FE->>API: POST decision
     API->>PG: Compare-and-swap the active plan version
 ```
+
+**Persistence (draft proposal; D009's Change record and `events` table are the contract):** `student_events`, `event_outbox` (the event is written in the same transaction as the input; workers claim it), `plan_versions`, `plan_items`, `plan_change_proposals` + `plan_change_reasons` (= Change records), `approval_actions`, and an `active_plan_version` pointer. Stream 5 decides which of these become tables.
 
 **Applied vs proposed.** Autonomy tiers 0–3 work like permission modes; tier 2 is "propose, then wait for yes" (D009 §3). New evidence updates mastery straight away. A Change can be **applied with Undo** or **proposed with Approve / Not this** (HOME-02). Dropping an elective, changing registration or changing a goal is proposed. If a changed official rule makes the current plan invalid, the plan is marked invalid and safe options are shown. The Desk shows at most three cards. Accepted versions never change, and consumers are idempotent, so a stale write can't overwrite a newer plan.
 
