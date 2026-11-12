@@ -422,3 +422,17 @@
   .mv-peek { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; width: calc(100% + 32px); margin-inline: -16px; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; overscroll-behavior-x: contain; scrollbar-width: none; margin-top: 18px; }
   .mv-peek-tile { scroll-snap-align: start; }
 }
+
+/* H6: the dock's collapsed bar on Today, one line above the tab bar. */
+.mv-askbar { display: inline-flex; align-items: center; gap: 8px; width: 356px; max-width: calc(100vw - 32px); height: 44px; margin-bottom: 8px; padding: 0 16px; border-radius: 80px; background: var(--glass); border: 1px solid var(--glass-line); color: var(--soft); font-size: 15px; font-weight: 600; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: color 150ms ease, background-color 150ms ease, transform 150ms var(--ease-settle); }
+.mv-askbar kbd { margin-left: auto; padding: 1px 7px; border-radius: 6px; font: inherit; font-size: 12.5px; color: var(--faint); box-shadow: inset 0 0 0 1px var(--glass-line); }
+@media (hover: hover) { .mv-askbar:hover { color: var(--text); background: var(--glass-on); } }
+.mv-askbar:active { transform: scale(0.98); }
+.mv-askbar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: none) { .mv-askbar kbd { display: none; } }
+/* Room for the tiles and the ask bar without scrolling at 1440x900: the professor sits a little higher. */
+@media (min-width: 901px) {
+  [data-edition='mvp'] .mascot.centre { top: clamp(28px, 3.6vh, 64px); }
+  [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: clamp(200px, 24vh, 248px); }
+  [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 18px; }
+}

@@ -212,6 +212,12 @@ export default function TopBar({ screen }: { screen: string }) {
 
       <div className={cx('navp', { open, listening })}>
         {mvp && open && said && <DockReply q={said.q} r={said.r} onClose={() => setSaid(null)} />}
+        {/* H6: on Today at rest, the dock says it's there: one line that opens it. */}
+        {mvp && home && !open && (
+          <button type="button" className="mv-askbar" onClick={reveal}>
+            <Icon name="mic" size={16} /> Ask me anything <kbd>/</kbd>
+          </button>
+        )}
         <div className="navp-chips" inert={!open}>
           {chips.map((c, i) => (
             <button key={c} type="button" style={{ '--i': i } as CSSProperties} onClick={() => chip(c)}>
