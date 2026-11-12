@@ -22,6 +22,7 @@ export function frameOf(parts: Part[], pad = 34) {
   const box = (a: number, b: number, c: number, d: number) => ((x0 = Math.min(x0, a)), (y0 = Math.min(y0, b)), (x1 = Math.max(x1, c)), (y1 = Math.max(y1, d)))
   for (const p of parts) {
     if (p.t === 'node' || p.t === 'slot') box(p.x - R, p.y - R, p.x + R, p.y + R)
+    else if (p.t === 'key') box(p.x - 40, p.y - R, p.x + 40, p.y + R + 34)
     else if (p.t === 'edge') box(Math.min(p.x1, p.x2), Math.min(p.y1, p.y2), Math.max(p.x1, p.x2), Math.max(p.y1, p.y2))
     else if (p.t === 'bar') box(Math.min(p.x, Math.min(p.x, 160) - 12 - p.label.length * 8.5), p.y, Math.max(p.x + p.w, p.w < 72 ? p.x + p.w + 8 + p.value.length * 9 : 0), p.y + p.h)
     else if (p.t === 'cell' || p.t === 'swatch') box(p.x, p.y, p.x + p.w, p.y + p.h)
@@ -145,6 +146,14 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
               <g key={p.id} className={cls} style={delay(p.id)}>
                 <rect x={p.x} y={p.y} width={p.w} height={p.h} rx={18} fill={p.bg} />
                 <text x={p.x + p.w / 2} y={p.y + p.h / 2 + p.size / 3} style={{ fill: p.fg, fontSize: p.size, fontFamily: 'var(--ui)', fontWeight: p.size > 24 ? 700 : 400 }}>{label}</text>
+              </g>
+            ) : null
+          case 'key':
+            return on ? (
+              <g key={p.id} className={cx(cls, 'write-in')} style={delay(p.id)}>
+                <path className="ghostline" d={wobble(p.x, p.y, R, 11)} />
+                <text x={p.x} y={p.y + 10}>{label}</text>
+                <text className="sb-note" x={p.x} y={p.y + R + 26}>{p.note}</text>
               </g>
             ) : null
           case 'text':

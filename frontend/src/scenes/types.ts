@@ -57,6 +57,8 @@ export type Part = { secret?: boolean } & (
   | { id: string; t: 'bar'; x: number; y: number; w: number; h: number; label: string; value: string }
   | { id: string; t: 'cell'; x: number; y: number; w: number; h: number; label: string; head?: boolean }
   | { id: string; t: 'text'; x: number; y: number; label: string; size?: number; anchor?: 'start' | 'middle' | 'end' }
+  /** A value waiting to be placed, drawn as the original Board's dashed ghost circle with a note under it. */
+  | { id: string; t: 'key'; x: number; y: number; label: string; note: string }
   | { id: string; t: 'swatch'; x: number; y: number; w: number; h: number; fg: string; bg: string; label: string; size: number })
 
 export interface Option {

@@ -1173,7 +1173,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               onJump={b.jump}
               onToggle={() => (phase === 'lesson' ? (S.paused = !S.paused) : void b.startLesson())}
             >
-              {S.scene && b.X.loaded ? b.sc().title : 'Search trees'}
+              {S.scene && b.X.loaded ? topicOf(b.sc().card, b.sc().title) : 'Search trees'}
             </StepPlayer>
           )}
           <div className="tools-r">
@@ -1860,6 +1860,10 @@ const STARTERS = [
   { t: 'Can everyone read this text?', card: 'contrast' }
 ]
 
+/** The card's own name ("Search trees"), as the original's step player showed it. */
+const topicOf = (card: string, fallback: string) =>
+  Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === card)?.t ?? fallback
+
 /** A rule as chalk: words in *stars* are underlined, like the original's "Smaller goes left". */
 const chalk = (rule: string) => rule.split('*').map((w, i) => (i % 2 ? <mark key={i}>{w}</mark> : w))
 
@@ -1924,7 +1928,8 @@ function ScenePage({ b }: { b: Board }) {
       {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (
         <div className="mv-scene-ask fade-up">
-          <p className="mv-scene-q">{ask.prompt}</p>
+          {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
+          {!points && <p className="mv-scene-q">{ask.prompt}</p>}
           {!points && (
             <div className="choices" role="group" aria-label="Your answer">
               {options.map((o) => (

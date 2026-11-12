@@ -98,7 +98,7 @@ export const tree: Component<TreeData> = {
       }
       parts.push({ id: `n${n.key}`, t: 'node', x: tx(n.depth, n.pos), y: ty(n.depth), label: String(n.key) })
     }
-    parts.push({ id: 'new', t: 'text', x: W - 40, y: 40, label: `New key: ${d.insert}`, anchor: 'end', size: 18 })
+    parts.push({ id: 'new', t: 'key', x: W - 74, y: 56, label: String(d.insert), note: 'new key' })
     return parts
   },
   options(d) {

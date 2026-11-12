@@ -37,7 +37,7 @@ describe('a lesson runs on the original Board', () => {
     )
     await run(30000)
     expect(screen.getByText('Checked lesson · Search tree', { exact: false })).toBeTruthy()
-    expect(screen.getByText('Tap where 7 goes.')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Right of 6' })).toBeTruthy()
     // The answers are the dashed spots on the drawing, not a row of text buttons (review B1).
     expect(screen.queryByRole('group', { name: 'Your answer' })).toBeNull()
     await click('Right of 1')
