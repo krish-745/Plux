@@ -18,14 +18,22 @@ import { award as prove, journey } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
-import { record } from '@/mvp/log'
+import { add, log, record } from '@/mvp/log'
+import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
+import { candidates, exploring, rank } from '@/mvp/next'
+import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '@/scenes/arc'
+import { componentOf, reveal as revealLabels } from '@/scenes/components'
+import SceneView from '@/scenes/SceneView'
+import { loadScene, type Loaded } from '@/scenes/source'
+import { STOCK, stockFor } from '@/scenes/stock'
+import { gradeSayBack } from '@/scenes/validate'
 import { useTrack } from './store'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
 type Stage = 'none' | 'ask' | 'ladder' | 'sayback'
 
 
-function createBoard() {
+function createBoard(mvp = false) {
   function seenIntro() {
     try {
       return sessionStorage.getItem('funda-board-intro') === '1'
@@ -86,8 +94,19 @@ function createBoard() {
     nailed: false,
     /* MVP: how far up the hint ladder the student went (BRD-15). 0 is none, 4 is "just show me". */
     hint: 0,
-    flagKind: ''
+    flagKind: '',
+    /* Scene mode: the Board plays a generated or stock scene (src/scenes) through the same loop. */
+    scene: false,
+    sVar: false,
+    sAnswered: false,
+    sTries: 0,
+    sWalk: -1,
+    sMark: [] as string[],
+    sEvidence: [] as LessonEvidence[],
+    sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number }
   })
+  /* The scene itself stays out of the store: it's data the loop reads, not state the page tracks. */
+  const X = { loaded: null as Loaded | null, pending: null as Loaded | null }
   const face = { current: null as GuideHandle | null }
   const stageEl = { current: null as HTMLElement | null }
   const guideEl = { current: null as HTMLDivElement | null }
@@ -107,7 +126,8 @@ function createBoard() {
   const INTRO = [
     { art: 'book', t: 'I talk to you', s: 'Turn your sound on. I teach out loud and write as I go.' },
     { art: 'query', t: 'You can talk back', s: 'Hold Space and interrupt me. Typing works too.' },
-    { art: 'tree', t: 'Just have a conversation', s: 'Ask why, say you’re lost, change the topic.' }
+    { art: 'tree', t: 'Just have a conversation', s: 'Ask why, say you’re lost, change the topic.' },
+    ...(mvp ? [{ art: 'shield', t: 'Then you prove it', s: 'Each lesson ends with one you do alone. That’s what moves a card. Help is always free; it just counts a little less.' }] : [])
   ]
 
 
@@ -128,6 +148,7 @@ function createBoard() {
      the board shrinks under the hand, and past the catch the chapters take its place until one is picked. */
   let heldPause = false
   function browse(scrolled = false) {
+    if (S.scene) return
     if (S.browsing || (S.phase !== 'lesson' && S.phase !== 'done')) return
     letGo()
     heldPause = S.paused
@@ -278,6 +299,10 @@ function createBoard() {
     S.typing = false
     S.draft = ''
     S.browsing = false
+    S.sVar = S.sAnswered = false
+    S.sTries = 0
+    S.sWalk = -1
+    S.sMark = []
   }
 
   function nextIntro() {
@@ -290,7 +315,188 @@ function createBoard() {
         /* It shows once more next visit. */
       }
       S.phase = 'idle'
+      if (X.pending) void startScene(X.pending)
     }
+  }
+
+  /* ── scene mode ───────────────────────────────────────────── */
+  const sc = () => X.loaded!.scene
+  const comp = () => componentOf<unknown>(sc().kind)
+  const sData = () => (S.sVar ? sc().variant.data : sc().data)
+  const sAsk = () => (S.sVar ? sc().variant.ask : sc().beats.find((x) => x.ask)!.ask!)
+  const sWalkLines = () => comp().walk(sData() as never, sAsk())
+  function keepEv(e: LessonEvidence) {
+    S.sEvidence = [...S.sEvidence.filter((x) => x.what !== e.what), e]
+  }
+  /** Everything on the board except what gives the answer away. */
+  function revealAll() {
+    S.drawn = new Set(comp().parts(sData() as never).filter((p) => p.t !== 'slot' && !p.secret).map((p) => p.id))
+  }
+  /** Opens a lesson on this board. The loading steps say where it came from: checked ahead of time, or written now. */
+  async function startScene(l: Loaded) {
+    if (S.phase === 'intro') {
+      X.pending = l
+      return
+    }
+    X.pending = null
+    reset()
+    paid.clear()
+    X.loaded = l
+    S.scene = true
+    S.sEvidence = []
+    S.sResult = null
+    S.earned = 0
+    const id = run
+    S.phase = 'loading'
+    S.loadingSteps = ['Finding where you left off', l.origin === 'stock' ? 'Opening a lesson checked ahead of time' : 'Writing this lesson for you', 'Setting up the board']
+    S.loadingAt = 0
+    try {
+      for (let i = 0; i < S.loadingSteps.length; i++) {
+        S.loadingAt = i
+        await wait(700, id)
+      }
+      S.loadingAt = S.loadingSteps.length
+      face.current?.react('cheer')
+      await wait(400, id)
+      void teachScene()
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  async function teachScene() {
+    const id = ++run
+    S.phase = 'lesson'
+    try {
+      await wait(400, id)
+      S.showFocus = true
+      const beats = sc().beats
+      for (let i = 0; i < beats.length; i++) {
+        const bt = beats[i]!
+        beat(Math.min(i, 3))
+        S.sMark = bt.mark ?? []
+        if (bt.draw?.length) {
+          const talking = say(bt.say, id, null)
+          talking.catch(() => {})
+          let n = 0
+          for (const k of bt.draw) {
+            S.drawn = new Set(S.drawn).add(k)
+            S.beatFill = ++n / bt.draw.length
+            await wait(240, id)
+          }
+          await talking
+        } else await say(bt.say, id)
+        if (i >= 2) S.showRule = true
+      }
+      S.sMark = []
+      revealAll()
+      S.stage = 'ask'
+      S.showSlots = true
+      scrollDown()
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  async function answerScene(pick: string) {
+    if (S.stage !== 'ask' || !S.scene) return
+    const c = comp()
+    const d = sData() as never
+    const a = sAsk()
+    const ok = pick === c.answer(d, a)
+    const id = ++run
+    S.stage = 'none'
+    S.showSlots = false
+    try {
+      if (S.sVar) {
+        keepEv({ what: 'On your own', strength: ok ? 'strong' : 'medium', right: ok })
+        S.sAnswered = true
+        S.lit = true
+        face.current?.feel(ok ? 'firstTry' : 'notYet')
+        await say(ok ? 'Right, with no help at all. That’s the proof.' : `Not this time. ${c.why(d, a, pick)}`, id)
+        return await sayBack(id)
+      }
+      S.sTries += 1
+      if (ok) {
+        const first = S.sTries === 1 && S.hint === 0
+        keepEv({ what: 'Your turn', strength: (first ? 'strong' : 'medium') as Strength, right: true })
+        S.sAnswered = true
+        S.lit = true
+        S.dim = false
+        S.showScaffold = false
+        face.current?.feel(first ? 'firstTry' : 'right')
+        await say(first ? 'First try, no hints. That counts.' : 'That’s it. It counts, a little less because you had help.', id)
+        return await sceneVariant(id)
+      }
+      S.dim = true
+      face.current?.feel('notYet')
+      record('memories', `Missed: ${sc().title}`, c.why(d, a, pick))
+      await say(`Not yet. ${c.why(d, a, pick)}`, id, [0.5, 1])
+      await walkScene(id)
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  async function walkScene(id: number) {
+    S.showScaffold = true
+    S.sWalk = 0
+    S.stage = 'ladder'
+    beat(4)
+    scrollDown()
+    await say(sWalkLines()[0]!, id, null)
+  }
+  function stepScene() {
+    if (S.stage !== 'ladder') return
+    const lines = sWalkLines()
+    face.current?.react('nod')
+    if (S.sWalk + 1 < lines.length) {
+      S.sWalk += 1
+      S.beatFill = (S.sWalk + 1) / lines.length
+      const id = ++run
+      say(lines[S.sWalk]!, id, null).catch((e) => {
+        if (e !== stale) throw e
+      })
+      return
+    }
+    S.stage = 'ask'
+    S.showSlots = true
+    S.dim = false
+    S.interject = 'Your turn again.'
+    setTimeout(() => S.interject === 'Your turn again.' && (S.interject = ''), 2200)
+  }
+  async function sceneVariant(id: number) {
+    beat(5)
+    await wait(700, id)
+    S.sVar = true
+    S.sAnswered = false
+    S.lit = false
+    S.showScaffold = false
+    S.showRule = false
+    S.sWalk = -1
+    S.drawn = new Set()
+    await wait(200, id)
+    revealAll()
+    await say(sc().variant.say, id)
+    S.stage = 'ask'
+    S.showSlots = true
+  }
+  function endScene(text: string) {
+    const g = gradeSayBack(sc(), text)
+    keepEv({ what: 'Say it back', strength: 'medium', right: g.met === g.of })
+    S.stage = 'none'
+    S.typing = false
+    let got = 0
+    for (const r of asRecords(sc().card, S.sEvidence)) got += recordEvidence(r, log.today)
+    const proven = meetsBar(evidenceFor(sc().card))
+    if (proven) add({ tier: 1, title: `${sc().title}: proven on the Board`, why: `Two strong passes, one an unseen one done alone.${got ? ` +${got} points.` : ''}`, source: 'The Board', state: 'applied' })
+    S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got }
+    S.earned = got
+    if (got) {
+      S.gain = `+${got}`
+      setTimeout(() => (S.gain = ''), 1300)
+    }
+    face.current?.feel(proven ? 'proven' : 'almost')
+    S.beatFill = 1
+    S.phase = 'done'
+    scrollDown()
   }
 
   async function startLesson(steps = ['Finding where you left off', 'Setting up the board', 'Pulling this week’s PYQs']) {
@@ -465,7 +671,7 @@ function createBoard() {
     S.showWhy = false
     beat(6)
     focusInput()
-    await say('Last thing. Say the rule back in one line, your own words.', id, [0, 0.25])
+    await say(S.scene ? sc().sayBack.prompt : 'Last thing. Say the rule back in one line, your own words.', id, [0, 0.25])
   }
 
   /**
@@ -477,6 +683,23 @@ function createBoard() {
     if (S.stage !== 'ask') return
     S.hint = Math.max(S.hint, level)
     face.current?.feel('listening')
+    if (S.scene) {
+      if (level < 3) {
+        S.interject = level === 1 ? `The rule: ${sc().rule}` : sWalkLines()[0]!
+        S.transcript.push(S.interject)
+        const said = S.interject
+        setTimeout(() => S.interject === said && (S.interject = ''), 4800)
+        return
+      }
+      const id = ++run
+      S.stage = 'none'
+      S.showSlots = false
+      S.dim = true
+      walkScene(id).catch((e) => {
+        if (e !== stale) throw e
+      })
+      return
+    }
     if (level < 3) {
       S.interject = HINTS[level - 1]!
       S.transcript.push(S.interject)
@@ -494,6 +717,24 @@ function createBoard() {
   function showMe() {
     if (S.stage !== 'ask' && S.stage !== 'ladder') return
     S.hint = 4
+    if (S.scene) {
+      S.stage = 'none'
+      S.showSlots = false
+      S.showScaffold = false
+      S.dim = false
+      S.sAnswered = true
+      S.lit = true
+      keepEv({ what: S.sVar ? 'On your own' : 'Your turn', strength: 'weak', right: false })
+      const id = ++run
+      ;(async () => {
+        await say(`${sWalkLines().at(-1)} I showed you this one, so it counts as practice, not proof.`, id)
+        if (S.sVar) await sayBack(id)
+        else await sceneVariant(id)
+      })().catch((e) => {
+        if (e !== stale) throw e
+      })
+      return
+    }
     S.stage = 'none'
     S.showSlots = false
     S.showScaffold = false
@@ -505,6 +746,7 @@ function createBoard() {
 
   /** Jumping to a chapter puts the board where that chapter starts and teaches on from there. Your words and notes stay. */
   function jump(to: number) {
+    if (S.scene) return
     if (to < 0 || to >= BEATS.length || to > jumpLimit()) return
     const said = S.transcript
     const got = S.reached
@@ -582,7 +824,10 @@ function createBoard() {
       return
     }
     reset()
+    S.scene = false
+    X.loaded = null
     S.phase = 'idle'
+    if (location.hash.startsWith('#lessons/')) location.hash = 'lessons'
   }
   /** No hover on a touch screen, so the first tap opens the three ways out. */
   function tapExit(e: MouseEvent) {
@@ -616,7 +861,7 @@ function createBoard() {
       const t = text.toLowerCase()
       return void chooseLadder(t.includes('left') ? 'left' : 'right')
     }
-    if (S.stage === 'sayback') return endLesson()
+    if (S.stage === 'sayback') return S.scene ? endScene(text) : endLesson()
     S.interject = 'Good question. I’ll answer on this board, then come back here. (Sample reply in this prototype.)'
     setTimeout(() => (S.interject = ''), 2800)
   }
@@ -735,14 +980,26 @@ function createBoard() {
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
     submit, openTyping, cycleSpeed, sendFlag, help, showMe, onKeyDown, onKeyUp, measure, exitBoard,
-    phone, guideSize, guideTransform, mood, micRight, bubble, placeholder
+    phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
+    X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene
   }
 }
 
-export default function LearnBoard() {
-  const [b] = useState(createBoard)
-  const S = b.S
+/** The Board. With `card` (from #lessons/<card>) it opens that card's lesson, a scene played through the same loop. */
+export default function LearnBoard({ card }: { card?: string }) {
   const mvp = useMvp()
+  const [b] = useState(() => createBoard(mvp))
+  const S = b.S
+  useEffect(() => {
+    if (!card) return
+    let live = true
+    loadScene(card, { goal: journey.personas[journey.personaId].goal, level: 'practising', mistakes: [] }).then((l) => {
+      if (live && l) void b.startScene(l)
+    })
+    return () => {
+      live = false
+    }
+  }, [card, b])
   useTrack(S, journey)
   // Run what the script asked to do once the DOM caught up (Vue's nextTick).
   useLayoutEffect(() => b.flush())
@@ -866,8 +1123,8 @@ export default function LearnBoard() {
           </div>
           {inLesson && (
             <StepPlayer
-              steps={BEATS.length}
-              names={BEATS}
+              steps={S.scene ? ARC.length : BEATS.length}
+              names={S.scene ? ARC : BEATS}
               at={S.beatAt}
               fill={S.beatFill}
               playing={!S.paused && phase === 'lesson'}
@@ -878,7 +1135,7 @@ export default function LearnBoard() {
               onJump={b.jump}
               onToggle={() => (phase === 'lesson' ? (S.paused = !S.paused) : void b.startLesson())}
             >
-              Search trees
+              {S.scene && b.X.loaded ? b.sc().title : 'Search trees'}
             </StepPlayer>
           )}
           <div className="tools-r">
@@ -946,6 +1203,29 @@ export default function LearnBoard() {
             <p className="fade-up idle-sub" style={{ '--i': 1 } as CSSProperties}>
               Snap a problem, type it or just say it. Or pick up where you left off.
             </p>
+            {mvp ? (
+              <>
+                <div className="cards">
+                  {lessonCards().map((l, i) => (
+                    <a key={l.card} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={`#lessons/${l.card}`}>
+                      <span className={cx('tile', ['blue', 'pis', 'lav', 'mar'][i % 4])}>
+                        <Dim name={l.art} size={56} />
+                      </span>
+                      <span className="row-copy">
+                        <b>{l.title}</b>
+                        <small>{i === 0 ? `Start here: ${l.why}` : l.why}</small>
+                      </span>
+                      <span className="row-c">
+                        <Icon name="chev" size={16} />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <p className="mv-board-seam fade-up" style={{ '--i': 7 } as CSSProperties}>
+                  Lessons written live for you aren’t connected yet. These were written and checked ahead of time.
+                </p>
+              </>
+            ) : (
             <div className="cards">
               <button className="fade-up card row-card" style={{ '--i': 2 } as CSSProperties} onClick={() => void b.startLesson()}>
                 <span className="tile blue">
@@ -984,6 +1264,8 @@ export default function LearnBoard() {
                 </span>
               </button>
             </div>
+            )}
+            {!mvp && (
             <div className="any fade-up" style={{ '--i': 5 } as CSSProperties}>
               {['Why is quicksort fast?', 'Explain deadlocks', 'Normal forms, simply'].map((t) => (
                 <button key={t} onClick={() => void b.startLesson(['Reading your question', 'Finding the right starting point', 'Setting up the board'])}>
@@ -991,6 +1273,7 @@ export default function LearnBoard() {
                 </button>
               ))}
             </div>
+            )}
           </section>
         ) : phase === 'loading' ? (
           <section className="loading">
@@ -1015,7 +1298,7 @@ export default function LearnBoard() {
               </ul>
               {S.loadingAt >= 1 && (
                 <div className="cover pop-in">
-                  <Dim name="tree" size={92} />
+                  <Dim name={(S.scene && ART[b.X.loaded?.scene.kind ?? 'tree']) || 'tree'} size={92} />
                 </div>
               )}
             </div>
@@ -1054,6 +1337,10 @@ export default function LearnBoard() {
             onTouchEnd={b.letGo}
             onTouchCancel={b.letGo}
           >
+            {S.scene && b.X.loaded ? (
+              <ScenePage b={b} />
+            ) : (
+            <>
             {S.showFocus && (
               <div className="focus write-in">
                 <small>Today’s focus</small>
@@ -1177,13 +1464,16 @@ export default function LearnBoard() {
               </div>
             )}
 
+            </>
+            )}
+
             {stage === 'sayback' && (
               <button className={cx('pill accent check-my fade-up', { dull: !S.draft.trim() })} onClick={b.submit}>
                 Check my answer
               </button>
             )}
 
-            {S.showScaffold && (
+            {S.showScaffold && !S.scene && (
               <div className="scaffold fade-up">
                 <p className="notyet">{S.hint === 3 ? 'Walk it down with me:' : 'Not yet. Walk it down:'}</p>
                 {LADDER.map((r, i) => (
@@ -1209,7 +1499,8 @@ export default function LearnBoard() {
               </div>
             )}
 
-            {phase === 'done' && (
+            {phase === 'done' && S.scene && b.X.loaded && <SceneEnd b={b} />}
+            {phase === 'done' && !S.scene && (
               <div className="end-wrap">
                 <div className="endcard pop-in">
                   <div className="end-top">
@@ -1268,7 +1559,7 @@ export default function LearnBoard() {
           </section>
         )}
 
-        {inLesson && (
+        {inLesson && !S.scene && (
           <p className={cx('pull-hint glass', { pulling: S.pull > 0 })} style={{ '--pull': S.pull } as CSSProperties} aria-hidden="true">
             <Icon name="book" size={16} />
             Keep going for chapters
@@ -1492,6 +1783,163 @@ export default function LearnBoard() {
           {S.toast || 'Flagged. This moment goes to review with the board attached.'}
         </div>
       </main>
+    </div>
+  )
+}
+
+/* ── scene mode, drawn in the Board's own grammar: the focus line, chalk on the page, the rule, rungs ── */
+type Board = ReturnType<typeof createBoard>
+const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack' }
+const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium', weak: 'Weak' }
+
+/** The new-board list on /mvp: the lesson the plan picks first, then the others in this journey. */
+function lessonCards() {
+  const mine = journey.personas[journey.personaId].branches.flatMap((b) => b.skills)
+  const top = rank(candidates(), 30, exploring()).find((p) => stockFor(p.id))
+  const rest = STOCK.filter((s) => s.card !== top?.id && mine.some((m) => m.id === s.card))
+  return [...(top ? [stockFor(top.id)!] : []), ...rest]
+    .slice(0, 4)
+    .map((s, i) => {
+      const m = mine.find((x) => x.id === s.card)
+      return { card: s.card, title: s.title, art: ART[s.kind] ?? 'tree', why: i === 0 && top ? `${top.t}, the step your plan picks` : m ? `${m.t}: ${m.ev}` : 'Not in your plan yet' }
+    })
+}
+
+function ScenePage({ b }: { b: Board }) {
+  const S = b.S
+  const scene = b.sc()
+  const c = b.comp()
+  const data = b.sData() as never
+  const ask = b.sAsk()
+  const parts = c.parts(data)
+  const options = c.options(data, ask)
+  const shows = c.shows(data, ask)
+  const asking = S.stage === 'ask'
+  const answered = S.sAnswered
+  const shown = new Set([...S.drawn, ...(answered ? parts.filter((p) => p.t !== 'slot').map((p) => p.id) : [])])
+  const lit = new Set(answered ? shows : S.stage === 'ladder' ? shows.slice(0, S.sWalk + 1) : [])
+  const lines = b.sWalkLines()
+  return (
+    <>
+      {S.showFocus && (
+        <div className="focus write-in">
+          <small>
+            {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
+          </small>
+          <h2>
+            <mark>{S.sVar ? ask.prompt : scene.title}</mark>
+          </h2>
+        </div>
+      )}
+      <div className={cx('mv-scene', { dim: S.dim })}>
+        <SceneView parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} slots={asking && parts.some((p) => p.t === 'slot') ? options : []} onSlot={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
+      </div>
+      {S.showRule && !S.sVar && <p className="rule write-in">{scene.rule}</p>}
+      {asking && (
+        <div className="mv-scene-ask fade-up">
+          <p className="mv-scene-q">{ask.prompt}</p>
+          <div className="choices" role="group" aria-label="Your answer">
+            {options.map((o) => (
+              <button key={o.id} className="pill matte" onClick={() => void b.answerScene(o.id)}>
+                {o.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {(S.stage === 'ask' || S.stage === 'ladder') && (
+        <div className="mv-help fade-up" data-req="BRD-15" role="group" aria-label="Help">
+          <span>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
+          {S.stage === 'ask' && !S.sVar && (
+            <>
+              <button className={cx('pill small', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
+                A nudge
+              </button>
+              <button className={cx('pill small', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
+                One step
+              </button>
+              <button className="pill small" disabled={S.hint < 2} onClick={() => b.help(3)}>
+                Walk me through
+              </button>
+            </>
+          )}
+          <button className="pill small" onClick={b.showMe}>
+            Just show me
+          </button>
+          <small>{S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.'}</small>
+        </div>
+      )}
+      {S.showScaffold && S.sWalk >= 0 && (
+        <div className="scaffold fade-up">
+          <p className="notyet">{S.hint === 3 ? 'Walk it with me:' : 'Not yet. Walk it with me:'}</p>
+          {lines.slice(0, S.sWalk + 1).map((w, i) => (
+            <div key={i} className={cx('rung mv-rung', { done: i < S.sWalk, now: i === S.sWalk })}>
+              <span>{w}</span>
+            </div>
+          ))}
+          <button className="pill matte" onClick={b.stepScene}>
+            {S.sWalk + 1 < lines.length ? 'Next step' : 'Try it now'}
+          </button>
+        </div>
+      )}
+    </>
+  )
+}
+
+function SceneEnd({ b }: { b: Board }) {
+  const S = b.S
+  const r = S.sResult
+  if (!r) return null
+  return (
+    <div className="end-wrap">
+      <div className="endcard pop-in">
+        <div className="end-top">
+          <span className="tile pis">
+            <Dim name="shield" size={60} />
+          </span>
+          <div>
+            <small>{r.proof === 'proven' ? 'Proven' : r.proof === 'practising' ? 'Practising' : 'Not yet'}</small>
+            <h2>{b.sc().title}</h2>
+          </div>
+        </div>
+        <p>
+          {r.proof === 'proven' ? (
+            <>
+              Two strong passes, one of them an unseen one done alone. <b>The card is yours</b>, and it comes back for review before it fades.
+            </>
+          ) : r.proof === 'practising' ? (
+            <>
+              Counted. <b>One more clean pass</b>, with no help, proves it.
+            </>
+          ) : (
+            <>Nothing lost. Next time starts where you slipped.</>
+          )}
+        </p>
+        <div className="tally">
+          <span>
+            <Dim name="bolt" size={22} /> +{r.paid} points
+          </span>
+          <span>
+            <Dim name="flame" size={22} /> Day {journey.streak} kept
+          </span>
+        </div>
+        <ul>
+          {S.sEvidence.map((e) => (
+            <li key={e.what}>
+              <span>{e.what}</span>
+              {e.right ? STRENGTH[e.strength] : 'Practice'}
+            </li>
+          ))}
+        </ul>
+        <div className="row">
+          <a className="pill dark" href="#lessons">
+            Another lesson
+          </a>
+          <a className="pill outline" href="#today">
+            Back to today
+          </a>
+        </div>
+      </div>
     </div>
   )
 }

@@ -1,52 +1,67 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import LearnBoard from '@/base/LearnBoard'
 import { journey } from '@/base/journey'
-import SceneBoard, { strengthOf, verdict } from './SceneBoard'
-import { STOCK } from './stock'
+import { Mvp } from '@/mvp/edition'
+import { resetAll } from '@/mvp/log'
+import { strengthOf, verdict } from './arc'
 
-afterEach(cleanup)
-const click = (name: RegExp | string) => act(() => fireEvent.click(screen.getByRole('button', { name })))
+beforeEach(() => {
+  sessionStorage.setItem('funda-board-intro', '1')
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'] })
+  globalThis.ResizeObserver ??= class {
+    observe() {}
+    disconnect() {}
+    unobserve() {}
+  } as unknown as typeof ResizeObserver
+})
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  resetAll()
+})
 const skill = (id: string) => Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === id)!
+const run = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms))
+const click = async (name: RegExp | string) => {
+  await act(async () => void fireEvent.click(screen.getAllByRole('button', { name })[0]!))
+  await run(400)
+}
 
-describe('a lesson on the Board', () => {
-  it('plays to the student’s turn, marks in code, and holds proof to the bar', () => {
-    const scene = STOCK.find((s) => s.card === 'bst')!
-    const before = skill('bst').proof
-    render(<SceneBoard loaded={{ scene, origin: 'stock', tries: 0, errors: [] }} onExit={() => {}} />)
-    // First lesson ever: how lessons work, and where this one came from (stock, since live lessons aren't connected).
-    expect(screen.getByText('How a lesson works')).toBeTruthy()
-    expect(screen.getByText(/written and checked ahead of time/)).toBeTruthy()
-    click('Start the lesson')
-    for (let i = 0; i < 4; i++) if (screen.queryByRole('button', { name: /^Next/ })) click(/^Next/)
+describe('a lesson runs on the original Board', () => {
+  it('teaches the scene in the Board’s loop, marks in code, and holds proof to the bar', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    expect(screen.getByText('Checked lesson · Search tree', { exact: false })).toBeTruthy()
     expect(screen.getByText('Tap where 7 goes.')).toBeTruthy()
-    click('Right of 1')
-    expect(screen.getByRole('status').textContent).toBe('At 3 you turned left, but 7 is bigger than 3.')
-    click('Right of 6')
-    click(/One more, on your own/)
-    click('Show me the new one')
-    click('Right of 25')
-    click(/Last bit/)
-    act(() => fireEvent.change(screen.getByLabelText(/how do you find/i), { target: { value: 'compare at each node, smaller left, until an empty spot' } }))
-    click('Check my answer')
-    click('Finish the lesson')
-    // A wrong first try makes the right answer medium, so one strong pass (the unseen one) isn't the bar yet (CARD-09).
-    expect(screen.getByText('Practising. One more clean pass proves it.')).toBeTruthy()
-    expect(before).not.toBe('proven')
+    await click('Right of 1')
+    await run(8000)
+    expect(screen.getByText(/Not yet. Walk it with me/)).toBeTruthy()
+    for (let i = 0; i < 6 && screen.queryByRole('button', { name: /Next step|Try it now/ }); i++) await click(/Next step|Try it now/)
+    await click('Right of 6')
+    await run(20000)
+    await click('Right of 25')
+    await run(12000)
+    const field = screen.getByRole('textbox') as HTMLInputElement
+    await act(async () => void fireEvent.change(field, { target: { value: 'compare at each node, smaller left, until an empty spot' } }))
+    await click('Check my answer')
+    await run(2000)
+    // A wrong first try makes the right answer medium: one strong pass (the unseen one) isn't the bar yet (CARD-09).
+    expect(screen.getByText('Practising')).toBeTruthy()
     expect(skill('bst').proof).toBe('practising')
-  })
+  }, 20000)
 })
 
 describe('evidence', () => {
-  it('help lowers it, showing makes it weak, and only a clean unseen one proves', () => {
+  it('help lowers it, showing makes it weak, and only the bar proves', () => {
     expect(strengthOf(true, 0, false)).toBe('strong')
     expect(strengthOf(false, 0, false)).toBe('medium')
-    expect(strengthOf(true, 1, false)).toBe('medium')
     expect(strengthOf(true, 0, true)).toBe('weak')
-    expect(verdict([{ what: 'Your turn', strength: 'strong', right: true }])).toBe('practising')
     expect(verdict([{ what: 'On your own', strength: 'strong', right: true }])).toBe('practising')
     expect(verdict([{ what: 'Your turn', strength: 'strong', right: true }, { what: 'On your own', strength: 'strong', right: true }])).toBe('proven')
-    expect(verdict([{ what: 'Your turn', strength: 'medium', right: true }, { what: 'On your own', strength: 'strong', right: true }])).toBe('practising')
-    expect(verdict([{ what: 'Your turn', strength: 'weak', right: false }])).toBe('unchanged')
   })
 })

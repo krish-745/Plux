@@ -143,3 +143,16 @@ text.sb-text { fill: var(--soft); }
 .sb-start b { font-size: 22px; line-height: 1.2; }
 .sb-start span { font-size: 14.5px; opacity: 0.8; }
 .sb-start:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ── Scenes on the original Board (lessons run there now) ── */
+.mv-scene { max-width: 640px; margin: 4px auto 0; transition: opacity 280ms ease; }
+.mv-scene.dim { opacity: 0.55; }
+.mv-scene .sb-board text { font-size: calc(26px * var(--board-scale)); }
+.mv-scene-ask { display: grid; justify-items: center; gap: 12px; margin: 18px auto 0; max-width: 640px; font-family: var(--ui); }
+.mv-scene-q { font-weight: 700; font-size: 17px; text-align: center; text-wrap: balance; }
+.mv-scene-ask .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.mv-scene-ask .pill.matte { font-variant-numeric: tabular-nums; }
+.mv-rung { display: block; }
+.mv-rung span { display: block; }
+.scaffold .pill.matte { margin-top: 10px; font-family: var(--ui); }
+.mv-board-seam { max-width: 560px; margin: 14px auto 0; font-size: 13.5px; line-height: 1.5; color: var(--faint); text-align: center; text-wrap: balance; }
