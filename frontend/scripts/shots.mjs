@@ -4,6 +4,7 @@
  *
  *   node scripts/shots.mjs [baseUrl] [outDir]
  *   node scripts/shots.mjs http://localhost:5190 .shots/$(git rev-parse --short HEAD)
+ *   ONLY=today,lesson-start node scripts/shots.mjs
  *
  * No dependencies: it drives the system Chrome over the DevTools protocol with Node's built-in WebSocket (Node 22+).
  * Nothing is fetched from the network; the app under test must already be running. Each screen is captured at
@@ -23,6 +24,8 @@ const SIZES = [
   { name: '1440x900', width: 1440, height: 900, mobile: false },
   { name: '390x844', width: 390, height: 844, mobile: true }
 ]
+/** ONLY=today,lesson-start limits the run to those screens. */
+const ONLY = process.env.ONLY?.split(',')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 /* ── a minimal DevTools client ─────────────────────────────── */
@@ -63,13 +66,13 @@ async function connect() {
     close() {
       ws.close()
       proc.kill()
-      rmSync(profile, { recursive: true, force: true })
+      rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
     }
   }
 }
 
 /* ── the screens ───────────────────────────────────────────── */
-const clickText = (t) => `(() => { const el = [...document.querySelectorAll('button, a, [role=tab], [role=radio]')].find((e) => e.textContent.trim().startsWith(${JSON.stringify(t)})); if (!el) return false; el.click(); return true })()`
+const clickText = (t) => `(() => { const el = [...document.querySelectorAll('button, a, [role=tab], [role=radio], [role=button]')].find((e) => (e.getAttribute('aria-label') ?? e.textContent).trim().startsWith(${JSON.stringify(t)})); if (!el) return false; el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true })()`
 const clickSel = (s) => `(() => { const el = document.querySelector(${JSON.stringify(s)}); if (!el) return false; el.click(); return true })()`
 /** Wait until text appears (or give up), so slow lessons are caught at the right moment. */
 const waitText = (t, ms) => `(async () => { const end = Date.now() + ${ms}; while (Date.now() < end) { if (document.body.innerText.includes(${JSON.stringify(t)})) return true; await new Promise((r) => setTimeout(r, 250)) } return false })()`
@@ -111,7 +114,7 @@ async function main() {
   try {
     for (const size of SIZES) {
       await c.send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: 1, mobile: size.mobile })
-      for (const s of SCREENS) {
+      for (const s of SCREENS.filter((x) => !ONLY || ONLY.includes(x.id))) {
         // A fresh, seeded app for every screen: saved state and the Board's first-run flag are cleared or set.
         await c.send('Page.navigate', { url: `${BASE}/mvp#landing` })
         await c.once('Page.loadEventFired')

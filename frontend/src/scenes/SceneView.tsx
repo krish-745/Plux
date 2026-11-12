@@ -16,6 +16,26 @@ function edge(p: Extract<Part, { t: 'edge' | 'slot' }>, to: { x: number; y: numb
   return `M${sx} ${sy}Q${(sx + ex) / 2 - uy * bow} ${(sy + ey) / 2 + ux * bow} ${ex} ${ey}`
 }
 
+/** The drawing's own bounds, so the board shows the drawing, not the empty corners of the 640 × 380 frame. */
+export function frameOf(parts: Part[], pad = 34) {
+  let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
+  const box = (a: number, b: number, c: number, d: number) => ((x0 = Math.min(x0, a)), (y0 = Math.min(y0, b)), (x1 = Math.max(x1, c)), (y1 = Math.max(y1, d)))
+  for (const p of parts) {
+    if (p.t === 'node' || p.t === 'slot') box(p.x - R, p.y - R, p.x + R, p.y + R)
+    else if (p.t === 'edge') box(Math.min(p.x1, p.x2), Math.min(p.y1, p.y2), Math.max(p.x1, p.x2), Math.max(p.y1, p.y2))
+    else if (p.t === 'bar') box(Math.min(p.x, Math.min(p.x, 160) - 12 - p.label.length * 8.5), p.y, Math.max(p.x + p.w, p.w < 72 ? p.x + p.w + 8 + p.value.length * 9 : 0), p.y + p.h)
+    else if (p.t === 'cell' || p.t === 'swatch') box(p.x, p.y, p.x + p.w, p.y + p.h)
+    else if (p.t === 'text') {
+      const w = p.label.length * (p.size ?? 20) * 0.55
+      const a = p.anchor ?? 'middle'
+      const left = a === 'start' ? p.x : a === 'end' ? p.x - w : p.x - w / 2
+      box(left, p.y - (p.size ?? 20), left + w, p.y + 6)
+    }
+  }
+  if (!Number.isFinite(x0)) return `0 0 ${W} ${H}`
+  return `${Math.max(0, x0 - pad)} ${Math.max(0, y0 - pad)} ${Math.min(W, x1 + pad) - Math.max(0, x0 - pad)} ${Math.min(H, y1 + pad) - Math.max(0, y0 - pad)}`
+}
+
 export interface Tap extends Option {
   /** The parts that stand for this answer on the drawing. */
   parts: string[]
@@ -53,7 +73,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
   let order = 0
   const delay = (id: string) => ({ '--d': `${(shown.has(id) ? order++ : 0) * 60}ms` }) as CSSProperties
   return (
-    <svg className="sb-board" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
+    <svg className="sb-board" viewBox={frameOf(parts)} role="img" aria-label={title}>
       {parts.map((p) => {
         const on = shown.has(p.id)
         const t = tapOf.get(p.id)
@@ -77,6 +97,8 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
                 <path className="ghostline" d={edge(p, p)} />
                 {s ? (
                   <g className="slot sb-tap" {...tapProps(p.id)}>
+                    {/* A wider, invisible hit area, so the spot is a full-size target on a phone. */}
+                    <circle className="hit" cx={p.x} cy={p.y} r={38} />
                     <circle cx={p.x} cy={p.y} r={24} />
                     <text x={p.x} y={p.y + 8}>?</text>
                   </g>

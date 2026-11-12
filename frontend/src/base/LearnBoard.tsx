@@ -278,6 +278,14 @@ function createBoard(mvp = false) {
   function scrollDown() {
     nextTick(() => pageEl.current?.scrollTo({ top: pageEl.current.scrollHeight, behavior: 'smooth' }))
   }
+  /* A lesson keeps its chalk title and drawing in view (review B2): it scrolls to the top, or only as far as a new
+     block needs, never to the bottom. */
+  function scrollTop() {
+    nextTick(() => pageEl.current?.scrollTo({ top: 0, behavior: 'smooth' }))
+  }
+  function scrollTo(sel: string) {
+    nextTick(() => pageEl.current?.querySelector(sel)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+  }
 
   function reset() {
     run += 1
@@ -391,7 +399,7 @@ function createBoard(mvp = false) {
       revealAll()
       S.stage = 'ask'
       S.showSlots = true
-      scrollDown()
+      scrollTop()
     } catch (e) {
       if (e !== stale) throw e
     }
@@ -440,7 +448,7 @@ function createBoard(mvp = false) {
     S.sWalk = 0
     S.stage = 'ladder'
     beat(4)
-    scrollDown()
+    scrollTo('.scaffold')
     await say(sWalkLines()[0]!, id, null)
   }
   function stepScene() {
@@ -472,6 +480,7 @@ function createBoard(mvp = false) {
     S.showRule = false
     S.sWalk = -1
     S.drawn = new Set()
+    scrollTop()
     await wait(200, id)
     revealAll()
     await say(sc().variant.say, id)
@@ -1884,7 +1893,7 @@ function ScenePage({ b }: { b: Board }) {
       <div className={cx('mv-scene', { dim: S.dim })}>
         <SceneView parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
       </div>
-      {S.showRule && !S.sVar && <p className="rule write-in">{scene.rule}</p>}
+      {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{scene.rule}</p>}
       {asking && (
         <div className="mv-scene-ask fade-up">
           <p className="mv-scene-q">{ask.prompt}</p>
