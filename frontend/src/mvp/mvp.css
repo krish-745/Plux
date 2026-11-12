@@ -441,3 +441,9 @@
 .home.mv-sub { align-content: start; }
 .mv-sub-note { margin: -8px 0 4px; font-size: 14px; color: var(--soft); }
 .home.mv-sub .mv-changes > .mv-sub-note { margin: 0 0 4px; }
+/* H6 on a phone: the ask bar takes a row above the tab bar, so Today starts a little higher and can scroll clear of it. */
+@media (max-width: 900px) {
+  [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: 154px; }
+  [data-edition='mvp'] .home.mv-solo { padding-bottom: 176px; }
+  [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 10px; }
+}
