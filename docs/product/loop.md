@@ -8,36 +8,36 @@ depends_on: "index, systems"
 <!-- prd:07 -->
 ### 4.1 The session gear
 
-| Stage | What the student does | What Funda does | Hands to the next stage |
-| --- | --- | --- | --- |
-| **Plan** | Opens Home, says how long they have (5, 10 or 30 minutes) [prototype] | Picks the single best step for that time and says why in one line | One step with a card attached |
-| **Do** | Works the step on the Board, or does outside work and comes back | Teaches on the Board, or names the exact outside resource and section | An attempt |
-| **Prove** | Answers a check, or says the idea back in their own words | Grades it, records evidence with a strength, says plainly what the evidence was | Evidence |
-| **Adapt** | Sees the card change | Moves the proof state, awards points, schedules a review, picks the next step | The next Plan |
+| ID | Stage | What the student does | What Funda does | Hands to the next stage |
+| --- | --- | --- | --- | --- |
+| LOOP-01 | **Plan** | Opens Home, says how long they have (5, 10 or 30 minutes) [prototype] | Picks the single best step for that time and says why in one line | One step with a card attached |
+| LOOP-02 | **Do** | Works the step on the Board, or does outside work and comes back | Teaches on the Board, or names the exact outside resource and section | An attempt |
+| LOOP-03 | **Prove** | Answers a check, or says the idea back in their own words | Grades it, records evidence with a strength, says plainly what the evidence was | Evidence |
+| LOOP-04 | **Adapt** | Sees the card change | Moves the proof state, awards points, schedules a review, picks the next step | The next Plan |
 
-**The reward of the session is the card moving.** "You said so" becomes "Practising" or "Proven", the readiness ring moves, and the Professor names the evidence: *"Right on the first try, with no hints. Strong evidence."* [prototype copy]
+**LOOP-05** **The reward of the session is the card moving.** "You said so" becomes "Practising" or "Proven", the readiness ring moves, and the Professor names the evidence: *"Right on the first try, with no hints. Strong evidence."* [prototype copy]
 
-**The activation moment** is the first session: within ten minutes of signing up, a card the student claimed either becomes proven or honestly drops to practising. The student should think "it found what I don't actually know". Target: first proof inside 10 minutes of sign-up. [untested; measure in the first five hallway tests]
+**LOOP-06** **The activation moment** is the first session: within ten minutes of signing up, a card the student claimed either becomes proven or honestly drops to practising. The student should think "it found what I don't actually know". Target: first proof inside 10 minutes of sign-up. [untested; measure in the first five hallway tests]
 
 ### 4.2 The week gear
 
-| Stage | What happens |
-| --- | --- |
-| **Plan** | A weekly budget of hours is split between the trunk and each open journey. The week's steps fit inside it. |
-| **Do** | Sessions, outside steps, classes. |
-| **Prove** | The week's evidence accumulates: checks passed and failed, hints used, time taken, steps skipped, reviews held or missed. |
-| **Adapt** | On the first open of a new week the Professor shows a short reckoning: what was planned, what was proven, and the changes it made or proposes. |
+| ID | Stage | What happens |
+| --- | --- | --- |
+| LOOP-07 | **Plan** | A weekly budget of hours is split between the trunk and each open journey. The week's steps fit inside it. |
+| LOOP-08 | **Do** | Sessions, outside steps, classes. |
+| LOOP-09 | **Prove** | The week's evidence accumulates: checks passed and failed, hints used, time taken, steps skipped, reviews held or missed. |
+| LOOP-10 | **Adapt** | On the first open of a new week the Professor shows a short reckoning: what was planned, what was proven, and the changes it made or proposes. |
 
-The weekly reckoning is the main place adaptation becomes visible. It is three lines and up to three changes, never a report.
+**LOOP-11** The weekly reckoning is the main place adaptation becomes visible. It is three lines and up to three changes, never a report.
 
 ### 4.3 The semester gear
 
-| Stage | What happens |
-| --- | --- |
-| **Plan** | Before registration, Funda proposes next semester's courses and electives by code, valid against every rule, and shows what each choice does for each journey. |
-| **Do** | The semester, with sprints opening around the institute's exam calendar. |
-| **Prove** | Mid-sem and end-sem marks and final grades are entered and become strong evidence. Milestones are attempted. |
-| **Adapt** | At the checkpoint the student sees the Fork and may commit, keep exploring or stash a journey. The trunk for the following semester follows from that choice. |
+| ID | Stage | What happens |
+| --- | --- | --- |
+| LOOP-12 | **Plan** | Before registration, Funda proposes next semester's courses and electives by code, valid against every rule, and shows what each choice does for each journey. |
+| LOOP-13 | **Do** | The semester, with sprints opening around the institute's exam calendar. |
+| LOOP-14 | **Prove** | Mid-sem and end-sem marks and final grades are entered and become strong evidence. Milestones are attempted. |
+| LOOP-15 | **Adapt** | At the checkpoint the student sees the Fork and may commit, keep exploring or stash a journey. The trunk for the following semester follows from that choice. |
 
 ### 4.4 Where the loop breaks today, and what closes each gap
 
@@ -60,11 +60,11 @@ This table is the heart of the document. Each row is a place where the loop woul
 
 ### 4.5 Where the institute appears in each stage
 
-| Stage | Institute grounding |
-| --- | --- |
-| Plan | Courses, electives and minors by code; credit limits, prerequisites, semester offerings, eligibility cut-offs; the academic calendar |
-| Do | The institute's own notes and slides as cited sources; labs, clubs, the incubation cell and faculty as outside steps |
-| Prove | Past papers as checks, labelled with their year; marks and grades as strong evidence |
-| Adapt | Exam dates open sprints; a catalogue edit by an admin re-checks every affected plan; a backlog re-plans the trunk |
+| ID | Stage | Institute grounding |
+| --- | --- | --- |
+| LOOP-16 | Plan | Courses, electives and minors by code; credit limits, prerequisites, semester offerings, eligibility cut-offs; the academic calendar |
+| LOOP-17 | Do | The institute's own notes and slides as cited sources; labs, clubs, the incubation cell and faculty as outside steps |
+| LOOP-18 | Prove | Past papers as checks, labelled with their year; marks and grades as strong evidence |
+| LOOP-19 | Adapt | Exam dates open sprints; a catalogue edit by an admin re-checks every affected plan; a backlog re-plans the trunk |
 
 <!-- /prd:07 -->

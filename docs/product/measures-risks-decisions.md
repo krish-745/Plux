@@ -10,23 +10,23 @@ depends_on: "scope"
 
 All targets are [untested] until we have runs or real students.
 
-**North star.** Readiness gained per student per week, on open journeys.
+**M-01** **North star.** Readiness gained per student per week, on open journeys.
 
-| Measure | Target | How we check |
-| --- | --- | --- |
-| Time from sign-up to first proof | Under 10 minutes | Hallway tests with 5 students |
-| Plans valid against every rule | 100% | All 60 synthetic students, every run |
-| Recommendations that exist in the knowledge base | 100% | Same |
-| Mastered content reassigned | 0 | Same |
-| Same input, same plan | 100% | Re-runs |
-| Questions to a usable diagnosis | 12 or fewer | Simulated students with known ability |
-| Same answer, same grade | 10 of 10 | Re-grading |
-| Events in section 8.5 that produce a change with a reason | 11 of 11 | Time machine script |
-| Changes approved without "Not this" | Report it; no target yet | Hallway tests |
-| Students following their plan for 4 or more weeks | Report it (PS example metric) | Needs real users |
-| Student-rated usefulness of recommendations | Report it (PS example metric) | Hallway tests, survey |
+| ID | Measure | Target | How we check |
+| --- | --- | --- | --- |
+| M-02 | Time from sign-up to first proof | Under 10 minutes | Hallway tests with 5 students |
+| M-03 | Plans valid against every rule | 100% | All 60 synthetic students, every run |
+| M-04 | Recommendations that exist in the knowledge base | 100% | Same |
+| M-05 | Mastered content reassigned | 0 | Same |
+| M-06 | Same input, same plan | 100% | Re-runs |
+| M-07 | Questions to a usable diagnosis | 12 or fewer | Simulated students with known ability |
+| M-08 | Same answer, same grade | 10 of 10 | Re-grading |
+| M-09 | Events in section 8.5 that produce a change with a reason | 11 of 11 | Time machine script |
+| M-10 | Changes approved without "Not this" | Report it; no target yet | Hallway tests |
+| M-11 | Students following their plan for 4 or more weeks | Report it (PS example metric) | Needs real users |
+| M-12 | Student-rated usefulness of recommendations | Report it (PS example metric) | Hallway tests, survey |
 
-**Guardrails.** Share of next steps the student chose over the suggested one (autonomy); share of sessions ending in a check (it should not become a reading app); flags per hundred lessons.
+**M-13** **Guardrails.** Share of next steps the student chose over the suggested one (autonomy); share of sessions ending in a check (it should not become a reading app); flags per hundred lessons.
 
 We do not use streak length or time in app as a success measure.
 

@@ -21,19 +21,21 @@ Internal document. Anything copied from here into a judge-facing deliverable nee
 
 This file is the index: north star, principles, vocabulary, the loop and what we're not doing. The rest lives in `docs/product/`, one file per topic, with section numbers unchanged, so "product.md 8.5" still means section 8.5. Edit only inside the `prd` markers; `scripts/product-full.sh` prints the whole PRD in order.
 
-| Sections | File | Read it when |
-| --- | --- | --- |
-| §1 The problem, §4.6, Appendix B | `docs/product/why.md` | You need the reasoning or history behind a choice, or are writing the pitch |
-| §4.1–4.5 | `docs/product/loop.md` | You build or test anything in the session, week or semester gear |
-| §5 | `docs/product/explore-converge.md` | You work on the planner, the trial hand, checkpoints or the Fork |
-| §6 | `docs/product/students.md` | You need the three students: demo beats, fixtures, persona evals |
-| §7 | `docs/product/surfaces.md` | You build or review any screen: desk, Plan, Board, You, the Professor and dock, Admin |
-| §8 | `docs/product/systems.md` | You touch cards and proof, points, pace, outside steps, plan changes (8.5), onboarding or the calendar |
-| §9 | `docs/product/wings.md` | You need who owns what in the product, or the shared records (9.1) |
-| §10.1–10.3 | `docs/product/scope.md` | You decide what's in the MVP (10.2) or what waits |
-| §11, §12 | `docs/product/demo-and-rubric.md` | You work on the demo script or check rubric coverage |
-| §13, §14, §15 | `docs/product/measures-risks-decisions.md` | You write an eval (13 measures), weigh a risk, or settle an open decision |
-| Appendix A | `docs/product/journeys.md` | You build the knowledge base, the card catalogue or journey content |
+| Sections | File | Read it when | Requirement IDs |
+| --- | --- | --- | --- |
+| §1 The problem, §4.6, Appendix B | `docs/product/why.md` | You need the reasoning or history behind a choice, or are writing the pitch | none |
+| §4.1–4.5 | `docs/product/loop.md` | You build or test anything in the session, week or semester gear | LOOP 19 |
+| §5 | `docs/product/explore-converge.md` | You work on the planner, the trial hand, checkpoints or the Fork | EXP 15, FORK 9 |
+| §6 | `docs/product/students.md` | You need the three students: demo beats, fixtures, persona evals | STU 15 |
+| §7 | `docs/product/surfaces.md` | You build or review any screen: desk, Plan, Board, You, the Professor and dock, Admin | HOME 9, PLAN 6, BRD 18, YOU 6, PROF 11, ADM 6 |
+| §8 | `docs/product/systems.md` | You touch cards and proof, points, pace, outside steps, plan changes (8.5), onboarding or the calendar | CARD 14, PTS 14, PACE 5, OUT 6, CHG 6, TIER 4, ADP 11, STR 5, ONB 21, CAL 7 |
+| §9 | `docs/product/wings.md` | You need who owns what in the product, or the shared records (9.1) | REC 4, WNG 24 |
+| §10.1–10.3 | `docs/product/scope.md` | You decide what's in the MVP (10.2) or what waits | SCP 14, MVP 13 |
+| §11, §12 | `docs/product/demo-and-rubric.md` | You work on the demo script or check rubric coverage | DEMO 9, NFR 5 |
+| §13, §14, §15 | `docs/product/measures-risks-decisions.md` | You write an eval (13 measures), weigh a risk, or settle an open decision | M 13 |
+| Appendix A | `docs/product/journeys.md` | You build the knowledge base, the card catalogue or journey content | none |
+
+**Requirement IDs.** Every must-line has a stable ID for tasks, evals and commits to cite: `**PREFIX-NN**` at the line start, or an `ID` column in tables. This index holds PRN 8 (principles) and NOT 6 (not doing).
 
 <!-- prd:02 -->
 ## 1. The product in one page
@@ -70,14 +72,14 @@ The prototype already states it: *"Proven means shown, not clicked."* The PS sta
 <!-- prd:05 -->
 ## 2. Principles
 
-1. **Proof over claims.** Nothing counts as known until it is shown. Claims, ticks and completed courses are recorded, labelled weak, and invited to become proof.
-2. **The institute is the ground.** Every course, rule, resource, place or person Funda recommends exists in the knowledge base and is named by its code or title. When the knowledge base does not cover something, Funda says so and gives the partial route it does have.
-3. **The agent proposes, code checks, the student decides.** The Professor can change the plan, but every change passes the rule checks first and anything significant waits for the student's yes.
-4. **Explore first, converge on evidence.** Holding several goals early is normal and supported. Funda's job is to make exploring cheap and converging well-informed, never to force a choice.
-5. **One next step.** Home never shows a list of ten things. It shows the best step for the time the student has right now.
-6. **Help is free.** Hints, walk-throughs and full answers are never locked or priced. Using them lowers the strength of the evidence, and that is the only cost.
-7. **Show the model.** The student can see everything Funda believes about them, where each belief came from, and can correct or delete it.
-8. **No guilt.** No shaming copy, no manufactured urgency, no punishment for a missed day. Motivation comes from visible progress on something the student chose.
+1. **PRN-01** **Proof over claims.** Nothing counts as known until it is shown. Claims, ticks and completed courses are recorded, labelled weak, and invited to become proof.
+2. **PRN-02** **The institute is the ground.** Every course, rule, resource, place or person Funda recommends exists in the knowledge base and is named by its code or title. When the knowledge base does not cover something, Funda says so and gives the partial route it does have.
+3. **PRN-03** **The agent proposes, code checks, the student decides.** The Professor can change the plan, but every change passes the rule checks first and anything significant waits for the student's yes.
+4. **PRN-04** **Explore first, converge on evidence.** Holding several goals early is normal and supported. Funda's job is to make exploring cheap and converging well-informed, never to force a choice.
+5. **PRN-05** **One next step.** Home never shows a list of ten things. It shows the best step for the time the student has right now.
+6. **PRN-06** **Help is free.** Hints, walk-throughs and full answers are never locked or priced. Using them lowers the strength of the evidence, and that is the only cost.
+7. **PRN-07** **Show the model.** The student can see everything Funda believes about them, where each belief came from, and can correct or delete it.
+8. **PRN-08** **No guilt.** No shaming copy, no manufactured urgency, no punishment for a missed day. Motivation comes from visible progress on something the student chose.
 
 ---
 
@@ -123,7 +125,7 @@ The PS names six stages: Assess, Personalise, Learn, Practise, Adapt, Demonstrat
 The loop turns at three speeds. All three must work for the MVP, because each one feeds the next.
 
 | Gear | Turns every | Student's question | What comes out |
-| --- | --- | --- | --- |
+| --- | --- | --- | --- | --- |
 | **Session** | 5 to 30 minutes | "What do I do right now?" | Evidence on one card |
 | **Week** | 7 days | "Am I on track, and what changed?" | A handful of plan changes |
 | **Semester** | about 16 weeks | "Is this still the right goal, and what do I register for?" | A journey decision and next semester's trunk |
@@ -133,12 +135,12 @@ The loop turns at three speeds. All three must work for the MVP, because each on
 <!-- prd:15 -->
 ### 10.4 Not doing
 
-- A computer-controlling tutor for desktop software. It cannot run in an offline web app.
-- Live web search at run time. The PS forbids it.
-- Selling anything.
-- Leaderboards that rank students against each other.
-- Naming conditions, personality types or diagnoses.
-- Passing invented data off as real. Synthetic profiles and paths are labelled as synthetic. Traceability is scored, and Adobe asked us to work with integrity.
+- **NOT-01** A computer-controlling tutor for desktop software. It cannot run in an offline web app.
+- **NOT-02** Live web search at run time. The PS forbids it.
+- **NOT-03** Selling anything.
+- **NOT-04** Leaderboards that rank students against each other.
+- **NOT-05** Naming conditions, personality types or diagnoses.
+- **NOT-06** Passing invented data off as real. Synthetic profiles and paths are labelled as synthetic. Traceability is scored, and Adobe asked us to work with integrity.
 
 ---
 
