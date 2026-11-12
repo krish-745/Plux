@@ -63,7 +63,7 @@ export default function HomeScreen() {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   const view = mvp ? sub : 'all'
-  const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards and journeys' } as const
+  const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards' } as const
   const [aside, setAside] = useState('')
   const said = aside || now.why
   const deck = [...activeSkills()].sort((a, b) => ORDER[a.proof] - ORDER[b.proof]).slice(0, 5)
@@ -103,8 +103,8 @@ export default function HomeScreen() {
       )}
       {(view === 'all' || view === 'changes' || view === 'coming') && (
       <section className="h-side h-later" aria-label={view === 'changes' ? 'What I changed' : 'Coming up'}>
-        {view === 'changes' && <ChangeCards />}
-        {view !== 'changes' && <h2>Coming up</h2>}
+        {view === 'changes' && <ChangeCards titled={false} />}
+        {view === 'all' && <h2>Coming up</h2>}
         {view === 'coming' && <OutsideStep />}
         {view !== 'changes' && later.map((r) => (
           <a key={r.id} className="row-card" href={`#${r.href}`} onPointerEnter={(e) => touch(r.say, r.mood, e)} onPointerLeave={untouch} onFocus={(e) => touch(r.say, r.mood, e)} onBlur={untouch}>
@@ -226,9 +226,13 @@ export default function HomeScreen() {
 
       {(view === 'all' || view === 'cards') && (
       <section className="h-side h-cards" aria-label="Your cards">
-        <h2>
-          Your cards <small>{proven()} proven</small>
-        </h2>
+        {view === 'all' ? (
+          <h2>
+            Your cards <small>{proven()} proven</small>
+          </h2>
+        ) : (
+          <p className="mv-sub-note">{proven()} proven</p>
+        )}
         <CardStack cards={deck} scale={1} face={(card, big) => <SkillCard skill={card} big={big} />} />
 
         {mvp ? (

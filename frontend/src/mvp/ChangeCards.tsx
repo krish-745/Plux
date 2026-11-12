@@ -11,14 +11,19 @@ import { useTrack } from '@/base/store'
 import { feel } from '@/base/theme'
 import { NOT_THIS, TIER_WORD, approve, decline, keep, log, openChanges, undo, type Change } from './log'
 
-export default function ChangeCards() {
+/** `titled` is off on Today's changes subpage, whose page title already says it (review H3). */
+export default function ChangeCards({ titled = true }: { titled?: boolean }) {
   useTrack(log)
   const list = openChanges()
   return (
     <section className="mv-changes" aria-label="Changes" data-req="HOME-02">
-      <h2>
-        Changes <small>{list.length ? `${list.length} to look at` : 'All seen'}</small>
-      </h2>
+      {titled ? (
+        <h2>
+          Changes <small>{list.length ? `${list.length} to look at` : 'All seen'}</small>
+        </h2>
+      ) : (
+        <p className="mv-sub-note">{list.length ? `${list.length} to look at` : 'All seen'}</p>
+      )}
       {list.length === 0 && <p className="mv-empty">Nothing new. When I move something in your plan, it shows up here first.</p>}
       <TransitionGroup tag="div" name="forget" className="mv-change-list">
         {list.map((c) => (
