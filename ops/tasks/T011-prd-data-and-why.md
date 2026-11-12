@@ -33,6 +33,7 @@ Split any idea that turns out to need more than a day into its own task.
   - 8.7 calendar phases: the calendar is seed data (stream 3).
   - 13 measures: stream 2's evals.
   - 10.1 scope numbers, 11 demo beats, 12 rubric weights: stream 1's, but nothing reads them. Convert the demo beats when a demo or time-machine script needs them.
+  - The product lead's call (2026-11-12): keep all three as tables for now. That closes idea 4.
 - **Idea 5.** `docs/product/students.md` 6.4 written (no new IDs). Waiting on tech-pm's yes in T005.
 - **Idea 6.** See `scripts/vocab-check.sh`.
 - **Idea 7.** Done. D012, and rows 2-8 moved to `ops/status.md`.
