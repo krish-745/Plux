@@ -32,6 +32,8 @@ import { useDials } from './dials'
 import AdminScreen from '@/mvp/AdminScreen'
 import ForkScreen from '@/mvp/ForkScreen'
 import { Mvp } from '@/mvp/edition'
+import LessonsScreen from '@/scenes/LessonsScreen'
+import '@/scenes/scenes.css'
 
 const SCREENS = [
   { id: 'landing', label: 'Landing', c: LandingScreen },
@@ -41,9 +43,13 @@ const SCREENS = [
   { id: 'you', label: 'You', c: YouScreen },
   { id: 'board', label: 'Board', c: LearnBoard }
 ]
-/* Only on /mvp: the checkpoint screen and the admin page. */
-const MVP_SCREENS = [...SCREENS, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }]
-const read = (list: typeof SCREENS) => (list.some((s) => `#${s.id}` === location.hash) ? location.hash.slice(1) : 'landing')
+/* Only on /mvp: the generated lessons, the checkpoint screen and the admin page. */
+const MVP_SCREENS = [...SCREENS, { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }]
+/** The hash names the screen; anything after a slash is for the screen itself (`#lessons/bst`). */
+const read = (list: typeof SCREENS) => {
+  const id = location.hash.slice(1).split('/')[0]
+  return list.some((s) => s.id === id) ? id! : 'landing'
+}
 
 /** The prototype: one page, a screen per hash, as base.html was. With `mvp`, the same screens plus what the PRD's MVP adds. */
 export default function App({ mvp = false }: { mvp?: boolean }) {
