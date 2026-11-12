@@ -21,8 +21,15 @@ const CATALOGUE: Row[] = [
   { code: 'MG305', t: 'Product Management', credits: 3, sem: 6, feeds: 'Metrics, Prioritising, Picking a segment' },
   { code: 'DS210', t: 'Design Thinking', credits: 3, sem: 5, feeds: 'Framing a problem, Prototyping' }
 ]
-/** How many of the 60 seed plans a course touches. Fixed per course so the preview is repeatable. */
-const reach = (code: string) => 4 + ([...code].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 19)
+/** ADM-02, from the sample data: the plans whose cards are taught by this course. Only the sample plans exist here;
+ *  the 60 seed students arrive with stream 3's data. */
+export const plansUsing = (code: string) => (Object.keys(PERSONAS) as PersonaId[]).filter((id) => PERSONAS[id].branches.some((b) => [...b.skills, b.more].some((s) => s.courses.some((c) => c.code === code))))
+const CAP = 24
+/** The one rule this page can check in code today: a semester's catalogue credits stay within the cap. */
+export function recheck(rows: Row[], sem: number) {
+  const total = rows.filter((r) => r.sem === sem).reduce((a, r) => a + r.credits, 0)
+  return { sem, total, ok: total <= CAP }
+}
 
 const STUDENTS: { id: PersonaId; name: string }[] = [
   { id: 'sde', name: 'Riya' },
@@ -60,9 +67,13 @@ export default function AdminScreen() {
     if (!edit) return
     const before = rows.find((r) => r.code === edit.code)!
     setRows((rs) => rs.map((r) => (r.code === edit.code ? edit : r)))
-    const n = reach(edit.code)
-    add({ tier: 1, title: `${edit.t} changed in the catalogue`, why: `${edit.credits !== before.credits ? `Now ${edit.credits} credits.` : ''}${edit.sem !== before.sem ? ` Now offered in Sem ${edit.sem}.` : ''} I re-checked your plan and it still holds.`.trim(), source: 'Admin catalogue edit', state: 'applied' })
-    setSaved(`Saved. ${n} plans re-checked, and those students have a change card.`)
+    const next = rows.map((r) => (r.code === edit.code ? edit : r))
+    const plans = plansUsing(edit.code)
+    const check = recheck(next, edit.sem)
+    const verdict = check.ok ? `Sem ${check.sem} is at ${check.total} of ${CAP} credits, within the cap.` : `Sem ${check.sem} is now at ${check.total} credits, over the ${CAP}-credit cap.`
+    if (plans.includes(journey.personaId))
+      add({ tier: check.ok ? 1 : 2, title: `${edit.t} changed in the catalogue`, why: `${edit.credits !== before.credits ? `Now ${edit.credits} credits.` : ''}${edit.sem !== before.sem ? ` Now offered in Sem ${edit.sem}.` : ''} ${verdict}`.trim(), source: 'Admin catalogue edit', state: check.ok ? 'applied' : 'proposed' })
+    setSaved(`Saved. ${plans.length ? `${plans.length} of ${Object.keys(PERSONAS).length} sample plans use ${edit.code}; checked: ${verdict}${plans.includes(journey.personaId) ? ' The selected student has a change card.' : ''}` : `No sample plan uses ${edit.code}, so no plan changed.`}`)
     setEdit(null)
   }
   function fire(e: Event) {
@@ -219,7 +230,10 @@ export default function AdminScreen() {
           <div className="mv-impact" role="status" data-req="ADM-02">
             <Icon name="spark" size={18} />
             <span>
-              <b>This affects {reach(edit.code)} of 60 plans.</b> After you save, each one is re-checked against the rules and those students get a change card.
+              <b>
+                {plansUsing(edit.code).length} of {Object.keys(PERSONAS).length} sample plans use {edit.code}.
+              </b>{' '}
+              Saving checks the credit cap for Sem {edit.sem} ({recheck(rows.map((r) => (r.code === edit.code ? edit : r)), edit.sem).total} of {CAP} credits) and gives an affected student a change card. Other rules are checked once the planner is connected.
             </span>
             <button className="pill small accent" onClick={save}>
               Save

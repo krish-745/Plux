@@ -118,7 +118,10 @@ describe('/mvp screens', () => {
   it('Admin previews impact and the time machine adds a change card', () => {
     mvp(<AdminScreen />)
     fireEvent.click(screen.getAllByRole('button', { name: /Edit/ })[0]!)
-    expect(screen.getByText(/This affects \d+ of 60 plans/)).toBeTruthy()
+    // CS201 teaches Riya's Data Structures cards and nothing on the founder plan: a real count, not a made-up one.
+    expect(screen.getByText('1 of 2 sample plans use CS201.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(screen.getByText(/1 of 2 sample plans use CS201; checked: Sem \d+ is at \d+ of 24 credits/)).toBeTruthy()
     const before = log.changes.length
     fireEvent.click(screen.getByRole('button', { name: /A weak quiz/ }))
     expect(log.changes.length).toBe(before + 1)
