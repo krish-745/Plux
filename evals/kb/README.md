@@ -1,6 +1,6 @@
 # KB evals
 
-Bars and their history. Raise a bar once it passes twice in a row, and log the date here. Gold files for internal pages stay in the work dir (`KB_WORK_DIR/gold`), never in Git.
+Bars and their history. Raise a bar once it passes twice in a row, and log the date here. Gold page images and reference transcriptions stay in the work dir (`KB_WORK_DIR/gold`), never in Git. The retrieval gold queries are in Git at `evals/kb/gold/queries.jsonl` (v2, 50 rows, 2026-11-13). Each row holds a query, file hashes and page numbers; `seed_query` keeps the original auto-generated line (one short line from the page). `retrieval_eval.py` scores the `topic`, `pyq_topic`, `rule` and `course_fact` kinds (39 rows); `multi_page`, `summarise_module` and `rule_unanswerable` (11 rows) need scorer support from stream 4.
 
 | Eval | Command | Bar | Status |
 | --- | --- | --- | --- |
