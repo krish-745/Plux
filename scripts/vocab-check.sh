@@ -17,15 +17,14 @@ BANNED = {
     r"flash ?cards?": "skill card",
     r"dashboards?|home screen": "the desk (Home)",
     r"(ai )?assistant|mentor|ai tutor|bot": "the Professor",
-    r"xp|coins?": "points",
+    r"xp|coins?": "points",            # not a section 3 word; the PRD's own (8.2)
     r"mastery levels?": "proof state",
     r"skill trees?": "branch or journey",
-    r"study plans?": "plan",
+    r"study plans?": "plan",           # not a section 3 word; the PRD's own (7.2)
 }
 # Lines where the word is deliberate: describing other tools, not Funda.
 ALLOW = [
     r"AI quizzes|failed quiz|proven by quizzes|give quizzes",  # loop.md 4.4, why.md: what AI tools get wrong
-    r"chatbot",                                               # "not a chatbot" contrasts
 ]
 # Glossary word -> code name on main. "pending" until the code is on main.
 CODE = {
