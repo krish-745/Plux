@@ -23,7 +23,7 @@ import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
 import { candidates, exploring, rank } from '@/mvp/next'
 import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '@/scenes/arc'
 import { componentOf, reveal as revealLabels } from '@/scenes/components'
-import SceneView from '@/scenes/SceneView'
+import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { loadScene, type Loaded } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
@@ -385,12 +385,20 @@ function createBoard(mvp = false) {
         if (bt.draw?.length) {
           const talking = say(bt.say, id, null)
           talking.catch(() => {})
+          /* B3: the pencil draws each part in, in the order the line names them, as on the original Board. A long
+             list (a table's cells) goes quicker so the line and the drawing finish together. */
+          const all = comp().parts(sData() as never)
+          const quick = bt.draw.length > 8
           let n = 0
           for (const k of bt.draw) {
+            const p = all.find((x) => x.id === k)
+            if (p) S.pencil = anchorOf(p)
+            await wait(quick ? 90 : 260, id)
             S.drawn = new Set(S.drawn).add(k)
             S.beatFill = ++n / bt.draw.length
-            await wait(240, id)
+            await wait(quick ? 110 : 320, id)
           }
+          S.pencil = null
           await talking
         } else await say(bt.say, id)
         if (i >= 2) S.showRule = true
@@ -1894,7 +1902,7 @@ function ScenePage({ b }: { b: Board }) {
         </div>
       )}
       <div className={cx('mv-scene', { dim: S.dim })}>
-        <SceneView parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
+        <SceneView pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
       </div>
       {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (

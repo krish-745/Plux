@@ -41,7 +41,14 @@ export interface Tap extends Option {
   parts: string[]
 }
 
-export default function SceneView({ parts, shown, marked, lit, taps, onTap, labels, title }: {
+/** Where the pencil goes to draw a part: its centre, or the end of a line, as on the original Board. */
+export function anchorOf(p: Part) {
+  if (p.t === 'edge') return { x: p.x2, y: p.y2 }
+  if (p.t === 'bar' || p.t === 'cell' || p.t === 'swatch') return { x: p.x + p.w / 2, y: p.y + p.h / 2 }
+  return { x: p.x, y: p.y }
+}
+
+export default function SceneView({ parts, shown, marked, lit, taps, onTap, labels, title, pencil }: {
   parts: Part[]
   /** Parts drawn so far. Anything not listed stays off the board. */
   shown: Set<string>
@@ -52,6 +59,8 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
   onTap?: (id: string) => void
   labels?: Record<string, string>
   title: string
+  /** The original Board's pencil, where it is drawing now. */
+  pencil?: { x: number; y: number } | null
 }) {
   const [hot, setHot] = useState('')
   const open = new Map(taps.map((t) => [t.id, t]))
@@ -70,6 +79,8 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
         : { 'aria-hidden': true })
     }
   }
+  /* A box is drawn in by the pencil; once it is an answer to tap, it keeps its own length so its dashes show. */
+  const ink = (id: string) => (tapOf.has(id) ? {} : { className: 'ink', pathLength: 1 })
   let order = 0
   const delay = (id: string) => ({ '--d': `${(shown.has(id) ? order++ : 0) * 60}ms` }) as CSSProperties
   return (
@@ -86,7 +97,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
             return on ? (
               <g key={p.id} className={cls} style={delay(p.id)}>
                 <path className="ink" d={wobble(p.x, p.y, R, p.x / 7 + p.y)} pathLength={1} />
-                <text x={p.x} y={p.y + 10}>{label}</text>
+                <text className="write-in" x={p.x} y={p.y + 10}>{label}</text>
               </g>
             ) : null
           case 'slot': {
@@ -114,17 +125,19 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
           case 'bar':
             return on ? (
               <g key={p.id} className={cls} style={delay(p.id)} {...tapProps(p.id)}>
-                <rect x={p.x} y={p.y} width={p.w} height={p.h} rx={10} />
+                {/* As an answer, the bar's whole row is the target, so a narrow bar is still easy to hit. */}
+                {tapOf.has(p.id) && <rect className="hit" x={0} y={p.y - 8} width={W} height={p.h + 16} />}
+                <rect {...ink(p.id)} x={p.x} y={p.y} width={p.w} height={p.h} rx={10} />
                 {/* A value that won't fit inside a narrow bar sits just after it. */}
-                <text className="sb-in" x={p.w < 72 ? p.x + p.w + 8 : p.x + p.w / 2} y={p.y + p.h / 2 + 6} textAnchor={p.w < 72 ? 'start' : 'middle'}>{p.value}</text>
-                <text className="sb-side" x={Math.min(p.x, 160) - 12} y={p.y + p.h / 2 + 6}>{label}</text>
+                <text className="sb-in write-in" x={p.w < 72 ? p.x + p.w + 8 : p.x + p.w / 2} y={p.y + p.h / 2 + 6} style={{ textAnchor: p.w < 72 ? 'start' : 'middle' }}>{p.value}</text>
+                <text className="sb-side write-in" x={Math.min(p.x, 160) - 12} y={p.y + p.h / 2 + 6}>{label}</text>
               </g>
             ) : null
           case 'cell':
             return on ? (
               <g key={p.id} className={cx(cls, { head: p.head })} style={delay(p.id)} {...tapProps(p.id)}>
-                <rect x={p.x + 2} y={p.y + 2} width={p.w - 4} height={p.h - 4} rx={8} />
-                <text x={p.x + p.w / 2} y={p.y + p.h / 2 + 6}>{label}</text>
+                <rect {...ink(p.id)} x={p.x + 2} y={p.y + 2} width={p.w - 4} height={p.h - 4} rx={8} />
+                <text className="write-in" x={p.x + p.w / 2} y={p.y + p.h / 2 + 6}>{label}</text>
               </g>
             ) : null
           case 'swatch':
@@ -136,12 +149,18 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
             ) : null
           case 'text':
             return on ? (
-              <text key={p.id} className={cls} x={p.x} y={p.y} textAnchor={p.anchor ?? 'middle'} style={{ ...delay(p.id), fontSize: p.size ?? 20 }}>
+              <text key={p.id} className={cx(cls, 'write-in')} x={p.x} y={p.y} style={{ ...delay(p.id), fontSize: p.size ?? 20, textAnchor: p.anchor ?? 'middle' }}>
                 {label}
               </text>
             ) : null
         }
       })}
+      {pencil && (
+        <g className="pencil" aria-hidden="true" style={{ transform: `translate(${pencil.x + 20}px, ${pencil.y - 42}px)` }}>
+          <path d="M0 40L6 22 26 2l12 12-20 20z" fill="var(--text)" />
+          <path className="tip" d="M0 40l6-18 12 12z" fill="var(--accent)" />
+        </g>
+      )}
     </svg>
   )
 }
