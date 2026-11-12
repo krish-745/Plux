@@ -23,7 +23,7 @@ This file is the index: north star, principles, vocabulary, the loop and what we
 
 | Sections | File | Read it when | Requirement IDs |
 | --- | --- | --- | --- |
-| §1 The problem, §4.6, Appendix B | `docs/product/why.md` | You need the reasoning or history behind a choice, or are writing the pitch | none |
+| §1, §4.6, App. B, C | `docs/product/why.md` | You need the reasoning or history behind a choice, or are writing the pitch | none |
 | §4.1–4.5 | `docs/product/loop.md` | You build or test anything in the session, week or semester gear | LOOP 19 |
 | §5 | `docs/product/explore-converge.md` | You work on the planner, the trial hand, checkpoints or the Fork | EXP 15, FORK 9 |
 | §6 | `docs/product/students.md` | You need the three students: demo beats, fixtures, persona evals | STU 15 |
