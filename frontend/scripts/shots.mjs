@@ -75,6 +75,8 @@ async function connect() {
 const clickText = (t) => `(() => { const el = [...document.querySelectorAll('button, a, [role=tab], [role=radio], [role=button]')].find((e) => (e.getAttribute('aria-label') ?? e.textContent).trim().startsWith(${JSON.stringify(t)})); if (!el) return false; el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true })()`
 const clickSel = (s) => `(() => { const el = document.querySelector(${JSON.stringify(s)}); if (!el) return false; el.click(); return true })()`
 /** Wait until text appears (or give up), so slow lessons are caught at the right moment. */
+/** Scroll whatever scrolls to its end, to check content ends above the tab bar. */
+const toEnd = `(() => { for (const e of [document.scrollingElement, ...document.querySelectorAll('*')]) if (e && e.scrollHeight > e.clientHeight + 4) e.scrollTop = 1e6; return true })()`
 const waitText = (t, ms) => `(async () => { const end = Date.now() + ${ms}; while (Date.now() < end) { if (document.body.innerText.includes(${JSON.stringify(t)})) return true; await new Promise((r) => setTimeout(r, 250)) } return false })()`
 
 const SCREENS = [
@@ -83,6 +85,8 @@ const SCREENS = [
   { id: 'today-changes', hash: 'today/changes' },
   { id: 'today-coming', hash: 'today/coming' },
   { id: 'today-cards', hash: 'today/cards' },
+  { id: 'today-cards-end', hash: 'today/cards', steps: [toEnd] },
+  { id: 'today-changes-end', hash: 'today/changes', steps: [toEnd] },
   { id: 'dock-open', hash: 'today', steps: [clickSel('button.mascot')], settle: 1200 },
   { id: 'plan-today', hash: 'map', steps: [clickText('Today')] },
   { id: 'plan-week', hash: 'map', steps: [clickText('This week')] },

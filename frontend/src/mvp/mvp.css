@@ -438,5 +438,6 @@
 }
 
 /* H2–H4: a Today subpage is a page of its own: back pill and one title, content from the top, ending above the tab bar. */
+.home.mv-sub { align-content: start; }
 .mv-sub-note { margin: -8px 0 4px; font-size: 14px; color: var(--soft); }
 .home.mv-sub .mv-changes > .mv-sub-note { margin: 0 0 4px; }
