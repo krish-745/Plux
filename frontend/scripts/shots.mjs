@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+/**
+ * Screenshots of every student screen on /mvp, for design review by eye.
+ *
+ *   node scripts/shots.mjs [baseUrl] [outDir]
+ *   node scripts/shots.mjs http://localhost:5190 .shots/$(git rev-parse --short HEAD)
+ *
+ * No dependencies: it drives the system Chrome over the DevTools protocol with Node's built-in WebSocket (Node 22+).
+ * Nothing is fetched from the network; the app under test must already be running. Each screen is captured at
+ * 1440x900 and 390x844 as <screen>-<size>.png. A screen whose control isn't there (an older build) is still captured,
+ * and the miss is listed at the end.
+ */
+import { spawn } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+
+const BASE = (process.argv[2] ?? 'http://localhost:5190').replace(/\/$/, '')
+const OUT = resolve(process.argv[3] ?? '.shots/latest')
+const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const PORT = 9300 + Math.floor(Math.random() * 500)
+const SIZES = [
+  { name: '1440x900', width: 1440, height: 900, mobile: false },
+  { name: '390x844', width: 390, height: 844, mobile: true }
+]
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+/* ── a minimal DevTools client ─────────────────────────────── */
+async function connect() {
+  const profile = mkdtempSync(join(tmpdir(), 'funda-shots-'))
+  const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--mute-audio', 'about:blank'], { stdio: 'ignore' })
+  let target
+  for (let i = 0; i < 50 && !target; i++) {
+    await sleep(200)
+    try {
+      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()
+      target = list.find((t) => t.type === 'page')
+    } catch {
+      /* not up yet */
+    }
+  }
+  if (!target) throw new Error('Chrome did not start; set CHROME to its path')
+  const ws = new WebSocket(target.webSocketDebuggerUrl)
+  await new Promise((r, j) => ((ws.onopen = r), (ws.onerror = j)))
+  let n = 0
+  const pending = new Map()
+  const waiters = []
+  ws.onmessage = (m) => {
+    const msg = JSON.parse(m.data)
+    if (msg.id && pending.has(msg.id)) {
+      const { ok, no } = pending.get(msg.id)
+      pending.delete(msg.id)
+      msg.error ? no(new Error(msg.error.message)) : ok(msg.result)
+    } else if (msg.method) for (const w of [...waiters]) if (w.method === msg.method) (waiters.splice(waiters.indexOf(w), 1), w.ok(msg.params))
+  }
+  const send = (method, params = {}) => new Promise((ok, no) => (pending.set(++n, { ok, no }), ws.send(JSON.stringify({ id: n, method, params }))))
+  const once = (method, ms = 15000) => new Promise((ok) => (waiters.push({ method, ok }), setTimeout(ok, ms)))
+  await send('Page.enable')
+  await send('Runtime.enable')
+  return {
+    send,
+    once,
+    close() {
+      ws.close()
+      proc.kill()
+      rmSync(profile, { recursive: true, force: true })
+    }
+  }
+}
+
+/* ── the screens ───────────────────────────────────────────── */
+const clickText = (t) => `(() => { const el = [...document.querySelectorAll('button, a, [role=tab], [role=radio]')].find((e) => e.textContent.trim().startsWith(${JSON.stringify(t)})); if (!el) return false; el.click(); return true })()`
+const clickSel = (s) => `(() => { const el = document.querySelector(${JSON.stringify(s)}); if (!el) return false; el.click(); return true })()`
+/** Wait until text appears (or give up), so slow lessons are caught at the right moment. */
+const waitText = (t, ms) => `(async () => { const end = Date.now() + ${ms}; while (Date.now() < end) { if (document.body.innerText.includes(${JSON.stringify(t)})) return true; await new Promise((r) => setTimeout(r, 250)) } return false })()`
+
+const SCREENS = [
+  { id: 'landing', hash: 'landing' },
+  { id: 'today', hash: 'today' },
+  { id: 'today-changes', hash: 'today/changes' },
+  { id: 'today-coming', hash: 'today/coming' },
+  { id: 'today-cards', hash: 'today/cards' },
+  { id: 'dock-open', hash: 'today', steps: [clickSel('button.mascot')], settle: 1200 },
+  { id: 'plan-today', hash: 'map', steps: [clickText('Today')] },
+  { id: 'plan-week', hash: 'map', steps: [clickText('This week')] },
+  { id: 'plan-journey', hash: 'map', steps: [clickText('Journey')] },
+  { id: 'plan-degree', hash: 'map', steps: [clickText('Degree')] },
+  { id: 'plan-skills', hash: 'map', steps: [clickText('Degree'), clickText('Open the Data Structures skills')] },
+  { id: 'plan-history', hash: 'map', steps: [clickText('History')] },
+  { id: 'cards-small', hash: 'map', steps: [clickText('Journey')] },
+  { id: 'card-open', hash: 'today/cards', steps: [clickSel('.stk-box .stk-card, .stk-box > *')] , settle: 1200 },
+  { id: 'lessons', hash: 'lessons' },
+  { id: 'lesson-first-run', hash: 'lessons/bst', firstRun: true, settle: 2500 },
+  { id: 'lesson-start', hash: 'lessons/bst', settle: 7000 },
+  { id: 'lesson-question', hash: 'lessons/bst', wait: ['Tap where 7 goes', 35000] },
+  { id: 'lesson-answered', hash: 'lessons/bst', wait: ['Tap where 7 goes', 35000], steps: [clickText('Right of 6')], settle: 3500 },
+  { id: 'you-know', hash: 'you' },
+  { id: 'you-proof', hash: 'you', steps: [clickText('Your proof')] },
+  { id: 'you-noticed', hash: 'you', steps: [clickText('What I’ve noticed')] },
+  { id: 'you-sound', hash: 'you', steps: [clickText('How I sound')] }
+]
+
+async function main() {
+  mkdirSync(OUT, { recursive: true })
+  const c = await connect()
+  const misses = []
+  const js = async (expression) => (await c.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.value
+  try {
+    for (const size of SIZES) {
+      await c.send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: 1, mobile: size.mobile })
+      for (const s of SCREENS) {
+        // A fresh, seeded app for every screen: saved state and the Board's first-run flag are cleared or set.
+        await c.send('Page.navigate', { url: `${BASE}/mvp#landing` })
+        await c.once('Page.loadEventFired')
+        await js(`localStorage.clear(); sessionStorage.${s.firstRun ? 'removeItem' : 'setItem'}('funda-board-intro'${s.firstRun ? '' : ", '1'"}); true`)
+        const loaded = c.once('Page.loadEventFired')
+        await c.send('Page.navigate', { url: `${BASE}/mvp?shot=${s.id}#${s.hash}` })
+        await loaded
+        await sleep(2500)
+        if (s.wait && !(await js(waitText(s.wait[0], s.wait[1])))) misses.push(`${s.id}@${size.name}: never showed "${s.wait[0]}"`)
+        for (const step of s.steps ?? []) {
+          if (!(await js(step))) misses.push(`${s.id}@${size.name}: a control was missing`)
+          await sleep(900)
+        }
+        await sleep(s.settle ?? 800)
+        const { data } = await c.send('Page.captureScreenshot', { format: 'png' })
+        writeFileSync(join(OUT, `${s.id}-${size.name}.png`), Buffer.from(data, 'base64'))
+        process.stdout.write('.')
+      }
+    }
+  } finally {
+    c.close()
+  }
+  console.log(`\n${SCREENS.length * SIZES.length} shots in ${OUT}`)
+  if (misses.length) console.log(`Missing on this build:\n  ${misses.join('\n  ')}`)
+}
+main().catch((e) => {
+  console.error(e.message)
+  process.exit(1)
+})
