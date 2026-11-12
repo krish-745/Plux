@@ -33,6 +33,7 @@ import AdminScreen from '@/mvp/AdminScreen'
 import ForkScreen from '@/mvp/ForkScreen'
 import { Mvp } from '@/mvp/edition'
 import LessonsScreen from '@/scenes/LessonsScreen'
+import { startPersist } from '@/mvp/persist'
 import '@/scenes/scenes.css'
 
 const SCREENS = [
@@ -69,6 +70,8 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
   useEffect(() => {
     document.documentElement.dataset.edition = mvp ? 'mvp' : 'proto'
   }, [mvp])
+  /* /mvp remembers what the student entered across reloads (gap 4); / stays a fresh demo every time. */
+  useEffect(() => (mvp ? startPersist() : undefined), [mvp])
   const Current = list.find((s) => s.id === screen)!.c
   const inApp = ['today', 'map', 'you', 'fork'].includes(screen)
 
