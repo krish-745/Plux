@@ -42,6 +42,7 @@ python evals/students/check.py      # must print PASS
 - 60 generated students plus 3 named. Every profile has a hidden key. Visible files carry only an allowlist of fields a real student would give the app.
 - A transcript CGPA equals the mean of the grades shown.
 - The 3 named students match `docs/product/students.md`. For example, N01 claims Arrays and Recursion, but only Arrays is at the bar; N02 has 8 stated hours and 4 real ones.
+- N02 overclaims on purpose: all five of his Customers and Business claims say intermediate, but his real mastery there is 0.15 (`claim_bias` 0.25). The app should test those claims, not trust them.
 - Every edge case is tested on the data, not the tag. For example, "only claims" means no diagnostic scores, and "unreachable goal" means the hidden weeks needed exceed the weeks left. Each PRD edge case holds in 2 or more students; each I001 case holds in 1 or more.
 - All 4 PS Appendix A personas appear at least twice. All 4 years, 5 or more branches, a wide CGPA and hours spread, every goal type and every resource style are present.
 - Pairwise coverage of I001's dimensions is at least 60% (currently 99%).
@@ -54,8 +55,8 @@ python evals/students/check.py      # must print PASS
 | Assumption | Replace with | Owner |
 | --- | --- | --- |
 | Course codes from `origin/wbs/4.1-skill-graph@d279766` (CSE and common first year only; other branches show `courses_outside_kb`) | The merged catalogue | tech-1, tech-3 |
-| Elective slots, credit headroom, minor cut-off 7.5, 10-point grade scale (all marked `assumed`) | Stream 3's rules as data (PRD decision 7) | tech-3 |
-| Card list (37) | The ratified list (PRD decision 2) | product-lead |
+| Elective slots, credit headroom, minor cut-off 7.5, 10-point grade scale (all marked `assumed`) | Stream 3's rules as data (open question "Cut-offs" in `ops/status.md`) | tech-3 |
+| Card list (37) | The ratified list (open question "Card list" in `ops/status.md`) | product-lead |
 | 20 hours per card at pace 1.0, 20 weeks per semester | Measured pace once the simulator runs | tech-pm |
 | Named students: PRD facts pinned (programme, year, semester, CGPA, hours, goal, claims, slots, the skills the PRD states); the rest generated | The PRD if it adds more | product-lead |
 | Anchor goals follow I001's totals (4 tech/AI, 3 finance/consulting, 2 civil services); which goal goes to which P-ID is generated | The persona file | tech-pm |

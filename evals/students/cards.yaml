@@ -1,5 +1,5 @@
 # The 37 skill cards the synthetic students are scored on.
-# Source: docs/product/journeys.md (Appendix A), not yet ratified (docs/product/measures-risks-decisions.md, decision 2).
+# Source: docs/product/journeys.md (Appendix A), not yet ratified: open question "Card list" in ops/status.md.
 # If the card list changes there, change it here and rerun generate.py. Deeper cards are left out, as in the PRD's count.
 # weight per journey: C core, S support.
 
