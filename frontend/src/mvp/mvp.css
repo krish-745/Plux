@@ -166,3 +166,26 @@
 @media (prefers-reduced-motion: reduce) {
   .mv-heat-grid i, .mv-opt.wrong, .mv-tick[aria-checked='true'] { animation: none; }
 }
+
+/* ── Home: which rule chose the step (HOME-09), the calendar's top slot (HOME-08), a ring per journey (HOME-05) ── */
+.mv-rule { max-width: 46ch; margin: -2px auto 10px; font-size: 13.5px; line-height: 1.45; color: var(--soft); text-align: center; text-wrap: balance; }
+.mv-rule b { color: var(--text); font-weight: 700; }
+.mv-cal { display: grid; justify-items: center; gap: 10px; text-align: center; max-width: 520px; margin: 0 auto; }
+.mv-cal small { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); font-variant-numeric: tabular-nums; }
+.mv-cal h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+.mv-cal-form { display: grid; gap: 8px; justify-items: center; width: min(380px, 100%); }
+.mv-cal-form label[for], .mv-cal-form legend { font-size: 14px; font-weight: 700; color: var(--soft); }
+.mv-cal-row { display: flex; gap: 10px; width: 100%; }
+.mv-cal-row input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border-radius: 16px; border: 1px solid var(--row-line); background: var(--row); color: var(--text); font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; }
+.mv-cal-row input[aria-invalid='true'] { border-color: var(--accent); }
+.mv-cal-form fieldset { border: 0; display: grid; gap: 8px; justify-items: center; }
+.mv-grades { display: flex; gap: 8px; }
+.mv-grade { position: relative; }
+.mv-grade input { position: absolute; opacity: 0; inset: 0; }
+.mv-grade span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--row); border: 1px solid var(--row-line); font-weight: 700; transition: background-color 150ms ease, transform 150ms ease; }
+.mv-grade input:checked + span { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+.mv-grade input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mv-grade:active span { transform: scale(0.96); }
+.mv-err { font-size: 14px; color: var(--accent); }
+.mv-saved { max-width: 44ch; padding: 10px 14px; border-radius: 14px; background: var(--row); border: 0.5px solid var(--row-line); font-size: 15px; line-height: 1.45; animation: pop-in 260ms var(--ease-pop) both; }
+.mv-ring + .mv-ring { margin-top: 8px; }

@@ -137,7 +137,11 @@ export function Transition({ name, mode, appear = false, children }: { name: str
         finish()
         continue
       }
-      cancels.current.get(e.key + (e.phase === 'enter' ? 'leave' : 'enter'))?.()
+      // A child turning back mid-way cancels its other half. Forget it too, or its next leave would be skipped as
+      // "already running" and an out-in switch would wait for it forever.
+      const other = e.key + (e.phase === 'enter' ? 'leave' : 'enter')
+      cancels.current.get(other)?.()
+      cancels.current.delete(other)
       cancels.current.set(e.key + e.phase, run(el, name, e.phase, finish))
     }
   }, [entries, name])

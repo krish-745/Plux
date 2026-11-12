@@ -1,0 +1,79 @@
+/**
+ * How Home picks the one next step (HOME-09), in code, never by a model. The adaptation wing owns tuning this; the
+ * order is the PRD's: a sprint deadline in reach, then a review about to lapse, then the card that unblocks the most
+ * others, then (while exploring) a card shared between journeys, then the leading journey's next card. Always filtered
+ * to the minutes available.
+ */
+import { PERSONAS, activeBranches, journey, type Proof, type Skill } from '@/base/journey'
+import { MIDSEM, daysToExam, phaseOn } from './calendar'
+import { isOn, log } from './log'
+
+export type Why = 'sprint' | 'review' | 'unblocks' | 'shared' | 'next'
+export interface Candidate { id: string; t: string; proof: Proof; ev: string; sprintIn?: number; unblocks: number; shared: boolean }
+export interface Pick extends Candidate { why: Why; minutes: number }
+
+const RANK: Record<Why, number> = { sprint: 0, review: 1, unblocks: 2, shared: 3, next: 4 }
+/** One plain line saying which rule chose it, so the student can see why (PRN-07). */
+export const RULE_WORD: Record<Why, string> = {
+  sprint: 'An exam is close, so exam cards come first.',
+  review: 'A card about to fade comes before new ones.',
+  unblocks: 'This one opens the most other cards.',
+  shared: 'You’re exploring, and this one counts for both journeys.',
+  next: 'The next card on your leading journey.'
+}
+
+/** A new card needs a real lesson, so it doesn't fit five minutes; one question on a started card does. */
+export const fits = (c: Candidate, minutes: number) => minutes >= 10 || c.proof === 'fading' || c.proof === 'practising'
+
+export function whyOf(c: Candidate, exploring: boolean): Why | null {
+  if (c.proof === 'proven') return null
+  if (c.sprintIn !== undefined && c.sprintIn > 0 && c.sprintIn <= 10) return 'sprint'
+  if (c.proof === 'fading') return 'review'
+  if (c.unblocks > 0) return 'unblocks'
+  if (exploring && c.shared) return 'shared'
+  return 'next'
+}
+
+/** Ranked, best first. Ties keep the order the cards come in, which is the plan's order. */
+export function rank(cands: Candidate[], minutes: number, exploring: boolean): Pick[] {
+  return cands
+    .map((c, i) => ({ c, i, why: whyOf(c, exploring) }))
+    .filter((x): x is { c: Candidate; i: number; why: Why } => x.why !== null && fits(x.c, minutes))
+    .sort((a, b) => RANK[a.why] - RANK[b.why] || (a.why === 'unblocks' ? b.c.unblocks - a.c.unblocks : 0) || (a.c.proof === 'practising' ? -1 : 0) - (b.c.proof === 'practising' ? -1 : 0) || a.i - b.i)
+    .map(({ c, why }) => ({ ...c, why, minutes }))
+}
+
+/** The current student's cards as candidates, read off the journey store, the calendar and the change log. */
+export function candidates(): Candidate[] {
+  const me = journey.personaId
+  const other = me === 'sde' ? 'pm' : 'sde'
+  const theirs = new Set(PERSONAS[other].branches.flatMap((b) => b.skills.map((s) => s.t)))
+  const branches = activeBranches()
+  const sprinting = me === 'sde' && (phaseOn(log.today) === 'sprint' || isOn('os-sprint'))
+  return branches.flatMap((b) => {
+    const blocked = branches.filter((x) => x.needs?.includes(b.id)).flatMap((x) => x.skills).length
+    return b.skills.map((s: Skill) => ({
+      id: s.id,
+      t: s.t,
+      proof: s.proof,
+      ev: s.ev,
+      sprintIn: sprinting && s.id === MIDSEM.card ? daysToExam(log.today) : undefined,
+      // Only cards not yet started hold the others back; a started one is already on its way.
+      unblocks: s.proof === 'new' ? blocked : 0,
+      shared: theirs.has(s.t)
+    }))
+  })
+}
+
+/** Exploring means more than one journey is still open, which is the case until the Fork is settled. */
+export const exploring = () => !log.changes.some((c) => c.source === 'Your choice at the Sem 5 checkpoint' && !c.title.endsWith('both journeys') && (c.state === 'applied' || c.state === 'approved'))
+
+/** The step as Home shows it. */
+export function wordsFor(p: Pick) {
+  const short = p.minutes <= 5
+  const title =
+    p.why === 'sprint' ? `${MIDSEM.t} mid-sem: ${p.t}` : short ? `One question on ${p.t}` : p.why === 'review' ? `Keep your ${p.t} card` : p.why === 'unblocks' ? `${p.t} opens the next branch` : p.why === 'shared' ? `${p.t}, for both journeys` : `Next up: ${p.t}`
+  const why =
+    p.why === 'sprint' ? `The exam is in ${p.sprintIn} days. ${p.ev}.` : p.why === 'review' ? `${p.ev}. A short review keeps it.` : p.why === 'unblocks' ? `${p.unblocks} cards wait on this branch. ${p.ev}.` : `${p.ev}.`
+  return { title, why, cta: `Start, ${p.minutes} min` }
+}

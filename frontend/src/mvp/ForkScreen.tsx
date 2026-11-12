@@ -7,24 +7,13 @@ import { useEffect, useState } from 'react'
 import Dim from '@/base/Dim'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
-import { PERSONAS, WEIGHT, journey, type PersonaId } from '@/base/journey'
+import { PERSONAS, journey, type PersonaId } from '@/base/journey'
 import { reveal } from '@/base/reveal'
 import { useTrack } from '@/base/store'
 import { feel, rest } from '@/base/theme'
 import { add, dayLabel, forecast, log } from './log'
+import { readinessOf } from './readiness'
 
-const VALUE = { new: 0, claimed: 0.1, practising: 0.4, fading: 0.7, proven: 1 }
-function readinessOf(id: PersonaId) {
-  let got = 0
-  let all = 0
-  for (const b of PERSONAS[id].branches)
-    for (const s of b.skills) {
-      if (s.weight === 'stretch') continue
-      all += WEIGHT[s.weight]
-      got += WEIGHT[s.weight] * VALUE[s.proof]
-    }
-  return all ? Math.round((got / all) * 100) : 0
-}
 function shared() {
   const a = new Set(PERSONAS.sde.branches.flatMap((b) => b.skills.map((s) => s.t)))
   return PERSONAS.pm.branches.flatMap((b) => b.skills).filter((s) => a.has(s.t)).length

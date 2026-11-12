@@ -15,34 +15,40 @@ import type { MoodId } from './moods'
 import { reveal } from './reveal'
 import { useTrack } from './store'
 import { askProfessor, feel, rest } from './theme'
+import CalendarStep from '@/mvp/CalendarStep'
 import ChangeCards from '@/mvp/ChangeCards'
 import OutsideStep from '@/mvp/OutsideStep'
+import { PHASE_WORD, phaseOn } from '@/mvp/calendar'
 import { useMvp } from '@/mvp/edition'
+import { log } from '@/mvp/log'
+import { RULE_WORD, candidates, exploring, rank, wordsFor } from '@/mvp/next'
+import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
+import { stockFor } from '@/scenes/stock'
 
-/* HOME-01, MVP only: "something else" offers two alternatives, never a list. */
-const ELSE: Record<string, { title: string; why: string; cta: string; mood: MoodId }[]> = {
-  sde: [
-    { title: 'Keep your Recursion card', why: 'It fades before Friday. Ten minutes on base cases keeps it.', cta: 'Start, 10 min', mood: 'notYet' },
-    { title: 'One Scheduling question', why: 'The OS mid-sem is in 19 days. One question keeps it warm.', cta: 'Start, 5 min', mood: 'deadline' }
-  ],
-  pm: [
-    { title: 'Keep your Metrics card', why: 'It fades this week. Ten minutes on retention keeps it.', cta: 'Start, 10 min', mood: 'notYet' },
-    { title: 'Script your next interview', why: 'Two down, three to go by Friday. Five questions, none leading.', cta: 'Start, 10 min', mood: 'deadline' }
-  ]
-}
+/* MVP only: how many minutes each "how long have you got?" answer means, and the face that goes with each rule. */
+const MINUTES: Record<string, number> = { gap: 5, bus: 10, free: 30 }
+const MOOD_OF = { sprint: 'deadline', review: 'notYet', unblocks: 'almost', shared: 'asking', next: 'listening' } as const
 
 /* The pile leads with what wants attention: fading first, then what you're working on, then what you've earned. */
 const ORDER: Record<Skill['proof'], number> = { fading: 0, practising: 1, proven: 2, claimed: 3, new: 4 }
 
 export default function HomeScreen() {
-  useTrack(journey)
+  useTrack(journey, log)
   const mvp = useMvp()
   const [picked, setPicked] = useState('bus')
   const [other, setOther] = useState<number | null>(null)
   const [offering, setOffering] = useState(false)
   const p = persona()
   const base = p.steps.find((t) => t.id === picked)!
-  const now = mvp && other !== null ? { ...base, ...ELSE[p.id]![other]!, id: `else-${other}` } : base
+  /* HOME-08, HOME-09: on /mvp the step is chosen by the rule, unless the calendar takes the top slot. */
+  const phase = phaseOn(log.today)
+  const calendarSlot = mvp && (phase === 'registration' || phase === 'results' || phase === 'exam' || (phase === 'marks' && p.id === 'sde'))
+  const ranked = mvp ? rank(candidates(), MINUTES[picked] ?? 10, exploring()) : []
+  const chosen = ranked[other ?? 0] ?? ranked[0]
+  const ruled = chosen && { ...wordsFor(chosen), id: `${chosen.id}-${chosen.minutes}`, mood: MOOD_OF[chosen.why] as MoodId, label: base.label }
+  const now = mvp && ruled && !calendarSlot ? ruled : base
+  const startHref = mvp && chosen && stockFor(chosen.id) ? `#lessons/${chosen.id}` : '#board'
+  const alternatives = ranked.filter((r) => r !== chosen).slice(0, 2)
   const later = mvp ? p.later.filter((r) => r.id !== 'moved' && r.id !== 'midsem' && r.id !== 'talks') : p.later
   const options = p.steps.map(({ id, label }) => ({ id, label }))
   const [aside, setAside] = useState('')
@@ -105,14 +111,23 @@ export default function HomeScreen() {
       </section>
 
       <section className="h-centre">
+        {calendarSlot ? (
+          <CalendarStep phase={phase} />
+        ) : (
+        <>
         <div key={now.id} ref={reveal} className="h-say t-stagger">
           <h1 className="t-stagger-line t-stagger-line--1">{now.title}</h1>
         </div>
         <p className="h-words">
           <Stream key={said} text={said} />
         </p>
+        {mvp && chosen && (
+          <p className="mv-rule" data-req="HOME-09">
+            <b>Why this one:</b> {RULE_WORD[chosen.why]} {phase === 'sprint' && <span>({PHASE_WORD[phase]})</span>}
+          </p>
+        )}
         <Tabs label="How long have you got?" options={options} value={picked} quiet onChange={pick} />
-        <a href="#board" className="pill accent go t-learn" onPointerEnter={() => feel('right')}>
+        <a href={startHref} className="pill accent go t-learn" onPointerEnter={() => feel('right')}>
           <SwapText text={now.cta} />
           <span className="t-learn-chevron">
             <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
@@ -124,20 +139,24 @@ export default function HomeScreen() {
         {mvp && (
           <div className="mv-else" data-req="HOME-01">
             {offering ? (
-              ELSE[p.id]!.map((o, i) => (
-                <button
-                  key={o.title}
-                  className="mv-else-opt fade-up"
-                  onClick={() => {
-                    setOther(i)
-                    setOffering(false)
-                    rest(o.mood)
-                  }}
-                >
-                  <b>{o.title}</b>
-                  <small>{o.cta.replace('Start, ', '')}</small>
-                </button>
-              ))
+              alternatives.length ? (
+                alternatives.map((o) => (
+                  <button
+                    key={o.id}
+                    className="mv-else-opt fade-up"
+                    onClick={() => {
+                      setOther(ranked.indexOf(o))
+                      setOffering(false)
+                      rest(MOOD_OF[o.why])
+                    }}
+                  >
+                    <b>{wordsFor(o).title}</b>
+                    <small>{RULE_WORD[o.why]}</small>
+                  </button>
+                ))
+              ) : (
+                <p className="mv-empty">Nothing else fits {MINUTES[picked]} minutes. Pick a longer slot for a new card.</p>
+              )
             ) : (
               <button className="mv-else-btn" onClick={() => setOffering(true)}>
                 {other === null ? 'Something else' : 'Show me other options'}
@@ -149,6 +168,8 @@ export default function HomeScreen() {
               </button>
             )}
           </div>
+        )}
+        </>
         )}
 
         <div className="h-ask">
@@ -180,6 +201,24 @@ export default function HomeScreen() {
         </h2>
         <CardStack cards={deck} scale={1} face={(card, big) => <SkillCard skill={card} big={big} />} />
 
+        {mvp ? (
+          /* HOME-05: one ring per open journey; the one you lead with comes first. */
+          (exploring() ? ([p.id, p.id === 'sde' ? 'pm' : 'sde'] as const) : ([p.id] as const)).map((id, i) => (
+            <a key={id} className="row-card h-goal mv-ring" href="#map" data-req="HOME-05">
+              <svg className="h-ring" viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="22" cy="22" r="18" />
+                <circle className="v" pathLength="1" cx="22" cy="22" r="18" style={{ strokeDasharray: `${readinessOf(id) / 100} 1` } as CSSProperties} />
+              </svg>
+              <span className="row-copy">
+                <b>
+                  {JOURNEY_NAME[id]}, {readinessOf(id)}%
+                </b>
+                <small>{i === 0 ? `Leading · ${toGo()} skills to go` : 'Exploring · counts what you share'}</small>
+              </span>
+              <Icon name="chev" size={18} className="row-go" />
+            </a>
+          ))
+        ) : (
         <a className="row-card h-goal" href="#map">
           <svg className="h-ring" viewBox="0 0 44 44" aria-hidden="true">
             <circle cx="22" cy="22" r="18" />
@@ -193,6 +232,7 @@ export default function HomeScreen() {
           </span>
           <Icon name="chev" size={18} className="row-go" />
         </a>
+        )}
         {unlock && (
           <a className="row-card h-power" href="#map">
             <span className="h-bolt">
