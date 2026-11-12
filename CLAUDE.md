@@ -29,6 +29,7 @@ The PS beats everything else, and a dated decision beats an older doc line until
 - **No inherited spec.** The product is the team's to define. Don't assume a feature or concept exists until the team agrees it. The PS leads run `scripts/bias-check.sh` to keep an earlier private draft from leaking in.
 - **Checks over rules.** When something goes wrong twice, add a test, lint rule or hook. Add a sentence to a skill only when no check can catch it.
 - **Think with people.** Name the obvious answer, then one sharper option and its cost. Prefer a 30-minute spike to a debate. Push back once, specifically, then respect the call. Product, design and engineering weigh the same.
+- **Write for the team.** Replies to people use short sentences and everyday words. Lead with what changed and what they need to do. Put hashes, paths and IDs at the end, not in the middle of a sentence.
 - **Do, then report** inside the person's own stream. Ask first when work touches another stream, an agreed principle, or can't be undone.
 - **Never cut a feature the product lead asked for.** List the cut you'd propose, with its cost and saving, and let them decide.
 - **Judge-facing words** (pitch, deck, report, README, demo script, in-product copy) get a `/humanizer` pass.

@@ -30,6 +30,8 @@ UX is 15% of the score, and it's how judges see personalisation, adaptation and 
 
 ## Craft rules
 
+The exact numbers (durations, curves, hit areas, type scale, contrast, copy patterns) and the review checklist are in the `ui-craft` skill. Load it whenever you write CSS, motion or in-product copy.
+
 - Motion under about 300 ms for frequent actions, ease-out on enter, transform and opacity only, and motion that shows cause and effect.
 - One visual grammar: shape means type, colour means state, motion means cause and effect. Decoration that doesn't explain is cut.
 - Labels beside icons. States are named in words.

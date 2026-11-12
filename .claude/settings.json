@@ -26,6 +26,16 @@
       {
         "hooks": [
           {
+            "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/scripts/no-coauthor-hook.sh\"'",
+            "timeout": 10,
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "hooks": [
+          {
             "command": "sh -c 'if ! command -v entire \u003e/dev/null 2\u003e\u00261; then exit 0; fi; exec entire hooks claude-code pre-task'",
             "timeout": 30,
             "type": "command"

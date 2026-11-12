@@ -63,7 +63,7 @@ When the team changes a decision, update the brain with these commands. Always p
 | Are memories still anchored to real sources | `entire brain verify --json` | free |
 | Recurring work worth turning into a skill | `entire brain patterns skills --json` (rebuild first with `entire brain patterns refresh`) | free |
 | Pull durable memories out of recent sessions | `entire brain distill --dry-run --json`, then without `--dry-run` | tokens |
-| Index is stale | `entire brain refresh --agent none` | free |
+| Index is stale | `entire brain refresh` (add `--worktree` to index local, unpushed commits; if the history step fails because a session is live, the docs index is still updated, so re-run later) | free |
 | Something's off | `entire brain status --json`, `entire doctor` | free |
 
 ## Never without asking
