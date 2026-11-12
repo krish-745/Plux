@@ -1862,6 +1862,9 @@ function ScenePage({ b }: { b: Board }) {
   const options = c.options(data, ask)
   const shows = c.shows(data, ask)
   const asking = S.stage === 'ask'
+  const points = c.points?.(data, ask) ?? null
+  /* B1: when every answer has a place on the drawing, the student taps the drawing; text choices only otherwise. */
+  const taps = asking && points ? options.map((o) => ({ ...o, parts: points[o.id] ?? [] })) : []
   const answered = S.sAnswered
   const shown = new Set([...S.drawn, ...(answered ? parts.filter((p) => p.t !== 'slot').map((p) => p.id) : [])])
   const lit = new Set(answered ? shows : S.stage === 'ladder' ? shows.slice(0, S.sWalk + 1) : [])
@@ -1879,19 +1882,21 @@ function ScenePage({ b }: { b: Board }) {
         </div>
       )}
       <div className={cx('mv-scene', { dim: S.dim })}>
-        <SceneView parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} slots={asking && parts.some((p) => p.t === 'slot') ? options : []} onSlot={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
+        <SceneView parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
       </div>
       {S.showRule && !S.sVar && <p className="rule write-in">{scene.rule}</p>}
       {asking && (
         <div className="mv-scene-ask fade-up">
           <p className="mv-scene-q">{ask.prompt}</p>
-          <div className="choices" role="group" aria-label="Your answer">
-            {options.map((o) => (
-              <button key={o.id} className="pill matte" onClick={() => void b.answerScene(o.id)}>
-                {o.label}
-              </button>
-            ))}
-          </div>
+          {!points && (
+            <div className="choices" role="group" aria-label="Your answer">
+              {options.map((o) => (
+                <button key={o.id} className="pill matte" onClick={() => void b.answerScene(o.id)}>
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
       {(S.stage === 'ask' || S.stage === 'ladder') && (

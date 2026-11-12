@@ -79,6 +79,9 @@ export interface Component<D> {
   /** Problems with one question on this data, such as a tie that makes two answers right. */
   askErrors(data: D, ask: Ask): string[]
   options(data: D, ask: Ask): Option[]
+  /** Where each option sits on the drawing, as part ids, so the student answers by tapping the drawing itself. Leave
+   * it out, or return null, when the answer has no place to point at (a number); the options are then text choices. */
+  points?(data: D, ask: Ask): Record<string, string[]> | null
   /** The right option id, computed. Never read from the scene. */
   answer(data: D, ask: Ask): string
   /** Why a wrong pick is wrong, from the data. */

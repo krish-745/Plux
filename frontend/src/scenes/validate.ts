@@ -21,6 +21,11 @@ function checkAsk(kind: Kind, data: unknown, ask: unknown, where: string): strin
   const right = c.answer(data as never, a)
   if (options.length < 2) return [`${where}: fewer than two choices`]
   if (!options.some((o) => o.id === right)) return [`${where}: the right answer isn’t among the choices`]
+  const points = c.points?.(data as never, a)
+  if (points) {
+    const ids = new Set(c.parts(data as never).filter((p) => !p.secret).map((p) => p.id))
+    if (options.some((o) => !points[o.id]?.length || !points[o.id]!.every((id) => ids.has(id)))) return [`${where}: every choice needs a place on the drawing`]
+  }
   if (a.claimed !== undefined && a.claimed !== right) return [`${where}: the scene says the answer is ${a.claimed}, but it works out to ${right}`]
   return []
 }

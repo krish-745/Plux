@@ -108,6 +108,9 @@ export const tree: Component<TreeData> = {
     const x = (s: string) => this.parts(d).find((p) => p.id === s)
     return [...slots].sort((a, b) => ((x(a) as { x: number })?.x ?? 0) - ((x(b) as { x: number })?.x ?? 0)).map((s) => ({ id: s, label: slotLabel(s) }))
   },
+  points(d, a) {
+    return Object.fromEntries(this.options(d, a).map((o) => [o.id, [o.id]]))
+  },
   answer: (d) => descend(buildTree(d.keys), d.insert).slot,
   why(d, _a, pick) {
     const root = buildTree(d.keys)
@@ -177,6 +180,8 @@ export const funnel: Component<FunnelData> = {
     return parts
   },
   options: (d) => d.stages.slice(1).map((_, i) => ({ id: `t${i}`, label: stepName(d, i) })),
+  /* A step is the drop into the stage below it, so its bar is where the student points. */
+  points: (d) => Object.fromEntries(d.stages.slice(1).map((_, i) => [`t${i}`, [`b${i + 1}`]])),
   answer: (d) => `t${worst(d)}`,
   why(d, _a, pick) {
     const i = Number(pick.slice(1))
@@ -314,6 +319,7 @@ export const table: Component<TableData> = {
     if (a.q === 'count') return numeric(matching(d).length, [matching(d, flipEdge(d.where!.op)).length, d.rows.length - matching(d).length])
     return d.rows.map((r, i) => ({ id: `r${i}`, label: String(r[0]) }))
   },
+  points: (d, a) => (a.q === 'top' ? Object.fromEntries(d.rows.map((r, i) => [`r${i}`, r.map((_, j) => `c${i}_${j}`)])) : null),
   answer: (d, a) => (a.q === 'count' ? vid(matching(d).length) : `r${best(d)}`),
   why(d, a, pick) {
     if (a.q === 'top') {
@@ -519,6 +525,7 @@ export const schedule: Component<ScheduleData> = {
     const ans = avgWait(d)
     return numeric(ans, [avgWait(d, d.policy === 'sjf' ? 'fcfs' : 'sjf'), avgWait(d, d.policy, true)], 0.5)
   },
+  points: (d, a) => (a.q === 'first' ? Object.fromEntries(d.procs.map((p, i) => [p.id, [`p${i}`, `p${i}_1`, `p${i}_2`]])) : null),
   answer: (d, a) => (a.q === 'first' ? simulate(d)[0]!.id : vid(avgWait(d))),
   why(d, a, pick) {
     if (a.q === 'first') return `${POLICY[d.policy]}: ${d.policy === 'sjf' ? 'of what has arrived, the shortest runs' : 'whoever arrived first runs'}. That's ${simulate(d)[0]!.id}.`

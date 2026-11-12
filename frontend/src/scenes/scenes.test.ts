@@ -129,3 +129,22 @@ describe('say it back', () => {
     expect(gradeSayBack(STOCK[0]!, 'no idea').met).toBe(0)
   })
 })
+
+describe('answers on the drawing (review B1)', () => {
+  it('tree spots, funnel bars, table rows and timeline columns take the tap; numbers stay text choices', () => {
+    const where = (card: string) => {
+      const s = STOCK.find((x) => x.card === card)!
+      const ask = s.beats.find((b) => b.ask)!.ask!
+      const c = { tree, funnel, stack, table, equation, contrast, schedule, matrix }[s.kind]
+      return (c as { points?: (d: never, a: Ask) => Record<string, string[]> | null }).points?.(s.data as never, ask) ?? null
+    }
+    expect(Object.values(where('bst')!).every((p) => p.length === 1)).toBe(true)
+    expect(where('metrics')).not.toBeNull()
+    expect(where('priority')).not.toBeNull()
+    expect(where('sched')).toBeNull() // it asks for the average wait, a number
+    const d = { procs: [{ id: 'P1', arrive: 0, burst: 5 }, { id: 'P2', arrive: 0, burst: 2 }], policy: 'sjf' as const }
+    expect(schedule.points!(d, { q: 'first', prompt: '' })).toEqual({ P1: ['p0', 'p0_1', 'p0_2'], P2: ['p1', 'p1_1', 'p1_2'] })
+    expect(where('recursion')).toBeNull()
+    expect(where('unit')).toBeNull()
+  })
+})

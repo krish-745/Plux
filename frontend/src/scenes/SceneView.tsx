@@ -1,5 +1,6 @@
-/** Draws a scene's parts on the board: chalk lines and nodes, tappable slots, bars, cells and swatches. */
-import type { CSSProperties } from 'react'
+/** Draws a scene's parts on the board: chalk lines and nodes, bars, cells and swatches. While the student is asked,
+ * the answers are on the drawing itself: a dashed spot, a bar, a row or a column they tap, as on the original Board. */
+import { useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { wobble } from '@/base/lesson'
 import { cx } from '@/base/cx'
 import { H, W, type Option, type Part } from './types'
@@ -15,26 +16,48 @@ function edge(p: Extract<Part, { t: 'edge' | 'slot' }>, to: { x: number; y: numb
   return `M${sx} ${sy}Q${(sx + ex) / 2 - uy * bow} ${(sy + ey) / 2 + ux * bow} ${ex} ${ey}`
 }
 
-export default function SceneView({ parts, shown, marked, lit, slots, onSlot, labels, title }: {
+export interface Tap extends Option {
+  /** The parts that stand for this answer on the drawing. */
+  parts: string[]
+}
+
+export default function SceneView({ parts, shown, marked, lit, taps, onTap, labels, title }: {
   parts: Part[]
   /** Parts drawn so far. Anything not listed stays off the board. */
   shown: Set<string>
   marked: Set<string>
   lit: Set<string>
-  /** Slots the student can tap right now, with what each one means. */
-  slots: Option[]
-  onSlot?: (id: string) => void
+  /** The answers the student can tap right now, each with its place on the drawing. */
+  taps: Tap[]
+  onTap?: (id: string) => void
   labels?: Record<string, string>
   title: string
 }) {
-  const open = new Map(slots.map((s) => [s.id, s]))
+  const [hot, setHot] = useState('')
+  const open = new Map(taps.map((t) => [t.id, t]))
+  const tapOf = new Map(taps.flatMap((t) => t.parts.map((id) => [id, t] as const)))
+  /* Each answer is one button: its first part takes focus and names it; the rest of its parts take the pointer. */
+  const tapProps = (id: string) => {
+    const t = tapOf.get(id)
+    if (!t) return {}
+    const first = t.parts[0] === id
+    return {
+      onClick: () => onTap?.(t.id),
+      onPointerEnter: () => setHot(t.id),
+      onPointerLeave: () => setHot(''),
+      ...(first
+        ? { role: 'button', tabIndex: 0, 'aria-label': t.label, onFocus: () => setHot(t.id), onBlur: () => setHot(''), onKeyDown: (e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onTap?.(t.id)) }
+        : { 'aria-hidden': true })
+    }
+  }
   let order = 0
   const delay = (id: string) => ({ '--d': `${(shown.has(id) ? order++ : 0) * 60}ms` }) as CSSProperties
   return (
     <svg className="sb-board" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
       {parts.map((p) => {
         const on = shown.has(p.id)
-        const cls = cx('sb-part', `sb-${p.t}`, { on, mark: marked.has(p.id), lit: lit.has(p.id) })
+        const t = tapOf.get(p.id)
+        const cls = cx('sb-part', `sb-${p.t}`, { on, mark: marked.has(p.id), lit: lit.has(p.id), tap: !!t && p.t !== 'slot', hot: !!t && hot === t.id })
         const label = labels?.[p.id] ?? ('label' in p ? p.label : '')
         switch (p.t) {
           case 'edge':
@@ -48,14 +71,12 @@ export default function SceneView({ parts, shown, marked, lit, slots, onSlot, la
             ) : null
           case 'slot': {
             const s = open.get(p.id)
-            // A tappable slot is a shortcut for the pointer. The same choices are real buttons under the board, so
-            // keyboards and screen readers use those, and the slot stays out of the accessibility tree.
             if (!s && !lit.has(p.id)) return null
             return (
               <g key={p.id} className={cx(cls, 'on')}>
                 <path className="ghostline" d={edge(p, p)} />
                 {s ? (
-                  <g className="slot sb-tap" aria-hidden="true" onClick={() => onSlot?.(s.id)}>
+                  <g className="slot sb-tap" {...tapProps(p.id)}>
                     <circle cx={p.x} cy={p.y} r={24} />
                     <text x={p.x} y={p.y + 8}>?</text>
                   </g>
@@ -70,7 +91,7 @@ export default function SceneView({ parts, shown, marked, lit, slots, onSlot, la
           }
           case 'bar':
             return on ? (
-              <g key={p.id} className={cls} style={delay(p.id)}>
+              <g key={p.id} className={cls} style={delay(p.id)} {...tapProps(p.id)}>
                 <rect x={p.x} y={p.y} width={p.w} height={p.h} rx={10} />
                 {/* A value that won't fit inside a narrow bar sits just after it. */}
                 <text className="sb-in" x={p.w < 72 ? p.x + p.w + 8 : p.x + p.w / 2} y={p.y + p.h / 2 + 6} textAnchor={p.w < 72 ? 'start' : 'middle'}>{p.value}</text>
@@ -79,7 +100,7 @@ export default function SceneView({ parts, shown, marked, lit, slots, onSlot, la
             ) : null
           case 'cell':
             return on ? (
-              <g key={p.id} className={cx(cls, { head: p.head })} style={delay(p.id)}>
+              <g key={p.id} className={cx(cls, { head: p.head })} style={delay(p.id)} {...tapProps(p.id)}>
                 <rect x={p.x + 2} y={p.y + 2} width={p.w - 4} height={p.h - 4} rx={8} />
                 <text x={p.x + p.w / 2} y={p.y + p.h / 2 + 6}>{label}</text>
               </g>
