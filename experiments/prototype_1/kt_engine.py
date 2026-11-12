@@ -119,6 +119,7 @@ def update_skill(
     elif y_eff >= MISS_RESET_AT:
         s.consecutive_misses = 0
     s.assessments_taken += 1
+    s.last_y_eff = y_eff
     s.last_timestamp_days = max(s.last_timestamp_days, t_days)
     return _gates(s, calib)
 

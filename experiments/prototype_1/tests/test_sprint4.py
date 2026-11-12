@@ -30,7 +30,9 @@ def test_strong_vs_weak_quiz_after_practice():
     strong, s_out = scenario("ra4kt", "riya", 92, [88, 88])
     weak, w_out = scenario("ra4kt", "riya", 35, [88, 88])
     assert s_out["triggers"] == [triggers.T1]
-    assert ("micro_recursion", "GOAL_PATH") not in week_micro(strong)
+    # proving Recursion opens what was waiting behind it; on the weak branch it stays shut
+    assert ("micro_trees", "GOAL_PATH") in week_micro(strong) and "micro_trees" in s_out["delta"].released
+    assert ("micro_trees", "GOAL_PATH") not in week_micro(weak)
     # finding for T010 A1/A6: one weak quiz after good practice does not trigger with the notes' constants
     assert w_out["triggers"] == ["NO_TRIGGER"] and not w_out["changed"]
     assert week_micro(strong) != week_micro(weak)

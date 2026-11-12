@@ -85,6 +85,38 @@ def main(argv=None) -> None:
         print("   " + (out["explanation"]["text"] if out["explanation"] else "plan unchanged"))
     print("\nplan history:", json.dumps([(h["version"], h["trigger"]) for h in b.store.plan_history(a.student)]))
 
+    def said(out):
+        return out["explanation"]["text"] if out["explanation"] else "plan unchanged"
+
+    print("\n=== T3: completed but not proven (Riya passed CS101 and was never checked) ===")
+    b = fresh(a.method)
+    b.initial_plan("riya")
+    w = b.store.latest_plan("riya")[1]["week"]
+    print(f"   week: {'; '.join(week(b, 'riya'))}  ({w['minutes']} of {w['budget_minutes']} minutes)")
+    print("   waiting: " + "; ".join(f"{h['micro']} on {', '.join(h['waiting_on'])}" for h in w["held"]))
+    for t in (1, 2, 3):
+        out = b.process_event(ev("riya", "micro_call_stack", 75, t))
+        print(f"\n-- call-stack check {t} of 3 at 75%: v{out['version']}")
+        print("   " + said(out))
+
+    print("\n=== T4: interest and evidence disagree (Meher, four weak Recursion results) ===")
+    b = fresh(a.method)
+    b.initial_plan("meher")
+    for t in (1, 2, 3, 4):
+        out = b.process_event(ev("meher", "micro_recursion", 30, t))
+    print(f"\n-- fourth weak result: triggers {out['triggers']}, v{out['version']}")
+    print("   " + said(out))
+    out = b.choose_option("meher", "A")
+    print(f"\n-- Meher picks option A: v{out['version']}")
+    print("   " + said(out))
+
+    print("\n=== Coverage boundary (Kabir switches to the civil-services goal) ===")
+    b = fresh(a.method)
+    b.initial_plan("kabir")
+    out = b.change_goal("kabir", "GOAL_UPSC")
+    print(f"\n-- v{out['version']}")
+    print("   " + said(out))
+
 
 if __name__ == "__main__":
     main()

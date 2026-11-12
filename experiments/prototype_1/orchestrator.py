@@ -2,17 +2,23 @@
 
 normalise -> log and update state -> triggers -> micro and/or macro adapt -> verify -> PlanDelta -> save -> narrate.
 A plan is saved as a new version only when it changes; a plan that fails verification is never saved.
+
+One compose step builds every plan. The week, the T3 holds, the T4 offers and the coverage boundary
+are all computed there from the current state, so a live event, an admin edit and a replay agree by
+construction. Only three things are carried from the previous version: the semester plan (when a
+micro trigger leaves it alone), T2's remediation paths, and the student's decisions.
 """
 
 from __future__ import annotations
 
 import copy
 
-from experiments.prototype_1 import macro, micro, triggers
+from experiments.prototype_1 import coverage, divergence, macro, micro, triggers
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.graph import Course, KnowledgeGraph
 from experiments.prototype_1.narrate import narrate
 from experiments.prototype_1.normalizer import normalize_signal
+from experiments.prototype_1.rules import DEFAULT_RULES, T3_UNLOCK_MODES
 from experiments.prototype_1.schemas import EvidenceEvent, PlanDelta, SkillKTState
 from experiments.prototype_1.verify import verify_plan
 
@@ -27,7 +33,8 @@ class Buddy:
         self.kg = store.kg
         self.method = method  # "ra4kt" or "baseline": the T010 comparison
         self.llm = llm
-        self.rules = {**macro.DEFAULT_RULES, **(rules or {})}
+        self.rules = {**DEFAULT_RULES, **(rules or {})}
+        _check_rule("t3_unlock", self.rules["t3_unlock"])
         self._seed = copy.deepcopy(store.kg.seed)  # what reset restores, whatever admins add later
         self._rules0 = dict(self.rules)
 
@@ -46,20 +53,46 @@ class Buddy:
             p, self.kg.goals[p.goal_id], self.kg, self.store.states(student_id), requests=requests, rules=self.rules
         )
 
-    def _compose(self, student_id: str, mres: macro.MacroResult, remediation: dict, options: dict | None) -> dict:
+    @staticmethod
+    def _kept_macro(old: dict) -> macro.MacroResult:
+        """The semester plan as it stands: micro triggers do not re-solve it."""
+        return macro.MacroResult(
+            "OK", {int(s): cs for s, cs in old["semesters"].items()}, old["excluded"], old["self_paced"]
+        )
+
+    def _compose(self, student_id: str, mres: macro.MacroResult, remediation: dict, decisions: dict) -> dict:
         p = self.store.profile(student_id)
         states = self.store.states(student_id)
-        week = micro.build_week(p, self.kg.goals[p.goal_id], self.kg, states, remediation)
+        goal = self.kg.goals[p.goal_id]
+        decisions = divergence.settle(decisions, goal, states)
+        gaps = divergence.gap_paths(decisions, goal, self.kg, states)
         return {
             "goal_id": p.goal_id,
+            "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded),
             "semesters": {str(s): cs for s, cs in mres.semesters.items()},
             "excluded": mres.excluded,
             "self_paced": mres.self_paced,
             "remediation": remediation,
-            "week": week,
-            "options": options or {},
+            "week": micro.build_week(p, goal, self.kg, states, remediation, gaps, self.rules["t3_unlock"]),
+            "options": divergence.offers(goal, self.kg, states, decisions),
+            "decisions": decisions,
             "method": self.method,
         }
+
+    def _option_details(self, student_id: str, plan: dict, topics=None) -> dict:
+        p = self.store.profile(student_id)
+        states = self.store.states(student_id)
+        goal = self.kg.goals[p.goal_id]
+        sems = {int(s): cs for s, cs in plan["semesters"].items()}
+        return {
+            k: divergence.details(k, o, p, goal, self.kg, states, self.store.calib, self.rules, sems)
+            for k, o in sorted(plan["options"].items())
+            if topics is None or k in topics
+        }
+
+    def options(self, student_id: str) -> dict:
+        """The T4 offers open right now, with current evidence and the cost of each option."""
+        return self._option_details(student_id, self._current(student_id))
 
     def _finish(
         self,
@@ -79,7 +112,9 @@ class Buddy:
         v_from, old = prev if prev else (0, {})
         if prev and old == plan:
             return {"version": v_from, "changed": False, "triggers": [trig], "delta": None, "explanation": None}
-        delta = diff(old, plan, v_from, v_from + 1, trig, reason, kt_changes, mus)
+        changed_offers = {k for k, o in plan["options"].items() if old.get("options", {}).get(k) != o}
+        details = self._option_details(student_id, plan, changed_offers) if changed_offers else {}
+        delta = diff(old, plan, v_from, v_from + 1, trig, reason, kt_changes, mus, details)
         v = self.store.save_plan(student_id, plan, trig, event_id, delta.model_dump())
         assert v == v_from + 1
         return {
@@ -91,7 +126,7 @@ class Buddy:
         }
 
     def initial_plan(self, student_id: str) -> dict:
-        plan = self._compose(student_id, self._macro(student_id), {}, None)
+        plan = self._compose(student_id, self._macro(student_id), {}, {})
         return self._finish(student_id, plan, "INIT", "first plan", None, {}, [])
 
     def _current(self, student_id: str) -> dict:
@@ -109,20 +144,14 @@ class Buddy:
         y_eff, _, _ = normalize_signal(event)
         p = self.store.profile(sid)
         found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id])
-        codes = [t.code for t in found]
         states = self.store.states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
-        options = dict(old.get("options", {}))
         for t in found:
             if t.code == triggers.T2:
                 remediation[t.node] = micro.remediation_path(t.node, self.kg, states, self.method)["path"]
-            if t.code == triggers.T4:
-                options = {"T4": self._dual_path(sid, t)}
-        # micro triggers keep the semester plan; only T4 among evidence triggers touches macro, and only as options
-        mres = macro.MacroResult(
-            "OK", {int(s): cs for s, cs in old["semesters"].items()}, old["excluded"], old["self_paced"]
-        )
-        plan = self._compose(sid, mres, remediation, options)
+        # T1, T3 and T4 need nothing here: the week, the holds and the offers are derived in _compose.
+        # The semester plan is kept; T4 changes it only if the student picks an option.
+        plan = self._compose(sid, self._kept_macro(old), remediation, old.get("decisions", {}))
         top = found[0] if found else None
         out = self._finish(
             sid,
@@ -133,34 +162,52 @@ class Buddy:
             {event.node_id: _kt_change(prev, new)},
             [],
         )
-        out["triggers"] = codes or ["NO_TRIGGER"]
+        out["triggers"] = [t.code for t in found] or ["NO_TRIGGER"]
         return out
 
-    def _dual_path(self, sid: str, t: triggers.Trigger) -> dict:
-        """T4: option A closes the gap on this topic; option B is the goal the evidence fits best."""
-        states = self.store.states(sid)
+    # ---- T4: the student picks an option ----
+
+    def choose_option(self, sid: str, choice: str, topic: str | None = None) -> dict:
+        """Apply option A (close the gap) or B (change goal) for an open T4 offer, and remember the decision."""
+        old = self._current(sid)
+        open_offers = old.get("options", {})
+        if topic is None:
+            if len(open_offers) != 1:
+                raise ValueError(f"name the topic: {sorted(open_offers) or 'no offers are open'}")
+            topic = next(iter(open_offers))
+        if topic not in open_offers:
+            raise ValueError(f"no open offer for {topic}; open: {sorted(open_offers)}")
+        if choice not in (divergence.A, divergence.B):
+            raise ValueError("choice must be 'A' or 'B'")
         p = self.store.profile(sid)
-
-        def fit(goal_id):
-            g = self.kg.goals[goal_id]
-            return sum(states[k].predicted_mean for k in g.targets) / len(g.targets) if g.targets else 0.0
-
-        others = sorted(
-            (g for g in self.kg.goals if g != p.goal_id and self.kg.goals[g].targets), key=lambda g: (-fit(g), g)
+        decisions = {**old.get("decisions", {}), divergence.key(p.goal_id, topic): choice}
+        if choice == divergence.A:
+            states = self.store.states(sid)
+            remediation = _prune_remediation(old.get("remediation", {}), states)
+            plan = self._compose(sid, self._kept_macro(old), remediation, decisions)
+            path = ", ".join(open_offers[topic]["A_close_gap"]["path"])
+            reason = (
+                f"student chose option A for {topic}: close the gap by working through {path} "
+                f"until the estimate reaches {divergence.GAP_TARGET}"
+            )
+            return self._finish(sid, plan, triggers.T4, reason, None, {}, [])
+        target = (open_offers[topic].get("B_pivot") or {}).get("goal")
+        if target is None:
+            raise ValueError(f"there is no option B for {topic}: no other goal in the catalogue")
+        p.goal_id = target
+        self.store.update_profile(p)  # skill states are untouched: everything learned carries over
+        return self._replan_macro(
+            sid, triggers.T6, f"student chose option B for {topic}: goal changed to {target}", decisions=decisions
         )
-        return {
-            "A_close_gap": {"topic": t.node, "path": micro.baseline_path(t.node, self.kg, states)},
-            "B_pivot": {"goal": others[0] if others else None, "fit": round(fit(others[0]), 4) if others else None},
-            "evidence": t.facts,
-        }
 
     # ---- commands: T5, T6, T7 ----
 
-    def _replan_macro(self, sid: str, trig: str, reason: str, requests=None, event_id=None) -> dict:
+    def _replan_macro(self, sid: str, trig: str, reason: str, requests=None, event_id=None, decisions=None) -> dict:
         old = self._current(sid)
         states = self.store.states(sid)
         mres = self._macro(sid, requests)
-        plan = self._compose(sid, mres, _prune_remediation(old.get("remediation", {}), states), old.get("options"))
+        decisions = old.get("decisions", {}) if decisions is None else decisions
+        plan = self._compose(sid, mres, _prune_remediation(old.get("remediation", {}), states), decisions)
         return self._finish(sid, plan, trig, reason, event_id, {}, mres.mus)
 
     def reject_course(self, sid: str, code: str) -> dict:
@@ -190,16 +237,12 @@ class Buddy:
         old = self._current(sid)
         remediation = _prune_remediation(old.get("remediation", {}), after)
         # a score edit can undo or create a struggle: same T2 predicate as a live event, on the latest result
-        last_y = {}
-        for e in self.store.events(sid):
-            last_y[e.node_id] = normalize_signal(e)[0]
         for k in changed:
-            if triggers.struggling(after[k], last_y.get(k)):
+            if triggers.struggling(after[k], after[k].last_y_eff):
                 remediation[k] = micro.remediation_path(k, self.kg, after, self.method)["path"]
             else:
                 remediation.pop(k, None)
-        mres = self._macro(sid)
-        plan = self._compose(sid, mres, remediation, old.get("options"))
+        plan = self._compose(sid, self._macro(sid), remediation, old.get("decisions", {}))
         return self._finish(sid, plan, triggers.T7, f"admin set event {event_id} to {new_score}", event_id, changed, [])
 
     def admin_add_course(self, course: dict, sids: list[str]) -> dict[str, dict]:
@@ -210,9 +253,19 @@ class Buddy:
         return {s: self._replan_macro(s, triggers.T7, f"admin added {c.code}") for s in sids}
 
     def admin_change_rule(self, key: str, value, sids: list[str]) -> dict[str, dict]:
+        _check_rule(key, value)
         self.rules[key] = value
         self.store.log_admin("change_rule", {key: value})
         return {s: self._replan_macro(s, triggers.T7, f"admin set {key} = {value}") for s in sids}
+
+
+def _check_rule(key: str, value) -> None:
+    if key not in DEFAULT_RULES:
+        raise KeyError(f"unknown rule {key!r}; have {sorted(DEFAULT_RULES)}")
+    if key == "t3_unlock" and value not in T3_UNLOCK_MODES:
+        raise ValueError(f"t3_unlock must be one of {T3_UNLOCK_MODES}")
+    if key == "max_credits_per_sem" and (not isinstance(value, int) or value < 0):
+        raise ValueError("max_credits_per_sem must be a whole number, 0 or more")
 
 
 def _prune_remediation(rem: dict, states: dict[str, SkillKTState]) -> dict:
@@ -236,17 +289,57 @@ def _kt_change(prev: SkillKTState, new: SkillKTState) -> dict:
     }
 
 
+# plan fields that the delta shows through a field of its own; any other change goes to other_changes
+_SHOWN = {"semesters", "week", "options", "decisions", "coverage"}
+_WEEK_SHOWN = {"blocks", "held", "unverified", "minutes"}
+
+
 def diff(
-    old: dict, new: dict, v_from: int, v_to: int, trig: str, reason: str, kt_changes: dict, mus: list[str]
+    old: dict,
+    new: dict,
+    v_from: int,
+    v_to: int,
+    trig: str,
+    reason: str,
+    kt_changes: dict,
+    mus: list[str],
+    option_details: dict | None = None,
 ) -> PlanDelta:
+    """Everything that differs between two plans. No field of a plan changes without showing up here."""
+
     def placed(p):
         return {c for cs in p.get("semesters", {}).values() for c in cs}
 
     def blocks(p):
         return {(b["micro"], b["reason"]): b for b in p.get("week", {}).get("blocks", [])}
 
+    def mins(b):
+        return sum(i["minutes"] for i in b["items"])
+
     ob, nb = blocks(old), blocks(new)
-    return PlanDelta(
+    ow, nw = old.get("week", {}), new.get("week", {})
+    updated = []
+    for key in nb:
+        if key in ob and ob[key] != nb[key]:
+            u = {"micro": key[0], "reason": key[1], "minutes_from": mins(ob[key]), "minutes_to": mins(nb[key])}
+            if "checks_left" in nb[key]:
+                u["checks_left"] = nb[key]["checks_left"]
+            updated.append(u)
+    old_held = {h["micro"]: h for h in ow.get("held", [])}
+    new_held = {h["micro"]: h for h in nw.get("held", [])}
+    lessons = {m for m, r in nb if r == "GOAL_PATH"}
+    oo, no = old.get("options", {}), new.get("options", {})
+
+    def where(p):
+        return {c: int(s) for s, cs in p.get("semesters", {}).items() for c in cs}
+
+    was, now = where(old), where(new)
+    moved = [{"course": c, "from": was[c], "to": now[c]} for c in sorted(was) if c in now and was[c] != now[c]]
+    other = []
+    if v_from:  # the first plan has no earlier version to differ from
+        other = sorted(k for k in set(old) | set(new) if k not in _SHOWN and old.get(k) != new.get(k))
+        other += sorted(f"week.{k}" for k in set(ow) | set(nw) if k not in _WEEK_SHOWN and ow.get(k) != nw.get(k))
+    delta = PlanDelta(
         version_from=v_from,
         version_to=v_to,
         trigger_code=trig,
@@ -254,11 +347,26 @@ def diff(
         kt_changes=copy.deepcopy(kt_changes),
         added_courses=sorted(placed(new) - placed(old)),
         removed_courses=sorted(placed(old) - placed(new)),
+        moved_courses=moved,
         inserted_micro_bundles=[
-            {"micro": m, "reason": r, "minutes": sum(i["minutes"] for i in nb[(m, r)]["items"])}
-            for (m, r) in nb
-            if (m, r) not in ob
+            {"micro": m, "reason": r, "minutes": mins(nb[(m, r)])} for (m, r) in nb if (m, r) not in ob
         ],
         pruned_micro_bundles=sorted(f"{m} ({r})" for (m, r) in ob if (m, r) not in nb),
+        updated_micro_bundles=updated,
         mus_conflicts=mus,
+        unverified=sorted(set(nw.get("unverified", [])) - set(ow.get("unverified", []))),
+        held=[new_held[k] for k in sorted(new_held) if old_held.get(k) != new_held[k]],
+        # released means its lesson actually opened: a topic that left the hold for another queue, or for a
+        # remediation path, is not "open"
+        released=sorted(k for k in old_held if k not in new_held and k in lessons),
+        options={k: copy.deepcopy((option_details or {}).get(k, no[k])) for k in sorted(no) if oo.get(k) != no[k]},
+        options_withdrawn=sorted(set(oo) - set(no)),
+        decisions={k: v for k, v in sorted(new.get("decisions", {}).items()) if old.get("decisions", {}).get(k) != v},
+        coverage=copy.deepcopy(new.get("coverage")) if new.get("coverage") != old.get("coverage") else None,
+        other_changes=other,
     )
+    if v_from and not delta.shows_a_plan_change():
+        # structural fallback: the plans differ, so name every key that does, whatever the lists above say
+        delta.other_changes = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
+        delta.other_changes += sorted(f"week.{k}" for k in set(ow) | set(nw) if ow.get(k) != nw.get(k))
+    return delta

@@ -41,6 +41,11 @@ def struggling(state: SkillKTState, y_eff: float | None) -> bool:
     return state.consecutive_misses >= STRUGGLE_STREAK or (y_eff < STRUGGLE_Y and state.p_mastery < STRUGGLE_P)
 
 
+def diverging(state: SkillKTState, required: float) -> bool:
+    """The T4 predicate: enough results, and reaching the goal's level is unlikely on this evidence."""
+    return state.assessments_taken >= DIVERGENCE_N and kt.p_grade_at_least(state, required) < DIVERGENCE_P
+
+
 def detect_triggers(
     prev: SkillKTState, new: SkillKTState, event: EvidenceEvent, y_eff: float | None, goal: Goal
 ) -> list[Trigger]:
@@ -70,15 +75,13 @@ def detect_triggers(
                 T3, k, "completed without demonstrated proficiency", {"lcb_25": new.lcb_25, "n": new.assessments_taken}
             )
         )
-    if k in goal.targets and new.assessments_taken >= DIVERGENCE_N:
-        p = kt.p_grade_at_least(new, goal.targets[k])
-        if p < DIVERGENCE_P:
-            out.append(
-                Trigger(
-                    T4,
-                    k,
-                    "goal needs a level the evidence makes unlikely",
-                    {"p_reach": p, "required": goal.targets[k], "goal": goal.id},
-                )
+    if k in goal.targets and diverging(new, goal.targets[k]):
+        out.append(
+            Trigger(
+                T4,
+                k,
+                "goal needs a level the evidence makes unlikely",
+                {"p_reach": kt.p_grade_at_least(new, goal.targets[k]), "required": goal.targets[k], "goal": goal.id},
             )
+        )
     return sorted(out, key=lambda t: PRIORITY.index(t.code))

@@ -49,6 +49,9 @@ class Goal:
     weights: dict[str, float]  # micro or milestone -> importance
     milestones: list[str]
     courses: list[str] = field(default_factory=list)  # courses that serve goals with few micro-topics
+    # What the goal needs that the catalogue has nothing for, as recorded by whoever curates the goal.
+    # None = nobody has reviewed it yet; [] = reviewed, nothing missing. Coverage is "full" only for [].
+    outside_catalogue: list[str] | None = None
 
 
 class KnowledgeGraph:
@@ -301,6 +304,7 @@ def mock_seed() -> tuple[dict, list[dict]]:
             targets={m: 0.70 for m in swe},
             weights={m: 1.0 for m in swe} | {"MILE_SWE_PROJECT": 1.0, "MILE_MOCK_INTERVIEW_1": 1.0},
             milestones=["MILE_SWE_PROJECT", "MILE_MOCK_INTERVIEW_1"],
+            outside_catalogue=[],  # reviewed: the mock catalogue lists everything this goal needs
         ),
         dict(
             id="GOAL_DATA_ANALYTICS",
@@ -308,6 +312,7 @@ def mock_seed() -> tuple[dict, list[dict]]:
             targets={m: 0.70 for m in da},
             weights={m: 1.0 for m in da} | {"MILE_ANALYTICS_PROJECT": 1.0},
             milestones=["MILE_ANALYTICS_PROJECT"],
+            # outside_catalogue left unset on purpose: this goal has not been reviewed
         ),
         dict(
             id="GOAL_UPSC",
@@ -316,6 +321,12 @@ def mock_seed() -> tuple[dict, list[dict]]:
             weights={"MILE_UPSC_OPTIONAL_ESSAY": 1.0},
             milestones=["MILE_UPSC_OPTIONAL_ESSAY"],
             courses=["HS301"],
+            outside_catalogue=[
+                "general studies papers",
+                "depth in an optional subject beyond one elective",
+                "current affairs",
+                "interview preparation",
+            ],
         ),
     ]
     milestones = [

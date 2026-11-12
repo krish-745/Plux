@@ -13,9 +13,9 @@ from dataclasses import dataclass, field
 from ortools.sat.python import cp_model
 
 from experiments.prototype_1.graph import Goal, KnowledgeGraph
+from experiments.prototype_1.rules import DEFAULT_RULES
 from experiments.prototype_1.schemas import SkillKTState, StudentProfile
 
-DEFAULT_RULES = {"max_credits_per_sem": 8}  # extra credits a student can take beyond their programme
 SCALE = 100
 
 
@@ -59,20 +59,20 @@ def candidates(
     profile: StudentProfile, goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], requests: list[Request]
 ) -> tuple[list[str], dict[str, str]]:
     unmet = set(unmet_targets(goal, states, profile))
-    wanted: set[str] = set()
-    todo = [r.course for r in requests]
-    while todo:  # a requested course brings its prerequisites into consideration
+    # courses that serve the goal or were asked for, and everything they need first: a prerequisite
+    # that teaches nothing the goal wants still has to be plannable, or the course behind it is lost
+    considered: set[str] = set()
+    todo = [r.course for r in requests] + list(goal.courses)
+    todo += [code for code, c in kg.courses.items() if unmet & set(c.teaches)]
+    while todo:
         c = todo.pop()
-        if c in wanted or c not in kg.courses:
+        if c in considered or c not in kg.courses:
             continue
-        wanted.add(c)
+        considered.add(c)
         todo += kg.courses[c].prereqs
     cands, excluded = [], {}
-    for code in sorted(kg.courses):
+    for code in sorted(considered):
         c = kg.courses[code]
-        useful = bool(unmet & set(c.teaches)) or code in goal.courses or code in wanted
-        if not useful:
-            continue
         if code in profile.completed_courses:
             continue
         if code in profile.locked_out_nodes:

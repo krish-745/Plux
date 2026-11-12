@@ -37,6 +37,7 @@ class SkillKTState(BaseModel):
     assessments_taken: int = 0
     consecutive_misses: int = 0
     module_completed: bool = False
+    last_y_eff: float | None = None  # the latest assessed result, after the attempt and time penalties
     last_timestamp_days: float = 0.0
     predicted_mean: float = 0.5
     lcb_25: float = 0.0
@@ -79,6 +80,38 @@ class PlanDelta(BaseModel):
     kt_changes: dict[str, dict] = {}
     added_courses: list[str] = []
     removed_courses: list[str] = []
+    moved_courses: list[dict] = []  # same course, different semester: {course, from, to}
     inserted_micro_bundles: list[dict] = []
     pruned_micro_bundles: list[str] = []
+    updated_micro_bundles: list[dict] = []  # same block, different size (a check done, fewer left)
     mus_conflicts: list[str] = []
+    # T3: completed-but-unproven topics, and the topics waiting on their checks
+    unverified: list[str] = []  # newly flagged
+    held: list[dict] = []  # newly held: {micro, waiting_on}
+    released: list[str] = []  # were held, now open
+    # T4: offers that are new or changed, with the evidence behind them; and offers withdrawn
+    options: dict[str, dict] = {}
+    options_withdrawn: list[str] = []
+    decisions: dict[str, str] = {}  # the student's choices, new or changed: "GOAL:topic" -> A | A_DONE | B
+    # the coverage boundary, when it is new or has changed
+    coverage: dict | None = None
+    # any other plan field that changed, so no version is ever saved with nothing to show
+    other_changes: list[str] = []
+
+    def shows_a_plan_change(self) -> bool:
+        return bool(
+            self.added_courses
+            or self.removed_courses
+            or self.moved_courses
+            or self.inserted_micro_bundles
+            or self.pruned_micro_bundles
+            or self.updated_micro_bundles
+            or self.unverified
+            or self.held
+            or self.released
+            or self.options
+            or self.options_withdrawn
+            or self.decisions
+            or self.coverage
+            or self.other_changes
+        )
