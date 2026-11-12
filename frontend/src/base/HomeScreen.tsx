@@ -10,6 +10,7 @@ import SkillCard from './SkillCard'
 import Stream from './Stream'
 import SwapText from './SwapText'
 import Tabs from './Tabs'
+import { cx } from './cx'
 import { activeSkills, journey, multiplier, nextUnlock, persona, proven, readiness, toGo, type Skill } from './journey'
 import type { MoodId } from './moods'
 import { reveal } from './reveal'
@@ -20,7 +21,7 @@ import ChangeCards from '@/mvp/ChangeCards'
 import OutsideStep from '@/mvp/OutsideStep'
 import { PHASE_WORD, SEM_END, phaseOn } from '@/mvp/calendar'
 import { useMvp } from '@/mvp/edition'
-import { log } from '@/mvp/log'
+import { log, openChanges } from '@/mvp/log'
 import { RULE_WORD, candidates, exploring, rank, wordsFor } from '@/mvp/next'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
 import { stockFor } from '@/scenes/stock'
@@ -51,6 +52,17 @@ export default function HomeScreen() {
   const alternatives = ranked.filter((r) => r !== chosen).slice(0, 2)
   const later = mvp ? p.later.filter((r) => r.id !== 'moved' && r.id !== 'midsem' && r.id !== 'talks') : p.later
   const options = p.steps.map(({ id, label }) => ({ id, label }))
+  /* On /mvp the first screen is only the next step, like the Board: one thing on stage. Everything else is a subpage
+     one tap away (#today/changes, #today/coming, #today/cards). */
+  const subOf = () => (location.hash.split('/')[1] ?? '') as '' | 'changes' | 'coming' | 'cards'
+  const [sub, setSub] = useState(subOf)
+  useEffect(() => {
+    const sync = () => setSub(subOf())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  const view = mvp ? sub : 'all'
+  const SUB_TITLE = { changes: 'What I changed', coming: 'Coming up', cards: 'Your cards and journeys' } as const
   const [aside, setAside] = useState('')
   const said = aside || now.why
   const deck = [...activeSkills()].sort((a, b) => ORDER[a.proof] - ORDER[b.proof]).slice(0, 5)
@@ -79,12 +91,21 @@ export default function HomeScreen() {
   }, [])
 
   return (
-    <main className="home">
-      <section className="h-side h-later" aria-label="Coming up">
-        {mvp && <ChangeCards />}
-        <h2>Coming up</h2>
-        {mvp && <OutsideStep />}
-        {later.map((r) => (
+    <main className={cx('home', { 'mv-solo': view === '', 'mv-sub': mvp && view !== '' })}>
+      {mvp && view !== '' && (
+        <header className="mv-sub-head">
+          <a className="pill small" href="#today">
+            <Icon name="chev" size={14} className="mv-back" /> Today
+          </a>
+          <h1>{SUB_TITLE[view as keyof typeof SUB_TITLE]}</h1>
+        </header>
+      )}
+      {(view === 'all' || view === 'changes' || view === 'coming') && (
+      <section className="h-side h-later" aria-label={view === 'changes' ? 'What I changed' : 'Coming up'}>
+        {view === 'changes' && <ChangeCards />}
+        {view !== 'changes' && <h2>Coming up</h2>}
+        {view === 'coming' && <OutsideStep />}
+        {view !== 'changes' && later.map((r) => (
           <a key={r.id} className="row-card" href={`#${r.href}`} onPointerEnter={(e) => touch(r.say, r.mood, e)} onPointerLeave={untouch} onFocus={(e) => touch(r.say, r.mood, e)} onBlur={untouch}>
             <span className="row-face">
               <Face mood={r.mood} size={44} />
@@ -96,7 +117,7 @@ export default function HomeScreen() {
             <Icon name="chev" size={18} className="row-go" />
           </a>
         ))}
-        {mvp && (
+        {view === 'coming' && (
           <a className="row-card" href="#fork" data-req="HOME-08" onPointerEnter={(e) => touch('Semester ends soon. We’ll look at both journeys together.', 'asking', e)} onPointerLeave={untouch}>
             <span className="row-face">
               <Face mood="asking" size={44} />
@@ -109,7 +130,9 @@ export default function HomeScreen() {
           </a>
         )}
       </section>
+      )}
 
+      {(view === 'all' || view === '') && (
       <section className="h-centre">
         {calendarSlot ? (
           <CalendarStep phase={phase} />
@@ -172,6 +195,21 @@ export default function HomeScreen() {
         </>
         )}
 
+        {view === '' && (
+          <nav className="mv-strip" aria-label="More on Today">
+            <a href="#today/changes">
+              <b>{openChanges().length}</b> {openChanges().length === 1 ? 'change' : 'changes'} to look at
+            </a>
+            <a href="#today/coming">
+              <b>{later.length + 2}</b> coming up
+            </a>
+            <a href="#today/cards">
+              <b>{proven()}</b> cards proven
+            </a>
+          </nav>
+        )}
+
+        {!mvp && (
         <div className="h-ask">
           <div className="h-bar">
             <button className="h-field" onClick={() => askProfessor()} onPointerEnter={() => feel('listening')}>
@@ -193,8 +231,11 @@ export default function HomeScreen() {
             ))}
           </div>
         </div>
+        )}
       </section>
+      )}
 
+      {(view === 'all' || view === 'cards') && (
       <section className="h-side h-cards" aria-label="Your cards">
         <h2>
           Your cards <small>{proven()} proven</small>
@@ -248,6 +289,7 @@ export default function HomeScreen() {
           </a>
         )}
       </section>
+      )}
     </main>
   )
 }

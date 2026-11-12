@@ -55,14 +55,27 @@ describe('the change log', () => {
 })
 
 describe('/mvp screens', () => {
-  it('Home shows change cards, an outside step and the checkpoint', () => {
-    mvp(<HomeScreen />)
-    expect(screen.getByText('I moved Databases up to Sem 5')).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Approve/ })).toBeTruthy()
-    expect(screen.getByRole('checkbox', { name: /MIT 6.006/ })).toBeTruthy()
-    expect(screen.getByText(/^Checkpoint in \d+ days/)).toBeTruthy()
+  it('Today’s first screen is the step alone; the rest are one tap away', () => {
+    location.hash = 'today'
+    const first = mvp(<HomeScreen />)
+    expect(screen.queryByText('I moved Databases up to Sem 5')).toBeNull()
+    expect(screen.getByRole('link', { name: /3 changes to look at/ })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Something else' }))
     expect(screen.getByText('Keep your Recursion card')).toBeTruthy()
+    first.unmount()
+  })
+  it('Today’s subpages hold the changes, what’s coming and the cards', () => {
+    location.hash = 'today/changes'
+    const a = mvp(<HomeScreen />)
+    expect(screen.getByText('I moved Databases up to Sem 5')).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Approve/ })).toBeTruthy()
+    a.unmount()
+    location.hash = 'today/coming'
+    const b = mvp(<HomeScreen />)
+    expect(screen.getByRole('checkbox', { name: /MIT 6.006/ })).toBeTruthy()
+    expect(screen.getByText(/^Checkpoint in \d+ days/)).toBeTruthy()
+    b.unmount()
+    location.hash = ''
   })
   it('Home on / has none of it', () => {
     render(<HomeScreen />)

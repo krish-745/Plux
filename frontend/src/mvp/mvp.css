@@ -314,3 +314,28 @@
 @media (hover: none) {
   [data-edition='mvp'] .jt-acts { opacity: 1; translate: 0 0; }
 }
+
+/* ── Today, Board-style (backlog 1): the first screen is the step alone; the rest are subpages ── */
+.home.mv-solo { grid-template-columns: minmax(0, 1fr); min-height: 100dvh; padding-bottom: 120px; }
+.home.mv-solo .h-centre { padding-top: clamp(200px, 27vh, 248px); }
+.mv-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 22px; }
+.mv-strip a { display: inline-flex; align-items: baseline; gap: 5px; min-height: 44px; align-items: center; padding: 0 6px; font-size: 14.5px; color: var(--soft); border-radius: 12px; transition: color 150ms ease, background-color 150ms ease; }
+.mv-strip a b { color: var(--text); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .mv-strip a:hover { color: var(--text); background: var(--glass-on); } }
+.mv-strip a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.home.mv-sub { grid-template-columns: minmax(0, 1fr); max-width: 600px; margin: 0 auto; padding: 96px 16px 140px; row-gap: 16px; }
+.home.mv-sub .h-side { margin-top: 0; }
+.home.mv-sub .h-cards .stk-box { align-self: center; }
+.mv-sub-head { display: grid; justify-items: start; gap: 10px; }
+.mv-sub-head h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+.mv-back { transform: rotate(180deg); }
+@media (max-width: 900px) {
+  [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: 176px; }
+  [data-edition='mvp'] .home.mv-solo { padding-bottom: 96px; }
+  /* On a phone the big centred professor would take a third of the screen; it stays the hero at a smaller size. */
+  [data-edition='mvp'] .mascot.centre { top: 28px; left: calc(50vw - 66px); transform: scale(1); }
+  [data-edition='mvp'] .home.mv-solo .h-say h1 { font-size: 30px; }
+  [data-edition='mvp'] .home.mv-solo .h-centre .pill.go { margin-top: 12px; height: 54px; }
+  [data-edition='mvp'] .home.mv-solo .mv-strip { margin-top: 12px; }
+  [data-edition='mvp'] .home.mv-sub { padding-top: 84px; }
+}
