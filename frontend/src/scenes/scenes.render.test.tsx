@@ -54,6 +54,23 @@ describe('a lesson runs on the original Board', () => {
     expect(screen.getByText('Practising')).toBeTruthy()
     expect(skill('bst').proof).toBe('practising')
   }, 20000)
+
+  it('takes a typed answer from the Board’s typing bar, and lists the lessons in its drawer', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    const rows = screen.getAllByRole('link').filter((l) => l.classList.contains('board-row'))
+    expect(rows.map((r) => r.getAttribute('href'))).toContain('#board/sql')
+    expect(rows.find((r) => r.getAttribute('aria-current') === 'page')?.getAttribute('href')).toBe('#board/bst')
+    const field = screen.getByRole('textbox', { name: 'Your message' }) as HTMLInputElement
+    await act(async () => void fireEvent.change(field, { target: { value: 'right of 6' } }))
+    await act(async () => void fireEvent.submit(field.form!))
+    await run(4000)
+    expect(screen.getByText(/First try, no hints/)).toBeTruthy()
+  }, 20000)
 })
 
 describe('evidence', () => {

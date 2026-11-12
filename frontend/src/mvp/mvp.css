@@ -387,3 +387,7 @@
 .mv-sc-evs { display: grid; gap: 1.4cqw; }
 .mv-sc-evs em { font-style: normal; font-weight: 700; opacity: 0.75; }
 .sb-paid { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+/* The Boards drawer's lesson rows are links on /mvp. */
+[data-edition='mvp'] a.board-row { line-height: 36px; text-decoration: none; }
+[data-edition='mvp'] a.board-row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }

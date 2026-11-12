@@ -116,7 +116,7 @@ export function reply(raw: string): Reply {
 
   // PROF-02: what to do next.
   if (has(text, /next|what should i|plan my week|today|now/) && top)
-    return { kind: 'step', text: has(text, /week/) ? 'Your week is on Plan, a day at a time. Here’s today’s part.' : opener(v, 'One thing, for the time you have:', 'Next:', 'Do this next:'), title: wordsFor(top).title, href: stockFor(top.id) ? `#lessons/${top.id}` : '#board', cites: [`${top.t}: ${top.ev}`, RULE_WORD[top.why]] }
+    return { kind: 'step', text: has(text, /week/) ? 'Your week is on Plan, a day at a time. Here’s today’s part.' : opener(v, 'One thing, for the time you have:', 'Next:', 'Do this next:'), title: wordsFor(top).title, href: stockFor(top.id) ? `#board/${top.id}` : '#board', cites: [`${top.t}: ${top.ev}`, RULE_WORD[top.why]] }
 
   // PROF-09: not in the knowledge base, said plainly, with the part we do have.
   return { kind: 'words', text: 'That’s outside what I have on file. I can answer from your cards, your plan and the courses in the catalogue: try “what should I improve?”, “why this order?” or “explain recursion”.', cites: [] }

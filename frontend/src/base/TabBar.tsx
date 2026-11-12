@@ -11,9 +11,9 @@ const TABS = [
 ]
 
 export default function TabBar({ screen, inert }: { screen: string; inert?: boolean }) {
-  /* On /mvp the Board tab opens the generated lessons; the hand-made board is still on the screen switcher. */
+  /* On /mvp, #lessons is an old alias of the Board. */
   const mvp = useMvp()
-  const href = (id: string) => (mvp && id === 'board' ? 'lessons' : id)
+  const href = (id: string) => id
   const on = (id: string) => screen === id || (mvp && id === 'board' && screen === 'lessons')
   const at = Math.max(0, TABS.findIndex((t) => on(t.id)))
   return (

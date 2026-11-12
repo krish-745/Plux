@@ -16,7 +16,7 @@ const SLOTS = [
   { m: 10, t: 'A bus ride' },
   { m: 30, t: 'A free period' }
 ]
-const href = (id: string) => (stockFor(id) ? `#lessons/${id}` : '#board')
+const href = (id: string) => (stockFor(id) ? `#board/${id}` : '#board')
 
 export function TodayView() {
   useTrack(journey, log)

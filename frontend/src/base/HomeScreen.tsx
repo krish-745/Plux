@@ -48,7 +48,7 @@ export default function HomeScreen() {
   const chosen = ranked[other ?? 0] ?? ranked[0]
   const ruled = chosen && { ...wordsFor(chosen), id: `${chosen.id}-${chosen.minutes}`, mood: MOOD_OF[chosen.why] as MoodId, label: base.label }
   const now = mvp && ruled && !calendarSlot ? ruled : base
-  const startHref = mvp && chosen && stockFor(chosen.id) ? `#lessons/${chosen.id}` : '#board'
+  const startHref = mvp && chosen && stockFor(chosen.id) ? `#board/${chosen.id}` : '#board'
   const alternatives = ranked.filter((r) => r !== chosen).slice(0, 2)
   const later = mvp ? p.later.filter((r) => r.id !== 'moved' && r.id !== 'midsem' && r.id !== 'talks') : p.later
   const options = p.steps.map(({ id, label }) => ({ id, label }))

@@ -45,8 +45,9 @@ const SCREENS = [
   { id: 'board', label: 'Board', c: LearnBoard }
 ]
 /* Only on /mvp: the generated lessons, the checkpoint screen and the admin page. */
-const MVP_SCREENS = [...SCREENS, { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }]
-/** The hash names the screen; anything after a slash is for the screen itself (`#lessons/bst`). */
+/* On /mvp the Board takes a card (#board/<card>) and plays its lesson; #lessons/<card> is kept as an alias. */
+const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }]
+/** The hash names the screen; anything after a slash is for the screen itself (`#board/bst`). */
 const read = (list: typeof SCREENS) => {
   const id = location.hash.slice(1).split('/')[0]
   return list.some((s) => s.id === id) ? id! : 'landing'

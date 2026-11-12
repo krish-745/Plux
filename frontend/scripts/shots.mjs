@@ -89,11 +89,14 @@ const SCREENS = [
   { id: 'plan-history', hash: 'map', steps: [clickText('History')] },
   { id: 'cards-small', hash: 'map', steps: [clickText('Journey')] },
   { id: 'card-open', hash: 'today/cards', steps: [clickSel('.stk-box .stk-card, .stk-box > *')] , settle: 1200 },
-  { id: 'lessons', hash: 'lessons' },
-  { id: 'lesson-first-run', hash: 'lessons/bst', firstRun: true, settle: 2500 },
-  { id: 'lesson-start', hash: 'lessons/bst', settle: 7000 },
-  { id: 'lesson-question', hash: 'lessons/bst', wait: ['Tap where 7 goes', 35000] },
-  { id: 'lesson-answered', hash: 'lessons/bst', wait: ['Tap where 7 goes', 35000], steps: [clickText('Right of 6')], settle: 3500 },
+  { id: 'lesson-list', hash: 'board' },
+  // The hand-made Board on / (root: true), for comparison: its new-board screen and its tree lesson at the question.
+  { id: 'board-original', hash: 'board', root: true },
+  { id: 'board-lesson', hash: 'board', root: true, pre: [clickText('Binary search trees'), clickText('Don’t ask before lessons')], wait: ['where does 7 go', 40000], settle: 1500 },
+  { id: 'lesson-first-run', hash: 'board/bst', firstRun: true, settle: 2500 },
+  { id: 'lesson-start', hash: 'board/bst', settle: 7000 },
+  { id: 'lesson-question', hash: 'board/bst', wait: ['Tap where 7 goes', 35000] },
+  { id: 'lesson-answered', hash: 'board/bst', wait: ['Tap where 7 goes', 35000], steps: [clickText('Right of 6')], settle: 3500 },
   { id: 'you-know', hash: 'you' },
   { id: 'you-proof', hash: 'you', steps: [clickText('Your proof')] },
   { id: 'you-noticed', hash: 'you', steps: [clickText('What I’ve noticed')] },
@@ -114,9 +117,13 @@ async function main() {
         await c.once('Page.loadEventFired')
         await js(`localStorage.clear(); sessionStorage.${s.firstRun ? 'removeItem' : 'setItem'}('funda-board-intro'${s.firstRun ? '' : ", '1'"}); true`)
         const loaded = c.once('Page.loadEventFired')
-        await c.send('Page.navigate', { url: `${BASE}/mvp?shot=${s.id}#${s.hash}` })
+        await c.send('Page.navigate', { url: `${BASE}/${s.root ? '' : 'mvp'}?shot=${s.id}#${s.hash}` })
         await loaded
         await sleep(2500)
+        for (const step of s.pre ?? []) {
+          if (!(await js(step))) misses.push(`${s.id}@${size.name}: a control was missing`)
+          await sleep(4000)
+        }
         if (s.wait && !(await js(waitText(s.wait[0], s.wait[1])))) misses.push(`${s.id}@${size.name}: never showed "${s.wait[0]}"`)
         for (const step of s.steps ?? []) {
           if (!(await js(step))) misses.push(`${s.id}@${size.name}: a control was missing`)

@@ -1,5 +1,5 @@
 /**
- * /mvp#lessons and #lessons/<card>: both are the Board. With a card, the Board opens that card's lesson (a scene, played
+ * /mvp#board and #board/<card> (and the older #lessons alias): the Board. With a card, the Board opens that card's lesson (a scene, played
  * through the Board's own loop); without one, it's the Board's new-board screen, which lists the lessons. The routes stay
  * as they were so links and checks keep working.
  */

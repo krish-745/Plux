@@ -827,12 +827,23 @@ function createBoard(mvp = false) {
     S.scene = false
     X.loaded = null
     S.phase = 'idle'
-    if (location.hash.startsWith('#lessons/')) location.hash = 'lessons'
+    if (location.hash.startsWith('#board/') || location.hash.startsWith('#lessons/')) location.hash = 'board'
   }
   /** No hover on a touch screen, so the first tap opens the three ways out. */
   function tapExit(e: MouseEvent) {
     if ((e as PointerEvent).pointerType === 'touch' && !S.leaveOpen) S.leaveOpen = true
     else exitBoard()
+  }
+
+  /** Typed answers in a lesson: the option whose label the student typed (or most of it), else nothing. */
+  function matchOption(text: string) {
+    const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9.%-]+/g, ' ').trim()
+    const t = norm(text)
+    const opts = comp().options(sData() as never, sAsk())
+    const exact = opts.find((o) => norm(o.label) === t || o.id.toLowerCase() === t)
+    if (exact) return exact.id
+    const hits = opts.filter((o) => norm(o.label).includes(t) || (t.length > 2 && t.includes(norm(o.label))))
+    return hits.length === 1 ? hits[0]!.id : null
   }
 
   function submit() {
@@ -849,6 +860,14 @@ function createBoard(mvp = false) {
       return
     }
     if (S.phase === 'idle') return void startLesson(['Reading your question', 'Finding the right starting point', 'Setting up the board'])
+    if (S.scene && S.stage === 'ask') {
+      const pick = matchOption(text)
+      if (pick) return void answerScene(pick)
+      S.interject = 'Tap an answer, or type it the way it reads on the board.'
+      setTimeout(() => (S.interject = ''), 2600)
+      return
+    }
+    if (S.scene && S.stage === 'ladder') return stepScene()
     if (S.stage === 'ask') {
       const t = text.toLowerCase()
       const slot = SLOTS.find((s) => s.match.test(t))
@@ -985,7 +1004,7 @@ function createBoard(mvp = false) {
   }
 }
 
-/** The Board. With `card` (from #lessons/<card>) it opens that card's lesson, a scene played through the same loop. */
+/** The Board. With `card` (from #board/<card>) it opens that card's lesson, a scene played through the same loop. */
 export default function LearnBoard({ card }: { card?: string }) {
   const mvp = useMvp()
   const [b] = useState(() => createBoard(mvp))
@@ -1076,6 +1095,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         >
           <Icon name="plus" size={16} /> New board
         </button>
+        {mvp ? <LessonRows b={b} /> : (<>
         <h4>Courses</h4>
         <div className="course-row">
           <div>
@@ -1101,6 +1121,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         <h4>General</h4>
         <button className="board-row">Why is quicksort fast?</button>
         <p className="muted">Boards you start with your own question show up here.</p>
+        </>)}
       </aside>
 
       <main
@@ -1207,7 +1228,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               <>
                 <div className="cards">
                   {lessonCards().map((l, i) => (
-                    <a key={l.card} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={`#lessons/${l.card}`}>
+                    <a key={l.card} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={`#board/${l.card}`}>
                       <span className={cx('tile', ['blue', 'pis', 'lav', 'mar'][i % 4])}>
                         <Dim name={l.art} size={56} />
                       </span>
@@ -1805,6 +1826,32 @@ function lessonCards() {
     })
 }
 
+/** The Boards drawer on /mvp: every checked lesson, grouped by course, the open one marked. */
+function LessonRows({ b }: { b: Board }) {
+  const S = b.S
+  const now = S.scene && b.X.loaded ? b.X.loaded.scene.card : ''
+  const mine = new Set(journey.personas[journey.personaId].branches.flatMap((x) => x.skills).map((x) => x.id))
+  const groups = [
+    { t: 'In your plan', rows: STOCK.filter((s) => mine.has(s.card)) },
+    { t: 'Other lessons', rows: STOCK.filter((s) => !mine.has(s.card)) }
+  ].filter((g) => g.rows.length)
+  return (
+    <>
+      {groups.map((g) => (
+        <section key={g.t} aria-label={g.t}>
+          <h4>{g.t}</h4>
+          {g.rows.map((s) => (
+            <a key={s.card} className={cx('board-row', { on: s.card === now })} aria-current={s.card === now ? 'page' : undefined} href={`#board/${s.card}`} onClick={() => (S.boardsOpen = false)}>
+              {s.title}
+            </a>
+          ))}
+        </section>
+      ))}
+      <p className="muted">Each one is a checked lesson. Lessons written for you show up here once the Professor is connected.</p>
+    </>
+  )
+}
+
 function ScenePage({ b }: { b: Board }) {
   const S = b.S
   const scene = b.sc()
@@ -1932,7 +1979,7 @@ function SceneEnd({ b }: { b: Board }) {
           ))}
         </ul>
         <div className="row">
-          <a className="pill dark" href="#lessons">
+          <a className="pill dark" href="#board">
             Another lesson
           </a>
           <a className="pill outline" href="#today">

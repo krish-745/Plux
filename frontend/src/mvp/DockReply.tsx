@@ -54,7 +54,7 @@ export default function DockReply({ q, r, onClose }: { q: string; r: Reply; onCl
         </a>
       )}
       {r.kind === 'lesson' && (
-        <a className="mv-reply-step" href={`#lessons/${r.card}`}>
+        <a className="mv-reply-step" href={`#board/${r.card}`}>
           <b>{r.title}</b>
           <span>
             Open the lesson <Icon name="chevron" size={14} className="sb-right" />

@@ -1,58 +1,12 @@
 /*
- * The generated-lesson board (/mvp#lessons). Built on base.css's board (.learn, .stage, .ink, .slot) so a generated
- * lesson looks like the hand-made one. Craft numbers from the ui-craft skill: 44px targets, :focus-visible rings,
- * tabular numbers, ease-out entrances near 95% scale, reduced motion falls back to opacity.
+ * How a scene is drawn on the original Board (/mvp#board/<card>): SceneView's chalk parts, and the ask and walk
+ * blocks under them. Craft numbers from the ui-craft skill: 44px targets, :focus-visible rings, tabular numbers,
+ * ease-out entrances near 95% scale, reduced motion falls back to opacity.
  */
 
-/* ── list ─────────────────────────────────────────────── */
-.sb-list { background: var(--ink); color: var(--text); padding: 72px 24px 120px; }
-.sb-list-head { max-width: 720px; margin: 0 auto 28px; }
-.sb-list-head small, .sb-head small { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); }
-.sb-list-head h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
-.sb-list-head p { margin-top: 8px; max-width: 60ch; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
-.sb-loading { max-width: 720px; margin: 0 auto 20px; color: var(--soft); }
-.sb-loading a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.sb-group { max-width: 720px; margin: 0 auto 28px; }
-.sb-group h2 { font-size: 15px; font-weight: 700; color: var(--soft); margin: 0 8px 8px; }
-.sb-group ul { display: grid; gap: 8px; }
-.sb-item { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 64px; padding: 10px 16px; border-radius: 20px; background: var(--row); border: 0.5px solid var(--row-line); color: var(--text); transition: background-color 150ms ease, transform 150ms ease; }
-@media (hover: hover) { a.sb-item:hover { background: var(--row-up); } }
-a.sb-item:active { transform: scale(0.98); }
-.sb-item.off { grid-template-columns: minmax(0, 1fr); opacity: 0.6; }
-.sb-kind { justify-self: start; padding: 3px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 700; background: rgb(var(--paper-rgb) / 0.08); color: var(--soft); }
-.sb-item-copy { display: grid; min-width: 0; }
-.sb-item-copy b { font-size: 17px; line-height: 1.3; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sb-item-copy small { font-size: 14px; color: var(--soft); }
-.sb-go { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: var(--soft); }
-
-/* ── the board ────────────────────────────────────────── */
-.sb .stage { overflow-y: auto; scrollbar-width: none; }
-.sb-top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 16px; }
-.sb-top .pill.small { height: 44px; padding: 0 16px; }
-.sb-arc { display: flex; justify-content: center; gap: 4px; min-width: 0; overflow: hidden; }
-.sb-arc li { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 4px; border-radius: 40px; font-size: 13px; font-weight: 700; color: var(--faint); white-space: nowrap; transition: color 200ms ease, background-color 200ms ease, padding 200ms var(--ease-settle); }
-.sb-arc li i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-size: 12px; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.2); }
-.sb-arc li.past i { background: rgb(var(--paper-rgb) / 0.14); box-shadow: none; }
-.sb-arc li.on { padding: 0 12px 0 4px; }
-.sb-arc li.on i { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sb-right { transform: rotate(-90deg); }
-.sb-arc li.past { color: var(--soft); }
-.sb-arc li.on { color: var(--text); background: var(--glass-on); }
-.sb-origin { justify-self: end; padding: 6px 12px; border-radius: 40px; font-size: 12.5px; font-weight: 700; color: var(--soft); box-shadow: inset 0 0 0 1px var(--row-line); }
-
-.sb-body { position: relative; max-width: 760px; margin: 0 auto; padding: 8px 20px 48px; display: grid; gap: 14px; }
-.sb-head { text-align: center; }
-.sb-head h1 { font-family: var(--board); font-size: calc(40px * var(--board-scale)); line-height: 1.15; text-wrap: balance; }
-.sb-frame { border-radius: 24px; padding: 8px; transition: box-shadow 200ms ease; }
-.sb-frame.asking { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
 .sb-board { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--board); }
-/* Below ~560px the board would shrink its labels past reading size, so it keeps its width and scrolls in its frame. */
-@media (max-width: 600px) {
-  .sb-frame { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
-  .sb-board { width: 560px; max-width: none; }
-  .sb-body { padding-inline: 12px; }
-}
 .sb-board text { text-anchor: middle; fill: var(--text); font-size: 26px; font-variant-numeric: tabular-nums; }
 
 /* parts enter like chalk: a short rise from 95%, staggered by --d */
@@ -76,73 +30,7 @@ text.sb-text { fill: var(--soft); }
 .sb-landed .ink { stroke: var(--good); }
 .sb-landed text { fill: var(--good); }
 .sb-tap:focus-visible circle { stroke-width: 3; }
-
-.sb-voice { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; min-height: 80px; }
-.sb-line { font-size: 18px; line-height: 1.45; text-wrap: pretty; max-width: 60ch; }
-.sb-controls { display: grid; gap: 12px; justify-items: center; }
-.sb-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
-.sb-row .pill.small, .sb-help .pill.small { height: 44px; padding: 0 16px; }
-.sb-prompt { font-weight: 700; font-size: 17px; text-align: center; text-wrap: balance; }
-.sb-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.sb-opt { min-width: 64px; min-height: 48px; padding: 0 18px; border-radius: 16px; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); background: var(--row); border: 1px solid var(--row-line); transition: background-color 150ms ease, transform 150ms var(--ease-settle); }
-@media (hover: hover) { .sb-opt:hover { background: var(--row-up); } }
-.sb-opt:active { transform: scale(0.96); }
-.sb-help { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
-.sb-link { min-height: 44px; padding: 0 8px; font-size: 14.5px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
-@media (hover: hover) { .sb-link:hover:not(:disabled) { color: var(--text); } }
-.sb-link:disabled { text-decoration: none; cursor: default; }
-.sb-cost { width: 100%; text-align: center; font-size: 13px; color: var(--faint); }
-.sb-walk { display: grid; gap: 6px; width: min(520px, 100%); padding: 0; counter-reset: step; }
-.sb-walk li { counter-increment: step; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; font-family: var(--board); font-size: calc(24px * var(--board-scale)); line-height: 1.3; animation: sb-in 300ms var(--ease-settle) both; }
-.sb-walk li::before { content: counter(step); font-family: var(--ui); font-size: 13px; font-weight: 700; color: var(--faint); padding-top: 6px; font-variant-numeric: tabular-nums; }
-.sb-miss { justify-self: center; max-width: 52ch; padding: 10px 14px; border-radius: 14px; font-size: 15px; line-height: 1.45; background: color-mix(in srgb, var(--accent) 12%, transparent); text-align: center; text-wrap: pretty; }
-
-.sb-say { display: grid; gap: 10px; width: min(560px, 100%); }
-.sb-say label { font-weight: 700; font-size: 16px; }
-.sb-say textarea { width: 100%; resize: vertical; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--row-line); background: var(--row); color: var(--text); font: inherit; font-size: 16px; line-height: 1.5; }
-.sb-check { display: grid; gap: 4px; }
-.sb-check li { display: flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--soft); }
-.sb-check li.met { color: var(--good); }
-
-.sb-done { display: grid; gap: 12px; width: min(480px, 100%); padding: 20px; border-radius: 24px; background: var(--row-up); border: 0.5px solid var(--row-line); animation: sb-in 320ms var(--ease-settle) both; }
-.sb-done h2 { font-size: 22px; line-height: 1.25; text-wrap: balance; }
-.sb-done ul { display: grid; gap: 6px; }
-.sb-done li { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
-.sb-ev { font-size: 13px; padding: 2px 8px; border-radius: 8px; background: rgb(var(--paper-rgb) / 0.08); }
-.sb-ev.strong { color: var(--good); }
-
-.sb button:focus-visible, .sb a:focus-visible, .sb-list a:focus-visible, .sb textarea:focus-visible, .sb-tap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
 @keyframes sb-in { from { opacity: 0; transform: translateY(8px) scale(0.97); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
-@media (prefers-reduced-motion: reduce) {
-  @keyframes sb-in { from { opacity: 0; } to { opacity: 1; } }
-  .sb-opt:active, a.sb-item:active { transform: none; }
-}
-@media (max-width: 720px) {
-  .sb-top { grid-template-columns: auto minmax(0, 1fr); }
-  .sb-origin { display: none; }
-  .sb-item { grid-template-columns: minmax(0, 1fr) auto; }
-  .sb-kind { display: none; }
-  .sb-list-head h1 { font-size: 36px; }
-}
-
-/* ── Board first run (backlog 6): one card that says how a lesson goes, and an honest seam for live lessons ── */
-.sb-first { justify-self: center; display: grid; gap: 14px; width: min(520px, 100%); padding: 24px; border-radius: 24px; background: var(--row-up); border: 0.5px solid var(--row-line); animation: sb-in 320ms var(--ease-settle) both; }
-.sb-first h2 { font-size: 24px; line-height: 1.2; }
-.sb-first ol { display: grid; gap: 10px; counter-reset: s; }
-.sb-first li { counter-increment: s; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; font-size: 15.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
-.sb-first li::before { content: counter(s); font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
-.sb-first li b { color: var(--text); }
-.sb-first .pill { justify-self: start; }
-.sb-seam { font-size: 13.5px; line-height: 1.5; color: var(--faint); text-wrap: pretty; }
-.sb-seam-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.4; color: var(--soft); box-shadow: inset 0 0 0 1px var(--row-line); }
-.sb-seam-chip i { flex: none; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--faint); }
-.sb-start { display: grid; gap: 2px; max-width: 720px; margin: 0 auto 28px; padding: 18px 20px; border-radius: 22px; background: var(--primary); color: var(--primary-ink); transition: transform 150ms var(--ease-settle); }
-.sb-start:active { transform: scale(0.98); }
-.sb-start small { font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.7; }
-.sb-start b { font-size: 22px; line-height: 1.2; }
-.sb-start span { font-size: 14.5px; opacity: 0.8; }
-.sb-start:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* ── Scenes on the original Board (lessons run there now) ── */
 .mv-scene { max-width: 640px; margin: 4px auto 0; transition: opacity 280ms ease; }
@@ -156,3 +44,12 @@ text.sb-text { fill: var(--soft); }
 .mv-rung span { display: block; }
 .scaffold .pill.matte { margin-top: 10px; font-family: var(--ui); }
 .mv-board-seam { max-width: 560px; margin: 14px auto 0; font-size: 13.5px; line-height: 1.5; color: var(--faint); text-align: center; text-wrap: balance; }
+
+/* Below ~560px the board would shrink its labels past reading size, so it keeps its width and scrolls in its frame. */
+@media (max-width: 600px) {
+  .mv-scene { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .mv-scene .sb-board { width: 560px; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes sb-in { from { opacity: 0; } to { opacity: 1; } }
+}

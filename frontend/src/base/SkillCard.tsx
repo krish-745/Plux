@@ -82,7 +82,7 @@ export default function SkillCard({ skill, big, proof, note }: { skill: Skill; b
                 ))}
               </span>
             )}
-            <a href="#lessons" className="pill small dark sc-go">
+            <a href="#board" className="pill small dark sc-go">
               {shown === 'fading' ? 'Review it' : shown === 'new' ? 'Start it' : shown === 'proven' ? 'Keep it fresh' : 'Practise it'}
             </a>
           </span>
