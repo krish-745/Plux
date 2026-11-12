@@ -2,7 +2,7 @@
 id: T002
 type: task
 owner: product-lead
-status: doing
+status: done
 stream: product
 feeds: [all]
 assigned_by: product-lead
@@ -30,3 +30,7 @@ Ideas, best first:
 - Done: idea 1. `docs/product.md` is a 9 KB index with a "Read this when" table; the rest is in `docs/product/` (11 files, section numbers kept). `scripts/product-full.sh` rebuilds the whole PRD, checked byte-for-byte against v0.2. `scripts/context-budget.sh` passes.
 - Done: idea 3 (2026-11-12). 303 must-lines carry IDs under 29 prefixes, approved by the product lead; the index's "Read this when" table lists prefixes and counts per file. Tables have an `ID` column; prose lines start with `**ADP-04**`. Left untagged: reasoning and history, vocabulary, 4.4 gaps, build-order slices, 10.3 Later, rubric table, risks, open decisions, Appendix A (cards become data in idea 4).
 - Next: ideas 2 and 4-7. New must-lines take the next free number in their prefix; never renumber.
+
+## Closed (2026-11-12)
+
+All three "Done when" checks hold: `scripts/context-budget.sh` passes (it now skips local worktrees under `.claude/worktrees/`, which caused the last failures), the index is 10,131 bytes, and every requirement carries an ID. Ideas 2 and 4-7 move to T011.

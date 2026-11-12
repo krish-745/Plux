@@ -24,7 +24,7 @@ Set by D007. One owner per stream; paths in `ops/streams.yaml`; branches `wbs/<s
 | WBS | Stream | Trail | Owner | Feeds | Branches | Target level | Now | Evidence for "now" |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Product and UI | [#4](https://entire.com/et/funda/-/trails/4) | product-lead | all | `wbs/1.1-ui-prototype` | 3 | PRD v0.2 on main | `docs/product.md` |
-| 2 | Truth (evals, KB quality) | [#5](https://entire.com/et/funda/-/trails/5) | tech-pm | 3, 4, 5, 6, 7 | none yet | 2 | Not started | T005 |
+| 2 | Truth (evals, KB quality) | [#5](https://entire.com/et/funda/-/trails/5) | tech-pm | 3, 4, 5, 6, 7 | `wbs/2.1-synthetic-profiles`, `wbs/2.2-harness` | 2 | Harness, events.yaml, 63 students and simulator X00 built; gold sets and CSE report open | T005 |
 | 3 | Sources and catalogue | [#1](https://entire.com/et/funda/-/trails/1) | tech-3 | 2, 4 | `wbs/3.1-kb-ingest`, `wbs/3.2-site-scraper`, `wbs/3.3-source-registry` | 2 | KB V1 phases 0-1 done; three extractors to fold into one | T009, D003-D004 |
 | 4 | Graph and retrieval | [#2](https://entire.com/et/funda/-/trails/2) | tech-1 | 2, 5, 6 | `wbs/4.1-skill-graph` | 2 | CSE (incl. AIDS) graph built; two schemas to merge | T006, D004, D005 |
 | 5 | Algorithms | [#3](https://entire.com/et/funda/-/trails/3) | tech-2 | 4, 6, 7 | `wbs/5.1-research` | 2 | Planner phases 0-3 built (parse, tagging, app skeleton) | T007 |
@@ -53,4 +53,4 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 
 | Question | Owner |
 | --- | --- |
-| Agree D008 (how ideas reach the PRD, who merges) | product-lead, tech-lead |
+| Agree D008 (how ideas reach the PRD, who merges): product-lead said yes 2026-11-12 | tech-lead |
