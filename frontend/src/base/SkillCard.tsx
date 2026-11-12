@@ -4,6 +4,8 @@ import Icon from './Icon'
 import { PROOF_WORD, WEIGHT_WORD, earns, maths, type Proof, type Skill } from './journey'
 import { cx } from './cx'
 import { useMvp } from '@/mvp/edition'
+import { evidence, evidenceFor } from '@/mvp/evidence'
+import { useTrack } from './store'
 
 /** /mvp: one small glyph per proof state, drawn like the icon set (24 grid, 1.75 stroke, round caps), always next to its word. */
 function ProofGlyph({ proof }: { proof: Proof }) {
@@ -37,6 +39,8 @@ function ProofGlyph({ proof }: { proof: Proof }) {
 export default function SkillCard({ skill, big, proof, note }: { skill: Skill; big?: boolean; proof?: Proof; note?: string }) {
   const shown = proof ?? skill.proof
   const mvp = useMvp()
+  useTrack(evidence)
+  const recent = mvp && big ? evidenceFor(skill.id).slice(0, 3) : []
   if (mvp)
     return (
       <div className={cx('sc', 'mv-sc', shown, skill.weight, { big })}>
@@ -52,7 +56,17 @@ export default function SkillCard({ skill, big, proof, note }: { skill: Skill; b
         </span>
         {big && (
           <span className="sc-more">
-            <span className="mv-sc-ev">{skill.ev}</span>
+            {recent.length ? (
+              <span className="mv-sc-evs" aria-label="Evidence, newest first">
+                {recent.map((e, i) => (
+                  <span key={i}>
+                    {e.what} <em>{e.strength}</em>
+                  </span>
+                ))}
+              </span>
+            ) : (
+              <span className="mv-sc-ev">{skill.ev}</span>
+            )}
             <span className="mv-sc-meta">
               <span>{WEIGHT_WORD[skill.weight]}</span>
               <span>

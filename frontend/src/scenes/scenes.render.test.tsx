@@ -10,7 +10,7 @@ const click = (name: RegExp | string) => act(() => fireEvent.click(screen.getByR
 const skill = (id: string) => Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === id)!
 
 describe('a lesson on the Board', () => {
-  it('plays to the student’s turn, marks in code, and proves the card only on the unseen one', () => {
+  it('plays to the student’s turn, marks in code, and holds proof to the bar', () => {
     const scene = STOCK.find((s) => s.card === 'bst')!
     const before = skill('bst').proof
     render(<SceneBoard loaded={{ scene, origin: 'stock', tries: 0, errors: [] }} onExit={() => {}} />)
@@ -30,9 +30,10 @@ describe('a lesson on the Board', () => {
     act(() => fireEvent.change(screen.getByLabelText(/how do you find/i), { target: { value: 'compare at each node, smaller left, until an empty spot' } }))
     click('Check my answer')
     click('Finish the lesson')
-    expect(screen.getByText('Proven. The card moved.')).toBeTruthy()
+    // A wrong first try makes the right answer medium, so one strong pass (the unseen one) isn't the bar yet (CARD-09).
+    expect(screen.getByText('Practising. One more clean pass proves it.')).toBeTruthy()
     expect(before).not.toBe('proven')
-    expect(skill('bst').proof).toBe('proven')
+    expect(skill('bst').proof).toBe('practising')
   })
 })
 
@@ -43,7 +44,9 @@ describe('evidence', () => {
     expect(strengthOf(true, 1, false)).toBe('medium')
     expect(strengthOf(true, 0, true)).toBe('weak')
     expect(verdict([{ what: 'Your turn', strength: 'strong', right: true }])).toBe('practising')
-    expect(verdict([{ what: 'On your own', strength: 'strong', right: true }])).toBe('proven')
+    expect(verdict([{ what: 'On your own', strength: 'strong', right: true }])).toBe('practising')
+    expect(verdict([{ what: 'Your turn', strength: 'strong', right: true }, { what: 'On your own', strength: 'strong', right: true }])).toBe('proven')
+    expect(verdict([{ what: 'Your turn', strength: 'medium', right: true }, { what: 'On your own', strength: 'strong', right: true }])).toBe('practising')
     expect(verdict([{ what: 'Your turn', strength: 'weak', right: false }])).toBe('unchanged')
   })
 })

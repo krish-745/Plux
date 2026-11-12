@@ -7,6 +7,7 @@
 import { proxy } from 'valtio/vanilla'
 import { journey, persona, setProof, type PersonaId } from '@/base/journey'
 import { prefs } from './prefs'
+import { resetEvidence } from './evidence'
 
 export type Tier = 1 | 2 | 3
 /** applied: Funda did it and it can be undone. proposed: waits for Approve or Not this. */
@@ -151,6 +152,7 @@ export function resetAll() {
   prefs.also = ['pm']
   prefs.notSure = false
   prefs.seenLesson = false
+  resetEvidence()
 }
 
 /** The readiness forecast for the goal date (PLAN-05), as a range because it's an estimate. */

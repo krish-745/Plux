@@ -4,7 +4,7 @@
  * into a change card, so the plan visibly adapts.
  */
 import { useState } from 'react'
-import { setProof } from '@/base/journey'
+import { record as recordEvidence } from './evidence'
 import { MIDSEM, type Phase } from './calendar'
 import { add, dayLabel, log, record } from './log'
 
@@ -22,10 +22,11 @@ export default function CalendarStep({ phase }: { phase: Phase }) {
     if (marks.trim() === '' || !Number.isFinite(n) || n < 0 || n > 30) return setError('Enter a number from 0 to 30.')
     setError('')
     record('memories', `${MIDSEM.t} mid-sem: ${n} of 30`, 'You said, after the exam')
+    // A mark is strong evidence about the course, but alone it never proves a card (CARD-08, D018).
+    recordEvidence({ card: MIDSEM.card, what: `${n} of 30 in the ${MIDSEM.t} mid-sem`, strength: n >= 21 ? 'strong' : 'medium', item: 'midsem', right: n >= 15, grade: true }, log.today)
     if (n >= 21) {
-      setProof(MIDSEM.card, 'proven', `${n} of 30 in the ${MIDSEM.t} mid-sem`)
-      add({ tier: 1, title: 'Scheduling counts as proven', why: `${n} of 30 in the mid-sem, and the scheduling questions were half the paper. I moved its review out a month.`, source: 'Your mid-sem marks', state: 'applied' })
-      setSaved('Saved. Scheduling is proven, and I moved its review out a month.')
+      add({ tier: 1, title: 'Scheduling: three questions could prove it', why: `${n} of 30 is a good mark, so Scheduling is Practising. A mark alone doesn’t prove a card; a three-question test-out can, if you want it.`, source: 'Your mid-sem marks', state: 'applied', href: '#you' })
+      setSaved('Saved. Scheduling is Practising. A three-question test-out on You can prove it.')
     } else {
       add({ tier: 2, title: 'Two Scheduling sessions this week', why: `${n} of 30 in the mid-sem. I’ll start from the questions that cost the most marks, not from the beginning.`, source: 'Your mid-sem marks', state: 'proposed', alt: { title: 'One longer session on Saturday', why: 'The same ground in one sitting, if weekdays are full.' } })
       setSaved('Saved. I’ve suggested two short sessions; they’re on the left, waiting for your yes.')

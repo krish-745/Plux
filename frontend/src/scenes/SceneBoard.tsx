@@ -7,8 +7,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Guide, { type GuideHandle } from '@/base/Guide'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
-import { award, setProof } from '@/base/journey'
-import { add, record } from '@/mvp/log'
+import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
+import { add, log, record } from '@/mvp/log'
 import { prefs } from '@/mvp/prefs'
 import { componentOf, reveal } from './components'
 import SceneView from './SceneView'
@@ -28,11 +28,15 @@ export function strengthOf(firstTry: boolean, help: number, shown: boolean): Str
   if (shown) return 'weak'
   return firstTry && help === 0 ? 'strong' : 'medium'
 }
-/** What the lesson did to the card (CARD-11: never Proven on weak evidence). */
+/** The lesson's evidence in the shape the card's record keeps: each step is a different item, and only the unseen
+ *  variant counts as done alone. */
+export const asRecords = (card: string, ev: Evidence[]) =>
+  ev.map((e) => ({ card, what: e.what, strength: e.strength, right: e.right, item: e.what === 'On your own' ? 'variant' : e.what === 'Say it back' ? 'sayback' : 'turn', unseenAlone: e.what === 'On your own' }))
+/** What this lesson alone would do to a card with no other evidence (CARD-09: two strong passes, one unseen and alone). */
 export function verdict(ev: Evidence[]) {
-  const own = ev.find((e) => e.what === 'On your own')
-  if (own?.right && own.strength === 'strong') return 'proven' as const
-  return ev.some((e) => e.right) ? ('practising' as const) : ('unchanged' as const)
+  const recs = asRecords('x', ev)
+  if (meetsBar(recs.map((r) => ({ ...r, day: 0 })))) return 'proven' as const
+  return ev.some((e) => e.right && e.strength !== 'weak') ? ('practising' as const) : ('unchanged' as const)
 }
 
 export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit: () => void }) {
@@ -166,23 +170,21 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
     keep({ what: 'Say it back', strength: 'medium', right: g.met === g.of })
     setLine(g.met === g.of ? 'That’s the idea, in your words.' : 'Close. One part is missing; it’s marked below.')
   }
+  const [result, setResult] = useState<{ proof: string; paid: number } | null>(null)
   function finish() {
     if (done.current) return
     done.current = true
-    const v = verdict(evidence)
-    const own = evidence.find((e) => e.what === 'On your own')
-    if (v === 'proven') {
-      const got = award(scene.card, 'Right on an unseen variant with no help, on the Board')
-      setProof(scene.card, 'proven', 'Right on an unseen variant with no help')
-      add({ tier: 1, title: `${scene.title}: proven on the Board`, why: `You got an unseen one right with no help.${got ? ` +${got} points.` : ''}`, source: 'The Board', state: 'applied' })
-    } else if (v === 'practising') {
-      setProof(scene.card, 'practising', own?.right ? 'Right on the variant, after help' : 'Right with help; the unseen one is still to do')
-    }
+    // Each step goes on the card's record; the record, not this lesson, decides the proof state (CARD-09, CARD-11).
+    let paid = 0
+    for (const r of asRecords(scene.card, evidence)) paid += recordEvidence(r, log.today)
+    const after = evidenceFor(scene.card)
+    const proven = meetsBar(after)
+    if (proven) add({ tier: 1, title: `${scene.title}: proven on the Board`, why: `Two strong passes, one an unseen one done alone.${paid ? ` +${paid} points.` : ''}`, source: 'The Board', state: 'applied' })
+    setResult({ proof: proven ? 'proven' : evidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid })
     setStage('done')
   }
 
   const ev = (s: Strength) => ({ strong: 'Strong', medium: 'Medium', weak: 'Weak' })[s]
-  const result = verdict(evidence)
 
   return (
     <main className="learn sb">
@@ -344,7 +346,8 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
 
             {stage === 'done' && (
               <section className="sb-done" aria-label="What this lesson recorded">
-                <h2>{result === 'proven' ? 'Proven. The card moved.' : result === 'practising' ? 'Practising. One clean one away.' : 'Not yet. Nothing lost.'}</h2>
+                <h2>{result?.proof === 'proven' ? 'Proven. The card moved.' : result?.proof === 'practising' ? 'Practising. One more clean pass proves it.' : 'Not yet. Nothing lost.'}</h2>
+                {!!result?.paid && <p className="sb-paid">+{result.paid} points: full for strong, half for medium, none for shown answers.</p>}
                 <ul>
                   {evidence.map((e) => (
                     <li key={e.what}>
