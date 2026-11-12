@@ -350,3 +350,6 @@
 .mv-loop-n { position: absolute; top: 16px; right: 18px; font-size: 13px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
 .mv-loop-change { width: min(440px, 100%); }
 @media (max-width: 760px) { .mv-loop ol { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Plan explains itself (backlog 3) ── */
+.mv-explain { max-width: 58ch; margin-top: 8px; font-size: 15.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty; animation: mv-up 220ms var(--ease-settle) both; }

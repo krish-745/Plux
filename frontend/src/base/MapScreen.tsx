@@ -51,6 +51,15 @@ const link = (a: string, b: string) => {
   const q = at(b)
   return `M${p.x} ${p.y}C${(p.x + q.x) / 2} ${p.y} ${(p.x + q.x) / 2} ${q.y} ${q.x} ${q.y}`
 }
+/* /mvp: one line per view saying what it is and how it joins the others, so a first visit needs no tour. */
+const EXPLAIN: Record<string, string> = {
+  today: 'The steps that fit today, one for each slot of time. Home shows the one you pick.',
+  week: 'The same steps spread over your week. Only today is fixed; the rest moves as you prove things.',
+  tree: 'Your goal broken into branches of skill cards. A card turns Proven when you show it on the Board, not when you finish a course.',
+  journey: 'Your courses, term by term. Each one feeds the skill cards on your journey; tap Data Structures to see its skills.',
+  skills: 'The skills inside one course and how they build on each other. Pick one to see the evidence behind it.',
+  history: 'Every change to this plan, newest first, with why it happened and a way to undo it.'
+}
 const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening', shaky: 'notYet', new: 'notStarted' }
 
 export default function MapScreen() {
@@ -142,6 +151,11 @@ export default function MapScreen() {
           <h1>
             <SwapText text={zoom === 'today' ? 'Today, by the time you have' : zoom === 'week' ? 'This week' : zoom === 'tree' ? `${p.goal}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
           </h1>
+          {mvp && EXPLAIN[zoom] && (
+            <p key={zoom} className="mv-explain">
+              {EXPLAIN[zoom]}
+            </p>
+          )}
         </div>
         <Tabs label="Plan view" options={views} value={zoom} onChange={setView} />
       </header>

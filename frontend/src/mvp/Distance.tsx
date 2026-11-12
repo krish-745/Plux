@@ -22,7 +22,7 @@ export function TodayView() {
   useTrack(journey, log)
   return (
     <section className="mv-dist" aria-label="Today">
-      <p className="muted mv-dist-lead">Today is {dayLabel(log.today)}. One step for each slot of time you might have; Home shows the one that fits.</p>
+      <p className="muted mv-dist-lead">{dayLabel(log.today)}</p>
       <ol className="mv-today">
         {SLOTS.map((s) => {
           const best = rank(candidates(), s.m, exploring())[0]
@@ -68,7 +68,7 @@ export function WeekView() {
         </aside>
       )}
       <p className="muted mv-dist-lead">
-        {Math.round(total / 6) / 10} of your 6 hours this week, a day at a time. Days past this one are a draft: they change as you prove things.
+        {Math.round(total / 6) / 10} of your 6 hours planned.
       </p>
       <ol className="mv-week">
         {week.map((d, i) => (
