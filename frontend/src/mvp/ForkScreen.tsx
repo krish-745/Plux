@@ -13,6 +13,7 @@ import { useTrack } from '@/base/store'
 import { feel, rest } from '@/base/theme'
 import { add, dayLabel, forecast, log } from './log'
 import { readinessOf } from './readiness'
+import { SEM_END } from './calendar'
 
 function shared() {
   const a = new Set(PERSONAS.sde.branches.flatMap((b) => b.skills.map((s) => s.t)))
@@ -73,7 +74,7 @@ export default function ForkScreen() {
     <main className="scene mv-fork" data-req="FORK">
       <header ref={reveal} className="plan-head t-stagger">
         <div>
-          <p className="h-goal t-stagger-line t-stagger-line--1">Checkpoint · end of Sem 5 · {dayLabel(log.today + 5)}</p>
+          <p className="h-goal t-stagger-line t-stagger-line--1">Checkpoint · end of Sem 5 · {dayLabel(SEM_END)}</p>
           <h1 className="t-stagger-line t-stagger-line--2">Two journeys. Time to choose how they share your week.</h1>
         </div>
       </header>

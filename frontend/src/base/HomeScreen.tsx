@@ -18,7 +18,7 @@ import { askProfessor, feel, rest } from './theme'
 import CalendarStep from '@/mvp/CalendarStep'
 import ChangeCards from '@/mvp/ChangeCards'
 import OutsideStep from '@/mvp/OutsideStep'
-import { PHASE_WORD, phaseOn } from '@/mvp/calendar'
+import { PHASE_WORD, SEM_END, phaseOn } from '@/mvp/calendar'
 import { useMvp } from '@/mvp/edition'
 import { log } from '@/mvp/log'
 import { RULE_WORD, candidates, exploring, rank, wordsFor } from '@/mvp/next'
@@ -42,7 +42,7 @@ export default function HomeScreen() {
   const base = p.steps.find((t) => t.id === picked)!
   /* HOME-08, HOME-09: on /mvp the step is chosen by the rule, unless the calendar takes the top slot. */
   const phase = phaseOn(log.today)
-  const calendarSlot = mvp && (phase === 'registration' || phase === 'results' || phase === 'exam' || (phase === 'marks' && p.id === 'sde'))
+  const calendarSlot = mvp && (phase === 'registration' || phase === 'results' || phase === 'exam' || phase === 'end' || (phase === 'marks' && p.id === 'sde'))
   const ranked = mvp ? rank(candidates(), MINUTES[picked] ?? 10, exploring()) : []
   const chosen = ranked[other ?? 0] ?? ranked[0]
   const ruled = chosen && { ...wordsFor(chosen), id: `${chosen.id}-${chosen.minutes}`, mood: MOOD_OF[chosen.why] as MoodId, label: base.label }
@@ -102,7 +102,7 @@ export default function HomeScreen() {
               <Face mood="asking" size={44} />
             </span>
             <span className="row-copy">
-              <b>Checkpoint in 5 days</b>
+              <b>{SEM_END - log.today > 0 ? `Checkpoint in ${SEM_END - log.today} days` : 'Checkpoint today'}</b>
               <small>End of Sem 5: choose how your journeys share the week</small>
             </span>
             <Icon name="chev" size={18} className="row-go" />

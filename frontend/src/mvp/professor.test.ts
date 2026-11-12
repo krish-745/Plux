@@ -45,6 +45,12 @@ describe('the dock (PROF-02..10)', () => {
     expect(log.changes.length).toBe(before + 1)
     expect(log.changes.at(-1)!.state).toBe('proposed')
   })
+  it('a question about a change answers it and changes nothing', () => {
+    const before = log.changes.length
+    const r = reply('Why did you move Databases up?')
+    expect(r.kind).not.toBe('change')
+    expect(log.changes.length).toBe(before)
+  })
   it('what isn’t possible names the rule and the nearest option', () => {
     const r = reply('can I take 30 credits this sem')
     expect(r.kind).toBe('decline')

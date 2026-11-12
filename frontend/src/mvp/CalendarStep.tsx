@@ -55,6 +55,17 @@ export default function CalendarStep({ phase }: { phase: Phase }) {
         <p className="h-words">No step from me. Your streak is paused for exam days, so nothing is lost. Good luck.</p>
       </div>
     )
+  if (phase === 'end')
+    return (
+      <div className="mv-cal" data-req="CAL-06">
+        <small>{dayLabel(log.today)} · semester end</small>
+        <h1>Time to look at both journeys</h1>
+        <p className="h-words">Sem 5 is done. I’ve laid your journeys side by side with what the evidence says. You choose how they share next semester.</p>
+        <a className="pill accent go" href="#fork">
+          Open the checkpoint
+        </a>
+      </div>
+    )
   if (phase === 'registration')
     return (
       <div className="mv-cal" data-req="CAL-01">

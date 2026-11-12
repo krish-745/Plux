@@ -6,6 +6,7 @@
  */
 import { proxy } from 'valtio/vanilla'
 import { journey, persona, setProof, type PersonaId } from '@/base/journey'
+import { prefs } from './prefs'
 
 export type Tier = 1 | 2 | 3
 /** applied: Funda did it and it can be undone. proposed: waits for Approve or Not this. */
@@ -25,6 +26,8 @@ export interface Change {
   alt?: { title: string; why: string }
   reason?: string
   href?: string
+  /** The last day this still makes sense; after it, it leaves Home (a sprint for an exam that's over). */
+  until?: number
 }
 export interface Note { id: string; persona: PersonaId; day: number; what: string; detail: string }
 
@@ -48,7 +51,7 @@ export function ago(day: number, today: number) {
 const seed = (): Change[] => [
   { id: 'db-move', persona: 'sde', tier: 2, title: 'I moved Databases up to Sem 5', why: 'You said backend at a product company, and backend rounds test SQL early.', source: 'Your goal, set on 3 Nov', day: 0, state: 'applied', href: '#map' },
   { id: 'rec-review', persona: 'sde', tier: 1, title: 'Recursion review moved to tonight', why: '2 of 4 right since August. Without a review it fades before Friday.', source: 'From 4 checks', day: 0, state: 'applied' },
-  { id: 'os-sprint', persona: 'sde', tier: 3, title: 'Start an OS sprint on Monday', why: 'The mid-sem is in 19 days and Scheduling is at 3 of 5. Twenty minutes a day covers it.', source: 'Institute calendar', day: 0, state: 'proposed', alt: { title: 'A lighter OS sprint from Wednesday', why: 'Ten minutes a day. Ready by the exam, with less margin: about 70% instead of 80%.' } },
+  { id: 'os-sprint', persona: 'sde', tier: 3, title: 'Start an OS sprint on Monday', why: 'The mid-sem is in 19 days and Scheduling is at 3 of 5. Twenty minutes a day covers it.', source: 'Institute calendar', day: 0, state: 'proposed', until: 18, alt: { title: 'A lighter OS sprint from Wednesday', why: 'Ten minutes a day. Ready by the exam, with less margin: about 70% instead of 80%.' } },
   { id: 'add-int', persona: 'sde', tier: 3, title: 'Added the Interviews branch', why: 'Placements open in Sem 7, and timed sets need a term of practice.', source: 'You approved it', day: -9, state: 'approved', seen: true },
   { id: 'first-plan', persona: 'sde', tier: 3, title: 'Your first plan', why: 'Four branches towards SDE-ready, from your goal and two short checks.', source: 'Onboarding', day: -14, state: 'approved', seen: true },
 
@@ -74,7 +77,7 @@ export const find = (id: string) => log.changes.find((c) => c.id === id)
 
 /** HOME-02: up to three, newest first, that still want the student's attention. */
 export const openChanges = () =>
-  newest(log.changes.filter((c) => mine(c) && !c.seen && (c.state === 'applied' || c.state === 'proposed')))
+  newest(log.changes.filter((c) => mine(c) && !c.seen && (c.until === undefined || log.today <= c.until) && (c.state === 'applied' || c.state === 'proposed')))
     .slice(0, 3)
 /** PLAN-06: everything, newest first. */
 export const history = () => newest(log.changes.filter(mine))
@@ -112,7 +115,7 @@ export function decline(id: string, reason: string) {
   Object.assign(c, { state: 'declined', seen: true, reason })
   log.corrections.push({ id: uid('p'), persona: c.persona, day: log.today, what: `Preference: ${reason.toLowerCase()}`, detail: `You said this about “${c.title}”` })
   if (!c.alt) return null
-  return add({ tier: c.tier, title: c.alt.title, why: c.alt.why, source: `After you said “${reason}”`, state: 'proposed' })
+  return add({ tier: c.tier, title: c.alt.title, why: c.alt.why, source: `After you said “${reason}”`, state: 'proposed', until: c.until })
 }
 export const isOn = (id: string) => {
   const c = find(id)
@@ -144,6 +147,9 @@ export function resetAll() {
   log.objections = []
   log.corrections = []
   log.memories = []
+  prefs.voice = 'Warm'
+  prefs.also = ['pm']
+  prefs.notSure = false
 }
 
 /** The readiness forecast for the goal date (PLAN-05), as a range because it's an estimate. */

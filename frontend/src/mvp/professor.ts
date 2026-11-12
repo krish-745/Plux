@@ -58,7 +58,9 @@ export function reply(raw: string): Reply {
     return { kind: 'decline', text: `I can’t plan around skipping it: ${RULES.examAttendance.t.toLowerCase()} (${RULES.examAttendance.id}). What I can do is a lighter sprint: ten minutes a day, ready by the exam with less margin.`, cites: [`${RULES.examAttendance.id}, ${RULES.examAttendance.source}`] }
 
   // Plan changes from conversation (MVP-12): proposed, never applied without a yes (PRN-03).
-  const move = text.match(/\b(move|drop|postpone|push back|swap out|skip)\b\s+(.+?)(?:\s+(?:to|until|till)\s+(.+))?[.?!]*$/)
+  // A question about a change ("why did you move…") is not an instruction to make one.
+  const asking = has(text, /^(why|did|have|has|how|what|when|where|who)\b/)
+  const move = asking ? null : text.match(/\b(move|drop|postpone|push back|swap out|skip)\b\s+(.+?)(?:\s+(?:to|until|till)\s+(.+))?[.?!]*$/)
   if (move) {
     const what = cardIn(move[2]!) ?? (move[2]!.includes('database') ? { t: 'Databases' } : move[2]!.includes('network') ? { t: 'Networks' } : null)
     if (what) {

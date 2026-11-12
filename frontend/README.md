@@ -35,13 +35,13 @@ The prototype is one page. The bar at the bottom left switches screens, and so d
 | You | `/#you` | Everything the professor knows about you, which you can edit or delete |
 | Board | `/#board` | A short lesson taught out loud: it asks, waits, walks you through a wrong answer, then asks you to say the rule back |
 
-`/mvp` is the same app with what the MVP adds, still on sample data:
+`/mvp` is the same app with everything the MVP adds, still on sample data.
 
-- **Home** picks the one next step by a fixed rule and says which rule picked it. Its top slot follows the institute calendar, so it shows the exam sprint, nothing on exam days, and a form for marks after the exam.
-- **Plan** reads at four distances: today, this week, this semester and the degree. It has a tab for each journey you're exploring, and a history of every change with its reason.
-- **Lessons** are scenes built from eight board components: a tree, funnel, call stack, table, equation, contrast check, schedule and matrix. Each component works out its own answers, so a lesson can be dull but can't mark a right answer wrong. There are lessons for 10 of the 12 deep cards.
-- **The dock** answers in place with cards, a plan change, a step or a lesson, and names its sources. Its replies are samples worked out from your plan, because the live Professor isn't connected yet.
-- **You** shows where each belief came from and lets you contest a card. The **Fork** compares journeys at a checkpoint. **Admin** has a time machine, a preview of what an edit affects, and a reset.
+Home picks the one next step by a fixed rule and tells you which rule picked it. Around exams it follows the institute calendar: a sprint ten days out, nothing on exam day, then a form for your marks. Plan reads at four distances, from today out to the whole degree, with a tab for each journey you're exploring and a list of every change with its reason.
+
+Lessons on the Board are built from eight components, among them a search tree, a funnel, a call stack and a contrast check. Each one works out its own answers, so a lesson can be dull but it can't mark a right answer wrong. Ten of the twelve deep cards have one.
+
+Ask the professor something and the answer appears in place, as cards, a plan change, a step or a lesson, with its sources. For now those answers are samples worked out from your plan, since the live Professor isn't connected yet. You shows where each belief came from and lets you contest a card, the Fork compares your journeys at a checkpoint, and Admin can move time forward, preview what an edit affects and reset everything.
 
 `/lab` shows the avatar on its own, in every state and expression.
 

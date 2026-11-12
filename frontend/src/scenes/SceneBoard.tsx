@@ -51,6 +51,13 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
   const [graded, setGraded] = useState<ReturnType<typeof gradeSayBack> | null>(null)
   const [flagged, setFlagged] = useState(false)
   const done = useRef(false)
+  const controls = useRef<HTMLDivElement>(null)
+  /* When the control that had focus goes away (an answered choice, a finished step), hand focus to what comes next
+     instead of dropping it back to the top of the page. */
+  useEffect(() => {
+    if (stage === 'play' || document.activeElement !== document.body) return
+    controls.current?.querySelector<HTMLElement>('textarea, button:not(:disabled), a')?.focus({ preventScroll: true })
+  }, [stage])
 
   const variant = stage === 'variant' || stage === 'variant-done' || stage === 'sayback' || stage === 'done'
   const data = variant ? scene.variant.data : scene.data
@@ -218,7 +225,7 @@ export default function SceneBoard({ loaded, onExit }: { loaded: Loaded; onExit:
             <p className="sb-line" role="status" aria-live="polite">{line}</p>
           </div>
 
-          <div className="sb-controls">
+          <div className="sb-controls" ref={controls}>
             {stage === 'play' && (
               <div className="sb-row">
                 <button className="pill small" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>

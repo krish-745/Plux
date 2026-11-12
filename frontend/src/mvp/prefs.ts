@@ -17,4 +17,5 @@ export const JOURNEYS = [
 ] as const
 export type JourneyId = (typeof JOURNEYS)[number]['id']
 
-export const prefs = proxy({ voice: 'Warm' as Voice, also: [] as JourneyId[], notSure: false })
+/** Riya, the sample student, leads with software and is also exploring the founder journey (the Fork's two). */
+export const prefs = proxy({ voice: 'Warm' as Voice, also: ['pm'] as JourneyId[], notSure: false })

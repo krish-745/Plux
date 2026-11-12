@@ -7,6 +7,7 @@
 import { PERSONAS, activeBranches, journey, type Proof, type Skill } from '@/base/journey'
 import { MIDSEM, daysToExam, phaseOn } from './calendar'
 import { isOn, log } from './log'
+import { prefs } from './prefs'
 
 export type Why = 'sprint' | 'review' | 'unblocks' | 'shared' | 'next'
 export interface Candidate { id: string; t: string; proof: Proof; ev: string; sprintIn?: number; unblocks: number; shared: boolean }
@@ -65,8 +66,9 @@ export function candidates(): Candidate[] {
   })
 }
 
-/** Exploring means more than one journey is still open, which is the case until the Fork is settled. */
-export const exploring = () => !log.changes.some((c) => c.source === 'Your choice at the Sem 5 checkpoint' && !c.title.endsWith('both journeys') && (c.state === 'applied' || c.state === 'approved'))
+/** Exploring means a second planned journey is open (from onboarding) and the Fork hasn't settled it. */
+export const exploring = () =>
+  prefs.also.some((j) => (j === 'sde' || j === 'pm') && j !== journey.personaId) && !log.changes.some((c) => c.source === 'Your choice at the Sem 5 checkpoint' && !c.title.endsWith('both journeys') && (c.state === 'applied' || c.state === 'approved'))
 
 /** The step as Home shows it. */
 export function wordsFor(p: Pick) {

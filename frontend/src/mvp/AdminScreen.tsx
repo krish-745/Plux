@@ -3,6 +3,7 @@
  * injects events so adaptation can be shown without months of use, what students flagged, and a reset to the seed.
  * Every event lands in the same change log the student sees on Home and in Plan's history.
  */
+import { SEM_END } from './calendar'
 import { useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -141,7 +142,7 @@ export default function AdminScreen() {
           <button
             className="pill small"
             onClick={() => {
-              log.today = Math.max(log.today, 5)
+              log.today = Math.max(log.today, SEM_END)
               add({ tier: 3, title: 'Checkpoint: end of Sem 5', why: 'Time to look at both journeys side by side and choose how they share your week.', source: 'Institute calendar', state: 'proposed', href: '#fork' })
               setFired('Jumped to the end of Sem 5. The checkpoint is on Home.')
             }}

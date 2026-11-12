@@ -60,7 +60,7 @@ describe('/mvp screens', () => {
     expect(screen.getByText('I moved Databases up to Sem 5')).toBeTruthy()
     expect(screen.getByRole('button', { name: /Approve/ })).toBeTruthy()
     expect(screen.getByRole('checkbox', { name: /MIT 6.006/ })).toBeTruthy()
-    expect(screen.getByText('Checkpoint in 5 days')).toBeTruthy()
+    expect(screen.getByText(/^Checkpoint in \d+ days/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Something else' }))
     expect(screen.getByText('Keep your Recursion card')).toBeTruthy()
   })
