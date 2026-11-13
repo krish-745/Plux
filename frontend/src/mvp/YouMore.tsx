@@ -42,7 +42,8 @@ export function Observations() {
   const list = OBS[journey.personaId].filter((o) => !gone.includes(o.id))
   return (
     <section data-req="YOU-03">
-      <h3>What I’ve noticed</h3>
+      {/* Y3: the tab already says this; the heading stays for screen readers only. */}
+      <h3 className="mv-sr">What I’ve noticed</h3>
       {list.length === 0 ? (
         <p className="muted">Nothing noticed right now. I’ll only mention a pattern once I’ve seen it a few times.</p>
       ) : (
@@ -136,12 +137,13 @@ export function Contest({ skill }: { skill: Skill }) {
         </form>
       ) : (
         <span className={cx('mv-contest-acts')}>
+          {/* Y4: real buttons, not underlined text. */}
           {qs && skill.proof !== 'proven' && (
-            <button className="mv-link" onClick={() => setTesting(true)}>
+            <button className="pill small mv-c-know" onClick={() => setTesting(true)}>
               I know this
             </button>
           )}
-          <button className="mv-link" onClick={() => setObjecting(true)}>
+          <button className="pill small ghosted mv-c-wrong" onClick={() => setObjecting(true)}>
             This is wrong
           </button>
         </span>

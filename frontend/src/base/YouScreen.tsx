@@ -59,10 +59,21 @@ export default function YouScreen() {
     guide.current?.settle(null)
     guide.current?.feel('saved')
   }
+  /* Y2 on /mvp: Remove leaves an Undo in the row's place until the next remove. */
+  const [removed, setRemoved] = useState<{ n: Know; at: number } | null>(null)
   function forget(i: number) {
+    if (mvp) setRemoved({ n: knows[i]!, at: i })
     setKnows((list) => list.filter((_, j) => j !== i))
     guide.current?.feel('forgot')
   }
+  function unforget() {
+    if (!removed) return
+    setKnows((list) => [...list.slice(0, removed.at), removed.n, ...list.slice(removed.at)])
+    setRemoved(null)
+    guide.current?.feel('saved')
+  }
+  type Row = Know | { undo: Know }
+  const rows: Row[] = removed && mvp ? [...knows.slice(0, removed.at), { undo: removed.n }, ...knows.slice(removed.at)] : knows
   function colour(id: string) {
     setAccent(id)
     guide.current?.react('cheer')
@@ -113,8 +124,22 @@ export default function YouScreen() {
           </div>
         )}
         {show('know') && (
-        <TransitionGroup tag="ul" name="forget" className="knows">
-          {knows.map((n, i) => (
+        <TransitionGroup tag="ul" name="forget" className={cx('knows', { 'mv-beliefs': mvp })}>
+          {rows.map((r) => {
+            if ('undo' in r)
+              return (
+                <li key={`undo-${r.undo.k}`} className="mv-b-undo" role="status">
+                  <span>
+                    Removed <b>{r.undo.k}</b>. It no longer shapes your plan.
+                  </span>
+                  <button className="pill small ghosted" onClick={unforget}>
+                    <Icon name="undo" size={13} /> Undo
+                  </button>
+                </li>
+              )
+            const n = r
+            const i = knows.indexOf(n)
+            return (
             <li key={n.k} className={n.c}>
               <span className="know-i">
                 <Icon name={n.i} size={18} />
@@ -133,24 +158,32 @@ export default function YouScreen() {
                 </form>
               ) : (
                 <>
-                  <b>{n.v}</b>
-                  {mvp && SOURCES[n.k] && (
-                    <small className="mv-src-line" data-req="YOU-01">
-                      {SOURCES[n.k]!.src} · <i data-str={SOURCES[n.k]!.str}>{SOURCES[n.k]!.str}</i>
-                    </small>
+                  {mvp ? (
+                    /* Y1: the belief and where it came from on one line. */
+                    <p className="mv-b-v">
+                      <b>{n.v}</b>
+                      {SOURCES[n.k] && (
+                        <small className="mv-src-line" data-req="YOU-01">
+                          {SOURCES[n.k]!.src} · <i data-str={SOURCES[n.k]!.str}>{SOURCES[n.k]!.str}</i>
+                        </small>
+                      )}
+                    </p>
+                  ) : (
+                    <b>{n.v}</b>
                   )}
                   <span className="know-acts">
-                    <button className="pill small ghosted" onClick={() => edit(n.k, n.v)}>
+                    <button className={cx('pill small ghosted', { 'mv-b-edit': mvp })} aria-label={mvp ? `Edit ${n.k}` : undefined} onClick={() => edit(n.k, n.v)}>
                       <Icon name="pen" size={13} /> Edit
                     </button>
-                    <button className="pill small ghosted" onPointerEnter={() => guide.current?.feel('forgetting')} onClick={() => forget(i)}>
-                      Forget
+                    <button className={cx('pill small ghosted', { 'mv-b-remove': mvp })} aria-label={mvp ? `Remove ${n.k}` : undefined} onPointerEnter={() => guide.current?.feel('forgetting')} onClick={() => forget(i)}>
+                      {mvp ? 'Remove' : 'Forget'}
                     </button>
                   </span>
                 </>
               )}
             </li>
-          ))}
+            )
+          })}
         </TransitionGroup>
         )}
 
@@ -158,9 +191,9 @@ export default function YouScreen() {
 
         {show('proof') && (
         <>
-        <h3>Proof so far</h3>
+        <h3 className={cx({ 'mv-sr': mvp })}>Proof so far</h3>
         {mvp && <Heatmap />}
-        <div className="proof">
+        <div className={cx('proof', { 'mv-proof': mvp })}>
           {proof.map((p, i) => (
             <div key={p.t} className="proof-item">
               <b>{p.t}</b>

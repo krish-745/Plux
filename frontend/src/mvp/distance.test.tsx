@@ -75,6 +75,9 @@ describe('voice (YOU-05)', () => {
     expect(screen.getByRole('radio', { name: /Crisp/ }).getAttribute('aria-checked')).toBe('true')
     expect(screen.getByRole('radio', { name: /Warm/ }).getAttribute('aria-checked')).toBe('false')
     expect(screen.getByText(/Wrong turn at 3/)).toBeTruthy()
+    // Y5: a sample for both cases.
+    expect(screen.getByText('When you get it right')).toBeTruthy()
+    expect(screen.getByText(/Right\. Next one\./)).toBeTruthy()
     prefs.voice = 'Warm'
   })
 })

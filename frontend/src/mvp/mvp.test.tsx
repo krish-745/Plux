@@ -121,6 +121,15 @@ describe('/mvp screens', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'I know this' })[0]!)
     expect(screen.getByRole('dialog')).toBeTruthy()
   })
+  it('a belief can be removed and brought back with Undo (review Y2)', () => {
+    mvp(<YouScreen />)
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Best time' }))
+    // The row is leaving (its exit transition keeps it in the DOM a moment); its place now offers Undo.
+    expect(screen.getByRole('status').textContent).toMatch(/Removed Best time/)
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(screen.getAllByRole('button', { name: 'Edit Best time' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByText('After class, around 20 minutes').length).toBeGreaterThan(0)
+  })
   it('the Board still renders', () => {
     mvp(<LearnBoard />)
     expect(screen.queryByText('I talk to you') ?? screen.queryByText('What are we working out?')).toBeTruthy()
