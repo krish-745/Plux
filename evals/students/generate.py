@@ -646,7 +646,7 @@ def named_specs():
             # Deliberate overclaim (tech-pm, 2026-11-13): real mastery 0.15 on Customers and Business cards, yet he
             # claims intermediate on all five he names, so the app must test those claims, not trust them.
             "claim_bias_pin": 0.25, "claim_level_pin": {c: "intermediate" for c in NAMED_OVERCLAIM["N02"]},
-            # students.md 6.2: committed founder who keeps CGPA above 8; founder, not designer, is where he learns fastest
+            # students.md 6.2: committed founder who keeps CGPA above 8; the answer key names founder his best journey (labels only, the sim ignores aptitude)
             "cgpa_floor": 8.0, "aptitude_pin": {"founder": 0.75, "designer": 0.4},
             "dims": {"evidence": "all_self_declared", "budget": "small_paid", "consistency": "steady",
                      "disruptor": "leadership_meetings", "certainty": "clear", "resource_style": "text_first",

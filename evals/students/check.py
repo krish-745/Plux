@@ -240,7 +240,7 @@ def main():
     ok(sum(1 for d in G.CARDS["cards"].values() if {"sde", "ai"} <= set(d["journeys"])) == 7,
        "N01: Software and AI engineer must share seven cards (6.4 Fork)")
     ok(named["N02"]["constraints"].get("cgpa_floor", {}).get("value") == 8.0, "N02: CGPA floor of 8 (6.4 Semester)")
-    ok(h2["best_journey"] == "founder", "N02: founder must be his fastest journey, or a sim raises a Fork 6.4 never asks for")
+    ok(h2["best_journey"] == "founder", "N02: answer key must name founder his best journey, or the harness expects a Fork 6.4 never asks for")
     n03 = named["N03"]
     ok({g["journey"] for g in n03["goal"].get("also_exploring", [])} | {n03["goal"]["journey"]} == {"designer", "sde", "founder"},
        "N03: three journeys on trial (6.4 Session)")
