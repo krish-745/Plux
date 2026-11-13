@@ -39,3 +39,9 @@
 [data-edition='mvp'] .mv-plan .mv-degree-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 1200px; margin: 32px auto 0; }
 [data-edition='mvp'] .mv-degree-wrap .degree { width: 100%; margin: 0; }
 [data-edition='mvp'] .mv-degree-note { position: static; align-self: center; width: min(640px, 100%); margin: 0; }
+
+/* P6, PP5: room under every view, so the last item scrolls clear of the floating tab bar. */
+[data-edition='mvp'] .plan.mv-plan { padding-bottom: 160px; }
+@media (max-width: 900px) {
+  [data-edition='mvp'] .plan.mv-plan { padding-bottom: 180px; }
+}
