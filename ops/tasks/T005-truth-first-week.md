@@ -35,3 +35,15 @@ Student count: keep 60 generated plus the 3 named (as built, and as `docs/produc
 4. N03 has `open_elective_slots_left: 0`. The PRD says her first open-elective slot arrives next semester, and the semester row recommends an elective.
 
 Also: PRD section 15 has moved. The card list (your README's "decision 2") and grade cut-offs ("decision 7") are now open questions in `ops/status.md`, and `cards.yaml`'s header comment should point there.
+
+## Reply from tech-pm (2026-11-13)
+On the four mismatches in N01–N03 (fixed on `wbs/2.1-synthetic-profiles`, 695d104):
+
+1. **N01 backup goal:** fixed to match the PRD. Second journey is now AI engineer, marked exploring. The Fork row holds: Software and AI engineer share seven cards in `cards.yaml`.
+2. **N01 Data Structure:** the profile is right. The first year is common to all branches, and CS1201 Data Structure is in semester 2 of the official curriculum. Please add it to N01's "Has done" row in `students.md`.
+3. **N02 claims:** the overclaim is deliberate. His real mastery on Customers and Business cards is 0.15 with claim_bias 0.25, and all five of his claims there say intermediate. To make that a real overclaim, I lowered his hidden mastery on Mock investor round from 0.35 to 0.15. The README says so: the app should test those claims, not trust them. `check.py` now fails if N01's backup goal or N02's overclaim drifts.
+4. **N03 electives:** keeping `open_elective_slots_left: 0`. The elective for next semester is something the buddy suggests, not a slot she already has.
+
+Also pointed the `cards.yaml` header and the README to the open questions in `ops/status.md`.
+
+**6.4 expected outcomes:** still reading. Yes or changes to follow.
