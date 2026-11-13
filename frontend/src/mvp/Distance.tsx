@@ -9,7 +9,7 @@ import { useTrack } from '@/base/store'
 import { stockFor } from '@/scenes/stock'
 import { MIDSEM, daysToExam, phaseOn } from './calendar'
 import { dayLabel, isOn, log } from './log'
-import { RULE_WORD, candidates, exploring, rank, weekPlan, wordsFor } from './next'
+import { candidates, exploring, rank, slotRows, weekPlan } from './next'
 
 const SLOTS = [
   { m: 5, t: 'Between classes' },
@@ -20,29 +20,28 @@ const href = (id: string) => (stockFor(id) ? `#board/${id}` : '#board')
 
 export function TodayView() {
   useTrack(journey, log)
+  const rows = slotRows(candidates(), SLOTS.map((s) => s.m), exploring())
   return (
     <section className="mv-dist" aria-label="Today">
       <p className="muted mv-dist-lead">{dayLabel(log.today)}</p>
       <ol className="mv-today">
-        {SLOTS.map((s) => {
-          const best = rank(candidates(), s.m, exploring())[0]
-          return (
-            <li key={s.m}>
-              <span className="mv-slot">
-                <b>{s.m} min</b>
-                <small>{s.t}</small>
-              </span>
-              {best ? (
-                <a className="mv-step" href={href(best.id)}>
-                  <b>{wordsFor(best).title}</b>
-                  <small>{RULE_WORD[best.why]}</small>
-                </a>
-              ) : (
-                <span className="mv-step none">Nothing fits five minutes yet. Start a card first.</span>
-              )}
-            </li>
-          )
-        })}
+        {rows.map((r) => (
+          <li key={r.mins.join('-')}>
+            <span className="mv-slot">
+              <b>{r.mins.join(' or ')} min</b>
+              <small>{r.mins.map((m) => SLOTS.find((s) => s.m === m)!.t).join(' or ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}</small>
+            </span>
+            <a className="mv-step" href={href(r.id)}>
+              <b>{r.title}</b>
+              <small>{r.why}</small>
+            </a>
+          </li>
+        ))}
+        {!rows.length && (
+          <li>
+            <span className="mv-step none">Nothing fits today yet. Start a card first.</span>
+          </li>
+        )}
       </ol>
     </section>
   )

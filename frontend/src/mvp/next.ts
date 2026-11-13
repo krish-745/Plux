@@ -120,3 +120,28 @@ export function weekPlan(ranked: Pick[], from: number, hours = 6): Session[] {
   }
   return days
 }
+
+/** One row of Plan > Today: the slots it covers (in minutes), what to do, and why. */
+export interface SlotRow { mins: number[]; id: string; title: string; why: string }
+/**
+ * Plan > Today (review P2): each slot offers something that fits its length. Five minutes is one question, ten the
+ * top step, thirty the top step and then the next new card by name. Slots that still land on the same step share a row.
+ */
+export function slotRows(cands: Candidate[], slots: number[], exploring: boolean): SlotRow[] {
+  const rows: SlotRow[] = []
+  let prev: Pick | undefined
+  for (const m of slots) {
+    const best = rank(cands, m, exploring)[0]
+    if (!best) continue
+    let row: SlotRow = { mins: [m], id: best.id, title: wordsFor(best).title, why: RULE_WORD[best.why] }
+    if (prev && prev.id === best.id && m >= 30) {
+      const fresh = rank(cands, m, exploring).find((p) => p.proof === 'new' && p.id !== best.id)
+      if (fresh) row = { ...row, title: `${wordsFor(prev).title}, then start ${fresh.t}`, why: `${RULE_WORD[best.why]} The rest of the time opens ${fresh.t}.` }
+    }
+    const same = rows.find((r) => r.title === row.title)
+    if (same) same.mins.push(m)
+    else rows.push(row)
+    prev = best
+  }
+  return rows
+}
