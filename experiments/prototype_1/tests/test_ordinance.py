@@ -122,3 +122,35 @@ def test_an_f_is_not_a_completed_course():
     for gp, kept in ((0, False), (4, True), (None, True)):
         p["courses_completed"] = [{"code": "REAL1", "grade_point": gp}]
         assert (code in R.profile_dict(p, kg, {}, aliases)["completed_courses"]) is kept
+
+
+def test_core_course_moved_to_another_term_is_not_counted_twice():
+    """Regression: a core course planned outside its home term was counted as fixed load there as well,
+    so the verifier rejected plans the solver had accepted (11 of 63 real students)."""
+    kg, profile, *_ = _world(core_credits=6, core_hours=9, sem=2)
+    plan = {"semesters": {"2": [], "3": ["CORE1"]}}
+    rules = {**DEFAULT_RULES, "max_total_credits_per_sem": 6.0, "max_contact_hours_per_sem": 9.0}
+    assert not [v for v in verify_plan(plan, profile, kg, {}, rules) if "in total over" in v or "contact hours" in v]
+
+
+def test_unplanned_core_course_still_counts_where_the_programme_puts_it():
+    kg, profile, *_ = _world(core_credits=6, core_hours=9, sem=2)
+    plan = {"semesters": {"2": [], "3": []}}
+    rules = {**DEFAULT_RULES, "max_total_credits_per_sem": 5.0}
+    assert any("semester 2" in v and "in total over" in v for v in verify_plan(plan, profile, kg, {}, rules))
+
+
+def test_core_course_moved_to_another_term_is_not_counted_twice():
+    """Regression: a core course planned outside its home term was counted as fixed load there as well,
+    so the verifier rejected plans the solver had accepted (11 of 63 real students)."""
+    kg, profile, *_ = _world(core_credits=6, core_hours=9, sem=2)
+    plan = {"semesters": {"2": [], "3": ["CORE1"]}}
+    rules = {**DEFAULT_RULES, "max_total_credits_per_sem": 6.0, "max_contact_hours_per_sem": 9.0}
+    assert not [v for v in verify_plan(plan, profile, kg, {}, rules) if "in total over" in v or "contact hours" in v]
+
+
+def test_unplanned_core_course_still_counts_where_the_programme_puts_it():
+    kg, profile, *_ = _world(core_credits=6, core_hours=9, sem=2)
+    plan = {"semesters": {"2": [], "3": []}}
+    rules = {**DEFAULT_RULES, "max_total_credits_per_sem": 5.0}
+    assert any("semester 2" in v and "in total over" in v for v in verify_plan(plan, profile, kg, {}, rules))

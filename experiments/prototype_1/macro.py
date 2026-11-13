@@ -136,11 +136,16 @@ class _Model:
         hrs_cap = rules.get("max_contact_hours_per_sem", DEFAULT_RULES["max_contact_hours_per_sem"])
         for s in sems:
             fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, cands)
+            # a core course the programme puts here stays fixed load here while the plan leaves it out
+            home = [c for c in cands if kg.courses[c].course_type == "Core" and kg.courses[c].semester == s]
+            left = {c: 1 - sum(x[c, t] for t in sems) for c in home}
             if tot_cap is not None:  # ordinance 8.4(b), fixed load counted
                 tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands)
+                tenths += sum(round(kg.courses[c].credits * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_cr * 10) <= round(tot_cap * 10)).OnlyEnforceIf(group(f"TOTAL_CREDIT_CAP_S{s}"))
             if hrs_cap is not None:
                 tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in cands)
+                tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
         electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective"]
         m.Add(sum(x[c, s] for c in electives for s in sems) <= profile.remaining_open_electives).OnlyEnforceIf(

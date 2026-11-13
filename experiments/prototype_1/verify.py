@@ -46,8 +46,9 @@ def verify_plan(
         if cap is not None and credits > cap:
             v.append(f"semester {s}: {credits} credits over the cap of {cap}")
     tot_cap, hrs_cap = rules.get("max_total_credits_per_sem"), rules.get("max_contact_hours_per_sem")
+    planned_anywhere = {c for cs in sems.values() for c in cs}  # a course moved to another term is not fixed load here
     for s, cs in sorted(sems.items()):
-        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, set(cs))
+        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, planned_anywhere)
         known = [kg.courses[c] for c in cs if c in kg.courses]
         load_cr, load_hr = fx_cr + sum(c.credits for c in known), fx_hr + sum(c.weekly_workload_hrs for c in known)
         if tot_cap is not None and load_cr > tot_cap + 1e-9:
