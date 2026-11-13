@@ -16,6 +16,7 @@ import './bencho.css'
 import './base.css'
 import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
+import '@/mvp/holo/pack.css'
 import './theme'
 import { DialRoot } from 'dialkit'
 import { useEffect, useState } from 'react'
@@ -37,6 +38,7 @@ import { edition } from './journey'
 import LessonsScreen from '@/scenes/LessonsScreen'
 import { startPersist } from '@/mvp/persist'
 import OpenCardLayer from '@/mvp/holo/OpenCard'
+import PackLayer from '@/mvp/holo/Pack'
 import DevScreen from '@/mvp/holo/DevScreen'
 import '@/scenes/scenes.css'
 
@@ -95,6 +97,7 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
         <Current key={screen} />
       </Transition>
       {/* /mvp: the open card flies over every screen, so it sits outside the page transition's transformed box */}
+      {mvp && <PackLayer />}
       {mvp && <OpenCardLayer />}
       {dev && (
         <nav className="proto" aria-label="Prototype screens">

@@ -18,31 +18,42 @@
   perspective: 1400px;
   -webkit-tap-highlight-color: transparent;
 }
-.hc-tilt { position: absolute; inset: 0; border-radius: inherit; transform-style: preserve-3d; will-change: transform; }
-/* stacked copies give the card a real edge when it turns */
+.hc-tilt, .hc-turn { position: absolute; inset: 0; border-radius: inherit; transform-style: preserve-3d; }
+.hc-tilt { will-change: transform; }
+/* stacked copies between the two sides give the card a real edge when it tilts or turns */
 .hc-slab { position: absolute; inset: 0; border-radius: inherit; background: var(--hc-edge); pointer-events: none; }
 .hc-slab:nth-child(1) { transform: translateZ(-1.5px); }
 .hc-slab:nth-child(2) { transform: translateZ(-3px); }
 .hc-slab:nth-child(3) { transform: translateZ(-4.5px); box-shadow: 0 26px 40px -16px rgb(10 8 4 / 0.55); }
-.hc-face { position: absolute; inset: 0; overflow: hidden; isolation: isolate; border-radius: inherit; container-type: inline-size; transform: translateZ(0); }
 
-.hc-holo, .hc-glit, .hc-glare, .hc-glaze { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: inherit; pointer-events: none; }
+/* a side. Its content's own fill is lifted onto .hc-fill (HoloCard reads it), so the foil shines on the fill and the
+   text and art stay solid ink on top. Bottom to top: fill, foil, glitter, glare, clear coat, then the content. */
+.hc-face { --lx: var(--px); position: absolute; inset: 0; overflow: hidden; isolation: isolate; border-radius: inherit; container-type: inline-size; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(0); }
+/* the back is turned round and sits behind the slabs; its light runs the other way across it */
+.hc-back { --lx: calc(100 - var(--px)); transform: translateZ(-6px) rotateY(180deg); }
+.hc-fill { position: absolute; inset: 0; z-index: 0; border-radius: inherit; background-color: var(--hc-fill-c, transparent); background-image: var(--hc-fill-i, none); }
+.hc-body { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.hc-face[data-lifted] > .hc-body > :first-child { background: transparent !important; }
+/* text on a card in the light is solid ink: the faded meta lines a small card uses would sit under 4.5:1 here */
+.hc-body :is(.mv-sc-state, .mv-sc-meta, .mv-sc-evs em) { opacity: 1 !important; }
+
+.hc-holo, .hc-glit, .hc-glare, .hc-glaze { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .hc-holo i, .hc-glit i, .hc-glare i, .hc-glaze i, .hc-glaze b { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
 
-/* the foil: a sheet four times the card, slid so the light's spot lines up (background-position p% on a 400% image) */
-/* the demo's foil sat on cards with no small text; Funda's carry evidence, so it is about two thirds as strong */
-.hc-holo { mix-blend-mode: color-dodge; opacity: calc((0.2 + var(--hyp) * 0.42) * var(--foil)); filter: brightness(0.66) contrast(1.5) saturate(1.4); }
-.hc-holo i, .hc-glit i { width: 400%; height: 400%; background: var(--hc-sheen); transform: translate(calc(var(--px) * -0.75%), calc(var(--py) * -0.75%)); }
+/* the foil: a sheet four times the card, slid so the light's spot lines up (background-position p% on a 400% image).
+   It sits under the text now, so it keeps the demo's full strength. */
+.hc-holo { mix-blend-mode: color-dodge; opacity: calc((0.3 + var(--hyp) * 0.6) * var(--foil)); filter: brightness(0.7) contrast(1.5) saturate(1.4); }
+.hc-holo i, .hc-glit i { width: 400%; height: 400%; background: var(--hc-sheen); transform: translate(calc(var(--lx) * -0.75%), calc(var(--py) * -0.75%)); }
 /* glitter catches the same light, held still by a mask that does not move */
 .hc-glit { mix-blend-mode: color-dodge; opacity: calc((0.3 + var(--hyp) * 0.6) * var(--foil)); filter: brightness(1.26) contrast(1.5) saturate(1.4); -webkit-mask: var(--hc-glitter) 0 0 / 140px 140px; mask: var(--hc-glitter) 0 0 / 140px 140px; }
 /* glare where the light hits: a soft spot twice the card, centred on the light */
 .hc-glare { mix-blend-mode: overlay; opacity: calc(0.25 + var(--hyp) * 0.55); }
-.hc-glare i { width: 200%; height: 200%; background: radial-gradient(circle farthest-side at 50% 50%, rgb(255 248 236 / 0.8), rgb(255 248 236 / 0.12) 38%, rgb(0 0 0 / 0.3)); transform: translate(calc(var(--px) * 0.5% - 50%), calc(var(--py) * 0.5% - 50%)); }
-/* a clear coat: a lit rim, a pool of light along the top, a hot spot that follows the light and two windows reflected in it */
-.hc-glaze { z-index: 3; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28), inset 0 2px 1.5px rgb(255 255 255 / 0.8), inset 0 -2px 4px rgb(0 0 0 / 0.18); background: linear-gradient(rgb(255 255 255 / 0.24), #0000 16%); }
-.hc-glaze > i { width: 200%; height: 200%; background: radial-gradient(21% 13% at 50% 50%, #fff, #0000); opacity: calc(0.1 + var(--hyp) * 0.5); transform: translate(calc(var(--px) * 0.5% - 50%), calc(var(--py) * 0.5% - 50%)); }
+.hc-glare i { width: 200%; height: 200%; background: radial-gradient(circle farthest-side at 50% 50%, rgb(255 248 236 / 0.8), rgb(255 248 236 / 0.12) 38%, rgb(0 0 0 / 0.3)); transform: translate(calc(var(--lx) * 0.5% - 50%), calc(var(--py) * 0.5% - 50%)); }
+/* a clear coat (under the text, like everything that catches the light): a lit rim, a pool of light along the top, a hot spot that follows the light and two windows reflected in it */
+.hc-glaze { z-index: 1; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28), inset 0 2px 1.5px rgb(255 255 255 / 0.8), inset 0 -2px 4px rgb(0 0 0 / 0.18); background: linear-gradient(rgb(255 255 255 / 0.24), #0000 16%); }
+.hc-glaze > i { width: 200%; height: 200%; background: radial-gradient(21% 13% at 50% 50%, #fff, #0000); opacity: calc(0.1 + var(--hyp) * 0.5); transform: translate(calc(var(--lx) * 0.5% - 50%), calc(var(--py) * 0.5% - 50%)); }
 .hc-glaze > b { inset: 0; width: 100%; height: 100%; overflow: hidden; -webkit-mask: linear-gradient(#000 30%, #0000 88%); mask: linear-gradient(#000 30%, #0000 88%); }
-.hc-glaze > b i { width: 220%; height: 100%; background: linear-gradient(112deg, #0000 44%, rgb(255 255 255 / 0.4) 44.4%, rgb(255 255 255 / 0.13) 52%, #0000 52.4%, #0000 54%, rgb(255 255 255 / 0.22) 54.3%, rgb(255 255 255 / 0.05) 56.4%, #0000 56.7%); transform: translateX(calc((var(--px) - 100) * 0.5455%)); }
+.hc-glaze > b i { width: 220%; height: 100%; background: linear-gradient(112deg, #0000 44%, rgb(255 255 255 / 0.4) 44.4%, rgb(255 255 255 / 0.13) 52%, #0000 52.4%, #0000 54%, rgb(255 255 255 / 0.22) 54.3%, rgb(255 255 255 / 0.05) 56.4%, #0000 56.7%); transform: translateX(calc((var(--lx) - 100) * 0.5455%)); }
 
 /* how much foil a card has says how far it is proven (FOIL in foil.ts) */
 .hc[data-foil='art'] .hc-holo { display: none; }
@@ -53,18 +64,33 @@
 [data-hc-away] { background: transparent !important; box-shadow: none !important; outline: 1.5px dashed color-mix(in srgb, var(--paper) 28%, transparent); outline-offset: -1.5px; }
 [data-hc-away] > * { visibility: hidden; }
 
-/* ── the open card: a backdrop, and the card flown from where it was to the middle ── */
+/* ── the open card: a backdrop that hides the page, and the card flown from where it was to the middle ── */
 .hc-layer { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
-.hc-backdrop { position: absolute; inset: 0; pointer-events: auto; background: radial-gradient(60% 46% at 50% 46%, rgb(232 154 60 / 0.14), #0000 70%), radial-gradient(120% 90% at 50% 40%, rgb(var(--ground-rgb) / 0.78), rgb(var(--ground-rgb) / 0.94)); opacity: 0; transition: opacity 300ms var(--ease-settle); }
+.hc-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: radial-gradient(60% 46% at 50% 46%, rgb(232 154 60 / 0.16), #0000 70%), radial-gradient(120% 90% at 50% 40%, rgb(var(--ground-rgb) / 0.9), rgb(var(--ground-rgb) / 0.97));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-settle);
+}
 .hc-layer[data-state='open'] .hc-backdrop { opacity: 1; }
 .hc-layer[data-state='closing'] .hc-backdrop { opacity: 0; transition-duration: 200ms; transition-timing-function: ease-out; }
-.hc-fly { position: fixed; left: 50%; top: 46%; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 22px; pointer-events: auto; will-change: transform; touch-action: none; outline: none; }
+/* a card out of a pack: the pack's own backdrop is already there, so this one only catches the click */
+.hc-layer[data-bare] .hc-backdrop { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hc-fly { position: fixed; left: 50%; top: 46%; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 22px; pointer-events: auto; will-change: transform; touch-action: none; outline: none; cursor: pointer; }
 .hc-fly > .hc { position: absolute; inset: 0; }
 .hc-fly .sc { border-radius: inherit; }
-.hc-done { min-height: 44px; position: fixed; left: 50%; bottom: max(24px, 5vh); translate: -50% 0; pointer-events: auto; opacity: 0; transition: opacity 200ms ease-out; }
-.hc-layer[data-state='open'] .hc-done { opacity: 1; transition-delay: 350ms; }
-.hc-layer[data-state='closing'] .hc-done { opacity: 0; transition-delay: 0ms; transition-duration: 120ms; }
-.hc-done:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.hc-fly:focus-visible .hc-face { outline: 2px solid var(--paper); outline-offset: -2px; }
+/* a card with nowhere to go home to fades as it goes */
+.hc-layer[data-fade][data-state='closing'] .hc-fly { opacity: 0; transition: opacity 220ms ease-out; }
+.hc-acts { position: fixed; left: 50%; bottom: max(24px, 5vh); translate: -50% 0; display: flex; gap: 10px; pointer-events: auto; opacity: 0; transition: opacity 200ms ease-out; }
+.hc-acts .pill { min-height: 44px; white-space: nowrap; }
+.hc-layer[data-state='open'] .hc-acts { opacity: 1; transition-delay: 350ms; }
+.hc-layer[data-state='closing'] .hc-acts { opacity: 0; transition-delay: 0ms; transition-duration: 120ms; }
+.hc-acts .pill:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 
 /* reduced motion: no flight; the card and its backdrop cross-fade in place */
 .hc-layer[data-still] .hc-fly { opacity: 0; transition: opacity 250ms ease; }
@@ -82,6 +108,7 @@
 .hc-dev { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 32px 16px; background: var(--ground); color: var(--paper); font-family: var(--ui); text-align: center; }
 .hc-dev h1 { margin: 0; font-size: 22px; font-weight: 700; text-wrap: balance; }
 .hc-dev p { max-width: 46ch; margin: 0; color: var(--soft); font-size: 15px; line-height: 22px; text-wrap: pretty; }
-.hc-dev-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.hc-dev-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
 .hc-dev-row .sc-slot { width: 124px; }
+body:has(:is(.hc-layer, .pk-layer)) .hc-dev-free { visibility: hidden; }
 .hc-dev-free { width: min(240px, 60vw); aspect-ratio: 3 / 4; border-radius: 18px; }

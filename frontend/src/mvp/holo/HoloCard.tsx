@@ -1,12 +1,15 @@
 /**
- * A card you can turn in the light. It wraps any card face: the face tilts toward the pointer, a warm foil slides
- * across it, a glare follows the light and a clear coat reflects two windows. Ported from the team's own card-pack
- * demo (NOTICE.md), with every moving layer moved by `transform` so a tilt never repaints the card.
+ * A card you can turn in the light, and turn over. It wraps any card face: the face tilts toward the pointer, a warm
+ * foil slides across it, a glare follows the light and a clear coat reflects two windows. Ported from the team's own
+ * card-pack demo (NOTICE.md), with every moving layer moved by `transform` so a tilt never repaints the card.
+ *
+ * The foil sits under the face's content, not over it: the face's own fill is lifted onto a layer at the bottom, the
+ * foil shines on that, and the text and art stay solid on top. Only the clear coat goes over everything.
  *
  * Pointer tilt only where a pointer can hover. On touch, press and hold the card and drag a finger over it.
- * Reduced motion: no tilt and no drift; the foil holds still in the middle.
+ * Reduced motion: no tilt and no drift; the foil holds still in the middle, and a turn is a cut, not a spin.
  */
-import { useEffect, useImperativeHandle, useRef, type CSSProperties, type ReactNode, type Ref } from 'react'
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type Ref } from 'react'
 import { cx } from '@/base/cx'
 import { LIFT_Y, LIFT_Z, LINGER, drift, foilAt, foilIn, hoverTilt, type Foil } from './foil'
 import { onTick, pose, stepAll } from './spring'
@@ -22,6 +25,8 @@ const canHover = () => typeof matchMedia !== 'undefined' && matchMedia('(hover: 
 
 export default function HoloCard({
   children,
+  back,
+  flipped = false,
   foil = 'full',
   edge,
   active = true,
@@ -30,10 +35,15 @@ export default function HoloCard({
   style,
   ref
 }: {
+  /** the front of the card */
   children: ReactNode
+  /** the back of the card, shown when `flipped` */
+  back?: ReactNode
+  /** turned over to its back, on the card's own spring */
+  flipped?: boolean
   /** how much of the card is foil (see FOIL in ./foil) */
   foil?: Foil
-  /** the colour of the card's edge, seen when it tilts */
+  /** the colour of the card's edge, seen when it tilts or turns */
   edge?: string
   /** off while the card is in flight: no tilt from the pointer, and the foil eases in only once it turns on */
   active?: boolean
@@ -45,17 +55,26 @@ export default function HoloCard({
 }) {
   const root = useRef<HTMLDivElement>(null)
   const tilt = useRef<HTMLDivElement>(null)
+  const turn = useRef<HTMLDivElement>(null)
   const handle = useRef<HoloHandle>({ lean: { rx: 0, ry: 0 } })
   useImperativeHandle(ref, () => handle.current, [])
-  const live = useRef({ active, drifts })
-  live.current = { active, drifts }
+  const live = useRef({ active, drifts, flipped })
+  live.current = { active, drifts, flipped }
+
+  /* each side's own fill goes under the foil: read it off the face's root, then clear it there */
+  useLayoutEffect(() => {
+    for (const side of root.current?.querySelectorAll<HTMLElement>('.hc-face') ?? []) lift(side)
+  })
 
   useEffect(() => {
     const el = root.current
     const tl = tilt.current
-    if (!el || !tl) return
+    const tn = turn.current
+    if (!el || !tl || !tn) return
     const reduce = still()
-    const p = pose({ rx: 0, ry: 0, y: 0, z: 0 }, 0.5, 0.22)
+    const p = pose({ rx: 0, ry: 0, y: 0, z: 0, turn: live.current.flipped ? 180 : 0 }, 0.5, 0.22)
+    /* the turn is the open card's own spring (the demo's 0.55, 0.22) */
+    p.turn.set(0.55, 0.22)
     /* where the pointer is, 0..1 each way, and whether it is lifting the card */
     const at = { hx: 0.5, hy: 0.5, on: false, until: 0 }
     let t = 0
@@ -64,6 +83,7 @@ export default function HoloCard({
     let hold = 0
     let held = false
     let painted = ''
+    let turned = ''
 
     function point(e: PointerEvent) {
       const r = el!.getBoundingClientRect()
@@ -92,6 +112,7 @@ export default function HoloCard({
         at.on = true
         point(e)
         el.setPointerCapture?.(e.pointerId)
+        el.dataset.held = ''
       }, HOLD_MS)
     }
     const up = (e: PointerEvent) => {
@@ -100,6 +121,8 @@ export default function HoloCard({
       if (held) at.until = t + LINGER
       held = false
       at.on = false
+      /* the click that follows a hold is not a tap on the card */
+      setTimeout(() => delete el.dataset.held, 0)
     }
     el.addEventListener('pointermove', move)
     el.addEventListener('pointerleave', leave)
@@ -109,7 +132,7 @@ export default function HoloCard({
 
     const off = onTick((dt) => {
       t += dt
-      const { active: on, drifts: free } = live.current
+      const { active: on, drifts: free, flipped: over } = live.current
       if (on && !wasActive) since = 0
       wasActive = on
       if (on) since += dt
@@ -127,11 +150,19 @@ export default function HoloCard({
         p.y.to = d.y
         p.z.to = 0
       }
+      p.turn.to = over ? 180 : 0
+      if (reduce) p.turn.snap(p.turn.to)
       stepAll(Object.values(p), dt)
       const lean = handle.current.lean
       const rx = p.rx.x + lean.rx
       const ry = p.ry.x + lean.ry
       tl.style.transform = `translate3d(0, ${p.y.x.toFixed(2)}px, ${p.z.x.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
+      const tk = p.turn.x.toFixed(2)
+      if (tk !== turned) {
+        turned = tk
+        /* turn about the middle of the card's thickness, so it spins in place */
+        tn.style.transform = `translateZ(-3px) rotateY(${tk}deg) translateZ(3px)`
+      }
       /* the foil eases in once the card is down, then follows the tilt. Painted only when it changes. */
       const a = on ? (reduce ? 1 : foilIn(since)) : 0
       const f = reduce ? { px: 50, py: 50, hyp: 0 } : foilAt(rx, ry, a)
@@ -156,30 +187,58 @@ export default function HoloCard({
   }, [])
 
   return (
-    <div ref={root} className={cx('hc', className)} data-foil={foil} style={{ ...style, ...(edge ? { '--hc-edge': edge } : null) } as CSSProperties}>
+    <div ref={root} className={cx('hc', className)} data-foil={foil} data-flipped={flipped ? '' : undefined} style={{ ...style, ...(edge ? { '--hc-edge': edge } : null) } as CSSProperties}>
       <div ref={tilt} className="hc-tilt">
-        <i className="hc-slab" aria-hidden="true" />
-        <i className="hc-slab" aria-hidden="true" />
-        <i className="hc-slab" aria-hidden="true" />
-        <div className="hc-face">
-          {children}
-          <span className="hc-holo" aria-hidden="true">
-            <i />
-          </span>
-          <span className="hc-glit" aria-hidden="true">
-            <i />
-          </span>
-          <span className="hc-glare" aria-hidden="true">
-            <i />
-          </span>
-          <span className="hc-glaze" aria-hidden="true">
-            <i />
-            <b>
-              <i />
-            </b>
-          </span>
+        <div ref={turn} className="hc-turn">
+          <i className="hc-slab" aria-hidden="true" />
+          <i className="hc-slab" aria-hidden="true" />
+          <i className="hc-slab" aria-hidden="true" />
+          <Side className="hc-front" hidden={!!back && flipped}>
+            {children}
+          </Side>
+          {back && (
+            <Side className="hc-back" hidden={!flipped}>
+              {back}
+            </Side>
+          )}
         </div>
       </div>
     </div>
   )
+}
+
+/** one side: its fill, the foil on the fill, the content, and the clear coat over all of it */
+function Side({ children, className, hidden }: { children: ReactNode; className: string; hidden: boolean }) {
+  return (
+    <div className={cx('hc-face', className)} aria-hidden={hidden || undefined} inert={hidden || undefined}>
+      <span className="hc-fill" aria-hidden="true" />
+      <span className="hc-holo" aria-hidden="true">
+        <i />
+      </span>
+      <span className="hc-glit" aria-hidden="true">
+        <i />
+      </span>
+      <span className="hc-glare" aria-hidden="true">
+        <i />
+      </span>
+      <div className="hc-body">{children}</div>
+      <span className="hc-glaze" aria-hidden="true">
+        <i />
+        <b>
+          <i />
+        </b>
+      </span>
+    </div>
+  )
+}
+
+/** copies the fill of a side's content onto the layer under the foil, and clears it on the content */
+function lift(side: HTMLElement) {
+  const face = side.querySelector<HTMLElement>(':scope > .hc-body > *')
+  if (!face) return
+  delete side.dataset.lifted
+  const cs = getComputedStyle(face)
+  side.style.setProperty('--hc-fill-c', cs.backgroundColor)
+  side.style.setProperty('--hc-fill-i', cs.backgroundImage)
+  side.dataset.lifted = ''
 }
