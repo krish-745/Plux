@@ -62,3 +62,4 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | Mock rounds in the MVP. Default: text-based, rubric-scored. Other choice: leaving them out weakens the PS's placement-readiness example | product-lead, tech-lead |
 | Cut-offs for strong and medium grades. Default: set from the institute's grading scale | product-lead, tech-lead |
 | Build-order dates. Default: PRD 10.2 slices (17 Nov, 23 Nov, 29 Nov, 4 Dec) | product-lead, tech-lead |
+| Where Board answers are checked: the prototype works them out in browser TypeScript, which grading and the leak check can't trust. Default: grade on the server, the browser only draws (T008 note, ProfessorTurn_v1 Q10) | tech-lead, product-lead |
