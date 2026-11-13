@@ -34,3 +34,8 @@
   [data-edition='mvp'] .mv-plan .mv-dist[aria-label='This week'] { max-width: 1200px; }
   [data-edition='mvp'] .mv-plan .mv-week li { min-height: max(180px, calc(100dvh - 560px)); }
 }
+
+/* P5: the degree and the note about the move, one under the other. */
+[data-edition='mvp'] .mv-plan .mv-degree-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 1200px; margin: 32px auto 0; }
+[data-edition='mvp'] .mv-degree-wrap .degree { width: 100%; margin: 0; }
+[data-edition='mvp'] .mv-degree-note { position: static; align-self: center; width: min(640px, 100%); margin: 0; }

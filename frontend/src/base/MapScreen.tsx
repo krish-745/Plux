@@ -133,6 +133,24 @@ export default function MapScreen() {
     feel('replan')
   }
 
+  /** The note about the Databases move, with its undo. On / it floats as a toast; on /mvp it sits under the degree. */
+  function moveNote(className: string, open: boolean) {
+    return (
+      <aside className={cx('diff', className)} role="status">
+        <Dim name="book" size={34} />
+        <Transition name="swap-text" mode="out-in">
+          <div key={String(moved)}>
+            <b>{moved ? 'I moved Databases up to Sem 5' : 'Databases is back in Sem 6'}</b>
+            <small>{moved ? 'You said backend at a product company, so it now comes before electives.' : 'Tell me if you’d like it earlier again.'}</small>
+          </div>
+        </Transition>
+        <button className="pill small dark" tabIndex={open ? 0 : -1} onClick={toggleMove}>
+          <Icon name="undo" size={14} /> <SwapText text={moved ? 'Undo' : 'Move it back'} />
+        </button>
+      </aside>
+    )
+  }
+
   return (
     <main ref={page} className={cx('scene plan', { 'mv-plan': mvp })}>
       {journeys && (
@@ -199,7 +217,8 @@ export default function MapScreen() {
         ) : zoom === 'tree' ? (
           <JourneyTree key="t" />
         ) : zoom === 'journey' ? (
-          <div key="j" className="degree">
+          <div key="j" className={cx({ 'mv-degree-wrap': mvp })}>
+          <div className="degree">
             {sems(moved).map((s) => (
               <section key={s.n} className={cx('term', s.c, { 'mv-provisional': mvp && s.c === 'next' && s.n !== 'Sem 6' })}>
                 <header>
@@ -227,6 +246,9 @@ export default function MapScreen() {
               <small>August 2027</small>
               <Dim name="cap" size={88} />
             </section>
+          </div>
+          {/* Review P5: on /mvp the note about the move sits under the columns, in the page, not floating over them. */}
+          {mvp && moveNote('mv-degree-note', true)}
           </div>
         ) : (
           <div key="s" className="graph">
@@ -274,18 +296,7 @@ export default function MapScreen() {
         )}
       </Transition>
 
-      <aside className={cx('diff plan-diff t-toast', { 'is-open': zoom === 'journey' })} role="status">
-        <Dim name="book" size={34} />
-        <Transition name="swap-text" mode="out-in">
-          <div key={String(moved)}>
-            <b>{moved ? 'I moved Databases up to Sem 5' : 'Databases is back in Sem 6'}</b>
-            <small>{moved ? 'You said backend at a product company, so it now comes before electives.' : 'Tell me if you’d like it earlier again.'}</small>
-          </div>
-        </Transition>
-        <button className="pill small dark" tabIndex={zoom === 'journey' ? 0 : -1} onClick={toggleMove}>
-          <Icon name="undo" size={14} /> <SwapText text={moved ? 'Undo' : 'Move it back'} />
-        </button>
-      </aside>
+      {!mvp && moveNote(cx('plan-diff t-toast', { 'is-open': zoom === 'journey' }), zoom === 'journey')}
     </main>
   )
 }
