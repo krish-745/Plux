@@ -190,3 +190,22 @@
   [data-edition='mvp'] .mv-strip .mv-day > .mv-day-fold { grid-column: 2; }
   [data-edition='mvp'] .mv-day-cards > * > small { white-space: normal; }
 }
+
+/* J1: the Journey connector as one path per row: down the spine, a quarter arc, then across to touch the row's edge.
+   One opaque colour, so where the spine and an arc share pixels nothing doubles up; 2px so it stays crisp at 1x.
+   The arc stops at the row's outer edge (24.5px clears the row's 0.5px border).
+   Each row draws the spine from the gap above it to its own arc, and (unless it is the last row) on down to its
+   bottom edge, so the pieces meet end to end. The last row's arc ends the spine: no nub below it. */
+[data-edition='mvp'] .mv-plan .jt { --jt-line: color-mix(in srgb, var(--paper) 22%, var(--ground)); --jt-r: 16px; }
+[data-edition='mvp'] .mv-plan .jt-rows::before { display: none; }
+[data-edition='mvp'] .mv-plan .jt-branch::before { box-sizing: border-box; left: -25px; top: -10px; width: 24.5px; height: calc(50% + 11px); border: 0 solid var(--jt-line); border-left-width: 2px; border-bottom-width: 2px; border-bottom-left-radius: var(--jt-r); }
+[data-edition='mvp'] .mv-plan .jt-branch:first-child::before { top: 0; height: calc(50% + 1px); border-top-left-radius: 1px; }
+[data-edition='mvp'] .mv-plan .jt-branch:not(:last-child)::after { content: ''; position: absolute; left: -25px; top: calc(50% + 1px - var(--jt-r)); bottom: -4px; width: 2px; background: var(--jt-line); pointer-events: none; }
+@media (max-width: 900px) {
+  /* On a phone the rows stack full width, so the spine is dropped. */
+  [data-edition='mvp'] .mv-plan .jt-branch::before, [data-edition='mvp'] .mv-plan .jt-branch::after { display: none; }
+}
+
+/* The back card of a pile gets a faint paper edge, so a dark card still reads as two. */
+[data-edition='mvp'] .mv-pile-back { opacity: 1; }
+[data-edition='mvp'] .mv-pile-back::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.14); pointer-events: none; }
