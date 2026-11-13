@@ -45,3 +45,24 @@
 @media (max-width: 900px) {
   [data-edition='mvp'] .plan.mv-plan { padding-bottom: 180px; }
 }
+
+/* P7: History as one list of tidy rows: when, what, then the action or the chevron, each in its own column. */
+[data-edition='mvp'] .mv-history li.t-acc { margin: 0; border-radius: 0; background: none; border: 0; border-top: 1px solid var(--line); }
+[data-edition='mvp'] .mv-history li.t-acc:first-child { border-top: 0; }
+[data-edition='mvp'] .mv-h-line { display: flex; align-items: center; gap: 12px; }
+[data-edition='mvp'] .mv-history .mv-h-line .mv-h-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 16px; gap: 14px; align-items: center; flex: 1; min-width: 0; min-height: 64px; padding: 10px 0; }
+[data-edition='mvp'] .mv-history .mv-h-row b { flex: none; font-size: 16px; }
+[data-edition='mvp'] .mv-history .mv-h-when { font-variant-numeric: tabular-nums; }
+/* .t-acc styles every button in it as a full-width row; the pills here stay pills. */
+[data-edition='mvp'] .mv-history .t-acc .pill { display: inline-flex; width: auto; padding: 0 14px; }
+[data-edition='mvp'] .mv-history .mv-h-line .mv-h-approve { flex: none; height: 44px; margin: 0; padding: 0 16px; }
+[data-edition='mvp'] .mv-history .t-acc-panel-inner { padding-left: 110px; }
+[data-edition='mvp'] .mv-history .t-acc-panel-inner dl { grid-template-columns: 96px minmax(0, 1fr); margin-left: -110px; padding-left: 110px; }
+[data-edition='mvp'] .mv-history .t-acc-panel-inner > .pill.small { margin: 0 0 14px; }
+[data-edition='mvp'] .mv-h-not { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 14px; font-size: 13.5px; color: var(--soft); }
+[data-edition='mvp'] .mv-h-not .pill.small { margin: 0; }
+@media (max-width: 900px) {
+  [data-edition='mvp'] .mv-history .mv-h-line .mv-h-row { grid-template-columns: minmax(0, 1fr) 16px; }
+  [data-edition='mvp'] .mv-history .mv-h-when { grid-column: 1 / -1; font-size: 12px; margin-bottom: -10px; }
+  [data-edition='mvp'] .mv-history .t-acc-panel-inner, [data-edition='mvp'] .mv-history .t-acc-panel-inner dl { padding-left: 0; margin-left: 0; }
+}

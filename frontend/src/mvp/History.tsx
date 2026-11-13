@@ -3,7 +3,7 @@ import { useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { STATE_WORD, TIER_WORD, ago, history, log, redo, undo } from './log'
+import { NOT_THIS, STATE_WORD, TIER_WORD, ago, approve, decline, history, log, redo, undo } from './log'
 
 export default function History() {
   useTrack(log)
@@ -11,18 +11,26 @@ export default function History() {
   const list = history()
   return (
     <section className="mv-history" data-req="PLAN-06">
-      <p className="muted">How your plan has changed, and why. {list.length} changes so far.</p>
+      <p className="muted">{list.length} changes so far.</p>
       <ol>
         {list.map((c) => (
           <li key={c.id} className={cx('t-acc', c.state)} data-open={open === c.id ? 'true' : 'false'}>
-            <button className="mv-h-row" aria-expanded={open === c.id} onClick={() => setOpen(open === c.id ? '' : c.id)}>
-              <span className="mv-h-when">{ago(c.day, log.today)}</span>
-              <span className="mv-h-what">
-                <b>{c.title}</b>
-                <small>{STATE_WORD[c.state]}</small>
-              </span>
-              <Icon name="chev" size={16} className="mv-h-chev" />
-            </button>
+            <div className="mv-h-line">
+              <button className="mv-h-row" aria-expanded={open === c.id} onClick={() => setOpen(open === c.id ? '' : c.id)}>
+                <span className="mv-h-when">{ago(c.day, log.today)}</span>
+                <span className="mv-h-what">
+                  <b>{c.title}</b>
+                  <small>{STATE_WORD[c.state]}</small>
+                </span>
+                <Icon name="chev" size={16} className="mv-h-chev" />
+              </button>
+              {/* Review P7: a change waiting for the student is approved right here, without leaving the list. */}
+              {c.state === 'proposed' && (
+                <button className="pill small paper mv-h-approve" onClick={() => approve(c.id)}>
+                  <Icon name="check" size={14} /> Approve
+                </button>
+              )}
+            </div>
             <div className="t-acc-panel">
               <div className="t-acc-panel-inner">
                 <dl>
@@ -43,6 +51,16 @@ export default function History() {
                   <button className="pill small" onClick={() => undo(c.id)}>
                     <Icon name="undo" size={14} /> Undo
                   </button>
+                )}
+                {c.state === 'proposed' && (
+                  <div className="mv-h-not" role="group" aria-label="Not this, because">
+                    <span>Not this, because</span>
+                    {NOT_THIS.map((r) => (
+                      <button key={r} className="pill small" onClick={() => decline(c.id, r)}>
+                        {r}
+                      </button>
+                    ))}
+                  </div>
                 )}
                 {c.state === 'undone' && (
                   <button className="pill small" onClick={() => redo(c.id)}>
