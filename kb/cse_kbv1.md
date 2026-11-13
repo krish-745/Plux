@@ -79,12 +79,12 @@ The teammate's item names map onto D004 like this: `course`/`topic` = academic c
 
 | Node | What it is | Key fields | Stored in | Mastery? |
 | --- | --- | --- | --- | --- |
-| course | One syllabus course | `code`, `curriculum_version`, `credits` | `kg/cse/courses/*.json` (exists) → `courses` | rolled up |
+| course | One syllabus course | `code`, `curriculum_version`, `credits` | `kg/cs/cse/courses/*.json` (exists) → `courses` | rolled up |
 | topic | Node with children; top level = module | `id`, `name`, `parent` | same | rolled up |
 | skill | Leaf: the smallest testable idea | `id`, `name`, `definition`, `aliases[]`, `canonical_id` (for duplicates) | same | **yes, only here** |
-| stem | Shared setup for sub-parts ("Consider grammar G…") | `id`, `text`, `figures[]`, `source`, `page` | `kg/cse/questions/<COURSE>.json` | no |
+| stem | Shared setup for sub-parts ("Consider grammar G…") | `id`, `text`, `figures[]`, `source`, `page` | `kg/cs/cse/questions/<COURSE>.json` | no |
 | question | One question or sub-part (PYQ, tutorial or generated) | `id`, `stem_id`, `number` ("3b"), `text`, `format` (mcq/short/long/numeric/proof/code), `options[]`, `marks`, `exam` (MSE/ESE/quiz/tutorial), `year`, `figures[]`, `answer{final, explanation, rubric_steps[{text, marks, skill}]}`, `answer_source` (official/llm), `parent_node_id` (derived) | same | no, evidence |
-| note | One topic-sized chunk of notes or slides | `id` (sha + page + position), `kind` (definition/explanation/example/proof/algorithm), `text`, `pages`, `chunk_ids[]` | `kg/cse/notes/<COURSE>.json` + `chunks` | no, teaches |
+| note | One topic-sized chunk of notes or slides | `id` (sha + page + position), `kind` (definition/explanation/example/proof/algorithm), `text`, `pages`, `chunk_ids[]` | `kg/cs/cse/notes/<COURSE>.json` + `chunks` | no, teaches |
 | source | One original file | `id` = sha256, `neutral_label` (e.g. `CS2101-ESE-2023`), `type`, `course`, `exam`, `year`, `pages` | `kg/sources.json` → `documents` | no |
 | raptor_node | Summary of a group of notes (per course/module) | `id`, `level`, `text`, `model`, `prompt_version` | `raptor_nodes` (Postgres only, never in git) | no |
 
@@ -195,7 +195,7 @@ All LLM calls go through the LiteLLM wrapper (PS §5) with caching; batch by cou
 
 **⑥ Review.** A person moves items from `proposed` to `approved` (CSV or admin page). Review load is §12 Q4.
 
-**⑦ Build.** `build.py` checks §3.4 and writes `kg/cse/out/`:
+**⑦ Build.** `build.py` checks §3.4 and writes `kg/cs/cse/out/`:
 
 - `graph.json`: the full graph;
 - `index.json`: skill → questions, skill → notes, skill → prerequisites, note → chunks;

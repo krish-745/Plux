@@ -94,6 +94,12 @@ def badly_named(path, code):
     return not stated or bool(NOISE.search(Path(path).name))
 
 
+def keep(row):
+    """Carry the catalogue's hash through (plan() joins on it); inventories made before it existed have none.
+    It is empty for files not in catalog.csv (the catalogue itself, _reports/), which plan() never looks up."""
+    return {"catalog_sha12": row["catalog_sha12"]} if "catalog_sha12" in row else {}
+
+
 def build():
     got, problems = load_outputs()
     if problems:
@@ -104,7 +110,7 @@ def build():
     for row in rows:
         r = got.get(row["sha256"][:12])
         if not r:
-            out.append({"path": row["path"], "sha256": row["sha256"], "status": "unchecked"})
+            out.append({"path": row["path"], "sha256": row["sha256"], **keep(row), "status": "unchecked"})
             continue
         code = r.get("course", "")
         if not code and row["path_codes"]:  # course outside the catalogue (other departments): take the name's code, never rename
@@ -116,7 +122,7 @@ def build():
         bad = badly_named(row["path"], code)
         rename = bad and code and r["confidence"] in ("high", "medium")
         out.append({
-            "path": row["path"], "sha256": row["sha256"], "status": "checked", "course": code, "branch": branch,
+            "path": row["path"], "sha256": row["sha256"], **keep(row), "status": "checked", "course": code, "branch": branch,
             "kind": r["kind"], "exam": r.get("exam", ""), "year": r.get("year", ""), "level": r["level"],
             "topic": r.get("topic", ""), "confidence": r["confidence"], "evidence": r.get("evidence", ""),
             "badly_named": "yes" if bad else "", "new_name": new_name(r, Path(row["path"]).suffix.lower()) if rename else "",
@@ -130,7 +136,7 @@ def build():
             if taken[key] > 1:
                 stem, ext = o["new_name"].rsplit(".", 1)
                 o["new_name"] = f"{stem}_{taken[key]}.{ext}"
-    fields = ["path", "sha256", "status", "course", "branch", "kind", "exam", "year", "level", "topic",
+    fields = ["path", "sha256", *(["catalog_sha12"] if "catalog_sha12" in rows[0] else []), "status", "course", "branch", "kind", "exam", "year", "level", "topic",
               "confidence", "evidence", "badly_named", "new_name"]
     with FINAL.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)

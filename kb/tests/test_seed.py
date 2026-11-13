@@ -1,4 +1,4 @@
-"""kg/seed/kg.seed.gz: the whole graph in one file (kg/load_pg.py export_seed and load_seed).
+"""kg/cs/seed/kg.seed.gz: the whole CSE graph in one file (kg/load_pg.py export_seed and load_seed).
 
 - It is anonymous: no private term (.anonymity-local, substring match like scripts/anonymity-check.sh, which skips this
   binary file), no real course code, no email.
@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-SEED = REPO / "kg" / "seed" / "kg.seed.gz"
+SEED = REPO / "kg" / "cs" / "seed" / "kg.seed.gz"  # the CSE graph (D014)
 sys.path.insert(0, str(REPO / "kg"))
 
 pytestmark = pytest.mark.skipif(not SEED.exists(), reason="no seed exported")
@@ -39,7 +39,7 @@ def test_seed_is_anonymous():
 def json_counts():
     from build import build, load_items
     from load_pg import rows
-    kg = REPO / "kg"
+    kg = REPO / "kg" / "cs"
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(kg.glob("*/courses/*.json"))]
     graph, _, _, errors = build(courses)
     assert not errors

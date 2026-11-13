@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from check_goal_links import GOALS, check
-from paths import WORK as _W  # noqa: E402  work/<graph>/, see paths.py
+from paths import KG, WORK as _W  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 WORK = _W / "09_goals"
@@ -35,7 +35,7 @@ def main():
                     links[g].append({"skill": r["id"], "w": r[g]})
     goals = [{"id": f"goal_{g}", "name": NAMES[g], "skills": sorted(links[g], key=lambda l: (-l["w"], l["skill"])),
               "review": {"status": "proposed", "tagged_by": "claude-haiku"}} for g in GOALS]
-    (REPO / "kg" / "goals.json").write_text(json.dumps(goals, indent=1) + "\n", encoding="utf-8")
+    (KG / "goals.json").write_text(json.dumps(goals, indent=1) + "\n", encoding="utf-8")
     print(", ".join(f"{g['name']}: {len(g['skills'])} skills" for g in goals), "-> kg/goals.json")
 
 

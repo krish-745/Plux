@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from check_aliases import check
-from paths import WORK as _W  # noqa: E402  work/<graph>/, see paths.py
+from paths import KG, WORK as _W  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 WORK = _W / "11_aliases"
@@ -32,7 +32,7 @@ def main():
             if r["aliases"]:
                 aliases[r["id"]] = [a.strip() for a in r["aliases"]]
     data = {"_review": {"status": "proposed", "tagged_by": "claude-haiku"}, **dict(sorted(aliases.items()))}
-    (REPO / "kg" / "skill_aliases.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (KG / "skill_aliases.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(aliases)} skills with aliases, {sum(map(len, aliases.values()))} aliases -> kg/skill_aliases.json")
 
 

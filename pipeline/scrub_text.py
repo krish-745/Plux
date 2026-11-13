@@ -40,7 +40,7 @@ def private_terms():
     return re.compile(r"(?<![0-9A-Za-z])(?:" + "|".join(re.escape(t) for t in sorted(terms, key=len, reverse=True)) + r")(?![0-9A-Za-z])", re.I)
 
 
-LEFT_CODE = re.compile(r"(?<![0-9A-Za-z])(?:CE|CH|CS|EE|HS|MA|ME|PH)\d{3,4}(?![0-9A-Za-z])")  # same shape as kg/build.py REAL_CODE
+LEFT_CODE = re.compile(r"(?<![0-9A-Za-z])(?:CE|CH|CS|EE|HS|IK|MA|ME|PH)\d{3,4}(?![0-9A-Za-z])")  # same shape as kg/build.py REAL_CODE
 
 
 def scrub_text(s):

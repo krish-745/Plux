@@ -43,11 +43,11 @@ def me_courses():
 def catalogue():
     """code -> (title, branch). Semester 1-2 courses of any programme are 'common'."""
     names, progs = {}, {}
-    for p in REPO.glob("kg/*/courses/*.json"):
+    for p in REPO.glob("kg/*/*/courses/*.json"):
         c = json.loads(to_real(p.read_text(encoding="utf-8")))  # kg/ holds aliases; raw data real codes
         names[c["course_id"].split("_")[0]] = c["course_name"]
     common = set()
-    for p in REPO.glob("kg/*/program.json"):
+    for p in REPO.glob("kg/*/*/program.json"):
         prog = json.loads(to_real(p.read_text(encoding="utf-8")))
         for sem, cs in prog["semesters"].items():
             for c in cs:
@@ -117,6 +117,8 @@ def codes_in(s):
 def main():
     cat = catalogue()
     titles = {code: t.lower() for code, (t, _) in cat.items() if len(t) > 8}
+    # the catalogue's own hash: for repaired files it differs from a fresh one, and plan() joins on it (never recompute it)
+    cat_sha = {r["path"]: r["sha256_12"] for r in csv.DictReader((RAW / "catalog.csv").open(encoding="utf-8"))}
     rows = []
     files = sorted(p for p in RAW.rglob("*") if p.is_file() and p.name not in SKIP)
     for i, p in enumerate(files):
@@ -140,7 +142,7 @@ def main():
             status = "unknown"
         best = text_best or (path_codes[0] if path_codes else "")
         rows.append({
-            "path": rel, "sha256": sha, "ext": p.suffix.lower(), "pages": pages, "text_src": src,
+            "path": rel, "sha256": sha, "catalog_sha12": cat_sha.get(rel, ""), "ext": p.suffix.lower(), "pages": pages, "text_src": src,
             "path_codes": " ".join(path_codes), "text_codes": " ".join(f"{c}:{n}" for c, n in tc.most_common(4)),
             "title_hits": " ".join(title_hits[:4]), "status": status, "course": best,
             "branch": branch_of(best, cat) if best else "",

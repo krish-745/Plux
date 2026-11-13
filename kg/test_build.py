@@ -5,7 +5,7 @@ from pathlib import Path
 
 from kg.build import build, check_items, check_questions, load_items, module_for
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).parent / "cs"  # the CSE graph (D014); load_items() reads it too, FUNDA_GRAPH defaults to cs
 
 
 def course(cid, sem, topics):

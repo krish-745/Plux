@@ -7,10 +7,10 @@ Items that already have an output line in work/08_gen/out/ are left out, so a re
 import json, sys
 from codes import to_alias  # outputs made before the alias switch name items by real course code
 from pathlib import Path
-from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
+from paths import KG, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-KG, GEN = REPO / "kg", WORK / "08_gen"
+GEN = WORK / "08_gen"
 NOTE_WORDS, QUESTIONS = 12000, 20  # per batch; Haiku drops items past roughly this size
 
 

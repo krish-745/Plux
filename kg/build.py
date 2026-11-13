@@ -1,16 +1,20 @@
-"""Build the course skill graph from kg/*/courses/*.json and write kg/<programme>/out/.
+"""Build one graph's course skill graph from kg/<graph>/*/courses/*.json and write kg/<graph>/<programme>/out/.
 
-Usage: python kg/build.py [questions.json ...]
-Reads kg/*/courses/*.json; writes kg/<branch>/out/ for every kg/<branch>/program.json.
+Usage: python kg/build.py --graph cs|me [questions.json ...]
+Each graph (D014: cs = CSE and AI&DS, me = Mechanical) is its own folder and builds on its own.
+Reads kg/<graph>/*/courses/*.json; writes kg/<graph>/<branch>/out/ for every kg/<graph>/<branch>/program.json.
 Exits 1 and lists every problem if the graph or any questions file is invalid.
 Schema: kg/SCHEMA.md
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).parent  # the code; the graphs are in its subfolders
+GRAPHS = ("cs", "me")
+ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph; --graph sets it on the command line
 ID = re.compile(r"^[a-z0-9_]+$")
 
 
@@ -192,11 +196,11 @@ STATUSES = {"proposed", "approved"}
 
 
 def load_items():
-    """Read kg/sources.json, kg/*/questions/*.json and kg/*/notes/*.json (see SCHEMA.md)."""
-    src = HERE / "sources.json"
+    """Read the active graph's sources.json, */questions/*.json and */notes/*.json (see SCHEMA.md)."""
+    src = ROOT / "sources.json"
     sources = json.loads(src.read_text(encoding="utf-8")) if src.exists() else []
-    qfiles = {p.relative_to(HERE).as_posix(): json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/questions/*.json"))}
-    nfiles = {p.relative_to(HERE).as_posix(): json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/notes/*.json"))}
+    qfiles = {p.relative_to(ROOT).as_posix(): json.loads(p.read_text(encoding="utf-8")) for p in sorted(ROOT.glob("*/questions/*.json"))}
+    nfiles = {p.relative_to(ROOT).as_posix(): json.loads(p.read_text(encoding="utf-8")) for p in sorted(ROOT.glob("*/notes/*.json"))}
     return sources, qfiles, nfiles
 
 
@@ -216,13 +220,15 @@ def check_weights(where, links, total_is_one):
 # The institute's course codes (two capitals, three or four digits) must not appear in kg/: it holds only invented
 # aliases such as CSX07 (pipeline/codes.py). Item ids are lower case and built from the course id, so checking the
 # capitalised form and the file names is enough, and it never trips on hash fragments inside ids.
-REAL_CODE = re.compile(r"(?<![0-9A-Za-z])(?:CE|CH|CS|EE|HS|MA|ME|PH)\d{3,4}(?![0-9A-Za-z])")
+REAL_CODE = re.compile(r"(?<![0-9A-Za-z])(?:CE|CH|CS|EE|HS|IK|MA|ME|PH)\d{3,4}(?![0-9A-Za-z])")
 
 
-def real_course_codes(root):
+def real_course_codes(root, skip=()):
+    """Real course codes anywhere under root, except out/ and the top-level folders in skip (other graphs)."""
     errors = []
     for p in sorted(root.rglob("*")):
-        if "__pycache__" in p.parts or "out" in p.relative_to(root).parts:
+        rel = p.relative_to(root).parts
+        if "__pycache__" in p.parts or "out" in rel or rel[0] in skip:
             continue  # out/ is rebuilt from the checked files
         if REAL_CODE.search(p.name):
             errors.append(f"{p.relative_to(root)}: real course code in the file name")
@@ -412,6 +418,14 @@ def db_conn():
 
 
 def main(argv):
+    global ROOT
+    if "--graph" not in argv or argv.index("--graph") + 1 >= len(argv) or argv[argv.index("--graph") + 1] not in GRAPHS:
+        print(f"--graph {'|'.join(GRAPHS)} is required: each graph builds on its own (D014)", file=sys.stderr)
+        return 2
+    i = argv.index("--graph")
+    gname, argv = argv[i + 1], argv[:i] + argv[i + 2:]
+    os.environ["FUNDA_GRAPH"] = gname  # load_pg (imported below) and pipeline/paths.py read it at import
+    ROOT = HERE / gname
     load_db, reset, export, from_seed = ("--load" in argv, "--reset" in argv, "--export-seed" in argv, "--load-seed" in argv)
     argv = [a for a in argv if a not in ("--load", "--reset", "--export-seed", "--load-seed")]
     if reset and not (load_db or from_seed):
@@ -424,9 +438,9 @@ def main(argv):
             counts = load_seed(conn, reset=reset)
         print("loaded seed: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
         return 0
-    courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/courses/*.json"))]
+    courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ROOT.glob("*/courses/*.json"))]
     graph, ontology, modules, errors = build(courses)
-    programs = [(p.parent, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(HERE.glob("*/program.json"))]
+    programs = [(p.parent, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(ROOT.glob("*/program.json"))]
     views = []
     if not errors:
         leaf_ids = {n["id"] for n in graph["nodes"] if n["is_leaf"]}
@@ -436,10 +450,10 @@ def main(argv):
         team = HERE.parent / "team.yaml"
         handles = set(re.findall(r"handle:\s*([\w-]+)", team.read_text(encoding="utf-8"))) if team.exists() else set()
         errors += check_items(sources, qfiles, nfiles, leaf_ids, handles)
-        gpath = HERE / "goals.json"
+        gpath = ROOT / "goals.json"
         goals = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []
         errors += check_goals(goals, leaf_ids, handles)
-        apath = HERE / "skill_aliases.json"
+        apath = ROOT / "skill_aliases.json"
         errors += check_aliases(json.loads(apath.read_text(encoding="utf-8")) if apath.exists() else {}, leaf_ids)
         for folder, prog in programs:
             view, errs = program_view(prog, graph, ontology, modules)
@@ -449,7 +463,7 @@ def main(argv):
                 errors += [f"{prog['program_id']} questions.json: {e}" for e in
                            check_questions(view["questions"], modules, leaf_ids) if "parent_node_id" not in e]
             views.append((folder, prog, view))
-    errors += real_course_codes(HERE)
+    errors += real_course_codes(HERE, skip=set(GRAPHS) - {gname})  # the code, docs and this graph; not the other graph
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
@@ -462,7 +476,7 @@ def main(argv):
             (out / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         g = view["graph"]
         print(f"{prog['program_id']}: {len(g['courses'])} courses, {len(view['modules'])} modules, "
-              f"{len(g['nodes'])} nodes, {len(view['gaps'])} untaught prerequisites -> kg/{folder.name}/out/")
+              f"{len(g['nodes'])} nodes, {len(view['gaps'])} untaught prerequisites -> kg/{gname}/{folder.name}/out/")
     if load_db:  # needs psycopg: uv run --project kb python kg/build.py --load
         from load_pg import load, rows
         data = rows(courses, graph, [p for _, p in programs], sources, qfiles, nfiles, goals)

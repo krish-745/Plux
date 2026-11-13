@@ -26,6 +26,6 @@ One JSON line per group, in order, nothing else, to `<TAG>/out/groups_<COURSE>_r
 ## After the model
 1. Check the output yourself, never take the model's word: `uv run pipeline/check_groups.py <TAG>/in/notes_X.md <TAG>/out/groups_X.jsonl`. Fix or rerun the batch until it prints `ok`.
 2. `uv run pipeline/apply_groups.py`: rewrites the chunk files (a group becomes one chunk that keeps the first pid and lists the rest in `merged_pids`) and writes `notes_<COURSE>_<batch>.jsonl` tag lines that `link.py` reads. Back up `work/<graph>/04_chunks<sfx>` and `<TAG>/out` first.
-3. `uv run pipeline/link.py`, then `uv run kg/build.py`.
+3. `uv run pipeline/link.py`, then `uv run kg/build.py --graph <graph>`.
 
 Batches of about 40 chunks work well for Haiku (`FUNDA_BATCH=40 uv run pipeline/prep_tag.py`); larger batches get skimmed.

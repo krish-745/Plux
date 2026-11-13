@@ -31,4 +31,4 @@ One JSON line per question, in the batch's order, nothing else, to `work/<graph>
 ```
 
 ## After the model
-`uv run pipeline/check_difficulty.py work/<graph>/10_difficulty/in/diff_<k>.md work/<graph>/10_difficulty/out/diff_<k>.jsonl` must print `ok`. Then `uv run pipeline/apply_difficulty.py` writes `work/<graph>/10_difficulty/ratings.json` ({id: total of the four criteria, 4 to 16}), which `kg/build.py --load` ranks into a 1 to 10 difficulty (kg/SCHEMA.md).
+`uv run pipeline/check_difficulty.py work/<graph>/10_difficulty/in/diff_<k>.md work/<graph>/10_difficulty/out/diff_<k>.jsonl` must print `ok`. Then `uv run pipeline/apply_difficulty.py` writes `work/<graph>/10_difficulty/ratings.json` ({id: total of the four criteria, 4 to 16}), which `kg/build.py --graph <graph> --load` ranks into a 1 to 10 difficulty (kg/SCHEMA.md).

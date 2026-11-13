@@ -19,7 +19,7 @@ import argparse, base64, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from codes import to_alias  # noqa: E402  kg/ program files hold course-code aliases
-from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
+from paths import KG, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "Internal Scrapped Data"
@@ -28,11 +28,6 @@ API = "https://www.datalab.to/api/v1/convert"
 PRICE_PER_PAGE = {"lite": 0.0005, "fast": 0.004, "balanced": 0.004, "accurate": 0.01}  # pricing page, 2026-11-11
 MIME = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}  # API rejects octet-stream
 EXTS = set(MIME)  # pptx is read locally for free
-
-
-def program_courses():
-    p = json.loads((REPO / "kg/cse/program.json").read_text(encoding="utf-8"))
-    return {c for cs in [*p["semesters"].values(), *p.get("electives", {}).values()] for c in cs}
 
 
 def pages(path):
@@ -54,30 +49,63 @@ INVENTORY = WORK / "inventory_final.csv"
 PAIRED = {"CH1101": "CH1201", "PH1201": "PH1101", "EE1201": "EE1101", "CE1201": "CE1101", "ME1102": "ME1202",
           "old:CS102": "CS1201"}  # old code: its one new file is slides on trees (Data Structure)
 ASSESS_KINDS = {"pyq", "solution", "tutorial", "assignment", "lab"}
+# Per graph: department code prefix, inventory branches that belong to it, kinds left out (T015, D014: ME has no labs).
+GRAPHS = {"cs": {"dept": "CS", "branch": r"cse|aids", "skip": {"book"}},
+          "me": {"dept": "ME", "branch": r"\bme\b", "skip": {"book", "lab"}}}
+# Catalogue types that must reach the OCR plan when the inventory is new-style (has catalog_sha12).
+SCOPE_TYPES = {"pyq", "notes", "tutorials", "assignments", "solutions", "slides"}
+
+
+def old_code_map():
+    """Old pre-2018 code -> current code, from rows a person confirmed in WORK/old_code_mapping.csv."""
+    import csv
+    f = WORK / "old_code_mapping.csv"
+    if not f.exists():
+        return {}
+    return {f"old:{r['old_code']}": r["mapped_to"] for r in csv.DictReader(f.open(encoding="utf-8-sig"))
+            if r.get("confirmed_by", "").strip() and r.get("mapped_to", "").strip()}
+
+
+def unjoined(catalog_rows, by12, dept):
+    """In-scope B.Tech catalogue rows of this department that no inventory row joins to."""
+    return [r["path"] for r in catalog_rows
+            if r["dept"] == dept and r["type"] in SCOPE_TYPES and r["course_code"][2:3] in ("1", "2", "3", "4")
+            and r["sha256_12"] not in by12]
 
 
 def plan():
-    """Unique in-scope files in priority order: CS assessments, CS notes, common assessments, common notes.
+    """Unique in-scope files of the active graph (FUNDA_GRAPH) in priority order: department assessments,
+    department notes, common assessments, common notes.
 
     The raw folder was reorganised on 2026-11-12, so scope comes from the content-checked inventory
     (joined by hash through catalog.csv), not from paths. Files OCR'd before keep their ledger scope and kind,
     and their course hint and folder from the path they had then, so earlier tags still line up.
+
+    The join key is the catalogue's own sha256_12, copied into the inventory as catalog_sha12: for repaired
+    files it differs from a fresh hash. The CSE inventory predates that column and joins on sha256[:12].
     """
     import csv
     sys.path.insert(0, str(Path(__file__).parent))
+    from paths import GRAPH
+    cfg = GRAPHS[GRAPH]
     inv = {r["sha256"]: r for r in csv.DictReader(INVENTORY.open(encoding="utf-8"))}
-    by12 = {s[:12]: s for s in inv}
+    new_style = any("catalog_sha12" in r for r in inv.values())
+    by12 = {(r.get("catalog_sha12") or s[:12]): s for s, r in inv.items()}
+    catalog_rows = list(csv.DictReader((RAW / "catalog.csv").open(encoding="utf-8")))
+    if new_style and (miss := unjoined(catalog_rows, by12, cfg["dept"])):
+        raise SystemExit(f"{len(miss)} in-scope catalogue rows join no inventory row, e.g. {miss[:3]}")
+    old = old_code_map()
     ledger = OUT / "ledger.jsonl"
     done = {r["sha"]: r for r in map(json.loads, ledger.read_text(encoding="utf-8").splitlines() if ledger.exists() else [])}
     # frozen copy of the manifest from before the raw folder was reorganised (clean.py rewrites manifest.json)
     man = WORK / "03_clean" / "manifest_before_reorg.json"
     prior = {m["sha"]: m for m in json.loads(man.read_text(encoding="utf-8"))} if man.exists() else {}
     progs = set()
-    for b in ("cse", "aids"):
-        p = json.loads((REPO / f"kg/{b}/program.json").read_text(encoding="utf-8"))
+    for f in sorted(KG.glob("*/program.json")):
+        p = json.loads(f.read_text(encoding="utf-8"))
         progs |= {c for cs in [*p["semesters"].values(), *p.get("electives", {}).values()] for c in cs}
     seen, files = set(), []
-    for row in csv.DictReader((RAW / "catalog.csv").open(encoding="utf-8")):
+    for row in catalog_rows:
         p = RAW / row["path"]
         sha = by12.get(row["sha256_12"])
         if not sha or sha in seen or p.suffix.lower() not in EXTS | {".pptx"}:
@@ -89,13 +117,14 @@ def plan():
             hint, folder = (prior[sha]["course_hint"], prior[sha]["folder"]) if sha in prior else (PAIRED.get(r["course"], r["course"]), p.parent.name)
         else:
             code = PAIRED.get(r["course"], r["course"])
-            cs = code.startswith(("CS", "old:CS")) and ("cse" in r["branch"] or "aids" in r["branch"])
-            if r["kind"] == "book" or not (cs or to_alias(code) in progs) or not re.search("cse|aids|common", r["branch"]):
+            code = old.get(code, code)
+            dept = code.startswith((cfg["dept"], "old:" + cfg["dept"])) and re.search(cfg["branch"], r["branch"])
+            if r["kind"] in cfg["skip"] or not (dept or to_alias(code) in progs) or not re.search(cfg["branch"] + "|common", r["branch"]):
                 continue
-            sc, kind, folder, hint = ("cs" if cs else "common"), ("assessment" if r["kind"] in ASSESS_KINDS else "notes"), p.parent.name, code
+            sc, kind, folder, hint = (GRAPH if dept else "common"), ("assessment" if r["kind"] in ASSESS_KINDS else "notes"), p.parent.name, code
         seen.add(sha)
         files.append({"path": p, "folder": folder, "hint": hint, "sha": sha, "scope": sc, "kind": kind, "pages": pages(p)})
-    order = {("cs", "assessment"): 0, ("cs", "notes"): 1, ("common", "assessment"): 2, ("common", "notes"): 3}
+    order = {(GRAPH, "assessment"): 0, (GRAPH, "notes"): 1, ("common", "assessment"): 2, ("common", "notes"): 3}
     return sorted(files, key=lambda f: (order[f["scope"], f["kind"]], f["path"].as_posix()))
 
 

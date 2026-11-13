@@ -6,10 +6,9 @@ Columns to fill: primary_ok (y/n: is the first skill right?), boundary_ok (y/n, 
 """
 import csv, json, random, sys
 from pathlib import Path
-from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
+from paths import KG, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-KG = REPO / "kg"
 
 
 def main(seed):

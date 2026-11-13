@@ -17,9 +17,8 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 from dedupe_notes import find_duplicates  # noqa: E402
 from codes import to_alias  # noqa: E402  kg/ holds course-code aliases; work/ holds real codes
-from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
+from paths import KG, KG_CODE, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
 
-KG = REPO / "kg"
 SFX = os.environ.get("FUNDA_SFX", "")  # "_haiku" reads and writes the Haiku run's folders, leaving the first run alone
 TAG_ROOT, CHUNK_DIR = WORK / f"05_tag{SFX}", WORK / f"04_chunks{SFX}"
 TAG_OUT = TAG_ROOT / "out"
@@ -35,7 +34,7 @@ def branch_of():
 def leaf_ids():
     """Every leaf skill in kg/, including courses no programme lists yet (e.g. CS2207, CS3106)."""
     import sys
-    sys.path.insert(0, str(KG))
+    sys.path.insert(0, str(KG_CODE))
     from build import build
     graph, _, _, errors = build([json.loads(p.read_text(encoding="utf-8")) for p in sorted(KG.glob("*/courses/*.json"))])
     if errors:
@@ -248,20 +247,10 @@ def main():
     # write: a run with FUNDA_SFX set writes to work/kg<sfx> and work/06_text<sfx>, never over kg/ or work/06_text
     out_kg = KG if not SFX else WORK / f"kg{SFX}"
     out_text = WORK / f"06_text{SFX}"
-    for d in out_kg.glob("*/questions"):
-        for p in d.glob("*.json"):
-            p.unlink()
-    for d in out_kg.glob("*/notes"):
-        for p in d.glob("*.json"):
-            p.unlink()
+    check_drop(out_kg, qfiles, nfiles, "--allow-drop" in sys.argv)
     out_kg.mkdir(parents=True, exist_ok=True)
     (out_kg / "sources.json").write_text(json.dumps(sorted(sources.values(), key=lambda s: s["id"]), indent=1) + "\n", encoding="utf-8")
-    for (br, cid), f in qfiles.items():
-        (out_kg / br / "questions").mkdir(parents=True, exist_ok=True)
-        (out_kg / br / "questions" / f"{cid}.json").write_text(json.dumps(f, indent=1) + "\n", encoding="utf-8")
-    for (br, cid), notes in nfiles.items():
-        (out_kg / br / "notes").mkdir(parents=True, exist_ok=True)
-        (out_kg / br / "notes" / f"{cid}.json").write_text(json.dumps(notes, indent=1) + "\n", encoding="utf-8")
+    write_items(out_kg, qfiles, nfiles)
     out_text.mkdir(exist_ok=True)
     from scrub_text import manual_fixes, walk as scrub  # course codes to aliases, emails, rolls, private terms (pipeline/scrub_text.py)
     qtext, ntext, answers = manual_fixes(scrub(qtext), scrub(ntext), scrub(answers))
@@ -276,6 +265,52 @@ def main():
     print(f"sources {len(sources)}, questions {nq} (+{nu} unmatched), stems {sum(len(f['stems']) for f in qfiles.values())}, "
           f"notes {sum(len(v) for v in nfiles.values())}, untagged note chunks {sum(missing_notes.values())}")
     print("changed, dropped and counted:", dict(dropped))
+
+
+def counts(out_kg, qfiles=None, nfiles=None):
+    """Questions and notes per branch: on disk under out_kg, or in the qfiles/nfiles about to be written."""
+    c = defaultdict(lambda: [0, 0])
+    if qfiles is None:
+        for p in out_kg.glob("*/questions/*.json"):
+            c[p.parent.parent.name][0] += len(json.loads(p.read_text(encoding="utf-8"))["questions"])
+        for p in out_kg.glob("*/notes/*.json"):
+            c[p.parent.parent.name][1] += len(json.loads(p.read_text(encoding="utf-8")))
+    else:
+        for (br, _), f in qfiles.items():
+            c[br][0] += len(f["questions"])
+        for (br, _), notes in nfiles.items():
+            c[br][1] += len(notes)
+    return c
+
+
+def check_drop(out_kg, qfiles, nfiles, allow, limit=0.05):
+    """Stop before writing anything if a branch would lose more than 5% of its questions or notes (--allow-drop to accept)."""
+    old, new = counts(out_kg), counts(out_kg, qfiles, nfiles)
+    drops = [f"{br} {kind}: {o[i]} -> {new[br][i]}" for br, o in old.items()
+             for i, kind in enumerate(("questions", "notes")) if o[i] and new[br][i] < o[i] * (1 - limit)]
+    if drops and not allow:
+        raise SystemExit("link.py: nothing written; these would drop by more than 5% (re-run with --allow-drop if meant):\n  "
+                         + "\n  ".join(drops))
+
+
+def write_items(out_kg, qfiles, nfiles):
+    """Write every course file first, then delete only stale ones (a course left with no items) under out_kg.
+
+    Writing before deleting means a crash leaves the old files in place, and nothing outside out_kg is touched.
+    """
+    written = set()
+    for kind, files in (("questions", qfiles), ("notes", nfiles)):
+        for (br, cid), data in files.items():
+            p = out_kg / br / kind / f"{cid}.json"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+            written.add(p)
+    stale = [p for kind in ("questions", "notes") for p in out_kg.glob(f"*/{kind}/*.json") if p not in written]
+    for p in stale:
+        p.unlink()
+    if stale:
+        print("removed stale course files:", ", ".join(p.relative_to(out_kg).as_posix() for p in stale))
+    return stale
 
 
 if __name__ == "__main__":

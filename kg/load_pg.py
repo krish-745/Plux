@@ -8,6 +8,7 @@ Called by `uv run --project kb python kg/build.py --load [--reset]` after every 
   questions with no rating (stems) get none.
 """
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -15,9 +16,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 try:
     from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without pipeline/; text then comes from the seed
-    WORK = Path(__file__).resolve().parent.parent / "work" / "cs"
+    WORK = Path(__file__).resolve().parent.parent / "work" / os.environ.get("FUNDA_GRAPH", "cs")
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
 TEXT = WORK / "06_text"
 
 
@@ -106,7 +108,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
     diff = difficulty_ranks(ratings())
-    apath = HERE / "skill_aliases.json"
+    apath = ROOT / "skill_aliases.json"
     aliases = json.loads(apath.read_text(encoding="utf-8")) if apath.exists() else {}
 
     nodes, courses_r, topics_r, skills_r, goals_r = [], [], [], [], []
@@ -210,7 +212,7 @@ def load(conn, data, sources, reset=False):
 # Format: gzip of sections "\. <table> <col,col,...>" followed by that table's rows in Postgres COPY text format.
 # Rows that point at a document carry its sha256, not its uuid, so the seed loads into a database whose documents table
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
-SEED = HERE / "seed" / "kg.seed.gz"
+SEED = ROOT / "seed" / "kg.seed.gz"
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
                   " FROM documents WHERE id IN (SELECT document_id FROM kg_notes UNION SELECT document_id FROM kg_question_sources)"

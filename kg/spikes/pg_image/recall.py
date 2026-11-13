@@ -1,7 +1,7 @@
 """AGE timing on the 30 deepest skills and HNSW top-10 recall at ef_search 40/100/200. Needs spike.py loaded first. Usage: recall.py <url>... (run from the repo root)"""
 import json, sys, time, psycopg
 from collections import defaultdict
-g = json.load(open("kg/cse/out/graph.json", encoding="utf-8"))
+g = json.load(open("kg/cs/cse/out/graph.json", encoding="utf-8"))
 req = defaultdict(set)
 for e in g["edges"]:
     if e["type"] == "requires": req[e["from"]].add(e["to"])

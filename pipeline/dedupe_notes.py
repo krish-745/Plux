@@ -10,7 +10,7 @@ import json, re, sys
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
-from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
+from paths import KG, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 MIN_WORDS = 25  # shorter notes match too easily
@@ -68,7 +68,7 @@ def find_duplicates(text, ids, th=THRESHOLD):
 
 def main(th):
     text = json.loads((WORK / "06_text/notes.json").read_text(encoding="utf-8"))
-    notes = {n["id"]: n for f in sorted((REPO / "kg").glob("*/notes/*.json")) for n in json.loads(f.read_text(encoding="utf-8"))}
+    notes = {n["id"]: n for f in sorted(KG.glob("*/notes/*.json")) for n in json.loads(f.read_text(encoding="utf-8"))}
     clusters, drop_of = find_duplicates(text, list(notes), th)
     top = lambda i: max(notes[i]["covers"], key=lambda c: c["w"])["skill"]
     out = [{"keep": k, "keep_course": notes[k]["course_id"], "drop": [

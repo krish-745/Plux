@@ -77,7 +77,7 @@ def image(row):
 def catalogue():
     """Every known code and title: kg courses, the ME syllabus, and the scraped folder names."""
     seen = {}
-    for p in REPO.glob("kg/*/courses/*.json"):
+    for p in REPO.glob("kg/*/*/courses/*.json"):
         c = json.loads(to_real(p.read_text(encoding="utf-8")))  # kg/ holds aliases; raw data real codes
         seen[c["course_id"].split("_")[0]] = c["course_name"]
     import importlib.util
