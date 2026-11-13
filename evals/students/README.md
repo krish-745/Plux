@@ -43,6 +43,8 @@ python evals/students/check.py      # must print PASS
 - A transcript CGPA equals the mean of the grades shown.
 - The 3 named students match `docs/product/students.md`. For example, N01 claims Arrays and Recursion, but only Arrays is at the bar; N02 has 8 stated hours and 4 real ones.
 - N02 overclaims on purpose: all five of his Customers and Business claims say intermediate, but his real mastery there is 0.15 (`claim_bias` 0.25). The app should test those claims, not trust them.
+- Every row in `students.md` 6.4 has a fixture fact, and `check.py` guards each one. N02 keeps his CGPA above 8 (`constraints.cgpa_floor`), and he learns founder cards fastest, so a simulation never raises a Fork for him. N03 has Software and Product on trial beside Designer (`goal.also_exploring`). She has 3 open-elective slots left, so next semester can hold the design-thinking elective.
+- `open_elective_slots_left` counts the slots left in the whole degree, not this semester's. Stream 3's rules will pin the exact meaning.
 - Every edge case is tested on the data, not the tag. For example, "only claims" means no diagnostic scores, and "unreachable goal" means the hidden weeks needed exceed the weeks left. Each PRD edge case holds in 2 or more students; each I001 case holds in 1 or more.
 - All 4 PS Appendix A personas appear at least twice. All 4 years, 5 or more branches, a wide CGPA and hours spread, every goal type and every resource style are present.
 - Pairwise coverage of I001's dimensions is at least 60% (currently 99%).

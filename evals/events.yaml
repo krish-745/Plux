@@ -84,7 +84,7 @@ cases:
     fixture: {student: N02, why: students.md 6.2 - meetings cut his hours, must: {hidden: real_hours_per_week, op: '<=', value: 4}}
     expect:
       - {change: forecast_updated, tier_source: proposed, tier: 0, detail: readiness by target date recomputed and shown on the card}
-      - {change: propose_trim_to_core, tier_source: proposed, tier: 2, detail: stash a deeper card, readiness cost stated}
+      - {change: propose_trim_to_core, tier_source: PRD, prd_says: "students.md 6.4 (STU-09, TIER-2): waiting for his approval", tier: 2, detail: stash a deeper card, readiness cost stated}
 
   - id: ADP-07
     event: Recommended course rejected

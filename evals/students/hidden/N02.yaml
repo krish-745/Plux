@@ -16,9 +16,9 @@ bar: 0.8
 aptitude:
   sde: 0.46
   ai: 0.24
-  founder: 0.58
-  designer: 0.86
-best_journey: designer
+  founder: 0.75
+  designer: 0.4
+best_journey: founder
 general_ability: 0.4
 mastery:
   arrays: 0.88

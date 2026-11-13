@@ -218,6 +218,8 @@ def apply_edges_hidden(rng, spec, h):
         h["takes_checks_prob"] = round(rng.uniform(0.05, 0.15), 2)
     for c, v in spec.get("mastery_pin", {}).items():  # named students: facts fixed by students.md
         h["mastery"][c] = v
+    for j, v in spec.get("aptitude_pin", {}).items():  # named students: which journey they really learn fastest
+        h["aptitude"][j] = v
     if "claim_bias_pin" in spec:  # named students: a deliberate over- or under-claimer
         h["claim_bias"] = spec["claim_bias_pin"]
     if spec["dims"]["disruptor"] == "leadership_meetings":  # meetings take half the stated hours, after other caps
@@ -405,6 +407,7 @@ def build_visible(rng, sid, spec, h):
         prev = rng.choice([g for g in GOALS if g != d["goal"]])
         history.append({"type": prev, "journey": GOALS[prev][0], "until": "2026-08-01", "source": "self_declared",
                         "strength": "weak", "as_of": "2026-08-01"})
+    exploring = [{"type": g, "journey": GOALS[g][0], "status": "exploring"} for g in spec.get("exploring_pin", [])]
     goal = {
         "type": d["goal"], "journey": journey, "statement": statement,
         "certainty": "dual_with_fallback" if fallback else d["certainty"],
@@ -413,6 +416,8 @@ def build_visible(rng, sid, spec, h):
         "supported": journey is not None,
         "source": "self_declared", "strength": "weak", "as_of": "2026-11-01",
     }
+    if exploring:  # students.md 6.3: more than one journey on trial at once
+        goal["also_exploring"] = exploring
 
     slots = 0 if "no_elective_slots" in e else max(0, 4 - year + rng.choice([0, 0, 1]))
     slots = spec.get("slots", slots)
@@ -425,6 +430,8 @@ def build_visible(rng, sid, spec, h):
         "class_load": fact("heavy" if ("burnout_risk" in e or d["disruptor"] == "heavy_class_hours") else "normal",
                            "self_declared", "weak"),
     }
+    if spec.get("cgpa_floor"):  # students.md 6.2: wants to keep CGPA above a floor
+        constraints["cgpa_floor"] = fact(spec["cgpa_floor"], "self_declared", "weak")
     if "near_cutoff" in e or (prog != "cse" and journey in ("sde", "ai")):
         constraints["eligibility"] = [{"what": "computing minor", "min_cgpa": CUTOFF_MINOR, "source": "assumed",
                                        "strength": "medium", "as_of": "2026-11-01",
@@ -639,12 +646,16 @@ def named_specs():
             # Deliberate overclaim (tech-pm, 2026-11-13): real mastery 0.15 on Customers and Business cards, yet he
             # claims intermediate on all five he names, so the app must test those claims, not trust them.
             "claim_bias_pin": 0.25, "claim_level_pin": {c: "intermediate" for c in NAMED_OVERCLAIM["N02"]},
+            # students.md 6.2: committed founder who keeps CGPA above 8; founder, not designer, is where he learns fastest
+            "cgpa_floor": 8.0, "aptitude_pin": {"founder": 0.75, "designer": 0.4},
             "dims": {"evidence": "all_self_declared", "budget": "small_paid", "consistency": "steady",
                      "disruptor": "leadership_meetings", "certainty": "clear", "resource_style": "text_first",
                      "ai_use": "study_aid", "motivation": "intrinsic", "goal": "startup", "in_mvp": True}}),
         ("N03", "students.md 6.3 (the explorer)", {
             "group": "named", "programme": "cse", "year": 1, "semester": 2,
-            "edges": ["interest_conflicts_evidence"], "stated_hours": 6, "cgpa": 8.4, "slots": 0,
+            "edges": ["interest_conflicts_evidence"], "stated_hours": 6, "cgpa": 8.4, "slots": 3,
+            # students.md 6.3: Software and Product on trial beside Designer; slots counts the whole degree, so not 0
+            "exploring_pin": ["sde", "product_role"],
             "mastery_pin": {"arrays": 0.55, "recursion": 0.5},
             "best_journey": "sde",
             "dims": {"evidence": "all_self_declared", "budget": "free_only", "consistency": "stop_start",
