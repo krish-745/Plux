@@ -77,3 +77,12 @@
 @media (min-width: 901px) {
   [data-edition='mvp'] .mv-plan .graph-map { height: clamp(220px, calc(100dvh - 640px), 390px); }
 }
+
+/* PP2: on a phone the week is a list, one day per row, read top to bottom. */
+@media (max-width: 900px) {
+  [data-edition='mvp'] .mv-plan .mv-week { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-auto-columns: auto; gap: 8px; overflow: visible; padding-bottom: 0; -webkit-mask-image: none; mask-image: none; }
+  [data-edition='mvp'] .mv-plan .mv-week li { grid-template-columns: 64px minmax(0, 1fr); align-items: start; column-gap: 10px; min-height: 0; padding: 10px 12px; }
+  [data-edition='mvp'] .mv-plan .mv-week li > header { grid-row: span 3; margin: 0; padding-top: 2px; }
+  [data-edition='mvp'] .mv-plan .mv-week li > :not(header) { grid-column: 2; }
+  [data-edition='mvp'] .mv-plan .mv-week .mv-sess small { white-space: nowrap; }
+}
