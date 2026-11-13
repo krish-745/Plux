@@ -512,6 +512,23 @@ flowchart TD
 | 10 | The prototype's scene components compute answers in **browser TypeScript** (`frontend/src/scenes` on `wbs/1.1-ui-prototype`, with `Part.secret` marking answer-revealing parts). A server-side leak check and grading can't trust the browser | Run the same component code on the server too (a Node service or a Python port), and send only non-`secret` parts during an attempt | Grade only on the server and keep the browser for drawing. Costs: a port of eight components and their tests | Tech lead + product lead (T008) |
 | 9 | What target do we set for first-words latency? | Measure 30 turns, then set it | Commit to ~1.5 s now. Costs: may not hold on a free-tier provider | Tech lead |
 
+### Proposed defaults (tech-pm, 2026-11-13)
+
+Nothing here is agreed. Each one is a default the owner in the table can overrule. Only question 10 is escalated (`ops/status.md`, T008).
+
+| # | Proposed default | Why |
+|---|---|---|
+| 1 | Help stays available in On your own. Using it makes the pass medium | BRD-07 ("no help") and BRD-15 ("never refused") conflict. BRD-15 is the principle, and CARD-04 already prices help. **The PRD lines conflict, so the product lead confirms** |
+| 2 | Keep CARD-04: any help = medium | One rule. Revisit after the "medium earns half points" question in `ops/status.md` |
+| 3 | Three rungs. The nudge may point to BRD-04 The rule | Restates BRD-15 |
+| 4 | One clarifying question | Restates PROF-05 |
+| 5 | A Professor tool that calls the journey list | No D009 §4 change. Move it to the engine only if stream 5 needs it |
+| 6 | Yes, as a route with a fixed screen | ONB-05 keeps Sharpen as PROF-05's clarifying question, which needs free text |
+| 7 | **Local** classifier, not a model call | `safety-privacy.md` says "a local classifier scores it". A model call would also send text before PII redaction. Stream 2 owns its eval (injection set, false positives) |
+| 8 | "Why?" trace view for admin and the demo only | PROF-02 already makes the Professor explain "why" in words to students (PS 2.5) |
+| 9 | Measure 30 turns (p50, p95), then set the bar | The 1.5 s source isn't checked. Stream 2 adds the latency eval. The rubric scores latency (Engineering, 10%) |
+| 10 | Escalated. Grade on the server; the browser only draws, and gets no `secret` part during an attempt | A leak check can't trust the browser. Port cost: 8 components. Needs the tech lead and the product lead |
+
 ---
 
 ## 12. Research we used, and how far we trust it
