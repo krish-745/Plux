@@ -3,13 +3,13 @@ id: D014
 type: decision
 date: 2026-11-13
 owner: tech-1
-status: proposed
-source: T015; tech-1's calls on 2026-11-13, made after an audit of kg/, pipeline/ and the ME raw data
+status: agreed
+source: T015; tech-1's calls on 2026-11-13, made after an audit of kg/, pipeline/ and the ME raw data; agreed by the tech lead on 2026-11-13
 ---
 
 # D014: The ME graph is a second root next to CSE, with a shared first year and one Postgres schema
 
-**Decision (proposed; needs the tech lead's yes before T015 Part 2):**
+**Decision:**
 - **Two sibling roots.**
   - `kg/cs/` holds `cse/`, `aids/` and `common/`; `kg/me/` holds `me/` and `common/`.
   - Each root builds on its own: `kg/build.py --graph cs|me`.
