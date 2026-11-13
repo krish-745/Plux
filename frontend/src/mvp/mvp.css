@@ -457,3 +457,8 @@
   [data-edition='mvp'] .mv-help.shut > :not(.mv-stuck) { display: none; }
 }
 
+/* V3: the picker on a phone. The guide sits below the toolbar, so the title moves down to clear it, and the list
+   scrolls far enough that the last starter clears the tool pill; a soft fade shows there is more under it. */
+@media (max-width: 600px) {
+  [data-edition='mvp'] .idle { padding-top: 200px; padding-bottom: 150px; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 150px), transparent calc(100% - 96px)); mask-image: linear-gradient(180deg, #000 calc(100% - 150px), transparent calc(100% - 96px)); }
+}

@@ -993,7 +993,9 @@ function createBoard(mvp = false) {
     }
     if (S.phase === 'intro' || S.phase === 'idle' || S.phase === 'loading' || S.phase === 'guess') {
       const x = S.stageBox.w / 2 - pad - size / 2
-      const y = (S.phase === 'loading' ? S.stageBox.h / 2 - size - 96 : S.phase === 'idle' ? 46 : 54) - homeTop
+      /* V3: on a phone the toolbar wraps, so on /mvp the guide waits below it instead of sitting on the speed control. */
+      const idleTop = mvp && phone() ? 92 : 46
+      const y = (S.phase === 'loading' ? S.stageBox.h / 2 - size - 96 : S.phase === 'idle' ? idleTop : 54) - homeTop
       return `translate(${x}px, ${y}px) scale(1.15)`
     }
     return 'translate(0, 0)'
