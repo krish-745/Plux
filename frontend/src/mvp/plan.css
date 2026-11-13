@@ -1,0 +1,30 @@
+/* Plan on /mvp (review P1-P8, PP1-PP5). Loaded after mvp.css; everything is scoped to the MVP edition. */
+
+/* P1: the header's parts sit on the page's grid (the header itself is display: contents), so the view tabs share the
+   title's row and stay pinned while a long view scrolls under them. The tabs carry their own glass, so text never
+   shows through. */
+[data-edition='mvp'] .plan.mv-plan { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 24px; align-content: start; max-width: 1280px; margin: 0 auto; }
+/* Transition wraps component views in a display: contents box, so their own element is the grid item. */
+[data-edition='mvp'] .mv-plan > *, [data-edition='mvp'] .mv-plan > div[style*='contents'] > * { grid-column: 1 / -1; min-width: 0; }
+[data-edition='mvp'] .mv-plan > div[style*='contents'] > * { width: 100%; }
+[data-edition='mvp'] .mv-plan > .mv-plan-head { display: contents; }
+[data-edition='mvp'] .mv-plan-head > * { grid-column: 1; min-width: 0; }
+[data-edition='mvp'] .mv-plan-head > .mv-plan-nav { grid-column: 2; align-self: end; justify-self: end; position: sticky; top: 84px; z-index: 20; }
+[data-edition='mvp'] .mv-plan-title { text-wrap: balance; }
+[data-edition='mvp'] .mv-plan-about { display: grid; gap: 4px; margin-top: 10px; max-width: 64ch; }
+[data-edition='mvp'] .mv-plan-lead { font-size: 16px; line-height: 1.45; color: var(--on); text-wrap: pretty; }
+[data-edition='mvp'] .mv-plan-about .mv-explain { margin-top: 0; font-size: 15px; }
+
+@media (max-width: 900px) {
+  /* PP1: on a phone the header is one column and stays inside 38% of the first screen. */
+  [data-edition='mvp'] .plan.mv-plan { grid-template-columns: minmax(0, 1fr); }
+  [data-edition='mvp'] .mv-plan-head > .mv-plan-nav { grid-column: 1; justify-self: stretch; top: 68px; margin-top: 12px; }
+  [data-edition='mvp'] .mv-plan-nav .t-tabs { display: flex; width: 100%; justify-content: space-between; }
+  [data-edition='mvp'] .mv-plan-nav .t-tab { padding: 0 10px; }
+  [data-edition='mvp'] .mv-plan-goal { font-size: 14px; line-height: 1.35; }
+  [data-edition='mvp'] .mv-plan-goal .mv-forecast { display: none; }
+  [data-edition='mvp'] .plan-head h1.mv-plan-title { font-size: 30px; margin-top: 2px; }
+  [data-edition='mvp'] .mv-plan-about { margin-top: 10px; }
+  [data-edition='mvp'] .mv-plan-lead { font-size: 14.5px; }
+  [data-edition='mvp'] .mv-plan-about .mv-explain { font-size: 14px; }
+}

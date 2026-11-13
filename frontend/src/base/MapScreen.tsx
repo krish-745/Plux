@@ -54,11 +54,11 @@ const link = (a: string, b: string) => {
 /* /mvp: one line per view saying what it is and how it joins the others, so a first visit needs no tour. */
 const EXPLAIN: Record<string, string> = {
   today: 'The steps that fit today, one for each slot of time. Home shows the one you pick.',
-  week: 'The same steps spread over your week. Only today is fixed; the rest moves as you prove things.',
-  tree: 'Your goal broken into branches of skill cards. Courses on your degree teach them; a card turns Proven only when you show it on the Board.',
-  journey: 'Your courses, term by term. Each one feeds skill cards on your journey, and each course has its own skills inside.',
-  skills: 'The skills inside one course and how they build on each other. Pick one to see the evidence behind it.',
-  history: 'Every change to your journey and degree, newest first, with why it happened and a way to undo it.'
+  week: 'The next seven days of steps. Only today is fixed; the rest moves as you prove things.',
+  tree: 'Your goal as skill cards, in branches. A card turns Proven when you show it on the Board.',
+  journey: 'The courses that teach your journey’s cards, term by term. Each course has its own skills inside.',
+  skills: 'The skills inside Data Structures and how they build on each other. Pick one to see the evidence.',
+  history: 'Every change to your journey and degree, newest first, with why it happened.'
 }
 const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening', shaky: 'notYet', new: 'notStarted' }
 
@@ -79,10 +79,12 @@ export default function MapScreen() {
   /* PLAN-04 on /mvp: four reading distances, nearest first (today, this week, this semester, the degree), then the
      change history. The skill map stays one tap away from its course. */
   const views = mvp
-    ? [{ id: 'today', label: 'Today' }, { id: 'week', label: 'This week' }, { id: 'tree', label: 'Journey' }, ...(journey.personaId === 'sde' ? [{ id: 'journey', label: 'Degree' }] : [])]
+    ? [{ id: 'today', label: 'Today' }, { id: 'week', label: 'Week' }, { id: 'tree', label: 'Journey' }, ...(journey.personaId === 'sde' ? [{ id: 'journey', label: 'Degree' }] : []), { id: 'history', label: 'History' }]
     : base
   const ready = readiness()
   const f = forecast(ready)
+  const name = p.goal
+  const title = { today: 'Today, by the time you have', week: 'This week', tree: `${name}, ${ready}% there`, journey: 'Your whole degree', history: 'How your plan has changed', skills: 'Data Structures, skill by skill' }[zoom]
   function setView(v: string) {
     setZoom(v as Zoom)
     if (v !== 'skills') setSel(null)
@@ -131,41 +133,37 @@ export default function MapScreen() {
   }
 
   return (
-    <main ref={page} className="scene plan">
+    <main ref={page} className={cx('scene plan', { 'mv-plan': mvp })}>
       {journeys && (
         <div className="mv-journeys" data-req="PLAN-01">
           <Tabs label="Journey" options={journeys.map((id) => ({ id, label: JOURNEY_NAME[id] }))} value={journey.personaId} quiet onChange={focus} />
         </div>
       )}
-      <header className="plan-head">
-        <div>
-          <p className="h-goal">
+      {mvp ? (
+        /* /mvp: the header's parts sit on the page's own grid (plan.css), so the view tabs stay pinned beside the title
+           while the view scrolls (review P1). One fixed line says what Plan is for; one line per view says how it joins the rest. */
+        <header className="plan-head mv-plan-head">
+          <p className="h-goal mv-plan-goal">
             {p.aim}, by {p.by}
-            {mvp && (
-              <span className="mv-forecast" data-req="PLAN-05">
-                {' '}
-                · Likely {f.lo}–{f.hi}% by then, at 6 hours a week
-              </span>
-            )}
+            <span className="mv-forecast" data-req="PLAN-05">
+              {' '}
+              · Likely {f.lo}–{f.hi}% by then, at 6 hours a week
+            </span>
           </p>
-          <h1>
-            <SwapText text={zoom === 'today' ? 'Today, by the time you have' : zoom === 'week' ? 'This week' : zoom === 'tree' ? `${p.goal}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
+          <h1 className="mv-plan-title">
+            <SwapText text={title} />
           </h1>
-          {mvp && zoom === 'skills' && (
-            <nav className="mv-crumbs" aria-label="Where you are">
-              <button onClick={() => setView('journey')}>Degree</button>
-              <span aria-hidden="true">›</span>
-              <span>Data Structures</span>
-              <span aria-hidden="true">›</span>
-              <b aria-current="page">Skills</b>
-            </nav>
-          )}
-          {mvp && EXPLAIN[zoom] && (
+          <nav className="mv-plan-nav" aria-label="Plan views">
+            {/* Near to far: today, the week, the journey of skill cards, the degree that teaches them, then every change. */}
+            <Tabs label="Plan views" options={views} value={zoom === 'skills' ? 'journey' : zoom} onChange={setView} />
+          </nav>
+          <div className="mv-plan-about">
+            <p className="mv-plan-lead">Plan is your road to {name}: today’s steps, the skill cards you’re building, and the courses that teach them.</p>
             <p key={zoom} className="mv-explain">
               {EXPLAIN[zoom]}{' '}
               {zoom === 'tree' && journey.personaId === 'sde' && (
                 <button className="mv-inline" onClick={() => setView('journey')}>
-                  Which courses feed these?
+                  Which courses teach these?
                 </button>
               )}
               {zoom === 'journey' && (
@@ -174,20 +172,21 @@ export default function MapScreen() {
                 </button>
               )}
             </p>
-          )}
-        </div>
-        {mvp ? (
-          <div className="mv-plan-nav">
-            {/* Near to far: what to do today, this week, the whole journey, the degree under it. History is the log of all four. */}
-            <Tabs label="How far ahead" options={views} value={zoom === 'skills' ? 'journey' : zoom} onChange={setView} />
-            <button className={cx('pill small mv-hist', { on: zoom === 'history' })} aria-pressed={zoom === 'history'} onClick={() => setView(zoom === 'history' ? 'tree' : 'history')}>
-              <Icon name="clock" size={14} /> History
-            </button>
           </div>
-        ) : (
+        </header>
+      ) : (
+        <header className="plan-head">
+          <div>
+            <p className="h-goal">
+              {p.aim}, by {p.by}
+            </p>
+            <h1>
+              <SwapText text={zoom === 'tree' ? `${p.goal}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : 'Data Structures, skill by skill'} />
+            </h1>
+          </div>
           <Tabs label="Plan view" options={views} value={zoom} onChange={setView} />
-        )}
-      </header>
+        </header>
+      )}
 
       <Transition name="board-swap" mode="out-in">
         {zoom === 'today' ? (

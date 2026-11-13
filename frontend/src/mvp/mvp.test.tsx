@@ -88,14 +88,14 @@ describe('/mvp screens', () => {
     expect(screen.queryByText('I moved Databases up to Sem 5')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Something else' })).toBeNull()
   })
-  it('Plan reads near to far, with History apart, and a forecast', async () => {
+  it('Plan reads near to far, then History, and a forecast', async () => {
     mvp(<MapScreen />)
     expect(screen.getByText(/Likely \d+–\d+% by then/)).toBeTruthy()
-    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Today', 'This week', 'Journey', 'Degree']))
-    fireEvent.click(screen.getByRole('button', { name: 'Which courses feed these?' }))
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Today', 'Week', 'Journey', 'Degree', 'History']))
+    fireEvent.click(screen.getByRole('button', { name: 'Which courses teach these?' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Open the Data Structures skills' }))
-    expect(await screen.findByRole('navigation', { name: 'Where you are' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /History/ }))
+    expect(await screen.findByText('Data Structures, skill by skill')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: 'History' }))
     expect(await screen.findByText('Your first plan', {}, { timeout: 3000 })).toBeTruthy()
   })
   it('You shows sources, observations and contest', () => {
