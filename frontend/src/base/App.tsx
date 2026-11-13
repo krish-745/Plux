@@ -37,7 +37,7 @@ import { edition } from './journey'
 import LessonsScreen from '@/scenes/LessonsScreen'
 import { startPersist } from '@/mvp/persist'
 import OpenCardLayer from '@/mvp/holo/OpenCard'
-import HoloDemo from '@/mvp/holo/HoloDemo'
+import DevScreen from '@/mvp/holo/DevScreen'
 import '@/scenes/scenes.css'
 
 const SCREENS = [
@@ -50,7 +50,7 @@ const SCREENS = [
 ]
 /* Only on /mvp: the generated lessons, the checkpoint screen and the admin page. */
 /* On /mvp the Board takes a card (#board/<card>) and plays its lesson; #lessons/<card> is kept as an alias. */
-const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Dev', c: HoloDemo }]
+const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Card art', c: DevScreen }]
 /** The hash names the screen; anything after a slash is for the screen itself (`#board/bst`). */
 const read = (list: typeof SCREENS) => {
   const id = location.hash.slice(1).split('/')[0]
