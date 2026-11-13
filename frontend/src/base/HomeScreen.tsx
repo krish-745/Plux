@@ -196,7 +196,7 @@ export default function HomeScreen() {
         </>
         )}
 
-        {view === '' && <PeekTiles coming={later.length + 2} />}
+        {view === '' && <PeekTiles coming={later.length + 2} next={later[0]} />}
 
         {!mvp && (
         <div className="h-ask">
