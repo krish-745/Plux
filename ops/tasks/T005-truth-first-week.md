@@ -2,12 +2,12 @@
 id: T005
 type: task
 owner: tech-pm
-status: doing
+status: done
 stream: 2
 feeds: [3, 4, 5, 6, 7]
 assigned_by: product-lead
 links: [D007]
-updated: 2026-11-12
+updated: 2026-11-13
 ---
 # T005: Stand up the eval harness and the knowledge-base quality gate
 
@@ -77,3 +77,7 @@ Also pointed the `cards.yaml` header and the README to the open questions in `op
 
 - First CSE data-quality report: `ops/insights/I-404-cse-data-quality.md`. You can rerun it with `python evals/kb_quality.py` (on `wbs/2.2-harness`, 1bff8b2).
 - All three "Done when" items are now met. Still open: moving the gold sets out of `kb/src/kb/eval/` (with tech-3) and posting results on the trails (the Entire login has no project access).
+
+## Closed (tech-pm, 2026-11-13)
+
+All three "Done when" items are met: `python -m evals` runs everything, `evals/events.yaml` exists, and I-404 is the first quality report. The two leftovers moved to T012 (moving the gold sets) and T013 (posting eval results on the trails).
