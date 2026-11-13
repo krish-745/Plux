@@ -15,8 +15,8 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE / "base"
 OUT = HERE / "out"
 PROGRAMS = ("cse", "aids")
-EDGE_TYPES = {"part_of", "requires", "tests", "covers"}
-ITEM_TYPES = {"question", "note"}
+EDGE_TYPES = {"part_of", "requires", "tests", "covers", "needs", "derived_from"}
+ITEM_TYPES = {"question", "note", "goal"}
 
 
 def base_source() -> dict:
@@ -83,6 +83,8 @@ def validate(graph: dict) -> list[str]:
         nodes[n["id"]] = n
     course_ids = {c["course_id"] for c in graph["courses"]}
     for n in nodes.values():
+        if n.get("type") == "goal":
+            continue  # a goal belongs to no course
         if n.get("course_id") not in course_ids:
             errors.append(f"{n['id']}: unknown course {n.get('course_id')}")
 
@@ -113,6 +115,12 @@ def validate(graph: dict) -> list[str]:
             if not (is_skill(src) and is_skill(dst)):
                 errors.append(f"part_of {a} -> {b}: both ends must be skill-tree nodes")
             children[b].append(a)
+        elif t == "needs":
+            if src.get("type") != "goal" or not (is_skill(dst) and dst.get("is_leaf")):
+                errors.append(f"needs {a} -> {b}: must run from a goal to a leaf skill")
+        elif t == "derived_from":
+            if not (src.get("type") == "question" and dst.get("type") == "note"):
+                errors.append(f"derived_from {a} -> {b}: must run from a question to a note")
         elif t == "requires":
             if not (is_skill(src) and src.get("is_leaf")):
                 errors.append(f"requires {a} -> {b}: only leaf skills may require")
