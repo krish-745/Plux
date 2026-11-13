@@ -24,6 +24,31 @@ class RealData(unittest.TestCase):
             self.assertFalse(set(m["requires_micro"]) & set(m["teaches_micro"]))
 
 
+def graph_ids(paths):
+    """Course, topic and skill ids of the graph built from these course files."""
+    graph, _, _, errors = build([json.loads(p.read_text(encoding="utf-8")) for p in paths])
+    assert errors == [], errors
+    return {n["id"] for n in graph["nodes"]} | {c["course_id"] for c in graph["courses"]}
+
+
+class TwoGraphs(unittest.TestCase):
+    """D014: kg/me shares the CSE first year as byte-identical copies, and its own ids never reuse a CS id
+    (Postgres is one schema, with the shared first year loaded once)."""
+    ME = Path(__file__).parent / "me"
+
+    def test_me_first_year_is_an_exact_copy(self):
+        cs, me = HERE / "common" / "courses", self.ME / "common" / "courses"
+        self.assertEqual(sorted(p.name for p in me.glob("*.json")), sorted(p.name for p in cs.glob("*.json")))
+        for p in me.glob("*.json"):
+            self.assertEqual(p.read_bytes(), (cs / p.name).read_bytes(), f"{p.name} differs from kg/cs/common")
+
+    def test_me_ids_do_not_reuse_cs_ids(self):
+        common = sorted(self.ME.glob("common/courses/*.json"))
+        me_only = graph_ids(common + sorted(self.ME.glob("me/courses/*.json"))) - graph_ids(common)
+        clash = me_only & graph_ids(sorted(HERE.glob("*/courses/*.json")))
+        self.assertEqual(clash, set(), "ME ids that a CS course already uses (name ME skills apart, e.g. me_...)")
+
+
 class Rules(unittest.TestCase):
     def test_shared_node_rolls_up_into_both_courses(self):
         a = course("A1", 1, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X"}]}])

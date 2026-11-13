@@ -33,3 +33,16 @@ def test_anonymize_renames_files(tmp_path):
 def test_main_refuses_working_repo():
     with pytest.raises(SystemExit):
         codes.main(codes.REPO)
+
+
+def test_append_takes_next_free_alias_and_never_moves_old_ones(tmp_path, monkeypatch):
+    f = tmp_path / "aliases.json"
+    f.write_text(json.dumps({"QQ2101": "QQX01", "QQ2103": "QQX03"}), encoding="utf-8")
+    monkeypatch.setattr(codes, "ALIASES", f)
+    codes.table.cache_clear()
+    try:
+        tab = codes.append(["QQ2102", "QQ2101", "QQ2104"])
+    finally:
+        codes.table.cache_clear()
+    assert tab == {"QQ2101": "QQX01", "QQ2103": "QQX03", "QQ2102": "QQX02", "QQ2104": "QQX04"}
+    assert json.loads(f.read_text(encoding="utf-8")) == tab

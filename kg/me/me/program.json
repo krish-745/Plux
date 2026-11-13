@@ -1,0 +1,77 @@
+{
+  "program_id": "me",
+  "program_name": "B.Tech in Mechanical Engineering",
+  "department": "Mechanical Engineering",
+  "semesters": {
+    "1": [
+      "MAX01",
+      "CSX02",
+      "PHX01",
+      "CEX01",
+      "EEX02",
+      "HSX01"
+    ],
+    "2": [
+      "MAX02",
+      "CSX03",
+      "CHX02",
+      "MEX03",
+      "MEX04"
+    ],
+    "3": [
+      "MEX05",
+      "MEX12",
+      "MEX13",
+      "MEX14"
+    ],
+    "4": [
+      "MEX17",
+      "MEX18",
+      "MEX19",
+      "MEX20"
+    ],
+    "5": [
+      "MEX22",
+      "MEX23",
+      "MEX24",
+      "MEX25",
+      "MEX26"
+    ],
+    "6": [
+      "MEX31",
+      "MEX32",
+      "MEX33",
+      "MEX34",
+      "MEX35"
+    ],
+    "7": [],
+    "8": []
+  },
+  "electives": {
+    "DE-I": [
+      "MEX39",
+      "MEX40",
+      "MEX41"
+    ],
+    "DE-II": [
+      "MEX42",
+      "MEX43",
+      "MEX44"
+    ],
+    "DE-III": [
+      "MEX45",
+      "MEX46",
+      "MEX47"
+    ],
+    "DE-IV": [
+      "MEX48",
+      "MEX49",
+      "MEX50"
+    ],
+    "DE-V": [
+      "MEX51",
+      "MEX52",
+      "MEX53"
+    ]
+  }
+}
