@@ -5,11 +5,11 @@ Writes work/11_aliases/in/aliases_<k>.md: the same course and module grouping as
 line as `id | name`. The model follows pipeline/ALIASES.md and writes work/11_aliases/out/aliases_<k>.jsonl.
 Then: uv run pipeline/check_aliases.py <batch> <output> for each batch, and uv run pipeline/apply_aliases.py.
 """
-from pathlib import Path
 
 from prep_goals import sections
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
-OUT = Path(__file__).resolve().parent.parent / "work" / "11_aliases"
+OUT = WORK / "11_aliases"
 BATCH = 200
 
 

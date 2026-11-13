@@ -7,9 +7,10 @@ Items that already have an output line in work/08_gen/out/ are left out, so a re
 import json, sys
 from codes import to_alias  # outputs made before the alias switch name items by real course code
 from pathlib import Path
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-KG, GEN = REPO / "kg", REPO / "work" / "08_gen"
+KG, GEN = REPO / "kg", WORK / "08_gen"
 NOTE_WORDS, QUESTIONS = 12000, 20  # per batch; Haiku drops items past roughly this size
 
 
@@ -24,8 +25,8 @@ def done_ids():
 
 
 def main(courses):
-    text = json.loads((REPO / "work/06_text/questions.json").read_text(encoding="utf-8"))
-    ntext = json.loads((REPO / "work/06_text/notes.json").read_text(encoding="utf-8"))
+    text = json.loads((WORK / "06_text/questions.json").read_text(encoding="utf-8"))
+    ntext = json.loads((WORK / "06_text/notes.json").read_text(encoding="utf-8"))
     done = done_ids()
     (GEN / "in").mkdir(parents=True, exist_ok=True)
     for old in (GEN / "in").glob("*.md"):

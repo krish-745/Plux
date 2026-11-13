@@ -8,11 +8,17 @@ Called by `uv run --project kb python kg/build.py --load [--reset]` after every 
   questions with no rating (stems, unsolvable ones) get none.
 """
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+try:
+    from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
+except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without pipeline/; text then comes from the seed
+    WORK = Path(__file__).resolve().parent.parent / "work" / "cs"
 
 HERE = Path(__file__).resolve().parent
-TEXT = HERE.parent / "work" / "06_text"
+TEXT = WORK / "06_text"
 
 
 def _text(name):
@@ -58,7 +64,7 @@ def difficulty_ranks(ratings, levels=10):
 
 
 def ratings():
-    p = HERE.parent / "work" / "10_difficulty" / "ratings.json"
+    p = WORK / "10_difficulty" / "ratings.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 

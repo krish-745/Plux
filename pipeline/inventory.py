@@ -17,11 +17,12 @@ from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from codes import to_real  # noqa: E402
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "Internal Scrapped Data"
-OCR = REPO / "work" / "02_ocr"
-OUT = REPO / "work" / "inventory.csv"
+OCR = WORK / "02_ocr"
+OUT = WORK / "inventory.csv"
 ME_SYLLABUS = RAW / "course-curriculum/ME_mechanical-engineering/ME_B.Tech in Mechanical Engineering.pdf"
 CODE = re.compile(r"\b([A-Z]{2})\s?[-–]?\s?(\d{3,4})\b")
 SKIP = {".DS_Store"}

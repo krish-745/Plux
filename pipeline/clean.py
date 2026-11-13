@@ -14,9 +14,10 @@ import json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from ocr_datalab import OUT as OCR, RAW, REPO, plan  # noqa: E402
+from ocr_datalab import OUT as OCR, RAW, plan  # noqa: E402
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
-CLEAN = REPO / "work" / "03_clean"
+CLEAN = WORK / "03_clean"
 PAGE = re.compile(r"^\{(\d+)\}-{20,}\s*$")
 # Built from pieces so this file never spells the institute's name: scripts/anonymity-check.sh fails on it in any tracked file.
 _CITY, _SHORT = "pa" + "tna", "ii" + "tp"

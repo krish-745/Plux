@@ -5,12 +5,13 @@ Reads work/03_clean/, writes work/04_chunks/<sha>.json for every notes file that
 Consecutive pages under the same heading are grouped and cut at ~600 words.
 Papers are not chunked here: the tagger marks where each question starts and link.py cuts them.
 """
-import json, os, re
+import json, re
 from pathlib import Path
+from paths import SFX, WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-CLEAN = REPO / "work" / "03_clean"
-CHUNKS = REPO / "work" / f"04_chunks{os.environ.get('FUNDA_SFX', '')}"
+CLEAN = WORK / "03_clean"
+CHUNKS = WORK / f"04_chunks{SFX}"
 PAGE = re.compile(r"^<!-- page (\d+) -->$")
 HEADING = re.compile(r"^#{1,4}\s+\**(.+?)\**\s*$")
 MAX_WORDS = 600

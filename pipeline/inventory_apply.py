@@ -16,11 +16,12 @@ Only files with a course and confidence high or medium are renamed. They stay in
 import csv, importlib.util, json, re, sys
 from collections import Counter
 from pathlib import Path
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "Internal Scrapped Data"
-W = REPO / "work" / "inventory"
-FINAL = REPO / "work" / "inventory_final.csv"
+W = WORK / "inventory"
+FINAL = WORK / "inventory_final.csv"
 LOG = W / "renames.csv"
 KINDS = {"pyq", "solution", "tutorial", "assignment", "slides", "notes", "book", "syllabus", "lab", "other"}
 LEVELS = {"btech", "mtech", "msc", "phd", "unknown"}
@@ -98,7 +99,7 @@ def build():
     if problems:
         print("PROBLEMS:\n  " + "\n  ".join(problems))
     cat = inv.catalogue()
-    rows = list(csv.DictReader((REPO / "work/inventory.csv").open(encoding="utf-8")))
+    rows = list(csv.DictReader((WORK / "inventory.csv").open(encoding="utf-8")))
     out = []
     for row in rows:
         r = got.get(row["sha256"][:12])

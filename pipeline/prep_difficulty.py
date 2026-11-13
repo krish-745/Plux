@@ -8,10 +8,11 @@ The model writes work/10_difficulty/out/diff_<k>.jsonl; then pipeline/check_diff
 """
 import json
 from pathlib import Path
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-OUT = REPO / "work" / "10_difficulty"
-TEXT = REPO / "work" / "06_text"
+OUT = WORK / "10_difficulty"
+TEXT = WORK / "06_text"
 BATCH_WORDS = 12000
 CUT = 400
 

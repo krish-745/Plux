@@ -9,9 +9,10 @@ import sys
 from pathlib import Path
 
 from check_goal_links import GOALS, check
+from paths import WORK as _W  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-WORK = REPO / "work" / "09_goals"
+WORK = _W / "09_goals"
 NAMES = {"software_engineer": "Software engineer", "ai_engineer": "AI engineer"}
 
 

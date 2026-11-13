@@ -8,9 +8,10 @@ puts a boundary: 'agree' = both cut or both join at that spot.
 import json, re, statistics as st, sys
 from collections import defaultdict
 from pathlib import Path
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-folder = REPO / (sys.argv[1] if len(sys.argv) > 1 else "work/05_tag_grp")
+folder = REPO / sys.argv[1] if len(sys.argv) > 1 else WORK / "05_tag_grp"
 
 chunks = defaultdict(list)  # sha -> [(pid, words, title)] in batch order
 text = {}
@@ -33,7 +34,7 @@ for f in sorted((folder / "out").glob("groups_*.jsonl")):
             haiku[g["sha"]].append(g)
 
 rule = defaultdict(list)  # sha -> groups of original pids, from the merged chunk files
-for f in (REPO / "work/04_chunks").glob("*.json"):
+for f in (WORK / "04_chunks").glob("*.json"):
     d = json.loads(f.read_text(encoding="utf-8"))
     if d["sha"] in wanted:
         for p in d["pieces"]:

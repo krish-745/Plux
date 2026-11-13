@@ -13,10 +13,11 @@ import csv, json, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from codes import to_real  # noqa: E402
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "Internal Scrapped Data"
-W = REPO / "work" / "inventory"
+W = WORK / "inventory"
 BATCH = 40
 TEXT_CHARS = 1500
 
@@ -42,7 +43,7 @@ def snippet(row):
             return "\n".join((pg.extract_text() or "") for pg in r.pages[:3])
         if ext == ".pptx":
             return zip_text(p, r"ppt/slides/slide\d+\.xml")
-        ocr = REPO / "work/02_ocr" / row["sha256"] / "result.md"
+        ocr = WORK / "02_ocr" / row["sha256"] / "result.md"
         return ocr.read_text(encoding="utf-8", errors="ignore") if ocr.exists() else ""
     if ext == ".pptx":
         return zip_text(p, r"ppt/slides/slide\d+\.xml")
@@ -96,7 +97,7 @@ def main():
     (W / "img").mkdir(parents=True, exist_ok=True)
     (W / "batches").mkdir(parents=True, exist_ok=True)
     (W / "catalogue.txt").write_text(catalogue(), encoding="utf-8")
-    rows = list(csv.DictReader((REPO / "work/inventory.csv").open(encoding="utf-8")))
+    rows = list(csv.DictReader((WORK / "inventory.csv").open(encoding="utf-8")))
     items, seen = [], set()
     for r in rows:
         if r["sha256"] in seen:

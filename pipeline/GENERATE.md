@@ -1,6 +1,8 @@
 # Task: write questions from notes, and solutions, for one batch
 
-You get one batch file `work/08_gen/in/<NAME>.md`. Write your answer to `work/08_gen/out/<NAME>.jsonl` (same name, `.jsonl`) with the Write tool, once, one JSON object per line. Do the whole batch now. Do not stop to report progress before the file is written.
+`<graph>` in a path is the graph being built (`cs` or `me`); the dispatcher fills it in.
+
+You get one batch file `work/<graph>/08_gen/in/<NAME>.md`. Write your answer to `work/<graph>/08_gen/out/<NAME>.jsonl` (same name, `.jsonl`) with the Write tool, once, one JSON object per line. Do the whole batch now. Do not stop to report progress before the file is written.
 
 The batch holds either notes (`=== note id=...`) or exam questions (`=== question id=...`). The text came from OCR, so it may have broken formulas or missing figures.
 

@@ -6,11 +6,11 @@ four criteria in pipeline/DIFFICULTY.md; kg/build.py --load ranks it into the 1 
 """
 import json
 import sys
-from pathlib import Path
 
 from check_difficulty import CRITERIA, check
+from paths import WORK as _W  # noqa: E402  work/<graph>/, see paths.py
 
-WORK = Path(__file__).resolve().parent.parent / "work" / "10_difficulty"
+WORK = _W / "10_difficulty"
 
 
 def main():

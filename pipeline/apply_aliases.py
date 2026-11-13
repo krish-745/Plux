@@ -9,9 +9,10 @@ import sys
 from pathlib import Path
 
 from check_aliases import check
+from paths import WORK as _W  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-WORK = REPO / "work" / "11_aliases"
+WORK = _W / "11_aliases"
 
 
 def main():

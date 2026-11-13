@@ -9,6 +9,7 @@ and the disagreements, so a person can look at them.
 """
 import json, sys
 from pathlib import Path
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -53,7 +54,7 @@ def score(a, b, label, tags):
 
 if __name__ == "__main__":
     new = REPO / sys.argv[1]
-    old = REPO / (sys.argv[2] if len(sys.argv) > 2 else "work/05_tag")
+    old = REPO / sys.argv[2] if len(sys.argv) > 2 else WORK / "05_tag"
     nn, on = notes(new), notes(old)
     score(nn, on, "notes", "covers")
     junk = [k for k in nn if k in on]

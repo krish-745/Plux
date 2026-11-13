@@ -13,9 +13,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "kg"))
 from build import build  # noqa: E402
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 BATCH = 200
-OUT = REPO / "work" / "09_goals"
+OUT = WORK / "09_goals"
 
 
 def sections():

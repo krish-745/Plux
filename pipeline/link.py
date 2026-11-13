@@ -17,8 +17,9 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 from dedupe_notes import find_duplicates  # noqa: E402
 from codes import to_alias  # noqa: E402  kg/ holds course-code aliases; work/ holds real codes
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
-KG, WORK = REPO / "kg", REPO / "work"
+KG = REPO / "kg"
 SFX = os.environ.get("FUNDA_SFX", "")  # "_haiku" reads and writes the Haiku run's folders, leaving the first run alone
 TAG_ROOT, CHUNK_DIR = WORK / f"05_tag{SFX}", WORK / f"04_chunks{SFX}"
 TAG_OUT = TAG_ROOT / "out"

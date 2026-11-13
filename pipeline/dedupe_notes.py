@@ -10,6 +10,7 @@ import json, re, sys
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 MIN_WORDS = 25  # shorter notes match too easily
@@ -66,14 +67,14 @@ def find_duplicates(text, ids, th=THRESHOLD):
 
 
 def main(th):
-    text = json.loads((REPO / "work/06_text/notes.json").read_text(encoding="utf-8"))
+    text = json.loads((WORK / "06_text/notes.json").read_text(encoding="utf-8"))
     notes = {n["id"]: n for f in sorted((REPO / "kg").glob("*/notes/*.json")) for n in json.loads(f.read_text(encoding="utf-8"))}
     clusters, drop_of = find_duplicates(text, list(notes), th)
     top = lambda i: max(notes[i]["covers"], key=lambda c: c["w"])["skill"]
     out = [{"keep": k, "keep_course": notes[k]["course_id"], "drop": [
         {"id": d, "course": notes[d]["course_id"], "pages": notes[d]["pages"], "sim": round(s, 2), "same_top_skill": top(d) == top(k)}
         for d, s in ds]} for k, ds in clusters]
-    (REPO / "work/duplicates.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (WORK / "duplicates.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"threshold {th}: {len(out)} clusters, {len(drop_of)} notes marked as duplicates of {len(notes)}; "
           f"{sum(notes[d]['course_id'] != notes[k]['course_id'] for d, k in drop_of.items())} are in a different course than the kept copy")
 

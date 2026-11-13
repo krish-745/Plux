@@ -19,10 +19,11 @@ import argparse, base64, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from codes import to_alias  # noqa: E402  kg/ program files hold course-code aliases
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "Internal Scrapped Data"
-OUT = REPO / "work" / "02_ocr"
+OUT = WORK / "02_ocr"
 API = "https://www.datalab.to/api/v1/convert"
 PRICE_PER_PAGE = {"lite": 0.0005, "fast": 0.004, "balanced": 0.004, "accurate": 0.01}  # pricing page, 2026-11-11
 MIME = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}  # API rejects octet-stream
@@ -48,7 +49,7 @@ def pages(path):
         return 0
 
 
-INVENTORY = REPO / "work" / "inventory_final.csv"
+INVENTORY = WORK / "inventory_final.csv"
 # Semester 1-2 pairs: the inventory writes the code printed on the page; the graph has a tree for one of each pair.
 PAIRED = {"CH1101": "CH1201", "PH1201": "PH1101", "EE1201": "EE1101", "CE1201": "CE1101", "ME1102": "ME1202",
           "old:CS102": "CS1201"}  # old code: its one new file is slides on trees (Data Structure)
@@ -69,7 +70,7 @@ def plan():
     ledger = OUT / "ledger.jsonl"
     done = {r["sha"]: r for r in map(json.loads, ledger.read_text(encoding="utf-8").splitlines() if ledger.exists() else [])}
     # frozen copy of the manifest from before the raw folder was reorganised (clean.py rewrites manifest.json)
-    man = REPO / "work" / "03_clean" / "manifest_before_reorg.json"
+    man = WORK / "03_clean" / "manifest_before_reorg.json"
     prior = {m["sha"]: m for m in json.loads(man.read_text(encoding="utf-8"))} if man.exists() else {}
     progs = set()
     for b in ("cse", "aids"):

@@ -1,15 +1,17 @@
 # Task: say which course each raw file is from, by its content
 
-You get one batch file `work/inventory/batches/bNN.json`. Each item has `id`, `path`, `ext`, `pages`, and either
+`<graph>` in a path is the graph being built (`cs` or `me`); the dispatcher fills it in.
+
+You get one batch file `work/<graph>/inventory/batches/bNN.json`. Each item has `id`, `path`, `ext`, `pages`, and either
 `text` (the start of the file) or `image` (a PNG of its first page, path relative to the repo root).
 
 File names and folders are often wrong or meaningless. **Judge from the content.** Use the path only as a hint,
 and only when the content says nothing (then confidence is `low`).
 
-Course list: `work/inventory/catalogue.txt` (code and title). Match by the code printed on the page, or by the
+Course list: `work/<graph>/inventory/catalogue.txt` (code and title). Match by the code printed on the page, or by the
 title, or by the subject matter when neither is printed. Exam papers usually print the code and title in the header.
 
-For every item, write one JSON line to `work/inventory/out/bNN.jsonl` (same NN). Use the Write tool once, with all lines:
+For every item, write one JSON line to `work/<graph>/inventory/out/bNN.jsonl` (same NN). Use the Write tool once, with all lines:
 
 ```json
 {"id": "...", "course": "ME2101", "kind": "pyq", "exam": "ESE", "year": "2024", "level": "btech", "topic": "rigid body dynamics", "confidence": "high", "evidence": "header: Dynamics (ME2101) End Semester"}

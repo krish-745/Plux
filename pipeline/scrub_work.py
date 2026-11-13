@@ -11,8 +11,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from clean import EMAIL, ROLL  # noqa: E402
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
-WORK = Path(__file__).resolve().parent.parent / "work"
+
 FOLDERS = ["03_clean", "04_chunks", "04_chunks_pilot", "04_chunks_grp", "05_tag/in", "05_tag_pilot/in", "05_tag_grp/in", "06_text"]
 NO_ASCII_ESCAPE = {"06_text"}  # link.py writes these with ensure_ascii=False
 

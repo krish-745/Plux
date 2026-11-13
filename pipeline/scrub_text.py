@@ -24,9 +24,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from clean import EMAIL, ROLL  # noqa: E402
 from codes import to_alias  # noqa: E402
+from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
-TEXT = REPO / "work" / "06_text"
+TEXT = WORK / "06_text"
 FILES = ("questions.json", "notes.json", "answers.json")
 
 
@@ -89,7 +90,7 @@ def main(argv):
         sys.exit(".anonymity-local is missing or empty: private terms cannot be scrubbed")
     check = "--check" in argv
     if not check:
-        backup = REPO / "work" / "backup_pre_scrub"
+        backup = WORK / "backup_pre_scrub"
         if not backup.exists():
             shutil.copytree(TEXT, backup)
     data = {n: json.loads((TEXT / n).read_text(encoding="utf-8")) for n in FILES}
