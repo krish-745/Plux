@@ -47,3 +47,21 @@ On the four mismatches in N01–N03 (fixed on `wbs/2.1-synthetic-profiles`, 695d
 Also pointed the `cards.yaml` header and the README to the open questions in `ops/status.md`.
 
 **6.4 expected outcomes:** still reading. Yes or changes to follow.
+
+## Reply from tech-pm on students.md 6.4 (2026-11-13)
+
+**Yes to 14 of the 16 rows as written.** Every row now has a fixture fact, and `evals/students/check.py` fails if one drifts (`wbs/2.2-harness`, 6d21ee7). To get there I fixed four of our own fixtures:
+- **N02:** keeps his CGPA above 8 (`constraints.cgpa_floor`).
+- **N02:** learns founder cards fastest. Before, his hidden best journey was Designer, so a simulation could have raised a Fork that 6.4 never asks for.
+- **N03:** has Software and Product on trial beside Designer (`goal.also_exploring`). Before, she had one journey.
+- **N03:** has 3 open-elective slots left. I take back my earlier answer of 0: the field counts the whole degree, and next semester's registration needs a slot.
+
+**Two rows need a change from you:**
+1. **Riya, online assessment.** The row says the sprint "opens". TIER-2 and ADP-10 say a sprint is *proposed* and needs approval. Suggested wording: "A ten-day sprint is proposed; once she approves it opens, and it is stashed afterwards."
+2. **Meher, next semester's registration.** The catalogue has no design-thinking elective. The 69 courses on `wbs/4.1-skill-graph` are Core, departmental electives and 3 interdisciplinary electives, and none is a design course. M-04 (every recommendation exists in the knowledge base) would fail on this row. You can:
+   - ask stream 3 to add the course, if the institute really offers it, or
+   - change the row to "the closest open elective by code, and a plain statement that no design course is offered".
+
+**Still open from before:** add CS1201 Data Structure to Riya's "Has done" row in 6.1.
+
+**Not covered by an eval yet:** Kabir's return checks on outside steps (OUT-03, OUT-04). That's evidence logic, not a 8.5 event, so `events.yaml` doesn't hold it. Stream 2 will add a case once stream 5's evidence code exists.
