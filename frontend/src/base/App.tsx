@@ -75,6 +75,8 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
   useEffect(() => (mvp ? startPersist() : undefined), [mvp])
   const Current = list.find((s) => s.id === screen)!.c
   const inApp = ['today', 'map', 'you', 'fork'].includes(screen)
+  /* G1: on /mvp the screen strip and the dials are dev tools, shown only with ?dev in the URL. Every screen still opens by its hash. */
+  const [dev] = useState(() => !mvp || new URLSearchParams(location.search).has('dev'))
 
   return (
     <Mvp.Provider value={mvp}>
@@ -87,15 +89,17 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       <Transition name="page" mode="out-in">
         <Current key={screen} />
       </Transition>
-      <nav className="proto" aria-label="Prototype screens">
-        {mvp && <span className="mv-badge-nav">MVP</span>}
-        {list.map((s) => (
-          <a key={s.id} href={`#${s.id}`} className={cx({ on: screen === s.id })}>
-            {s.label}
-          </a>
-        ))}
-      </nav>
-      <DialRoot position="bottom-right" theme="dark" defaultOpen={false} />
+      {dev && (
+        <nav className="proto" aria-label="Prototype screens">
+          {mvp && <span className="mv-badge-nav">MVP</span>}
+          {list.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className={cx({ on: screen === s.id })}>
+              {s.label}
+            </a>
+          ))}
+        </nav>
+      )}
+      {dev && <DialRoot position="bottom-right" theme="dark" defaultOpen={false} />}
     </Mvp.Provider>
   )
 }
