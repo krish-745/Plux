@@ -56,6 +56,7 @@ export default function CardsReview() {
                 {STATES.map((p) => (
                   <th key={p} scope="col">{PROOF_WORD[p]}</th>
                 ))}
+                <th scope="col">Locked</th>
               </tr>
             </thead>
             <tbody>
@@ -69,6 +70,11 @@ export default function CardsReview() {
                       </span>
                     </td>
                   ))}
+                  <td>
+                    <span className="mv-rv-sw new">
+                      <ChalkArt id={s.id} art={s.art} proof="new" locked size={48} />
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>

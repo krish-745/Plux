@@ -32,7 +32,7 @@ export default function CardFront({ skill, proof = skill.proof, onOpen, force, c
         {act.verb} ·&nbsp;{act.cost.startsWith('⚡') ? <><Icon name="bolt" bold size={11} />{act.cost.slice(1)}</> : act.cost}
       </span>
       <span className="mv-cf-weight">{WEIGHT_WORD[skill.weight]}</span>
-      <ChalkArt id={skill.id} art={skill.art} proof={proof} className="mv-cf-art" />
+      <ChalkArt id={skill.id} art={skill.art} proof={proof} locked={locked} className="mv-cf-art" />
       <span className="mv-cf-foot">
         <b>{skill.t}</b>
         <small>

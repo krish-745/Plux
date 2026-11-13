@@ -550,7 +550,8 @@
 .mv-cf.claimed::before, .mv-cf.locked::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgb(var(--paper-rgb) / 0.42); pointer-events: none; }
 .mv-cf.locked::before { border-style: dashed; border-color: rgb(var(--paper-rgb) / 0.32); }
 .mv-cf-weight { justify-self: center; padding: 0 max(6px, 6cqw); height: max(18px, 16cqw); display: inline-flex; align-items: center; border-radius: 99px; font-size: max(11px, 8.5cqw); font-weight: 700; line-height: 1; background: color-mix(in srgb, currentColor 12%, transparent); transition: opacity 150ms ease; }
-.mv-cf-art { align-self: center; width: 70cqw; height: auto; max-height: 100%; aspect-ratio: 1; overflow: visible; }
+/* A1: the art is the hero, about two thirds of the card's width, centred between the tag and the title. */
+.mv-cf-art { align-self: center; height: min(76cqw, 100%); width: auto; aspect-ratio: 1; overflow: visible; }
 .mv-cf .ca path { stroke-width: 1.5px; }
 .mv-cf-foot { justify-self: stretch; display: grid; gap: 1.5cqw; min-width: 0; }
 .mv-cf-foot b { font-size: max(13px, 12.5cqw); line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -568,6 +569,7 @@
 /* The chalk drawing: dashed where it isn't earned yet; the piece the Board picks out is filled when proven. */
 .ca path.dash { stroke-dasharray: 2.6 2.9; }
 .ca.new { opacity: 0.6; }
+.ca.locked { opacity: 0.36; }
 .ca.fading { opacity: 0.5; }
 .ca path.hi { fill: var(--sc-hi, var(--accent)); }
 .ca.draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ca-draw 420ms var(--ease-settle) both; animation-delay: calc(var(--i) * 70ms); }

@@ -8,8 +8,8 @@ const all = Object.values(journey.personas).flatMap((p) => p.branches).flatMap((
 describe('card art and actions (review K1-K4)', () => {
   it('every card on both journeys has a chalk drawing of its own idea', () => {
     for (const s of all) expect(ART[artFor(s.id, s.art)], s.id).toBeTruthy()
-    // Different ideas get different drawings: only the shared ones (a first version, a mock pitch, an extra mock) repeat.
-    expect(new Set(all.map((s) => artFor(s.id))).size).toBeGreaterThanOrEqual(all.length - 4)
+    // Different cards get different drawings (review A3); only the two "One extra mock" cards, one idea, share one.
+    expect(new Set(all.map((s) => artFor(s.id))).size).toBe(all.length - 1)
   })
   it('every drawing picks out exactly one piece for Proven', () => {
     for (const [k, strokes] of Object.entries(ART)) expect(strokes.filter((x) => x.hi).length, k).toBe(1)
