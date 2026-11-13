@@ -447,3 +447,13 @@
   [data-edition='mvp'] .home.mv-solo { padding-bottom: 176px; }
   [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 10px; }
 }
+
+/* V2: on a phone the hint ladder is one "Stuck?" button, so the row stays clear of the speech bubble until opened. */
+.mv-stuck { display: none; }
+@media (max-width: 600px) {
+  [data-edition='mvp'] .mv-help .mv-stuck { display: inline-flex; min-height: 44px; }
+  [data-edition='mvp'] .mv-help .mv-stuck[aria-expanded='true'] { background: var(--glass-on); }
+  [data-edition='mvp'] .mv-help > span { display: none; }
+  [data-edition='mvp'] .mv-help.shut > :not(.mv-stuck) { display: none; }
+}
+

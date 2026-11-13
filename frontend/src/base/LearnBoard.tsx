@@ -94,6 +94,8 @@ function createBoard(mvp = false) {
     nailed: false,
     /* MVP: how far up the hint ladder the student went (BRD-15). 0 is none, 4 is "just show me". */
     hint: 0,
+    /* V2: on a phone the hint ladder folds into one "Stuck?" button until it's opened. */
+    helpOpen: false,
     flagKind: '',
     /* Scene mode: the Board plays a generated or stock scene (src/scenes) through the same loop. */
     scene: false,
@@ -286,6 +288,27 @@ function createBoard(mvp = false) {
   function scrollTo(sel: string) {
     nextTick(() => pageEl.current?.querySelector(sel)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
   }
+  /* V2: opening the hint ladder scrolls it clear of the speech bubble, which sits over the page's bottom on a phone. */
+  function toggleHelp() {
+    S.helpOpen = !S.helpOpen
+    if (S.helpOpen) clearBubble()
+  }
+  /* On a phone the question's help row scrolls up just clear of the speech bubble; elsewhere the page goes to the top. */
+  function askScroll() {
+    if (phone()) clearBubble()
+    else scrollTop()
+  }
+  function clearBubble() {
+    nextTick(() => {
+      const page = pageEl.current
+      const row = page?.querySelector('.mv-help')
+      const bubble = document.querySelector('.speech .bubble')
+      if (!page || !row) return
+      const limit = bubble ? bubble.getBoundingClientRect().top - 12 : page.getBoundingClientRect().bottom - 12
+      const over = row.getBoundingClientRect().bottom - limit
+      if (over > 0) page.scrollTo({ top: page.scrollTop + over, behavior: 'smooth' })
+    })
+  }
 
   function reset() {
     run += 1
@@ -299,6 +322,7 @@ function createBoard(mvp = false) {
     S.picked = null
     S.ladderAt = 0
     S.hint = 0
+    S.helpOpen = false
     S.ring = S.pencil = S.pointing = null
     S.beatAt = 0
     S.beatFill = 0
@@ -407,7 +431,7 @@ function createBoard(mvp = false) {
       revealAll()
       S.stage = 'ask'
       S.showSlots = true
-      scrollTop()
+      askScroll()
     } catch (e) {
       if (e !== stale) throw e
     }
@@ -494,6 +518,7 @@ function createBoard(mvp = false) {
     await say(sc().variant.say, id)
     S.stage = 'ask'
     S.showSlots = true
+    askScroll()
   }
   function endScene(text: string) {
     const g = gradeSayBack(sc(), text)
@@ -1015,7 +1040,7 @@ function createBoard(mvp = false) {
     S, face, stageEl, guideEl, inputEl, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
-    submit, openTyping, cycleSpeed, sendFlag, help, showMe, onKeyDown, onKeyUp, measure, exitBoard,
+    submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
     X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene
   }
@@ -1942,7 +1967,10 @@ function ScenePage({ b }: { b: Board }) {
         </div>
       )}
       {(S.stage === 'ask' || S.stage === 'ladder') && (
-        <div className="mv-help fade-up" data-req="BRD-15" role="group" aria-label="Help">
+        <div className={cx('mv-help fade-up', { shut: !S.helpOpen })} data-req="BRD-15" role="group" aria-label="Help">
+          <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
+            Stuck?
+          </button>
           <span>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
           {S.stage === 'ask' && !S.sVar && (
             <>
