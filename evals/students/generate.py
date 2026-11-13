@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 SEED = 15_2026
 BAR = 0.80  # hidden mastery at or above this means the card would be proven
 CUTOFF_MINOR = 7.5  # assumed computing-minor cut-off, until stream 3's rules exist
-CATALOGUE_REF = "origin/wbs/4.1-skill-graph@d279766 kg/{common,cse}/courses"
+CATALOGUE_REF = "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
 
 CARDS = yaml.safe_load((HERE / "cards.yaml").read_text(encoding="utf-8"))
 CARD_IDS = list(CARDS["cards"])
@@ -37,35 +37,36 @@ def core_cards(j: str) -> list[str]:
     return [c for c, d in CARDS["cards"].items() if d["journeys"].get(j) == "C"]
 
 
-# Real course codes, copied from tech-1's skill graph (CATALOGUE_REF). Not merged yet: if the
-# codes change there, update this table. Branches other than CSE have only the common first year.
+# Course aliases (never the institute's codes: 4.1 kg/SCHEMA.md), matched by title to tech-1's graph (CATALOGUE_REF).
+# Known wrong, kept so the RNG stream doesn't move: CSX31, CSX35, CSX36 and CSX46 are DE in the graph, not core.
+# evals/cohort/ reads the graph itself. Branches other than CSE have only the common first year.
 COMMON_Y1 = {
-    1: [("CS1101", "Foundations of Programming", 4.5), ("MA1101", "Calculus and Linear Algebra", 4),
-        ("PH1101", "Physics", 5.5), ("EE1101", "Electrical Sciences", 4.5),
-        ("HS1101", "English for Professionals", 2.5), ("CE1101", "Engineering Graphics", 2.5)],
-    2: [("CS1201", "Data Structure", 4.5), ("MA1201", "Probability Theory and Ordinary Differential Equations", 4),
-        ("CH1201", "Chemistry", 5.5), ("ME1201", "Mechanical Fabrication", 1.5),
-        ("ME1202", "Engineering Mechanics", 4)],
+    1: [("CSX02", "Foundations of Programming", 4.5), ("MAX01", "Calculus and Linear Algebra", 4),
+        ("PHX01", "Physics", 5.5), ("EEX02", "Electrical Sciences", 4.5),
+        ("HSX01", "English for Professionals", 2.5), ("CEX01", "Engineering Graphics", 2.5)],
+    2: [("CSX03", "Data Structure", 4.5), ("MAX02", "Probability Theory and Ordinary Differential Equations", 4),
+        ("CHX02", "Chemistry", 5.5), ("MEX03", "Mechanical Fabrication", 1.5),
+        ("MEX04", "Engineering Mechanics", 4)],
 }
 CSE_CORE = {
-    3: [("CS2101", "Algorithm", 4.5), ("CS2102", "Digital Logic and Computer Organization", 4.5),
-        ("CS2103", "Artificial Intelligence Concepts", 3), ("CS2104", "Discrete Mathematics", 3),
-        ("CS2105", "Optimization Techniques", 3)],
-    4: [("CS2201", "Formal Language and Automata Theory", 3), ("CS2202", "Database and Warehousing", 4),
-        ("CS2203", "Artificial Intelligence", 4.5), ("CS2204", "IT Workshop", 3),
-        ("CS2206", "Computer Architecture", 4.5)],
-    5: [("CS3101", "Operating System", 4.5), ("CS3102", "Computer Network", 4.5),
-        ("CS3103", "Machine Learning", 4.5), ("CS3104", "Compiler", 4.5)],
-    6: [("CS3201", "Cyber Security", 4), ("CS3202", "Deep Learning", 4.5),
-        ("CS3203", "Internet of Things", 4.5), ("CS3207", "Software Engineering", 3)],
-    7: [("CS4101", "Pattern Recognition", 3), ("CS4112", "Graph Theory", 3), ("CS4102", "Principles of Programming Languages", 3)],
+    3: [("CSX06", "Algorithm", 4.5), ("CSX07", "Digital Logic and Computer Organization", 4.5),
+        ("CSX08", "Artificial Intelligence Concepts", 3), ("CSX09", "Discrete Mathematics", 3),
+        ("CSX10", "Optimization Techniques", 3)],
+    4: [("CSX11", "Formal Language and Automata Theory", 3), ("CSX12", "Database and Warehousing", 4),
+        ("CSX13", "Artificial Intelligence", 4.5), ("CSX14", "IT Workshop", 3),
+        ("CSX16", "Computer Architecture", 4.5)],
+    5: [("CSX19", "Operating System", 4.5), ("CSX20", "Computer Network", 4.5),
+        ("CSX21", "Machine Learning", 4.5), ("CSX22", "Compiler", 4.5)],
+    6: [("CSX25", "Cyber Security", 4), ("CSX26", "Deep Learning", 4.5),
+        ("CSX27", "Internet of Things", 4.5), ("CSX31", "Software Engineering", 3)],
+    7: [("CSX35", "Pattern Recognition", 3), ("CSX46", "Graph Theory", 3), ("CSX36", "Principles of Programming Languages", 3)],
 }
 # Which cards a course grade tells us about (grade is derived from the hidden mastery of these).
 COURSE_CARDS = {
-    "CS1101": ["arrays"], "CS1201": ["arrays", "search_trees"], "CS2101": ["recursion", "graphs"],
-    "CS2202": ["databases"], "CS3101": ["scheduling"], "CS3102": ["networks"],
-    "MA1101": ["linear_algebra"], "MA1201": ["probability"], "CS3103": ["regression_classification", "evaluating_model"],
-    "CS3207": ["code_review"], "CS4112": ["graphs"],
+    "CSX02": ["arrays"], "CSX03": ["arrays", "search_trees"], "CSX06": ["recursion", "graphs"],
+    "CSX12": ["databases"], "CSX19": ["scheduling"], "CSX20": ["networks"],
+    "MAX01": ["linear_algebra"], "MAX02": ["probability"], "CSX21": ["regression_classification", "evaluating_model"],
+    "CSX31": ["code_review"], "CSX46": ["graphs"],
 }
 
 PROGRAMMES = {

@@ -62,7 +62,7 @@ takes_checks_prob: 0.67
 withheld:
   reason: CPI not disclosed
   courses_completed:
-  - code: CS1101
+  - code: CSX02
     title: Foundations of Programming
     credits: 4.5
     semester: 1
@@ -70,7 +70,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: MA1101
+  - code: MAX01
     title: Calculus and Linear Algebra
     credits: 4
     semester: 1
@@ -78,7 +78,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: PH1101
+  - code: PHX01
     title: Physics
     credits: 5.5
     semester: 1
@@ -86,7 +86,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: EE1101
+  - code: EEX02
     title: Electrical Sciences
     credits: 4.5
     semester: 1
@@ -94,7 +94,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: HS1101
+  - code: HSX01
     title: English for Professionals
     credits: 2.5
     semester: 1
@@ -102,7 +102,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: CE1101
+  - code: CEX01
     title: Engineering Graphics
     credits: 2.5
     semester: 1
@@ -110,7 +110,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-06-15'
-  - code: CS1201
+  - code: CSX03
     title: Data Structure
     credits: 4.5
     semester: 2
@@ -118,7 +118,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: MA1201
+  - code: MAX02
     title: Probability Theory and Ordinary Differential Equations
     credits: 4
     semester: 2
@@ -126,7 +126,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: CH1201
+  - code: CHX02
     title: Chemistry
     credits: 5.5
     semester: 2
@@ -134,7 +134,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: ME1201
+  - code: MEX03
     title: Mechanical Fabrication
     credits: 1.5
     semester: 2
@@ -142,7 +142,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: ME1202
+  - code: MEX04
     title: Engineering Mechanics
     credits: 4
     semester: 2
@@ -150,7 +150,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2025-12-15'
-  - code: CS2101
+  - code: CSX06
     title: Algorithm
     credits: 4.5
     semester: 3
@@ -158,7 +158,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CS2102
+  - code: CSX07
     title: Digital Logic and Computer Organization
     credits: 4.5
     semester: 3
@@ -166,7 +166,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CS2103
+  - code: CSX08
     title: Artificial Intelligence Concepts
     credits: 3
     semester: 3
@@ -174,7 +174,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CS2104
+  - code: CSX09
     title: Discrete Mathematics
     credits: 3
     semester: 3
@@ -182,7 +182,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CS2105
+  - code: CSX10
     title: Optimization Techniques
     credits: 3
     semester: 3

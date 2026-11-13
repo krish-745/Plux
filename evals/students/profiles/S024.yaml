@@ -16,7 +16,7 @@ cgpa:
   as_of: '2026-11-01'
   reason: not disclosed
 courses_completed:
-- code: CS1101
+- code: CSX02
   title: Foundations of Programming
   credits: 4.5
   semester: 1
@@ -24,7 +24,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2023-12-15'
-- code: MA1101
+- code: MAX01
   title: Calculus and Linear Algebra
   credits: 4
   semester: 1
@@ -32,7 +32,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2023-12-15'
-- code: PH1101
+- code: PHX01
   title: Physics
   credits: 5.5
   semester: 1
@@ -40,7 +40,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2023-12-15'
-- code: EE1101
+- code: EEX02
   title: Electrical Sciences
   credits: 4.5
   semester: 1
@@ -48,7 +48,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2023-12-15'
-- code: HS1101
+- code: HSX01
   title: English for Professionals
   credits: 2.5
   semester: 1
@@ -56,7 +56,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2023-12-15'
-- code: CE1101
+- code: CEX01
   title: Engineering Graphics
   credits: 2.5
   semester: 1
@@ -64,7 +64,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2023-12-15'
-- code: CS1201
+- code: CSX03
   title: Data Structure
   credits: 4.5
   semester: 2
@@ -72,7 +72,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2024-06-15'
-- code: MA1201
+- code: MAX02
   title: Probability Theory and Ordinary Differential Equations
   credits: 4
   semester: 2
@@ -80,7 +80,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2024-06-15'
-- code: CH1201
+- code: CHX02
   title: Chemistry
   credits: 5.5
   semester: 2
@@ -88,7 +88,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2024-06-15'
-- code: ME1201
+- code: MEX03
   title: Mechanical Fabrication
   credits: 1.5
   semester: 2
@@ -96,7 +96,7 @@ courses_completed:
   source: self_declared
   strength: weak
   as_of: '2024-06-15'
-- code: ME1202
+- code: MEX04
   title: Engineering Mechanics
   credits: 4
   semester: 2
@@ -223,4 +223,4 @@ preferences:
     source: self_declared
     strength: weak
     as_of: '2026-11-01'
-catalogue_ref: origin/wbs/4.1-skill-graph@d279766 kg/{common,cse}/courses
+catalogue_ref: origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)

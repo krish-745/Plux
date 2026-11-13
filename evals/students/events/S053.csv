@@ -1,0 +1,151 @@
+event_id,day,bus,kind,context,check_id,signal_type,card,item_id,difficulty,correct,raw_score,hinted,confidence,time_spent_mins,expected_time_mins,detail
+1,0.05,evidence_recorded,attempt,onboarding_check,S053-C01,diagnostic_quiz,graphs,syn:graphs:05,0.464,1,100,0,0.012,9.8,9.0,
+2,0.06,evidence_recorded,attempt,onboarding_check,S053-C01,diagnostic_quiz,graphs,syn:graphs:07,0.609,0,0,0,0.379,13.5,9.0,
+3,0.07,evidence_recorded,attempt,onboarding_check,S053-C01,diagnostic_quiz,graphs,syn:graphs:09,0.755,0,0,0,0.186,9.2,9.0,
+4,0.08,evidence_recorded,attempt,onboarding_check,S053-C01,diagnostic_quiz,graphs,syn:graphs:06,0.536,0,0,0,0.229,12.4,9.0,
+5,0.09,evidence_recorded,attempt,onboarding_check,S053-C01,diagnostic_quiz,graphs,syn:graphs:08,0.682,0,0,0,0.209,8.1,9.0,
+6,0.11,evidence_recorded,attempt,onboarding_check,S053-C02,diagnostic_quiz,code_review,syn:code_review:08,0.682,0,0,0,0.09,14.0,9.0,
+7,0.12,evidence_recorded,attempt,onboarding_check,S053-C02,diagnostic_quiz,code_review,syn:code_review:06,0.536,0,0,0,0.116,7.3,9.0,
+8,0.13,evidence_recorded,attempt,onboarding_check,S053-C02,diagnostic_quiz,code_review,syn:code_review:05,0.464,0,0,0,0.08,12.3,9.0,
+9,0.14,evidence_recorded,attempt,onboarding_check,S053-C02,diagnostic_quiz,code_review,syn:code_review:09,0.755,0,0,0,0.319,8.8,9.0,
+10,0.15,evidence_recorded,attempt,onboarding_check,S053-C02,diagnostic_quiz,code_review,syn:code_review:07,0.609,1,100,0,0.069,10.7,9.0,
+11,0.17,evidence_recorded,attempt,onboarding_check,S053-C03,diagnostic_quiz,linear_algebra,syn:linear_algebra:08,0.682,0,0,0,0.338,11.7,9.0,
+12,0.18,evidence_recorded,attempt,onboarding_check,S053-C03,diagnostic_quiz,linear_algebra,syn:linear_algebra:06,0.536,0,0,0,0.315,9.2,9.0,
+13,0.19,evidence_recorded,attempt,onboarding_check,S053-C03,diagnostic_quiz,linear_algebra,syn:linear_algebra:09,0.755,1,100,0,0.351,6.9,9.0,
+14,0.2,evidence_recorded,attempt,onboarding_check,S053-C03,diagnostic_quiz,linear_algebra,syn:linear_algebra:07,0.609,1,100,0,0.295,13.2,9.0,
+15,0.21,evidence_recorded,attempt,onboarding_check,S053-C03,diagnostic_quiz,linear_algebra,syn:linear_algebra:05,0.464,1,100,0,0.391,6.8,9.0,
+16,0.23,evidence_recorded,attempt,onboarding_check,S053-C04,diagnostic_quiz,probability,syn:probability:06,0.536,1,100,0,0.354,10.3,9.0,
+17,0.24,evidence_recorded,attempt,onboarding_check,S053-C04,diagnostic_quiz,probability,syn:probability:05,0.464,1,100,0,0.393,9.1,9.0,
+18,0.25,evidence_recorded,attempt,onboarding_check,S053-C04,diagnostic_quiz,probability,syn:probability:07,0.609,1,100,0,0.577,8.5,9.0,
+19,0.26,evidence_recorded,attempt,onboarding_check,S053-C04,diagnostic_quiz,probability,syn:probability:09,0.755,1,100,0,0.485,9.5,9.0,
+20,0.27,evidence_recorded,attempt,onboarding_check,S053-C04,diagnostic_quiz,probability,syn:probability:08,0.682,1,100,0,0.472,5.9,9.0,
+21,0.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:03,0.318,1,100,1,0.062,17.2,15,
+22,0.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,0,0,0,0.0,14.4,15,
+23,0.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:03,0.318,0,0,1,0.0,22.2,15,
+24,0.53,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:02,0.245,1,100,0,0.138,11.2,15,
+25,0.54,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:03,0.318,1,100,0,0.0,18.8,15,
+26,0.55,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:10,0.827,0,0,1,0.187,17.3,15,
+27,0.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+28,1.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,0,0,1,0.199,26.4,15,
+29,1.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:03,0.318,1,100,0,0.0,25.6,15,
+30,1.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,1,100,0,0.057,12.8,15,
+31,1.53,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,1,100,0,0.059,28.7,15,
+32,1.545,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 4}"
+33,6.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 5}"
+34,6.6,evidence_recorded,attempt,weekly_check,S053-C05,diagnostic_quiz,arrays,syn:arrays:09,0.755,1,100,0,0.158,9.1,9.0,
+35,6.61,evidence_recorded,attempt,weekly_check,S053-C05,diagnostic_quiz,arrays,syn:arrays:06,0.536,1,100,0,0.106,11.5,9.0,
+36,6.62,evidence_recorded,attempt,weekly_check,S053-C05,diagnostic_quiz,arrays,syn:arrays:07,0.609,0,0,0,0.065,6.6,9.0,
+37,6.63,evidence_recorded,attempt,weekly_check,S053-C05,diagnostic_quiz,arrays,syn:arrays:05,0.464,1,100,0,0.342,8.4,9.0,
+38,6.64,evidence_recorded,attempt,weekly_check,S053-C05,diagnostic_quiz,arrays,syn:arrays:08,0.682,0,0,0,0.151,6.4,9.0,
+39,13.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+40,14.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,0,0,0,0.202,12.5,15,
+41,14.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:11,0.9,0,0,0,0.222,13.5,15,
+42,14.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,0,0,1,0.242,22.5,15,
+43,14.53,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,1,100,0,0.157,16.1,15,
+44,14.54,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,0,0,0,0.347,17.0,15,
+45,14.55,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,1,100,0,0.101,9.4,15,
+46,14.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+47,15.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,0,0,1,0.06,12.3,15,
+48,15.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:10,0.827,0,0,0,0.386,17.0,15,
+49,15.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,0,0,0,0.213,15.0,15,
+50,15.535,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 3}"
+51,20.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 5}"
+52,20.6,evidence_recorded,attempt,weekly_check,S053-C06,diagnostic_quiz,arrays,syn:arrays:08,0.682,1,100,0,0.238,9.0,9.0,
+53,20.61,evidence_recorded,attempt,weekly_check,S053-C06,diagnostic_quiz,arrays,syn:arrays:06,0.536,1,100,0,0.144,7.6,9.0,
+54,20.62,evidence_recorded,attempt,weekly_check,S053-C06,diagnostic_quiz,arrays,syn:arrays:07,0.609,0,0,0,0.181,6.5,9.0,
+55,20.63,evidence_recorded,attempt,weekly_check,S053-C06,diagnostic_quiz,arrays,syn:arrays:05,0.464,1,100,0,0.326,9.0,9.0,
+56,20.64,evidence_recorded,attempt,weekly_check,S053-C06,diagnostic_quiz,arrays,syn:arrays:09,0.755,0,0,0,0.11,7.0,9.0,
+57,27.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+58,28.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:03,0.318,1,100,0,0.246,11.7,15,
+59,28.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,1,100,1,0.134,17.6,15,
+60,28.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,1,100,1,0.223,20.8,15,
+61,28.53,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,1,100,0,0.294,14.2,15,
+62,28.54,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:11,0.9,0,0,0,0.344,14.1,15,
+63,28.55,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:07,0.609,0,0,0,0.372,20.8,15,
+64,28.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+65,29.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,1,100,0,0.296,25.3,15,
+66,29.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:07,0.609,0,0,0,0.349,16.4,15,
+67,29.525,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 2}"
+68,34.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+69,34.6,evidence_recorded,attempt,weekly_check,S053-C07,diagnostic_quiz,arrays,syn:arrays:06,0.536,0,0,0,0.295,10.9,9.0,
+70,34.61,evidence_recorded,attempt,weekly_check,S053-C07,diagnostic_quiz,arrays,syn:arrays:07,0.609,0,0,0,0.259,10.3,9.0,
+71,34.62,evidence_recorded,attempt,weekly_check,S053-C07,diagnostic_quiz,arrays,syn:arrays:08,0.682,1,100,0,0.145,9.6,9.0,
+72,34.63,evidence_recorded,attempt,weekly_check,S053-C07,diagnostic_quiz,arrays,syn:arrays:09,0.755,0,0,0,0.253,9.3,9.0,
+73,34.64,evidence_recorded,attempt,weekly_check,S053-C07,diagnostic_quiz,arrays,syn:arrays:05,0.464,1,100,0,0.268,9.8,9.0,
+74,41.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+75,48.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+76,55.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+77,62.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+78,69.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+79,76.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+80,83.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+81,90.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+82,97.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+83,104.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"
+84,105.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,0,0,0,0.04,11.4,15,
+85,105.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,1,100,0,0.0,26.4,15,
+86,105.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:10,0.827,0,0,0,0.163,12.1,15,
+87,105.53,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,0,0,1,0.088,18.5,15,
+88,105.54,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,1,100,0,0.028,13.4,15,
+89,105.55,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,0,0,1,0.117,22.9,15,
+90,105.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+91,106.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,0,0,0,0.133,9.8,15,
+92,106.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,1,100,0,0.269,20.6,15,
+93,106.525,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 2}"
+94,111.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+95,111.6,evidence_recorded,attempt,weekly_check,S053-C08,diagnostic_quiz,arrays,syn:arrays:07,0.609,0,0,0,0.167,10.5,9.0,
+96,111.61,evidence_recorded,attempt,weekly_check,S053-C08,diagnostic_quiz,arrays,syn:arrays:09,0.755,1,100,0,0.161,10.3,9.0,
+97,111.62,evidence_recorded,attempt,weekly_check,S053-C08,diagnostic_quiz,arrays,syn:arrays:06,0.536,1,100,0,0.187,13.5,9.0,
+98,111.63,evidence_recorded,attempt,weekly_check,S053-C08,diagnostic_quiz,arrays,syn:arrays:05,0.464,0,0,0,0.166,8.1,9.0,
+99,111.64,evidence_recorded,attempt,weekly_check,S053-C08,diagnostic_quiz,arrays,syn:arrays:08,0.682,0,0,0,0.215,8.1,9.0,
+100,112.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:11,0.9,0,0,0,0.199,14.6,15,
+101,112.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,0,0,0,0.071,11.5,15,
+102,112.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,1,100,1,0.094,28.1,15,
+103,112.53,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,1,100,0,0.154,15.0,15,
+104,112.54,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,0,0,0,0.216,12.3,15,
+105,112.55,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,0,0,0,0.364,10.5,15,
+106,112.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+107,113.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:10,0.827,0,0,0,0.265,16.6,15,
+108,113.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:04,0.391,1,100,1,0.338,17.1,15,
+109,113.525,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 2}"
+110,118.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+111,118.6,evidence_recorded,attempt,weekly_check,S053-C09,diagnostic_quiz,arrays,syn:arrays:09,0.755,0,0,0,0.163,8.7,9.0,
+112,118.61,evidence_recorded,attempt,weekly_check,S053-C09,diagnostic_quiz,arrays,syn:arrays:07,0.609,0,0,0,0.281,7.3,9.0,
+113,118.62,evidence_recorded,attempt,weekly_check,S053-C09,diagnostic_quiz,arrays,syn:arrays:08,0.682,0,0,0,0.27,12.5,9.0,
+114,118.63,evidence_recorded,attempt,weekly_check,S053-C09,diagnostic_quiz,arrays,syn:arrays:05,0.464,0,0,0,0.242,7.4,9.0,
+115,118.64,evidence_recorded,attempt,weekly_check,S053-C09,diagnostic_quiz,arrays,syn:arrays:06,0.536,0,0,0,0.2,7.9,9.0,
+116,119.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,1,100,0,0.257,11.6,15,
+117,119.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,0,0,0,0.448,15.8,15,
+118,119.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,1,100,0,0.309,14.4,15,
+119,119.53,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,0,0,0,0.376,18.2,15,
+120,119.54,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:11,0.9,1,100,0,0.347,13.3,15,
+121,119.55,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,1,100,0,0.387,17.0,15,
+122,119.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+123,120.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,0,0,0,0.391,12.2,15,
+124,120.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:05,0.464,1,100,0,0.387,15.3,15,
+125,120.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,1,100,0,0.547,13.5,15,
+126,120.535,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 3}"
+127,125.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 5}"
+128,125.6,evidence_recorded,attempt,weekly_check,S053-C10,diagnostic_quiz,arrays,syn:arrays:08,0.682,1,100,0,0.32,9.4,9.0,
+129,125.61,evidence_recorded,attempt,weekly_check,S053-C10,diagnostic_quiz,arrays,syn:arrays:06,0.536,1,100,0,0.39,9.5,9.0,
+130,125.62,evidence_recorded,attempt,weekly_check,S053-C10,diagnostic_quiz,arrays,syn:arrays:09,0.755,0,0,0,0.268,9.7,9.0,
+131,125.63,evidence_recorded,attempt,weekly_check,S053-C10,diagnostic_quiz,arrays,syn:arrays:07,0.609,0,0,0,0.437,8.6,9.0,
+132,125.64,evidence_recorded,attempt,weekly_check,S053-C10,diagnostic_quiz,arrays,syn:arrays:05,0.464,1,100,0,0.284,8.6,9.0,
+133,126.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:07,0.609,1,100,0,0.46,14.1,15,
+134,126.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:10,0.827,1,100,1,0.348,33.0,15,
+135,126.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:08,0.682,0,0,0,0.335,10.4,15,
+136,126.53,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:07,0.609,0,0,0,0.587,17.1,15,
+137,126.54,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:06,0.536,1,100,0,0.388,14.6,15,
+138,126.55,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:07,0.609,1,100,0,0.245,25.6,15,
+139,126.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+140,127.5,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:08,0.682,0,0,1,0.457,16.6,15,
+141,127.51,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:11,0.9,0,0,1,0.388,15.0,15,
+142,127.52,evidence_recorded,attempt,practice,,active_exercise,arrays,syn:arrays:07,0.609,1,100,0,0.474,15.6,15,
+143,127.535,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 3}"
+144,132.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 5}"
+145,132.6,evidence_recorded,attempt,weekly_check,S053-C11,diagnostic_quiz,arrays,syn:arrays:09,0.755,0,0,0,0.405,9.4,9.0,
+146,132.61,evidence_recorded,attempt,weekly_check,S053-C11,diagnostic_quiz,arrays,syn:arrays:05,0.464,1,100,0,0.44,10.1,9.0,
+147,132.62,evidence_recorded,attempt,weekly_check,S053-C11,diagnostic_quiz,arrays,syn:arrays:08,0.682,0,0,0,0.412,6.9,9.0,
+148,132.63,evidence_recorded,attempt,weekly_check,S053-C11,diagnostic_quiz,arrays,syn:arrays:06,0.536,1,100,0,0.4,5.4,9.0,
+149,132.64,evidence_recorded,attempt,weekly_check,S053-C11,diagnostic_quiz,arrays,syn:arrays:07,0.609,0,0,0,0.409,9.9,9.0,
+150,139.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 0}"

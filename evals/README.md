@@ -11,6 +11,9 @@ Results print to the terminal and go to `evals/out/results.json` (gitignored) so
 | --- | --- | --- |
 | `students/` | 60 synthetic students + 3 named, with hidden answer keys. See its README | Everything |
 | `sim/` | The student simulator (X00) and its validity checks | T010 experiments, M-07, M-09 |
+| `students/semester.py` | Layer 4: the message each student types (with a hidden expected parse, plus 24 hand-written probes) and one simulated semester of events per student. See `students/README.md` | Parser evals (stream 5/6), evidence replay, M-09 |
+| `parse_eval.py` | Scores a goal and rule parser against the layer-4 gold, per target in `students/catalogues.yaml`. Runs the app's keyword parser from `ENGINE_PATH` (no LLM, no keys) | tech-2, tech-lead (the LLM parser next) |
+| `adapters/app_rows.py` | Students and their events as the app's `student`/`evidence` rows and the prototype's `EvidenceEvent`s; counts what each target can't see | tech-2, stream 7 |
 | `events.yaml` | ADP-01..ADP-11 as eval cases: trigger, tier, expected changes, fixture | tech-2 (A4), M-09 |
 | `measures.py` | The 13 measures of PRD section 13, each a number or an honest "not wired" | Trail findings |
 | `adapters/engine.py` | Imports stream 5's engine from `ENGINE_PATH`; never copies it | M-07 now; M-03..M-06, M-09 later |
@@ -48,6 +51,7 @@ Met twice, raise once (D008).
 | misconception | At least 20 cards; after 1 correction, ≥ 70% of trap answers are still wrong by misconception; after all corrections, none | 2026-11-12 | 57 cards, 0.85, 0 |
 | recovery | corr(hidden mastery, share right on 10 items) ≥ 0.8 | 2026-11-12 | 0.82 (fragile: 0.02 above the bar) |
 | determinism | Same seed gives identical attempts | 2026-11-12 | PASS |
+| semester | `students/check_semester.py` passes: rebuild is byte-identical; gold rules valid (and accepted by `app/llm/schemas.py` with `ENGINE_PATH`); all 10 rule kinds and 5 clarify reasons covered; logs in time order; corr(accuracy, hidden mastery) ≥ 0.5; corr(practice volume, real free hours) ≥ 0.6; ADP-01..06, 08..10 fire on their fixtures | 2026-11-13 | PASS (0.52, fragile: 0.02 above the bar; 0.86; 151 accepted) |
 | events.yaml | 11 cases in order; known bus events and tiers; every tier has a source; each fixture meets its `must` predicate | 2026-11-12 | PASS |
 
 ## First engine finding (M-07, 2026-11-12)
@@ -57,6 +61,13 @@ This runs the real `diagnose("gaps")` from `wbs/5.1-research@54f24cc` against 63
 - When it stops, its belief is within 0.15 of the hidden mastery in **37%** of runs. Guessing 0.5 with no questions at all gets **16%**.
 
 The cause is the stop rule. It calls a card "clear" once every leaf has been seen twice and at least 4 questions have been asked, and on a one-leaf card that always happens at 4. The definition of a **usable diagnosis** (belief within 0.15 of the truth) is **proposed** and needs the yes of tech-2 and the tech lead. These results are input for EXP A3. They are not a verdict on the engine.
+
+## First parser finding (2026-11-13)
+
+The app's keyword parser (`wbs/5.1-research@a880c0b`, `app/llm/parse.py`, no LLM) on the 87 layer-4 messages, against `app_harness`. It gets 42 of 87 exactly right. When it should ask, it asks 32 times out of 39. Rule precision is 1.0 and recall 0.43. Three causes, all for tech-2:
+- **The catalogue's codes are invisible to it.** `CODE_RE` and the course-rule patterns want letters then 3 digits (`CS101`). The graph's codes are aliases, letters then 2 digits (`CSX12`, 4.1 `kg/SCHEMA.md`), so an unknown alias like `CSX99` passes the closed-world guard and no `avoid_course` or `require_course` rule is ever read.
+- **Aliases match too loosely and too tightly.** "product designer" hits the `product` alias, so G-PM. "A software engineering job" misses `software engineer`.
+- **Study hours become a class-hours cap** in 28 messages. On 2026-11-14 tech-pm decided that study hours are not class hours (see `students/README.md`).
 
 ## Open, for the leads
 

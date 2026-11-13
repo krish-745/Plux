@@ -52,6 +52,37 @@ python evals/students/check.py      # must print PASS
 - Course codes exist in the generator's copy of the catalogue (`COMMON_Y1`, `CSE_CORE`). It checks against that copy, not the live catalogue, so recheck the table when stream 4 merges.
 - Regenerating gives identical files.
 
+## Layer 4: what they type and what they do
+
+```
+python evals/students/semester.py         # rebuild layer 4 (deterministic; reads layers 1-3, never changes them)
+python evals/students/check_semester.py   # must print PASS; ENGINE_PATH=<wbs/5.1 checkout> also runs the app's schemas
+python -m evals.adapters.app_rows --target app_harness   # the app's student/evidence rows, in evals/out/
+```
+
+| Path | What | Who reads it |
+| --- | --- | --- |
+| `text/<id>.yaml` | The one message the student types at onboarding: goal, horizon, course formats, rules | The app under test |
+| `text/probes.yaml` | 24 hand-written hard cases: too many goals, horizon too long, unknown code, injection, Hinglish, typos, contradictions | The app under test |
+| `events/<id>.csv` | One semester (20 weeks): every practice item and check answer, sessions, skipped steps, and the scripted acts (hours, goal, grade, exam) | The app under test |
+| `hidden/parse/*.yaml` | The expected parse: goal types and journeys, horizon in terms, formats, rules in the app's `RuleSpec` shape, spans that must not become rules, and when to ask instead | **Eval harness only** |
+| `hidden/trace/<id>.yaml` | True mastery at the end of each week, lapsed weeks, answers caused by a misconception, scripted events | **Eval harness only** |
+| `catalogues.yaml` | Harness ids to each system's ids (`app_seed`, `app_harness`, `prototype`, `engine`). A goal mapped to null means "expect a question" | Both |
+
+**How the gold works.** It stores what the student meant in harness ids. A system's expected answer is that intent passed through its row in `catalogues.yaml`. So the same message expects `G-SDE` from the app and `GOAL_SDE` from the prototype, and a designer goal expects a question from the app because its seed has no design goal.
+
+**How the events are made.** `sim-1` plays the student against a fixed, naive app (`POLICY = naive-1`): it works through the lead journey's core cards in order, moves on after 5 right in a row or a passed check, and explains every wrong trap answer once. Weekly time comes from the hidden real hours, with lapsed weeks from the lapse rate. Planned steps come from the stated hours, so the gap shows up as `step_skipped`. Checks come from the chance of taking a check. **Use the logs for replay** (what does the app infer from this history?). **Don't use them to compare tutoring strategies**: the naive policy is baked in, so T010 must run the simulator live.
+
+**Scripted, so each ADP case fires** (`SCRIPTS` in `semester.py`, listed in each trace): N01 takes checks in weeks 1-2 (ADP-02) and gets an assessment notice in week 9 (ADP-10); N02 drops stated hours from 8 to 4 in week 6 (ADP-06); S012 switches to SDE in week 10 (ADP-08); S010 gets a fail entered for MEX04 in week 19 (ADP-05). ADP-07 and ADP-11 are acts by the app and an admin, so no student log holds them.
+
+**Decided 2026-11-14 (tech-pm):**
+- **Study hours are not class hours.** Every student says "I have about N hours a week to study outside class". That is free time, not a `max_weekly_hours` rule; the app's `weekly_hours_cap` caps class hours (default 40). Only an explicit "at most N hours of classes a week" becomes the rule. The app's keyword parser still reads any "N hours a week" as the rule, so tech-2 has a fix to make. These spans stay tagged `contested` in the gold, so `parse_eval.py` keeps counting the misreads on their own.
+- **An unsupported goal with a supported fallback gets a plan for the fallback** (for example "UPSC, or SDE if that doesn't work out"). The parser doesn't ask first, and the reply should say plainly that the first goal can't be planned for.
+
+**What the app can see today** (`app_rows.py`): with the app's sample seed, 0 evidence rows load. Its courses (`CS101`) and skills (`S-*`) share no id with the students' (aliases such as `CSX03`, the 37 cards). With harness ids, 1,691 rows load. 10,143 practice answers have no evidence kind in the app (it stores claims, quizzes, grades and completions only), and 19 students without a disclosed CGPA hit a NOT NULL column. A failed course goes over as a `grade` row, never as `course_completed`.
+
+**Known limits.** 15 students have no supported goal or fallback, so the naive app gives them no practice; their logs hold only checks and skipped steps. 9 of the other 48 clear their queue early and have no practice in the last 4 weeks, which replay could misread as dropping out. ADP-09 is read as the share of checks passed per journey (N03 passes more software checks than design checks). The accuracy bar (0.52 against 0.5) is fragile, because practice items follow a staircase that holds accuracy near 50%.
+
 ## Assumptions to replace
 
 | Assumption | Replace with | Owner |

@@ -93,6 +93,15 @@ def _sections(out):
         tracing.score(obs, "pass", r.returncode == 0)
         tracing.end(obs, output=out["students"], level=None if r.returncode == 0 else "ERROR")
 
+    print("\n== 1b. layer 4: what students type, one semester of events (semester.py)")
+    with tracing.step("semester", as_type="evaluator") as obs:
+        r = subprocess.run([sys.executable, "-B", str(HERE / "students" / "check_semester.py")], capture_output=True, text=True)
+        print(r.stdout.rstrip() if r.stdout.strip() else r.stderr)
+        out["semester"] = "PASS" if r.returncode == 0 else r.stdout
+        ok &= r.returncode == 0
+        tracing.score(obs, "pass", r.returncode == 0)
+        tracing.end(obs, output=out["semester"], level=None if r.returncode == 0 else "ERROR")
+
     print("\n== 2. simulator validity (X00)")
     out["validity"] = []
     with tracing.step("validity", as_type="evaluator", metadata={"sim_version": model.VERSION}) as parent:
