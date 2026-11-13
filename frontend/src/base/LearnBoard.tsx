@@ -1943,7 +1943,7 @@ function ScenePage({ b }: { b: Board }) {
             {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
           </small>
           <h2>
-            <mark>{S.sVar ? ask.prompt : scene.title}</mark>
+            <mark>{S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title}</mark>
           </h2>
         </div>
       )}
@@ -1954,7 +1954,7 @@ function ScenePage({ b }: { b: Board }) {
       {asking && (
         <div className="mv-scene-ask fade-up">
           {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
-          {!points && <p className="mv-scene-q">{ask.prompt}</p>}
+          {(!points || (S.sVar && scene.variant.title)) && <p className="mv-scene-q">{ask.prompt}</p>}
           {!points && (
             <div className="choices" role="group" aria-label="Your answer">
               {options.map((o) => (

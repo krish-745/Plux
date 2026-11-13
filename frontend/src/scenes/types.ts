@@ -43,7 +43,8 @@ export interface Scene {
    * underlined on the board, as in the original's "Smaller goes *left*. Bigger goes *right*." */
   rule: string
   /** BRD-07: an unseen variant, answered with no help. */
-  variant: { data: unknown; ask: Ask; say: string }
+  /** `title` is the variant's question, shown as the heading; then `ask.prompt` is the instruction under the drawing (V4). */
+  variant: { data: unknown; ask: Ask; say: string; title?: string }
   /** BRD-08: open answer, graded against a fixed checklist. */
   sayBack: { prompt: string; checklist: { id: string; label: string; any: string[] }[] }
 }

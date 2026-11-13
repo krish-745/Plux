@@ -69,6 +69,7 @@ export function validateScene(raw: unknown): Checked {
   const v = raw.variant
   if (!isObj(v) || !str(v.say, 240)) errors.push('A scene needs an unseen variant')
   else {
+    if (v.title !== undefined && !str(v.title, 80)) errors.push('A variant title is a short question')
     const vErrs = c.check(v.data)
     if (vErrs.length) errors.push(...vErrs.map((e) => `Variant: ${e}`))
     else {
