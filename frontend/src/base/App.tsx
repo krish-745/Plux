@@ -35,6 +35,8 @@ import ForkScreen from '@/mvp/ForkScreen'
 import { Mvp } from '@/mvp/edition'
 import { edition } from './journey'
 import LessonsScreen from '@/scenes/LessonsScreen'
+import { OpenCardStatic } from '@/mvp/openCard'
+import CardsReview from '@/mvp/CardsReview'
 import { startPersist } from '@/mvp/persist'
 import '@/scenes/scenes.css'
 
@@ -48,7 +50,7 @@ const SCREENS = [
 ]
 /* Only on /mvp: the generated lessons, the checkpoint screen and the admin page. */
 /* On /mvp the Board takes a card (#board/<card>) and plays its lesson; #lessons/<card> is kept as an alias. */
-const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }]
+const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Card art', c: CardsReview }]
 /** The hash names the screen; anything after a slash is for the screen itself (`#board/bst`). */
 const read = (list: typeof SCREENS) => {
   const id = location.hash.slice(1).split('/')[0]
@@ -92,6 +94,7 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       <Transition name="page" mode="out-in">
         <Current key={screen} />
       </Transition>
+      {mvp && <OpenCardStatic />}
       {dev && (
         <nav className="proto" aria-label="Prototype screens">
           {mvp && <span className="mv-badge-nav">MVP</span>}

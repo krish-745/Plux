@@ -115,8 +115,12 @@ const SCREENS = [
   { id: 'you-know', hash: 'you' },
   { id: 'you-proof', hash: 'you', steps: [clickText('Your proof')] },
   { id: 'you-noticed', hash: 'you', steps: [clickText('What I’ve noticed')] },
-  { id: 'you-sound', hash: 'you', steps: [clickText('How I sound')] }
+  { id: 'you-sound', hash: 'you', steps: [clickText('How I sound')] },
+  // Dev only: every card's chalk art in each state, captured as one tall page.
+  { id: 'dev-cards', hash: 'dev/cards', query: 'dev', full: true }
 ]
+/** SCALE=2 captures at twice the pixels, for the detail pass (joints, line ends, borders). */
+const SCALE = Number(process.env.SCALE ?? 1)
 
 async function main() {
   mkdirSync(OUT, { recursive: true })
@@ -125,14 +129,14 @@ async function main() {
   const js = async (expression) => (await c.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.value
   try {
     for (const size of SIZES) {
-      await c.send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: 1, mobile: size.mobile })
+      await c.send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: SCALE, mobile: size.mobile })
       for (const s of SCREENS.filter((x) => !ONLY || ONLY.includes(x.id))) {
         // A fresh, seeded app for every screen: saved state and the Board's first-run flag are cleared or set.
         await c.send('Page.navigate', { url: `${BASE}/mvp#landing` })
         await c.once('Page.loadEventFired')
         await js(`localStorage.clear(); sessionStorage.${s.firstRun ? 'removeItem' : 'setItem'}('funda-board-intro'${s.firstRun ? '' : ", '1'"}); true`)
         const loaded = c.once('Page.loadEventFired')
-        await c.send('Page.navigate', { url: `${BASE}/${s.root ? '' : 'mvp'}?shot=${s.id}#${s.hash}` })
+        await c.send('Page.navigate', { url: `${BASE}/${s.root ? '' : 'mvp'}?shot=${s.id}${s.query ? `&${s.query}` : ''}#${s.hash}` })
         await loaded
         await sleep(2500)
         for (const step of s.pre ?? []) {
@@ -145,7 +149,14 @@ async function main() {
           await sleep(900)
         }
         await sleep(s.settle ?? 800)
-        const { data } = await c.send('Page.captureScreenshot', { format: 'png' })
+        let clip
+        if (s.full) {
+          // Fixed dev tools would land mid-page in a full capture.
+          await js(`document.querySelectorAll('.proto, .dialkit-root, [class*=dialkit]').forEach((e) => (e.style.display = 'none')); true`)
+          const { cssContentSize: box } = await c.send('Page.getLayoutMetrics')
+          clip = { x: 0, y: 0, width: size.width, height: Math.ceil(box.height), scale: 1 }
+        }
+        const { data } = await c.send('Page.captureScreenshot', { format: 'png', ...(clip ? { clip, captureBeyondViewport: true } : {}) })
         writeFileSync(join(OUT, `${s.id}-${size.name}.png`), Buffer.from(data, 'base64'))
         process.stdout.write('.')
       }

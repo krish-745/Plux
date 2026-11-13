@@ -20,6 +20,7 @@ import CalendarStep from '@/mvp/CalendarStep'
 import ChangeCards from '@/mvp/ChangeCards'
 import OutsideStep from '@/mvp/OutsideStep'
 import PeekTiles from '@/mvp/PeekTiles'
+import CardsCollection from '@/mvp/CardsCollection'
 import { PHASE_WORD, SEM_END, phaseOn } from '@/mvp/calendar'
 import { useMvp } from '@/mvp/edition'
 import { log } from '@/mvp/log'
@@ -235,7 +236,9 @@ export default function HomeScreen() {
         )}
         <CardStack cards={deck} scale={1} face={(card, big) => <SkillCard skill={card} big={big} />} />
 
-        {mvp ? (
+        {mvp && view === 'cards' ? (
+          <CardsCollection />
+        ) : mvp ? (
           /* HOME-05: one ring per open journey; the one you lead with comes first. */
           (exploring() ? ([p.id, p.id === 'sde' ? 'pm' : 'sde'] as const) : ([p.id] as const)).map((id, i) => (
             <a key={id} className="row-card h-goal mv-ring" href="#map" data-req="HOME-05">
@@ -267,7 +270,7 @@ export default function HomeScreen() {
           <Icon name="chev" size={18} className="row-go" />
         </a>
         )}
-        {unlock && (
+        {unlock && !(mvp && view === 'cards') && (
           <a className="row-card h-power" href="#map">
             <span className="h-bolt">
               <Icon name="bolt" bold size={20} />
