@@ -169,6 +169,12 @@ export default function MapScreen() {
               · Likely {f.lo}–{f.hi}% by then, at 6 hours a week
             </span>
           </p>
+          {zoom === 'skills' && (
+            /* Review P8: Skills is one course opened from the Degree, so the way back is a pill, not a crumb trail. */
+            <button className="pill small mv-to-degree" onClick={() => setView('journey')}>
+              <Icon name="chev" size={14} /> Degree
+            </button>
+          )}
           <h1 className="mv-plan-title">
             <SwapText text={title} />
           </h1>

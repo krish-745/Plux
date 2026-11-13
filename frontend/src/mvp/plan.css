@@ -6,7 +6,7 @@
 [data-edition='mvp'] .plan.mv-plan { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 24px; align-content: start; max-width: 1280px; margin: 0 auto; }
 /* Transition wraps component views in a display: contents box, so their own element is the grid item. */
 [data-edition='mvp'] .mv-plan > *, [data-edition='mvp'] .mv-plan > div[style*='contents'] > * { grid-column: 1 / -1; min-width: 0; }
-[data-edition='mvp'] .mv-plan > div[style*='contents'] > * { width: 100%; }
+[data-edition='mvp'] .mv-plan > div[style*='contents'] > *, [data-edition='mvp'] .mv-plan > .graph { width: 100%; }
 [data-edition='mvp'] .mv-plan > .mv-plan-head { display: contents; }
 [data-edition='mvp'] .mv-plan-head > * { grid-column: 1; min-width: 0; }
 [data-edition='mvp'] .mv-plan-head > .mv-plan-nav { grid-column: 2; align-self: end; justify-self: end; position: sticky; top: 84px; z-index: 20; }
@@ -65,4 +65,12 @@
   [data-edition='mvp'] .mv-history .mv-h-line .mv-h-row { grid-template-columns: minmax(0, 1fr) 16px; }
   [data-edition='mvp'] .mv-history .mv-h-when { grid-column: 1 / -1; font-size: 12px; margin-bottom: -10px; }
   [data-edition='mvp'] .mv-history .t-acc-panel-inner, [data-edition='mvp'] .mv-history .t-acc-panel-inner dl { padding-left: 0; margin-left: 0; }
+}
+
+/* P8: back to the Degree from one course's skills. */
+[data-edition='mvp'] .mv-plan .mv-to-degree { justify-self: start; height: 44px; margin: 4px 0 2px; padding: 0 16px 0 12px; }
+[data-edition='mvp'] .mv-to-degree svg { transform: rotate(180deg); }
+/* The map is sized to the screen so the evidence under it shows above the tab bar when a skill is picked. */
+@media (min-width: 901px) {
+  [data-edition='mvp'] .mv-plan .graph-map { height: clamp(220px, calc(100dvh - 640px), 390px); }
 }
