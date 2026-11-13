@@ -42,7 +42,14 @@
 /* ── Plan: forecast (PLAN-05), feeds (PLAN-02), history (PLAN-06) ── */
 .mv-forecast { color: var(--soft); font-weight: 500; }
 .course small.mv-feeds { display: block; opacity: 0.7; font-size: 11.5px; line-height: 15px; margin-top: 2px; }
-.mv-history { max-width: 860px; margin: 28px auto 0; }
+.mv-history { max-width: 1200px; margin: 24px auto 0; }
+/* P7: a waiting change is decided in its row. */
+.mv-h-line { display: flex; align-items: center; gap: 12px; }
+.mv-h-line { flex-wrap: wrap; }
+.mv-h-line .mv-h-row { flex: 1 1 300px; min-width: 0; }
+.mv-h-acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
+.mv-history .mv-h-acts .pill.small { margin: 0; width: auto; gap: 6px; padding: 0 14px; }
+@media (max-width: 600px) { .mv-h-acts { padding: 0 0 12px 12px; } }
 .mv-history > .muted { margin: 0 8px 12px; }
 .mv-history ol { padding: 4px 18px; border-radius: 24px; background: var(--row); border: 0.5px solid var(--row-line); }
 .mv-history li { border-top: 1px solid var(--line); }
