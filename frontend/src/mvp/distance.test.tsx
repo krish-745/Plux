@@ -36,6 +36,15 @@ describe('Plan at a distance (PLAN-04)', () => {
     expect(document.querySelectorAll('.mv-strip a.sc-slot .sc').length).toBeGreaterThan(0)
     expect(document.querySelector('.mv-sess')).toBeNull()
   })
+  it('a day with two sessions is one pile that opens in place (review W2)', async () => {
+    const { fireEvent } = await import('@testing-library/react')
+    render(<WeekView />)
+    const pile = document.querySelector<HTMLButtonElement>('.mv-day-pile')!
+    expect(pile.querySelector('.mv-pile-n')!.textContent).toBe('+1')
+    const day = pile.closest('.mv-day')!
+    fireEvent.click(pile)
+    expect(day.querySelectorAll('a.sc-slot')).toHaveLength(2)
+  })
   it('no sprint for the founder journey', () => {
     log.today = 10
     journey.personaId = 'pm'

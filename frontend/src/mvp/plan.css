@@ -20,9 +20,10 @@
 
 /* Line 2: a small ring, then the title. */
 [data-edition='mvp'] .plan-head h1.mv-plan-title { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 40px; line-height: 48px; letter-spacing: -0.01em; text-wrap: balance; font-variant-numeric: tabular-nums; }
-[data-edition='mvp'] .mv-ring { flex: none; width: 36px; height: 36px; fill: none; stroke-width: 4; stroke-linecap: round; }
-[data-edition='mvp'] .mv-ring circle:first-child { stroke: rgb(var(--paper-rgb) / 0.16); }
-[data-edition='mvp'] .mv-ring circle + circle { stroke: var(--text); }
+/* W1: a full faint track with the progress arc in the accent, so it reads as progress, not a spinner. */
+[data-edition='mvp'] .mv-ring { flex: none; width: 32px; height: 32px; fill: none; stroke-width: 4.5; stroke-linecap: round; }
+[data-edition='mvp'] .mv-ring circle:first-child { stroke: rgb(var(--paper-rgb) / 0.2); }
+[data-edition='mvp'] .mv-ring circle + circle { stroke: var(--accent); }
 
 /* Line 3: the forecast, one sentence. */
 [data-edition='mvp'] .mv-plan-sub { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -40,7 +41,7 @@
 
 /* Only the open tab says what it is, in one caption line that cross-fades when the tab changes. */
 [data-edition='mvp'] .mv-tab-desc { display: flex; align-items: center; gap: 12px; margin-top: 12px; animation: mv-plan-fade 200ms ease-out both; }
-[data-edition='mvp'] .mv-tab-desc p { font-size: 13px; line-height: 20px; color: var(--soft); text-wrap: pretty; }
+[data-edition='mvp'] .mv-tab-desc p { flex: 1; min-width: 0; font-size: 13px; line-height: 20px; color: var(--soft); text-wrap: pretty; }
 [data-edition='mvp'] .mv-tab-desc .mv-inline { font-weight: 600; }
 @keyframes mv-plan-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { [data-edition='mvp'] .mv-tab-desc { animation: none; } }
@@ -138,7 +139,7 @@
 [data-edition='mvp'] .mv-strip .mv-day.now > header small { color: var(--soft); }
 [data-edition='mvp'] .mv-day-cards { display: flex; flex-direction: column; gap: 16px; }
 [data-edition='mvp'] .mv-strip .mv-day-cards > li { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; }
-[data-edition='mvp'] .mv-day-cards small { font-size: 13px; line-height: 16px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-edition='mvp'] .mv-day-cards > * > small { font-size: 13px; line-height: 16px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [data-edition='mvp'] .mv-day-card { width: 100%; max-width: 148px; }
 [data-edition='mvp'] .mv-day-card:active { transform: scale(0.96); }
 [data-edition='mvp'] .mv-day-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -165,4 +166,27 @@
 [data-edition='mvp'] .mv-history .mv-h-acts .pill.small:has(svg) { background: var(--paper); color: var(--ground); border-color: transparent; }
 @media (max-width: 900px) {
   [data-edition='mvp'] .mv-history .mv-h-acts { padding-left: 0; }
+}
+
+/* W5: the week's hours sit at the right end of the caption line. */
+[data-edition='mvp'] .mv-tab-desc .mv-hours { flex: none; margin: 0 0 0 auto; }
+[data-edition='mvp'] .mv-tab-desc .mv-hours-bar { width: 120px; }
+
+/* W2: two or more sessions in a day make a small offset pile with a count, so the strip stays one row. */
+[data-edition='mvp'] .mv-day-cards > div { display: flex; flex-direction: column; gap: 8px; }
+[data-edition='mvp'] .mv-day-pile { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+[data-edition='mvp'] .mv-pile-back, [data-edition='mvp'] .mv-pile-top { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; }
+[data-edition='mvp'] .mv-pile-back { transform: translate(6px, -6px) rotate(3deg); transform-origin: 50% 100%; opacity: 0.75; }
+[data-edition='mvp'] .mv-pile-top { box-shadow: 0 1px 0 rgb(0 0 0 / 0.25), var(--drop); }
+[data-edition='mvp'] .mv-pile-n { position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; place-items: center; min-width: 32px; height: 24px; padding: 0 8px; border-radius: 12px; background: var(--ground); color: var(--paper); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-edition='mvp'] .mv-day-pile:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+[data-edition='mvp'] .mv-day-fold { align-self: flex-start; font-size: 13px; }
+@media (max-width: 900px) {
+  [data-edition='mvp'] .mv-tab-desc { flex-wrap: wrap; row-gap: 8px; }
+  [data-edition='mvp'] .mv-tab-desc p { flex-basis: 100%; }
+  [data-edition='mvp'] .mv-tab-desc .mv-hours { margin-left: 0; }
+  [data-edition='mvp'] .mv-strip .mv-day-cards > div { width: 104px; }
+  [data-edition='mvp'] .mv-strip .mv-day { grid-template-columns: 64px minmax(0, 1fr); }
+  [data-edition='mvp'] .mv-strip .mv-day > .mv-day-fold { grid-column: 2; }
+  [data-edition='mvp'] .mv-day-cards > * > small { white-space: normal; }
 }

@@ -11,7 +11,7 @@ import { goalName, journey, persona, readiness } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { feel, rest } from './theme'
-import { WeekView } from '@/mvp/Distance'
+import { WeekHours, WeekView } from '@/mvp/Distance'
 import History from '@/mvp/History'
 import { useMvp } from '@/mvp/edition'
 import { find, forecast, isOn, log, redo, undo } from '@/mvp/log'
@@ -226,6 +226,7 @@ export default function MapScreen() {
                 </button>
               )}
             </p>
+            {zoom === 'week' && <WeekHours />}
           </div>
         </header>
       ) : (

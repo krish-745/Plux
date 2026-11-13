@@ -3,6 +3,7 @@
  * from the same ranking Home uses (next.ts), so what Home says and what Plan shows can't disagree. During a sprint
  * (MVP-09, CAL-03) the week opens with the sprint itself.
  */
+import { useState } from 'react'
 import Icon from '@/base/Icon'
 import SkillCard from '@/base/SkillCard'
 import { cx } from '@/base/cx'
@@ -52,12 +53,41 @@ export function TodayView() {
   )
 }
 
-export function WeekView() {
+/** The week's budget as a thin bar, not a sentence (P3). It sits at the end of the Week caption line (review W5). */
+export function WeekHours() {
   useTrack(journey, log)
+  const total = weekPlan(rank(candidates(), 30, exploring()), log.today, 6).reduce((s, d) => s + d.minutes, 0)
+  const h = Math.round(total / 6) / 10
+  return (
+    <div className="mv-hours">
+      <span className="mv-hours-bar" role="img" aria-label={`${h} of your 6 hours planned`}>
+        <i style={{ width: `${Math.min(100, (total / 360) * 100)}%` }} />
+      </span>
+      <small aria-hidden="true">{h} of 6 h planned</small>
+    </div>
+  )
+}
+
+function DayCard({ p }: { p: Pick }) {
+  const s = skillOf(p.id)
+  return (
+    <li>
+      <a className="sc-slot mv-day-card" href={href(p.id)} aria-label={`${p.t}: ${p.minutes} min, ${kindOf(p)}`}>
+        {s ? <SkillCard skill={s} /> : <span className="mv-day-blank">{p.t}</span>}
+      </a>
+      <small aria-hidden="true">
+        {p.minutes} min · {kindOf(p)}
+      </small>
+    </li>
+  )
+}
+
+export function WeekView({ hours = false }: { hours?: boolean }) {
+  useTrack(journey, log)
+  const [open, setOpen] = useState<number | null>(null)
   const ranked = rank(candidates(), 30, exploring())
   const week = weekPlan(ranked, log.today, 6)
   const sprinting = journey.personaId === 'sde' && (phaseOn(log.today) === 'sprint' || isOn('os-sprint')) && daysToExam(log.today) > 0
-  const total = week.reduce((s, d) => s + d.minutes, 0)
   return (
     <section className="mv-dist" aria-label="This week">
       {sprinting && (
@@ -71,47 +101,67 @@ export function WeekView() {
           </div>
         </aside>
       )}
-      {/* P3: the week's budget as a thin bar, not a sentence. */}
-      <div className="mv-hours">
-        <span className="mv-hours-bar" role="img" aria-label={`${Math.round(total / 6) / 10} of your 6 hours planned`}>
-          <i style={{ width: `${Math.min(100, (total / 360) * 100)}%` }} />
-        </span>
-        <small aria-hidden="true">
-          {Math.round(total / 6) / 10} of 6 h planned
-        </small>
-      </div>
+      {hours && <WeekHours />}
       {/* Override: the week as seven columns of the actual cards, so a day reads as the objects you'll pick up, not
-          rows of text. What kind of session it is sits under its card in words. */}
+          rows of text. A day with more than one session shows a small pile with its count (review W2), so the strip
+          stays one row; opening the pile lays its cards out in the same column. */}
       <ol className="mv-week mv-strip">
-        {week.map((d, i) => (
-          <li key={d.day} className={cx('mv-day', { now: i === 0 })}>
-            <header>
-              <b>{i === 0 ? 'Today' : dayLabel(d.day).split(' ')[0]}</b>
-              <small>{dayLabel(d.day).split(' ').slice(1).join(' ')}</small>
-            </header>
-            {d.picks.length ? (
-              <ul className="mv-day-cards">
-                {d.picks.map((p) => {
-                  const s = skillOf(p.id)
-                  return (
-                    <li key={p.id}>
-                      <a className="sc-slot mv-day-card" href={href(p.id)} aria-label={`${p.t}: ${p.minutes} min, ${kindOf(p)}`}>
-                        {s ? <SkillCard skill={s} /> : <span className="mv-day-blank">{p.t}</span>}
-                      </a>
-                      <small aria-hidden="true">
-                        {p.minutes} min · {kindOf(p)}
-                      </small>
-                    </li>
-                  )
-                })}
-              </ul>
-            ) : (
-              <p className="mv-rest">
-                <Icon name="clock" size={14} /> Free
-              </p>
-            )}
-          </li>
-        ))}
+        {week.map((d, i) => {
+          const [first, ...more] = d.picks
+          const piled = first && more.length > 0 && open !== d.day
+          const s = first && skillOf(first.id)
+          const back = more[0] && skillOf(more[0].id)
+          return (
+            <li key={d.day} className={cx('mv-day', { now: i === 0 })}>
+              <header>
+                <b>{i === 0 ? 'Today' : dayLabel(d.day).split(' ')[0]}</b>
+                <small>{dayLabel(d.day).split(' ').slice(1).join(' ')}</small>
+              </header>
+              {!first ? (
+                <p className="mv-rest">
+                  <Icon name="clock" size={14} /> Free
+                </p>
+              ) : piled ? (
+                <div className="mv-day-cards">
+                  <div>
+                  <button
+                    className="sc-slot mv-day-card mv-day-pile"
+                    aria-expanded="false"
+                    aria-label={`${d.picks.length} sessions: ${d.picks.map((p) => p.t).join(', ')}. Show them`}
+                    onClick={() => setOpen(d.day)}
+                  >
+                    <span className="mv-pile-back" aria-hidden="true">
+                      {back ? <SkillCard skill={back} /> : <span className="mv-day-blank" />}
+                    </span>
+                    <span className="mv-pile-top" aria-hidden="true">
+                      {s ? <SkillCard skill={s} /> : <span className="mv-day-blank">{first.t}</span>}
+                    </span>
+                    <span className="mv-pile-n" aria-hidden="true">
+                      +{more.length}
+                    </span>
+                  </button>
+                  <small aria-hidden="true">
+                    {d.minutes} min · {d.picks.length} sessions
+                  </small>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <ul className="mv-day-cards">
+                    {d.picks.map((p) => (
+                      <DayCard key={p.id} p={p} />
+                    ))}
+                  </ul>
+                  {more.length > 0 && (
+                    <button className="mv-inline mv-day-fold" onClick={() => setOpen(null)}>
+                      Stack them
+                    </button>
+                  )}
+                </>
+              )}
+            </li>
+          )
+        })}
       </ol>
     </section>
   )
