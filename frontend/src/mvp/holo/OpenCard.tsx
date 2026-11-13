@@ -86,9 +86,9 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
 
   /* the card leaves its slot the moment its copy appears, and comes back when the copy lands home */
   useLayoutEffect(() => {
+    /* the slot it left stays as an empty outline of the same shape until the card comes home */
     const src = card.from as HTMLElement
-    const was = src.style.opacity
-    src.style.opacity = '0'
+    src.setAttribute('data-hc-away', '')
     if (!reduce) {
       springs.current = makeSprings()
       draw()
@@ -97,7 +97,7 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
     fly.current?.focus({ preventScroll: true })
     return () => {
       cancelAnimationFrame(raf)
-      src.style.opacity = was
+      src.removeAttribute('data-hc-away')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

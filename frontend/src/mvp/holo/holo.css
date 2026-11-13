@@ -49,6 +49,10 @@
 .hc[data-foil='art'] .hc-glit { opacity: calc((0.55 + var(--hyp) * 0.45) * var(--foil)); }
 .hc[data-foil='none'] .hc-holo, .hc[data-foil='none'] .hc-glit { display: none; }
 
+/* the slot an open card left: empty, outlined, the same radius (outline follows border-radius) */
+[data-hc-away] { background: transparent !important; box-shadow: none !important; outline: 1.5px dashed color-mix(in srgb, var(--paper) 28%, transparent); outline-offset: -1.5px; }
+[data-hc-away] > * { visibility: hidden; }
+
 /* ── the open card: a backdrop, and the card flown from where it was to the middle ── */
 .hc-layer { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
 .hc-backdrop { position: absolute; inset: 0; pointer-events: auto; background: radial-gradient(60% 46% at 50% 46%, rgb(232 154 60 / 0.14), #0000 70%), radial-gradient(120% 90% at 50% 40%, rgb(var(--ground-rgb) / 0.78), rgb(var(--ground-rgb) / 0.94)); opacity: 0; transition: opacity 300ms var(--ease-settle); }
