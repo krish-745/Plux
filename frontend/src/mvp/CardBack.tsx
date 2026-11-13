@@ -11,7 +11,7 @@ import { ProofGlyph } from '@/base/SkillCard'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import ChalkArt from './ChalkArt'
-import { BAR, actionLabel, cardAction, nextCheck } from './cardAction'
+import { actionLabel, barFor, cardAction, nextCheck } from './cardAction'
 import { evidence, evidenceFor } from './evidence'
 
 const STRENGTH = { strong: 'Strong', medium: 'Medium', weak: 'Weak' } as const
@@ -41,7 +41,6 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
     <div className={cx('mv-cb', proof, skill.weight, { locked })} aria-label={`${skill.t}, ${locked ? 'locked' : PROOF_WORD[proof]}`}>
       <div className="mv-cb-in">
       <header className="mv-cb-head">
-        <ChalkArt id={skill.id} art={skill.art} proof={proof} locked={locked} className="mv-cb-art" />
         <span className="mv-cb-name">
           <span className="mv-cb-weight">{WEIGHT_WORD[skill.weight]}</span>
           <b>{skill.t}</b>
@@ -54,7 +53,7 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
 
       <section className="mv-cb-sec">
         <h3>To prove it</h3>
-        <p>{BAR}</p>
+        <p>{barFor(skill)}</p>
       </section>
 
       <section className="mv-cb-sec">
@@ -93,6 +92,11 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
           )}
         </section>
       )}
+
+      {/* the card's own drawing fills what the words leave, faintly, so a short card back isn't a hole (U2) */}
+      <span className="mv-cb-art" aria-hidden="true">
+        <ChalkArt id={skill.id} art={skill.art} proof={proof} locked={locked} />
+      </span>
 
       <footer className="mv-cb-foot">
         <small>{nextCheck(skill, proof)}</small>

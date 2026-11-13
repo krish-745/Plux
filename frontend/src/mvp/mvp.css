@@ -33,7 +33,7 @@
 .mv-learnt { margin-top: 8px; }
 .mv-else { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 .mv-else-btn { height: 32px; padding: 0 12px; border-radius: 16px; font-size: 14px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
-.mv-else-btn:hover { color: var(--text); }
+@media (hover: hover) { .mv-else-btn:hover { color: var(--text); } }
 .mv-else-opt { display: grid; gap: 2px; padding: 10px 14px; border-radius: 16px; background: var(--row); border: 0.5px solid var(--row-line); text-align: left; max-width: 240px; }
 .mv-else-opt:hover { background: var(--row-up); transform: translateY(-1px); }
 .mv-else-opt b { font-size: 14.5px; line-height: 18px; }
@@ -328,7 +328,9 @@
 .home.mv-solo .h-centre { padding-top: clamp(200px, 27vh, 248px); }
 .home.mv-sub { grid-template-columns: minmax(0, 1fr); max-width: 600px; margin: 0 auto; padding: 96px 16px 140px; row-gap: 16px; }
 .home.mv-sub .h-side { margin-top: 0; }
-.home.mv-sub .h-cards .stk-box { align-self: center; }
+/* U1: the pile sits on the page's one left edge at 70%, and its fan room above and below doesn't push the collection down.
+   The offsets are the stage's empty margins around the resting pile (CardStack's STAGE), scaled by 0.7. */
+.home.mv-sub .h-cards .stk-box { align-self: flex-start; margin: -28px 0 -36px -83px; }
 .mv-sub-head { display: grid; justify-items: start; gap: 10px; }
 .mv-sub-head h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
 .mv-back { transform: rotate(180deg); }
@@ -629,7 +631,8 @@
 .mv-cb.claimed::before, .mv-cb.locked::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgb(var(--paper-rgb) / 0.42); pointer-events: none; }
 .mv-cb.locked::before { border-style: dashed; border-color: rgb(var(--paper-rgb) / 0.32); }
 .mv-cb-head { display: flex; align-items: center; gap: 4cqw; }
-.mv-cb-art { flex: none; width: 24cqw; height: 24cqw; }
+.mv-cb-art { flex: 1 1 0; min-height: 0; display: grid; place-items: center; opacity: 0.22; }
+.mv-cb-art svg { width: auto; height: 100%; max-height: 46cqw; aspect-ratio: 1; }
 .mv-cb-name { display: grid; gap: 1cqw; min-width: 0; justify-items: start; }
 .mv-cb-weight { padding: 0 max(6px, 2.4cqw); height: max(18px, 6cqw); display: inline-flex; align-items: center; border-radius: 99px; font-size: max(11px, 3.4cqw); font-weight: 700; line-height: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
 .mv-cb-name b { font-size: max(16px, 7.2cqw); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
@@ -649,7 +652,7 @@
   background: color-mix(in srgb, currentColor 10%, transparent); }
 .mv-cb-chips i.free { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent); }
 .mv-cb-ring { flex: none; }
-.mv-cb-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 3cqw; }
+.mv-cb-foot { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; }
 .mv-cb-foot small { font-size: max(11px, 3.6cqw); font-weight: 700; opacity: 0.8; text-wrap: balance; }
 .mv-cb-go { flex: none; min-height: 40px; }
 .mv-cb-go:not(.accent) { background: var(--sc-ink); color: var(--sc); border-color: transparent; box-shadow: none; }
@@ -691,6 +694,25 @@
 @keyframes mv-reveal-in { from { opacity: 0; transform: translateY(4px); } }
 @media (max-width: 600px) { .mv-reveal { gap: 14px; padding: 12px; } .mv-reveal-card { --cf-w: 108px; } }
 @media (prefers-reduced-motion: reduce) { .mv-reveal-card, .mv-reveal-card *, .mv-reveal-copy > * { animation-duration: 1ms !important; animation-delay: 0ms !important; } }
+
+/* ── H-T: how long you have, as minutes on the step card. The step cross-fades (200ms) when the answer changes. ── */
+.mv-time { display: grid; justify-items: center; gap: 8px; }
+.mv-time-chips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 4px; border-radius: 99px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.mv-time-lead { padding: 0 6px 0 10px; font-size: 14px; font-weight: 600; color: var(--soft); }
+.mv-time-chip { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 700; color: var(--soft); font-variant-numeric: tabular-nums; transition: background-color 150ms ease, color 150ms ease; }
+@media (hover: hover) { .mv-time-chip:not(.on):hover { color: var(--text); background: var(--glass-on); } }
+.mv-time-chip.on { color: var(--text); background: var(--glass-on); }
+.mv-time-chip:focus-visible, .mv-time-other:focus-within { outline: 2px solid var(--paper); outline-offset: 2px; }
+.mv-time-chip:active { transform: scale(0.96); }
+.mv-time-other input { width: 3ch; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: right; outline: none; -moz-appearance: textfield; }
+.mv-time-other input::-webkit-inner-spin-button, .mv-time-other input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.mv-time-cap { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.mv-swap { animation: mv-swap 200ms ease-out both; }
+.mv-swap .t-stagger-line { transition: none; }
+@keyframes mv-swap { from { opacity: 0; } }
+@media (max-width: 600px) { .h-say.mv-swap h1 { min-height: 2lh; } .mv-time-lead { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mv-swap { animation: none; } .mv-time-chip:active { transform: none; } }
+.mv-addon { text-decoration: none; color: var(--text); }
 
 /* ── #dev/cards: the art review page (dev only) ── */
 .mv-review { min-height: 100dvh; padding: 40px 48px 80px; background: var(--ground); color: var(--text); font-family: var(--ui); }

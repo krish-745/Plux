@@ -39,8 +39,44 @@ export function actionLabel(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof
   return { fading: 'Review it', practising: 'Practise it', proven: 'Keep it fresh', claimed: 'Prove it', new: 'Start it' }[proof]
 }
 
-/** What a student must show for the card to count as proven (CARD rules: strong evidence, then once more later). */
-export const BAR = 'Right on your own, no hints, then once more a week later'
+/**
+ * What each card asks you to do on your own to count as proven (U2): the card's own task, in student words. The
+ * evidence rule behind every one is the same (two strong passes, one unseen and alone: evidence.ts), so the page says
+ * that once and each card says only its task. Sample data until the curriculum writes these.
+ */
+const BAR_OF: Record<string, string> = {
+  arrays: 'Pick the right array move for 3 new problems, no hints',
+  recursion: 'Trace a fresh recursive call to its base case and back',
+  bst: 'Place a new value in an unseen tree and say why it goes there',
+  graphs: 'Choose BFS or DFS for a new problem and walk it by hand',
+  balancing: 'Rotate an unbalanced tree back into shape',
+  sched: 'Order a fresh set of jobs and justify the policy',
+  sql: 'Write a query that joins two tables and returns the right rows',
+  net: 'Follow one request hop by hop and name each layer',
+  dist: 'Explain how three nodes agree when one goes quiet',
+  git: 'Review a pull request and catch the real bug in it',
+  project: 'Ship one thing to a live URL that someone else can open',
+  design: 'Sketch a service that keeps working when traffic doubles',
+  timed: '70% on a timed medium set',
+  mock: 'Clear two mock rounds on the rubric',
+  retake: 'Clear one more mock round on the rubric',
+  retakep: 'Pitch once more and answer every follow-up',
+  problem: 'Turn a messy complaint into one problem you can test',
+  interviews: 'Run an interview that never leads the witness',
+  segments: 'Pick one segment and show why it comes first',
+  jtbd: 'Name the job a customer hires a product for, from their words',
+  metrics: 'Find where a funnel leaks and the number that proves it',
+  priority: 'Rank five ideas by impact and effort and defend the top one',
+  proto: 'Make a rough prototype someone can click through',
+  pricing: 'Run an A/B price test and read the result correctly',
+  unit: 'Work out what one customer earns you after costs',
+  gtm: 'Draw a loop that brings in your next ten users',
+  pitch: 'Tell the story in three slides and land the ask',
+  terms: 'Read a term sheet and say who owns what after the round',
+  mvp: 'Build the smallest version that tests your one big guess',
+  mockpitch: 'Pitch to a mock investor and handle the hard question'
+}
+export const barFor = (s: Pick<Skill, 'id' | 'ev'>) => BAR_OF[s.id] ?? 'Do it once on your own, then again on a fresh one'
 
 /** When the card next asks for a check, in plain words. */
 export function nextCheck(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof: Proof) {
