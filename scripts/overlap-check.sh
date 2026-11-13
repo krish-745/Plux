@@ -3,6 +3,7 @@
 # For every open remote branch it lists the files changed since it left origin/main and maps them to
 # streams with ops/streams.yaml.
 #   FAIL  the same file is changed differently on two open branches (two people doing one thing)
+#   FAIL  a wbs/ branch merged unmerged commits from another stream's wbs/ branch (merging it would ship their work)
 #   NOTE  the same file is identical on two branches, or one branch is stacked on the other: merge one first
 #   WARN  a branch has ops/ files main has never had: standups read main, so they go unseen
 #   WARN  a branch carries commits already on main under another ID (cut from a stale base)
@@ -71,6 +72,18 @@ for b in branches:
         foreign = {s: n for s, n in streams.items() if s != int(m.group(1))}
         for s, n in sorted(foreign.items()):
             print(f"WARN {name}: edits {n} file(s) owned by stream {s} ({cfg['streams'][s]['name']})")
+        # another stream's unmerged branch merged in: merging this one would ship their work too (2026-11-13)
+        anc = lambda x, y: subprocess.run(["git", "merge-base", "--is-ancestor", x, y]).returncode == 0
+        merged_in = [p for l in git("rev-list", "--merges", "--parents", f"origin/main..{b}").splitlines()
+                     for p in l.split()[2:] if not anc(p, "origin/main")]
+        for o in branches:
+            om = re.match(r"wbs/(\d+)\.", o.removeprefix("origin/"))
+            if not om or om.group(1) == m.group(1):
+                continue
+            if any(anc(p, o) for p in merged_in):
+                print(f"FAIL {name}: merged unmerged commits from {o.removeprefix('origin/')} (another stream); "
+                      f"rebuild the branch without that merge, never revert it")
+                fail = 1
 from functools import lru_cache
 @lru_cache(None)
 def inside(a, b):  # branch a is fully contained in branch b (b was cut from a)

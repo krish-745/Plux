@@ -10,7 +10,7 @@ new=$(python3 - <<'EOF'
 import glob, re
 rows = []
 for f in sorted(glob.glob("ops/decisions/D*.md")):
-    t = open(f).read()
+    t = open(f, encoding="utf-8").read()
     fm = re.search(r"^---\n(.*?)\n---", t, re.S)
     status = re.search(r"^status:\s*(.*)$", fm.group(1), re.M).group(1).split("#")[0].strip() if fm else "?"
     status = status.split("(")[0].split(";")[0].strip()
