@@ -74,6 +74,8 @@ async function connect() {
 
 /* ── the screens ───────────────────────────────────────────── */
 const clickText = (t) => `(() => { const el = [...document.querySelectorAll('button, a, [role=tab], [role=radio], [role=button]')].find((e) => (e.getAttribute('aria-label') ?? e.textContent).trim().startsWith(${JSON.stringify(t)})); if (!el) return false; el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true })()`
+/** Clicks a tab inside the Plan's own tablist, so "Today" isn't the tab bar's Today. */
+const clickPlanTab = (t) => `(() => { const el = [...document.querySelectorAll('.plan [role=tab]')].find((e) => e.textContent.trim().startsWith(${JSON.stringify(t)})); if (!el) return false; el.click(); return true })()`
 const clickSel = (s) => `(() => { const el = document.querySelector(${JSON.stringify(s)}); if (!el) return false; el.click(); return true })()`
 /** Wait until text appears (or give up), so slow lessons are caught at the right moment. */
 /** Scroll whatever scrolls to its end, to check content ends above the tab bar. */
@@ -89,7 +91,7 @@ const SCREENS = [
   { id: 'today-cards-end', hash: 'today/cards', steps: [toEnd] },
   { id: 'today-changes-end', hash: 'today/changes', steps: [toEnd] },
   { id: 'dock-open', hash: 'today', steps: [clickSel('button.mascot')], settle: 1200 },
-  { id: 'plan-today', hash: 'map', steps: [clickText('Today')] },
+  { id: 'plan-today', hash: 'map', steps: [clickPlanTab('Today')] },
   { id: 'plan-week', hash: 'map', steps: [clickText('This week')] },
   { id: 'plan-journey', hash: 'map', steps: [clickText('Journey')] },
   { id: 'plan-degree', hash: 'map', steps: [clickText('Degree')] },
