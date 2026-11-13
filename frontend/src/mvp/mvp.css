@@ -472,3 +472,15 @@
 @media (max-width: 600px) {
   [data-edition='mvp'] .idle { padding-top: 200px; padding-bottom: 150px; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 150px), transparent calc(100% - 96px)); mask-image: linear-gradient(180deg, #000 calc(100% - 150px), transparent calc(100% - 96px)); }
 }
+
+/* P1: Plan's header on a wide screen. The tabs share the big title's row, right-aligned, in the same place on every
+   view; the goal line sits above and the explain line spans the column under them. */
+@media (min-width: 901px) {
+  .plan .mv-plan-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'goal goal' 'title nav' 'crumbs crumbs' 'explain explain'; align-items: center; column-gap: 24px; }
+  .plan .mv-plan-head .mv-head-copy { display: contents; }
+  .plan .mv-plan-head .h-goal { grid-area: goal; }
+  .plan .mv-plan-head .mv-crumbs { grid-area: crumbs; margin: 8px 0 0; }
+  .plan .mv-plan-head h1 { grid-area: title; min-width: 0; }
+  .plan .mv-plan-head .mv-plan-nav { grid-area: nav; flex-wrap: nowrap; }
+  .plan .mv-plan-head .mv-explain { grid-area: explain; max-width: 72ch; }
+}

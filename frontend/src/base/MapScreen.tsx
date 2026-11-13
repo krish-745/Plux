@@ -137,8 +137,8 @@ export default function MapScreen() {
           <Tabs label="Journey" options={journeys.map((id) => ({ id, label: JOURNEY_NAME[id] }))} value={journey.personaId} quiet onChange={focus} />
         </div>
       )}
-      <header className="plan-head">
-        <div>
+      <header className={cx('plan-head', { 'mv-plan-head': mvp })}>
+        <div className={mvp ? 'mv-head-copy' : undefined}>
           <p className="h-goal">
             {p.aim}, by {p.by}
             {mvp && (

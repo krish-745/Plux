@@ -89,7 +89,7 @@ const SCREENS = [
   { id: 'today-cards-end', hash: 'today/cards', steps: [toEnd] },
   { id: 'today-changes-end', hash: 'today/changes', steps: [toEnd] },
   { id: 'dock-open', hash: 'today', steps: [clickSel('button.mascot')], settle: 1200 },
-  { id: 'plan-today', hash: 'map', steps: [clickText('Today')] },
+  { id: 'plan-today', hash: 'map', steps: [clickSel('.mv-plan-nav [role=tab]')] },
   { id: 'plan-week', hash: 'map', steps: [clickText('This week')] },
   { id: 'plan-journey', hash: 'map', steps: [clickText('Journey')] },
   { id: 'plan-degree', hash: 'map', steps: [clickText('Degree')] },
