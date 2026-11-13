@@ -3,7 +3,7 @@
  * what it takes, what you've shown so far (newest first, with how strong each piece was), where it is taught, where it
  * counts, when it next asks for a check, and one thing to do now.
  *
- * One plain element that fills whatever holds it, sized in cqw, so the holo thread's openCard() can fly it and tilt it
+ * One plain element that fills whatever holds it and measures itself (its own container, sized in cqw), so the holo thread's openCard() can fly it and tilt it
  * as a single face (src/mvp/holo/). It draws no motion of its own.
  */
 import { PROOF_WORD, WEIGHT_WORD, goalName, persona, skillsOf, type Proof, type Skill } from '@/base/journey'
@@ -39,6 +39,7 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
 
   return (
     <div className={cx('mv-cb', proof, skill.weight, { locked })} aria-label={`${skill.t}, ${locked ? 'locked' : PROOF_WORD[proof]}`}>
+      <div className="mv-cb-in">
       <header className="mv-cb-head">
         <ChalkArt id={skill.id} art={skill.art} proof={proof} locked={locked} className="mv-cb-art" />
         <span className="mv-cb-name">
@@ -99,6 +100,7 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
           {actionLabel(skill, proof)}
         </a>
       </footer>
+      </div>
     </div>
   )
 }

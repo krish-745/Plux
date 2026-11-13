@@ -1189,8 +1189,11 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 .sc-foot b { font-size: 12.5cqw; line-height: 1.08; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 .sc-foot small { font-size: 8cqw; line-height: 1.2; opacity: 0.74; }
 .sc.proven::after { content: ''; position: absolute; inset: -40% -80%; background: linear-gradient(105deg, transparent 44%, rgb(255 255 255 / 0.36) 50%, transparent 56%); transform: translateX(-32%); transition: transform 900ms var(--ease-settle); pointer-events: none; }
-:is(.sc-slot:hover, .stk-face:hover) .sc.proven::after { transform: translateX(32%); }
-:is(.sc-slot:hover, .stk-face:hover) .sc-art { scale: 1.08; }
+/* hover only where a pointer can hover, so a tap on a phone doesn't leave the card stuck lifted */
+@media (hover: hover) {
+  :is(.sc-slot:hover, .stk-face:hover) .sc.proven::after { transform: translateX(32%); }
+  :is(.sc-slot:hover, .stk-face:hover) .sc-art { scale: 1.08; }
+}
 .sc.big .sc-art { top: 19.5%; }
 .sc.big .sc-art .dim { width: 28cqw; height: 28cqw; }
 .sc.big .sc-foot { inset: 44cqw 8cqw auto; }
@@ -1200,7 +1203,7 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 .sc-courses i { font-style: normal; font-size: 4.8cqw; font-weight: 700; padding: 1cqw 2.6cqw; border-radius: 4cqw; background: rgb(0 0 0 / 0.12); }
 .sc-go { margin-top: 1cqw; background: var(--ground); color: var(--paper); border-color: var(--ground); pointer-events: auto; }
 .sc-slot { position: relative; display: block; width: 104px; aspect-ratio: 3 / 4; border-radius: 14px; transition: transform 220ms var(--ease-spring), box-shadow 180ms ease; }
-.sc-slot:hover { transform: translateY(-4px) rotate(-1.5deg); }
+@media (hover: hover) { .sc-slot:hover { transform: translateY(-4px) rotate(-1.5deg); } }
 .sc-slot:active { transform: scale(0.97); }
 .sc-slot.picked { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--paper); }
 

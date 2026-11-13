@@ -618,8 +618,10 @@
 
 /* ── The card back (K5, C1, C2): what an open card says. One face, sized in cqw, so it reads the same at any size. ── */
 .mv-cb { --sc: var(--row-up); --sc-ink: var(--paper); --sc-hi: var(--accent);
-  position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5cqw; padding: 7cqw; overflow: hidden;
-  border-radius: inherit; color: var(--sc-ink); background: var(--sc); font-family: var(--ui); font-size: max(12px, 4.4cqw); line-height: 1.35; text-align: left; }
+  position: absolute; inset: 0; container-type: inline-size; overflow: hidden;
+  border-radius: inherit; color: var(--sc-ink); background: var(--sc); font-family: var(--ui); line-height: 1.35; text-align: left; }
+/* The layout sits one level in, so its cqw measure the card itself wherever the card is dropped (holo's back slot). */
+.mv-cb-in { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5cqw; padding: 7cqw; font-size: max(12px, 4.4cqw); }
 .mv-cb.proven { --sc: var(--c-pis); --sc-ink: var(--c-pis-ink); --sc-hi: var(--paper); }
 .mv-cb.practising { --sc: var(--c-blue); --sc-ink: var(--c-blue-ink); --sc-hi: var(--paper); }
 .mv-cb.fading { --sc: var(--c-lav); --sc-ink: var(--c-lav-ink); }
