@@ -1,0 +1,3 @@
+# Dev-only: Langfuse tracing for evals and dev scripts. Never installed in a runtime image (evals/langfuse/README.md).
+# 4.x, not 5.x: LiteLLM's "langfuse" callback needs langfuse>=4.7,<5. Needs a Langfuse server >= 3.63 (we run v4).
+langfuse==4.18.0

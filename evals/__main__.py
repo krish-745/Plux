@@ -7,6 +7,7 @@ Results also go to evals/out/results.json so trail findings can quote them.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from datetime import date
@@ -15,7 +16,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import yaml  # noqa: E402
 
-from evals import measures  # noqa: E402
+from evals import measures, tracing  # noqa: E402
 from evals.sim import model  # noqa: E402
 from evals.sim.validity import load_hidden, run_all  # noqa: E402
 
@@ -79,38 +80,73 @@ def check_events():
     return fails
 
 
-def main():
+def _sections(out):
+    """The four checks. Each is one evaluator observation in Langfuse when tracing is on."""
     ok = True
-    out = {"date": date.today().isoformat(), "sim_version": model.VERSION}
 
     print("== 1. students")
-    r = subprocess.run([sys.executable, "-B", str(HERE / "students" / "check.py")], capture_output=True, text=True)
-    print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr)
-    out["students"] = "PASS" if r.returncode == 0 else r.stdout
-    ok &= r.returncode == 0
+    with tracing.step("students", as_type="evaluator") as obs:
+        r = subprocess.run([sys.executable, "-B", str(HERE / "students" / "check.py")], capture_output=True, text=True)
+        print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr)
+        out["students"] = "PASS" if r.returncode == 0 else r.stdout
+        ok &= r.returncode == 0
+        tracing.score(obs, "pass", r.returncode == 0)
+        tracing.end(obs, output=out["students"], level=None if r.returncode == 0 else "ERROR")
 
     print("\n== 2. simulator validity (X00)")
     out["validity"] = []
-    for name, passed, measured, bar in run_all():
-        print(f"  {'PASS' if passed else 'FAIL'}  {name:16} {measured}   bar: {bar}")
-        out["validity"].append({"check": name, "pass": passed, "measured": measured, "bar": bar})
-        ok &= passed
+    with tracing.step("validity", as_type="evaluator", metadata={"sim_version": model.VERSION}) as parent:
+        for name, passed, measured, bar in run_all():
+            print(f"  {'PASS' if passed else 'FAIL'}  {name:16} {measured}   bar: {bar}")
+            out["validity"].append({"check": name, "pass": passed, "measured": measured, "bar": bar})
+            ok &= passed
+            with tracing.step(f"validity.{name}", as_type="evaluator", input={"bar": bar}) as obs:
+                tracing.score(obs, "pass", passed)
+                tracing.score(obs, "measured", measured if isinstance(measured, (int, float)) else None)
+                tracing.end(obs, output=measured, level=None if passed else "ERROR")
+        tracing.score(parent, "pass", all(v["pass"] for v in out["validity"]))
 
     print("\n== 3. events.yaml")
-    fails = check_events()
-    print("  PASS  11 cases, bus events, tiers, tier sources, fixtures and their must predicates" if not fails else "\n".join(f"  FAIL  {f}" for f in fails))
-    out["events"] = fails or "PASS"
-    ok &= not fails
+    with tracing.step("events", as_type="evaluator") as obs:
+        fails = check_events()
+        print("  PASS  11 cases, bus events, tiers, tier sources, fixtures and their must predicates" if not fails else "\n".join(f"  FAIL  {f}" for f in fails))
+        out["events"] = fails or "PASS"
+        ok &= not fails
+        tracing.score(obs, "pass", not fails)
+        tracing.end(obs, output=out["events"], level="ERROR" if fails else None)
 
     print("\n== 4. measures (docs/product/measures-risks-decisions.md 13)")
-    rows = measures.table(load_hidden())
-    for row in rows:
-        print(f"  {row['id']}  {row['measure'][:48]:48}  target {row['target']:8}  {row['status']}")
-    out["measures"] = rows
+    with tracing.step("measures", as_type="evaluator") as parent:
+        rows = measures.table(load_hidden())
+        for row in rows:
+            print(f"  {row['id']}  {row['measure'][:48]:48}  target {row['target']:8}  {row['status']}")
+            wired = row.get("value") is not None
+            with tracing.step(f"measure.{row['id']}", as_type="evaluator", input={"target": row["target"]},
+                              metadata={"measure": row["measure"]}) as obs:
+                tracing.score(obs, "value", row["value"] if isinstance(row.get("value"), (int, float)) else None)
+                tracing.score(obs, "wired", wired, comment=None if wired else str(row["status"]))
+                tracing.end(obs, output=row.get("value") if wired else row["status"])
+        out["measures"] = rows
+        tracing.score(parent, "wired_count", sum(r.get("value") is not None for r in rows))
+    return ok
+
+
+def main():
+    out = {"date": date.today().isoformat(), "sim_version": model.VERSION}
+    on, why = tracing.status()
+    with tracing.run("evals", tags=["harness"], version=model.VERSION,
+                     metadata={"sim_version": model.VERSION, "engine_path": bool(os.environ.get("ENGINE_PATH"))}) as root:
+        ok = _sections(out)
+        tracing.score(root, "pass", ok)
+        tracing.end(root, output={"pass": ok}, level=None if ok else "ERROR")
+        url = tracing.trace_url()
+    tracing.finish()
+    out["trace"] = url
 
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "results.json").write_text(json.dumps(out, indent=2, default=str), encoding="utf-8")
     print(f"\n{'PASS' if ok else 'FAIL'}  (results in evals/out/results.json)")
+    print(f"Langfuse: {url or why if on else 'off, ' + why}")
     sys.exit(0 if ok else 1)
 
 
