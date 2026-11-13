@@ -9,7 +9,7 @@ import { useTrack } from '@/base/store'
 import { stockFor } from '@/scenes/stock'
 import { MIDSEM, daysToExam, phaseOn } from './calendar'
 import { dayLabel, isOn, log } from './log'
-import { candidates, exploring, rank, slotRows, weekPlan } from './next'
+import { candidates, exploring, rank, slotRows, weekPlan, type Pick } from './next'
 
 const SLOTS = [
   { m: 5, t: 'Between classes' },
@@ -17,6 +17,7 @@ const SLOTS = [
   { m: 30, t: 'A free period' }
 ]
 const href = (id: string) => (stockFor(id) ? `#board/${id}` : '#board')
+const kindOf = (p: Pick) => (p.why === 'sprint' ? 'sprint' : p.why === 'review' ? 'review' : p.proof === 'new' ? 'new' : 'practice')
 
 export function TodayView() {
   useTrack(journey, log)
@@ -66,9 +67,15 @@ export function WeekView() {
           </div>
         </aside>
       )}
-      <p className="muted mv-dist-lead">
-        {Math.round(total / 6) / 10} of your 6 hours planned.
-      </p>
+      {/* P3: the week's budget as a thin bar, not a sentence. */}
+      <div className="mv-hours">
+        <span className="mv-hours-bar" role="img" aria-label={`${Math.round(total / 6) / 10} of your 6 hours planned`}>
+          <i style={{ width: `${Math.min(100, (total / 360) * 100)}%` }} />
+        </span>
+        <small aria-hidden="true">
+          {Math.round(total / 6) / 10} of 6 h planned
+        </small>
+      </div>
       <ol className="mv-week">
         {week.map((d, i) => (
           <li key={d.day} className={i === 0 ? 'now' : undefined}>
@@ -78,10 +85,10 @@ export function WeekView() {
             </header>
             {d.picks.length ? (
               d.picks.map((p) => (
-                <a key={p.id} className={`mv-sess ${p.why}`} href={href(p.id)}>
+                <a key={p.id} className={`mv-sess ${p.why}`} href={href(p.id)} title={`${p.t} · ${p.minutes} min · ${kindOf(p)}`}>
                   <b>{p.t}</b>
                   <small>
-                    {p.minutes} min · {p.why === 'sprint' ? 'sprint' : p.why === 'review' ? 'review' : p.proof === 'new' ? 'new card' : 'practice'}
+                    {p.minutes} min · {kindOf(p)}
                   </small>
                 </a>
               ))
