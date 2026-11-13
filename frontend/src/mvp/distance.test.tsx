@@ -30,6 +30,12 @@ describe('Plan at a distance (PLAN-04)', () => {
     expect(screen.getByText(/Operating Systems mid-sem, 9 days/)).toBeTruthy()
     expect(screen.getAllByText('Scheduling').length).toBeGreaterThanOrEqual(7)
   })
+  it('the week is seven days of card objects, not text rows (override)', () => {
+    render(<WeekView />)
+    expect(document.querySelectorAll('.mv-strip > li')).toHaveLength(7)
+    expect(document.querySelectorAll('.mv-strip a.sc-slot .sc').length).toBeGreaterThan(0)
+    expect(document.querySelector('.mv-sess')).toBeNull()
+  })
   it('no sprint for the founder journey', () => {
     log.today = 10
     journey.personaId = 'pm'

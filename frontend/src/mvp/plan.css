@@ -1,47 +1,66 @@
-/* Plan on /mvp (review P1-P8, PP1-PP5). Loaded after mvp.css; everything is scoped to the MVP edition. */
+/* Plan on /mvp. Loaded after mvp.css; everything is scoped to the MVP edition. */
 
-/* P1: the header's parts sit on the page's grid (the header itself is display: contents), so the view tabs share the
-   title's row and stay pinned while a long view scrolls under them. The tabs carry their own glass, so text never
-   shows through. */
-[data-edition='mvp'] .plan.mv-plan { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 24px; align-content: start; max-width: 1280px; margin: 0 auto; }
-/* Transition wraps component views in a display: contents box, so their own element is the grid item. */
-[data-edition='mvp'] .mv-plan > *, [data-edition='mvp'] .mv-plan > div[style*='contents'] > * { grid-column: 1 / -1; min-width: 0; }
-[data-edition='mvp'] .mv-plan > div[style*='contents'] > *, [data-edition='mvp'] .mv-plan > .graph { width: 100%; }
-[data-edition='mvp'] .mv-plan > .mv-plan-head { display: contents; }
-[data-edition='mvp'] .mv-plan-head > * { grid-column: 1; min-width: 0; }
-[data-edition='mvp'] .mv-plan-head > .mv-plan-nav { grid-column: 2; align-self: end; justify-self: end; position: sticky; top: 84px; z-index: 20; }
-[data-edition='mvp'] .mv-plan-title { text-wrap: balance; }
-[data-edition='mvp'] .mv-plan-about { display: grid; gap: 4px; margin-top: 10px; max-width: 64ch; }
-[data-edition='mvp'] .mv-plan-lead { font-size: 16px; line-height: 1.45; color: var(--on); text-wrap: pretty; }
-[data-edition='mvp'] .mv-plan-about .mv-explain { margin-top: 0; font-size: 15px; }
+/* Override: a compact header on one left edge. The header box is display: contents so its tab bar can stay pinned
+   while the view scrolls; every part, and every view under it, shares the same 1200px column. */
+[data-edition='mvp'] .plan.mv-plan { display: block; }
+[data-edition='mvp'] .plan.mv-plan > .mv-plan-head { display: contents; }
+[data-edition='mvp'] .mv-plan-head > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+[data-edition='mvp'] .mv-plan > div[style*='contents'] > *, [data-edition='mvp'] .mv-plan > section, [data-edition='mvp'] .mv-plan > div { width: 100%; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+/* Line 1: the goal, a quiet switch when two journeys are open. */
+[data-edition='mvp'] .mv-eyebrow { display: flex; align-items: center; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--soft); }
+[data-edition='mvp'] .mv-goal-pick { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 32px; margin-left: -8px; padding: 0 8px; border-radius: 8px; color: var(--soft); cursor: pointer; transition: color 120ms ease, background-color 120ms ease; }
+[data-edition='mvp'] .mv-goal-pick select { appearance: none; -webkit-appearance: none; border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; }
+[data-edition='mvp'] .mv-goal-pick select option { color: #111; }
+[data-edition='mvp'] .mv-goal-pick svg { flex: none; transform: rotate(90deg); pointer-events: none; }
+@media (hover: hover) { [data-edition='mvp'] .mv-goal-pick:hover { color: var(--text); background: rgb(var(--paper-rgb) / 0.06); } }
+[data-edition='mvp'] .mv-goal-pick:has(select:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-edition='mvp'] .mv-goal-pick select:focus { outline: none; }
+[data-edition='mvp'] .mv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Line 2: a small ring, then the title. */
+[data-edition='mvp'] .plan-head h1.mv-plan-title { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 40px; line-height: 48px; letter-spacing: -0.01em; text-wrap: balance; font-variant-numeric: tabular-nums; }
+[data-edition='mvp'] .mv-ring { flex: none; width: 36px; height: 36px; fill: none; stroke-width: 4; stroke-linecap: round; }
+[data-edition='mvp'] .mv-ring circle:first-child { stroke: rgb(var(--paper-rgb) / 0.16); }
+[data-edition='mvp'] .mv-ring circle + circle { stroke: var(--text); }
+
+/* Line 3: the forecast, one sentence. */
+[data-edition='mvp'] .mv-plan-sub { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+/* Line 4: the tabs as a left-aligned underline, no capsule. They stay pinned, and get a backing once stuck. */
+[data-edition='mvp'] .mv-plan-head > .mv-plan-nav { position: sticky; top: 72px; z-index: 20; display: block; width: 100%; margin-top: 16px; }
+[data-edition='mvp'] .mv-plan-nav[data-stuck='true'] { background: rgb(var(--ground-rgb) / 0.9); box-shadow: 0 0 0 100vmax rgb(var(--ground-rgb) / 0.9); clip-path: inset(0 -100vmax); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+[data-edition='mvp'] .mv-plan-nav .t-tabs { display: flex; gap: 24px; width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; }
+[data-edition='mvp'] .mv-plan-nav .t-tab { height: 44px; padding: 0; border-radius: 0; font-size: 15px; font-weight: 600; color: var(--soft); }
+[data-edition='mvp'] .mv-plan-nav .t-tab[aria-selected='true'] { color: var(--text); }
+[data-edition='mvp'] .mv-plan-nav .t-tab:active { transform: scale(0.96); }
+@media (hover: hover) { [data-edition='mvp'] .mv-plan-nav .t-tab:not([aria-selected='true']):hover { color: var(--text); } }
+[data-edition='mvp'] .mv-plan-nav .t-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+[data-edition='mvp'] .mv-plan-nav .t-tabs-pill { top: auto; bottom: -1px; height: 2px; border-radius: 2px; background: var(--text); box-shadow: none; }
+
+/* Only the open tab says what it is, in one caption line that cross-fades when the tab changes. */
+[data-edition='mvp'] .mv-tab-desc { display: flex; align-items: center; gap: 12px; margin-top: 12px; animation: mv-plan-fade 200ms ease-out both; }
+[data-edition='mvp'] .mv-tab-desc p { font-size: 13px; line-height: 20px; color: var(--soft); text-wrap: pretty; }
+[data-edition='mvp'] .mv-tab-desc .mv-inline { font-weight: 600; }
+@keyframes mv-plan-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [data-edition='mvp'] .mv-tab-desc { animation: none; } }
+
+/* Every view starts one step under the caption. */
+[data-edition='mvp'] .mv-plan > div[style*='contents'] > *, [data-edition='mvp'] .mv-plan > section { margin-top: 32px; }
 
 @media (max-width: 900px) {
-  /* PP1: on a phone the header is one column and stays inside 38% of the first screen. */
-  [data-edition='mvp'] .plan.mv-plan { grid-template-columns: minmax(0, 1fr); }
-  [data-edition='mvp'] .mv-plan-head > .mv-plan-nav { grid-column: 1; justify-self: stretch; top: 68px; margin-top: 12px; }
-  [data-edition='mvp'] .mv-plan-nav .t-tabs { display: flex; width: 100%; justify-content: space-between; }
-  [data-edition='mvp'] .mv-plan-nav .t-tab { padding: 0 10px; }
-  [data-edition='mvp'] .mv-plan-goal { font-size: 14px; line-height: 1.35; }
-  [data-edition='mvp'] .mv-plan-goal .mv-forecast { display: none; }
-  [data-edition='mvp'] .plan-head h1.mv-plan-title { font-size: 30px; margin-top: 2px; }
-  [data-edition='mvp'] .mv-plan-about { margin-top: 10px; }
-  [data-edition='mvp'] .mv-plan-lead { font-size: 14.5px; }
-  [data-edition='mvp'] .mv-plan-about .mv-explain { font-size: 14px; }
-  /* In a course's skills the back pill stands in for the goal line, so the header keeps its height. */
-  [data-edition='mvp'] .mv-plan-goal:has(+ .mv-to-degree) { display: none; }
-  [data-edition='mvp'] .mv-journeys { margin-bottom: 8px; }
-}
-
-/* P3: the week's days run down to just above the tab bar, so there is no dead band under them. */
-@media (min-width: 901px) {
-  [data-edition='mvp'] .mv-plan .mv-dist[aria-label='This week'] { max-width: 1200px; }
-  [data-edition='mvp'] .mv-plan .mv-week li { min-height: max(180px, calc(100dvh - 560px)); }
+  [data-edition='mvp'] .plan-head h1.mv-plan-title { gap: 10px; font-size: 28px; line-height: 34px; }
+  [data-edition='mvp'] .mv-ring { width: 28px; height: 28px; }
+  [data-edition='mvp'] .mv-plan-sub { font-size: 14px; line-height: 20px; }
+  [data-edition='mvp'] .mv-plan-head > .mv-plan-nav { top: 64px; margin-top: 12px; }
+  [data-edition='mvp'] .mv-plan-nav .t-tabs { gap: 0; justify-content: space-between; }
+  [data-edition='mvp'] .mv-plan > div[style*='contents'] > *, [data-edition='mvp'] .mv-plan > section { margin-top: 24px; }
 }
 
 /* P5: the degree and the note about the move, one under the other. */
 [data-edition='mvp'] .mv-plan .mv-degree-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 1200px; margin: 32px auto 0; }
 [data-edition='mvp'] .mv-degree-wrap .degree { width: 100%; margin: 0; }
-[data-edition='mvp'] .mv-degree-note { position: static; align-self: center; width: min(640px, 100%); margin: 0; }
+[data-edition='mvp'] .mv-degree-note { position: static; align-self: flex-start; width: min(760px, 100%); margin: 0; }
 
 /* P6, PP5: room under every view, so the last item scrolls clear of the floating tab bar. */
 [data-edition='mvp'] .plan.mv-plan { padding-bottom: 160px; }
@@ -78,15 +97,6 @@
   [data-edition='mvp'] .mv-plan .graph-map { height: clamp(220px, calc(100dvh - 640px), 390px); }
 }
 
-/* PP2: on a phone the week is a list, one day per row, read top to bottom. */
-@media (max-width: 900px) {
-  [data-edition='mvp'] .mv-plan .mv-week { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-auto-columns: auto; gap: 8px; overflow: visible; padding-bottom: 0; -webkit-mask-image: none; mask-image: none; }
-  [data-edition='mvp'] .mv-plan .mv-week li { grid-template-columns: 64px minmax(0, 1fr); align-items: start; column-gap: 10px; min-height: 0; padding: 10px 12px; }
-  [data-edition='mvp'] .mv-plan .mv-week li > header { grid-row: span 3; margin: 0; padding-top: 2px; }
-  [data-edition='mvp'] .mv-plan .mv-week li > :not(header) { grid-column: 2; }
-  [data-edition='mvp'] .mv-plan .mv-week .mv-sess small { white-space: nowrap; }
-}
-
 /* PP3: on a phone the note about the move is a slim banner above the terms: what changed and Undo, in one row. */
 @media (max-width: 900px) {
   [data-edition='mvp'] .mv-degree-note { order: -1; width: 100%; min-height: 0; padding: 8px 8px 8px 14px; gap: 10px; border-radius: 18px; }
@@ -113,4 +123,46 @@
   [data-edition='mvp'] .mv-skill-dot.going { background: var(--accent); }
   [data-edition='mvp'] .mv-skill-dot.shaky { background: var(--c-mar); }
   [data-edition='mvp'] .mv-plan .graph-foot { flex-direction: column; align-items: stretch; min-height: 0; margin-top: 8px; }
+}
+
+/* Override: the week as a strip of seven day columns holding the actual cards. No column slabs; today is marked by
+   its heading alone, and the kind of session is said in words under its card (no coloured stripes). */
+[data-edition='mvp'] .mv-plan .mv-dist[aria-label='This week'] { max-width: 1200px; }
+[data-edition='mvp'] .mv-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
+[data-edition='mvp'] .mv-strip > li.mv-day { display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); }
+[data-edition='mvp'] .mv-strip .mv-day > header { display: flex; align-items: baseline; gap: 8px; height: 32px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+[data-edition='mvp'] .mv-strip .mv-day > header b { font-size: 16px; font-weight: 600; color: var(--soft); }
+[data-edition='mvp'] .mv-strip .mv-day > header small { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+[data-edition='mvp'] .mv-strip .mv-day.now > header { border-bottom: 2px solid var(--text); padding-bottom: 7px; }
+[data-edition='mvp'] .mv-strip .mv-day.now > header b { color: var(--text); font-weight: 700; }
+[data-edition='mvp'] .mv-strip .mv-day.now > header small { color: var(--soft); }
+[data-edition='mvp'] .mv-day-cards { display: flex; flex-direction: column; gap: 16px; }
+[data-edition='mvp'] .mv-strip .mv-day-cards > li { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+[data-edition='mvp'] .mv-day-cards small { font-size: 13px; line-height: 16px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-edition='mvp'] .mv-day-card { width: 100%; max-width: 148px; }
+[data-edition='mvp'] .mv-day-card:active { transform: scale(0.96); }
+[data-edition='mvp'] .mv-day-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-edition='mvp'] .mv-day-blank { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 12px; border-radius: inherit; background: var(--row-up); font-weight: 700; }
+[data-edition='mvp'] .mv-strip .mv-rest { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 148px; aspect-ratio: 3 / 4; border-radius: 14px; border: 1px dashed rgb(var(--paper-rgb) / 0.22); font-size: 13px; color: var(--soft); }
+@media (max-width: 900px) {
+  /* On a phone each day is a row: its name on the left, its cards beside it. */
+  [data-edition='mvp'] .mv-strip { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-auto-columns: auto; gap: 0; overflow: visible; padding-bottom: 0; -webkit-mask-image: none; mask-image: none; }
+  [data-edition='mvp'] .mv-strip > li.mv-day { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  [data-edition='mvp'] .mv-strip > li.mv-day:first-child { border-top: 0; padding-top: 0; }
+  [data-edition='mvp'] .mv-strip .mv-day > header, [data-edition='mvp'] .mv-strip .mv-day.now > header { flex-direction: column; align-items: flex-start; gap: 0; height: auto; padding: 0; border: 0; }
+  [data-edition='mvp'] .mv-strip .mv-day.now > header b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  [data-edition='mvp'] .mv-day-cards { flex-direction: row; gap: 12px; }
+  [data-edition='mvp'] .mv-strip .mv-day-cards > li { width: 104px; }
+  [data-edition='mvp'] .mv-day-card { max-width: none; }
+  [data-edition='mvp'] .mv-strip .mv-rest { justify-content: flex-start; width: auto; aspect-ratio: auto; height: 32px; border: 0; }
+}
+
+/* History: a proposal's two answers sit under its title, so every row's chevron lines up on the right. Approve is the
+   one filled button; Not this stays quiet. */
+[data-edition='mvp'] .mv-history .mv-h-line { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+[data-edition='mvp'] .mv-history .mv-h-acts { gap: 8px; margin-top: -4px; padding: 0 0 16px 110px; }
+[data-edition='mvp'] .mv-history .mv-h-acts .pill.small { height: 36px; }
+[data-edition='mvp'] .mv-history .mv-h-acts .pill.small:has(svg) { background: var(--paper); color: var(--ground); border-color: transparent; }
+@media (max-width: 900px) {
+  [data-edition='mvp'] .mv-history .mv-h-acts { padding-left: 0; }
 }

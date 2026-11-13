@@ -4,7 +4,9 @@
  * (MVP-09, CAL-03) the week opens with the sprint itself.
  */
 import Icon from '@/base/Icon'
-import { journey } from '@/base/journey'
+import SkillCard from '@/base/SkillCard'
+import { cx } from '@/base/cx'
+import { journey, persona, type Skill } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { stockFor } from '@/scenes/stock'
 import { MIDSEM, daysToExam, phaseOn } from './calendar'
@@ -17,6 +19,8 @@ const SLOTS = [
   { m: 30, t: 'A free period' }
 ]
 const href = (id: string) => (stockFor(id) ? `#board/${id}` : '#board')
+/** The card a session works on, wherever it sits in the journey. */
+const skillOf = (id: string): Skill | undefined => persona().branches.flatMap((b) => [...b.skills, b.more]).find((s) => s.id === id)
 const kindOf = (p: Pick) => (p.why === 'sprint' ? 'sprint' : p.why === 'review' ? 'review' : p.proof === 'new' ? 'new' : 'practice')
 
 export function TodayView() {
@@ -76,22 +80,31 @@ export function WeekView() {
           {Math.round(total / 6) / 10} of 6 h planned
         </small>
       </div>
-      <ol className="mv-week">
+      {/* Override: the week as seven columns of the actual cards, so a day reads as the objects you'll pick up, not
+          rows of text. What kind of session it is sits under its card in words. */}
+      <ol className="mv-week mv-strip">
         {week.map((d, i) => (
-          <li key={d.day} className={i === 0 ? 'now' : undefined}>
+          <li key={d.day} className={cx('mv-day', { now: i === 0 })}>
             <header>
               <b>{i === 0 ? 'Today' : dayLabel(d.day).split(' ')[0]}</b>
               <small>{dayLabel(d.day).split(' ').slice(1).join(' ')}</small>
             </header>
             {d.picks.length ? (
-              d.picks.map((p) => (
-                <a key={p.id} className={`mv-sess ${p.why}`} href={href(p.id)} title={`${p.t} · ${p.minutes} min · ${kindOf(p)}`}>
-                  <b>{p.t}</b>
-                  <small>
-                    {p.minutes} min · {kindOf(p)}
-                  </small>
-                </a>
-              ))
+              <ul className="mv-day-cards">
+                {d.picks.map((p) => {
+                  const s = skillOf(p.id)
+                  return (
+                    <li key={p.id}>
+                      <a className="sc-slot mv-day-card" href={href(p.id)} aria-label={`${p.t}: ${p.minutes} min, ${kindOf(p)}`}>
+                        {s ? <SkillCard skill={s} /> : <span className="mv-day-blank">{p.t}</span>}
+                      </a>
+                      <small aria-hidden="true">
+                        {p.minutes} min · {kindOf(p)}
+                      </small>
+                    </li>
+                  )
+                })}
+              </ul>
             ) : (
               <p className="mv-rest">
                 <Icon name="clock" size={14} /> Free

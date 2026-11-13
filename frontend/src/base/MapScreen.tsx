@@ -11,7 +11,7 @@ import { goalName, journey, persona, readiness } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { feel, rest } from './theme'
-import { TodayView, WeekView } from '@/mvp/Distance'
+import { WeekView } from '@/mvp/Distance'
 import History from '@/mvp/History'
 import { useMvp } from '@/mvp/edition'
 import { find, forecast, isOn, log, redo, undo } from '@/mvp/log'
@@ -53,19 +53,29 @@ const link = (a: string, b: string) => {
 }
 /* /mvp: one line per view saying what it is and how it joins the others, so a first visit needs no tour. */
 const EXPLAIN: Record<string, string> = {
-  today: 'A different step for each slot of time you might have today. The bus ride is the one Home shows first.',
-  week: 'The next seven days of steps. Only today is fixed; the rest moves as you prove things.',
-  tree: 'Your goal as skill cards, in branches. A card turns Proven when you show it on the Board.',
-  journey: 'The courses that teach your journey’s cards, term by term. Each course has its own skills inside.',
-  skills: 'The skills inside Data Structures and how they build on each other. Pick one to see the evidence.',
-  history: 'Every change to your journey and degree, newest first, with why it happened.'
+  week: 'The next seven days. Each card is one session; only today is fixed, the rest moves as you prove things.',
+  tree: 'Your goal as branches of skill cards. A card turns Proven when you show it on the Board.',
+  journey: 'The courses that teach your cards, term by term. Open a course to see its skills.',
+  skills: 'The skills inside Data Structures and how they build on each other.',
+  history: 'Every change to your plan, newest first, with why it happened.'
+}
+/** The goal's progress as a small ring beside the title. */
+function Ring({ value }: { value: number }) {
+  const r = 15
+  const c = 2 * Math.PI * r
+  return (
+    <svg className="mv-ring" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+      <circle cx="18" cy="18" r={r} />
+      <circle cx="18" cy="18" r={r} strokeDasharray={`${(c * value) / 100} ${c}`} transform="rotate(-90 18 18)" />
+    </svg>
+  )
 }
 const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening', shaky: 'notYet', new: 'notStarted' }
 
 export default function MapScreen() {
   useTrack(journey, log)
   const mvp = useMvp()
-  type Zoom = 'today' | 'week' | 'tree' | 'journey' | 'skills' | 'history'
+  type Zoom = 'week' | 'tree' | 'journey' | 'skills' | 'history'
   const [zoom, setZoom] = useState<Zoom>('tree')
   const [mine, setMoved] = useState(true)
   /* On /mvp the Databases move is a real entry in the change log, so Undo on Home moves it here too. */
@@ -79,13 +89,22 @@ export default function MapScreen() {
   /* PLAN-04 on /mvp: four reading distances, nearest first (today, this week, this semester, the degree), then the
      change history. The skill map stays one tap away from its course. */
   const views = mvp
-    ? [{ id: 'today', label: 'Today' }, { id: 'week', label: 'Week' }, { id: 'tree', label: 'Journey' }, ...(journey.personaId === 'sde' ? [{ id: 'journey', label: 'Degree' }] : []), { id: 'history', label: 'History' }]
+    ? [{ id: 'week', label: 'Week' }, { id: 'tree', label: 'Journey' }, ...(journey.personaId === 'sde' ? [{ id: 'journey', label: 'Degree' }] : []), { id: 'history', label: 'History' }]
     : base
   const ready = readiness()
   const f = forecast(ready)
   /* Review P4: one goal name everywhere on /mvp, the same one the journey tabs and Home use. */
   const name = goalName()
-  const title = { today: 'Today, by the time you have', week: 'This week', tree: `${name}, ${ready}% there`, journey: 'Your whole degree', history: 'How your plan has changed', skills: 'Data Structures, skill by skill' }[zoom]
+  /* P1: the tabs stay pinned on scroll; once the line above them has scrolled away they get a backing. */
+  const nav = useRef<HTMLElement>(null)
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    const el = nav.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setStuck(!!e && e.intersectionRatio < 1), { threshold: 1, rootMargin: '-73px 0px 0px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [mvp])
   function setView(v: string) {
     setZoom(v as Zoom)
     if (v !== 'skills') setSel(null)
@@ -153,38 +172,48 @@ export default function MapScreen() {
 
   return (
     <main ref={page} className={cx('scene plan', { 'mv-plan': mvp })}>
-      {journeys && (
-        <div className="mv-journeys" data-req="PLAN-01">
-          <Tabs label="Journey" options={journeys.map((id) => ({ id, label: JOURNEY_NAME[id] }))} value={journey.personaId} quiet onChange={focus} />
-        </div>
-      )}
       {mvp ? (
-        /* /mvp: the header's parts sit on the page's own grid (plan.css), so the view tabs stay pinned beside the title
-           while the view scrolls (review P1). One fixed line says what Plan is for; one line per view says how it joins the rest. */
+        /* /mvp header, four short lines on one left edge: the goal (a quiet switch when two journeys are open), the
+           title with its ring, the forecast, then the tabs. Only the open tab says what it is, in one caption line. */
         <header className="plan-head mv-plan-head">
-          <p className="h-goal mv-plan-goal">
-            {name} by {p.by}
-            <span className="mv-forecast" data-req="PLAN-05">
-              {' '}
-              · Likely {f.lo}–{f.hi}% by then, at 6 hours a week
-            </span>
-          </p>
-          {zoom === 'skills' && (
-            /* Review P8: Skills is one course opened from the Degree, so the way back is a pill, not a crumb trail. */
-            <button className="pill small mv-to-degree" onClick={() => setView('journey')}>
-              <Icon name="chev" size={14} /> Degree
-            </button>
-          )}
+          <div className="mv-eyebrow" data-req="PLAN-01">
+            {journeys ? (
+              <label className="mv-goal-pick">
+                <span className="mv-sr">Goal</span>
+                <select value={journey.personaId} onChange={(e) => focus(e.target.value)}>
+                  {journeys.map((id) => (
+                    <option key={id} value={id}>
+                      {JOURNEY_NAME[id]}
+                    </option>
+                  ))}
+                </select>
+                <Icon name="chev" size={14} />
+              </label>
+            ) : (
+              <span>{name}</span>
+            )}
+          </div>
           <h1 className="mv-plan-title">
-            <SwapText text={title} />
+            <Ring value={ready} />
+            {/* The eyebrow names the goal; the title names the milestone on the way to it (SDE-ready). */}
+            <span>
+              {p.goal}, {ready}% there
+            </span>
           </h1>
-          <nav className="mv-plan-nav" aria-label="Plan views">
-            {/* Near to far: today, the week, the journey of skill cards, the degree that teaches them, then every change. */}
-            <Tabs label="Plan views" options={views} value={zoom === 'skills' ? 'journey' : zoom} onChange={setView} />
+          <p className="mv-plan-sub" data-req="PLAN-05">
+            Likely {f.lo}–{f.hi}% by {p.by} at 6 hours a week.
+          </p>
+          <nav ref={nav} className="mv-plan-nav" data-stuck={stuck ? 'true' : undefined} aria-label="Plan views">
+            <Tabs label="Plan views" options={views} value={zoom === 'skills' ? 'journey' : zoom} quiet onChange={setView} />
           </nav>
-          <div className="mv-plan-about">
-            <p className="mv-plan-lead">Plan is your road to {name}: today’s steps, your skill cards, and the courses that teach them.</p>
-            <p key={zoom} className="mv-explain">
+          <div key={zoom} className="mv-tab-desc">
+            {zoom === 'skills' && (
+              /* Review P8: Skills is one course opened from the Degree, so the way back is a pill. */
+              <button className="pill small mv-to-degree" onClick={() => setView('journey')}>
+                <Icon name="chev" size={14} /> Degree
+              </button>
+            )}
+            <p>
               {EXPLAIN[zoom]}{' '}
               {zoom === 'tree' && journey.personaId === 'sde' && (
                 <button className="mv-inline" onClick={() => setView('journey')}>
@@ -214,9 +243,7 @@ export default function MapScreen() {
       )}
 
       <Transition name="board-swap" mode="out-in">
-        {zoom === 'today' ? (
-          <TodayView key="d" />
-        ) : zoom === 'week' ? (
+        {zoom === 'week' ? (
           <WeekView key="w" />
         ) : zoom === 'history' ? (
           <History key="h" />
