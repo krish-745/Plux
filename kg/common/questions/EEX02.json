@@ -130,29 +130,6 @@
    ]
   },
   {
-   "id": "q_eex02_mse2025_c467f3_2_i",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_c467f3a379f3",
-   "exam": "MSE",
-   "year": 2025,
-   "number": "2(i)",
-   "marks": 2,
-   "paper_marks": 40,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_eex02_mse2025_c467f3_s2",
-   "tests": [
-    {
-     "skill": "thevenin_norton",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_eex02_mse2025_c467f3_2_ii",
    "course_id": "EEX02",
    "source_kind": "pyq",
@@ -478,28 +455,6 @@
     {
      "skill": "thevenin_norton",
      "w": 0.4
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_mse2026_53f85b_3",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_53f85b973e68",
-   "exam": "MSE",
-   "year": 2026,
-   "number": "3",
-   "marks": 6,
-   "paper_marks": 30,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "transient_response",
-     "w": 1
     }
    ]
   },
@@ -1114,52 +1069,6 @@
    ]
   },
   {
-   "id": "q_eex02_mse_66247f_16_a",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_66247fcf6303",
-   "exam": "MSE",
-   "year": null,
-   "number": "16(a)",
-   "marks": 3,
-   "paper_marks": 30,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_eex02_mse_66247f_s16",
-   "tests": [
-    {
-     "skill": "bjt_operation_biasing",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_mse_66247f_16_b",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_66247fcf6303",
-   "exam": "MSE",
-   "year": null,
-   "number": "16(b)",
-   "marks": 5,
-   "paper_marks": 30,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_eex02_mse_66247f_s16",
-   "tests": [
-    {
-     "skill": "bjt_operation_biasing",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_eex02_mse_66247f_17_a",
    "course_id": "EEX02",
    "source_kind": "pyq",
@@ -1294,28 +1203,6 @@
    ]
   },
   {
-   "id": "q_eex02_assignment_2ee655_5",
-   "course_id": "EEX02",
-   "source_kind": "assignment",
-   "from_source": "src_2ee6554b5ef8",
-   "exam": "Assignment",
-   "year": null,
-   "number": "5",
-   "marks": null,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "nodal_mesh_analysis",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_eex02_assignment_2ee655_6",
    "course_id": "EEX02",
    "source_kind": "assignment",
@@ -1404,32 +1291,6 @@
    ]
   },
   {
-   "id": "q_eex02_assignment_1e23c5_1",
-   "course_id": "EEX02",
-   "source_kind": "assignment",
-   "from_source": "src_1e23c5a82db1",
-   "exam": "Assignment",
-   "year": null,
-   "number": "1",
-   "marks": null,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "thevenin_norton",
-     "w": 0.5
-    },
-    {
-     "skill": "superposition_source_transformation",
-     "w": 0.5
-    }
-   ]
-  },
-  {
    "id": "q_eex02_assignment_1e23c5_2",
    "course_id": "EEX02",
    "source_kind": "assignment",
@@ -1478,54 +1339,6 @@
     {
      "skill": "superposition_source_transformation",
      "w": 0.5
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_assignment_1e23c5_4",
-   "course_id": "EEX02",
-   "source_kind": "assignment",
-   "from_source": "src_1e23c5a82db1",
-   "exam": "Assignment",
-   "year": null,
-   "number": "4",
-   "marks": null,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "thevenin_norton",
-     "w": 0.5
-    },
-    {
-     "skill": "superposition_source_transformation",
-     "w": 0.5
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_assignment_1e23c5_5",
-   "course_id": "EEX02",
-   "source_kind": "assignment",
-   "from_source": "src_1e23c5a82db1",
-   "exam": "Assignment",
-   "year": null,
-   "number": "5",
-   "marks": null,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "superposition_source_transformation",
-     "w": 1
     }
    ]
   },
@@ -2081,29 +1894,6 @@
    ]
   },
   {
-   "id": "q_eex02_ese2025_784b41_1_xii",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_784b41906207",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "1(XII)",
-   "marks": 1,
-   "paper_marks": 60,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_eex02_ese2025_784b41_s1",
-   "tests": [
-    {
-     "skill": "bjt_operation_biasing",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_eex02_ese2025_784b41_1_xiii",
    "course_id": "EEX02",
    "source_kind": "pyq",
@@ -2319,75 +2109,6 @@
    ]
   },
   {
-   "id": "q_eex02_ese2025_784b41_2_ii",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_784b41906207",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "2(II)",
-   "marks": 3,
-   "paper_marks": 60,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_eex02_ese2025_784b41_s2",
-   "tests": [
-    {
-     "skill": "nodal_mesh_analysis",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_ese2025_784b41_2_iii",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_784b41906207",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "2(III)",
-   "marks": 3,
-   "paper_marks": 60,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_eex02_ese2025_784b41_s2",
-   "tests": [
-    {
-     "skill": "transient_response",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_ese2025_784b41_2_iv",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_784b41906207",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "2(IV)",
-   "marks": 3,
-   "paper_marks": 60,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_eex02_ese2025_784b41_s2",
-   "tests": [
-    {
-     "skill": "pn_diode_zener",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_eex02_ese2025_784b41_2_v",
    "course_id": "EEX02",
    "source_kind": "pyq",
@@ -2407,60 +2128,6 @@
     {
      "skill": "kmap_minimization",
      "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_ese2025_784b41_3_i",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_784b41906207",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "3(I)",
-   "marks": 5,
-   "paper_marks": 60,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_eex02_ese2025_784b41_s3",
-   "tests": [
-    {
-     "skill": "thevenin_norton",
-     "w": 0.5
-    },
-    {
-     "skill": "ac_power",
-     "w": 0.5
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_ese2025_784b41_3_ii",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_784b41906207",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "3(II)",
-   "marks": 5,
-   "paper_marks": 60,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_eex02_ese2025_784b41_s3",
-   "tests": [
-    {
-     "skill": "impedance_admittance",
-     "w": 0.5
-    },
-    {
-     "skill": "ac_power",
-     "w": 0.5
     }
    ]
   },
@@ -3490,32 +3157,6 @@
    ]
   },
   {
-   "id": "q_eex02_ese2025_416bc1_q2",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_416bc165b549",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "Q2",
-   "marks": 5,
-   "paper_marks": 40,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "boolean_algebra_laws",
-     "w": 0.6
-    },
-    {
-     "skill": "logic_gates",
-     "w": 0.4
-    }
-   ]
-  },
-  {
    "id": "q_eex02_ese2025_416bc1_q3",
    "course_id": "EEX02",
    "source_kind": "pyq",
@@ -3808,28 +3449,6 @@
    ]
   },
   {
-   "id": "q_eex02_mse2025_7ad569_6",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_7ad569678e70",
-   "exam": "MSE",
-   "year": 2025,
-   "number": "6",
-   "marks": 6,
-   "paper_marks": 70,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "transient_response",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_eex02_mse2025_7ad569_7",
    "course_id": "EEX02",
    "source_kind": "pyq",
@@ -3899,28 +3518,6 @@
    "tests": [
     {
      "skill": "ac_power",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_mse2025_7ad569_10",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_7ad569678e70",
-   "exam": "MSE",
-   "year": 2025,
-   "number": "10",
-   "marks": 8,
-   "paper_marks": 70,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "thevenin_norton",
      "w": 1
     }
    ]
@@ -3996,28 +3593,6 @@
    ]
   },
   {
-   "id": "q_eex02_quiz_857198_2",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_85719894847e",
-   "exam": "Quiz",
-   "year": null,
-   "number": "2",
-   "marks": 3,
-   "paper_marks": 25,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "nodal_mesh_analysis",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_eex02_quiz_857198_3",
    "course_id": "EEX02",
    "source_kind": "pyq",
@@ -4036,32 +3611,6 @@
     {
      "skill": "nodal_mesh_analysis",
      "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_eex02_quiz_857198_4",
-   "course_id": "EEX02",
-   "source_kind": "pyq",
-   "from_source": "src_85719894847e",
-   "exam": "Quiz",
-   "year": null,
-   "number": "4",
-   "marks": 5,
-   "paper_marks": 25,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "thevenin_norton",
-     "w": 0.7
-    },
-    {
-     "skill": "superposition_source_transformation",
-     "w": 0.3
     }
    ]
   },

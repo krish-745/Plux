@@ -15192,15 +15192,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_cex01_other_2c9633_6",
-      "type": "question",
-      "course_id": "CEX01",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 10,
-      "status": "proposed"
-    },
-    {
       "id": "q_cex01_other_2c9633_7",
       "type": "question",
       "course_id": "CEX01",
@@ -16875,39 +16866,12 @@
       "status": "proposed"
     },
     {
-      "id": "q_chx02_ese2025_19fdfc_4",
-      "type": "question",
-      "course_id": "CHX02",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
       "id": "q_chx02_ese2025_19fdfc_5",
       "type": "question",
       "course_id": "CHX02",
       "source_kind": "pyq",
       "format": "short",
       "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_chx02_ese2025_19fdfc_6",
-      "type": "question",
-      "course_id": "CHX02",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_chx02_ese2025_19fdfc_7",
-      "type": "question",
-      "course_id": "CHX02",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
       "status": "proposed"
     },
     {
@@ -17002,15 +16966,6 @@
     },
     {
       "id": "q_chx02_tutorial_e36f4d_1",
-      "type": "question",
-      "course_id": "CHX02",
-      "source_kind": "tutorial",
-      "format": "short",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_chx02_tutorial_e36f4d_2",
       "type": "question",
       "course_id": "CHX02",
       "source_kind": "tutorial",
@@ -18342,48 +18297,12 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx02_ese_311ef0_1_g",
-      "type": "question",
-      "course_id": "CSX02",
-      "source_kind": "pyq",
-      "format": "mcq",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx02_ese_311ef0_10",
-      "type": "question",
-      "course_id": "CSX02",
-      "source_kind": "pyq",
-      "format": "mcq",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx02_ese_311ef0_11",
       "type": "question",
       "course_id": "CSX02",
       "source_kind": "pyq",
       "format": "mcq",
       "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx02_ese_311ef0_2_union",
-      "type": "question",
-      "course_id": "CSX02",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx02_ese_311ef0_2_f",
-      "type": "question",
-      "course_id": "CSX02",
-      "source_kind": "pyq",
-      "format": "code",
-      "marks": null,
       "status": "proposed"
     },
     {
@@ -18483,15 +18402,6 @@
       "source_kind": "pyq",
       "format": "code",
       "marks": 20,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx02_mse2011_880be0_5",
-      "type": "question",
-      "course_id": "CSX02",
-      "source_kind": "pyq",
-      "format": "mcq",
-      "marks": 5,
       "status": "proposed"
     },
     {
@@ -19098,15 +19008,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx02_ese2018_9bc2fd_1_r",
-      "type": "question",
-      "course_id": "CSX02",
-      "source_kind": "pyq",
-      "format": "mcq",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx02_ese2018_9bc2fd_1_s",
       "type": "question",
       "course_id": "CSX02",
@@ -19176,15 +19077,6 @@
       "source_kind": "pyq",
       "format": "short",
       "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx02_ese2018_9bc2fd_2_d",
-      "type": "question",
-      "course_id": "CSX02",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": null,
       "status": "proposed"
     },
     {
@@ -20007,15 +19899,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx03_mse2025_512892_9",
-      "type": "question",
-      "course_id": "CSX03",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx03_mse2025_512892_10",
       "type": "question",
       "course_id": "CSX03",
@@ -20661,15 +20544,6 @@
       "source_kind": "pyq",
       "format": "short",
       "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx03_quiz2011_434010_b3",
-      "type": "question",
-      "course_id": "CSX03",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
       "status": "proposed"
     },
     {
@@ -22302,15 +22176,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_eex02_mse2025_c467f3_2_i",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
       "id": "q_eex02_mse2025_c467f3_2_ii",
       "type": "question",
       "course_id": "EEX02",
@@ -22433,15 +22298,6 @@
       "course_id": "EEX02",
       "source_kind": "pyq",
       "format": "proof",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_mse2026_53f85b_3",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "long",
       "marks": 6,
       "status": "proposed"
     },
@@ -22689,24 +22545,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_eex02_mse_66247f_16_a",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_mse_66247f_16_b",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
       "id": "q_eex02_mse_66247f_17_a",
       "type": "question",
       "course_id": "EEX02",
@@ -22761,15 +22599,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_eex02_assignment_2ee655_5",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "assignment",
-      "format": "numeric",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
       "id": "q_eex02_assignment_2ee655_6",
       "type": "question",
       "course_id": "EEX02",
@@ -22806,15 +22635,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_eex02_assignment_1e23c5_1",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "assignment",
-      "format": "numeric",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
       "id": "q_eex02_assignment_1e23c5_2",
       "type": "question",
       "course_id": "EEX02",
@@ -22825,24 +22645,6 @@
     },
     {
       "id": "q_eex02_assignment_1e23c5_3",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "assignment",
-      "format": "numeric",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_assignment_1e23c5_4",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "assignment",
-      "format": "numeric",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_assignment_1e23c5_5",
       "type": "question",
       "course_id": "EEX02",
       "source_kind": "assignment",
@@ -23067,15 +22869,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_eex02_ese2025_784b41_1_xii",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 1,
-      "status": "proposed"
-    },
-    {
       "id": "q_eex02_ese2025_784b41_1_xiii",
       "type": "question",
       "course_id": "EEX02",
@@ -23157,57 +22950,12 @@
       "status": "proposed"
     },
     {
-      "id": "q_eex02_ese2025_784b41_2_ii",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_ese2025_784b41_2_iii",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_ese2025_784b41_2_iv",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
       "id": "q_eex02_ese2025_784b41_2_v",
       "type": "question",
       "course_id": "EEX02",
       "source_kind": "pyq",
       "format": "short",
       "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_ese2025_784b41_3_i",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_ese2025_784b41_3_ii",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 5,
       "status": "proposed"
     },
     {
@@ -23616,15 +23364,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_eex02_ese2025_416bc1_q2",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
       "id": "q_eex02_ese2025_416bc1_q3",
       "type": "question",
       "course_id": "EEX02",
@@ -23733,15 +23472,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_eex02_mse2025_7ad569_6",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
       "id": "q_eex02_mse2025_7ad569_7",
       "type": "question",
       "course_id": "EEX02",
@@ -23766,15 +23496,6 @@
       "source_kind": "pyq",
       "format": "long",
       "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_mse2025_7ad569_10",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 8,
       "status": "proposed"
     },
     {
@@ -23805,30 +23526,12 @@
       "status": "proposed"
     },
     {
-      "id": "q_eex02_quiz_857198_2",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
       "id": "q_eex02_quiz_857198_3",
       "type": "question",
       "course_id": "EEX02",
       "source_kind": "pyq",
       "format": "numeric",
       "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_eex02_quiz_857198_4",
-      "type": "question",
-      "course_id": "EEX02",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
       "status": "proposed"
     },
     {
@@ -24957,42 +24660,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_hsx01_mse2013_036857_4_a",
-      "type": "question",
-      "course_id": "HSX01",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2.5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_hsx01_mse2013_036857_4_b",
-      "type": "question",
-      "course_id": "HSX01",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2.5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_hsx01_mse2013_036857_4_c",
-      "type": "question",
-      "course_id": "HSX01",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2.5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_hsx01_mse2013_036857_4_d",
-      "type": "question",
-      "course_id": "HSX01",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2.5,
-      "status": "proposed"
-    },
-    {
       "id": "q_hsx01_mse2013_036857_5",
       "type": "question",
       "course_id": "HSX01",
@@ -25530,15 +25197,6 @@
       "source_kind": "pyq",
       "format": "mcq",
       "marks": 1,
-      "status": "proposed"
-    },
-    {
-      "id": "q_max01_quiz2025_cfe22b_3_7",
-      "type": "question",
-      "course_id": "MAX01",
-      "source_kind": "pyq",
-      "format": "mcq",
-      "marks": 2,
       "status": "proposed"
     },
     {
@@ -26793,15 +26451,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_max02_tutorial_a5c18e_11",
-      "type": "question",
-      "course_id": "MAX02",
-      "source_kind": "tutorial",
-      "format": "proof",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
       "id": "q_max02_tutorial_a5c18e_12",
       "type": "question",
       "course_id": "MAX02",
@@ -27540,30 +27189,12 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_quiz2026_610164_2_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_quiz2026_610164_2_b",
       "type": "question",
       "course_id": "MEX04",
       "source_kind": "pyq",
       "format": "short",
       "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_610164_2_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
       "status": "proposed"
     },
     {
@@ -27891,43 +27522,7 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_ese_67a548_3_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_67a548_3_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_67a548_3_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_ese_67a548_4_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_67a548_4_b",
       "type": "question",
       "course_id": "MEX04",
       "source_kind": "pyq",
@@ -28008,33 +27603,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_ese2026_d5568e_1_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 10,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese2026_d5568e_1_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese2026_d5568e_1_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 9,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_ese2026_d5568e_2_a",
       "type": "question",
       "course_id": "MEX04",
@@ -28089,69 +27657,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_ese2026_d5568e_3",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 20,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese2026_d5568e_4_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese2026_d5568e_4_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese2026_d5568e_4_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese2026_d5568e_4_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese2026_d5568e_4_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese2026_d5568e_4_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 1,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_ese2026_d5568e_5_a",
       "type": "question",
       "course_id": "MEX04",
@@ -28188,114 +27693,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_mse_489910_1_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_1_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_1_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_1_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_1_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_1_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_1_g",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_2_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_2_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_2_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_2_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_2_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_mse_489910_2_f",
       "type": "question",
       "course_id": "MEX04",
@@ -28323,39 +27720,12 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_mse_489910_3_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_mse_489910_3_d",
       "type": "question",
       "course_id": "MEX04",
       "source_kind": "pyq",
       "format": "short",
       "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_3_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_3_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
       "status": "proposed"
     },
     {
@@ -28377,120 +27747,12 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_mse_489910_4_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_4_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_4_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_4_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_4_g",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse_489910_4_h",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_mse_489910_4_i",
       "type": "question",
       "course_id": "MEX04",
       "source_kind": "pyq",
       "format": "long",
       "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_1_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_1_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_1_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_1_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_1_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_1_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
       "status": "proposed"
     },
     {
@@ -28521,51 +27783,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_ese_07a1ea_3_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_3_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_3_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_3_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_3_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_ese_07a1ea_3_f",
       "type": "question",
       "course_id": "MEX04",
@@ -28576,186 +27793,6 @@
     },
     {
       "id": "q_mex04_ese_07a1ea_3_g",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_4_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_4_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_4_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_4_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_4_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_4_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_4_g",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_4_h",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_ese_07a1ea_4_i",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 1.5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4.5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_g",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_1_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_1_d_iii",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_1_d_iv",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_2_e",
       "type": "question",
       "course_id": "MEX04",
       "source_kind": "pyq",
@@ -28779,15 +27816,6 @@
       "source_kind": "pyq",
       "format": "numeric",
       "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_f1566d_2_h",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 1,
       "status": "proposed"
     },
     {
@@ -28815,15 +27843,6 @@
       "source_kind": "pyq",
       "format": "numeric",
       "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_quiz2026_d9193c_1_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
       "status": "proposed"
     },
     {
@@ -28962,84 +27981,12 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_tutorial_7f0d61_2_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "tutorial",
-      "format": "numeric",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_tutorial_7f0d61_2_b",
       "type": "question",
       "course_id": "MEX04",
       "source_kind": "tutorial",
       "format": "numeric",
       "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_1_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_1_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_1_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_1_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_1_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_1_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_2_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 16,
       "status": "proposed"
     },
     {
@@ -29061,147 +28008,12 @@
       "status": "proposed"
     },
     {
-      "id": "q_mex04_mse2026_af85dd_3_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_3_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_3_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_3_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_3_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_3_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
       "id": "q_mex04_mse2026_af85dd_3_g",
       "type": "question",
       "course_id": "MEX04",
       "source_kind": "pyq",
       "format": "short",
       "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_4_a",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_4_b",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_4_c",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_4_d",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_4_e",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_4_f",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_4_g",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_4_h",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_mex04_mse2026_af85dd_4_i",
-      "type": "question",
-      "course_id": "MEX04",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
       "status": "proposed"
     },
     {
@@ -29682,15 +28494,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_phx01_quiz2025_42b02e_11",
-      "type": "question",
-      "course_id": "PHX01",
-      "source_kind": "pyq",
-      "format": "mcq",
-      "marks": 1,
-      "status": "proposed"
-    },
-    {
       "id": "q_phx01_quiz2025_42b02e_12",
       "type": "question",
       "course_id": "PHX01",
@@ -30033,43 +28836,7 @@
       "status": "proposed"
     },
     {
-      "id": "q_phx01_mse2013_5ca106_1_i_a",
-      "type": "question",
-      "course_id": "PHX01",
-      "source_kind": "pyq",
-      "format": "proof",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_phx01_mse2013_5ca106_1_i_b",
-      "type": "question",
-      "course_id": "PHX01",
-      "source_kind": "pyq",
-      "format": "proof",
-      "marks": 1,
-      "status": "proposed"
-    },
-    {
-      "id": "q_phx01_mse2013_5ca106_1_i_c",
-      "type": "question",
-      "course_id": "PHX01",
-      "source_kind": "pyq",
-      "format": "proof",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
       "id": "q_phx01_mse2013_5ca106_1_ii",
-      "type": "question",
-      "course_id": "PHX01",
-      "source_kind": "pyq",
-      "format": "proof",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_phx01_mse2013_5ca106_2_a",
       "type": "question",
       "course_id": "PHX01",
       "source_kind": "pyq",
@@ -30249,15 +29016,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_phx01_mse_bd9222_4",
-      "type": "question",
-      "course_id": "PHX01",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
       "id": "q_phx01_mse_bd9222_5",
       "type": "question",
       "course_id": "PHX01",
@@ -30282,24 +29040,6 @@
       "source_kind": "pyq",
       "format": "proof",
       "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_phx01_mse_bd9222_8_a",
-      "type": "question",
-      "course_id": "PHX01",
-      "source_kind": "pyq",
-      "format": "proof",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_phx01_mse_bd9222_8_b",
-      "type": "question",
-      "course_id": "PHX01",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 2,
       "status": "proposed"
     },
     {
@@ -31572,15 +30312,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx06_ese2016_838e13_2_b",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2.5,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx06_ese2016_838e13_2_c",
       "type": "question",
       "course_id": "CSX06",
@@ -31677,42 +30408,6 @@
       "source_kind": "pyq",
       "format": "proof",
       "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_ese_d3b95f_1",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_ese_d3b95f_2",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 1,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_ese_d3b95f_3",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_ese_d3b95f_4",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 1,
       "status": "proposed"
     },
     {
@@ -32010,78 +30705,6 @@
       "source_kind": "pyq",
       "format": "mcq",
       "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_quiz_038cb3_1_a",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_quiz_038cb3_1_b",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_quiz_038cb3_1_c",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_quiz_038cb3_1_d",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_quiz_038cb3_1_f",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_quiz_038cb3_2",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "long",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_quiz_038cb3_3",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx06_quiz_038cb3_4",
-      "type": "question",
-      "course_id": "CSX06",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": null,
       "status": "proposed"
     },
     {
@@ -35361,15 +33984,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx07_mse_7b0d72_1",
-      "type": "question",
-      "course_id": "CSX07",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 10,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx07_mse_7b0d72_2",
       "type": "question",
       "course_id": "CSX07",
@@ -35784,15 +34398,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx07_ese2019_fce636_6",
-      "type": "question",
-      "course_id": "CSX07",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 8,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx07_ese2019_fce636_7",
       "type": "question",
       "course_id": "CSX07",
@@ -35816,15 +34421,6 @@
       "course_id": "CSX07",
       "source_kind": "pyq",
       "format": "long",
-      "marks": null,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx07_ese2019_fce636_9_b",
-      "type": "question",
-      "course_id": "CSX07",
-      "source_kind": "pyq",
-      "format": "numeric",
       "marks": null,
       "status": "proposed"
     },
@@ -39906,15 +38502,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx09_ese2025_855cec_17_a",
-      "type": "question",
-      "course_id": "CSX09",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx09_ese2025_855cec_17_b",
       "type": "question",
       "course_id": "CSX09",
@@ -41001,15 +39588,6 @@
       "source_kind": "pyq",
       "format": "short",
       "marks": 5,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx11_ese_c2d396_2_a",
-      "type": "question",
-      "course_id": "CSX11",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 7,
       "status": "proposed"
     },
     {
@@ -42102,88 +40680,7 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx12_mse2023_c32fb4_1_a",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx12_mse2023_c32fb4_1_b",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx12_mse2023_c32fb4_1_c",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx12_mse2023_c32fb4_1_d",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx12_mse2023_c32fb4_1_e",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx12_mse2023_c32fb4_2_a",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx12_mse2023_c32fb4_2_b",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx12_mse2023_c32fb4_2_c",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx12_mse2023_c32fb4_2_d",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx12_mse2023_c32fb4_2_e",
       "type": "question",
       "course_id": "CSX12",
       "source_kind": "pyq",
@@ -42301,15 +40798,6 @@
     },
     {
       "id": "q_csx12_mse_05491c_4",
-      "type": "question",
-      "course_id": "CSX12",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx12_mse_05491c_5",
       "type": "question",
       "course_id": "CSX12",
       "source_kind": "pyq",
@@ -42552,15 +41040,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx16_mse_2758d1_1_iii",
-      "type": "question",
-      "course_id": "CSX16",
-      "source_kind": "pyq",
-      "format": "mcq",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx16_mse_2758d1_1_iv",
       "type": "question",
       "course_id": "CSX16",
@@ -42570,25 +41049,7 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx16_mse_2758d1_1_v",
-      "type": "question",
-      "course_id": "CSX16",
-      "source_kind": "pyq",
-      "format": "mcq",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx16_mse_2758d1_1_vi",
-      "type": "question",
-      "course_id": "CSX16",
-      "source_kind": "pyq",
-      "format": "mcq",
-      "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx16_mse_2758d1_1_vii",
       "type": "question",
       "course_id": "CSX16",
       "source_kind": "pyq",
@@ -43245,15 +41706,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx20_mse2016_1244c4_7",
-      "type": "question",
-      "course_id": "CSX20",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx20_ese2013_19d33e_1_a_i",
       "type": "question",
       "course_id": "CSX20",
@@ -43323,15 +41775,6 @@
       "source_kind": "pyq",
       "format": "short",
       "marks": 2,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx20_ese2013_19d33e_2_c",
-      "type": "question",
-      "course_id": "CSX20",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 4,
       "status": "proposed"
     },
     {
@@ -43466,15 +41909,6 @@
       "course_id": "CSX20",
       "source_kind": "pyq",
       "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx20_ese2013_19d33e_6_c",
-      "type": "question",
-      "course_id": "CSX20",
-      "source_kind": "pyq",
-      "format": "short",
       "marks": 3,
       "status": "proposed"
     },
@@ -43731,15 +42165,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx20_other_3eb3fa_4",
-      "type": "question",
-      "course_id": "CSX20",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 10,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx20_other_3eb3fa_5",
       "type": "question",
       "course_id": "CSX20",
@@ -43795,15 +42220,6 @@
     },
     {
       "id": "q_csx20_other_3eb3fa_11",
-      "type": "question",
-      "course_id": "CSX20",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 10,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx20_other_3eb3fa_12",
       "type": "question",
       "course_id": "CSX20",
       "source_kind": "pyq",
@@ -43875,15 +42291,6 @@
       "status": "proposed"
     },
     {
-      "id": "q_csx20_mse2012_fc045f_2_a",
-      "type": "question",
-      "course_id": "CSX20",
-      "source_kind": "pyq",
-      "format": "short",
-      "marks": 5,
-      "status": "proposed"
-    },
-    {
       "id": "q_csx20_mse2012_fc045f_2_b",
       "type": "question",
       "course_id": "CSX20",
@@ -43925,15 +42332,6 @@
       "course_id": "CSX20",
       "source_kind": "pyq",
       "format": "numeric",
-      "marks": 3,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx20_mse2012_fc045f_5_a",
-      "type": "question",
-      "course_id": "CSX20",
-      "source_kind": "pyq",
-      "format": "short",
       "marks": 3,
       "status": "proposed"
     },
@@ -44682,15 +43080,6 @@
       "source_kind": "pyq",
       "format": "short",
       "marks": 6,
-      "status": "proposed"
-    },
-    {
-      "id": "q_csx31_mse2010_d20da1_4_b",
-      "type": "question",
-      "course_id": "CSX31",
-      "source_kind": "pyq",
-      "format": "numeric",
-      "marks": 4,
       "status": "proposed"
     },
     {
@@ -77817,12 +76206,6 @@
       "w": 1
     },
     {
-      "from": "q_cex01_other_2c9633_6",
-      "type": "tests",
-      "to": "projection_points_lines",
-      "w": 1
-    },
-    {
       "from": "q_cex01_other_2c9633_7",
       "type": "tests",
       "to": "projection_points_lines",
@@ -80038,27 +78421,9 @@
       "w": 1
     },
     {
-      "from": "q_chx02_ese2025_19fdfc_4",
-      "type": "tests",
-      "to": "stereo_regio_chemistry",
-      "w": 1
-    },
-    {
       "from": "q_chx02_ese2025_19fdfc_5",
       "type": "tests",
       "to": "chirality_in_biology",
-      "w": 1
-    },
-    {
-      "from": "q_chx02_ese2025_19fdfc_6",
-      "type": "tests",
-      "to": "stereo_regio_chemistry",
-      "w": 1
-    },
-    {
-      "from": "q_chx02_ese2025_19fdfc_7",
-      "type": "tests",
-      "to": "spectroscopic_elucidation",
       "w": 1
     },
     {
@@ -80125,12 +78490,6 @@
       "from": "q_chx02_tutorial_e36f4d_1",
       "type": "tests",
       "to": "conformational_analysis",
-      "w": 1
-    },
-    {
-      "from": "q_chx02_tutorial_e36f4d_2",
-      "type": "tests",
-      "to": "stereo_regio_chemistry",
       "w": 1
     },
     {
@@ -81710,40 +80069,10 @@
       "w": 1
     },
     {
-      "from": "q_csx02_ese_311ef0_1_g",
-      "type": "tests",
-      "to": "c_struct_pointers",
-      "w": 1
-    },
-    {
-      "from": "q_csx02_ese_311ef0_10",
-      "type": "tests",
-      "to": "c_struct_pointers",
-      "w": 1
-    },
-    {
       "from": "q_csx02_ese_311ef0_11",
       "type": "tests",
       "to": "c_for_loop",
       "w": 1
-    },
-    {
-      "from": "q_csx02_ese_311ef0_2_union",
-      "type": "tests",
-      "to": "c_unions",
-      "w": 1
-    },
-    {
-      "from": "q_csx02_ese_311ef0_2_f",
-      "type": "tests",
-      "to": "stack_implementations",
-      "w": 0.6
-    },
-    {
-      "from": "q_csx02_ese_311ef0_2_f",
-      "type": "tests",
-      "to": "singly_linked_list",
-      "w": 0.4
     },
     {
       "from": "q_csx02_ese_311ef0_2_h",
@@ -81845,18 +80174,6 @@
       "from": "q_csx02_mse2011_880be0_4",
       "type": "tests",
       "to": "c_nested_loops",
-      "w": 0.5
-    },
-    {
-      "from": "q_csx02_mse2011_880be0_5",
-      "type": "tests",
-      "to": "c_scope_lifetime",
-      "w": 0.5
-    },
-    {
-      "from": "q_csx02_mse2011_880be0_5",
-      "type": "tests",
-      "to": "c_malloc_calloc",
       "w": 0.5
     },
     {
@@ -82508,12 +80825,6 @@
       "w": 0.4
     },
     {
-      "from": "q_csx02_ese2018_9bc2fd_1_r",
-      "type": "tests",
-      "to": "binary_heap",
-      "w": 1
-    },
-    {
       "from": "q_csx02_ese2018_9bc2fd_1_s",
       "type": "tests",
       "to": "binary_heap",
@@ -82575,12 +80886,6 @@
     },
     {
       "from": "q_csx02_ese2018_9bc2fd_2_c",
-      "type": "tests",
-      "to": "singly_linked_list",
-      "w": 1
-    },
-    {
-      "from": "q_csx02_ese2018_9bc2fd_2_d",
       "type": "tests",
       "to": "singly_linked_list",
       "w": 1
@@ -83650,18 +81955,6 @@
       "w": 1
     },
     {
-      "from": "q_csx03_mse2025_512892_9",
-      "type": "tests",
-      "to": "singly_linked_list",
-      "w": 0.7
-    },
-    {
-      "from": "q_csx03_mse2025_512892_9",
-      "type": "tests",
-      "to": "recursion_tracing",
-      "w": 0.3
-    },
-    {
       "from": "q_csx03_mse2025_512892_10",
       "type": "tests",
       "to": "singly_linked_list",
@@ -84176,12 +82469,6 @@
       "type": "tests",
       "to": "bst_delete",
       "w": 0.3
-    },
-    {
-      "from": "q_csx03_quiz2011_434010_b3",
-      "type": "tests",
-      "to": "b_trees",
-      "w": 1
     },
     {
       "from": "q_csx03_quiz2011_434010_b4",
@@ -86481,12 +84768,6 @@
       "w": 1
     },
     {
-      "from": "q_eex02_mse2025_c467f3_2_i",
-      "type": "tests",
-      "to": "thevenin_norton",
-      "w": 1
-    },
-    {
       "from": "q_eex02_mse2025_c467f3_2_ii",
       "type": "tests",
       "to": "thevenin_norton",
@@ -86587,12 +84868,6 @@
       "type": "tests",
       "to": "thevenin_norton",
       "w": 0.4
-    },
-    {
-      "from": "q_eex02_mse2026_53f85b_3",
-      "type": "tests",
-      "to": "transient_response",
-      "w": 1
     },
     {
       "from": "q_eex02_mse2026_53f85b_4_a",
@@ -86763,18 +85038,6 @@
       "w": 1
     },
     {
-      "from": "q_eex02_mse_66247f_16_a",
-      "type": "tests",
-      "to": "bjt_operation_biasing",
-      "w": 1
-    },
-    {
-      "from": "q_eex02_mse_66247f_16_b",
-      "type": "tests",
-      "to": "bjt_operation_biasing",
-      "w": 1
-    },
-    {
       "from": "q_eex02_mse_66247f_17_a",
       "type": "tests",
       "to": "mosfet",
@@ -86811,12 +85074,6 @@
       "w": 1
     },
     {
-      "from": "q_eex02_assignment_2ee655_5",
-      "type": "tests",
-      "to": "nodal_mesh_analysis",
-      "w": 1
-    },
-    {
       "from": "q_eex02_assignment_2ee655_6",
       "type": "tests",
       "to": "nodal_mesh_analysis",
@@ -86841,18 +85098,6 @@
       "w": 1
     },
     {
-      "from": "q_eex02_assignment_1e23c5_1",
-      "type": "tests",
-      "to": "thevenin_norton",
-      "w": 0.5
-    },
-    {
-      "from": "q_eex02_assignment_1e23c5_1",
-      "type": "tests",
-      "to": "superposition_source_transformation",
-      "w": 0.5
-    },
-    {
       "from": "q_eex02_assignment_1e23c5_2",
       "type": "tests",
       "to": "thevenin_norton",
@@ -86875,24 +85120,6 @@
       "type": "tests",
       "to": "superposition_source_transformation",
       "w": 0.5
-    },
-    {
-      "from": "q_eex02_assignment_1e23c5_4",
-      "type": "tests",
-      "to": "thevenin_norton",
-      "w": 0.5
-    },
-    {
-      "from": "q_eex02_assignment_1e23c5_4",
-      "type": "tests",
-      "to": "superposition_source_transformation",
-      "w": 0.5
-    },
-    {
-      "from": "q_eex02_assignment_1e23c5_5",
-      "type": "tests",
-      "to": "superposition_source_transformation",
-      "w": 1
     },
     {
       "from": "q_eex02_assignment_1e23c5_6",
@@ -87057,12 +85284,6 @@
       "w": 1
     },
     {
-      "from": "q_eex02_ese2025_784b41_1_xii",
-      "type": "tests",
-      "to": "bjt_operation_biasing",
-      "w": 1
-    },
-    {
       "from": "q_eex02_ese2025_784b41_1_xiii",
       "type": "tests",
       "to": "small_signal_amplifiers",
@@ -87129,52 +85350,10 @@
       "w": 0.5
     },
     {
-      "from": "q_eex02_ese2025_784b41_2_ii",
-      "type": "tests",
-      "to": "nodal_mesh_analysis",
-      "w": 1
-    },
-    {
-      "from": "q_eex02_ese2025_784b41_2_iii",
-      "type": "tests",
-      "to": "transient_response",
-      "w": 1
-    },
-    {
-      "from": "q_eex02_ese2025_784b41_2_iv",
-      "type": "tests",
-      "to": "pn_diode_zener",
-      "w": 1
-    },
-    {
       "from": "q_eex02_ese2025_784b41_2_v",
       "type": "tests",
       "to": "kmap_minimization",
       "w": 1
-    },
-    {
-      "from": "q_eex02_ese2025_784b41_3_i",
-      "type": "tests",
-      "to": "thevenin_norton",
-      "w": 0.5
-    },
-    {
-      "from": "q_eex02_ese2025_784b41_3_i",
-      "type": "tests",
-      "to": "ac_power",
-      "w": 0.5
-    },
-    {
-      "from": "q_eex02_ese2025_784b41_3_ii",
-      "type": "tests",
-      "to": "impedance_admittance",
-      "w": 0.5
-    },
-    {
-      "from": "q_eex02_ese2025_784b41_3_ii",
-      "type": "tests",
-      "to": "ac_power",
-      "w": 0.5
     },
     {
       "from": "q_eex02_ese2025_784b41_3_iii",
@@ -87489,18 +85668,6 @@
       "w": 0.2
     },
     {
-      "from": "q_eex02_ese2025_416bc1_q2",
-      "type": "tests",
-      "to": "boolean_algebra_laws",
-      "w": 0.6
-    },
-    {
-      "from": "q_eex02_ese2025_416bc1_q2",
-      "type": "tests",
-      "to": "logic_gates",
-      "w": 0.4
-    },
-    {
       "from": "q_eex02_ese2025_416bc1_q3",
       "type": "tests",
       "to": "clippers_clampers",
@@ -87603,12 +85770,6 @@
       "w": 1
     },
     {
-      "from": "q_eex02_mse2025_7ad569_6",
-      "type": "tests",
-      "to": "transient_response",
-      "w": 1
-    },
-    {
       "from": "q_eex02_mse2025_7ad569_7",
       "type": "tests",
       "to": "rlc_resonance",
@@ -87639,12 +85800,6 @@
       "w": 1
     },
     {
-      "from": "q_eex02_mse2025_7ad569_10",
-      "type": "tests",
-      "to": "thevenin_norton",
-      "w": 1
-    },
-    {
       "from": "q_eex02_mse2025_7ad569_11",
       "type": "tests",
       "to": "thevenin_norton",
@@ -87669,28 +85824,10 @@
       "w": 0.3
     },
     {
-      "from": "q_eex02_quiz_857198_2",
-      "type": "tests",
-      "to": "nodal_mesh_analysis",
-      "w": 1
-    },
-    {
       "from": "q_eex02_quiz_857198_3",
       "type": "tests",
       "to": "nodal_mesh_analysis",
       "w": 1
-    },
-    {
-      "from": "q_eex02_quiz_857198_4",
-      "type": "tests",
-      "to": "thevenin_norton",
-      "w": 0.7
-    },
-    {
-      "from": "q_eex02_quiz_857198_4",
-      "type": "tests",
-      "to": "superposition_source_transformation",
-      "w": 0.3
     },
     {
       "from": "q_eex02_quiz_857198_5",
@@ -89143,30 +87280,6 @@
       "w": 1
     },
     {
-      "from": "q_hsx01_mse2013_036857_4_a",
-      "type": "tests",
-      "to": "reading_comprehension",
-      "w": 1
-    },
-    {
-      "from": "q_hsx01_mse2013_036857_4_b",
-      "type": "tests",
-      "to": "reading_comprehension",
-      "w": 1
-    },
-    {
-      "from": "q_hsx01_mse2013_036857_4_c",
-      "type": "tests",
-      "to": "reading_comprehension",
-      "w": 1
-    },
-    {
-      "from": "q_hsx01_mse2013_036857_4_d",
-      "type": "tests",
-      "to": "reading_comprehension",
-      "w": 1
-    },
-    {
       "from": "q_hsx01_mse2013_036857_5",
       "type": "tests",
       "to": "advanced_vocabulary",
@@ -89714,12 +87827,6 @@
     },
     {
       "from": "q_max01_quiz2025_cfe22b_3_6",
-      "type": "tests",
-      "to": "span_linear_independence",
-      "w": 1
-    },
-    {
-      "from": "q_max01_quiz2025_cfe22b_3_7",
       "type": "tests",
       "to": "span_linear_independence",
       "w": 1
@@ -91090,12 +89197,6 @@
       "w": 0.5
     },
     {
-      "from": "q_max02_tutorial_a5c18e_11",
-      "type": "tests",
-      "to": "sampling_distributions",
-      "w": 1
-    },
-    {
       "from": "q_max02_tutorial_a5c18e_12",
       "type": "tests",
       "to": "chi_square_tests",
@@ -92173,27 +90274,9 @@
       "w": 1
     },
     {
-      "from": "q_mex04_quiz2026_610164_2_a",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_quiz2026_610164_2_a",
-      "type": "tests",
-      "to": "equivalent_force_systems",
-      "w": 0.5
-    },
-    {
       "from": "q_mex04_quiz2026_610164_2_b",
       "type": "tests",
       "to": "static_indeterminacy",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_610164_2_c",
-      "type": "tests",
-      "to": "equilibrium_equations",
       "w": 1
     },
     {
@@ -92527,49 +90610,7 @@
       "w": 1
     },
     {
-      "from": "q_mex04_ese_67a548_3_b",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_67a548_3_b",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_67a548_3_c",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_ese_67a548_3_c",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_ese_67a548_3_d",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_67a548_3_d",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 0.5
-    },
-    {
       "from": "q_mex04_ese_67a548_4_a",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_67a548_4_b",
       "type": "tests",
       "to": "free_body_diagrams",
       "w": 1
@@ -92653,42 +90694,6 @@
       "w": 0.5
     },
     {
-      "from": "q_mex04_ese2026_d5568e_1_a",
-      "type": "tests",
-      "to": "wedge_screw_friction",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_1_a",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_1_b",
-      "type": "tests",
-      "to": "wedge_screw_friction",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_1_b",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_1_c",
-      "type": "tests",
-      "to": "wedge_screw_friction",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_1_c",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.4
-    },
-    {
       "from": "q_mex04_ese2026_d5568e_2_a",
       "type": "tests",
       "to": "free_body_diagrams",
@@ -92759,66 +90764,6 @@
       "type": "tests",
       "to": "static_indeterminacy",
       "w": 0.3
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_3",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_4_a",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_4_b",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_4_c",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.7
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_4_c",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 0.3
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_4_d",
-      "type": "tests",
-      "to": "normal_shear_stress",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_4_e",
-      "type": "tests",
-      "to": "axially_loaded_members",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_4_e",
-      "type": "tests",
-      "to": "normal_shear_stress",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_4_f",
-      "type": "tests",
-      "to": "normal_shear_stress",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese2026_d5568e_4_f",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.5
     },
     {
       "from": "q_mex04_ese2026_d5568e_5_a",
@@ -92857,84 +90802,6 @@
       "w": 0.5
     },
     {
-      "from": "q_mex04_mse_489910_1_a",
-      "type": "tests",
-      "to": "area_moment_of_inertia",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_1_b",
-      "type": "tests",
-      "to": "area_moment_of_inertia",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_1_c",
-      "type": "tests",
-      "to": "area_moment_of_inertia",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_1_d",
-      "type": "tests",
-      "to": "area_moment_of_inertia",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_1_e",
-      "type": "tests",
-      "to": "area_moment_of_inertia",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_1_f",
-      "type": "tests",
-      "to": "area_moment_of_inertia",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_1_g",
-      "type": "tests",
-      "to": "area_moment_of_inertia",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_2_a",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_mse_489910_2_a",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_mse_489910_2_b",
-      "type": "tests",
-      "to": "normal_shear_stress",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_2_c",
-      "type": "tests",
-      "to": "normal_shear_stress",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_2_d",
-      "type": "tests",
-      "to": "normal_shear_stress",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_2_e",
-      "type": "tests",
-      "to": "normal_shear_stress",
-      "w": 1
-    },
-    {
       "from": "q_mex04_mse_489910_2_f",
       "type": "tests",
       "to": "normal_shear_stress",
@@ -92953,12 +90820,6 @@
       "w": 1
     },
     {
-      "from": "q_mex04_mse_489910_3_c",
-      "type": "tests",
-      "to": "axially_loaded_members",
-      "w": 1
-    },
-    {
       "from": "q_mex04_mse_489910_3_d",
       "type": "tests",
       "to": "static_indeterminacy",
@@ -92969,24 +90830,6 @@
       "type": "tests",
       "to": "axially_loaded_members",
       "w": 0.4
-    },
-    {
-      "from": "q_mex04_mse_489910_3_e",
-      "type": "tests",
-      "to": "static_indeterminacy",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_mse_489910_3_e",
-      "type": "tests",
-      "to": "axially_loaded_members",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_mse_489910_3_f",
-      "type": "tests",
-      "to": "axially_loaded_members",
-      "w": 1
     },
     {
       "from": "q_mex04_mse_489910_4_a",
@@ -93013,54 +90856,6 @@
       "w": 0.5
     },
     {
-      "from": "q_mex04_mse_489910_4_c",
-      "type": "tests",
-      "to": "torsion_circular_shafts",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_4_d",
-      "type": "tests",
-      "to": "torsion_circular_shafts",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_4_e",
-      "type": "tests",
-      "to": "torsion_circular_shafts",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_4_f",
-      "type": "tests",
-      "to": "torsion_circular_shafts",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_mse_489910_4_f",
-      "type": "tests",
-      "to": "static_indeterminacy",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_mse_489910_4_g",
-      "type": "tests",
-      "to": "torsion_circular_shafts",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse_489910_4_h",
-      "type": "tests",
-      "to": "static_indeterminacy",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_mse_489910_4_h",
-      "type": "tests",
-      "to": "torsion_circular_shafts",
-      "w": 0.5
-    },
-    {
       "from": "q_mex04_mse_489910_4_i",
       "type": "tests",
       "to": "static_indeterminacy",
@@ -93071,42 +90866,6 @@
       "type": "tests",
       "to": "torsion_circular_shafts",
       "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_1_a",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_1_b",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_1_c",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_1_d",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_1_e",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_1_f",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
     },
     {
       "from": "q_mex04_ese_07a1ea_2_a",
@@ -93133,42 +90892,6 @@
       "w": 0.5
     },
     {
-      "from": "q_mex04_ese_07a1ea_3_a",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_3_b",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_3_c",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_3_d",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_3_d",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_3_e",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 1
-    },
-    {
       "from": "q_mex04_ese_07a1ea_3_f",
       "type": "tests",
       "to": "static_indeterminacy",
@@ -93181,174 +90904,6 @@
       "w": 1
     },
     {
-      "from": "q_mex04_ese_07a1ea_4_a",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_b",
-      "type": "tests",
-      "to": "static_indeterminacy",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_c",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_c",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_d",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_e",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_e",
-      "type": "tests",
-      "to": "truss_method_of_sections",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_f",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_g",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_g",
-      "type": "tests",
-      "to": "truss_method_of_sections",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_h",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_ese_07a1ea_4_i",
-      "type": "tests",
-      "to": "static_indeterminacy",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_a",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_b",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_c",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_d",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_e",
-      "type": "tests",
-      "to": "equivalent_force_systems",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_f",
-      "type": "tests",
-      "to": "equivalent_force_systems",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_g",
-      "type": "tests",
-      "to": "equivalent_force_systems",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_g",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_1_c",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_1_c",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_1_d_iii",
-      "type": "tests",
-      "to": "dry_friction",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_1_d_iii",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_1_d_iv",
-      "type": "tests",
-      "to": "dry_friction",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_1_d_iv",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_2_e",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_2_e",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.5
-    },
-    {
       "from": "q_mex04_quiz2026_f1566d_2_f",
       "type": "tests",
       "to": "normal_shear_stress",
@@ -93356,12 +90911,6 @@
     },
     {
       "from": "q_mex04_quiz2026_f1566d_2_g",
-      "type": "tests",
-      "to": "normal_shear_stress",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_f1566d_2_h",
       "type": "tests",
       "to": "normal_shear_stress",
       "w": 1
@@ -93380,12 +90929,6 @@
     },
     {
       "from": "q_mex04_quiz2026_d9193c_1_c",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_quiz2026_d9193c_1_d",
       "type": "tests",
       "to": "force_vectors_moments",
       "w": 1
@@ -93499,57 +91042,9 @@
       "w": 1
     },
     {
-      "from": "q_mex04_tutorial_7f0d61_2_a",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 1
-    },
-    {
       "from": "q_mex04_tutorial_7f0d61_2_b",
       "type": "tests",
       "to": "equilibrium_equations",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_1_a",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_1_b",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_1_c",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_1_d",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_1_e",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_1_f",
-      "type": "tests",
-      "to": "centroids",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_2_a",
-      "type": "tests",
-      "to": "equivalent_force_systems",
       "w": 1
     },
     {
@@ -93571,115 +91066,7 @@
       "w": 0.4
     },
     {
-      "from": "q_mex04_mse2026_af85dd_3_a",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_3_b",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_3_c",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_3_d",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_3_d",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_3_e",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 0.6
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_3_e",
-      "type": "tests",
-      "to": "force_vectors_moments",
-      "w": 0.4
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_3_f",
-      "type": "tests",
-      "to": "static_indeterminacy",
-      "w": 1
-    },
-    {
       "from": "q_mex04_mse2026_af85dd_3_g",
-      "type": "tests",
-      "to": "static_indeterminacy",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_a",
-      "type": "tests",
-      "to": "static_indeterminacy",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_b",
-      "type": "tests",
-      "to": "static_indeterminacy",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_c",
-      "type": "tests",
-      "to": "equilibrium_equations",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_d",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_e",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_f",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_g",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 1
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_h",
-      "type": "tests",
-      "to": "truss_method_of_joints",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_h",
-      "type": "tests",
-      "to": "free_body_diagrams",
-      "w": 0.5
-    },
-    {
-      "from": "q_mex04_mse2026_af85dd_4_i",
       "type": "tests",
       "to": "static_indeterminacy",
       "w": 1
@@ -94300,12 +91687,6 @@
       "w": 1
     },
     {
-      "from": "q_phx01_quiz2025_42b02e_11",
-      "type": "tests",
-      "to": "potential_equilibrium",
-      "w": 1
-    },
-    {
       "from": "q_phx01_quiz2025_42b02e_12",
       "type": "tests",
       "to": "system_of_particles_momentum",
@@ -94624,31 +92005,7 @@
       "w": 1
     },
     {
-      "from": "q_phx01_mse2013_5ca106_1_i_a",
-      "type": "tests",
-      "to": "vector_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_phx01_mse2013_5ca106_1_i_b",
-      "type": "tests",
-      "to": "vector_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_phx01_mse2013_5ca106_1_i_c",
-      "type": "tests",
-      "to": "vector_algebra",
-      "w": 1
-    },
-    {
       "from": "q_phx01_mse2013_5ca106_1_ii",
-      "type": "tests",
-      "to": "vector_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_phx01_mse2013_5ca106_2_a",
       "type": "tests",
       "to": "vector_algebra",
       "w": 1
@@ -94792,12 +92149,6 @@
       "w": 1
     },
     {
-      "from": "q_phx01_mse_bd9222_4",
-      "type": "tests",
-      "to": "gradient_divergence_curl",
-      "w": 1
-    },
-    {
       "from": "q_phx01_mse_bd9222_5",
       "type": "tests",
       "to": "simple_harmonic_oscillator",
@@ -94819,18 +92170,6 @@
       "from": "q_phx01_mse_bd9222_7",
       "type": "tests",
       "to": "damped_forced_oscillations",
-      "w": 1
-    },
-    {
-      "from": "q_phx01_mse_bd9222_8_a",
-      "type": "tests",
-      "to": "gradient_divergence_curl",
-      "w": 1
-    },
-    {
-      "from": "q_phx01_mse_bd9222_8_b",
-      "type": "tests",
-      "to": "gradient_divergence_curl",
       "w": 1
     },
     {
@@ -96380,12 +93719,6 @@
       "w": 0.4
     },
     {
-      "from": "q_csx06_ese2016_838e13_2_b",
-      "type": "tests",
-      "to": "dfs",
-      "w": 1
-    },
-    {
       "from": "q_csx06_ese2016_838e13_2_c",
       "type": "tests",
       "to": "polynomial_reductions",
@@ -96504,30 +93837,6 @@
       "type": "tests",
       "to": "case_analysis",
       "w": 0.4
-    },
-    {
-      "from": "q_csx06_ese_d3b95f_1",
-      "type": "tests",
-      "to": "algorithm_specification",
-      "w": 1
-    },
-    {
-      "from": "q_csx06_ese_d3b95f_2",
-      "type": "tests",
-      "to": "step_counting",
-      "w": 1
-    },
-    {
-      "from": "q_csx06_ese_d3b95f_3",
-      "type": "tests",
-      "to": "step_counting",
-      "w": 1
-    },
-    {
-      "from": "q_csx06_ese_d3b95f_4",
-      "type": "tests",
-      "to": "big_o",
-      "w": 1
     },
     {
       "from": "q_csx06_ese_d3b95f_5",
@@ -96774,60 +94083,6 @@
       "type": "tests",
       "to": "loop_invariants",
       "w": 0.4
-    },
-    {
-      "from": "q_csx06_quiz_038cb3_1_a",
-      "type": "tests",
-      "to": "big_o",
-      "w": 1
-    },
-    {
-      "from": "q_csx06_quiz_038cb3_1_b",
-      "type": "tests",
-      "to": "big_theta",
-      "w": 1
-    },
-    {
-      "from": "q_csx06_quiz_038cb3_1_c",
-      "type": "tests",
-      "to": "big_omega",
-      "w": 1
-    },
-    {
-      "from": "q_csx06_quiz_038cb3_1_d",
-      "type": "tests",
-      "to": "open_addressing",
-      "w": 1
-    },
-    {
-      "from": "q_csx06_quiz_038cb3_1_f",
-      "type": "tests",
-      "to": "growth_rate_ordering",
-      "w": 1
-    },
-    {
-      "from": "q_csx06_quiz_038cb3_2",
-      "type": "tests",
-      "to": "divide_and_conquer_pattern",
-      "w": 0.6
-    },
-    {
-      "from": "q_csx06_quiz_038cb3_2",
-      "type": "tests",
-      "to": "master_theorem",
-      "w": 0.4
-    },
-    {
-      "from": "q_csx06_quiz_038cb3_3",
-      "type": "tests",
-      "to": "radix_sort",
-      "w": 1
-    },
-    {
-      "from": "q_csx06_quiz_038cb3_4",
-      "type": "tests",
-      "to": "bst_search_insert",
-      "w": 1
     },
     {
       "from": "n_csx06_06cb0d_4f938e7b_d1",
@@ -101468,18 +98723,6 @@
       "w": 0.2
     },
     {
-      "from": "q_csx07_mse_7b0d72_1",
-      "type": "tests",
-      "to": "signed_number_representation",
-      "w": 0.6
-    },
-    {
-      "from": "q_csx07_mse_7b0d72_1",
-      "type": "tests",
-      "to": "floating_point_ieee754",
-      "w": 0.4
-    },
-    {
       "from": "q_csx07_mse_7b0d72_2",
       "type": "tests",
       "to": "mux_demux",
@@ -101924,18 +99167,6 @@
       "w": 1
     },
     {
-      "from": "q_csx07_ese2019_fce636_6",
-      "type": "tests",
-      "to": "counters",
-      "w": 0.6
-    },
-    {
-      "from": "q_csx07_ese2019_fce636_6",
-      "type": "tests",
-      "to": "latches_flipflops",
-      "w": 0.4
-    },
-    {
       "from": "q_csx07_ese2019_fce636_7",
       "type": "tests",
       "to": "counters",
@@ -101970,12 +99201,6 @@
       "type": "tests",
       "to": "mux_demux",
       "w": 0.3
-    },
-    {
-      "from": "q_csx07_ese2019_fce636_9_b",
-      "type": "tests",
-      "to": "sequential_timing",
-      "w": 1
     },
     {
       "from": "q_csx07_ese2019_fce636_10",
@@ -107455,12 +104680,6 @@
       "w": 1
     },
     {
-      "from": "q_csx09_ese2025_855cec_17_a",
-      "type": "tests",
-      "to": "dijkstra",
-      "w": 1
-    },
-    {
       "from": "q_csx09_ese2025_855cec_17_b",
       "type": "tests",
       "to": "dijkstra",
@@ -108555,12 +105774,6 @@
       "w": 0.5
     },
     {
-      "from": "q_csx11_ese_c2d396_2_a",
-      "type": "tests",
-      "to": "regex_automata_equivalence",
-      "w": 1
-    },
-    {
       "from": "q_csx11_ese_c2d396_2_b",
       "type": "tests",
       "to": "regex_automata_equivalence",
@@ -109467,61 +106680,7 @@
       "w": 1
     },
     {
-      "from": "q_csx12_mse2023_c32fb4_1_a",
-      "type": "tests",
-      "to": "relational_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_csx12_mse2023_c32fb4_1_b",
-      "type": "tests",
-      "to": "relational_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_csx12_mse2023_c32fb4_1_c",
-      "type": "tests",
-      "to": "relational_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_csx12_mse2023_c32fb4_1_d",
-      "type": "tests",
-      "to": "relational_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_csx12_mse2023_c32fb4_1_e",
-      "type": "tests",
-      "to": "relational_algebra",
-      "w": 1
-    },
-    {
       "from": "q_csx12_mse2023_c32fb4_2_a",
-      "type": "tests",
-      "to": "relational_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_csx12_mse2023_c32fb4_2_b",
-      "type": "tests",
-      "to": "relational_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_csx12_mse2023_c32fb4_2_c",
-      "type": "tests",
-      "to": "relational_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_csx12_mse2023_c32fb4_2_d",
-      "type": "tests",
-      "to": "relational_algebra",
-      "w": 1
-    },
-    {
-      "from": "q_csx12_mse2023_c32fb4_2_e",
       "type": "tests",
       "to": "relational_algebra",
       "w": 1
@@ -109654,18 +106813,6 @@
     },
     {
       "from": "q_csx12_mse_05491c_4",
-      "type": "tests",
-      "to": "serializability",
-      "w": 0.5
-    },
-    {
-      "from": "q_csx12_mse_05491c_5",
-      "type": "tests",
-      "to": "concurrency_control_locking",
-      "w": 0.5
-    },
-    {
-      "from": "q_csx12_mse_05491c_5",
       "type": "tests",
       "to": "serializability",
       "w": 0.5
@@ -109951,19 +107098,7 @@
       "w": 1
     },
     {
-      "from": "q_csx16_mse_2758d1_1_iii",
-      "type": "tests",
-      "to": "mips_arithmetic_memory",
-      "w": 1
-    },
-    {
       "from": "q_csx16_mse_2758d1_1_iv",
-      "type": "tests",
-      "to": "instruction_codes_formats",
-      "w": 1
-    },
-    {
-      "from": "q_csx16_mse_2758d1_1_v",
       "type": "tests",
       "to": "instruction_codes_formats",
       "w": 1
@@ -109973,18 +107108,6 @@
       "type": "tests",
       "to": "adders_subtractors",
       "w": 1
-    },
-    {
-      "from": "q_csx16_mse_2758d1_1_vii",
-      "type": "tests",
-      "to": "signed_number_representation",
-      "w": 0.5
-    },
-    {
-      "from": "q_csx16_mse_2758d1_1_vii",
-      "type": "tests",
-      "to": "binary_arithmetic",
-      "w": 0.5
     },
     {
       "from": "q_csx16_mse_2758d1_1_viii",
@@ -110599,12 +107722,6 @@
       "w": 1
     },
     {
-      "from": "q_csx20_mse2016_1244c4_7",
-      "type": "tests",
-      "to": "data_communication_basics",
-      "w": 1
-    },
-    {
       "from": "q_csx20_ese2013_19d33e_1_a_i",
       "type": "tests",
       "to": "ipv4_subnetting_cidr",
@@ -110668,12 +107785,6 @@
       "from": "q_csx20_ese2013_19d33e_2_b",
       "type": "tests",
       "to": "distance_vector_routing",
-      "w": 1
-    },
-    {
-      "from": "q_csx20_ese2013_19d33e_2_c",
-      "type": "tests",
-      "to": "link_state_routing",
       "w": 1
     },
     {
@@ -110774,12 +107885,6 @@
     },
     {
       "from": "q_csx20_ese2013_19d33e_6_b",
-      "type": "tests",
-      "to": "reliable_data_transfer",
-      "w": 1
-    },
-    {
-      "from": "q_csx20_ese2013_19d33e_6_c",
       "type": "tests",
       "to": "reliable_data_transfer",
       "w": 1
@@ -110983,12 +108088,6 @@
       "w": 1
     },
     {
-      "from": "q_csx20_other_3eb3fa_4",
-      "type": "tests",
-      "to": "distance_vector_routing",
-      "w": 1
-    },
-    {
       "from": "q_csx20_other_3eb3fa_5",
       "type": "tests",
       "to": "distance_vector_routing",
@@ -111049,18 +108148,6 @@
       "w": 1
     },
     {
-      "from": "q_csx20_other_3eb3fa_12",
-      "type": "tests",
-      "to": "tcp_connection_management",
-      "w": 0.5
-    },
-    {
-      "from": "q_csx20_other_3eb3fa_12",
-      "type": "tests",
-      "to": "delay_throughput",
-      "w": 0.5
-    },
-    {
       "from": "q_csx20_other_3eb3fa_13",
       "type": "tests",
       "to": "tcp_flow_control",
@@ -111103,12 +108190,6 @@
       "w": 1
     },
     {
-      "from": "q_csx20_mse2012_fc045f_2_a",
-      "type": "tests",
-      "to": "multicast_routing",
-      "w": 1
-    },
-    {
       "from": "q_csx20_mse2012_fc045f_2_b",
       "type": "tests",
       "to": "ip_forwarding_datagram",
@@ -111142,12 +108223,6 @@
       "from": "q_csx20_mse2012_fc045f_4_b",
       "type": "tests",
       "to": "link_state_routing",
-      "w": 1
-    },
-    {
-      "from": "q_csx20_mse2012_fc045f_5_a",
-      "type": "tests",
-      "to": "bgp",
       "w": 1
     },
     {
@@ -111875,12 +108950,6 @@
       "from": "q_csx31_mse2010_d20da1_4_a",
       "type": "tests",
       "to": "process_models",
-      "w": 1
-    },
-    {
-      "from": "q_csx31_mse2010_d20da1_4_b",
-      "type": "tests",
-      "to": "software_estimation",
       "w": 1
     },
     {

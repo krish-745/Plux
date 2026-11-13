@@ -1112,29 +1112,6 @@
    ]
   },
   {
-   "id": "q_csx11_ese_c2d396_2_a",
-   "course_id": "CSX11",
-   "source_kind": "pyq",
-   "from_source": "src_c2d3964795e0",
-   "exam": "ESE",
-   "year": null,
-   "number": "2(a)",
-   "marks": 7,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx11_ese_c2d396_s2",
-   "tests": [
-    {
-     "skill": "regex_automata_equivalence",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_csx11_ese_c2d396_2_b",
    "course_id": "CSX11",
    "source_kind": "pyq",

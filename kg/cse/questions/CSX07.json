@@ -481,32 +481,6 @@
    ]
   },
   {
-   "id": "q_csx07_mse_7b0d72_1",
-   "course_id": "CSX07",
-   "source_kind": "pyq",
-   "from_source": "src_7b0d72ebffa7",
-   "exam": "MSE",
-   "year": null,
-   "number": "1",
-   "marks": 10,
-   "paper_marks": 80,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "signed_number_representation",
-     "w": 0.6
-    },
-    {
-     "skill": "floating_point_ieee754",
-     "w": 0.4
-    }
-   ]
-  },
-  {
    "id": "q_csx07_mse_7b0d72_2",
    "course_id": "CSX07",
    "source_kind": "pyq",
@@ -1655,32 +1629,6 @@
    ]
   },
   {
-   "id": "q_csx07_ese2019_fce636_6",
-   "course_id": "CSX07",
-   "source_kind": "pyq",
-   "from_source": "src_fce6362d2ee5",
-   "exam": "ESE",
-   "year": 2019,
-   "number": "6",
-   "marks": 8,
-   "paper_marks": 100,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "counters",
-     "w": 0.6
-    },
-    {
-     "skill": "latches_flipflops",
-     "w": 0.4
-    }
-   ]
-  },
-  {
    "id": "q_csx07_ese2019_fce636_7",
    "course_id": "CSX07",
    "source_kind": "pyq",
@@ -1756,29 +1704,6 @@
     {
      "skill": "mux_demux",
      "w": 0.3
-    }
-   ]
-  },
-  {
-   "id": "q_csx07_ese2019_fce636_9_b",
-   "course_id": "CSX07",
-   "source_kind": "pyq",
-   "from_source": "src_fce6362d2ee5",
-   "exam": "ESE",
-   "year": 2019,
-   "number": "9(b)",
-   "marks": null,
-   "paper_marks": 100,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx07_ese2019_fce636_s9",
-   "tests": [
-    {
-     "skill": "sequential_timing",
-     "w": 1
     }
    ]
   },

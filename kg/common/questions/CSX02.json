@@ -1680,51 +1680,6 @@
    ]
   },
   {
-   "id": "q_csx02_ese_311ef0_1_g",
-   "course_id": "CSX02",
-   "source_kind": "pyq",
-   "from_source": "src_311ef0e45ab2",
-   "exam": "ESE",
-   "year": null,
-   "number": "1(g)",
-   "marks": 3,
-   "paper_marks": 100,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx02_ese_311ef0_s1",
-   "tests": [
-    {
-     "skill": "c_struct_pointers",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_csx02_ese_311ef0_10",
-   "course_id": "CSX02",
-   "source_kind": "pyq",
-   "from_source": "src_311ef0e45ab2",
-   "exam": "ESE",
-   "year": null,
-   "number": "10",
-   "marks": 3,
-   "paper_marks": 100,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "c_struct_pointers",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_csx02_ese_311ef0_11",
    "course_id": "CSX02",
    "source_kind": "pyq",
@@ -1743,54 +1698,6 @@
     {
      "skill": "c_for_loop",
      "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_csx02_ese_311ef0_2_union",
-   "course_id": "CSX02",
-   "source_kind": "pyq",
-   "from_source": "src_311ef0e45ab2",
-   "exam": "ESE",
-   "year": null,
-   "number": "2(union)",
-   "marks": null,
-   "paper_marks": 100,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "c_unions",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_csx02_ese_311ef0_2_f",
-   "course_id": "CSX02",
-   "source_kind": "pyq",
-   "from_source": "src_311ef0e45ab2",
-   "exam": "ESE",
-   "year": null,
-   "number": "2(f)",
-   "marks": null,
-   "paper_marks": 100,
-   "format": "code",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "stack_implementations",
-     "w": 0.6
-    },
-    {
-     "skill": "singly_linked_list",
-     "w": 0.4
     }
    ]
   },
@@ -2060,32 +1967,6 @@
     },
     {
      "skill": "c_nested_loops",
-     "w": 0.5
-    }
-   ]
-  },
-  {
-   "id": "q_csx02_mse2011_880be0_5",
-   "course_id": "CSX02",
-   "source_kind": "pyq",
-   "from_source": "src_880be0d1d125",
-   "exam": "MSE",
-   "year": 2011,
-   "number": "5",
-   "marks": 5,
-   "paper_marks": null,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "c_scope_lifetime",
-     "w": 0.5
-    },
-    {
-     "skill": "c_malloc_calloc",
      "w": 0.5
     }
    ]
@@ -3770,29 +3651,6 @@
    ]
   },
   {
-   "id": "q_csx02_ese2018_9bc2fd_1_r",
-   "course_id": "CSX02",
-   "source_kind": "pyq",
-   "from_source": "src_9bc2fd8d1d92",
-   "exam": "ESE",
-   "year": 2018,
-   "number": "1(r)",
-   "marks": 2,
-   "paper_marks": 100,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx02_ese2018_9bc2fd_s1",
-   "tests": [
-    {
-     "skill": "binary_heap",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_csx02_ese2018_9bc2fd_1_s",
    "course_id": "CSX02",
    "source_kind": "pyq",
@@ -3974,29 +3832,6 @@
    "year": 2018,
    "number": "2(c)",
    "marks": 2,
-   "paper_marks": 100,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx02_ese2018_9bc2fd_s2",
-   "tests": [
-    {
-     "skill": "singly_linked_list",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_csx02_ese2018_9bc2fd_2_d",
-   "course_id": "CSX02",
-   "source_kind": "pyq",
-   "from_source": "src_9bc2fd8d1d92",
-   "exam": "ESE",
-   "year": 2018,
-   "number": "2(d)",
-   "marks": null,
    "paper_marks": 100,
    "format": "short",
    "review": {

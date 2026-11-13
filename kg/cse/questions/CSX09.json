@@ -444,29 +444,6 @@
    ]
   },
   {
-   "id": "q_csx09_ese2025_855cec_17_a",
-   "course_id": "CSX09",
-   "source_kind": "pyq",
-   "from_source": "src_855cece3a101",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "17(a)",
-   "marks": 4,
-   "paper_marks": 40,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx09_ese2025_855cec_s17",
-   "tests": [
-    {
-     "skill": "dijkstra",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_csx09_ese2025_855cec_17_b",
    "course_id": "CSX09",
    "source_kind": "pyq",

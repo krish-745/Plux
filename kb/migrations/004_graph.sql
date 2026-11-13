@@ -1,6 +1,6 @@
 -- Course skill graph (kg/SCHEMA.md, Postgres section). Filled by `python kg/build.py --load` from kg/*.json.
 -- Every item has a kg_nodes row and a row in its own table with the same id; (id, kind) keeps each item in the
--- table for its kind. Deleting a kg_nodes row removes the item, its edges and its windows (what --reset relies on).
+-- table for its kind. Deleting a kg_nodes row removes the item and its edges (what --reset relies on).
 
 CREATE TABLE IF NOT EXISTS kg_nodes (
     id    text PRIMARY KEY,
@@ -27,9 +27,9 @@ CREATE TABLE IF NOT EXISTS kg_courses (
     name         text NOT NULL,
     course_code  text NOT NULL,
     programmes   text[] NOT NULL DEFAULT '{}',   -- cse, aids
-    semester     int,
+    semester     int NOT NULL,
     course_type  text NOT NULL CHECK (course_type IN ('Core', 'DE', 'IDE')),
-    credits      numeric,
+    credits      numeric NOT NULL,
     has_lab      boolean NOT NULL DEFAULT false,
     FOREIGN KEY (id, kind) REFERENCES kg_nodes(id, kind) ON DELETE CASCADE
 );
@@ -82,32 +82,19 @@ CREATE TABLE IF NOT EXISTS kg_question_sources (       -- where a pyq, tutorial 
 CREATE TABLE IF NOT EXISTS kg_answers (                -- options, answer key and worked solution, from the text seed
     question_id  text PRIMARY KEY REFERENCES kg_questions(id) ON DELETE CASCADE,
     options      text[],                                -- mcq and msq only
-    answer       text,
-    solution     text,
-    unsolvable   text,                                  -- why there is no answer (the text lacks a figure or data)
-    CHECK ((answer IS NULL) <> (unsolvable IS NULL))     -- exactly one of: an answer, or a reason there is none
+    answer       text NOT NULL,
+    solution     text
 );
 
 CREATE TABLE IF NOT EXISTS kg_notes (
     id           text PRIMARY KEY,
     kind         text NOT NULL DEFAULT 'note' CHECK (kind = 'note'),
     name         text NOT NULL,
-    document_id  uuid REFERENCES documents(id),
+    document_id  uuid NOT NULL REFERENCES documents(id),
     pages        int[] NOT NULL DEFAULT '{}',
     note_text    text,                                  -- empty until the text seed exists
-    tsv          tsvector GENERATED ALWAYS AS (to_tsvector('english', coalesce(note_text, ''))) STORED,
     FOREIGN KEY (id, kind) REFERENCES kg_nodes(id, kind) ON DELETE CASCADE
 );
-CREATE INDEX IF NOT EXISTS kg_notes_tsv_idx ON kg_notes USING gin (tsv);
-
--- Option A of the notes-and-chunks question: vectors per window, because most notes exceed the embedder's 256 tokens (I-402).
-CREATE TABLE IF NOT EXISTS kg_note_windows (
-    note_id    text NOT NULL REFERENCES kg_notes(id) ON DELETE CASCADE,
-    window_no  int  NOT NULL,
-    embedding  halfvec(384) NOT NULL,
-    PRIMARY KEY (note_id, window_no)
-);
-CREATE INDEX IF NOT EXISTS kg_note_windows_emb_idx ON kg_note_windows USING hnsw (embedding halfvec_cosine_ops);
 
 -- The courses each node rolls up into, walking part_of up (a ref gives a node several parents).
 -- shortcut: walks the whole tree on every query (fine at ~7k nodes); make it a materialised view refreshed by --load if it shows up slow.

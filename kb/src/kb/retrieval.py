@@ -1,4 +1,4 @@
-"""Chunking, embedding and hybrid search (full-text + dense, fused with reciprocal rank fusion)."""
+"""Chunking, embedding and dense search."""
 import re
 
 import psycopg
@@ -68,28 +68,6 @@ def _filters(course: str | None, doc_type: str | None):
     return sql, args
 
 
-def sparse(conn, query: str, k: int = 50, course=None, doc_type=None):
-    f, a = _filters(course, doc_type)
-    return conn.execute(
-        f"""SELECT c.id FROM chunks c JOIN documents d ON d.id=c.document_id,
-               websearch_to_tsquery('english', %s) q
-            WHERE c.tsv @@ q {f} ORDER BY ts_rank_cd(c.tsv, q) DESC LIMIT %s""",
-        [query, *a, k]).fetchall()
-
-
-def sparse_or(conn, query: str, k: int = 50, course=None, doc_type=None):
-    """OR-of-terms fallback so long natural-language queries still match."""
-    terms = [t for t in re.findall(r"[A-Za-z0-9]+", query.lower()) if len(t) > 2]
-    if not terms:
-        return []
-    f, a = _filters(course, doc_type)
-    return conn.execute(
-        f"""SELECT c.id FROM chunks c JOIN documents d ON d.id=c.document_id,
-               to_tsquery('english', %s) q
-            WHERE c.tsv @@ q {f} ORDER BY ts_rank_cd(c.tsv, q) DESC LIMIT %s""",
-        [" | ".join(terms), *a, k]).fetchall()
-
-
 def dense(conn, query: str, k: int = 50, course=None, doc_type=None):
     v = str(list(map(float, next(iter(_embedder().embed([query]))))))
     f, a = _filters(course, doc_type)
@@ -99,28 +77,13 @@ def dense(conn, query: str, k: int = 50, course=None, doc_type=None):
         [*a, v, k]).fetchall()
 
 
-def rrf(*lists, k: int = 60) -> list[int]:
-    score: dict[int, float] = {}
-    for lst in lists:
-        for rank, (cid,) in enumerate(lst):
-            score[cid] = score.get(cid, 0) + 1 / (k + rank + 1)
-    return sorted(score, key=score.get, reverse=True)
-
-
-def search_content(conn, query: str, k: int = 10, mode: str = "hybrid", course=None, doc_type=None) -> list[dict]:
+def search_content(conn, query: str, k: int = 10, course=None, doc_type=None) -> list[dict]:
     """Returns chunks with citations: document title, course, page."""
     m = CODE_RE.search(query)
     if course is None and m and conn.execute("SELECT 1 FROM documents WHERE course_code=%s LIMIT 1",
                                              (m.group(1).replace(" ", "").replace("-", ""),)).fetchone():
         course = m.group(1).replace(" ", "").replace("-", "")  # course-code fast path
-    if mode == "sparse":
-        ids = [r[0] for r in (sparse(conn, query, 50, course, doc_type) or sparse_or(conn, query, 50, course, doc_type))]
-    elif mode == "dense":
-        ids = [r[0] for r in dense(conn, query, 50, course, doc_type)]
-    else:
-        ids = rrf(sparse(conn, query, 50, course, doc_type) or sparse_or(conn, query, 50, course, doc_type),
-                  dense(conn, query, 50, course, doc_type))
-    ids = ids[:k]
+    ids = [r[0] for r in dense(conn, query, k, course, doc_type)]
     if not ids:
         return []
     rows = conn.execute(

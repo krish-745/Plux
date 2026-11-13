@@ -51,6 +51,9 @@ def scrub_text(s):
     return s
 
 
+MANUAL_SOLVED = {"q_csx02_ese2024_cf66a9_43"}  # questions manual_fixes rewrites and answers by hand; link.py keeps them even if generation called them unsolvable
+
+
 def manual_fixes(qtext, ntext, answers):
     """Hand edits (tech-1, 2026-11-13) that the rules above cannot make. Idempotent; link.py runs them on every write.
     - q_csx02_ese2024_cf66a9_43: its scanf scanset spelled a private term and its input was the redacted institute
@@ -58,7 +61,7 @@ def manual_fixes(qtext, ntext, answers):
     - n_eex02_831f46_cae29647, n_eex02_831f46_e632e527: stamp and header lines naming a university and an instructor
       are dropped."""
     pt = private_terms()
-    qid = "q_csx02_ese2024_cf66a9_43"
+    (qid,) = MANUAL_SOLVED
     if qid in qtext and pt is not None:
         s = re.sub(r"%\[iitat[^\]]*\]", "%[tea]", qtext[qid])
         s = s.replace("for the input [institute]", "for the input teacher").replace("Ans: iit", "Ans: tea")

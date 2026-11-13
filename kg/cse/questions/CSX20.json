@@ -258,28 +258,6 @@
    ]
   },
   {
-   "id": "q_csx20_mse2016_1244c4_7",
-   "course_id": "CSX20",
-   "source_kind": "pyq",
-   "from_source": "src_1244c492ae84",
-   "exam": "MSE",
-   "year": 2016,
-   "number": "7",
-   "marks": 5,
-   "paper_marks": 60,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "data_communication_basics",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_csx20_ese2013_19d33e_1_a_i",
    "course_id": "CSX20",
    "source_kind": "pyq",
@@ -471,29 +449,6 @@
    "tests": [
     {
      "skill": "distance_vector_routing",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_csx20_ese2013_19d33e_2_c",
-   "course_id": "CSX20",
-   "source_kind": "pyq",
-   "from_source": "src_19d33e9a5377",
-   "exam": "ESE",
-   "year": 2013,
-   "number": "2(c)",
-   "marks": 4,
-   "paper_marks": 70,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx20_ese2013_19d33e_s2",
-   "tests": [
-    {
-     "skill": "link_state_routing",
      "w": 1
     }
    ]
@@ -839,29 +794,6 @@
    "marks": 3,
    "paper_marks": 70,
    "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx20_ese2013_19d33e_s6",
-   "tests": [
-    {
-     "skill": "reliable_data_transfer",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_csx20_ese2013_19d33e_6_c",
-   "course_id": "CSX20",
-   "source_kind": "pyq",
-   "from_source": "src_19d33e9a5377",
-   "exam": "ESE",
-   "year": 2013,
-   "number": "6(c)",
-   "marks": 3,
-   "paper_marks": 70,
-   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1537,28 +1469,6 @@
    ]
   },
   {
-   "id": "q_csx20_other_3eb3fa_4",
-   "course_id": "CSX20",
-   "source_kind": "pyq",
-   "from_source": "src_3eb3fa9f8ede",
-   "exam": "Other",
-   "year": null,
-   "number": "4",
-   "marks": 10,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "distance_vector_routing",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_csx20_other_3eb3fa_5",
    "course_id": "CSX20",
    "source_kind": "pyq",
@@ -1725,32 +1635,6 @@
    ]
   },
   {
-   "id": "q_csx20_other_3eb3fa_12",
-   "course_id": "CSX20",
-   "source_kind": "pyq",
-   "from_source": "src_3eb3fa9f8ede",
-   "exam": "Other",
-   "year": null,
-   "number": "12",
-   "marks": 10,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "tcp_connection_management",
-     "w": 0.5
-    },
-    {
-     "skill": "delay_throughput",
-     "w": 0.5
-    }
-   ]
-  },
-  {
    "id": "q_csx20_other_3eb3fa_13",
    "course_id": "CSX20",
    "source_kind": "pyq",
@@ -1908,29 +1792,6 @@
    ]
   },
   {
-   "id": "q_csx20_mse2012_fc045f_2_a",
-   "course_id": "CSX20",
-   "source_kind": "pyq",
-   "from_source": "src_fc045f4e0770",
-   "exam": "MSE",
-   "year": 2012,
-   "number": "2(a)",
-   "marks": 5,
-   "paper_marks": 50,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx20_mse2012_fc045f_s2",
-   "tests": [
-    {
-     "skill": "multicast_routing",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_csx20_mse2012_fc045f_2_b",
    "course_id": "CSX20",
    "source_kind": "pyq",
@@ -2045,29 +1906,6 @@
    "tests": [
     {
      "skill": "link_state_routing",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_csx20_mse2012_fc045f_5_a",
-   "course_id": "CSX20",
-   "source_kind": "pyq",
-   "from_source": "src_fc045f4e0770",
-   "exam": "MSE",
-   "year": 2012,
-   "number": "5(a)",
-   "marks": 3,
-   "paper_marks": 50,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx20_mse2012_fc045f_s5",
-   "tests": [
-    {
-     "skill": "bgp",
      "w": 1
     }
    ]

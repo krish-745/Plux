@@ -359,28 +359,6 @@
    ]
   },
   {
-   "id": "q_csx31_mse2010_d20da1_4_b",
-   "course_id": "CSX31",
-   "source_kind": "pyq",
-   "from_source": "src_d20da1d60278",
-   "exam": "MSE",
-   "year": 2010,
-   "number": "4(B)",
-   "marks": 4,
-   "paper_marks": 60,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "software_estimation",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_csx31_mse2010_d20da1_5_a",
    "course_id": "CSX31",
    "source_kind": "pyq",

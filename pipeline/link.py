@@ -203,7 +203,7 @@ def main():
 
     # generated (pipeline/GENERATE.md): solutions for questions, and one objective question derived from each note.
     # A derived question tests what its note covers, scaled to sum to 1. PYQs are never converted.
-    answers = {}
+    answers, unsolvable = {}, set()
     parents = {n["id"]: (k, n, n["covers"]) for k, ns in nfiles.items() for n in ns}
     parents.update({q["id"]: (k, q, q["tests"]) for k, f in qfiles.items() for q in f["questions"]})  # for solutions
     for p in sorted((WORK / f"08_gen{SFX}" / "out").glob("*.jsonl")):
@@ -214,9 +214,12 @@ def main():
                 dropped["generated_for_unknown_item"] += 1
                 continue
             if "skip" in r or "unsolvable" in r:
-                answers[pid] = {"unsolvable": r.get("unsolvable") or r.get("skip")}
-                dropped["generated_skipped_or_unsolvable"] += 1
+                if "qid" in r:
+                    unsolvable.add(pid)  # a later file may solve it (images added), so decide after the last line
+                else:
+                    dropped["notes_skipped"] += 1
                 continue
+            unsolvable.discard(pid)
             key, parent, plinks = parents[pid]
             writer = r.get("written_by", "claude-haiku")
             if "qid" in r:
@@ -232,6 +235,15 @@ def main():
             qtext[did] = o["text"]
             answers[did] = {"options": o.get("options"), "answer": o["answer"], "solution": o["solution"], "written_by": writer}
             dropped["generated_questions"] += 1
+
+    # a question that cannot be solved from its text is dropped, not kept without an answer
+    from scrub_text import MANUAL_SOLVED
+    unsolvable -= MANUAL_SOLVED
+    for pid in unsolvable:
+        key, parent, _ = parents[pid]
+        qfiles[key]["questions"].remove(parent)
+        qtext.pop(pid, None)
+    dropped["unsolvable_questions_removed"] = len(unsolvable)
 
     # write: a run with FUNDA_SFX set writes to work/kg<sfx> and work/06_text<sfx>, never over kg/ or work/06_text
     out_kg = KG if not SFX else WORK / f"kg{SFX}"

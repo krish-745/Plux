@@ -128,7 +128,6 @@
     ],
     "machine_translation": [
       "q_csx23_ese_a062ac_4_a",
-      "q_csx23_ese_a062ac_4_b",
       "q_csx23_ese_a062ac_4_c",
       "q_csx23_ese_a062ac_4_d"
     ],
@@ -182,9 +181,7 @@
       "n_csx03_09eb9e_3627f5ff_d1",
       "n_csx03_09eb9e_0c7cec80_d1",
       "n_csx03_a12a25_c40e63b7_d1",
-      "q_csx06_ese_d3b95f_4",
       "q_csx06_ese_d3b95f_23",
-      "q_csx06_quiz_038cb3_1_a",
       "n_csx06_3030cc_56f20e5f_d1",
       "n_csx06_98a654_0809e838_d1",
       "n_csx06_98a654_e608a04b_d1",
@@ -276,7 +273,6 @@
       "q_cex01_other_2c9633_3",
       "q_cex01_other_2c9633_4",
       "q_cex01_other_2c9633_5",
-      "q_cex01_other_2c9633_6",
       "q_cex01_other_2c9633_7",
       "n_cex01_3524c2_fb229dfd_d1",
       "n_cex01_3524c2_95243370_d1",
@@ -518,19 +514,7 @@
     ],
     "spectroscopic_elucidation": [
       "q_chx02_ese2025_19fdfc_2",
-      "q_chx02_ese2025_19fdfc_3",
-      "q_chx02_ese2025_19fdfc_7"
-    ],
-    "stereo_regio_chemistry": [
-      "q_chx02_ese2025_19fdfc_4",
-      "q_chx02_ese2025_19fdfc_6",
-      "q_chx02_tutorial_e36f4d_2",
-      "q_chx02_tutorial_e36f4d_3",
-      "q_chx02_tutorial_e36f4d_5",
-      "n_chx02_edfdec_c8622ad2_d1",
-      "n_chx02_edfdec_6c3f4189_d1",
-      "n_chx02_edfdec_a8b92db8_d1",
-      "n_chx02_edfdec_acb1f106_d1"
+      "q_chx02_ese2025_19fdfc_3"
     ],
     "chirality_in_biology": [
       "q_chx02_ese2025_19fdfc_5"
@@ -555,6 +539,14 @@
       "q_chx02_ese2025_19fdfc_16",
       "q_chx02_ese2025_19fdfc_17",
       "q_chx02_ese2025_19fdfc_18"
+    ],
+    "stereo_regio_chemistry": [
+      "q_chx02_tutorial_e36f4d_3",
+      "q_chx02_tutorial_e36f4d_5",
+      "n_chx02_edfdec_c8622ad2_d1",
+      "n_chx02_edfdec_6c3f4189_d1",
+      "n_chx02_edfdec_a8b92db8_d1",
+      "n_chx02_edfdec_acb1f106_d1"
     ],
     "zeroth_first_law": [
       "q_chx02_quiz2026_831852_1",
@@ -895,9 +887,7 @@
       "q_csx03_ese2014_024187_4b",
       "q_csx06_ese_e6af58_1",
       "q_csx06_mse2014_6f121a_3_c",
-      "q_csx06_ese2016_838e13_3_c",
-      "q_csx06_ese_d3b95f_2",
-      "q_csx06_ese_d3b95f_3"
+      "q_csx06_ese2016_838e13_3_c"
     ],
     "bubble_sort": [
       "q_csx02_ese2024_cf66a9_4",
@@ -942,8 +932,6 @@
     "c_struct_pointers": [
       "q_csx02_ese2024_cf66a9_6",
       "q_csx02_ese2024_cf66a9_11",
-      "q_csx02_ese_311ef0_1_g",
-      "q_csx02_ese_311ef0_10",
       "q_csx02_ese_2bf259_1_g",
       "q_csx02_ese2018_9bc2fd_1_i",
       "q_csx03_mse2025_512892_7",
@@ -979,7 +967,6 @@
       "q_csx02_ese2024_cf66a9_18",
       "q_csx02_ese2024_cf66a9_20",
       "q_csx02_ese2024_cf66a9_27",
-      "q_csx02_ese_311ef0_2_f",
       "q_csx02_ese_311ef0_3_a",
       "q_csx02_ese_311ef0_4_a",
       "q_csx02_ese_311ef0_4_b",
@@ -992,13 +979,11 @@
       "q_csx02_ese2018_9bc2fd_1_c",
       "q_csx02_ese2018_9bc2fd_1_d",
       "q_csx02_ese2018_9bc2fd_2_c",
-      "q_csx02_ese2018_9bc2fd_2_d",
       "q_csx02_ese2018_9bc2fd_3_a",
       "q_csx02_ese2018_9bc2fd_3_b",
       "q_csx02_ese2018_9bc2fd_3_c",
       "q_csx03_mse2025_512892_7",
       "q_csx03_mse2025_512892_8",
-      "q_csx03_mse2025_512892_9",
       "q_csx03_mse2025_512892_10",
       "q_csx03_mse2025_512892_11",
       "q_csx03_mse2025_512892_12",
@@ -1054,8 +1039,7 @@
       "n_csx03_4aca85_45bfb71c_d1",
       "q_csx06_ese2016_838e13_1_d",
       "q_csx06_ese2016_838e13_9",
-      "q_csx06_quiz2025_dff399_10",
-      "q_csx06_quiz_038cb3_4"
+      "q_csx06_quiz2025_dff399_10"
     ],
     "recursion_tracing": [
       "q_csx02_ese2024_cf66a9_18",
@@ -1067,7 +1051,6 @@
       "q_csx02_ese2018_9bc2fd_1_d",
       "q_csx02_mse_e20239_23",
       "q_csx03_mse2025_512892_5",
-      "q_csx03_mse2025_512892_9",
       "q_csx03_quiz2011_434010_a23",
       "q_csx03_ese2014_024187_3d",
       "q_csx29_other_1166c6_3"
@@ -1129,8 +1112,7 @@
       "q_csx03_mse2025_512892_2",
       "q_csx03_quiz2011_434010_b5",
       "q_csx06_ese_d3b95f_7",
-      "q_csx06_quiz2025_dff399_4",
-      "q_csx06_quiz_038cb3_1_b"
+      "q_csx06_quiz2025_dff399_4"
     ],
     "array_vs_linked_list": [
       "q_csx02_ese2024_cf66a9_25",
@@ -1147,7 +1129,6 @@
     ],
     "c_scope_lifetime": [
       "q_csx02_ese2024_cf66a9_31",
-      "q_csx02_mse2011_880be0_5",
       "q_csx02_mse2011_880be0_11",
       "q_csx02_ese2018_9bc2fd_1_v",
       "q_csx02_ese2018_9bc2fd_2_k",
@@ -1229,7 +1210,6 @@
     "c_malloc_calloc": [
       "q_csx02_ese2024_cf66a9_41",
       "q_csx02_ese_311ef0_1_e",
-      "q_csx02_mse2011_880be0_5",
       "q_csx02_mse2011_880be0_9",
       "q_csx02_mse2011_880be0_25",
       "q_csx02_mse2011_880be0_31",
@@ -1289,36 +1269,11 @@
       "n_csx02_9d3a8f_2c10637b_d1",
       "n_csx02_9d3a8f_cdd7da4c_d1"
     ],
-    "c_unions": [
-      "q_csx02_ese_311ef0_2_union",
-      "q_csx02_ese_2bf259_2_c",
-      "q_csx02_ese2018_9bc2fd_2_a",
-      "n_csx03_cf525a_dc1d413f_d1"
-    ],
-    "stack_implementations": [
-      "q_csx02_ese_311ef0_2_f",
-      "q_csx02_ese_2bf259_2_f",
-      "q_csx02_ese2018_9bc2fd_3_d",
-      "q_csx03_mse2025_512892_6",
-      "q_csx03_mse2025_512892_11",
-      "n_csx03_077c14_5a33fa77_d1",
-      "n_csx03_077c14_df43da7e_d1",
-      "n_csx03_077c14_6add86a7_d1",
-      "n_csx03_077c14_b37fed0b_d1",
-      "n_csx03_077c14_cf0d1225_d1",
-      "n_csx03_cf525a_17196c7b_d1",
-      "n_csx03_cf525a_28587c2c_d1",
-      "n_csx03_cf525a_f5105375_d1",
-      "n_csx03_cf525a_df3e8108_d1",
-      "n_csx03_cf525a_0f742fe9_d1",
-      "n_csx03_cf525a_dc1d413f_d1"
-    ],
     "binary_heap": [
       "q_csx02_ese_311ef0_2_h",
       "q_csx02_ese_311ef0_2_i",
       "q_csx02_ese_2bf259_2_h",
       "q_csx02_ese_2bf259_2_i",
-      "q_csx02_ese2018_9bc2fd_1_r",
       "q_csx02_ese2018_9bc2fd_1_s",
       "q_csx02_ese2018_9bc2fd_1_t",
       "q_csx02_ese2018_9bc2fd_1_u",
@@ -1450,6 +1405,28 @@
       "q_csx38_mse2014_9bc627_3_a",
       "q_csx38_mse2014_9bc627_3_b"
     ],
+    "c_unions": [
+      "q_csx02_ese_2bf259_2_c",
+      "q_csx02_ese2018_9bc2fd_2_a",
+      "n_csx03_cf525a_dc1d413f_d1"
+    ],
+    "stack_implementations": [
+      "q_csx02_ese_2bf259_2_f",
+      "q_csx02_ese2018_9bc2fd_3_d",
+      "q_csx03_mse2025_512892_6",
+      "q_csx03_mse2025_512892_11",
+      "n_csx03_077c14_5a33fa77_d1",
+      "n_csx03_077c14_df43da7e_d1",
+      "n_csx03_077c14_6add86a7_d1",
+      "n_csx03_077c14_b37fed0b_d1",
+      "n_csx03_077c14_cf0d1225_d1",
+      "n_csx03_cf525a_17196c7b_d1",
+      "n_csx03_cf525a_28587c2c_d1",
+      "n_csx03_cf525a_f5105375_d1",
+      "n_csx03_cf525a_df3e8108_d1",
+      "n_csx03_cf525a_0f742fe9_d1",
+      "n_csx03_cf525a_dc1d413f_d1"
+    ],
     "c_file_text_io": [
       "q_csx02_ese_2bf259_2_g",
       "q_csx02_ese2018_9bc2fd_2_g",
@@ -1556,7 +1533,6 @@
       "q_csx03_mse2025_512892_4",
       "q_csx06_mse2014_6f121a_2",
       "q_csx06_ese2016_838e13_1_a",
-      "q_csx06_quiz_038cb3_2",
       "n_csx06_36ffa4_0b44d370_d1",
       "n_csx06_98a654_a6fdd106_d1",
       "n_csx06_98a654_b2c8088b_d1"
@@ -1581,7 +1557,6 @@
       "q_csx03_quiz2011_434010_a1",
       "q_csx03_quiz2011_434010_a26",
       "q_csx03_quiz2011_434010_b1",
-      "q_csx03_quiz2011_434010_b3",
       "q_csx03_ese2014_024187_1i",
       "q_csx03_ese2014_024187_4d"
     ],
@@ -1612,7 +1587,6 @@
       "q_csx03_quiz2011_434010_b5",
       "q_csx06_ese2016_838e13_1_a",
       "q_csx06_quiz2025_dff399_2",
-      "q_csx06_quiz_038cb3_1_f",
       "n_csx06_06cb0d_c33de61e_d1",
       "n_csx06_06cb0d_9e97d1c9_d1",
       "n_csx06_997c3d_4fccd39d_d1",
@@ -1662,7 +1636,6 @@
     ],
     "open_addressing": [
       "q_csx03_quiz2011_434010_a28",
-      "q_csx06_quiz_038cb3_1_d",
       "q_csx29_other_1166c6_5a",
       "q_csx29_other_1166c6_5b",
       "q_csx29_other_1166c6_5c"
@@ -1759,7 +1732,6 @@
       "q_csx06_ese2016_838e13_1_b",
       "q_csx06_ese2016_838e13_1_e",
       "q_csx06_ese2016_838e13_1_g",
-      "q_csx06_ese2016_838e13_2_b",
       "q_csx06_ese2016_838e13_2_d",
       "q_csx06_ese_d3b95f_6",
       "n_csx06_e5ba27_ba46d68f_d1",
@@ -1849,7 +1821,6 @@
       "n_csx06_36ffa4_42f0f34b_d1",
       "n_csx06_36ffa4_8cd752a0_d1",
       "n_csx06_36ffa4_507c121b_d1",
-      "q_csx09_ese2025_855cec_17_a",
       "q_csx09_ese2025_855cec_17_b"
     ],
     "linked_queue": [
@@ -1870,14 +1841,11 @@
       "q_eex02_assignment_2ee655_1",
       "q_eex02_assignment_2ee655_3",
       "q_eex02_assignment_2ee655_4",
-      "q_eex02_assignment_2ee655_5",
       "q_eex02_assignment_2ee655_6",
       "q_eex02_assignment_2ee655_7",
       "q_eex02_assignment_2ee655_8",
       "q_eex02_assignment_2ee655_9",
       "q_eex02_ese2025_784b41_2_i",
-      "q_eex02_ese2025_784b41_2_ii",
-      "q_eex02_quiz_857198_2",
       "q_eex02_quiz_857198_3",
       "n_eex02_9c01b4_7002b4ad_d1",
       "n_eex02_9c01b4_358e04cb_d1",
@@ -1890,23 +1858,17 @@
       "n_eex02_9c01b4_9895a422_d1"
     ],
     "thevenin_norton": [
-      "q_eex02_mse2025_c467f3_2_i",
       "q_eex02_mse2025_c467f3_2_ii",
       "q_eex02_mse2025_c467f3_8_i",
       "q_eex02_mse2025_c467f3_8_ii",
       "q_eex02_mse2026_53f85b_2",
-      "q_eex02_assignment_1e23c5_1",
       "q_eex02_assignment_1e23c5_2",
       "q_eex02_assignment_1e23c5_3",
-      "q_eex02_assignment_1e23c5_4",
       "q_eex02_assignment_1e23c5_6",
       "q_eex02_assignment_1e23c5_7",
       "q_eex02_assignment_1e23c5_8",
       "q_eex02_ese2025_784b41_1_ii",
-      "q_eex02_ese2025_784b41_3_i",
-      "q_eex02_mse2025_7ad569_10",
       "q_eex02_mse2025_7ad569_11",
-      "q_eex02_quiz_857198_4",
       "q_eex02_quiz_857198_6",
       "n_eex02_9c01b4_1d6a428c_d1",
       "n_eex02_9c01b4_12798624_d1",
@@ -1932,7 +1894,6 @@
     "transient_response": [
       "q_eex02_mse2025_c467f3_3_i",
       "q_eex02_mse2025_c467f3_3_ii",
-      "q_eex02_mse2026_53f85b_3",
       "q_eex02_assignment_aa7906_1",
       "q_eex02_assignment_aa7906_2",
       "q_eex02_assignment_aa7906_3",
@@ -1941,9 +1902,7 @@
       "q_eex02_assignment_aa7906_7",
       "q_eex02_ese2025_784b41_1_iv",
       "q_eex02_ese2025_784b41_1_v",
-      "q_eex02_ese2025_784b41_2_iii",
       "q_eex02_lab2022_720998_1",
-      "q_eex02_mse2025_7ad569_6",
       "q_eex02_mse2025_7ad569_12",
       "q_eex02_quiz_857198_5"
     ],
@@ -1960,8 +1919,6 @@
       "q_eex02_assignment_aa7906_8",
       "q_eex02_assignment_aa7906_9",
       "q_eex02_ese2025_784b41_1_viii",
-      "q_eex02_ese2025_784b41_3_i",
-      "q_eex02_ese2025_784b41_3_ii",
       "q_eex02_mse2025_7ad569_5_c",
       "q_eex02_mse2025_7ad569_7",
       "q_eex02_mse2025_7ad569_9",
@@ -2006,7 +1963,6 @@
       "q_eex02_mse2026_53f85b_1",
       "q_eex02_mse2026_53f85b_4_f",
       "q_eex02_ese2025_784b41_1_viii",
-      "q_eex02_ese2025_784b41_3_ii",
       "q_eex02_mse2025_7ad569_3",
       "q_eex02_mse2025_7ad569_5_a",
       "q_eex02_mse2025_7ad569_5_b",
@@ -2069,7 +2025,6 @@
       "q_eex02_mse_66247f_1",
       "q_eex02_mse_66247f_8",
       "q_eex02_ese2025_784b41_1_x",
-      "q_eex02_ese2025_784b41_2_iv",
       "n_eex02_831f46_f2609b9f_d1"
     ],
     "kirchhoff_laws": [
@@ -2089,10 +2044,7 @@
       "q_eex02_mse_66247f_6",
       "q_eex02_mse_66247f_9",
       "q_eex02_mse_66247f_15",
-      "q_eex02_mse_66247f_16_a",
-      "q_eex02_mse_66247f_16_b",
       "q_eex02_ese2025_784b41_1_xi",
-      "q_eex02_ese2025_784b41_1_xii",
       "q_eex02_ese2025_784b41_1_xiii",
       "q_eex02_ese2025_784b41_1_xx",
       "q_eex02_ese2025_784b41_3_iv",
@@ -2139,7 +2091,6 @@
       "q_eex02_mse_66247f_12",
       "q_eex02_ese2025_784b41_3_v",
       "q_eex02_ese2025_416bc1_19",
-      "q_eex02_ese2025_416bc1_q2",
       "q_csx07_mse2025_457873_6",
       "q_csx07_mse_7b0d72_3",
       "q_csx07_mse_67c1a7_2",
@@ -2179,13 +2130,9 @@
       "q_eex02_mse_66247f_17_b"
     ],
     "superposition_source_transformation": [
-      "q_eex02_assignment_1e23c5_1",
       "q_eex02_assignment_1e23c5_2",
       "q_eex02_assignment_1e23c5_3",
-      "q_eex02_assignment_1e23c5_4",
-      "q_eex02_assignment_1e23c5_5",
       "q_eex02_mse2025_7ad569_1",
-      "q_eex02_quiz_857198_4",
       "n_eex02_9c01b4_6091846c_d1",
       "n_eex02_9c01b4_83e4ab0e_d1"
     ],
@@ -2218,7 +2165,6 @@
       "q_eex02_ese2025_784b41_1_xvii",
       "q_eex02_ese2025_416bc1_5",
       "q_eex02_ese2025_416bc1_19",
-      "q_eex02_ese2025_416bc1_q2",
       "q_csx07_mse2025_457873_2",
       "q_csx07_mse_67c1a7_5",
       "q_csx07_ese2019_fce636_10",
@@ -2442,11 +2388,7 @@
       "q_hsx01_mse_8d7652_vii_2",
       "q_hsx01_mse_8d7652_vii_3",
       "q_hsx01_mse_8d7652_vii_4",
-      "q_hsx01_mse_8d7652_vii_5",
-      "q_hsx01_mse2013_036857_4_a",
-      "q_hsx01_mse2013_036857_4_b",
-      "q_hsx01_mse2013_036857_4_c",
-      "q_hsx01_mse2013_036857_4_d"
+      "q_hsx01_mse_8d7652_vii_5"
     ],
     "summarisation_precis": [
       "q_hsx01_mse2013_036857_2"
@@ -2526,7 +2468,6 @@
       "q_max01_mse2024_66588f_8",
       "q_max01_quiz2025_cfe22b_3_5",
       "q_max01_quiz2025_cfe22b_3_6",
-      "q_max01_quiz2025_cfe22b_3_7",
       "q_max01_quiz2025_cfe22b_3_8",
       "n_max01_3679fd_df05a897_d1",
       "n_max01_116914_cd652ab7_d1",
@@ -2894,7 +2835,6 @@
     ],
     "sampling_distributions": [
       "q_max02_tutorial_a5c18e_5",
-      "q_max02_tutorial_a5c18e_11",
       "n_max02_341848_40f8f92c_d1",
       "n_max02_341848_bccf8628_d1",
       "n_max02_341848_698f785b_d1",
@@ -2947,28 +2887,15 @@
       "q_mex04_other_63b958_2_g",
       "q_mex04_other_63b958_3_b",
       "q_mex04_other_63b958_3_c",
-      "q_mex04_ese_07a1ea_3_b",
-      "q_mex04_ese_07a1ea_3_c",
-      "q_mex04_ese_07a1ea_3_d",
-      "q_mex04_quiz2026_f1566d_a",
-      "q_mex04_quiz2026_f1566d_b",
-      "q_mex04_quiz2026_f1566d_c",
-      "q_mex04_quiz2026_f1566d_d",
-      "q_mex04_quiz2026_f1566d_g",
       "q_mex04_quiz2026_d9193c_1_a",
       "q_mex04_quiz2026_d9193c_1_b",
       "q_mex04_quiz2026_d9193c_1_c",
-      "q_mex04_quiz2026_d9193c_1_d",
       "q_mex04_quiz_9531b4_1_a",
       "q_mex04_quiz_9531b4_1_b",
       "q_mex04_quiz_9531b4_1_c",
       "q_mex04_quiz_9531b4_1_d",
       "q_mex04_tutorial_6fa07c_1",
       "q_mex04_tutorial_7f0d61_1_a",
-      "q_mex04_mse2026_af85dd_3_b",
-      "q_mex04_mse2026_af85dd_3_c",
-      "q_mex04_mse2026_af85dd_3_d",
-      "q_mex04_mse2026_af85dd_3_e",
       "n_mex04_699a1f_ef3f23f0_d1",
       "n_mex04_699a1f_6ff11553_d1",
       "n_mex04_699a1f_26a2f49c_d1",
@@ -2991,75 +2918,6 @@
       "n_mex04_699a1f_87029e03_d1",
       "n_mex04_699a1f_96012606_d1"
     ],
-    "free_body_diagrams": [
-      "q_mex04_quiz2026_610164_2_a",
-      "q_mex04_other_63b958_1_c",
-      "q_mex04_other_63b958_2_a",
-      "q_mex04_other_63b958_3_a",
-      "q_mex04_other_63b958_4_b",
-      "q_mex04_ese_67a548_2_a",
-      "q_mex04_ese_67a548_2_b",
-      "q_mex04_ese_67a548_2_c",
-      "q_mex04_ese_67a548_3_a",
-      "q_mex04_ese_67a548_3_b",
-      "q_mex04_ese_67a548_3_c",
-      "q_mex04_ese_67a548_3_d",
-      "q_mex04_ese_67a548_4_a",
-      "q_mex04_ese_67a548_4_b",
-      "q_mex04_ese_67a548_4_c",
-      "q_mex04_ese2026_d5568e_2_a",
-      "q_mex04_ese2026_d5568e_2_b",
-      "q_mex04_ese2026_d5568e_2_c",
-      "q_mex04_ese2026_d5568e_3",
-      "q_mex04_ese2026_d5568e_4_a",
-      "q_mex04_ese2026_d5568e_4_b",
-      "q_mex04_ese2026_d5568e_4_c",
-      "q_mex04_mse_489910_2_a",
-      "q_mex04_mse_489910_3_a",
-      "q_mex04_mse_489910_4_a",
-      "q_mex04_ese_07a1ea_3_a",
-      "q_mex04_ese_07a1ea_4_h",
-      "q_mex04_quiz2026_f1566d_1_c",
-      "q_mex04_quiz2026_f1566d_2_e",
-      "q_mex04_quiz2026_d9193c_2_a",
-      "q_mex04_quiz_9531b4_2_a",
-      "q_mex04_mse2026_af85dd_3_a",
-      "q_mex04_mse2026_af85dd_4_h",
-      "q_mex04_tutorial_797f57_5",
-      "n_mex04_699a1f_ffaed318_d1",
-      "n_mex04_699a1f_26b784aa_d1",
-      "n_mex04_699a1f_6b7ca941_d1",
-      "n_mex04_699a1f_4555ce58_d1",
-      "n_mex04_699a1f_be7df675_d1"
-    ],
-    "equivalent_force_systems": [
-      "q_mex04_quiz2026_610164_2_a",
-      "q_mex04_other_63b958_1_a",
-      "q_mex04_other_63b958_1_b",
-      "q_mex04_other_63b958_1_d",
-      "q_mex04_other_63b958_3_f",
-      "q_mex04_ese_07a1ea_2_a",
-      "q_mex04_ese_07a1ea_2_b",
-      "q_mex04_quiz2026_f1566d_e",
-      "q_mex04_quiz2026_f1566d_f",
-      "q_mex04_quiz2026_f1566d_g",
-      "q_mex04_quiz2026_d9193c_2_a",
-      "q_mex04_tutorial_6fa07c_1",
-      "q_mex04_tutorial_7f0d61_1_a",
-      "q_mex04_tutorial_7f0d61_1_b",
-      "q_mex04_mse2026_af85dd_2_a",
-      "q_mex04_mse2026_af85dd_2_b",
-      "n_mex04_699a1f_26a2f49c_d1",
-      "n_mex04_699a1f_84f721b1_d1",
-      "n_mex04_699a1f_edad5d81_d1",
-      "n_mex04_699a1f_2a82e9c2_d1",
-      "n_mex04_699a1f_f662c2e7_d1",
-      "n_mex04_699a1f_9d693548_d1",
-      "n_mex04_699a1f_8edafcaa_d1",
-      "n_mex04_699a1f_95e86eb9_d1",
-      "n_mex04_699a1f_87029e03_d1",
-      "n_mex04_699a1f_96012606_d1"
-    ],
     "static_indeterminacy": [
       "q_mex04_quiz2026_610164_2_b",
       "q_mex04_other_63b958_2_b",
@@ -3075,25 +2933,15 @@
       "q_mex04_ese2026_d5568e_2_f",
       "q_mex04_mse_489910_3_b",
       "q_mex04_mse_489910_3_d",
-      "q_mex04_mse_489910_3_e",
       "q_mex04_mse_489910_4_b",
-      "q_mex04_mse_489910_4_f",
-      "q_mex04_mse_489910_4_h",
       "q_mex04_mse_489910_4_i",
       "q_mex04_ese_07a1ea_3_f",
       "q_mex04_ese_07a1ea_3_g",
-      "q_mex04_ese_07a1ea_4_b",
-      "q_mex04_ese_07a1ea_4_i",
       "q_mex04_quiz2026_d9193c_2_b",
       "q_mex04_quiz_9531b4_2_b",
-      "q_mex04_mse2026_af85dd_3_f",
-      "q_mex04_mse2026_af85dd_3_g",
-      "q_mex04_mse2026_af85dd_4_a",
-      "q_mex04_mse2026_af85dd_4_b",
-      "q_mex04_mse2026_af85dd_4_i"
+      "q_mex04_mse2026_af85dd_3_g"
     ],
     "equilibrium_equations": [
-      "q_mex04_quiz2026_610164_2_c",
       "q_mex04_quiz2026_610164_2_d",
       "q_mex04_other_63b958_1_c",
       "q_mex04_other_63b958_2_b",
@@ -3107,34 +2955,15 @@
       "q_mex04_ese_67a548_1_a",
       "q_mex04_ese_67a548_1_b",
       "q_mex04_ese_67a548_1_c",
-      "q_mex04_ese_67a548_3_b",
-      "q_mex04_ese_67a548_3_c",
       "q_mex04_ese_67a548_4_c",
       "q_mex04_ese_67a548_4_f",
-      "q_mex04_ese2026_d5568e_1_a",
-      "q_mex04_ese2026_d5568e_1_b",
-      "q_mex04_ese2026_d5568e_1_c",
-      "q_mex04_ese2026_d5568e_4_c",
-      "q_mex04_ese2026_d5568e_4_f",
-      "q_mex04_mse_489910_2_a",
       "q_mex04_ese_07a1ea_2_c",
-      "q_mex04_ese_07a1ea_3_d",
-      "q_mex04_ese_07a1ea_3_e",
-      "q_mex04_ese_07a1ea_4_c",
-      "q_mex04_quiz2026_f1566d_1_c",
-      "q_mex04_quiz2026_f1566d_1_d_iii",
-      "q_mex04_quiz2026_f1566d_1_d_iv",
-      "q_mex04_quiz2026_f1566d_2_e",
       "q_mex04_quiz2026_d9193c_2_c",
       "q_mex04_quiz2026_d9193c_2_d",
       "q_mex04_quiz_9531b4_2_c",
       "q_mex04_quiz_9531b4_2_d",
-      "q_mex04_tutorial_7f0d61_2_a",
       "q_mex04_tutorial_7f0d61_2_b",
       "q_mex04_mse2026_af85dd_2_c",
-      "q_mex04_mse2026_af85dd_3_d",
-      "q_mex04_mse2026_af85dd_3_e",
-      "q_mex04_mse2026_af85dd_4_c",
       "q_mex04_tutorial_797f57_1",
       "q_mex04_tutorial_797f57_2",
       "q_mex04_tutorial_797f57_3",
@@ -3151,22 +2980,58 @@
       "n_mex04_699a1f_31aa2c35_d1",
       "n_mex04_699a1f_4bf768bb_d1"
     ],
+    "equivalent_force_systems": [
+      "q_mex04_other_63b958_1_a",
+      "q_mex04_other_63b958_1_b",
+      "q_mex04_other_63b958_1_d",
+      "q_mex04_other_63b958_3_f",
+      "q_mex04_ese_07a1ea_2_a",
+      "q_mex04_ese_07a1ea_2_b",
+      "q_mex04_quiz2026_d9193c_2_a",
+      "q_mex04_tutorial_6fa07c_1",
+      "q_mex04_tutorial_7f0d61_1_a",
+      "q_mex04_tutorial_7f0d61_1_b",
+      "q_mex04_mse2026_af85dd_2_b",
+      "n_mex04_699a1f_26a2f49c_d1",
+      "n_mex04_699a1f_84f721b1_d1",
+      "n_mex04_699a1f_edad5d81_d1",
+      "n_mex04_699a1f_2a82e9c2_d1",
+      "n_mex04_699a1f_f662c2e7_d1",
+      "n_mex04_699a1f_9d693548_d1",
+      "n_mex04_699a1f_8edafcaa_d1",
+      "n_mex04_699a1f_95e86eb9_d1",
+      "n_mex04_699a1f_87029e03_d1",
+      "n_mex04_699a1f_96012606_d1"
+    ],
+    "free_body_diagrams": [
+      "q_mex04_other_63b958_1_c",
+      "q_mex04_other_63b958_2_a",
+      "q_mex04_other_63b958_3_a",
+      "q_mex04_other_63b958_4_b",
+      "q_mex04_ese_67a548_2_a",
+      "q_mex04_ese_67a548_2_b",
+      "q_mex04_ese_67a548_2_c",
+      "q_mex04_ese_67a548_3_a",
+      "q_mex04_ese_67a548_4_a",
+      "q_mex04_ese_67a548_4_c",
+      "q_mex04_ese2026_d5568e_2_a",
+      "q_mex04_ese2026_d5568e_2_b",
+      "q_mex04_ese2026_d5568e_2_c",
+      "q_mex04_mse_489910_3_a",
+      "q_mex04_mse_489910_4_a",
+      "q_mex04_quiz2026_d9193c_2_a",
+      "q_mex04_quiz_9531b4_2_a",
+      "q_mex04_tutorial_797f57_5",
+      "n_mex04_699a1f_ffaed318_d1",
+      "n_mex04_699a1f_26b784aa_d1",
+      "n_mex04_699a1f_6b7ca941_d1",
+      "n_mex04_699a1f_4555ce58_d1",
+      "n_mex04_699a1f_be7df675_d1"
+    ],
     "truss_method_of_joints": [
       "q_mex04_other_63b958_4_a",
       "q_mex04_other_63b958_4_d",
       "q_mex04_other_63b958_4_f",
-      "q_mex04_ese_67a548_3_d",
-      "q_mex04_ese_07a1ea_4_a",
-      "q_mex04_ese_07a1ea_4_c",
-      "q_mex04_ese_07a1ea_4_d",
-      "q_mex04_ese_07a1ea_4_e",
-      "q_mex04_ese_07a1ea_4_f",
-      "q_mex04_ese_07a1ea_4_g",
-      "q_mex04_mse2026_af85dd_4_d",
-      "q_mex04_mse2026_af85dd_4_e",
-      "q_mex04_mse2026_af85dd_4_f",
-      "q_mex04_mse2026_af85dd_4_g",
-      "q_mex04_mse2026_af85dd_4_h",
       "q_mex04_tutorial_797f57_1",
       "q_mex04_tutorial_797f57_2",
       "q_mex04_tutorial_797f57_3"
@@ -3174,10 +3039,7 @@
     "wedge_screw_friction": [
       "q_mex04_ese_67a548_1_a",
       "q_mex04_ese_67a548_1_b",
-      "q_mex04_ese_67a548_1_c",
-      "q_mex04_ese2026_d5568e_1_a",
-      "q_mex04_ese2026_d5568e_1_b",
-      "q_mex04_ese2026_d5568e_1_c"
+      "q_mex04_ese_67a548_1_c"
     ],
     "torsion_circular_shafts": [
       "q_mex04_ese_67a548_2_a",
@@ -3194,52 +3056,27 @@
       "q_mex04_ese2026_d5568e_2_f",
       "q_mex04_mse_489910_4_a",
       "q_mex04_mse_489910_4_b",
-      "q_mex04_mse_489910_4_c",
-      "q_mex04_mse_489910_4_d",
-      "q_mex04_mse_489910_4_e",
-      "q_mex04_mse_489910_4_f",
-      "q_mex04_mse_489910_4_g",
-      "q_mex04_mse_489910_4_h",
       "q_mex04_mse_489910_4_i"
     ],
     "area_moment_of_inertia": [
       "q_mex04_ese_67a548_2_d",
-      "q_mex04_ese2026_d5568e_2_d",
-      "q_mex04_mse_489910_1_a",
-      "q_mex04_mse_489910_1_b",
-      "q_mex04_mse_489910_1_c",
-      "q_mex04_mse_489910_1_d",
-      "q_mex04_mse_489910_1_e",
-      "q_mex04_mse_489910_1_f",
-      "q_mex04_mse_489910_1_g"
+      "q_mex04_ese2026_d5568e_2_d"
     ],
     "normal_shear_stress": [
       "q_mex04_ese_67a548_4_d",
       "q_mex04_ese_67a548_4_e",
       "q_mex04_ese_67a548_4_f",
       "q_mex04_ese_67a548_5_a",
-      "q_mex04_ese2026_d5568e_4_d",
-      "q_mex04_ese2026_d5568e_4_e",
-      "q_mex04_ese2026_d5568e_4_f",
       "q_mex04_ese2026_d5568e_5_a",
-      "q_mex04_mse_489910_2_b",
-      "q_mex04_mse_489910_2_c",
-      "q_mex04_mse_489910_2_d",
-      "q_mex04_mse_489910_2_e",
       "q_mex04_mse_489910_2_f",
       "q_mex04_quiz2026_f1566d_2_f",
-      "q_mex04_quiz2026_f1566d_2_g",
-      "q_mex04_quiz2026_f1566d_2_h"
+      "q_mex04_quiz2026_f1566d_2_g"
     ],
     "axially_loaded_members": [
       "q_mex04_ese_67a548_4_e",
       "q_mex04_ese_67a548_5_d",
-      "q_mex04_ese2026_d5568e_4_e",
       "q_mex04_ese2026_d5568e_5_d",
-      "q_mex04_mse_489910_3_c",
-      "q_mex04_mse_489910_3_d",
-      "q_mex04_mse_489910_3_e",
-      "q_mex04_mse_489910_3_f"
+      "q_mex04_mse_489910_3_d"
     ],
     "stress_strain_relation": [
       "q_mex04_ese_67a548_5_a",
@@ -3251,34 +3088,16 @@
       "q_mex04_ese2026_d5568e_5_c",
       "q_mex04_ese2026_d5568e_5_d"
     ],
-    "centroids": [
-      "q_mex04_ese_07a1ea_1_a",
-      "q_mex04_ese_07a1ea_1_b",
-      "q_mex04_ese_07a1ea_1_c",
-      "q_mex04_ese_07a1ea_1_d",
-      "q_mex04_ese_07a1ea_1_e",
-      "q_mex04_ese_07a1ea_1_f",
-      "q_mex04_mse2026_af85dd_1_a",
-      "q_mex04_mse2026_af85dd_1_b",
-      "q_mex04_mse2026_af85dd_1_c",
-      "q_mex04_mse2026_af85dd_1_d",
-      "q_mex04_mse2026_af85dd_1_e",
-      "q_mex04_mse2026_af85dd_1_f",
-      "q_mex04_tutorial_2fe3aa_1",
-      "q_mex04_tutorial_2fe3aa_2"
-    ],
     "beams_frames_loading": [
       "q_mex04_ese_07a1ea_2_c",
       "q_mex04_mse2026_af85dd_2_c"
     ],
-    "truss_method_of_sections": [
-      "q_mex04_ese_07a1ea_4_e",
-      "q_mex04_ese_07a1ea_4_g",
-      "q_mex04_tutorial_797f57_4"
+    "centroids": [
+      "q_mex04_tutorial_2fe3aa_1",
+      "q_mex04_tutorial_2fe3aa_2"
     ],
-    "dry_friction": [
-      "q_mex04_quiz2026_f1566d_1_d_iii",
-      "q_mex04_quiz2026_f1566d_1_d_iv"
+    "truss_method_of_sections": [
+      "q_mex04_tutorial_797f57_4"
     ],
     "time_dilation_length_contraction": [
       "q_phx01_ese2024_31de94_1",
@@ -3375,11 +3194,7 @@
     "vector_algebra": [
       "q_phx01_quiz2025_42b02e_1",
       "q_phx01_ese_bf418d_1",
-      "q_phx01_mse2013_5ca106_1_i_a",
-      "q_phx01_mse2013_5ca106_1_i_b",
-      "q_phx01_mse2013_5ca106_1_i_c",
       "q_phx01_mse2013_5ca106_1_ii",
-      "q_phx01_mse2013_5ca106_2_a",
       "n_phx01_d22f0c_3fd444f3_d1",
       "n_phx01_d22f0c_84574aef_d1"
     ],
@@ -3396,9 +3211,6 @@
       "q_phx01_mse2013_5ca106_2_b",
       "q_phx01_mse2013_5ca106_5_a",
       "q_phx01_mse_bd9222_1",
-      "q_phx01_mse_bd9222_4",
-      "q_phx01_mse_bd9222_8_a",
-      "q_phx01_mse_bd9222_8_b",
       "q_phx01_tutorial2025_9aadd1_1",
       "q_phx01_tutorial2025_9aadd1_2",
       "q_phx01_tutorial2025_9aadd1_3",
@@ -3468,8 +3280,18 @@
       "n_phx01_d22f0c_061a87c6_d1",
       "n_phx01_d22f0c_c96a0a1a_d1"
     ],
+    "system_of_particles_momentum": [
+      "q_phx01_quiz2025_42b02e_12",
+      "q_phx01_ese_bf418d_4",
+      "q_phx01_mse2023_d33045_3_b",
+      "q_phx01_mse2013_5ca106_3_a",
+      "q_phx01_mse2013_5ca106_3_c",
+      "q_phx01_mse2013_5ca106_6_b",
+      "q_phx01_tutorial2025_e6a978_3",
+      "n_phx01_d22f0c_53a8ca81_d1",
+      "n_phx01_d22f0c_9fa88fa5_d1"
+    ],
     "potential_equilibrium": [
-      "q_phx01_quiz2025_42b02e_11",
       "q_phx01_quiz2025_42b02e_14",
       "q_phx01_mse2023_d33045_3_a",
       "q_phx01_mse2023_d33045_4_b",
@@ -3487,17 +3309,6 @@
       "q_phx01_tutorial2025_e6a978_5_b",
       "n_phx01_81c621_62c95e0f_d1",
       "n_phx01_81c621_693029b7_d1"
-    ],
-    "system_of_particles_momentum": [
-      "q_phx01_quiz2025_42b02e_12",
-      "q_phx01_ese_bf418d_4",
-      "q_phx01_mse2023_d33045_3_b",
-      "q_phx01_mse2013_5ca106_3_a",
-      "q_phx01_mse2013_5ca106_3_c",
-      "q_phx01_mse2013_5ca106_6_b",
-      "q_phx01_tutorial2025_e6a978_3",
-      "n_phx01_d22f0c_53a8ca81_d1",
-      "n_phx01_d22f0c_9fa88fa5_d1"
     ],
     "central_force_conservation": [
       "q_phx01_ese_bf418d_1",
@@ -3763,7 +3574,6 @@
       "q_csx06_ese2025_7618c3_12",
       "q_csx06_mse2014_6f121a_4",
       "q_csx06_quiz2025_dff399_16",
-      "q_csx06_quiz_038cb3_2",
       "n_csx06_98a654_b0738f28_d1",
       "n_csx06_98a654_0c1c33a3_d1"
     ],
@@ -3863,8 +3673,7 @@
       "q_csx06_quiz2025_dff399_24"
     ],
     "big_omega": [
-      "q_csx06_ese2016_838e13_1_d",
-      "q_csx06_quiz_038cb3_1_c"
+      "q_csx06_ese2016_838e13_1_d"
     ],
     "max_flow_min_cut": [
       "q_csx06_ese2016_838e13_1_j",
@@ -3878,7 +3687,6 @@
     ],
     "radix_sort": [
       "q_csx06_ese2016_838e13_8",
-      "q_csx06_quiz_038cb3_3",
       "n_csx06_997c3d_b83f3b9c_d1",
       "n_csx06_ddd68d_54ecbefc_d1",
       "n_csx06_36ffa4_6747fbc4_d1",
@@ -3902,14 +3710,6 @@
       "n_csx06_36ffa4_13dd899d_d1",
       "n_csx06_36ffa4_e3cc47e5_d1",
       "n_csx06_36ffa4_5bb19dd0_d1"
-    ],
-    "algorithm_specification": [
-      "q_csx06_ese_d3b95f_1",
-      "n_csx06_06cb0d_16b82821_d1",
-      "n_csx06_06cb0d_6ef26c17_d1",
-      "n_csx06_06cb0d_88765402_d1",
-      "n_csx06_06cb0d_e38f20a1_d1",
-      "n_csx06_06cb0d_a39c6c78_d1"
     ],
     "state_space_tree": [
       "q_csx06_ese_d3b95f_5",
@@ -3961,6 +3761,13 @@
       "n_csx06_98a654_0c1c33a3_d1",
       "n_csx06_98a654_a6fdd106_d1",
       "n_csx06_98a654_f400585d_d1"
+    ],
+    "algorithm_specification": [
+      "n_csx06_06cb0d_16b82821_d1",
+      "n_csx06_06cb0d_6ef26c17_d1",
+      "n_csx06_06cb0d_88765402_d1",
+      "n_csx06_06cb0d_e38f20a1_d1",
+      "n_csx06_06cb0d_a39c6c78_d1"
     ],
     "brute_force": [
       "n_csx06_06cb0d_61446fc6_d1",
@@ -4177,7 +3984,6 @@
       "q_csx07_mse2025_457873_8",
       "q_csx07_ese_b882ba_2_b",
       "q_csx07_ese_b882ba_4_b",
-      "q_csx07_ese2019_fce636_6",
       "q_csx07_ese2019_fce636_7",
       "q_csx07_ese2017_4f7412_4_b",
       "q_csx07_ese2017_4f7412_6_a",
@@ -4207,7 +4013,6 @@
       "q_csx07_ese_b882ba_1_b",
       "q_csx07_ese_b882ba_2_a",
       "q_csx07_ese_b882ba_3_b",
-      "q_csx07_ese2019_fce636_6",
       "q_csx07_ese2019_fce636_7",
       "q_csx07_ese2017_4f7412_4_b",
       "q_csx07_ese2017_4f7412_5_a",
@@ -4276,28 +4081,6 @@
       "n_csx07_46eb6c_731b50fc_d1",
       "n_csx07_46eb6c_1e813cf0_d1",
       "n_csx07_46eb6c_7f209a50_d1"
-    ],
-    "signed_number_representation": [
-      "q_csx07_mse_7b0d72_1",
-      "q_csx07_mse2011_594b30_11",
-      "q_csx07_mse2017_0abe33_1_a",
-      "n_csx07_46eb6c_057464b5_d1",
-      "n_csx07_46eb6c_cd3b52db_d1",
-      "n_csx07_5f082b_96cbbdc7_d1",
-      "n_csx07_5f082b_b0d41172_d1",
-      "n_csx07_5f082b_7b7fcfe8_d1",
-      "n_csx07_46eb6c_df61f78d_d1",
-      "n_csx07_46eb6c_207309cb_d1",
-      "n_csx07_46eb6c_460280c4_d1",
-      "n_csx07_46eb6c_01fc3810_d1",
-      "n_csx07_46eb6c_f1857ef1_d1"
-    ],
-    "floating_point_ieee754": [
-      "q_csx07_mse_7b0d72_1",
-      "q_csx07_mse_7b0d72_9",
-      "q_csx07_ese2019_fce636_1",
-      "q_csx07_mse_bf2d6a_1_a",
-      "q_csx07_mse_bf2d6a_1_b"
     ],
     "sum_product_rules": [
       "q_csx07_mse_7b0d72_2",
@@ -4397,6 +4180,12 @@
       "n_csx07_46eb6c_6773466f_d1",
       "n_csx07_46eb6c_3b6cc15d_d1"
     ],
+    "floating_point_ieee754": [
+      "q_csx07_mse_7b0d72_9",
+      "q_csx07_ese2019_fce636_1",
+      "q_csx07_mse_bf2d6a_1_a",
+      "q_csx07_mse_bf2d6a_1_b"
+    ],
     "adders_subtractors": [
       "q_csx07_mse_67c1a7_7",
       "q_csx07_mse_67c1a7_9",
@@ -4469,17 +4258,6 @@
       "n_csx07_46eb6c_6ffa171c_d1",
       "n_csx07_46eb6c_bcfdfbd9_d1"
     ],
-    "sequential_timing": [
-      "q_csx07_ese2019_fce636_9_b",
-      "n_csx07_46eb6c_f6b85fca_d1",
-      "n_csx07_fbd9fc_c29c33c1_d1",
-      "n_csx07_fbd9fc_d5411bd6_d1",
-      "n_csx07_fbd9fc_030415c3_d1",
-      "n_csx07_46eb6c_e637fe16_d1",
-      "n_csx07_46eb6c_9e45c996_d1",
-      "n_csx07_46eb6c_a017bbd6_d1",
-      "n_csx07_46eb6c_a932658d_d1"
-    ],
     "computer_registers": [
       "q_csx07_mse2011_594b30_1",
       "q_csx07_mse2011_594b30_7",
@@ -4546,6 +4324,20 @@
       "q_csx07_quiz2025_9bbfbe_3",
       "q_csx19_ese_fe54b6_4_e",
       "q_csx19_ese_fc7618_12"
+    ],
+    "signed_number_representation": [
+      "q_csx07_mse2011_594b30_11",
+      "q_csx07_mse2017_0abe33_1_a",
+      "n_csx07_46eb6c_057464b5_d1",
+      "n_csx07_46eb6c_cd3b52db_d1",
+      "n_csx07_5f082b_96cbbdc7_d1",
+      "n_csx07_5f082b_b0d41172_d1",
+      "n_csx07_5f082b_7b7fcfe8_d1",
+      "n_csx07_46eb6c_df61f78d_d1",
+      "n_csx07_46eb6c_207309cb_d1",
+      "n_csx07_46eb6c_460280c4_d1",
+      "n_csx07_46eb6c_01fc3810_d1",
+      "n_csx07_46eb6c_f1857ef1_d1"
     ],
     "programmed_io": [
       "q_csx07_ese2012_8c9e04_2_a",
@@ -4712,6 +4504,16 @@
       "n_csx07_46eb6c_b7384132_d1",
       "n_csx07_46eb6c_1ac32955_d1",
       "n_csx07_46eb6c_41e64973_d1"
+    ],
+    "sequential_timing": [
+      "n_csx07_46eb6c_f6b85fca_d1",
+      "n_csx07_fbd9fc_c29c33c1_d1",
+      "n_csx07_fbd9fc_d5411bd6_d1",
+      "n_csx07_fbd9fc_030415c3_d1",
+      "n_csx07_46eb6c_e637fe16_d1",
+      "n_csx07_46eb6c_9e45c996_d1",
+      "n_csx07_46eb6c_a017bbd6_d1",
+      "n_csx07_46eb6c_a932658d_d1"
     ],
     "combinational_analysis_procedure": [
       "n_csx07_5f082b_14eb0a0c_d1",
@@ -5073,7 +4875,6 @@
       "q_csx11_mse_950b79_a5",
       "q_csx11_mse_950b79_a8",
       "q_csx11_mse_950b79_a9",
-      "q_csx11_ese_c2d396_2_a",
       "q_csx11_ese_c2d396_2_b",
       "q_csx11_ese_0f4453_4_b",
       "q_csx11_mse_88d5ac_2_a",
@@ -5188,16 +4989,7 @@
       "q_csx12_ese2025_354119_11",
       "q_csx12_ese2025_354119_21",
       "q_csx12_mse_eb3623_1_d",
-      "q_csx12_mse2023_c32fb4_1_a",
-      "q_csx12_mse2023_c32fb4_1_b",
-      "q_csx12_mse2023_c32fb4_1_c",
-      "q_csx12_mse2023_c32fb4_1_d",
-      "q_csx12_mse2023_c32fb4_1_e",
       "q_csx12_mse2023_c32fb4_2_a",
-      "q_csx12_mse2023_c32fb4_2_b",
-      "q_csx12_mse2023_c32fb4_2_c",
-      "q_csx12_mse2023_c32fb4_2_d",
-      "q_csx12_mse2023_c32fb4_2_e",
       "n_csx12_1212f8_70142241_d1",
       "n_csx12_1212f8_dc899313_d1"
     ],
@@ -5211,7 +5003,6 @@
       "q_csx12_mse_05491c_2",
       "q_csx12_mse_05491c_3",
       "q_csx12_mse_05491c_4",
-      "q_csx12_mse_05491c_5",
       "q_csx12_mse_05491c_6",
       "q_csx12_mse_05491c_8"
     ],
@@ -5226,7 +5017,6 @@
       "q_csx12_ese_5ad988_5_d",
       "q_csx12_mse_05491c_1",
       "q_csx12_mse_05491c_4",
-      "q_csx12_mse_05491c_5",
       "q_csx12_mse_05491c_6"
     ],
     "backup_recovery": [
@@ -5498,8 +5288,7 @@
       "q_csx19_ese_fc7618_13"
     ],
     "data_communication_basics": [
-      "q_csx20_mse2016_1244c4_1",
-      "q_csx20_mse2016_1244c4_7"
+      "q_csx20_mse2016_1244c4_1"
     ],
     "line_coding_pcm": [
       "q_csx20_mse2016_1244c4_2"
@@ -5508,7 +5297,6 @@
       "q_csx20_mse2016_1244c4_3",
       "q_csx20_ese2013_19d33e_6_a",
       "q_csx20_ese2013_19d33e_6_b",
-      "q_csx20_ese2013_19d33e_6_c",
       "q_csx20_ese2013_19d33e_7_a",
       "q_csx20_mse2016_bfb8cc_2_d"
     ],
@@ -5526,7 +5314,6 @@
       "q_csx20_mse2016_bfb8cc_1_b",
       "q_csx20_mse2016_bfb8cc_1_d",
       "q_csx20_mse2016_bfb8cc_2_b",
-      "q_csx20_other_3eb3fa_12",
       "q_csx20_mse2012_fc045f_2_c"
     ],
     "distance_vector_routing": [
@@ -5535,7 +5322,6 @@
       "q_csx20_ese2013_19d33e_2_a",
       "q_csx20_ese2013_19d33e_2_b",
       "q_csx20_other_3eb3fa_3",
-      "q_csx20_other_3eb3fa_4",
       "q_csx20_other_3eb3fa_5",
       "q_csx20_other_3eb3fa_6"
     ],
@@ -5560,13 +5346,11 @@
       "q_csx20_ese2013_19d33e_1_a_iv",
       "q_csx20_ese2013_19d33e_2_a",
       "q_csx20_ese2013_19d33e_3_b",
-      "q_csx20_mse2012_fc045f_5_a",
       "q_csx20_mse2012_fc045f_5_b"
     ],
     "link_state_routing": [
       "q_csx20_ese2013_19d33e_1_c",
       "q_csx20_ese2013_19d33e_2_a",
-      "q_csx20_ese2013_19d33e_2_c",
       "q_csx20_ese2013_19d33e_3_a",
       "q_csx20_mse2012_fc045f_2_c",
       "q_csx20_mse2012_fc045f_3_c",
@@ -5642,8 +5426,7 @@
     "tcp_connection_management": [
       "q_csx20_other_3eb3fa_1_a",
       "q_csx20_other_3eb3fa_1_g",
-      "q_csx20_other_3eb3fa_2",
-      "q_csx20_other_3eb3fa_12"
+      "q_csx20_other_3eb3fa_2"
     ],
     "osi_tcpip_layers": [
       "q_csx20_other_3eb3fa_1_b",
@@ -5670,9 +5453,6 @@
     ],
     "tcp_flow_control": [
       "q_csx20_other_3eb3fa_13"
-    ],
-    "multicast_routing": [
-      "q_csx20_mse2012_fc045f_2_a"
     ],
     "linear_regression_gradient_descent": [
       "q_csx26_ese2024_e90d17_1_i",
@@ -5774,7 +5554,6 @@
     "software_estimation": [
       "q_csx31_mse2010_d20da1_2_c",
       "q_csx31_mse2010_d20da1_3_c",
-      "q_csx31_mse2010_d20da1_4_b",
       "q_csx31_mse2010_d20da1_5_a",
       "q_csx31_mse2010_d20da1_5_b",
       "q_csx31_mse2010_d20da1_5_c",
@@ -9291,9 +9070,6 @@
     "q_csx23_ese_a062ac_4_a": [
       "machine_translation"
     ],
-    "q_csx23_ese_a062ac_4_b": [
-      "machine_translation"
-    ],
     "q_csx23_ese_a062ac_4_c": [
       "machine_translation"
     ],
@@ -9428,9 +9204,6 @@
       "projection_points_lines"
     ],
     "q_cex01_other_2c9633_5": [
-      "projection_points_lines"
-    ],
-    "q_cex01_other_2c9633_6": [
       "projection_points_lines"
     ],
     "q_cex01_other_2c9633_7": [
@@ -10025,17 +9798,8 @@
     "q_chx02_ese2025_19fdfc_3": [
       "spectroscopic_elucidation"
     ],
-    "q_chx02_ese2025_19fdfc_4": [
-      "stereo_regio_chemistry"
-    ],
     "q_chx02_ese2025_19fdfc_5": [
       "chirality_in_biology"
-    ],
-    "q_chx02_ese2025_19fdfc_6": [
-      "stereo_regio_chemistry"
-    ],
-    "q_chx02_ese2025_19fdfc_7": [
-      "spectroscopic_elucidation"
     ],
     "q_chx02_ese2025_19fdfc_8": [
       "conformational_analysis"
@@ -10069,9 +9833,6 @@
     ],
     "q_chx02_tutorial_e36f4d_1": [
       "conformational_analysis"
-    ],
-    "q_chx02_tutorial_e36f4d_2": [
-      "stereo_regio_chemistry"
     ],
     "q_chx02_tutorial_e36f4d_3": [
       "stereo_regio_chemistry"
@@ -10578,21 +10339,8 @@
     "q_csx02_ese_311ef0_1_f": [
       "tree_from_traversals"
     ],
-    "q_csx02_ese_311ef0_1_g": [
-      "c_struct_pointers"
-    ],
-    "q_csx02_ese_311ef0_10": [
-      "c_struct_pointers"
-    ],
     "q_csx02_ese_311ef0_11": [
       "c_for_loop"
-    ],
-    "q_csx02_ese_311ef0_2_union": [
-      "c_unions"
-    ],
-    "q_csx02_ese_311ef0_2_f": [
-      "stack_implementations",
-      "singly_linked_list"
     ],
     "q_csx02_ese_311ef0_2_h": [
       "binary_heap"
@@ -10632,10 +10380,6 @@
     "q_csx02_mse2011_880be0_4": [
       "c_1d_arrays",
       "c_nested_loops"
-    ],
-    "q_csx02_mse2011_880be0_5": [
-      "c_scope_lifetime",
-      "c_malloc_calloc"
     ],
     "q_csx02_mse2011_880be0_6": [
       "c_array_of_pointers",
@@ -10879,9 +10623,6 @@
       "tree_from_traversals",
       "postorder_traversal"
     ],
-    "q_csx02_ese2018_9bc2fd_1_r": [
-      "binary_heap"
-    ],
     "q_csx02_ese2018_9bc2fd_1_s": [
       "binary_heap"
     ],
@@ -10907,9 +10648,6 @@
       "huffman_encoding"
     ],
     "q_csx02_ese2018_9bc2fd_2_c": [
-      "singly_linked_list"
-    ],
-    "q_csx02_ese2018_9bc2fd_2_d": [
       "singly_linked_list"
     ],
     "q_csx02_ese2018_9bc2fd_2_e": [
@@ -11243,10 +10981,6 @@
     "q_csx03_mse2025_512892_8": [
       "singly_linked_list"
     ],
-    "q_csx03_mse2025_512892_9": [
-      "singly_linked_list",
-      "recursion_tracing"
-    ],
     "q_csx03_mse2025_512892_10": [
       "singly_linked_list"
     ],
@@ -11476,9 +11210,6 @@
     "q_csx03_quiz2011_434010_b2": [
       "avl_insert_delete",
       "bst_delete"
-    ],
-    "q_csx03_quiz2011_434010_b3": [
-      "b_trees"
     ],
     "q_csx03_quiz2011_434010_b4": [
       "red_black_trees"
@@ -12099,9 +11830,6 @@
     "q_eex02_mse2025_c467f3_1": [
       "nodal_mesh_analysis"
     ],
-    "q_eex02_mse2025_c467f3_2_i": [
-      "thevenin_norton"
-    ],
     "q_eex02_mse2025_c467f3_2_ii": [
       "thevenin_norton"
     ],
@@ -12146,9 +11874,6 @@
     "q_eex02_mse2026_53f85b_2": [
       "ac_power",
       "thevenin_norton"
-    ],
-    "q_eex02_mse2026_53f85b_3": [
-      "transient_response"
     ],
     "q_eex02_mse2026_53f85b_4_a": [
       "ac_power"
@@ -12232,12 +11957,6 @@
     "q_eex02_mse_66247f_15": [
       "bjt_operation_biasing"
     ],
-    "q_eex02_mse_66247f_16_a": [
-      "bjt_operation_biasing"
-    ],
-    "q_eex02_mse_66247f_16_b": [
-      "bjt_operation_biasing"
-    ],
     "q_eex02_mse_66247f_17_a": [
       "mosfet"
     ],
@@ -12256,9 +11975,6 @@
     "q_eex02_assignment_2ee655_4": [
       "nodal_mesh_analysis"
     ],
-    "q_eex02_assignment_2ee655_5": [
-      "nodal_mesh_analysis"
-    ],
     "q_eex02_assignment_2ee655_6": [
       "nodal_mesh_analysis"
     ],
@@ -12271,23 +11987,12 @@
     "q_eex02_assignment_2ee655_9": [
       "nodal_mesh_analysis"
     ],
-    "q_eex02_assignment_1e23c5_1": [
-      "thevenin_norton",
-      "superposition_source_transformation"
-    ],
     "q_eex02_assignment_1e23c5_2": [
       "thevenin_norton",
       "superposition_source_transformation"
     ],
     "q_eex02_assignment_1e23c5_3": [
       "thevenin_norton",
-      "superposition_source_transformation"
-    ],
-    "q_eex02_assignment_1e23c5_4": [
-      "thevenin_norton",
-      "superposition_source_transformation"
-    ],
-    "q_eex02_assignment_1e23c5_5": [
       "superposition_source_transformation"
     ],
     "q_eex02_assignment_1e23c5_6": [
@@ -12365,9 +12070,6 @@
     "q_eex02_ese2025_784b41_1_xi": [
       "bjt_operation_biasing"
     ],
-    "q_eex02_ese2025_784b41_1_xii": [
-      "bjt_operation_biasing"
-    ],
     "q_eex02_ese2025_784b41_1_xiii": [
       "small_signal_amplifiers",
       "bjt_operation_biasing"
@@ -12397,25 +12099,8 @@
       "kirchhoff_laws",
       "nodal_mesh_analysis"
     ],
-    "q_eex02_ese2025_784b41_2_ii": [
-      "nodal_mesh_analysis"
-    ],
-    "q_eex02_ese2025_784b41_2_iii": [
-      "transient_response"
-    ],
-    "q_eex02_ese2025_784b41_2_iv": [
-      "pn_diode_zener"
-    ],
     "q_eex02_ese2025_784b41_2_v": [
       "kmap_minimization"
-    ],
-    "q_eex02_ese2025_784b41_3_i": [
-      "thevenin_norton",
-      "ac_power"
-    ],
-    "q_eex02_ese2025_784b41_3_ii": [
-      "impedance_admittance",
-      "ac_power"
     ],
     "q_eex02_ese2025_784b41_3_iii": [
       "rectifiers"
@@ -12559,10 +12244,6 @@
       "bjt_operation_biasing",
       "kirchhoff_laws"
     ],
-    "q_eex02_ese2025_416bc1_q2": [
-      "boolean_algebra_laws",
-      "logic_gates"
-    ],
     "q_eex02_ese2025_416bc1_q3": [
       "clippers_clampers",
       "rectifiers"
@@ -12604,9 +12285,6 @@
     "q_eex02_mse2025_7ad569_5_c": [
       "ac_power"
     ],
-    "q_eex02_mse2025_7ad569_6": [
-      "transient_response"
-    ],
     "q_eex02_mse2025_7ad569_7": [
       "rlc_resonance",
       "ac_power"
@@ -12618,9 +12296,6 @@
     "q_eex02_mse2025_7ad569_9": [
       "ac_power"
     ],
-    "q_eex02_mse2025_7ad569_10": [
-      "thevenin_norton"
-    ],
     "q_eex02_mse2025_7ad569_11": [
       "thevenin_norton"
     ],
@@ -12631,15 +12306,8 @@
       "kirchhoff_laws",
       "circuit_elements"
     ],
-    "q_eex02_quiz_857198_2": [
-      "nodal_mesh_analysis"
-    ],
     "q_eex02_quiz_857198_3": [
       "nodal_mesh_analysis"
-    ],
-    "q_eex02_quiz_857198_4": [
-      "thevenin_norton",
-      "superposition_source_transformation"
     ],
     "q_eex02_quiz_857198_5": [
       "transient_response"
@@ -13061,18 +12729,6 @@
     "q_hsx01_mse2013_036857_3": [
       "communication_types_forms"
     ],
-    "q_hsx01_mse2013_036857_4_a": [
-      "reading_comprehension"
-    ],
-    "q_hsx01_mse2013_036857_4_b": [
-      "reading_comprehension"
-    ],
-    "q_hsx01_mse2013_036857_4_c": [
-      "reading_comprehension"
-    ],
-    "q_hsx01_mse2013_036857_4_d": [
-      "reading_comprehension"
-    ],
     "q_hsx01_mse2013_036857_5": [
       "advanced_vocabulary"
     ],
@@ -13268,9 +12924,6 @@
       "span_linear_independence"
     ],
     "q_max01_quiz2025_cfe22b_3_6": [
-      "span_linear_independence"
-    ],
-    "q_max01_quiz2025_cfe22b_3_7": [
       "span_linear_independence"
     ],
     "q_max01_quiz2025_cfe22b_3_8": [
@@ -13746,9 +13399,6 @@
       "point_estimation_unbiased",
       "expectation_variance"
     ],
-    "q_max02_tutorial_a5c18e_11": [
-      "sampling_distributions"
-    ],
     "q_max02_tutorial_a5c18e_12": [
       "chi_square_tests"
     ],
@@ -14030,15 +13680,8 @@
     "q_mex04_quiz2026_610164_1_d": [
       "force_vectors_moments"
     ],
-    "q_mex04_quiz2026_610164_2_a": [
-      "free_body_diagrams",
-      "equivalent_force_systems"
-    ],
     "q_mex04_quiz2026_610164_2_b": [
       "static_indeterminacy"
-    ],
-    "q_mex04_quiz2026_610164_2_c": [
-      "equilibrium_equations"
     ],
     "q_mex04_quiz2026_610164_2_d": [
       "equilibrium_equations"
@@ -14167,22 +13810,7 @@
     "q_mex04_ese_67a548_3_a": [
       "free_body_diagrams"
     ],
-    "q_mex04_ese_67a548_3_b": [
-      "free_body_diagrams",
-      "equilibrium_equations"
-    ],
-    "q_mex04_ese_67a548_3_c": [
-      "free_body_diagrams",
-      "equilibrium_equations"
-    ],
-    "q_mex04_ese_67a548_3_d": [
-      "truss_method_of_joints",
-      "free_body_diagrams"
-    ],
     "q_mex04_ese_67a548_4_a": [
-      "free_body_diagrams"
-    ],
-    "q_mex04_ese_67a548_4_b": [
       "free_body_diagrams"
     ],
     "q_mex04_ese_67a548_4_c": [
@@ -14214,18 +13842,6 @@
       "axially_loaded_members",
       "stress_strain_relation"
     ],
-    "q_mex04_ese2026_d5568e_1_a": [
-      "wedge_screw_friction",
-      "equilibrium_equations"
-    ],
-    "q_mex04_ese2026_d5568e_1_b": [
-      "wedge_screw_friction",
-      "equilibrium_equations"
-    ],
-    "q_mex04_ese2026_d5568e_1_c": [
-      "wedge_screw_friction",
-      "equilibrium_equations"
-    ],
     "q_mex04_ese2026_d5568e_2_a": [
       "free_body_diagrams",
       "torsion_circular_shafts"
@@ -14250,30 +13866,6 @@
       "torsion_circular_shafts",
       "static_indeterminacy"
     ],
-    "q_mex04_ese2026_d5568e_3": [
-      "free_body_diagrams"
-    ],
-    "q_mex04_ese2026_d5568e_4_a": [
-      "free_body_diagrams"
-    ],
-    "q_mex04_ese2026_d5568e_4_b": [
-      "free_body_diagrams"
-    ],
-    "q_mex04_ese2026_d5568e_4_c": [
-      "equilibrium_equations",
-      "free_body_diagrams"
-    ],
-    "q_mex04_ese2026_d5568e_4_d": [
-      "normal_shear_stress"
-    ],
-    "q_mex04_ese2026_d5568e_4_e": [
-      "axially_loaded_members",
-      "normal_shear_stress"
-    ],
-    "q_mex04_ese2026_d5568e_4_f": [
-      "normal_shear_stress",
-      "equilibrium_equations"
-    ],
     "q_mex04_ese2026_d5568e_5_a": [
       "normal_shear_stress",
       "stress_strain_relation"
@@ -14288,43 +13880,6 @@
       "axially_loaded_members",
       "stress_strain_relation"
     ],
-    "q_mex04_mse_489910_1_a": [
-      "area_moment_of_inertia"
-    ],
-    "q_mex04_mse_489910_1_b": [
-      "area_moment_of_inertia"
-    ],
-    "q_mex04_mse_489910_1_c": [
-      "area_moment_of_inertia"
-    ],
-    "q_mex04_mse_489910_1_d": [
-      "area_moment_of_inertia"
-    ],
-    "q_mex04_mse_489910_1_e": [
-      "area_moment_of_inertia"
-    ],
-    "q_mex04_mse_489910_1_f": [
-      "area_moment_of_inertia"
-    ],
-    "q_mex04_mse_489910_1_g": [
-      "area_moment_of_inertia"
-    ],
-    "q_mex04_mse_489910_2_a": [
-      "free_body_diagrams",
-      "equilibrium_equations"
-    ],
-    "q_mex04_mse_489910_2_b": [
-      "normal_shear_stress"
-    ],
-    "q_mex04_mse_489910_2_c": [
-      "normal_shear_stress"
-    ],
-    "q_mex04_mse_489910_2_d": [
-      "normal_shear_stress"
-    ],
-    "q_mex04_mse_489910_2_e": [
-      "normal_shear_stress"
-    ],
     "q_mex04_mse_489910_2_f": [
       "normal_shear_stress"
     ],
@@ -14334,18 +13889,8 @@
     "q_mex04_mse_489910_3_b": [
       "static_indeterminacy"
     ],
-    "q_mex04_mse_489910_3_c": [
-      "axially_loaded_members"
-    ],
     "q_mex04_mse_489910_3_d": [
       "static_indeterminacy",
-      "axially_loaded_members"
-    ],
-    "q_mex04_mse_489910_3_e": [
-      "static_indeterminacy",
-      "axially_loaded_members"
-    ],
-    "q_mex04_mse_489910_3_f": [
       "axially_loaded_members"
     ],
     "q_mex04_mse_489910_4_a": [
@@ -14356,47 +13901,9 @@
       "static_indeterminacy",
       "torsion_circular_shafts"
     ],
-    "q_mex04_mse_489910_4_c": [
-      "torsion_circular_shafts"
-    ],
-    "q_mex04_mse_489910_4_d": [
-      "torsion_circular_shafts"
-    ],
-    "q_mex04_mse_489910_4_e": [
-      "torsion_circular_shafts"
-    ],
-    "q_mex04_mse_489910_4_f": [
-      "torsion_circular_shafts",
-      "static_indeterminacy"
-    ],
-    "q_mex04_mse_489910_4_g": [
-      "torsion_circular_shafts"
-    ],
-    "q_mex04_mse_489910_4_h": [
-      "static_indeterminacy",
-      "torsion_circular_shafts"
-    ],
     "q_mex04_mse_489910_4_i": [
       "static_indeterminacy",
       "torsion_circular_shafts"
-    ],
-    "q_mex04_ese_07a1ea_1_a": [
-      "centroids"
-    ],
-    "q_mex04_ese_07a1ea_1_b": [
-      "centroids"
-    ],
-    "q_mex04_ese_07a1ea_1_c": [
-      "centroids"
-    ],
-    "q_mex04_ese_07a1ea_1_d": [
-      "centroids"
-    ],
-    "q_mex04_ese_07a1ea_1_e": [
-      "centroids"
-    ],
-    "q_mex04_ese_07a1ea_1_f": [
-      "centroids"
     ],
     "q_mex04_ese_07a1ea_2_a": [
       "equivalent_force_systems"
@@ -14408,103 +13915,16 @@
       "beams_frames_loading",
       "equilibrium_equations"
     ],
-    "q_mex04_ese_07a1ea_3_a": [
-      "free_body_diagrams"
-    ],
-    "q_mex04_ese_07a1ea_3_b": [
-      "force_vectors_moments"
-    ],
-    "q_mex04_ese_07a1ea_3_c": [
-      "force_vectors_moments"
-    ],
-    "q_mex04_ese_07a1ea_3_d": [
-      "force_vectors_moments",
-      "equilibrium_equations"
-    ],
-    "q_mex04_ese_07a1ea_3_e": [
-      "equilibrium_equations"
-    ],
     "q_mex04_ese_07a1ea_3_f": [
       "static_indeterminacy"
     ],
     "q_mex04_ese_07a1ea_3_g": [
       "static_indeterminacy"
     ],
-    "q_mex04_ese_07a1ea_4_a": [
-      "truss_method_of_joints"
-    ],
-    "q_mex04_ese_07a1ea_4_b": [
-      "static_indeterminacy"
-    ],
-    "q_mex04_ese_07a1ea_4_c": [
-      "equilibrium_equations",
-      "truss_method_of_joints"
-    ],
-    "q_mex04_ese_07a1ea_4_d": [
-      "truss_method_of_joints"
-    ],
-    "q_mex04_ese_07a1ea_4_e": [
-      "truss_method_of_joints",
-      "truss_method_of_sections"
-    ],
-    "q_mex04_ese_07a1ea_4_f": [
-      "truss_method_of_joints"
-    ],
-    "q_mex04_ese_07a1ea_4_g": [
-      "truss_method_of_joints",
-      "truss_method_of_sections"
-    ],
-    "q_mex04_ese_07a1ea_4_h": [
-      "free_body_diagrams"
-    ],
-    "q_mex04_ese_07a1ea_4_i": [
-      "static_indeterminacy"
-    ],
-    "q_mex04_quiz2026_f1566d_a": [
-      "force_vectors_moments"
-    ],
-    "q_mex04_quiz2026_f1566d_b": [
-      "force_vectors_moments"
-    ],
-    "q_mex04_quiz2026_f1566d_c": [
-      "force_vectors_moments"
-    ],
-    "q_mex04_quiz2026_f1566d_d": [
-      "force_vectors_moments"
-    ],
-    "q_mex04_quiz2026_f1566d_e": [
-      "equivalent_force_systems"
-    ],
-    "q_mex04_quiz2026_f1566d_f": [
-      "equivalent_force_systems"
-    ],
-    "q_mex04_quiz2026_f1566d_g": [
-      "equivalent_force_systems",
-      "force_vectors_moments"
-    ],
-    "q_mex04_quiz2026_f1566d_1_c": [
-      "equilibrium_equations",
-      "free_body_diagrams"
-    ],
-    "q_mex04_quiz2026_f1566d_1_d_iii": [
-      "dry_friction",
-      "equilibrium_equations"
-    ],
-    "q_mex04_quiz2026_f1566d_1_d_iv": [
-      "dry_friction",
-      "equilibrium_equations"
-    ],
-    "q_mex04_quiz2026_f1566d_2_e": [
-      "free_body_diagrams",
-      "equilibrium_equations"
-    ],
     "q_mex04_quiz2026_f1566d_2_f": [
       "normal_shear_stress"
     ],
     "q_mex04_quiz2026_f1566d_2_g": [
-      "normal_shear_stress"
-    ],
-    "q_mex04_quiz2026_f1566d_2_h": [
       "normal_shear_stress"
     ],
     "q_mex04_quiz2026_d9193c_1_a": [
@@ -14514,9 +13934,6 @@
       "force_vectors_moments"
     ],
     "q_mex04_quiz2026_d9193c_1_c": [
-      "force_vectors_moments"
-    ],
-    "q_mex04_quiz2026_d9193c_1_d": [
       "force_vectors_moments"
     ],
     "q_mex04_quiz2026_d9193c_2_a": [
@@ -14567,32 +13984,8 @@
     "q_mex04_tutorial_7f0d61_1_b": [
       "equivalent_force_systems"
     ],
-    "q_mex04_tutorial_7f0d61_2_a": [
-      "equilibrium_equations"
-    ],
     "q_mex04_tutorial_7f0d61_2_b": [
       "equilibrium_equations"
-    ],
-    "q_mex04_mse2026_af85dd_1_a": [
-      "centroids"
-    ],
-    "q_mex04_mse2026_af85dd_1_b": [
-      "centroids"
-    ],
-    "q_mex04_mse2026_af85dd_1_c": [
-      "centroids"
-    ],
-    "q_mex04_mse2026_af85dd_1_d": [
-      "centroids"
-    ],
-    "q_mex04_mse2026_af85dd_1_e": [
-      "centroids"
-    ],
-    "q_mex04_mse2026_af85dd_1_f": [
-      "centroids"
-    ],
-    "q_mex04_mse2026_af85dd_2_a": [
-      "equivalent_force_systems"
     ],
     "q_mex04_mse2026_af85dd_2_b": [
       "equivalent_force_systems"
@@ -14601,55 +13994,7 @@
       "equilibrium_equations",
       "beams_frames_loading"
     ],
-    "q_mex04_mse2026_af85dd_3_a": [
-      "free_body_diagrams"
-    ],
-    "q_mex04_mse2026_af85dd_3_b": [
-      "force_vectors_moments"
-    ],
-    "q_mex04_mse2026_af85dd_3_c": [
-      "force_vectors_moments"
-    ],
-    "q_mex04_mse2026_af85dd_3_d": [
-      "equilibrium_equations",
-      "force_vectors_moments"
-    ],
-    "q_mex04_mse2026_af85dd_3_e": [
-      "equilibrium_equations",
-      "force_vectors_moments"
-    ],
-    "q_mex04_mse2026_af85dd_3_f": [
-      "static_indeterminacy"
-    ],
     "q_mex04_mse2026_af85dd_3_g": [
-      "static_indeterminacy"
-    ],
-    "q_mex04_mse2026_af85dd_4_a": [
-      "static_indeterminacy"
-    ],
-    "q_mex04_mse2026_af85dd_4_b": [
-      "static_indeterminacy"
-    ],
-    "q_mex04_mse2026_af85dd_4_c": [
-      "equilibrium_equations"
-    ],
-    "q_mex04_mse2026_af85dd_4_d": [
-      "truss_method_of_joints"
-    ],
-    "q_mex04_mse2026_af85dd_4_e": [
-      "truss_method_of_joints"
-    ],
-    "q_mex04_mse2026_af85dd_4_f": [
-      "truss_method_of_joints"
-    ],
-    "q_mex04_mse2026_af85dd_4_g": [
-      "truss_method_of_joints"
-    ],
-    "q_mex04_mse2026_af85dd_4_h": [
-      "truss_method_of_joints",
-      "free_body_diagrams"
-    ],
-    "q_mex04_mse2026_af85dd_4_i": [
       "static_indeterminacy"
     ],
     "q_mex04_tutorial_2fe3aa_1": [
@@ -14838,9 +14183,6 @@
     "q_phx01_quiz2025_42b02e_10": [
       "inertia_tensor_principal_axes"
     ],
-    "q_phx01_quiz2025_42b02e_11": [
-      "potential_equilibrium"
-    ],
     "q_phx01_quiz2025_42b02e_12": [
       "system_of_particles_momentum"
     ],
@@ -14970,19 +14312,7 @@
     "q_phx01_ese2010_e44831_9": [
       "de_broglie_wave_particle"
     ],
-    "q_phx01_mse2013_5ca106_1_i_a": [
-      "vector_algebra"
-    ],
-    "q_phx01_mse2013_5ca106_1_i_b": [
-      "vector_algebra"
-    ],
-    "q_phx01_mse2013_5ca106_1_i_c": [
-      "vector_algebra"
-    ],
     "q_phx01_mse2013_5ca106_1_ii": [
-      "vector_algebra"
-    ],
-    "q_phx01_mse2013_5ca106_2_a": [
       "vector_algebra"
     ],
     "q_phx01_mse2013_5ca106_2_b": [
@@ -15046,9 +14376,6 @@
     "q_phx01_mse_bd9222_3": [
       "orthogonal_coordinates"
     ],
-    "q_phx01_mse_bd9222_4": [
-      "gradient_divergence_curl"
-    ],
     "q_phx01_mse_bd9222_5": [
       "simple_harmonic_oscillator",
       "potential_equilibrium"
@@ -15058,12 +14385,6 @@
     ],
     "q_phx01_mse_bd9222_7": [
       "damped_forced_oscillations"
-    ],
-    "q_phx01_mse_bd9222_8_a": [
-      "gradient_divergence_curl"
-    ],
-    "q_phx01_mse_bd9222_8_b": [
-      "gradient_divergence_curl"
     ],
     "q_phx01_tutorial2025_9aadd1_1": [
       "gradient_divergence_curl"
@@ -15558,9 +14879,6 @@
       "substitution_method",
       "recursion_tree_method"
     ],
-    "q_csx06_ese2016_838e13_2_b": [
-      "dfs"
-    ],
     "q_csx06_ese2016_838e13_2_c": [
       "polynomial_reductions",
       "np_complete"
@@ -15602,18 +14920,6 @@
     "q_csx06_ese2016_838e13_9": [
       "bst_search_insert",
       "case_analysis"
-    ],
-    "q_csx06_ese_d3b95f_1": [
-      "algorithm_specification"
-    ],
-    "q_csx06_ese_d3b95f_2": [
-      "step_counting"
-    ],
-    "q_csx06_ese_d3b95f_3": [
-      "step_counting"
-    ],
-    "q_csx06_ese_d3b95f_4": [
-      "big_o"
     ],
     "q_csx06_ese_d3b95f_5": [
       "state_space_tree"
@@ -15721,31 +15027,6 @@
     "q_csx06_quiz2025_dff399_25": [
       "binary_search",
       "loop_invariants"
-    ],
-    "q_csx06_quiz_038cb3_1_a": [
-      "big_o"
-    ],
-    "q_csx06_quiz_038cb3_1_b": [
-      "big_theta"
-    ],
-    "q_csx06_quiz_038cb3_1_c": [
-      "big_omega"
-    ],
-    "q_csx06_quiz_038cb3_1_d": [
-      "open_addressing"
-    ],
-    "q_csx06_quiz_038cb3_1_f": [
-      "growth_rate_ordering"
-    ],
-    "q_csx06_quiz_038cb3_2": [
-      "divide_and_conquer_pattern",
-      "master_theorem"
-    ],
-    "q_csx06_quiz_038cb3_3": [
-      "radix_sort"
-    ],
-    "q_csx06_quiz_038cb3_4": [
-      "bst_search_insert"
     ],
     "n_csx06_06cb0d_4f938e7b_d1": [
       "ds_classification"
@@ -16953,10 +16234,6 @@
       "latches_flipflops",
       "fsm_design"
     ],
-    "q_csx07_mse_7b0d72_1": [
-      "signed_number_representation",
-      "floating_point_ieee754"
-    ],
     "q_csx07_mse_7b0d72_2": [
       "mux_demux",
       "sum_product_rules"
@@ -17123,10 +16400,6 @@
     "q_csx07_ese2019_fce636_5": [
       "kmap_minimization"
     ],
-    "q_csx07_ese2019_fce636_6": [
-      "counters",
-      "latches_flipflops"
-    ],
     "q_csx07_ese2019_fce636_7": [
       "counters",
       "latches_flipflops"
@@ -17138,9 +16411,6 @@
     "q_csx07_ese2019_fce636_9_a": [
       "registers_shift_registers",
       "mux_demux"
-    ],
-    "q_csx07_ese2019_fce636_9_b": [
-      "sequential_timing"
     ],
     "q_csx07_ese2019_fce636_10": [
       "boolean_algebra_laws"
@@ -18665,9 +17935,6 @@
     "q_csx09_ese2025_855cec_16": [
       "direct_contrapositive_proof"
     ],
-    "q_csx09_ese2025_855cec_17_a": [
-      "dijkstra"
-    ],
     "q_csx09_ese2025_855cec_17_b": [
       "dijkstra"
     ],
@@ -19069,9 +18336,6 @@
       "dfa",
       "regular_closure_properties"
     ],
-    "q_csx11_ese_c2d396_2_a": [
-      "regex_automata_equivalence"
-    ],
     "q_csx11_ese_c2d396_2_b": [
       "regex_automata_equivalence"
     ],
@@ -19465,34 +18729,7 @@
     "q_csx12_mse_eb3623_2_iv": [
       "bcnf"
     ],
-    "q_csx12_mse2023_c32fb4_1_a": [
-      "relational_algebra"
-    ],
-    "q_csx12_mse2023_c32fb4_1_b": [
-      "relational_algebra"
-    ],
-    "q_csx12_mse2023_c32fb4_1_c": [
-      "relational_algebra"
-    ],
-    "q_csx12_mse2023_c32fb4_1_d": [
-      "relational_algebra"
-    ],
-    "q_csx12_mse2023_c32fb4_1_e": [
-      "relational_algebra"
-    ],
     "q_csx12_mse2023_c32fb4_2_a": [
-      "relational_algebra"
-    ],
-    "q_csx12_mse2023_c32fb4_2_b": [
-      "relational_algebra"
-    ],
-    "q_csx12_mse2023_c32fb4_2_c": [
-      "relational_algebra"
-    ],
-    "q_csx12_mse2023_c32fb4_2_d": [
-      "relational_algebra"
-    ],
-    "q_csx12_mse2023_c32fb4_2_e": [
       "relational_algebra"
     ],
     "q_csx12_mse2023_c32fb4_3_a": [
@@ -19540,10 +18777,6 @@
       "serializability"
     ],
     "q_csx12_mse_05491c_4": [
-      "concurrency_control_locking",
-      "serializability"
-    ],
-    "q_csx12_mse_05491c_5": [
       "concurrency_control_locking",
       "serializability"
     ],
@@ -19845,9 +19078,6 @@
     "q_csx20_mse2016_1244c4_6": [
       "distance_vector_routing"
     ],
-    "q_csx20_mse2016_1244c4_7": [
-      "data_communication_basics"
-    ],
     "q_csx20_ese2013_19d33e_1_a_i": [
       "ipv4_subnetting_cidr"
     ],
@@ -19874,9 +19104,6 @@
     ],
     "q_csx20_ese2013_19d33e_2_b": [
       "distance_vector_routing"
-    ],
-    "q_csx20_ese2013_19d33e_2_c": [
-      "link_state_routing"
     ],
     "q_csx20_ese2013_19d33e_3_a": [
       "link_state_routing"
@@ -19923,9 +19150,6 @@
       "error_detection"
     ],
     "q_csx20_ese2013_19d33e_6_b": [
-      "reliable_data_transfer"
-    ],
-    "q_csx20_ese2013_19d33e_6_c": [
       "reliable_data_transfer"
     ],
     "q_csx20_ese2013_19d33e_7_a": [
@@ -20017,9 +19241,6 @@
     "q_csx20_other_3eb3fa_3": [
       "distance_vector_routing"
     ],
-    "q_csx20_other_3eb3fa_4": [
-      "distance_vector_routing"
-    ],
     "q_csx20_other_3eb3fa_5": [
       "distance_vector_routing"
     ],
@@ -20044,10 +19265,6 @@
     "q_csx20_other_3eb3fa_11": [
       "tcp_congestion_control"
     ],
-    "q_csx20_other_3eb3fa_12": [
-      "tcp_connection_management",
-      "delay_throughput"
-    ],
     "q_csx20_other_3eb3fa_13": [
       "tcp_flow_control"
     ],
@@ -20069,9 +19286,6 @@
     "q_csx20_mse2012_fc045f_1_c": [
       "nat_dhcp"
     ],
-    "q_csx20_mse2012_fc045f_2_a": [
-      "multicast_routing"
-    ],
     "q_csx20_mse2012_fc045f_2_b": [
       "ip_forwarding_datagram"
     ],
@@ -20087,9 +19301,6 @@
     ],
     "q_csx20_mse2012_fc045f_4_b": [
       "link_state_routing"
-    ],
-    "q_csx20_mse2012_fc045f_5_a": [
-      "bgp"
     ],
     "q_csx20_mse2012_fc045f_5_b": [
       "bgp"
@@ -20363,9 +19574,6 @@
     ],
     "q_csx31_mse2010_d20da1_4_a": [
       "process_models"
-    ],
-    "q_csx31_mse2010_d20da1_4_b": [
-      "software_estimation"
     ],
     "q_csx31_mse2010_d20da1_5_a": [
       "software_estimation"

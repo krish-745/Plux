@@ -82,28 +82,6 @@
    ]
   },
   {
-   "id": "q_chx02_ese2025_19fdfc_4",
-   "course_id": "CHX02",
-   "source_kind": "pyq",
-   "from_source": "src_19fdfca11798",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "4",
-   "marks": 3,
-   "paper_marks": 50,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "stereo_regio_chemistry",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_chx02_ese2025_19fdfc_5",
    "course_id": "CHX02",
    "source_kind": "pyq",
@@ -121,50 +99,6 @@
    "tests": [
     {
      "skill": "chirality_in_biology",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_chx02_ese2025_19fdfc_6",
-   "course_id": "CHX02",
-   "source_kind": "pyq",
-   "from_source": "src_19fdfca11798",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "6",
-   "marks": 4,
-   "paper_marks": 50,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "stereo_regio_chemistry",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_chx02_ese2025_19fdfc_7",
-   "course_id": "CHX02",
-   "source_kind": "pyq",
-   "from_source": "src_19fdfca11798",
-   "exam": "ESE",
-   "year": 2025,
-   "number": "7",
-   "marks": 4,
-   "paper_marks": 50,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "spectroscopic_elucidation",
      "w": 1
     }
    ]
@@ -407,28 +341,6 @@
    "tests": [
     {
      "skill": "conformational_analysis",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_chx02_tutorial_e36f4d_2",
-   "course_id": "CHX02",
-   "source_kind": "tutorial",
-   "from_source": "src_e36f4dd1df9b",
-   "exam": "Tutorial",
-   "year": null,
-   "number": "2",
-   "marks": null,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "stereo_regio_chemistry",
      "w": 1
     }
    ]

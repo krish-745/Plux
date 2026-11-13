@@ -1,4 +1,4 @@
-"""The database extensions the graph needs: pgvector (vector and halfvec) and full-text search. No AGE: graph queries are recursive SQL (I-403). Needs `docker compose -f compose.kb.yaml up -d db`."""
+"""The database extensions the graph needs: pgvector (vector and halfvec). No AGE: graph queries are recursive SQL (I-403). Needs `docker compose -f compose.kb.yaml up -d db`."""
 import os
 
 import pytest
@@ -26,11 +26,10 @@ def test_pgvector_query(conn):
     assert row[0] == 1
 
 
-def test_halfvec_and_fts(conn):
+def test_halfvec(conn):
     conn.execute("DROP TABLE IF EXISTS _h")
     conn.execute("CREATE TABLE _h (id int, e halfvec(3))")
     conn.execute("INSERT INTO _h VALUES (1,'[1,0,0]'),(2,'[0,1,0]')")
     row = conn.execute("SELECT id FROM _h ORDER BY e <=> '[0.9,0.1,0]'::halfvec LIMIT 1").fetchone()
     assert row[0] == 1
-    n = conn.execute("SELECT to_tsvector('english','recursion and big o') @@ plainto_tsquery('recursion')").fetchone()[0]
-    assert n is True
+

@@ -1740,28 +1740,6 @@
    ]
   },
   {
-   "id": "q_max02_tutorial_a5c18e_11",
-   "course_id": "MAX02",
-   "source_kind": "tutorial",
-   "from_source": "src_a5c18e15cfec",
-   "exam": "Tutorial",
-   "year": null,
-   "number": "11",
-   "marks": null,
-   "paper_marks": null,
-   "format": "proof",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "sampling_distributions",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_max02_tutorial_a5c18e_12",
    "course_id": "MAX02",
    "source_kind": "tutorial",

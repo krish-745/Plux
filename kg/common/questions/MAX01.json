@@ -1044,29 +1044,6 @@
    ]
   },
   {
-   "id": "q_max01_quiz2025_cfe22b_3_7",
-   "course_id": "MAX01",
-   "source_kind": "pyq",
-   "from_source": "src_cfe22bf0a114",
-   "exam": "Quiz",
-   "year": 2025,
-   "number": "3.7",
-   "marks": 2,
-   "paper_marks": 40,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_max01_quiz2025_cfe22b_siii",
-   "tests": [
-    {
-     "skill": "span_linear_independence",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_max01_quiz2025_cfe22b_3_8",
    "course_id": "MAX01",
    "source_kind": "pyq",

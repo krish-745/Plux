@@ -31,7 +31,7 @@ For every question, one line:
 - `answer`: the final result in a few words, a number, or the option letter if the question is already multiple choice. For a proof, one line naming the key idea.
 - `solution`: the full working a student needs. Use LaTeX inside `$...$` for maths.
 - Never rewrite the question or change its format. Solve it as asked.
-- If the question cannot be solved from its text (the figure, table or data it refers to is missing, or the OCR is garbled), write `{"qid": "<question id>", "unsolvable": "what is missing"}` and no other fields. Never invent the missing data.
+- If the question cannot be solved from its text (the figure, table or data it refers to is missing, or the OCR is garbled), write `{"qid": "<question id>", "unsolvable": "what is missing"}` and no other fields. Never invent the missing data. `link.py` then drops that question from the graph.
 
 ## Rules for both
 

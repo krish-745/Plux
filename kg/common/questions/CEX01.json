@@ -120,28 +120,6 @@
    ]
   },
   {
-   "id": "q_cex01_other_2c9633_6",
-   "course_id": "CEX01",
-   "source_kind": "pyq",
-   "from_source": "src_2c963346192e",
-   "exam": "Other",
-   "year": null,
-   "number": "6",
-   "marks": 10,
-   "paper_marks": 70,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "projection_points_lines",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_cex01_other_2c9633_7",
    "course_id": "CEX01",
    "source_kind": "pyq",

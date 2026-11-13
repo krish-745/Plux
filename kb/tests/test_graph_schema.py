@@ -90,7 +90,7 @@ def test_rejects(conn, sql):
         conn.execute(sql)
 
 
-def test_question_stem_source_and_note_window(conn):
+def test_question_stem_source_and_note(conn):
     tree(conn)
     doc = conn.execute("INSERT INTO documents (sha256, bucket) VALUES ('s', 'kg_seed') RETURNING id").fetchone()[0]
     node(conn, "st1", "stem")
@@ -105,23 +105,21 @@ def test_question_stem_source_and_note_window(conn):
     node(conn, "t1", "question")
     conn.execute("INSERT INTO kg_questions (id, kind, source, format) VALUES ('t1', 'question', 'tutorial', 'short')")
     conn.execute("INSERT INTO kg_question_sources (question_id, document_id, number) VALUES ('t1', %s, '3')", (doc,))
-    # answers: an answer key, or a reason there is none, never both or neither
+    # answers: every row has an answer key; a question with none has no row
     conn.execute("INSERT INTO kg_answers (question_id, options, answer, solution)"
                  " VALUES ('q1', '{A,B,C,D}', 'B', 'because')")
-    conn.execute("INSERT INTO kg_answers (question_id, unsolvable) VALUES ('t1', 'figure missing')")
-    for bad in ("UPDATE kg_answers SET unsolvable = 'x' WHERE question_id = 'q1'",
-                "UPDATE kg_answers SET unsolvable = NULL WHERE question_id = 't1'"):
-        conn.execute("SAVEPOINT s")
-        with pytest.raises(psycopg.errors.CheckViolation):
-            conn.execute(bad)
-        conn.execute("ROLLBACK TO SAVEPOINT s")
+    conn.execute("SAVEPOINT s")
+    with pytest.raises(psycopg.errors.NotNullViolation):
+        conn.execute("INSERT INTO kg_answers (question_id) VALUES ('t1')")
+    conn.execute("ROLLBACK TO SAVEPOINT s")
     node(conn, "n1", "note")
     conn.execute("INSERT INTO kg_notes (id, name, document_id, pages, note_text)"
                  " VALUES ('n1', 'Big O', %s, '{3,4}', 'big o bounds growth')", (doc,))
-    conn.execute("INSERT INTO kg_note_windows (note_id, window_no, embedding) VALUES ('n1', 0, %s::halfvec)",
-                 ("[" + ",".join(["0.1"] * 384) + "]",))
-    hit = conn.execute("SELECT id FROM kg_notes WHERE tsv @@ plainto_tsquery('english', 'bounds')").fetchone()
-    assert hit == ("n1",)
-    # deleting a node removes its row, its edges and its windows (what --reset relies on)
+    conn.execute("SAVEPOINT s")
+    with pytest.raises(psycopg.errors.NotNullViolation):
+        conn.execute("INSERT INTO kg_notes (id, name) VALUES ('n1', 'no file')")
+    conn.execute("ROLLBACK TO SAVEPOINT s")
+    assert conn.execute("SELECT id FROM kg_notes WHERE note_text LIKE '%bounds%'").fetchone() == ("n1",)
+    # deleting a node removes its row and its edges (what --reset relies on)
     conn.execute("DELETE FROM kg_nodes WHERE id = 'n1'")
-    assert conn.execute("SELECT count(*) FROM kg_note_windows").fetchone()[0] == 0
+    assert conn.execute("SELECT count(*) FROM kg_notes WHERE id = 'n1'").fetchone()[0] == 0

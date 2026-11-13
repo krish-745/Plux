@@ -484,28 +484,6 @@
    ]
   },
   {
-   "id": "q_phx01_quiz2025_42b02e_11",
-   "course_id": "PHX01",
-   "source_kind": "pyq",
-   "from_source": "src_42b02efe8d5b",
-   "exam": "Quiz",
-   "year": 2025,
-   "number": "11",
-   "marks": 1,
-   "paper_marks": 20,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "potential_equilibrium",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_phx01_quiz2025_42b02e_12",
    "course_id": "PHX01",
    "source_kind": "pyq",
@@ -1406,72 +1384,6 @@
    ]
   },
   {
-   "id": "q_phx01_mse2013_5ca106_1_i_a",
-   "course_id": "PHX01",
-   "source_kind": "pyq",
-   "from_source": "src_5ca1061908e0",
-   "exam": "MSE",
-   "year": 2013,
-   "number": "1(i)(a)",
-   "marks": 2,
-   "paper_marks": 50,
-   "format": "proof",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "vector_algebra",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_phx01_mse2013_5ca106_1_i_b",
-   "course_id": "PHX01",
-   "source_kind": "pyq",
-   "from_source": "src_5ca1061908e0",
-   "exam": "MSE",
-   "year": 2013,
-   "number": "1(i)(b)",
-   "marks": 1,
-   "paper_marks": 50,
-   "format": "proof",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "vector_algebra",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_phx01_mse2013_5ca106_1_i_c",
-   "course_id": "PHX01",
-   "source_kind": "pyq",
-   "from_source": "src_5ca1061908e0",
-   "exam": "MSE",
-   "year": 2013,
-   "number": "1(i)(c)",
-   "marks": 2,
-   "paper_marks": 50,
-   "format": "proof",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "vector_algebra",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_phx01_mse2013_5ca106_1_ii",
    "course_id": "PHX01",
    "source_kind": "pyq",
@@ -1479,28 +1391,6 @@
    "exam": "MSE",
    "year": 2013,
    "number": "1(ii)",
-   "marks": 2,
-   "paper_marks": 50,
-   "format": "proof",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "vector_algebra",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_phx01_mse2013_5ca106_2_a",
-   "course_id": "PHX01",
-   "source_kind": "pyq",
-   "from_source": "src_5ca1061908e0",
-   "exam": "MSE",
-   "year": 2013,
-   "number": "2(a)",
    "marks": 2,
    "paper_marks": 50,
    "format": "proof",
@@ -1950,28 +1840,6 @@
    ]
   },
   {
-   "id": "q_phx01_mse_bd9222_4",
-   "course_id": "PHX01",
-   "source_kind": "pyq",
-   "from_source": "src_bd922207cc2c",
-   "exam": "MSE",
-   "year": null,
-   "number": "4",
-   "marks": 4,
-   "paper_marks": 30,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "gradient_divergence_curl",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_phx01_mse_bd9222_5",
    "course_id": "PHX01",
    "source_kind": "pyq",
@@ -2037,52 +1905,6 @@
    "tests": [
     {
      "skill": "damped_forced_oscillations",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_phx01_mse_bd9222_8_a",
-   "course_id": "PHX01",
-   "source_kind": "pyq",
-   "from_source": "src_bd922207cc2c",
-   "exam": "MSE",
-   "year": null,
-   "number": "8(a)",
-   "marks": 3,
-   "paper_marks": 30,
-   "format": "proof",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_phx01_mse_bd9222_s8",
-   "tests": [
-    {
-     "skill": "gradient_divergence_curl",
-     "w": 1
-    }
-   ]
-  },
-  {
-   "id": "q_phx01_mse_bd9222_8_b",
-   "course_id": "PHX01",
-   "source_kind": "pyq",
-   "from_source": "src_bd922207cc2c",
-   "exam": "MSE",
-   "year": null,
-   "number": "8(b)",
-   "marks": 2,
-   "paper_marks": 30,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_phx01_mse_bd9222_s8",
-   "tests": [
-    {
-     "skill": "gradient_divergence_curl",
      "w": 1
     }
    ]

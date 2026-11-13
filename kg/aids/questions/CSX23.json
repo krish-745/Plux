@@ -172,29 +172,6 @@
    ]
   },
   {
-   "id": "q_csx23_ese_a062ac_4_b",
-   "course_id": "CSX23",
-   "source_kind": "pyq",
-   "from_source": "src_a062ac0c35d8",
-   "exam": "ESE",
-   "year": null,
-   "number": "4(b)",
-   "marks": 8,
-   "paper_marks": 70,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_csx23_ese_a062ac_s4",
-   "tests": [
-    {
-     "skill": "machine_translation",
-     "w": 1
-    }
-   ]
-  },
-  {
    "id": "q_csx23_ese_a062ac_4_c",
    "course_id": "CSX23",
    "source_kind": "pyq",

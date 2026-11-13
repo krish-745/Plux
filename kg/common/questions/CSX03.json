@@ -266,32 +266,6 @@
    ]
   },
   {
-   "id": "q_csx03_mse2025_512892_9",
-   "course_id": "CSX03",
-   "source_kind": "pyq",
-   "from_source": "src_512892896a21",
-   "exam": "MSE",
-   "year": 2025,
-   "number": "9",
-   "marks": 6,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "singly_linked_list",
-     "w": 0.7
-    },
-    {
-     "skill": "recursion_tracing",
-     "w": 0.3
-    }
-   ]
-  },
-  {
    "id": "q_csx03_mse2025_512892_10",
    "course_id": "CSX03",
    "source_kind": "pyq",
@@ -1948,28 +1922,6 @@
     {
      "skill": "bst_delete",
      "w": 0.3
-    }
-   ]
-  },
-  {
-   "id": "q_csx03_quiz2011_434010_b3",
-   "course_id": "CSX03",
-   "source_kind": "pyq",
-   "from_source": "src_43401068c8f2",
-   "exam": "Quiz",
-   "year": 2011,
-   "number": "B3",
-   "marks": 3,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "tests": [
-    {
-     "skill": "b_trees",
-     "w": 1
     }
    ]
   },

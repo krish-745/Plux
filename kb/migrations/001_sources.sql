@@ -29,10 +29,8 @@ CREATE TABLE IF NOT EXISTS document_pages (
     text          text NOT NULL,
     extractor     text NOT NULL,         -- textlayer | chandra-fast | rapidocr
     quality_flag  text NOT NULL DEFAULT 'ok',
-    tsv           tsvector GENERATED ALWAYS AS (to_tsvector('english', text)) STORED,
     UNIQUE (document_id, page)
 );
-CREATE INDEX IF NOT EXISTS pages_tsv_idx ON document_pages USING gin (tsv);
 
 CREATE TABLE IF NOT EXISTS reviews (
     id          bigserial PRIMARY KEY,

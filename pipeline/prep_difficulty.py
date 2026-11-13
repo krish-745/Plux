@@ -2,8 +2,7 @@
 
 Usage: uv run pipeline/prep_difficulty.py
 Writes work/10_difficulty/in/diff_<k>.md: batches of about 12,000 words of question text. Every question in kg/ is
-listed once with its course, format and stem, except stems themselves and questions marked unsolvable in
-work/06_text/answers.json (their text lacks a figure or data). Text over 400 words is cut, and the cut is marked.
+listed once with its course, format and stem, except stems themselves. Text over 400 words is cut, and the cut is marked.
 The model writes work/10_difficulty/out/diff_<k>.jsonl; then pipeline/check_difficulty.py and pipeline/apply_difficulty.py.
 """
 import json
@@ -25,7 +24,6 @@ def cut(text):
 def items():
     """[(id, course name, format, stem text or None, question text)] in a stable order."""
     qtext = json.loads((TEXT / "questions.json").read_text(encoding="utf-8"))
-    answers = json.loads((TEXT / "answers.json").read_text(encoding="utf-8"))
     names = {json.loads(p.read_text(encoding="utf-8"))["course_id"]: json.loads(p.read_text(encoding="utf-8"))["course_name"]
              for p in (REPO / "kg").glob("*/courses/*.json")}
     out = []
@@ -33,7 +31,7 @@ def items():
         f = json.loads(p.read_text(encoding="utf-8"))
         stems = {s["id"]: qtext.get(s["id"]) for s in f.get("stems", [])}
         for q in f["questions"]:
-            if answers.get(q["id"], {}).get("unsolvable") or not qtext.get(q["id"]):
+            if not qtext.get(q["id"]):
                 continue
             out.append((q["id"], names.get(q["course_id"], q["course_id"]), q["format"], stems.get(q.get("stem")), qtext[q["id"]]))
     return out

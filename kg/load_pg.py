@@ -5,7 +5,7 @@ Called by `uv run --project kb python kg/build.py --load [--reset]` after every 
 - One transaction: a failed load leaves the database as it was.
 - Text (question, note, answers) comes from work/06_text/ when it exists; without it the text columns stay empty.
 - Difficulty is the 1 to 10 rank of the model rating in work/10_difficulty/ratings.json (pipeline/DIFFICULTY.md);
-  questions with no rating (stems, unsolvable ones) get none.
+  questions with no rating (stems) get none.
 """
 import json
 import sys
@@ -113,7 +113,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
     for c in courses:
         nodes.append((c["course_id"], "course"))
         courses_r.append((c["course_id"], c["course_name"], c["course_id"], sorted(progs[c["course_id"]]),
-                          c.get("semester"), c["course_type"], c.get("credits"), has_lab(c.get("ltpc"))))
+                          c["semester"], c["course_type"], c["credits"], has_lab(c.get("ltpc"))))
     for n in graph["nodes"]:
         nodes.append((n["id"], "skill" if n["is_leaf"] else "topic"))
         if n["is_leaf"]:
@@ -136,9 +136,8 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 qsources_r.append((q["id"], q["from_source"], q.get("exam"), q.get("year"), q.get("number"),
                                    q.get("marks"), q.get("paper_marks")))
             a = answers.get(q["id"])
-            if a and (a.get("answer") is not None or a.get("unsolvable")):
-                answers_r.append((q["id"], a.get("options"), a.get("answer") if not a.get("unsolvable") else None,
-                                  a.get("solution") if not a.get("unsolvable") else None, a.get("unsolvable")))
+            if a and a.get("answer") is not None:
+                answers_r.append((q["id"], a.get("options"), a["answer"], a.get("solution")))
     for notes in nfiles.values():
         for n in notes:
             nodes.append((n["id"], "note"))
@@ -200,7 +199,7 @@ def load(conn, data, sources, reset=False):
          stems + [r for r in data["questions"] if r[1] == "question"])
     copy("kg_question_sources", ("question_id", "document_id", "exam", "year", "number", "marks", "paper_marks"),
          [(r[0], doc_of[r[1]], *r[2:]) for r in data["qsources"]])
-    copy("kg_answers", ("question_id", "options", "answer", "solution", "unsolvable"), data["answers"])
+    copy("kg_answers", ("question_id", "options", "answer", "solution"), data["answers"])
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
     copy("kg_edges", ("src", "dst", "type", "w"), data["edges"])
     conn.commit()
@@ -229,11 +228,10 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
     ("kg_question_sources", "SELECT s.question_id, d.sha256, s.exam, s.year, s.number, s.marks, s.paper_marks"
                             " FROM kg_question_sources s JOIN documents d ON d.id = s.document_id ORDER BY 1",
      "question_id, sha256, exam, year, number, marks, paper_marks"),
-    ("kg_answers", "SELECT question_id, options, answer, solution, unsolvable FROM kg_answers ORDER BY 1",
-     "question_id, options, answer, solution, unsolvable"),
+    ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers ORDER BY 1",
+     "question_id, options, answer, solution"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
-                 " LEFT JOIN documents d ON d.id = n.document_id ORDER BY 1", "id, name, sha256, pages, note_text"),
-    ("kg_note_windows", "SELECT note_id, window_no, embedding FROM kg_note_windows ORDER BY 1, 2", "note_id, window_no, embedding"),
+                 " JOIN documents d ON d.id = n.document_id ORDER BY 1", "id, name, sha256, pages, note_text"),
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id"}  # sha256 column -> uuid on import

@@ -66,7 +66,7 @@ Questions and note chunks hang off leaf skills with weighted links. They never c
 
 Question fields: `id`, `course_id`, `source_kind` (`pyq`, `tutorial`, `assignment`, `derived`), `from_source`, `exam`, `year`, `number`, `marks`, `paper_marks`, `format` (`mcq`, `msq`, `short`, `long`, `numeric`, `code`, `proof`), optional `stem` (shared setup in the same file), `derived_from` (a note id, only for `derived`), `tests` (`[{"skill", "w"}]`, leaf skills, weights sum to 1) and `review`.
 
-**Generated questions and solutions (2026-11-12).** A `derived` question is model-written from one note (`derived_from` the note id) and is objective (`mcq`, `msq` or `numeric`; `build.py` rejects any other format). Its id is `<note id>_d1`, it shares the note's `from_source`, and it `tests` what the note covers, scaled to sum to 1. PYQs are never rewritten or converted: each gets a worked solution as asked. Options, answer keys and solutions are text, so they live in `work/06_text/answers.json` (`{id: {options, answer, solution, written_by}}`, or `{unsolvable: reason}` when the OCR text lacks a figure or data, or the note had nothing testable), never in `kg/`. The flow is `uv run pipeline/prep_gen.py [COURSE...]`, then a Haiku subagent per batch following `pipeline/GENERATE.md`, then `pipeline/check_gen.py <in> <out>` (the independent checker), then `link.py` (which reads `work/08_gen/out/`). Everything is `review.status: proposed` with `written_by`. No person has checked Haiku's answer keys.
+**Generated questions and solutions (2026-11-12).** A `derived` question is model-written from one note (`derived_from` the note id) and is objective (`mcq`, `msq` or `numeric`; `build.py` rejects any other format). Its id is `<note id>_d1`, it shares the note's `from_source`, and it `tests` what the note covers, scaled to sum to 1. PYQs are never rewritten or converted: each gets a worked solution as asked. Options, answer keys and solutions are text, so they live in `work/06_text/answers.json` (`{id: {options, answer, solution, written_by}}`, or a question whose text lacks a figure or data, which the model flags `unsolvable`, is dropped from the graph by `link.py` (one hand-fixed question is kept, `MANUAL_SOLVED` in `pipeline/scrub_text.py`), and a note with nothing testable adds no question and no entry), never in `kg/`. The flow is `uv run pipeline/prep_gen.py [COURSE...]`, then a Haiku subagent per batch following `pipeline/GENERATE.md`, then `pipeline/check_gen.py <in> <out>` (the independent checker), then `link.py` (which reads `work/08_gen/out/`). Everything is `review.status: proposed` with `written_by`. No person has checked Haiku's answer keys.
 
 Note fields: `id` (`n_<course>_<source sha6>_<first 8 hex of the chunk text's sha256>`, so re-chunking keeps ids stable), `course_id`, `from_source`, `title`, `pages`, `covers` (`[{"skill", "w"}]`, leaf skills, weights sum to at most 1) and `review`.
 
@@ -131,14 +131,14 @@ One table per kind of item, plus one table of all nodes and one of all edges. Ev
 | --- | --- | --- |
 | `kg_nodes` | every item | `id` (the JSON id, text, primary key), `kind` (`course`, `topic`, `skill`, `question`, `stem`, `note`, `goal`) |
 | `kg_edges` | every link | `id` (bigserial, so a `reviews` row can name one edge), `src`, `dst` (both reference `kg_nodes.id`), `type` (`part_of`, `requires`, `tests`, `covers`, `derived_from`, `needs`), `w` (weight, 0 to 1, may be null); unique (`src`, `dst`, `type`) |
-| `kg_courses` | course | `id`, `name`, `course_code`, `programmes` (text array: `cse`, `aids`), `semester`, `course_type` (`Core`, `DE`, `IDE`), `credits`, `has_lab` |
+| `kg_courses` | course | `id`, `name`, `course_code`, `programmes` (text array: `cse`, `aids`), `semester` (not null), `course_type` (`Core`, `DE`, `IDE`), `credits` (not null), `has_lab` |
 | `kg_topics` | topic | `id`, `name` |
 | `kg_goals` | career goal (`goal_software_engineer`, `goal_ai_engineer`) | `id`, `name` |
 | `kg_skills` | skill | `id`, `name`, `aliases` (text array) |
 | `kg_questions` | question or stem | `id`, `source` (`pyq`, `tutorial`, `assignment`, `derived`: the JSON's `source_kind`, same values), `format`, `question_text`, `difficulty` (1 to 10), `stem_id` (references `kg_questions.id`) |
 | `kg_question_sources` | question from a past paper, tutorial or assignment (`source` is `pyq`, `tutorial` or `assignment`) | `question_id` (primary key, references `kg_questions.id`), `document_id` (the file, references `documents.id`), `exam` (MSE, ESE, quiz; empty for tutorials and assignments), `year`, `number`, `marks`, `paper_marks` (empty when the file gives none) |
-| `kg_answers` | question with an answer key or a reason it has none | `question_id` (primary key, references `kg_questions.id`), `options` (text array, `mcq` and `msq` only), `answer`, `solution`, `unsolvable` (why there is no answer); exactly one of `answer` and `unsolvable` is set |
-| `kg_notes` | note | `id`, `name`, `document_id` (the file, references `documents.id`), `pages` (int array), `note_text` |
+| `kg_answers` | question with an answer key; a question with none has no row | `question_id` (primary key, references `kg_questions.id`), `options` (text array, `mcq` and `msq` only), `answer` (not null), `solution` |
+| `kg_notes` | note | `id`, `name`, `document_id` (the file, references `documents.id`; not null), `pages` (int array), `note_text` |
 
 - **Courses.** Each course is one file, even when both programmes teach it (53 of the 66 courses in the two `program.json` files), so one row per course is enough; `programmes` lists where it is taught. `elective` is not a separate column: a course is an elective when `course_type` is `DE` or `IDE`. `has_lab` is true when the P in the course's L-T-P-C is above 0.
 - **A topic or skill can belong to several courses.** No table names "the" course of a topic or skill. Each course that covers it links to it with its own `part_of` edge (the JSON's `ref`), and the courses an item belongs to are found by walking `part_of` up (a view, `kg_node_courses`). In CSE today 73 topics and skills have more than one parent.
@@ -146,13 +146,13 @@ One table per kind of item, plus one table of all nodes and one of all edges. Ev
 - **Goals** (tech-1, 2026-11-13) are the two career goals in `docs/product/journeys.md`, Software engineer and AI engineer. Each links straight to leaf skills with a `needs` edge whose weight is the skill's relevance to that goal. The links come from `kg/goals.json`, written by `pipeline/apply_goals.py` from a model's ratings (`pipeline/GOALS.md`: every leaf skill rated for both goals, checked by `pipeline/check_goal_links.py`), and are `proposed` until a person checks them. The product's cards are not nodes: tech-2's T007 groups skills into cards separately. Cards with no course skill (mock rounds, timed sets, code review, a deployed project) are not in the graph.
 - **Stems** are `kg_questions` rows whose `kg_nodes.kind` is `stem`; a question points at its stem with `stem_id`. Stems have no difficulty and no `tests` edges.
 - **`kg_question_sources` covers past papers, tutorials and assignments** (tech-1, 2026-11-13). Derived questions have no row: their source is the note in their `derived_from` edge.
-- **Answers** come from `work/06_text/answers.json` through the text seed, like question text. 3,662 entries on 2026-11-13: 3,439 with an answer and solution (1,635 of them with options), 186 questions marked unsolvable, and 37 entries for notes that had nothing testable, which are not questions and are not loaded. No person has checked the answer keys yet.
+- **Answers** come from `work/06_text/answers.json` through the text seed, like question text. 3,440 entries on 2026-11-13, each with an answer and a solution (1,635 of them with options). 185 questions that could not be solved from their text were removed from the graph on 2026-11-13, and the notes that had nothing testable (37) are not questions and are not loaded. No person has checked the answer keys yet.
 - **Files** are `documents` rows (stream 3), never file names: original file names contain people's names.
 - **Load order.** Courses are not nodes in `graph.json` today (402 CSE and 388 AIDS `part_of` links point at a course id), so the loader writes course rows first.
 - **Broken links stop the load.** 22 `tests` links (4 CSE, 18 AIDS, all from questions) point at a skill id that is not in the graph. The loader refuses edges with an unknown end and lists them; the fix goes in the JSON.
 - **CSE and AIDS share ids.** 6,722 ids are in both graphs with identical content, so they load once.
 - **Aliases** are other names for a skill ("DFA" for "deterministic finite automaton", "BST" for "binary search tree"). Keyword search expands a query with them (cse_kbv1 §7.3). They live in `kg/skill_aliases.json` (`{skill id: [alias, ...]}`, plus `_review`), written by `pipeline/apply_aliases.py` from a model's proposals (`pipeline/ALIASES.md`: 0 to 5 per skill, abbreviations and true synonyms only, never a broader or narrower idea; checked by `pipeline/check_aliases.py`). `build.py` checks the ids are leaf skills; the loader fills `kg_skills.aliases`. All `proposed` until a person checks them.
-- **Note vectors are per window, not per note** (I-402): 90% of notes are longer than the embedder's 256-token limit. Where the window rows live is the notes-and-chunks question below.
+- **Note vectors are not stored.** The `kg_note_windows` table (one embedding per ~200-token window of a note, I-402) was removed on 2026-11-13. The full-text column `tsv` on `kg_notes` was removed the same day. Notes are reached through their `covers` edges to skills, with no text search. Whether notes get text search or vectors, and where, is open.
 - **Text** (`question_text`, `note_text`) is not in `kg/` today; it comes from a seed file (see Size budget). The columns are empty until then.
 - **Not carried over from the JSON:** the `missing` reason on unmatched questions, `tagged_from`, and the `ltpc` string (only `credits` and `has_lab` are kept).
 - **Derived things are views, not columns**: modules (a course's top-level topics), `teaches_micro`, `requires_micro`, `parent_node_id`, coverage, and per-programme gaps.
@@ -174,7 +174,7 @@ Skill → topic `part_of` weights are computed by `build.py --load`, not stored 
 
 ### Question difficulty (1 to 10)
 
-Each question gets a difficulty from 1 (easiest in the database) to 10 (hardest in the database). The scale is comparative: it ranks every question against every other question, past papers, tutorials, assignments and derived questions together, CSE and AIDS together. Stems are not ranked, and neither are questions marked unsolvable in `kg_answers` (their text lacks a figure or data) until their text is fixed.
+Each question gets a difficulty from 1 (easiest in the database) to 10 (hardest in the database). The scale is comparative: it ranks every question against every other question, past papers, tutorials, assignments and derived questions together, CSE and AIDS together. Stems are not ranked.
 
 - Only the final value is stored: `kg_questions.difficulty`, a whole number from 1 to 10. The loader computes it for all questions at once (`kg/load_pg.py` `difficulty_ranks`): the distinct raw scores, in order, are split into 10 contiguous groups as close to equal size as possible, so ties share a value, the easiest group gets 1, the hardest gets 10, and every level is used. (`cume_dist` left 1 and 2 empty and a stretched mid-rank left 2 and 5 empty, because 706 questions tie at the lowest score.)
 - Because the scale is comparative, adding questions changes everyone's value: the loader recomputes `difficulty` for every question whenever questions are added.
@@ -198,14 +198,7 @@ Today nothing is reviewed anyway: every tag and every `requires` link in the JSO
 
 ### Notes and chunks: open question for the tech lead
 
-Migration 003 (`chunks`) cuts document pages into pieces of about 1,500 characters for free-text search. Notes are cut differently (by topic, across pages), so a note does not map onto chunks.
-
-| Option | What | Cost |
-| --- | --- | --- |
-| A (default unless the tech lead objects) | `kg_notes` keeps its own text and full-text index, and its vector windows sit in their own table (`kg_note_windows`: `note_id`, window number, `embedding halfvec(384)`). Skill lookups read `kg_notes`. `chunks` stays for documents that are not in the graph (other departments, rules) | Two text stores, and a search over everything has to query both. `chunks` stays `vector(384)` (003 unchanged) |
-| B | Write each note into `chunks` with a `note_id` column | One store, but `chunks` keys on a single page and a note spans pages, so 003 has to change |
-
-Under A, T006's retrieval tests check skill → notes → document → pages through `kg_notes`, and the 003 chunk tests keep passing unchanged.
+Migration 003 (`chunks`) cut document pages into pieces for free-text search; the table is not in the current database. Notes are cut differently (by topic, across pages), so a note does not map onto chunks. There is no vector table and no full-text column for notes since `kg_note_windows` and `kg_notes.tsv` were removed (2026-11-13). Open: whether notes get text search or vectors at all, and if so where.
 
 ### Gaps against D004
 
