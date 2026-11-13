@@ -202,8 +202,7 @@ def enable_litellm(*, content: bool = False) -> bool:
 
     By default only metadata goes (model, tokens, cost, latency, errors): LiteLLM's callback builds its own
     client, so `mask` above does not reach prompt text, and prompts can hold exam OCR text. Pass content=True
-    only for runs on synthetic data. UNVERIFIED against a live server; pending the tech lead's decision on
-    the "LiteLLM logging callbacks stay off" rule (evals/langfuse/README.md)."""
+    only for runs on synthetic data. Allowed by D015; not yet run against a live server."""
     on, _ = status()
     if not on:
         return False

@@ -27,25 +27,26 @@ One trace per `python -m evals` run, tagged with the branch and the git commit (
 
 To compare runs, filter traces by name `evals` and plot the `pass` or `measured` scores over time.
 
-## Planned (each needs its owner's yes)
+## Planned (D015)
 
 | Surface | What it would trace | Owner |
 | --- | --- | --- |
-| Model calls through LiteLLM | Prompt, reply, model, tokens, cost, latency, prompt version, schema repairs | stream 6 (`app/llm/`), stream 3 (`kb/llm.py`) |
-| Retrieval gold set (50 queries) | One `retriever` observation per query; recall@5, keyword vs hybrid as dataset runs | stream 2 with stream 3/4 |
-| OCR gold pages | Word F1 per page; page hash only, never the image or text | stream 3 |
+| Model calls through LiteLLM | Model, tokens, cost, latency, prompt version, schema repairs (text only with `content=True`) | T016, stream 6 (`app/llm/`, `kb/src/kb/llm.py`) |
+| Backend: API requests, workers, admin edits, frontend events via the API | One trace per request, linked worker traces; trace id in the JSON logs | T017, stream 7 |
+| Retrieval gold set (50 queries) | One `retriever` observation per query; recall@5, keyword vs hybrid as dataset runs | T018, stream 2 |
+| OCR gold pages | Word F1 per page; page hash only, never the image or text | T018, stream 2 |
 | Simulated students | One session per student, so a whole semester can be replayed | stream 2 |
 | Planner, adaptation | `check(plan)` violations, same-input-same-plan, expected Change per event | stream 5 |
 | Voice (later) | Speech-to-text and text-to-speech spans with timing and word error rate | stream 6 |
 
 ## Using it from your own dev script
 
-`enable_litellm()` is **unverified and pending a decision.** The brain's rule says "LiteLLM logging callbacks stay off". That rule is about the product, but the tech lead confirms the dev-only exception before anyone uses this hook. It hasn't been run against a live server yet. By default it sends only metadata (model, tokens, cost, latency, errors), never the prompt or the reply: LiteLLM's callback builds its own client, so `tracing.mask` can't reach text inside a prompt, and prompts can carry exam OCR text. `enable_litellm(content=True)` is for runs on synthetic data only.
+`enable_litellm()` is allowed by D015 (agreed 2026-11-13). It hasn't been run against a live server yet. By default it sends only metadata (model, tokens, cost, latency, errors), never the prompt or the reply: LiteLLM's callback builds its own client, so `tracing.mask` can't reach text inside a prompt, and prompts can carry exam OCR text. `enable_litellm(content=True)` is for runs on synthetic data only.
 
 ```python
 from evals import tracing
 
-tracing.enable_litellm()            # optional, pending decision: LiteLLM call metadata goes to Langfuse
+tracing.enable_litellm()            # optional (D015): LiteLLM call metadata goes to Langfuse
 with tracing.run("retrieval-gold", tags=["kb"]) as root:
     with tracing.step("query-07", as_type="retriever", input={"query": q}) as s:
         hits = search(q)
