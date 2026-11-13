@@ -507,3 +507,13 @@
   .mv-week header b { font-size: 15px; }
   .mv-week header small { font-size: 13px; }
 }
+
+/* P5: Degree's "I moved Databases" notice sits below the semester columns, in the page, so it never covers their
+   footers; the columns take their own height so both fit above the tab bar. */
+[data-edition='mvp'] .plan .plan-diff { position: relative; left: auto; bottom: auto; width: auto; max-width: 860px; margin: 12px auto 0; }
+[data-edition='mvp'] .plan .plan-diff:not(.is-open) { display: none; }
+@starting-style { [data-edition='mvp'] .plan .plan-diff.is-open { opacity: 0; transform: translateY(var(--toast-distance)) scale(var(--toast-scale)); } }
+@media (min-width: 901px) {
+  [data-edition='mvp'] .plan .term { min-height: 0; }
+  [data-edition='mvp'] .plan .degree { margin-top: 20px; }
+}
