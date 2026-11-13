@@ -529,3 +529,6 @@
    continues below. */
 [data-edition='mvp'] .scene.plan { padding-bottom: 136px; }
 [data-edition='mvp'] .scene.plan::after { content: ''; position: fixed; inset: auto 0 0; z-index: 9; height: 132px; background: linear-gradient(180deg, transparent, rgb(var(--ground-rgb) / 0.82)); pointer-events: none; }
+
+/* P8: Skills' way back to Degree is a pill, the breadcrumb's text follows it. */
+.mv-crumbs .pill.small.mv-crumb-back { height: 36px; min-height: 36px; padding: 0 14px 0 10px; text-decoration: none; color: var(--text); }

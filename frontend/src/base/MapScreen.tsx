@@ -153,7 +153,10 @@ export default function MapScreen() {
           </h1>
           {mvp && zoom === 'skills' && (
             <nav className="mv-crumbs" aria-label="Where you are">
-              <button onClick={() => setView('journey')}>Degree</button>
+              {/* P8: the way back is a real pill, as on Today's subpages. */}
+              <button className="pill small mv-crumb-back" onClick={() => setView('journey')}>
+                <Icon name="chev" size={14} className="mv-back" /> Degree
+              </button>
               <span aria-hidden="true">›</span>
               <span>Data Structures</span>
               <span aria-hidden="true">›</span>
