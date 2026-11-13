@@ -28,3 +28,9 @@
   [data-edition='mvp'] .mv-plan-lead { font-size: 14.5px; }
   [data-edition='mvp'] .mv-plan-about .mv-explain { font-size: 14px; }
 }
+
+/* P3: the week's days run down to just above the tab bar, so there is no dead band under them. */
+@media (min-width: 901px) {
+  [data-edition='mvp'] .mv-plan .mv-dist[aria-label='This week'] { max-width: 1200px; }
+  [data-edition='mvp'] .mv-plan .mv-week li { min-height: max(180px, calc(100dvh - 560px)); }
+}
