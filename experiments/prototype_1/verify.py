@@ -5,7 +5,7 @@ It re-checks every rule from the catalogue and the profile alone. An empty list 
 
 from __future__ import annotations
 
-from experiments.prototype_1.graph import KnowledgeGraph
+from experiments.prototype_1.graph import KnowledgeGraph, fixed_load
 from experiments.prototype_1.schemas import SkillKTState, StudentProfile
 
 ACTIVE_SHARE = 0.60
@@ -43,8 +43,17 @@ def verify_plan(
             if c in profile.locked_out_nodes:
                 v.append(f"{c} was rejected by the student")
         cap = profile.next_sem_credit_headroom if s == profile.current_semester else rules.get("max_credits_per_sem", 8)
-        if credits > cap:
+        if cap is not None and credits > cap:
             v.append(f"semester {s}: {credits} credits over the cap of {cap}")
+    tot_cap, hrs_cap = rules.get("max_total_credits_per_sem"), rules.get("max_contact_hours_per_sem")
+    for s, cs in sorted(sems.items()):
+        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, set(cs))
+        known = [kg.courses[c] for c in cs if c in kg.courses]
+        load_cr, load_hr = fx_cr + sum(c.credits for c in known), fx_hr + sum(c.weekly_workload_hrs for c in known)
+        if tot_cap is not None and load_cr > tot_cap + 1e-9:
+            v.append(f"semester {s}: {load_cr} credits in total over the cap of {tot_cap}")
+        if hrs_cap is not None and load_hr > hrs_cap + 1e-9:
+            v.append(f"semester {s}: {load_hr} contact hours a week over the cap of {hrs_cap}")
     for c, s in placed.items():
         if c not in kg.courses:
             continue

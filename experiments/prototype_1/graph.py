@@ -22,10 +22,11 @@ MOCK_DIR = HERE / "data" / "mock_seed"
 class Course:
     code: str
     title: str
-    credits: int
+    credits: float  # half credits exist in real catalogues (4.5)
     semester_offered: str  # Odd | Even | Both
     course_type: str  # Core | Dept_Elective | Open_Elective | Minor
     min_cgpa: float = 0.0
+    semester: int | None = None  # the semester the programme puts a course in; None = not part of one (mock seed)
     weekly_workload_hrs: float = 6.0
     prereqs: list[str] = field(default_factory=list)
     teaches: dict[str, float] = field(default_factory=dict)  # micro -> coverage depth
@@ -54,6 +55,17 @@ class Goal:
     outside_catalogue: list[str] | None = None
 
 
+def fixed_load(kg: "KnowledgeGraph", completed, sem: int, planned) -> tuple[float, float]:
+    """(credits, contact hours) of the programme's own courses for a semester that the plan does not already count:
+    core courses the programme puts there, not yet completed, not among the planner's own picks."""
+    cs = [
+        c
+        for c in kg.courses.values()
+        if c.course_type == "Core" and c.semester == sem and c.code not in completed and c.code not in planned
+    ]
+    return sum(c.credits for c in cs), sum(c.weekly_workload_hrs for c in cs)
+
+
 class KnowledgeGraph:
     def __init__(self, seed: dict):
         self.seed = seed
@@ -78,6 +90,9 @@ class KnowledgeGraph:
             for p in self.micro[m].get("requires", []):
                 g.add_edge(p, m)  # prerequisite -> dependent
         self.G_kc = g
+        # one deterministic topological order; `prereqs` sorts by it instead of re-sorting the whole graph per call
+        acyclic = nx.is_directed_acyclic_graph(g)
+        self._topo_pos = {n: i for i, n in enumerate(nx.lexicographical_topological_sort(g))} if acyclic else {}
         # hop distance on the undirected prerequisite graph, for RA4KT coherence and TSPP
         self.kc_distance = {a: dict(d) for a, d in nx.all_pairs_shortest_path_length(g.to_undirected())}
 
@@ -86,7 +101,9 @@ class KnowledgeGraph:
     def prereqs(self, micro: str) -> list[str]:
         """Every ancestor of a micro-topic, foundations first (deterministic topological order)."""
         anc = nx.ancestors(self.G_kc, micro)
-        return [n for n in nx.lexicographical_topological_sort(self.G_kc) if n in anc]
+        if not self._topo_pos:  # a cycle: validate() reports it; keep the old behaviour of raising here
+            return [n for n in nx.lexicographical_topological_sort(self.G_kc) if n in anc]
+        return sorted(anc, key=self._topo_pos.__getitem__)
 
     def direct_prereqs(self, micro: str) -> list[str]:
         return sorted(self.G_kc.predecessors(micro))

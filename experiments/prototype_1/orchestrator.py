@@ -50,7 +50,12 @@ class Buddy:
     def _macro(self, student_id: str, requests=None) -> macro.MacroResult:
         p = self.store.profile(student_id)
         return macro.solve_macro(
-            p, self.kg.goals[p.goal_id], self.kg, self.store.states(student_id), requests=requests, rules=self.rules
+            p,
+            self.kg.goals[p.goal_id],
+            self.kg,
+            self.store.planning_states(student_id),
+            requests=requests,
+            rules=self.rules,
         )
 
     @staticmethod
@@ -62,7 +67,7 @@ class Buddy:
 
     def _compose(self, student_id: str, mres: macro.MacroResult, remediation: dict, decisions: dict) -> dict:
         p = self.store.profile(student_id)
-        states = self.store.states(student_id)
+        states = self.store.planning_states(student_id)
         goal = self.kg.goals[p.goal_id]
         decisions = divergence.settle(decisions, goal, states)
         gaps = divergence.gap_paths(decisions, goal, self.kg, states)
@@ -81,7 +86,7 @@ class Buddy:
 
     def _option_details(self, student_id: str, plan: dict, topics=None) -> dict:
         p = self.store.profile(student_id)
-        states = self.store.states(student_id)
+        states = self.store.planning_states(student_id)
         goal = self.kg.goals[p.goal_id]
         sems = {int(s): cs for s, cs in plan["semesters"].items()}
         return {
@@ -105,7 +110,7 @@ class Buddy:
         mus: list[str],
     ) -> dict:
         p = self.store.profile(student_id)
-        violations = verify_plan(plan, p, self.kg, self.store.states(student_id), self.rules)
+        violations = verify_plan(plan, p, self.kg, self.store.planning_states(student_id), self.rules)
         if violations:
             raise PlanInvalid(f"{trig}: {violations}")
         prev = self.store.latest_plan(student_id)
@@ -144,7 +149,7 @@ class Buddy:
         y_eff, _, _ = normalize_signal(event)
         p = self.store.profile(sid)
         found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id])
-        states = self.store.states(sid)
+        states = self.store.planning_states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
         for t in found:
             if t.code == triggers.T2:
@@ -182,7 +187,7 @@ class Buddy:
         p = self.store.profile(sid)
         decisions = {**old.get("decisions", {}), divergence.key(p.goal_id, topic): choice}
         if choice == divergence.A:
-            states = self.store.states(sid)
+            states = self.store.planning_states(sid)
             remediation = _prune_remediation(old.get("remediation", {}), states)
             plan = self._compose(sid, self._kept_macro(old), remediation, decisions)
             path = ", ".join(open_offers[topic]["A_close_gap"]["path"])
@@ -204,7 +209,7 @@ class Buddy:
 
     def _replan_macro(self, sid: str, trig: str, reason: str, requests=None, event_id=None, decisions=None) -> dict:
         old = self._current(sid)
-        states = self.store.states(sid)
+        states = self.store.planning_states(sid)
         mres = self._macro(sid, requests)
         decisions = old.get("decisions", {}) if decisions is None else decisions
         plan = self._compose(sid, mres, _prune_remediation(old.get("remediation", {}), states), decisions)
@@ -229,7 +234,7 @@ class Buddy:
         return self._replan_macro(sid, triggers.T6, f"goal changed from {old} to {goal_id}")
 
     def admin_edit_score(self, sid: str, event_id: int, new_score: float) -> dict:
-        before = self.store.states(sid)
+        before = self.store.planning_states(sid)
         after = self.store.admin_edit_and_replay(sid, event_id, new_score)
         changed = {
             k: _kt_change(before[k], after[k]) for k in sorted(after) if before[k].model_dump() != after[k].model_dump()
@@ -264,8 +269,10 @@ def _check_rule(key: str, value) -> None:
         raise KeyError(f"unknown rule {key!r}; have {sorted(DEFAULT_RULES)}")
     if key == "t3_unlock" and value not in T3_UNLOCK_MODES:
         raise ValueError(f"t3_unlock must be one of {T3_UNLOCK_MODES}")
-    if key == "max_credits_per_sem" and (not isinstance(value, int) or value < 0):
-        raise ValueError("max_credits_per_sem must be a whole number, 0 or more")
+    if key in ("max_total_credits_per_sem", "max_contact_hours_per_sem") and value is not None and not value > 0:
+        raise ValueError(f"{key} must be above 0, or None for no limit")
+    if key == "max_credits_per_sem" and value is not None and (not isinstance(value, int) or value < 0):
+        raise ValueError("max_credits_per_sem must be a whole number, 0 or more, or None for no cap")
 
 
 def _prune_remediation(rem: dict, states: dict[str, SkillKTState]) -> dict:

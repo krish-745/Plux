@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 from ortools.sat.python import cp_model
 
-from experiments.prototype_1.graph import Goal, KnowledgeGraph
+from experiments.prototype_1.graph import Goal, KnowledgeGraph, fixed_load
 from experiments.prototype_1.rules import DEFAULT_RULES
 from experiments.prototype_1.schemas import SkillKTState, StudentProfile
 
@@ -128,7 +128,20 @@ class _Model:
         cap = rules.get("max_credits_per_sem", DEFAULT_RULES["max_credits_per_sem"])
         for s in sems:
             limit = profile.next_sem_credit_headroom if s == profile.current_semester else cap
-            m.Add(sum(kg.courses[c].credits * x[c, s] for c in cands) <= limit).OnlyEnforceIf(group(f"CREDIT_CAP_S{s}"))
+            if limit is None:  # no institute cap set (real-data path until the ordinances are added)
+                continue
+            tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands)  # exact for half credits
+            m.Add(tenths <= round(limit * 10)).OnlyEnforceIf(group(f"CREDIT_CAP_S{s}"))
+        tot_cap = rules.get("max_total_credits_per_sem", DEFAULT_RULES["max_total_credits_per_sem"])
+        hrs_cap = rules.get("max_contact_hours_per_sem", DEFAULT_RULES["max_contact_hours_per_sem"])
+        for s in sems:
+            fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, cands)
+            if tot_cap is not None:  # ordinance 8.4(b), fixed load counted
+                tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands)
+                m.Add(tenths + round(fx_cr * 10) <= round(tot_cap * 10)).OnlyEnforceIf(group(f"TOTAL_CREDIT_CAP_S{s}"))
+            if hrs_cap is not None:
+                tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in cands)
+                m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
         electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective"]
         m.Add(sum(x[c, s] for c in electives for s in sems) <= profile.remaining_open_electives).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
