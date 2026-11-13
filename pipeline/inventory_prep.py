@@ -4,7 +4,7 @@
 # ///
 """Batches for the content check of every raw file (see INVENTORY_CHECK.md).
 
-Usage: uv run pipeline/inventory_prep.py   (after pipeline/inventory.py)
+Usage: uv run pipeline/inventory_prep.py [--doubtful]   (after pipeline/inventory.py; --doubtful skips files whose text confirms their folder)
 Writes work/inventory/catalogue.txt, work/inventory/img/<sha12>.png (first page of scans) and
 work/inventory/batches/bNN.json: [{"id", "path", "ext", "pages", "text"} | {..., "image"}].
 One entry per unique sha256; duplicates take the first path.
@@ -43,6 +43,8 @@ def snippet(row):
             return "\n".join((pg.extract_text() or "") for pg in r.pages[:3])
         if ext == ".pptx":
             return zip_text(p, r"ppt/slides/slide\d+\.xml")
+        if ext in (".md", ".docx"):  # OCR text already in the raw folder; Word files
+            return p.read_text(encoding="utf-8", errors="ignore") if ext == ".md" else zip_text(p, r"word/document\.xml")
         ocr = WORK / "02_ocr" / row["sha256"] / "result.md"
         return ocr.read_text(encoding="utf-8", errors="ignore") if ocr.exists() else ""
     if ext == ".pptx":
@@ -98,6 +100,9 @@ def main():
     (W / "batches").mkdir(parents=True, exist_ok=True)
     (W / "catalogue.txt").write_text(catalogue(), encoding="utf-8")
     rows = list(csv.DictReader((WORK / "inventory.csv").open(encoding="utf-8")))
+    if "--doubtful" in sys.argv:  # T015 option 2: only files whose own text does not confirm their folder
+        from inventory import agrees
+        rows = [r for r in rows if not agrees(r)]
     items, seen = [], set()
     for r in rows:
         if r["sha256"] in seen:
@@ -108,7 +113,7 @@ def main():
             t = snippet(r)
         except Exception:  # damaged files still get an image or a path-only entry
             t = ""
-        t = re.sub(r"[ \t]+", " ", t or "").strip()
+        t = re.sub(r"[ \t]+", " ", t or "").strip().encode("utf-8", "replace").decode("utf-8")  # some PDFs give lone surrogates
         if len(t) > 80:
             it["text"] = t[:TEXT_CHARS]
         else:

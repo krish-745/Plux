@@ -47,6 +47,7 @@ def pages(path):
 INVENTORY = WORK / "inventory_final.csv"
 # Semester 1-2 pairs: the inventory writes the code printed on the page; the graph has a tree for one of each pair.
 PAIRED = {"CH1101": "CH1201", "PH1201": "PH1101", "EE1201": "EE1101", "CE1201": "CE1101", "ME1102": "ME1202",
+          "ME1101": "ME1201",
           "old:CS102": "CS1201"}  # old code: its one new file is slides on trees (Data Structure)
 ASSESS_KINDS = {"pyq", "solution", "tutorial", "assignment", "lab"}
 # Per graph: department code prefix, inventory branches that belong to it, kinds left out (T015, D014: ME has no labs).
@@ -66,11 +67,16 @@ def old_code_map():
             if r.get("confirmed_by", "").strip() and r.get("mapped_to", "").strip()}
 
 
+def in_scope(r, dept):
+    """A catalogue row the graph needs: this department's B.Tech course, an original of a kept type
+    or an OCR text file of a kept kind (ocr_kind)."""
+    kind = r.get("ocr_kind", "") if r["type"] == "ocr" else r["type"]
+    return r["dept"] == dept and r["course_code"][2:3] in ("1", "2", "3", "4") and kind in SCOPE_TYPES
+
+
 def unjoined(catalog_rows, by12, dept):
-    """In-scope B.Tech catalogue rows of this department that no inventory row joins to."""
-    return [r["path"] for r in catalog_rows
-            if r["dept"] == dept and r["type"] in SCOPE_TYPES and r["course_code"][2:3] in ("1", "2", "3", "4")
-            and r["sha256_12"] not in by12]
+    """In-scope catalogue rows of this department that no inventory row joins to."""
+    return [r["path"] for r in catalog_rows if in_scope(r, dept) and r["sha256_12"] not in by12]
 
 
 def plan():

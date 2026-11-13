@@ -94,6 +94,20 @@ def badly_named(path, code):
     return not stated or bool(NOISE.search(Path(path).name))
 
 
+CAT_KIND = {"pyq": "pyq", "solutions": "solution", "tutorials": "tutorial", "assignments": "assignment",
+            "slides": "slides", "notes": "notes", "books": "book", "labs": "lab"}
+
+
+def from_catalogue(c):
+    """A file whose own text confirms its folder (inventory.agrees): course, kind, exam and year from the cleaned
+    catalogue, as if a model had checked it. Old 3-digit codes keep the old: prefix, like the model's answers."""
+    code = c["course_code"]
+    return {"course": ("old:" + code) if len(code) == 5 else code,
+            "kind": CAT_KIND.get(c["ocr_kind"] if c["type"] == "ocr" else c["type"], "other"),
+            "exam": c.get("exam", ""), "year": c.get("year", ""), "level": "btech", "topic": "",
+            "confidence": "high", "evidence": "text names the folder's course; course and kind from catalog.csv"}
+
+
 def keep(row):
     """Carry the catalogue's hash through (plan() joins on it); inventories made before it existed have none.
     It is empty for files not in catalog.csv (the catalogue itself, _reports/), which plan() never looks up."""
@@ -106,9 +120,12 @@ def build():
         print("PROBLEMS:\n  " + "\n  ".join(problems))
     cat = inv.catalogue()
     rows = list(csv.DictReader((WORK / "inventory.csv").open(encoding="utf-8")))
+    cat_rows = {c["sha256_12"]: c for c in csv.DictReader((RAW / "catalog.csv").open(encoding="utf-8"))}
     out = []
     for row in rows:
         r = got.get(row["sha256"][:12])
+        if not r and row.get("catalog_sha12") in cat_rows and inv.agrees(row):
+            r = from_catalogue(cat_rows[row["catalog_sha12"]])
         if not r:
             out.append({"path": row["path"], "sha256": row["sha256"], **keep(row), "status": "unchecked"})
             continue
