@@ -5,6 +5,7 @@
 import { NAMES, PROOF_WORD, journey, type PersonaId, type Proof } from '@/base/journey'
 import ChalkArt from './ChalkArt'
 import CardFront from './CardFront'
+import CardBack from './CardBack'
 
 const STATES: Proof[] = ['new', 'claimed', 'practising', 'proven', 'fading']
 
@@ -44,6 +45,24 @@ export default function CardsReview() {
           <CardFront skill={locked} proof="new" force="hover" />
           <figcaption>Locked</figcaption>
         </figure>
+      </div>
+
+      <h2>Opened: the card's back, at the open card's size</h2>
+      <div className="mv-rv-row">
+        {[
+          { s: skills('sde').find((x) => x.id === 'recursion')!, p: 'fading' as Proof },
+          { s: tree, p: 'practising' as Proof },
+          { s: skills('sde').find((x) => x.id === 'arrays')!, p: 'proven' as Proof },
+          { s: skills('sde').find((x) => x.id === 'graphs')!, p: 'new' as Proof },
+          { s: locked, p: 'new' as Proof }
+        ].map(({ s, p }) => (
+          <figure key={s.id}>
+            <div className="mv-rv-open">
+              <CardBack skill={s} proof={p} />
+            </div>
+            <figcaption>{s.price ? 'Locked' : PROOF_WORD[p]}</figcaption>
+          </figure>
+        ))}
       </div>
 
       {(['sde', 'pm'] as PersonaId[]).map((id) => (

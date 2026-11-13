@@ -32,3 +32,25 @@ export function cardAction(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof:
       return { verb: 'Start', cost: `${START_MIN[skill.weight]} min`, due: false, needs: false }
   }
 }
+
+/** The open card's one button: the chip's verb with its object, so it reads as an action (R3). */
+export function actionLabel(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof: Proof) {
+  if (skill.price && proof === 'new') return 'Unlock it'
+  return { fading: 'Review it', practising: 'Practise it', proven: 'Keep it fresh', claimed: 'Prove it', new: 'Start it' }[proof]
+}
+
+/** What a student must show for the card to count as proven (CARD rules: strong evidence, then once more later). */
+export const BAR = 'Right on your own, no hints, then once more a week later'
+
+/** When the card next asks for a check, in plain words. */
+export function nextCheck(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof: Proof) {
+  const { cost } = cardAction(skill, proof)
+  if (skill.price && proof === 'new') return 'Unlock it to see its first check'
+  return {
+    fading: `Today: a ${cost} review`,
+    practising: `Next: step ${cost}`,
+    proven: `In about a week: a ${cost} recall`,
+    claimed: `Any time: a ${cost} check`,
+    new: `When you start: a ${cost} first look`
+  }[proof]
+}

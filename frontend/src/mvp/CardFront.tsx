@@ -10,22 +10,27 @@ import Icon from '@/base/Icon'
 import ChalkArt from './ChalkArt'
 import { cardAction } from './cardAction'
 
-export default function CardFront({ skill, proof = skill.proof, onOpen, force, className }: {
+export default function CardFront({ skill, proof = skill.proof, onOpen, force, className, as = 'button', note }: {
   skill: Skill
   proof?: Proof
   onOpen?: () => void
   /** The review page pins a state so it can be seen side by side. */
   force?: 'hover' | 'focus' | 'press'
   className?: string
+  /** 'div' inside something that is already the button (the Plan grid's slot, the Home pile) */
+  as?: 'button' | 'div'
+  /** a word in place of the state's, e.g. onboarding's "Tap to claim" */
+  note?: string
 }) {
+  const Tag = as
   const act = cardAction(skill, proof)
   const locked = !!skill.price && proof === 'new'
   return (
-    <button
-      type="button"
+    <Tag
+      type={as === 'button' ? 'button' : undefined}
       className={cx('mv-cf', proof, skill.weight, className, { locked, [`is-${force}`]: force })}
       data-needs={act.needs || undefined}
-      aria-label={`${skill.t}, ${locked ? 'locked' : PROOF_WORD[proof]}. ${act.verb}, ${act.cost}`}
+      aria-label={as === 'div' ? undefined : `${skill.t}, ${locked ? 'locked' : PROOF_WORD[proof]}. ${act.verb}, ${act.cost}`}
       onClick={onOpen}
     >
       <span className={cx('mv-cf-chip', { due: act.due })} aria-hidden="true">
@@ -37,9 +42,9 @@ export default function CardFront({ skill, proof = skill.proof, onOpen, force, c
         <b>{skill.t}</b>
         <small>
           <ProofGlyph proof={proof} />
-          {locked ? 'Locked' : PROOF_WORD[proof]}
+          {note ?? (locked ? 'Locked' : PROOF_WORD[proof])}
         </small>
       </span>
-    </button>
+    </Tag>
   )
 }

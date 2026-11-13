@@ -34,6 +34,7 @@ import ForkScreen from '@/mvp/ForkScreen'
 import { Mvp } from '@/mvp/edition'
 import { edition } from './journey'
 import LessonsScreen from '@/scenes/LessonsScreen'
+import { OpenCardStatic } from '@/mvp/openCard'
 import CardsReview from '@/mvp/CardsReview'
 import { startPersist } from '@/mvp/persist'
 import '@/scenes/scenes.css'
@@ -92,6 +93,7 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       <Transition name="page" mode="out-in">
         <Current key={screen} />
       </Transition>
+      {mvp && <OpenCardStatic />}
       {dev && (
         <nav className="proto" aria-label="Prototype screens">
           {mvp && <span className="mv-badge-nav">MVP</span>}
