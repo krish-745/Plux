@@ -517,3 +517,8 @@
   [data-edition='mvp'] .plan .term { min-height: 0; }
   [data-edition='mvp'] .plan .degree { margin-top: 20px; }
 }
+
+/* P6: Plan scrolls clear of the tab bar (its 88px plus 24), and a soft fade behind the bar shows that a row cut there
+   continues below. */
+[data-edition='mvp'] .scene.plan { padding-bottom: 136px; }
+[data-edition='mvp'] .scene.plan::after { content: ''; position: fixed; inset: auto 0 0; z-index: 9; height: 132px; background: linear-gradient(180deg, transparent, rgb(var(--ground-rgb) / 0.82)); pointer-events: none; }
