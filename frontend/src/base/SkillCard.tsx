@@ -8,7 +8,7 @@ import { evidence, evidenceFor } from '@/mvp/evidence'
 import { useTrack } from './store'
 
 /** /mvp: one small glyph per proof state, drawn like the icon set (24 grid, 1.75 stroke, round caps), always next to its word. */
-function ProofGlyph({ proof }: { proof: Proof }) {
+export function ProofGlyph({ proof }: { proof: Proof }) {
   const ring = <circle cx="12" cy="12" r="8.25" />
   return (
     <svg className="sc-glyph" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
