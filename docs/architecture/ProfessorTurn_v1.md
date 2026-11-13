@@ -9,6 +9,7 @@
 - **Today's design:** D009 §3 and [part 3 §8](deep/3-learning-planning-adaptation.md#8-professor-turn-and-the-board-lesson).
 - **Product rules:** `docs/product/surfaces.md` §7.3–7.5 and `docs/product/systems.md` (tiers, onboarding).
 - **Research:** a deep-research report on LLM tutors. Its figures are left out unless we've checked them (see §12).
+- **The prototype:** how it maps onto these seven steps is in [part 2, wiring the prototype](ProfessorTurn_v1_wiring.md). §13 has the summary.
 
 Every rule ID below (BRD-, PROF-, ONB-, TIER-, EXP-, FORK-) points to the doc that holds it. This file doesn't restate those docs.
 
@@ -208,7 +209,7 @@ If the rules aren't sure, we ask the same model a short yes/no question through 
 - **Grading open answers (Say it back, BRD-08).** The model scores **one checklist point at a time** with a short reason, then gives the total. This runs twice. If the reasons don't match the score, or the two gradings disagree, nothing is recorded and the student is asked to rephrase. Careful reasoning like this runs **only** for grading.
 - **Structured output.** Model output that must follow a schema is validated, then repaired once or replaced. It's never re-asked until it happens to pass.
 
-**How to tell the two blocks apart:** the prototype already marks answer-revealing parts with `Part.secret`. The final flag belongs to the **T008 scene schema** (tech lead, stream 7, product lead), and the leak check only reads it. Today that code runs in the browser, which the server can't trust (open question 10).
+**How to tell the two blocks apart:** the prototype already marks answer-revealing parts with `Part.secret`. The final flag belongs to the **T008 scene schema** (tech lead, stream 7, product lead), and the leak check only reads it. Today that code runs in the browser, which the server can't trust (open question 10). The browser holds more than secret parts: the scene `data`, `Ask.claimed`, the say-back checklist and the test-out keys ([part 2 §3](ProfessorTurn_v1_wiring.md#3-question-10-where-answers-are-checked-is-wider-than-partsecret)).
 
 ### Step 6: Reply. Show it fast and never get stuck.
 
@@ -349,7 +350,7 @@ This follows the autonomy tiers (systems.md, TIER-0..3). Every tier 1–3 change
                                        | scenes, cards, change cards (stream)
                                        v
  +-----------------+      +-----------------------------+      +------------------+
- | Knowledge (4C)  |<---->|   4B PROFESSOR TURN (6)     |<---->| Engine (4A, s5)  |
+ | Knowledge (4A)  |<---->|   4B PROFESSOR TURN (6)     |<---->| Engine (4C, s5)  |
  | KG: skills,     | fetch| guard>route>context>handler |calls | check, next_step |
  | misconceptions; |      | >validate>reply>emit        |      | update_mastery,  |
  | hybrid search   |      +---+---------------+---------+      | struggle, adapt  |
@@ -527,7 +528,9 @@ Nothing here is agreed. Each one is a default the owner in the table can overrul
 | 7 | **Local** classifier, not a model call | `safety-privacy.md` says "a local classifier scores it". A model call would also send text before PII redaction. Stream 2 owns its eval (injection set, false positives) |
 | 8 | "Why?" trace view for admin and the demo only | PROF-02 already makes the Professor explain "why" in words to students (PS 2.5) |
 | 9 | Measure 30 turns (p50, p95), then set the bar | The 1.5 s source isn't checked. Stream 2 adds the latency eval. The rubric scores latency (Engineering, 10%) |
-| 10 | Escalated. Grade on the server; the browser only draws, and gets no `secret` part during an attempt | A leak check can't trust the browser. Port cost: 8 components. Needs the tech lead and the product lead |
+| 10 | Escalated. Grade on the server; the browser only draws, and gets no `secret` part during an attempt | A leak check can't trust the browser. Port cost: 8 components. Needs the tech lead and the product lead. Decide first between two goals: only the server writes evidence (A), or no answer reaches the browser (B), which also means server-side layout ([part 2 §3](ProfessorTurn_v1_wiring.md#3-question-10-where-answers-are-checked-is-wider-than-partsecret)) |
+
+**Six more questions came from wiring the prototype** (part 2 §8): next-step order, hints in On your own, who picks the rung, Funda proposing tier 3 changes, the retired D016/D018 citations, and port or Node service.
 
 ---
 
@@ -551,3 +554,13 @@ Nothing here is agreed. Each one is a default the owner in the table can overrul
 - **The guiding flow's fit with onboarding:** Q6 above is still open.
 
 Both get settled by measuring and by the product lead, not by more writing.
+
+---
+
+## 13. Wiring the prototype (summary of part 2)
+
+The full notes are in [ProfessorTurn_v1_wiring.md](ProfessorTurn_v1_wiring.md).
+- **The seams exist.** `loadScene`, `answerScene`, the dock's `reply()`, `rank()`, `record()` and `persist.ts` are the swap points. The backend returns what they return today.
+- **The dock's sample Professor is Phase 1.** `frontend/src/mvp/professor.ts` is already a rules-and-templates pipeline. Port it as the "model down" layer, and seed the route set from its tests.
+- **Names first.** The frontend and the engine use different card ids, journey ids, proof states and evidence shapes. They need one list, made from Appendix A, before any wiring.
+- **First card:** `recursion` is the only id that lines up everywhere, which fits D009 §7 slice 1 ("one card, proven", 17 Nov).
