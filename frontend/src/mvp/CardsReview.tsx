@@ -6,6 +6,7 @@ import { NAMES, PROOF_WORD, journey, type PersonaId, type Proof } from '@/base/j
 import ChalkArt from './ChalkArt'
 import CardFront from './CardFront'
 import CardBack from './CardBack'
+import ProvenReveal from './ProvenReveal'
 
 const STATES: Proof[] = ['new', 'claimed', 'practising', 'proven', 'fading']
 
@@ -63,6 +64,11 @@ export default function CardsReview() {
             <figcaption>{s.price ? 'Locked' : PROOF_WORD[p]}</figcaption>
           </figure>
         ))}
+      </div>
+
+      <h2>The Proven reveal on the Board's end card</h2>
+      <div className="mv-rv-end endcard">
+        <ProvenReveal card="bst" title="Inserting into a search tree" line="Right on the first try, with no hints." />
       </div>
 
       {(['sde', 'pm'] as PersonaId[]).map((id) => (

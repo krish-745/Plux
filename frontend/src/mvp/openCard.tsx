@@ -37,8 +37,11 @@ export function OpenCardStatic() {
     if (!s) return
     box.current?.focus()
     const key = (e: KeyboardEvent) => e.key === 'Escape' && closeSkillCard()
+    /* leaving the screen puts the card back */
+    const away = () => ((open.skill = null), (from = null))
     addEventListener('keydown', key)
-    return () => removeEventListener('keydown', key)
+    addEventListener('hashchange', away)
+    return () => (removeEventListener('keydown', key), removeEventListener('hashchange', away))
   }, [s])
   if (!s) return null
   return (

@@ -220,8 +220,9 @@
 @media (hover: hover) { .mv-sess:hover { background: rgb(var(--paper-rgb) / 0.13); } }
 .mv-sess b { font-size: 13.5px; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
 .mv-sess small { font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
-.mv-sess.sprint { box-shadow: inset 3px 0 0 var(--accent); }
-.mv-sess.review { box-shadow: inset 3px 0 0 var(--c-mar); }
+/* R6: a session's kind is a small mark before its name (a dot for a sprint, a ring for a review), not a side stripe. */
+.mv-sess:is(.sprint, .review) b::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; vertical-align: 1px; background: var(--accent); }
+.mv-sess.review b::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c-mar); }
 .mv-rest { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--faint); }
 .mv-sprint { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 14px; padding: 14px 16px; border-radius: 20px; background: var(--paper); color: var(--ground); box-shadow: var(--drop); }
 .mv-sprint b { display: block; font-size: 16px; }
@@ -433,6 +434,7 @@
 .mv-pile { position: relative; flex: none; width: 58px; height: 74px; margin-left: 6px; }
 .mv-pile i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 9px; background: var(--paper); box-shadow: 0 1px 0 rgb(0 0 0 / 0.25), var(--drop); transform-origin: 50% 100%; }
 .mv-pile i.tan { background: #d6c2a6; } .mv-pile i.blue { background: var(--c-blue); } .mv-pile i.pis { background: var(--c-pis); } .mv-pile i.lav { background: var(--c-lav); }
+.mv-pile .ca { color: rgb(0 0 0 / 0.78); --sc-hi: var(--paper); }
 .mv-peek-empty { padding: 14px 16px; border-radius: 20px; background: var(--row); font-size: 14px; line-height: 19px; color: var(--soft); }
 /* Phone: one row that snaps tile by tile, the first in full and the next peeking in. */
 @media (max-width: 720px) {
@@ -507,7 +509,8 @@
 .mv-week li.now header small, .mv-week li.now .mv-sess small { color: rgb(0 0 0 / 0.62); }
 .mv-week li.now .mv-sess { background: rgb(0 0 0 / 0.08); color: var(--accent-ink); }
 @media (hover: hover) { .mv-week li.now .mv-sess:hover { background: rgb(0 0 0 / 0.14); } }
-.mv-week li.now .mv-sess.review { box-shadow: inset 3px 0 0 var(--accent-ink); }
+.mv-week li.now .mv-sess.review b::before { box-shadow: inset 0 0 0 1.5px var(--accent-ink); }
+.mv-week li.now .mv-sess.sprint b::before { background: var(--accent-ink); }
 @media (min-width: 901px) {
   .plan .mv-dist:has(.mv-week) { max-width: 1200px; }
   .mv-week li { min-height: max(220px, calc(100dvh - 470px)); padding: 10px 8px; }
@@ -671,6 +674,22 @@
   .mv-coll-row > li { flex: none; scroll-snap-align: start; }
 }
 
+/* ── The Proven reveal (K9): the card draws in (about 600ms), then the word and the evidence arrive ── */
+.mv-reveal { display: flex; gap: 20px; align-items: center; padding: 16px; border-radius: 20px; background: var(--row); }
+.mv-reveal-card { flex: none; --cf-w: 132px; animation: mv-reveal-card 320ms var(--ease-settle) both; }
+.mv-reveal-card .mv-cf-weight { animation: mv-reveal-in 200ms ease-out 560ms both; }
+.mv-reveal-card .mv-cf-foot { animation: mv-reveal-in 200ms ease-out 620ms both; }
+.mv-reveal-copy { display: grid; gap: 4px; align-content: center; justify-items: start; min-width: 0; }
+.mv-reveal-copy > * { animation: mv-reveal-in 240ms var(--ease-settle) both; animation-delay: calc(640ms + var(--d, 0ms)); }
+.mv-reveal-copy small { color: var(--c-pis); font-size: 15px; font-weight: 700; }
+.mv-reveal-copy h2 { --d: 40ms; }
+.mv-reveal-copy p { --d: 80ms; margin: 0; color: var(--soft); font-size: 15px; line-height: 21px; text-wrap: pretty; }
+.mv-reveal-again { --d: 120ms; margin-top: 8px; }
+@keyframes mv-reveal-card { from { opacity: 0; transform: scale(0.94); } }
+@keyframes mv-reveal-in { from { opacity: 0; transform: translateY(4px); } }
+@media (max-width: 600px) { .mv-reveal { gap: 14px; padding: 12px; } .mv-reveal-card { --cf-w: 108px; } }
+@media (prefers-reduced-motion: reduce) { .mv-reveal-card, .mv-reveal-card *, .mv-reveal-copy > * { animation-duration: 1ms !important; animation-delay: 0ms !important; } }
+
 /* ── #dev/cards: the art review page (dev only) ── */
 .mv-review { min-height: 100dvh; padding: 40px 48px 80px; background: var(--ground); color: var(--text); font-family: var(--ui); }
 .mv-review h1 { font-size: 28px; margin: 0 0 6px; }
@@ -681,6 +700,7 @@
 .mv-rv-row figcaption, .mv-rv-grid th { font-size: 12px; font-weight: 700; color: var(--soft); text-align: center; }
 .mv-rv-big { --cf-w: 220px; }
 /* the holo thread's open card: 320 wide, 3:4 */
+.mv-rv-end { max-width: 460px; }
 .mv-rv-open { position: relative; width: 320px; aspect-ratio: 3 / 4; border-radius: 22px; container-type: inline-size; }
 .mv-rv-grid { border-collapse: separate; border-spacing: 8px; margin-left: -8px; }
 .mv-rv-grid th[scope='row'] { text-align: left; padding-right: 12px; color: var(--text); font-size: 13px; white-space: nowrap; }

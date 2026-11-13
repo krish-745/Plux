@@ -10,7 +10,7 @@ import Icon from '@/base/Icon'
 import ChalkArt from './ChalkArt'
 import { cardAction } from './cardAction'
 
-export default function CardFront({ skill, proof = skill.proof, onOpen, force, className, as = 'button', note }: {
+export default function CardFront({ skill, proof = skill.proof, onOpen, force, className, as = 'button', note, draw }: {
   skill: Skill
   proof?: Proof
   onOpen?: () => void
@@ -21,6 +21,8 @@ export default function CardFront({ skill, proof = skill.proof, onOpen, force, c
   as?: 'button' | 'div'
   /** a word in place of the state's, e.g. onboarding's "Tap to claim" */
   note?: string
+  /** draw the art in, stroke by stroke (the Proven reveal) */
+  draw?: boolean
 }) {
   const Tag = as
   const act = cardAction(skill, proof)
@@ -37,7 +39,7 @@ export default function CardFront({ skill, proof = skill.proof, onOpen, force, c
         {act.verb} ·&nbsp;{act.cost.startsWith('⚡') ? <><Icon name="bolt" bold size={11} />{act.cost.slice(1)}</> : act.cost}
       </span>
       <span className="mv-cf-weight">{WEIGHT_WORD[skill.weight]}</span>
-      <ChalkArt id={skill.id} art={skill.art} proof={proof} locked={locked} className="mv-cf-art" />
+      <ChalkArt id={skill.id} art={skill.art} proof={proof} locked={locked} className="mv-cf-art" draw={draw} />
       <span className="mv-cf-foot">
         <b>{skill.t}</b>
         <small>

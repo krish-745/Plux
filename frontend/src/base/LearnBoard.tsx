@@ -18,6 +18,7 @@ import { award as prove, journey } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
+import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
 import { candidates, exploring, rank } from '@/mvp/next'
@@ -1575,6 +1576,9 @@ export default function LearnBoard({ card }: { card?: string }) {
             {phase === 'done' && !S.scene && (
               <div className="end-wrap">
                 <div className="endcard pop-in">
+                  {mvp && S.nailed ? (
+                    <ProvenReveal card="bst" title="Inserting into a search tree" line="Right on the first try, with no hints." />
+                  ) : (
                   <div className="end-top">
                     <span className="tile pis">
                       <Dim name="shield" size={60} />
@@ -1584,7 +1588,12 @@ export default function LearnBoard({ card }: { card?: string }) {
                       <h2>Inserting into a search tree</h2>
                     </div>
                   </div>
-                  {S.nailed ? (
+                  )}
+                  {mvp && S.nailed ? (
+                    <p>
+                      <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
+                    </p>
+                  ) : S.nailed ? (
                     <p>
                       Right on the first try, with no hints. <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
                     </p>
@@ -2013,10 +2022,16 @@ function ScenePage({ b }: { b: Board }) {
 function SceneEnd({ b }: { b: Board }) {
   const S = b.S
   const r = S.sResult
+  const mvp = useMvp()
   if (!r) return null
+  /* /mvp (K9): a proven card draws itself in as the end card's top, and the way out is the one main action. */
+  const reveal = mvp && r.proof === 'proven'
   return (
     <div className="end-wrap">
       <div className="endcard pop-in">
+        {reveal ? (
+          <ProvenReveal card={b.sc().card} title={b.sc().title} line="Two strong passes, one of them an unseen one done alone." />
+        ) : (
         <div className="end-top">
           <span className="tile pis">
             <Dim name="shield" size={60} />
@@ -2026,6 +2041,12 @@ function SceneEnd({ b }: { b: Board }) {
             <h2>{b.sc().title}</h2>
           </div>
         </div>
+        )}
+        {reveal ? (
+          <p>
+            <b>The card is yours</b>, and it comes back for review before it fades.
+          </p>
+        ) : (
         <p>
           {r.proof === 'proven' ? (
             <>
@@ -2039,6 +2060,7 @@ function SceneEnd({ b }: { b: Board }) {
             <>Nothing lost. Next time starts where you slipped.</>
           )}
         </p>
+        )}
         <div className="tally">
           <span>
             <Dim name="bolt" size={22} /> +{r.paid} points
@@ -2055,6 +2077,16 @@ function SceneEnd({ b }: { b: Board }) {
             </li>
           ))}
         </ul>
+        {reveal ? (
+          <div className="row">
+            <a className="pill dark" href="#today">
+              Back to today
+            </a>
+            <a className="pill outline" href="#board">
+              Another lesson
+            </a>
+          </div>
+        ) : (
         <div className="row">
           <a className="pill dark" href="#board">
             Another lesson
@@ -2063,6 +2095,7 @@ function SceneEnd({ b }: { b: Board }) {
             Back to today
           </a>
         </div>
+        )}
       </div>
     </div>
   )
