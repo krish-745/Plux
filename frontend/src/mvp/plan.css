@@ -95,3 +95,22 @@
   [data-edition='mvp'] .mv-degree-note small { display: none; }
   [data-edition='mvp'] .mv-degree-note .pill.small { height: 40px; flex: none; }
 }
+
+/* PP4: the skills list stands in for the map on a phone; the map stays on wider screens. */
+[data-edition='mvp'] .mv-skill-list { display: none; }
+@media (max-width: 900px) {
+  [data-edition='mvp'] .mv-plan .graph { padding: 8px 12px 12px; }
+  [data-edition='mvp'] .mv-plan .graph-map, [data-edition='mvp'] .mv-plan .graph .legend { display: none; }
+  [data-edition='mvp'] .mv-skill-list { display: grid; }
+  [data-edition='mvp'] .mv-skill-list li + li { border-top: 1px solid var(--line); }
+  [data-edition='mvp'] .mv-skill-row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 6px; text-align: left; border-radius: 12px; transition: background-color 120ms ease; }
+  [data-edition='mvp'] .mv-skill-row b { font-size: 16px; font-weight: 600; }
+  [data-edition='mvp'] .mv-skill-row small { font-size: 13px; color: var(--soft); }
+  [data-edition='mvp'] .mv-skill-row.sel { background: var(--row-up); }
+  [data-edition='mvp'] .mv-skill-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [data-edition='mvp'] .mv-skill-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--row-up); box-shadow: inset 0 0 0 1px var(--line); }
+  [data-edition='mvp'] .mv-skill-dot.proven { background: var(--c-pis); }
+  [data-edition='mvp'] .mv-skill-dot.going { background: var(--accent); }
+  [data-edition='mvp'] .mv-skill-dot.shaky { background: var(--c-mar); }
+  [data-edition='mvp'] .mv-plan .graph-foot { flex-direction: column; align-items: stretch; min-height: 0; margin-top: 8px; }
+}

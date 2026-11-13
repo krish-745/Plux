@@ -270,6 +270,20 @@ export default function MapScreen() {
                 </button>
               ))}
             </div>
+            {mvp && (
+              /* Review PP4: a phone is too narrow for the map, so the same skills read as a list, in learning order. */
+              <ul className="mv-skill-list" aria-label="Data Structures skills">
+                {SKILLS.map((s) => (
+                  <li key={s.id}>
+                    <button className={cx('mv-skill-row', { sel: sel?.id === s.id })} aria-pressed={sel?.id === s.id} onClick={(e) => choose(s, e)}>
+                      <i className={cx('mv-skill-dot', s.state)} aria-hidden="true" />
+                      <b>{s.label}</b>
+                      <small>{WORD[s.state]}</small>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
             <footer className="graph-foot">
               <div className="legend">
                 {Object.entries(WORD).map(([k, w]) => (
