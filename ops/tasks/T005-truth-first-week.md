@@ -65,3 +65,10 @@ Also pointed the `cards.yaml` header and the README to the open questions in `op
 **Still open from before:** add CS1201 Data Structure to Riya's "Has done" row in 6.1.
 
 **Not covered by an eval yet:** Kabir's return checks on outside steps (OUT-03, OUT-04). That's evidence logic, not a 8.5 event, so `events.yaml` doesn't hold it. Stream 2 will add a case once stream 5's evidence code exists.
+
+## Correction from tech-pm (2026-11-13), replaces parts of the 6.4 reply above
+
+- **Coverage:** 10 of the 16 rows are pinned by a check. Two are weak: ADP-07 and ADP-10, because the files hold no recommended elective and no exam date. Four are behaviour, not student facts: the Seeing card on the Board, Kabir's return check, Meher's irregular week and her change of mind. "Every row" was wrong.
+- **Wording, two rows:** TIER-2 makes both a sprint and an elective swap *proposed*, needing approval. Riya's sprint row: "A ten-day sprint is proposed; once she approves it opens, and it is stashed afterwards." Riya's swap row: "…then a valid swap is proposed, with the trade-off stated."
+- **Design-thinking elective:** don't change the row. The catalogue so far covers only the CSE and AIDS programmes and has no open electives, so it says nothing about what the institute offers. I've asked stream 3 (T009) to add open electives. The row stays as it is.
+- **CS1201:** checked. Data Structure is in the common first-year catalogue (`kg/common`), so it's in Mechanical's first year too. Please add it to Riya's "Has done" row.
