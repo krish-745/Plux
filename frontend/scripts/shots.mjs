@@ -108,6 +108,7 @@ const SCREENS = [
   { id: 'lesson-funnel', hash: 'board/metrics', wait: ['Tap the step', 40000] },
   { id: 'lesson-table', hash: 'board/priority', wait: ['Tap the idea', 40000] },
   { id: 'lesson-numbers', hash: 'board/recursion', wait: ['What does factorial(4) return?', 40000], settle: 1500 },
+  { id: 'lesson-question', hash: 'board/bst', wait: ['Where does it land', 35000], settle: 2500 },
   { id: 'lesson-answered', hash: 'board/bst', wait: ['Where does it land', 35000], steps: [clickText('Right of 6')], settle: 3500 },
   { id: 'you-know', hash: 'you' },
   { id: 'you-proof', hash: 'you', steps: [clickText('Your proof')] },

@@ -53,6 +53,12 @@ text.sb-text { fill: var(--soft); }
 @media (max-width: 600px) {
   .mv-scene .sb-cell text, .mv-scene text.sb-text { font-size: 20px; }
   .mv-scene .sb-bar text { font-size: 24px; }
+  /* V1: the drawing runs to the page's edges, and each answer spot draws at about 33px with a 44px target. */
+  .mv-scene { max-width: none; margin-inline: -24px; }
+  .mv-scene .slot.sb-tap circle:not(.hit) { r: 31px; }
+  .mv-scene .slot.sb-tap circle.hit { r: 42px; }
+  .mv-scene .slot.sb-tap text { font-size: 34px; transform: translateY(3px); }
+  .mv-scene .sb-node text, .mv-scene .sb-landed text, .mv-scene .sb-key text:not(.sb-note) { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   @keyframes sb-in { from { opacity: 0; } to { opacity: 1; } }
