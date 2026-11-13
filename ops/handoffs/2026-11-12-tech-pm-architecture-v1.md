@@ -9,7 +9,7 @@ feeds: [4, 5, 6, 7]
 # Handoff: architecture v1 docs (overview + deep in four parts)
 
 ## What changed
-- `docs/architecture/` on `wbs/2.3-architecture-v1` (eb37f88, b8fb3f4): the outside draft
+- docs/architecture/ on `wbs/2.3-architecture-v1` (eb37f88, b8fb3f4): the outside draft
   reconciled with repo truth. Overview = box diagrams; deep = index + changelog (22 rows)
   + `deep/1-4`. All under the 40 KB budget. Nothing from the draft dropped; superseded
   items kept as labelled proposals.

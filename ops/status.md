@@ -24,7 +24,7 @@ Set by D007. One owner per stream; paths in `ops/streams.yaml`; branches `wbs/<s
 | WBS | Stream | Trail | Owner | Feeds | Branches | Target level | Now | Evidence for "now" |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Product and UI | [#4](https://entire.com/et/funda/-/trails/4) | product-lead | all | `wbs/1.1-ui-prototype` | 3 | PRD v0.2 on main | `docs/product.md` |
-| 2 | Truth (evals, KB quality) | [#5](https://entire.com/et/funda/-/trails/5) | tech-pm | 3, 4, 5, 6, 7 | `wbs/2.1-synthetic-profiles`, `wbs/2.2-harness` | 2 | Harness, events.yaml, 63 students and simulator X00 built; gold sets and CSE report open | T005 |
+| 2 | Truth (evals, KB quality) | [#5](https://entire.com/et/funda/-/trails/5) | tech-pm | 3, 4, 5, 6, 7 | `wbs/2.1-synthetic-profiles`, `wbs/2.2-harness` | 2 | T005 done: harness, events.yaml, 63 students, simulator X00, first CSE quality report (I-404). Next: gold sets (T012), trail findings (T013, blocked on access) | T005, I-404 |
 | 3 | Sources and catalogue | [#1](https://entire.com/et/funda/-/trails/1) | tech-3 | 2, 4 | `wbs/3.1-kb-ingest`, `wbs/3.2-site-scraper`, `wbs/3.3-source-registry` | 2 | KB V1 phases 0-1 done; three extractors to fold into one | T009, D003-D004 |
 | 4 | Graph and retrieval | [#2](https://entire.com/et/funda/-/trails/2) | tech-1 | 2, 5, 6 | `wbs/4.1-skill-graph` | 2 | CSE (incl. AIDS) graph built; two schemas to merge | T006, D004, D013 |
 | 5 | Algorithms | [#3](https://entire.com/et/funda/-/trails/3) | tech-2 | 4, 6, 7 | `wbs/5.1-research` | 2 | Planner phases 0-3 built (parse, tagging, app skeleton) | T007 |
@@ -62,3 +62,4 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | Mock rounds in the MVP. Default: text-based, rubric-scored. Other choice: leaving them out weakens the PS's placement-readiness example | product-lead, tech-lead |
 | Cut-offs for strong and medium grades. Default: set from the institute's grading scale | product-lead, tech-lead |
 | Build-order dates. Default: PRD 10.2 slices (17 Nov, 23 Nov, 29 Nov, 4 Dec) | product-lead, tech-lead |
+| Where Board answers are checked: the prototype works them out in browser TypeScript, which grading and the leak check can't trust. Default: grade on the server, the browser only draws (T008 note, ProfessorTurn_v1 Q10) | tech-lead, product-lead |
