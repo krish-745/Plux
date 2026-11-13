@@ -30,3 +30,4 @@ updated: 2026-11-13
 ## Notes
 
 - 2026-11-13 (tech-pm): the LiteLLM pin has to stay the advisory-safe version. One laptop had 1.108.1 installed globally. The callback needs `langfuse>=4.7,<5`; we pin 4.18.0.
+- 2026-11-13 (tech-pm, both leads' yes): built on `wbs/6.1-llm-tracing` (9581fc3), stacked on `wbs/7.1-tracing`, which sits on `wbs/5.1-research`. `complete_json`, `complete_text` and `embed` each open a generation or embedding observation under the request trace, with model, tokens and errors, and no text unless `FUNDA_TRACE_CONTENT=1`. It uses our own observations, not LiteLLM's callback: the callback's nesting is undocumented and our mask can't reach it. 4 tests in `tests/test_llm_tracing.py`. Not done yet: `kb/src/kb/llm.py` (prompts hold exam OCR text, and its branch is in the overlap FAIL) and the Professor turn's 7 steps (no code yet). It merges once `wbs/5.1-research` is on main, and tech-pm is watching for that. Status left to the owner.

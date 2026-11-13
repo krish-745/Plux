@@ -49,3 +49,7 @@ amends: the brain rule "LiteLLM logging callbacks stay off" (fact:a9d4d27f5d5cee
   - masking;
   - LiteLLM sends no prompt text by default.
 - The CI egress test (T017) re-checks the shipped build.
+
+## Update 2026-11-13 (tech-pm)
+
+The backend gateway (`app/llm/client.py`) traces each model call with its own generation observation, not LiteLLM's `langfuse` callback. The callback's nesting under a request is undocumented, and `app/tracing.mask` can't reach it. A test checks the nesting. The callback stays available in `evals/tracing.enable_litellm()` for dev scripts.
