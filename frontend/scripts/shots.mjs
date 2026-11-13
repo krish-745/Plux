@@ -75,6 +75,8 @@ async function connect() {
 /* ── the screens ───────────────────────────────────────────── */
 const clickText = (t) => `(() => { const el = [...document.querySelectorAll('button, a, [role=tab], [role=radio], [role=button]')].find((e) => (e.getAttribute('aria-label') ?? e.textContent).trim().startsWith(${JSON.stringify(t)})); if (!el) return false; el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true })()`
 const clickSel = (s) => `(() => { const el = document.querySelector(${JSON.stringify(s)}); if (!el) return false; el.click(); return true })()`
+/** CardStack opens a card on pointerdown, not on click */
+const press = (s) => `(() => { const el = document.querySelector(${JSON.stringify(s)}); if (!el) return false; el.dispatchEvent(new PointerEvent('pointerover', { bubbles: true })); el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' })); return true })()`
 /** Wait until text appears (or give up), so slow lessons are caught at the right moment. */
 /** Scroll whatever scrolls to its end, to check content ends above the tab bar. */
 const toEnd = `(() => { for (const e of [document.scrollingElement, ...document.querySelectorAll('*')]) if (e && e.scrollHeight > e.clientHeight + 4) e.scrollTop = 1e6; return true })()`
@@ -97,6 +99,10 @@ const SCREENS = [
   { id: 'plan-history', hash: 'map', steps: [clickText('History')] },
   { id: 'cards-small', hash: 'map', steps: [clickText('Journey')] },
   { id: 'card-open', hash: 'today/cards', steps: [clickSel('.stk-box .stk-card, .stk-box > *')] , settle: 1200 },
+  // The holo card (src/mvp/holo): the dev page, and a card opened from Plan's Journey grid and from Home's pile.
+  { id: 'holo-dev', hash: 'dev/holo' },
+  { id: 'holo-open-plan', hash: 'map', steps: [clickText('Journey'), clickSel('.jt-cards .sc-slot')], settle: 2200 },
+  { id: 'holo-open-home', hash: 'today/cards', steps: [press('.stk-card')], settle: 2200 },
   { id: 'lesson-list', hash: 'board' },
   // The hand-made Board on / (root: true), for comparison: its new-board screen and its tree lesson at the question.
   { id: 'board-original', hash: 'board', root: true },

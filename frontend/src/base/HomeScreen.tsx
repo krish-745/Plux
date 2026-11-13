@@ -7,6 +7,7 @@ import CardStack from './CardStack'
 import Face from './Face'
 import Icon from './Icon'
 import SkillCard from './SkillCard'
+import { openSkill } from '@/mvp/holo/skill'
 import Stream from './Stream'
 import SwapText from './SwapText'
 import Tabs from './Tabs'
@@ -233,7 +234,7 @@ export default function HomeScreen() {
         ) : (
           <p className="mv-sub-note">{proven()} proven</p>
         )}
-        <CardStack cards={deck} scale={1} face={(card, big) => <SkillCard skill={card} big={big} />} />
+        <CardStack cards={deck} scale={1} face={(card, big) => <SkillCard skill={card} big={big} />} takeover={mvp ? (card, el, rot) => openSkill(el, card, rot) : undefined} />
 
         {mvp ? (
           /* HOME-05: one ring per open journey; the one you lead with comes first. */

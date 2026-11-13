@@ -15,6 +15,7 @@ import './transitions.css'
 import './bencho.css'
 import './base.css'
 import '@/mvp/mvp.css'
+import '@/mvp/holo/holo.css'
 import './theme'
 import { DialRoot } from 'dialkit'
 import { useEffect, useState } from 'react'
@@ -35,6 +36,8 @@ import { Mvp } from '@/mvp/edition'
 import { edition } from './journey'
 import LessonsScreen from '@/scenes/LessonsScreen'
 import { startPersist } from '@/mvp/persist'
+import OpenCardLayer from '@/mvp/holo/OpenCard'
+import HoloDemo from '@/mvp/holo/HoloDemo'
 import '@/scenes/scenes.css'
 
 const SCREENS = [
@@ -47,7 +50,7 @@ const SCREENS = [
 ]
 /* Only on /mvp: the generated lessons, the checkpoint screen and the admin page. */
 /* On /mvp the Board takes a card (#board/<card>) and plays its lesson; #lessons/<card> is kept as an alias. */
-const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }]
+const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Dev', c: HoloDemo }]
 /** The hash names the screen; anything after a slash is for the screen itself (`#board/bst`). */
 const read = (list: typeof SCREENS) => {
   const id = location.hash.slice(1).split('/')[0]
@@ -91,6 +94,8 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       <Transition name="page" mode="out-in">
         <Current key={screen} />
       </Transition>
+      {/* /mvp: the open card flies over every screen, so it sits outside the page transition's transformed box */}
+      {mvp && <OpenCardLayer />}
       {dev && (
         <nav className="proto" aria-label="Prototype screens">
           {mvp && <span className="mv-badge-nav">MVP</span>}
