@@ -22,4 +22,4 @@ The scene schema needs one call first. In the prototype (`wbs/1.1-ui-prototype`)
 - **Obvious:** run the same component code on the server too (Node, or a Python port). During an attempt, send only parts that aren't `secret`.
 - **Sharper (my pick):** grade only on the server. The browser just draws. Cost: porting 8 components and their tests.
 
-Stream 2 will add an eval that fails if a built frontend bundle holds a Board answer. This is question 10 in `docs/architecture/ProfessorTurn_v1.md` §11 on `wbs/2.3-architecture-v1`, which also lists proposed defaults for questions 1–9. None of those is escalated.
+Stream 2 will add an eval that fails if a built frontend bundle holds a Board answer. This is question 10 in docs/architecture/ProfessorTurn_v1.md §11 on `wbs/2.3-architecture-v1`, which also lists proposed defaults for questions 1–9. None of those is escalated.
