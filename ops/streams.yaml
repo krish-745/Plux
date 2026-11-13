@@ -51,6 +51,7 @@ paths:
   # 2 truth
   - {glob: "evals/*", stream: 2}
   - {glob: "kb/src/kb/eval/*", stream: 2}
+  - {glob: "docs/architecture/*", stream: 2}   # architecture v1 proposals (tech-pm), wbs/2.3-architecture-v1
   # 6 professor (the only LLM wrapper)
   - {glob: "kb/src/kb/llm.py", stream: 6}
   - {glob: "kb/tests/test_llm.py", stream: 6}

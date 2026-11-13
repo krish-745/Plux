@@ -9,7 +9,7 @@ feeds: [1, 5, 6, 7]
 # Handoff: Professor turn v1 (box 4B) proposal
 
 ## What changed
-- `docs/architecture/ProfessorTurn_v1.md` on `wbs/2.3-architecture-v1` (commit 8c5eb72, pushed). It's a proposal for the Professor turn built on D009 §3 and the product rules.
+- docs/architecture/ProfessorTurn_v1.md on `wbs/2.3-architecture-v1` (commit 8c5eb72, pushed). It's a proposal for the Professor turn built on D009 §3 and the product rules.
   - **The seven steps:** each one in plain English, marked "agreed" or "proposed".
   - **The rest:** guiding when a goal is vague, context and memory layers, the Board state machine (BRD IDs), autonomy tiers, the list of model calls, evals, a seven-phase build plan and 10 open questions with an owner each.
 - **Research inputs:** deep-research ideas we kept are a Socratic default, a leak check, spotlighting, a cache-friendly prompt order, a turn trace and "Why?" view, and editable session notes. Unchecked numbers are left out.
@@ -20,7 +20,7 @@ feeds: [1, 5, 6, 7]
   - **Tech lead (stream 6):** questions 5, 7, 9 and 10.
   - **Product lead:** questions 1, 2, 3, 4, 6 and 8.
   - **Stream 5:** shares question 2.
-- `ops/streams.yaml` lists no owner for `docs/architecture/*`. Add a glob for it (probably stream 2).
+- `ops/streams.yaml` lists no owner for docs/architecture/*. Add a glob for it (probably stream 2).
 - The doc is 35 KB, over the 20 KB aim and under the 40 KB fail line. Split it if it grows.
 - Two citations aren't checked yet: the source behind the 1.5 s first-words target, and the venue of the Bastani paper.
 
