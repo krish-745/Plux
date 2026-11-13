@@ -83,7 +83,8 @@ export default function MapScreen() {
     : base
   const ready = readiness()
   const f = forecast(ready)
-  const name = p.goal
+  /* Review P4: one goal name everywhere on /mvp, the same one the journey tabs and Home use. */
+  const name = JOURNEY_NAME[journey.personaId]
   const title = { today: 'Today, by the time you have', week: 'This week', tree: `${name}, ${ready}% there`, journey: 'Your whole degree', history: 'How your plan has changed', skills: 'Data Structures, skill by skill' }[zoom]
   function setView(v: string) {
     setZoom(v as Zoom)
@@ -144,7 +145,7 @@ export default function MapScreen() {
            while the view scrolls (review P1). One fixed line says what Plan is for; one line per view says how it joins the rest. */
         <header className="plan-head mv-plan-head">
           <p className="h-goal mv-plan-goal">
-            {p.aim}, by {p.by}
+            {name} by {p.by}
             <span className="mv-forecast" data-req="PLAN-05">
               {' '}
               · Likely {f.lo}–{f.hi}% by then, at 6 hours a week
@@ -221,7 +222,7 @@ export default function MapScreen() {
             ))}
             <section className="term goal">
               <header>
-                <h2>SDE-ready</h2>
+                <h2>{mvp ? name : 'SDE-ready'}</h2>
               </header>
               <small>August 2027</small>
               <Dim name="cap" size={88} />

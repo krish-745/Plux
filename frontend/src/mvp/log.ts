@@ -54,7 +54,7 @@ const seed = (): Change[] => [
   { id: 'rec-review', persona: 'sde', tier: 1, title: 'Recursion review moved to tonight', why: '2 of 4 right since August. Without a review it fades before Friday.', source: 'From 4 checks', day: 0, state: 'applied' },
   { id: 'os-sprint', persona: 'sde', tier: 3, title: 'Start an OS sprint on Monday', why: 'The mid-sem is in 19 days and Scheduling is at 3 of 5. Twenty minutes a day covers it.', source: 'Institute calendar', day: 0, state: 'proposed', until: 18, alt: { title: 'A lighter OS sprint from Wednesday', why: 'Ten minutes a day. Ready by the exam, with less margin: about 70% instead of 80%.' } },
   { id: 'add-int', persona: 'sde', tier: 3, title: 'Added the Interviews branch', why: 'Placements open in Sem 7, and timed sets need a term of practice.', source: 'You approved it', day: -9, state: 'approved', seen: true },
-  { id: 'first-plan', persona: 'sde', tier: 3, title: 'Your first plan', why: 'Four branches towards SDE-ready, from your goal and two short checks.', source: 'Onboarding', day: -14, state: 'approved', seen: true },
+  { id: 'first-plan', persona: 'sde', tier: 3, title: 'Your first plan', why: 'Four branches towards Backend engineer, from your goal and two short checks.', source: 'Onboarding', day: -14, state: 'approved', seen: true },
 
   { id: 'proto-back', persona: 'pm', tier: 2, title: 'I moved Prototyping back', why: 'You haven’t talked to enough people yet to know what to build.', source: 'From 2 interview logs', day: 0, state: 'applied', href: '#map' },
   { id: 'met-review', persona: 'pm', tier: 1, title: 'Metrics review moved to tonight', why: '1 of 3 right since September. You keep reaching for signups.', source: 'From 3 checks', day: 0, state: 'applied' },
