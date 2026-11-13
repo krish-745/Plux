@@ -18,14 +18,28 @@ const SLOTS = [
 ]
 const href = (id: string) => (stockFor(id) ? `#board/${id}` : '#board')
 
+/**
+ * Review P2: each slot shows a different step. The bus ride (Home's default slot) takes the top pick, so Home and Plan
+ * agree there; the other slots take the best step that isn't already listed.
+ */
+export function todaySlots() {
+  const used = new Set<string>()
+  const picks = new Map<number, ReturnType<typeof rank>[number] | undefined>()
+  for (const m of [10, 5, 30]) {
+    const best = rank(candidates(), m, exploring()).find((c) => !used.has(c.id))
+    if (best) used.add(best.id)
+    picks.set(m, best)
+  }
+  return SLOTS.map((s) => ({ ...s, best: picks.get(s.m) }))
+}
+
 export function TodayView() {
   useTrack(journey, log)
   return (
     <section className="mv-dist" aria-label="Today">
       <p className="muted mv-dist-lead">{dayLabel(log.today)}</p>
       <ol className="mv-today">
-        {SLOTS.map((s) => {
-          const best = rank(candidates(), s.m, exploring())[0]
+        {todaySlots().map(({ best, ...s }) => {
           return (
             <li key={s.m}>
               <span className="mv-slot">
@@ -38,7 +52,7 @@ export function TodayView() {
                   <small>{RULE_WORD[best.why]}</small>
                 </a>
               ) : (
-                <span className="mv-step none">Nothing fits five minutes yet. Start a card first.</span>
+                <span className="mv-step none">Nothing else fits five minutes yet. Pick a longer slot.</span>
               )}
             </li>
           )

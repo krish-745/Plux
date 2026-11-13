@@ -53,7 +53,7 @@ const link = (a: string, b: string) => {
 }
 /* /mvp: one line per view saying what it is and how it joins the others, so a first visit needs no tour. */
 const EXPLAIN: Record<string, string> = {
-  today: 'The steps that fit today, one for each slot of time. Home shows the one you pick.',
+  today: 'A different step for each slot of time you might have today. The bus ride is the one Home shows first.',
   week: 'The next seven days of steps. Only today is fixed; the rest moves as you prove things.',
   tree: 'Your goal as skill cards, in branches. A card turns Proven when you show it on the Board.',
   journey: 'The courses that teach your journey’s cards, term by term. Each course has its own skills inside.',
