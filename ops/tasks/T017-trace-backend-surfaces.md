@@ -29,3 +29,5 @@ updated: 2026-11-13
 ## Notes
 
 - 2026-11-13 (tech-pm): filed for stream 7, which starts about 17 Nov. The contract to copy is `evals/tracing.py` (off switch, probe, masking).
+- 2026-11-13 (tech-pm, both leads' yes): first slice on `wbs/7.1-tracing` (7860df6), stacked on `wbs/5.1-research`. It adds `app/tracing.py` (env only, off without keys, a 2-second probe, masking, errors swallowed), one trace per API request in `app/main.py` (route template, method, status and latency only, with `/health` skipped), and a `tracing` extra in `pyproject.toml`. 7 tests in `tests/test_tracing.py`. Not done yet: workers, admin edits, frontend events and the CI egress test. `app/main.py` only serves `/health` today. It merges once `wbs/5.1-research` is on main, and tech-pm is watching for that. Status left to the owner.
+- 2026-11-13 (tech-pm): on Windows, 79 tests on `wbs/5.1-research` error before any change. Alembic's config parser rejects the `%` in URL-encoded temp paths (`invalid interpolation syntax`). That needs a fix on stream 5's branch, not here.
