@@ -86,7 +86,8 @@ export default function PeekTiles({ coming, next }: { coming: number; next?: { t
             ))}
           </span>
           <span className="row-copy">
-            <b>{top ? `${top.t} · ${PROOF_WORD[top.proof].toLowerCase()}` : 'No cards yet'}</b>
+            <b>{top ? top.t : 'No cards yet'}</b>
+            {top && <span className="mv-peek-state">{PROOF_WORD[top.proof]}</span>}
             <small className="mv-peek-ring">
               <svg className="h-ring" viewBox="0 0 44 44" aria-hidden="true">
                 <circle cx="22" cy="22" r="18" />

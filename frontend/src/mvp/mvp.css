@@ -20,7 +20,7 @@
 .mv-why span { width: 100%; font-size: 13px; font-weight: 700; }
 .mv-change .pill.small { background: var(--ground); color: var(--paper); border-color: var(--ground); box-shadow: none; }
 .mv-change .pill.small.mv-quiet, .mv-why .pill.small { background: transparent; color: var(--ground); border-color: rgb(0 0 0 / 0.18); }
-.mv-change .pill.small.mv-quiet:hover, .mv-why .pill.small:hover { background: rgb(0 0 0 / 0.06); }
+@media (hover: hover) { .mv-change .pill.small.mv-quiet:hover, .mv-why .pill.small:hover { background: rgb(0 0 0 / 0.06); } }
 .mv-see { margin-left: auto; font-size: 13.5px; font-weight: 700; color: var(--ground); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Home: an outside step (OUT) and "something else" (HOME-01) ── */
@@ -433,6 +433,13 @@
 .mv-peek-cards .row-copy b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .mv-peek-ring .h-ring { width: 18px; height: 18px; }
 .mv-peek-ring .h-ring circle { stroke-width: 7; }
+/* HF3: a faint full track under the arc, so a low number reads as a ring part-filled, not a loading spinner */
+.mv-peek-ring .h-ring circle:not(.v) { stroke: rgb(var(--paper-rgb) / 0.26); }
+.mv-peek-state { display: block; font-size: 13.5px; font-weight: 600; color: var(--soft); }
+/* HF4: on Today, Start is the one filled button; a change card's Approve is the outlined secondary */
+.mv-peek .mv-change .pill.small:not(.mv-quiet) { background: transparent; color: var(--ground); border: 1.5px solid var(--ground); }
+@media (hover: hover) { .mv-peek .mv-change .pill.small:not(.mv-quiet):hover { background: rgb(0 0 0 / 0.08); } }
+.mv-peek .mv-change .pill.small.mv-quiet { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(0 0 0 / 0.3); }
 .mv-pile { position: relative; flex: none; width: 58px; height: 74px; margin-left: 6px; }
 .mv-pile i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 9px; background: var(--paper); box-shadow: 0 1px 0 rgb(0 0 0 / 0.25), var(--drop); transform-origin: 50% 100%; }
 .mv-pile i.tan { background: #d6c2a6; } .mv-pile i.blue { background: var(--c-blue); } .mv-pile i.pis { background: var(--c-pis); } .mv-pile i.lav { background: var(--c-lav); }
@@ -453,8 +460,9 @@
 @media (hover: none) { .mv-askbar kbd { display: none; } }
 /* Room for the tiles and the ask bar without scrolling at 1440x900: the professor sits a little higher. */
 @media (min-width: 901px) {
-  [data-edition='mvp'] .mascot.centre { top: clamp(28px, 3.6vh, 64px); }
-  [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: clamp(200px, 24vh, 248px); }
+  [data-edition='mvp'] .mascot.centre { top: clamp(18px, 2.4vh, 64px); }
+  /* HF2: at 1440x900 the tiles end 16px above the ask bar, so nothing sits under it at rest */
+  [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: clamp(184px, 22vh, 248px); }
   [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 4px; }
 }
 
@@ -466,6 +474,11 @@
 @media (max-width: 900px) {
   [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: 154px; }
   [data-edition='mvp'] .home.mv-solo { padding-bottom: 176px; }
+  /* HF2: a phone can't hold the step and the tiles above the ask bar and the tab bar, so the page scrolls them clear
+     (the padding above) and whatever is passing under the bars fades out instead of reading through the glass. */
+  /* It hangs off the dock (fixed, centred), since the page's own box is transformed by its enter motion. */
+  [data-edition='mvp'] body:has(.home.mv-solo) .navp::before { content: ''; position: absolute; left: calc(50% - 50vw); bottom: -24px; width: 100vw; height: 168px; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(var(--ground-rgb) / 0), rgb(var(--ground-rgb) / 0.9) 46%); }
   [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 10px; }
 }
 
