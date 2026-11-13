@@ -1,7 +1,7 @@
 ---
 id: status
 type: status
-updated: 2026-11-12
+updated: 2026-11-13
 ---
 # Status
 
@@ -26,7 +26,7 @@ Set by D007. One owner per stream; paths in `ops/streams.yaml`; branches `wbs/<s
 | 1 | Product and UI | [#4](https://entire.com/et/funda/-/trails/4) | product-lead | all | `wbs/1.1-ui-prototype` | 3 | PRD v0.2 on main | `docs/product.md` |
 | 2 | Truth (evals, KB quality) | [#5](https://entire.com/et/funda/-/trails/5) | tech-pm | 3, 4, 5, 6, 7 | `wbs/2.1-synthetic-profiles`, `wbs/2.2-harness` | 2 | T005 done: harness, events.yaml, 63 students, simulator X00, first CSE quality report (I-404). Next: gold sets (T012), trail findings (T013, blocked on access) | T005, I-404 |
 | 3 | Sources and catalogue | [#1](https://entire.com/et/funda/-/trails/1) | tech-3 | 2, 4 | `wbs/3.1-kb-ingest`, `wbs/3.2-site-scraper`, `wbs/3.3-source-registry` | 2 | KB V1 phases 0-1 done; three extractors to fold into one | T009, D003-D004 |
-| 4 | Graph and retrieval | [#2](https://entire.com/et/funda/-/trails/2) | tech-1 | 2, 5, 6 | `wbs/4.1-skill-graph` | 2 | CSE (incl. AIDS) graph built; two schemas to merge | T006, D004, D013 |
+| 4 | Graph and retrieval | [#2](https://entire.com/et/funda/-/trails/2) | tech-1 | 2, 5, 6 | `wbs/4.1-skill-graph` | 2 | CSE (incl. AIDS) graph built; two schemas to merge. ME graph started: pipeline state split per graph (part 1 of 20) | T006, T015, D004, D013, D014 |
 | 5 | Algorithms | [#3](https://entire.com/et/funda/-/trails/3) | tech-2 | 4, 6, 7 | `wbs/5.1-research` | 2 | Planner phases 0-3 built (parse, tagging, app skeleton) | T007 |
 | 6 | The Professor | [#6](https://entire.com/et/funda/-/trails/6) | tech-lead | 2, 3, 4, 7 | none yet | 2 | One wrapper exists in `kb/` | T008 |
 | 7 | Runtime and platform | [#7](https://entire.com/et/funda/-/trails/7) | tech-3 (from about 17 Nov) | 1, 2 | none yet | 1 | Not started | D007 |
@@ -63,3 +63,7 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | Cut-offs for strong and medium grades. Default: set from the institute's grading scale | product-lead, tech-lead |
 | Build-order dates. Default: PRD 10.2 slices (17 Nov, 23 Nov, 29 Nov, 4 Dec) | product-lead, tech-lead |
 | Where Board answers are checked: the prototype works them out in browser TypeScript, which grading and the leak check can't trust. Default: grade on the server, the browser only draws (T008 note, ProfessorTurn_v1 Q10) | tech-lead, product-lead |
+| Agree D014 (the ME graph in its own root `kg/me`, a shared first year, one Postgres schema, `kb/tests/test_seed.py` moved to stream 4). This blocks T015 part 2 | tech-lead |
+| The ME OCR (T015 part 9) sends exam papers and solutions to Datalab, against the CLAUDE.md never-list. tech-1 overrides it, as was done for CSE. Default: go ahead with Datalab. Other choice: ME text from local extraction only, with thinner coverage | product-lead, tech-lead |
+| Goal nodes for ME: should ME get goals, and which? None are built until this is decided (T015) | product-lead |
+| `scripts/anonymity-check.sh` fails on `Co-Authored-By` lines in old commits on main (`a83367c`, `2d61429`, `22cfc8d`, `9ba7ecf`, `01cada0`). Clearing them means rewriting main's history before a submission push | tech-lead |
