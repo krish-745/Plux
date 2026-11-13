@@ -7,7 +7,7 @@ import SwapText from './SwapText'
 import Tabs from './Tabs'
 import { Transition } from './Transition'
 import { cx } from './cx'
-import { journey, persona, readiness } from './journey'
+import { goalName, journey, persona, readiness } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { feel, rest } from './theme'
@@ -84,7 +84,7 @@ export default function MapScreen() {
   const ready = readiness()
   const f = forecast(ready)
   /* Review P4: one goal name everywhere on /mvp, the same one the journey tabs and Home use. */
-  const name = JOURNEY_NAME[journey.personaId]
+  const name = goalName()
   const title = { today: 'Today, by the time you have', week: 'This week', tree: `${name}, ${ready}% there`, journey: 'Your whole degree', history: 'How your plan has changed', skills: 'Data Structures, skill by skill' }[zoom]
   function setView(v: string) {
     setZoom(v as Zoom)

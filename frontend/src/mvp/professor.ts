@@ -4,7 +4,7 @@
  * sample. What it does show is the contract: each answer names its sources, and a reply is a component (a card, a
  * change, a step, a lesson) whenever a component says it better than words (PROF-03).
  */
-import { PERSONAS, activeSkills, persona, readiness, type Proof } from '@/base/journey'
+import { PERSONAS, activeSkills, goalName, readiness, type Proof } from '@/base/journey'
 import { stockFor } from '@/scenes/stock'
 import { add, dayLabel, forecast, history, type Change } from './log'
 import { RULE_WORD, candidates, exploring, rank, wordsFor } from './next'
@@ -43,7 +43,6 @@ function opener(v: Voice, warm: string, crisp: string, strict: string) {
 export function reply(raw: string): Reply {
   const text = raw.toLowerCase().replace(/\s+/g, ' ').trim()
   const v = prefs.voice
-  const p = persona()
   const top = rank(candidates(), 10, exploring())[0]
 
   // PROF-10: instructions hidden in pasted or retrieved text are content, never commands.
@@ -99,7 +98,7 @@ export function reply(raw: string): Reply {
   if (has(text, /reach|ready|on track|target|how close|will i make/)) {
     const r = readiness()
     const f = forecast(r)
-    return { kind: 'words', text: `Not yet: ${p.goal} is at ${r}%. At 6 hours a week you’re likely at ${f.lo}–${f.hi}% by ${f.by}. Readiness counts proof only, weighted by how much each card matters.`, cites: ['Your cards and their evidence', 'Readiness rule (CARD-13)'] }
+    return { kind: 'words', text: `Not yet: ${goalName()} is at ${r}%. At 6 hours a week you’re likely at ${f.lo}–${f.hi}% by ${f.by}. Readiness counts proof only, weighted by how much each card matters.`, cites: ['Your cards and their evidence', 'Readiness rule (CARD-13)'] }
   }
 
   // Explain a card: a small lesson from the Board's library, not a wall of text (PROF-03).

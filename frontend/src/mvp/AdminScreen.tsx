@@ -7,7 +7,7 @@ import { SEM_END } from './calendar'
 import { useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
-import { PERSONAS, journey, readiness, setProof, type PersonaId } from '@/base/journey'
+import { NAMES, PERSONAS, journey, readiness, setProof, type PersonaId } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { add, dayLabel, history, log, resetAll } from './log'
 
@@ -110,7 +110,7 @@ export default function AdminScreen() {
             {STUDENTS.map((s) => (
               <tr key={s.id} className={cx({ on: journey.personaId === s.id })}>
                 <td>{s.name}</td>
-                <td>{PERSONAS[s.id].goal}</td>
+                <td>{NAMES[s.id]}</td>
                 <td>{journey.personaId === s.id ? `${readiness()}%` : '—'}</td>
                 <td>{log.changes.filter((c) => c.persona === s.id).length}</td>
                 <td>
@@ -254,7 +254,7 @@ export default function AdminScreen() {
           <ul className="mv-flags">
             {flagged.map((f) => (
               <li key={f.id}>
-                <b>{f.what}</b> <small>{f.detail ? `${f.detail} · ` : ''}{PERSONAS[f.persona].goal} · {dayLabel(f.day)}</small>
+                <b>{f.what}</b> <small>{f.detail ? `${f.detail} · ` : ''}{NAMES[f.persona]} · {dayLabel(f.day)}</small>
               </li>
             ))}
           </ul>

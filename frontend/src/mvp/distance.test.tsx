@@ -3,8 +3,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { journey } from '@/base/journey'
 import CalendarStep from './CalendarStep'
-import { TodayView, WeekView, todaySlots } from './Distance'
-import { candidates, exploring, rank } from './next'
+import { TodayView, WeekView } from './Distance'
 import { log } from './log'
 
 afterEach(() => {
@@ -14,13 +13,16 @@ afterEach(() => {
 })
 
 describe('Plan at a distance (PLAN-04)', () => {
-  it('today shows a different step in each slot, and the bus ride matches Home (review P2)', () => {
+  it('today shows one step per slot, from the same rule as Home', () => {
     render(<TodayView />)
-    const slots = todaySlots()
-    expect(slots.find((s) => s.m === 10)?.best?.id).toBe(rank(candidates(), 10, exploring())[0]?.id)
-    const ids = slots.flatMap((s) => (s.best ? [s.best.id] : []))
-    expect(new Set(ids).size).toBe(ids.length)
+    expect(screen.getByText('One question on Recursion')).toBeTruthy()
     expect(screen.getAllByText('Keep your Recursion card')).toHaveLength(1)
+  })
+  it('each slot offers something different for its length (review P2)', () => {
+    render(<TodayView />)
+    const titles = [...document.querySelectorAll('.mv-step b')].map((b) => b.textContent)
+    expect(new Set(titles).size).toBe(titles.length)
+    expect(titles.some((t) => /, then start /.test(t ?? ''))).toBe(true)
   })
   it('the week opens with the sprint ten days before the exam (MVP-09)', () => {
     log.today = 10

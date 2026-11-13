@@ -42,7 +42,14 @@
 /* ── Plan: forecast (PLAN-05), feeds (PLAN-02), history (PLAN-06) ── */
 .mv-forecast { color: var(--soft); font-weight: 500; }
 .course small.mv-feeds { display: block; opacity: 0.7; font-size: 11.5px; line-height: 15px; margin-top: 2px; }
-.mv-history { max-width: 860px; margin: 28px auto 0; }
+.mv-history { max-width: 1200px; margin: 24px auto 0; }
+/* P7: a waiting change is decided in its row. */
+.mv-h-line { display: flex; align-items: center; gap: 12px; }
+.mv-h-line { flex-wrap: wrap; }
+.mv-h-line .mv-h-row { flex: 1 1 300px; min-width: 0; }
+.mv-h-acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
+.mv-history .mv-h-acts .pill.small { margin: 0; width: auto; gap: 6px; padding: 0 14px; }
+@media (max-width: 600px) { .mv-h-acts { padding: 0 0 12px 12px; } }
 .mv-history > .muted { margin: 0 8px 12px; }
 .mv-history ol { padding: 4px 18px; border-radius: 24px; background: var(--row); border: 0.5px solid var(--row-line); }
 .mv-history li { border-top: 1px solid var(--line); }
@@ -397,23 +404,33 @@
 @media (max-width: 600px) { .mv-row-why { display: table; margin: 4px 0 2px; } }
 
 /* H1: Today's peek tiles, in the prototype's own card styles: the cream change card, a dark row, the card pile. */
-.mv-peek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: min(980px, calc(100vw - 48px)); margin-top: 26px; text-align: left; }
-.mv-peek-tile { display: grid; align-content: start; gap: 8px; min-width: 0; }
-.mv-peek-tile header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; padding: 0 4px; }
+/* V5: three tiles of one height across about 880px; each tile's body fills it. */
+.mv-peek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: min(880px, calc(100vw - 48px)); margin-top: 26px; margin-bottom: 16px; text-align: left; }
+.mv-peek-tile { display: grid; grid-template-rows: auto 1fr; gap: 8px; min-width: 0; }
+.mv-peek-tile > :last-child { min-height: 0; }
+.mv-peek-list { display: grid; grid-auto-rows: 1fr; gap: 8px; }
+.mv-peek-list .mv-peek-row { min-height: 0; padding-block: 10px; }
+.mv-peek-cards { height: 100%; }
+.mv-peek-tile header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; padding: 0 4px; }
 .mv-peek-tile h2 { font-size: 14px; font-weight: 700; color: var(--soft); }
 .mv-peek-more { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; padding: 0 6px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: var(--soft); }
 @media (hover: hover) { .mv-peek-more:hover { color: var(--text); background: var(--glass-on); } }
 .mv-peek-more:focus-visible, .mv-peek-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.mv-change.compact { padding: 12px 14px; }
-.mv-change.compact p { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.mv-change.compact .mv-acts { margin-top: 6px; }
+.mv-change.compact { padding: 10px 14px; gap: 2px; }
+.mv-change.compact p { line-height: 18px; }
+.mv-change.compact p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mv-change.compact .mv-acts { margin-top: 4px; }
 .mv-peek-row { min-height: 72px; }
 .mv-peek-row .row-copy b { font-size: 15.5px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mv-peek-row .row-copy small { font-size: 14px; }
-.mv-peek-ring { display: inline-flex; align-items: center; gap: 6px; }
-.mv-peek-ring .h-ring { width: 20px; height: 20px; }
+.mv-peek-ring { display: flex; align-items: center; gap: 6px; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mv-peek-ring .h-ring { flex: none; }
+.mv-peek-cards .row-copy { min-width: 0; }
+.mv-peek-cards .row-copy small { font-size: 13.5px; gap: 5px; }
+.mv-peek-cards .row-copy b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mv-peek-ring .h-ring { width: 18px; height: 18px; }
 .mv-peek-ring .h-ring circle { stroke-width: 7; }
-.mv-pile { position: relative; flex: none; width: 44px; height: 56px; margin-left: 4px; }
+.mv-pile { position: relative; flex: none; width: 58px; height: 74px; margin-left: 6px; }
 .mv-pile i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 9px; background: var(--paper); box-shadow: 0 1px 0 rgb(0 0 0 / 0.25), var(--drop); transform-origin: 50% 100%; }
 .mv-pile i.tan { background: #d6c2a6; } .mv-pile i.blue { background: var(--c-blue); } .mv-pile i.pis { background: var(--c-pis); } .mv-pile i.lav { background: var(--c-lav); }
 .mv-peek-empty { padding: 14px 16px; border-radius: 20px; background: var(--row); font-size: 14px; line-height: 19px; color: var(--soft); }
@@ -434,7 +451,7 @@
 @media (min-width: 901px) {
   [data-edition='mvp'] .mascot.centre { top: clamp(28px, 3.6vh, 64px); }
   [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: clamp(200px, 24vh, 248px); }
-  [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 18px; }
+  [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 4px; }
 }
 
 /* H2–H4: a Today subpage is a page of its own: back pill and one title, content from the top, ending above the tab bar. */
@@ -447,3 +464,71 @@
   [data-edition='mvp'] .home.mv-solo { padding-bottom: 176px; }
   [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 10px; }
 }
+
+/* V2: on a phone the hint ladder is one "Stuck?" button, so the row stays clear of the speech bubble until opened. */
+.mv-stuck { display: none; }
+@media (max-width: 600px) {
+  [data-edition='mvp'] .mv-help .mv-stuck { display: inline-flex; min-height: 44px; }
+  [data-edition='mvp'] .mv-help .mv-stuck[aria-expanded='true'] { background: var(--glass-on); }
+  [data-edition='mvp'] .mv-help > span { display: none; }
+  [data-edition='mvp'] .mv-help.shut > :not(.mv-stuck) { display: none; }
+}
+
+/* V3: the picker on a phone. The guide sits below the toolbar, so the title moves down to clear it, and the list
+   scrolls far enough that the last starter clears the tool pill; a soft fade shows there is more under it. */
+@media (max-width: 600px) {
+  [data-edition='mvp'] .idle { padding-top: 200px; padding-bottom: 150px; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 150px), transparent calc(100% - 96px)); mask-image: linear-gradient(180deg, #000 calc(100% - 150px), transparent calc(100% - 96px)); }
+}
+
+/* P1: Plan's header on a wide screen. The tabs share the big title's row, right-aligned, in the same place on every
+   view; the goal line sits above and the explain line spans the column under them. */
+@media (min-width: 901px) {
+  .plan .mv-plan-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'goal goal' 'title nav' 'crumbs crumbs' 'explain explain'; align-items: center; gap: 0 24px; }
+  .plan .mv-plan-head .mv-head-copy { display: contents; }
+  .plan .mv-plan-head .h-goal { grid-area: goal; }
+  .plan .mv-plan-head .mv-crumbs { grid-area: crumbs; margin: 8px 0 0; }
+  .plan .mv-plan-head h1 { grid-area: title; min-width: 0; margin-top: 10px; }
+  .plan .mv-plan-head .mv-plan-nav { grid-area: nav; flex-wrap: nowrap; }
+  .plan .mv-plan-head .mv-explain { grid-area: explain; max-width: 72ch; }
+}
+
+/* P3: This week fills the screen. One 13px line per step, today in the cream "you're here" style of Degree's Sem 5,
+   and the budget as a thin bar. */
+.mv-hours { display: flex; align-items: center; gap: 10px; margin: 0 4px 14px; }
+.mv-hours-bar { position: relative; width: 160px; height: 6px; border-radius: 6px; background: rgb(var(--paper-rgb) / 0.12); overflow: hidden; }
+.mv-hours-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--accent); }
+.mv-hours small { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.mv-sess { display: block; min-height: 36px; padding: 9px 9px; font-size: 13px; line-height: 18px; }
+.mv-sess b, .mv-sess small { display: block; }
+.mv-sess small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mv-week li > * { min-width: 0; }
+.mv-sess b, .mv-sess small { font-size: 13px; }
+.mv-week li.now { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.mv-week li.now header small, .mv-week li.now .mv-sess small { color: rgb(0 0 0 / 0.62); }
+.mv-week li.now .mv-sess { background: rgb(0 0 0 / 0.08); color: var(--accent-ink); }
+@media (hover: hover) { .mv-week li.now .mv-sess:hover { background: rgb(0 0 0 / 0.14); } }
+.mv-week li.now .mv-sess.review { box-shadow: inset 3px 0 0 var(--accent-ink); }
+@media (min-width: 901px) {
+  .plan .mv-dist:has(.mv-week) { max-width: 1200px; }
+  .mv-week li { min-height: max(220px, calc(100dvh - 470px)); padding: 10px 8px; }
+  .mv-week header b { font-size: 15px; }
+  .mv-week header small { font-size: 13px; }
+}
+
+/* P5: Degree's "I moved Databases" notice sits below the semester columns, in the page, so it never covers their
+   footers; the columns take their own height so both fit above the tab bar. */
+[data-edition='mvp'] .plan .plan-diff { position: relative; left: auto; bottom: auto; width: auto; max-width: 860px; margin: 12px auto 0; }
+[data-edition='mvp'] .plan .plan-diff:not(.is-open) { display: none; }
+@starting-style { [data-edition='mvp'] .plan .plan-diff.is-open { opacity: 0; transform: translateY(var(--toast-distance)) scale(var(--toast-scale)); } }
+@media (min-width: 901px) {
+  [data-edition='mvp'] .plan .term { min-height: 0; }
+  [data-edition='mvp'] .plan .degree { margin-top: 20px; }
+}
+
+/* P6: Plan scrolls clear of the tab bar (its 88px plus 24), and a soft fade behind the bar shows that a row cut there
+   continues below. */
+[data-edition='mvp'] .scene.plan { padding-bottom: 136px; }
+[data-edition='mvp'] .scene.plan::after { content: ''; position: fixed; inset: auto 0 0; z-index: 9; height: 132px; background: linear-gradient(180deg, transparent, rgb(var(--ground-rgb) / 0.82)); pointer-events: none; }
+
+/* P8: Skills' way back to Degree is a pill, the breadcrumb's text follows it. */
+.mv-crumbs .pill.small.mv-crumb-back { height: 36px; min-height: 36px; padding: 0 14px 0 10px; text-decoration: none; color: var(--text); }
