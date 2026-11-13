@@ -11,7 +11,7 @@ import Stream from './Stream'
 import SwapText from './SwapText'
 import Tabs from './Tabs'
 import { cx } from './cx'
-import { activeSkills, journey, multiplier, nextUnlock, persona, proven, readiness, toGo, type Skill } from './journey'
+import { activeSkills, goalName, journey, multiplier, nextUnlock, persona, proven, readiness, toGo, type Skill } from './journey'
 import type { MoodId } from './moods'
 import { reveal } from './reveal'
 import { useTrack } from './store'
@@ -260,7 +260,7 @@ export default function HomeScreen() {
           </svg>
           <span className="row-copy">
             <b>
-              {p.goal}, {ready}%
+              {goalName()}, {ready}%
             </b>
             <small>{toGo()} skills to go</small>
           </span>

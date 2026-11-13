@@ -187,6 +187,11 @@ subscribe(journey, () => {
   }
 })
 export const persona = () => journey.personas[journey.personaId]
+/* Review P4: one name per goal. /mvp calls each journey by its name everywhere the student sees it; / keeps the
+   prototype's goal words. App sets `edition.mvp`. */
+export const NAMES: Record<PersonaId, string> = { sde: 'Backend engineer', pm: 'Product founder' }
+export const edition = { mvp: false }
+export const goalName = (id: PersonaId = journey.personaId) => (edition.mvp ? NAMES[id] : journey.personas[id].goal)
 
 /* ── points ─────────────────────────────────────────────
    Earned only when something is tested, spent only on going deeper. They can't buy a proven card and never gate a core skill. */
@@ -250,12 +255,12 @@ export const proven = () => activeSkills().filter((s) => s.proof === 'proven').l
 export interface Impact { title: string; line: string; ok: boolean; cta: string }
 export function impactOf(b: Branch, action: Shelf | 'restore'): Impact {
   const now = readiness()
-  if (action === 'restore') return { title: `Bring back ${b.t}?`, line: `${persona().goal} goes from ${now}% to ${readinessWith(null, b.id)}%. Your evidence was kept.`, ok: true, cta: 'Bring it back' }
+  if (action === 'restore') return { title: `Bring back ${b.t}?`, line: `${goalName()} goes from ${now}% to ${readinessWith(null, b.id)}%. Your evidence was kept.`, ok: true, cta: 'Bring it back' }
   const after = readinessWith(b.id)
   const blocker = activeBranches().find((x) => x.needs?.includes(b.id))
   if (action === 'pruned' && blocker) return { title: `I can’t cut ${b.t}`, line: `${blocker.t} is built on it. You can archive it for now, or cut ${blocker.t} first.`, ok: false, cta: 'Archive instead' }
-  if (action === 'archived') return { title: `Archive ${b.t}?`, line: `${persona().goal} pauses at ${after}% and these cards stop fading. You can bring it back any time.`, ok: true, cta: 'Archive' }
-  return { title: `Cut ${b.t} from the plan?`, line: `${persona().goal} would stop at ${after}%${b.credits ? `, and ${b.credits} credits free up` : ''}. Your cards stay in your collection.`, ok: true, cta: 'Cut it' }
+  if (action === 'archived') return { title: `Archive ${b.t}?`, line: `${goalName()} pauses at ${after}% and these cards stop fading. You can bring it back any time.`, ok: true, cta: 'Archive' }
+  return { title: `Cut ${b.t} from the plan?`, line: `${goalName()} would stop at ${after}%${b.credits ? `, and ${b.credits} credits free up` : ''}. Your cards stay in your collection.`, ok: true, cta: 'Cut it' }
 }
 export function shelve(b: Branch, to: Shelf) {
   shelves[b.id] = to

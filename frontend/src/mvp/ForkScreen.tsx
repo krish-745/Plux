@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react'
 import Dim from '@/base/Dim'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
-import { PERSONAS, journey, type PersonaId } from '@/base/journey'
+import { NAMES, PERSONAS, journey, type PersonaId } from '@/base/journey'
 import { reveal } from '@/base/reveal'
 import { useTrack } from '@/base/store'
 import { feel, rest } from '@/base/theme'
@@ -51,9 +51,9 @@ export default function ForkScreen() {
   const common = shared()
   const [sde, pm] = rows as [(typeof rows)[0], (typeof rows)[0]]
   const PATHS = [
-    { id: 'close', t: 'Close the gap in product', s: 'Keep both, with product cards first for six weeks.', f: `Founder-ready ${pct(range(pm.ready, 8))} by ${PERSONAS.pm.by}` },
+    { id: 'close', t: 'Close the gap in product', s: 'Keep both, with product cards first for six weeks.', f: `${NAMES.pm} ${pct(range(pm.ready, 8))} by ${PERSONAS.pm.by}` },
     { id: 'shift', t: 'Shift to product engineering', s: 'A neighbouring goal that keeps every backend card you’ve proven.', f: `About ${pct(range(sde.ready, 8))} by ${PERSONAS.sde.by}`, pick: true },
-    { id: 'split', t: 'Keep both with a split', s: '60:40 towards backend, by your free hours.', f: `SDE-ready ${pct(range(sde.ready))}, Founder-ready ${pct(range(pm.ready, -6))}` }
+    { id: 'split', t: 'Keep both with a split', s: '60:40 towards backend, by your free hours.', f: `${NAMES.sde} ${pct(range(sde.ready))}, ${NAMES.pm} ${pct(range(pm.ready, -6))}` }
   ]
 
   function choose(id: string, e: React.MouseEvent) {

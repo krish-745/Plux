@@ -7,7 +7,7 @@ import SwapText from './SwapText'
 import Tabs from './Tabs'
 import { Transition } from './Transition'
 import { cx } from './cx'
-import { journey, persona, readiness } from './journey'
+import { goalName, journey, persona, readiness } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { feel, rest } from './theme'
@@ -149,7 +149,7 @@ export default function MapScreen() {
             )}
           </p>
           <h1>
-            <SwapText text={zoom === 'today' ? 'Today, by the time you have' : zoom === 'week' ? 'This week' : zoom === 'tree' ? `${p.goal}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
+            <SwapText text={zoom === 'today' ? 'Today, by the time you have' : zoom === 'week' ? 'This week' : zoom === 'tree' ? `${goalName()}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
           </h1>
           {mvp && zoom === 'skills' && (
             <nav className="mv-crumbs" aria-label="Where you are">
@@ -222,7 +222,7 @@ export default function MapScreen() {
             ))}
             <section className="term goal">
               <header>
-                <h2>SDE-ready</h2>
+                <h2>{goalName('sde')}</h2>
               </header>
               <small>August 2027</small>
               <Dim name="cap" size={88} />

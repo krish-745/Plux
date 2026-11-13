@@ -7,7 +7,7 @@ import Sky from './Sky'
 import Stream from './Stream'
 import { Transition } from './Transition'
 import { cx } from './cx'
-import { PERSONAS, journey, persona, setProof, toGo, type PersonaId, type Proof, type Skill } from './journey'
+import { PERSONAS, goalName, journey, persona, setProof, toGo, type PersonaId, type Proof, type Skill } from './journey'
 import type { MoodId } from './moods'
 import { reveal } from './reveal'
 import { useTrack } from './store'
@@ -147,7 +147,7 @@ export default function OnboardingScreen() {
   const [fits, setFits] = useState<string[]>([])
   const [fly, setFly] = useState('')
   const p = persona()
-  const REVEAL_STEPS = ['Reading your answers', `Checking them against the ${p.goal} skills`, 'Laying out your first plan']
+  const REVEAL_STEPS = ['Reading your answers', `Checking them against the ${goalName()} skills`, 'Laying out your first plan']
   const [revealAt, setRevealAt] = useState(0)
   const open = OPEN.includes(step)
   const called = name.trim() || 'Riya'
@@ -677,7 +677,7 @@ export default function OnboardingScreen() {
                 <div className="result">
                   <div ref={reveal} className="t-stagger">
                     <h1 className="t-stagger-line t-stagger-line--1">
-                      {called}, you’re {toGo()} skills from {p.goal}.
+                      {called}, you’re {toGo()} skills from {goalName()}.
                     </h1>
                     <p className="sub t-stagger-line t-stagger-line--2">Your first cards.</p>
                   </div>

@@ -32,6 +32,7 @@ import { useDials } from './dials'
 import AdminScreen from '@/mvp/AdminScreen'
 import ForkScreen from '@/mvp/ForkScreen'
 import { Mvp } from '@/mvp/edition'
+import { edition } from './journey'
 import LessonsScreen from '@/scenes/LessonsScreen'
 import { startPersist } from '@/mvp/persist'
 import '@/scenes/scenes.css'
@@ -55,6 +56,7 @@ const read = (list: typeof SCREENS) => {
 
 /** The prototype: one page, a screen per hash, as base.html was. With `mvp`, the same screens plus what the PRD's MVP adds. */
 export default function App({ mvp = false }: { mvp?: boolean }) {
+  edition.mvp = mvp
   useDials()
   const list = mvp ? MVP_SCREENS : SCREENS
   const [screen, setScreen] = useState(() => read(list))
