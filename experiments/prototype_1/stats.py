@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 
 def clip(x: float, lo: float = 0.01, hi: float = 0.99) -> float:
@@ -70,6 +71,7 @@ def betainc(x: float, a: float, b: float) -> float:
     return 1.0 - front * _betacf(1 - x, b, a) / b
 
 
+@lru_cache(maxsize=1 << 20)  # the planner re-reads the same states many times a day; the answer is a pure function
 def beta_ppf(q: float, a: float, b: float, steps: int = 30) -> float:
     """Inverse Beta CDF by bisection: the x where betainc(x, a, b) = q."""
     lo, hi = 0.0, 1.0

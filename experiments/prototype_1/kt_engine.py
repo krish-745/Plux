@@ -124,6 +124,17 @@ def update_skill(
     return _gates(s, calib)
 
 
+def combine_grades(pairs: list[tuple[float, float]]) -> float:
+    """A topic's course grades, as (grade, how much the course covers the topic) pairs, to one prior grade.
+    Baseline: the best grade. Variants replace this function (kt_variants.py)."""
+    return max(g for g, _ in pairs)
+
+
+def project_state_at(state: SkillKTState, current_days: float, calib: Calibration) -> SkillKTState:
+    """The belief on `current_days` with no new event. Baseline: time changes nothing (variants replace this)."""
+    return state
+
+
 def mark_completed(state: SkillKTState, t_days: float) -> SkillKTState:
     """A module finished without assessment: completed, never mastered by itself."""
     s = state.model_copy(deep=True)

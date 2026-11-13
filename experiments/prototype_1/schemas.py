@@ -39,6 +39,9 @@ class SkillKTState(BaseModel):
     module_completed: bool = False
     last_y_eff: float | None = None  # the latest assessed result, after the attempt and time penalties
     last_timestamp_days: float = 0.0
+    # used only by the power-law forgetting variants (kt_variants.py); the baseline engine ignores them
+    stability_days: float = 30.0
+    prior_mean: float = 0.5
     predicted_mean: float = 0.5
     lcb_25: float = 0.0
     conformal_ci_90: tuple[float, float] = (0.0, 1.0)

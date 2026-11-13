@@ -32,6 +32,7 @@ class Store:
     def __init__(self, kg: KnowledgeGraph, calib: Calibration, path: str | Path = ":memory:"):
         self.kg = kg
         self.calib = calib
+        self.now_days: float | None = None  # set by a simulation clock; None = no projection
         self.db = sqlite3.connect(str(path))
         self._create()
 
@@ -68,12 +69,12 @@ class Store:
     def priors(self, profile: StudentProfile) -> dict[str, SkillKTState]:
         out = {}
         for m in sorted(self.kg.micro):
-            grades = [
-                g
+            pairs = [
+                (g, self.kg.courses[c].teaches[m])
                 for c, g in sorted(profile.completed_courses.items())
                 if c in self.kg.courses and self.kg.courses[c].teaches.get(m, 0) >= 0.5
             ]
-            grade = max(grades) if grades else None
+            grade = kt.combine_grades(pairs) if pairs else None
             st = kt.init_skill(m, self.calib, profile, course_grade=grade)
             # a passed course is "completed", not "proven" (T3): it needs a check before it counts
             st.module_completed = grade is not None
@@ -93,6 +94,13 @@ class Store:
             "SELECT skill_id, state_json FROM student_skill_state WHERE student_id=? ORDER BY skill_id", (student_id,)
         )
         return {k: SkillKTState.model_validate_json(j) for k, j in rows}
+
+    def planning_states(self, student_id: str) -> dict[str, SkillKTState]:
+        """What the planner should believe now: the stored states, projected to `now_days` when a clock is set."""
+        raw = self.states(student_id)
+        if self.now_days is None:
+            return raw
+        return {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()}
 
     def state(self, student_id: str, skill_id: str) -> SkillKTState:
         return self.states(student_id)[skill_id]
