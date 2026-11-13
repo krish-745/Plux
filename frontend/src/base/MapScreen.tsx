@@ -183,7 +183,7 @@ export default function MapScreen() {
             <Tabs label="Plan views" options={views} value={zoom === 'skills' ? 'journey' : zoom} onChange={setView} />
           </nav>
           <div className="mv-plan-about">
-            <p className="mv-plan-lead">Plan is your road to {name}: today’s steps, the skill cards you’re building, and the courses that teach them.</p>
+            <p className="mv-plan-lead">Plan is your road to {name}: today’s steps, your skill cards, and the courses that teach them.</p>
             <p key={zoom} className="mv-explain">
               {EXPLAIN[zoom]}{' '}
               {zoom === 'tree' && journey.personaId === 'sde' && (

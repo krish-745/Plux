@@ -27,6 +27,9 @@
   [data-edition='mvp'] .mv-plan-about { margin-top: 10px; }
   [data-edition='mvp'] .mv-plan-lead { font-size: 14.5px; }
   [data-edition='mvp'] .mv-plan-about .mv-explain { font-size: 14px; }
+  /* In a course's skills the back pill stands in for the goal line, so the header keeps its height. */
+  [data-edition='mvp'] .mv-plan-goal:has(+ .mv-to-degree) { display: none; }
+  [data-edition='mvp'] .mv-journeys { margin-bottom: 8px; }
 }
 
 /* P3: the week's days run down to just above the tab bar, so there is no dead band under them. */
