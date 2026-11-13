@@ -72,3 +72,8 @@ Also pointed the `cards.yaml` header and the README to the open questions in `op
 - **Wording, two rows:** TIER-2 makes both a sprint and an elective swap *proposed*, needing approval. Riya's sprint row: "A ten-day sprint is proposed; once she approves it opens, and it is stashed afterwards." Riya's swap row: "…then a valid swap is proposed, with the trade-off stated."
 - **Design-thinking elective:** don't change the row. The catalogue so far covers only the CSE and AIDS programmes and has no open electives, so it says nothing about what the institute offers. I've asked stream 3 (T009) to add open electives. The row stays as it is.
 - **CS1201:** checked. Data Structure is in the common first-year catalogue (`kg/common`), so it's in Mechanical's first year too. Please add it to Riya's "Has done" row.
+
+## Progress (tech-pm, 2026-11-13)
+
+- First CSE data-quality report: `ops/insights/I-404-cse-data-quality.md`. You can rerun it with `python evals/kb_quality.py` (on `wbs/2.2-harness`, 1bff8b2).
+- All three "Done when" items are now met. Still open: moving the gold sets out of `kb/src/kb/eval/` (with tech-3) and posting results on the trails (the Entire login has no project access).
