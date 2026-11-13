@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["requests", "pillow", "pypdf"]
+# dependencies = ["requests", "pillow", "pypdf", "python-pptx"]
 # ///
 """OCR the CSE programme's papers and notes through the Datalab API.
 
@@ -17,6 +17,8 @@ from Datalab's servers after download.
 """
 import argparse, base64, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from codes import to_alias  # noqa: E402  kg/ program files hold course-code aliases
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "Internal Scrapped Data"
@@ -25,26 +27,11 @@ API = "https://www.datalab.to/api/v1/convert"
 PRICE_PER_PAGE = {"lite": 0.0005, "fast": 0.004, "balanced": 0.004, "accurate": 0.01}  # pricing page, 2026-11-11
 MIME = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}  # API rejects octet-stream
 EXTS = set(MIME)  # pptx is read locally for free
-ASSESSMENT = re.compile(r"PYQ|Question Papers|POST 2018|quiz|soln|solution|tutorial|assignment|lab|\bES\b|\bMS\b|E\.S|M\.S|MSE|ESE|end ?sem|mid ?sem", re.I)
 
 
 def program_courses():
     p = json.loads((REPO / "kg/cse/program.json").read_text(encoding="utf-8"))
     return {c for cs in [*p["semesters"].values(), *p.get("electives", {}).values()] for c in cs}
-
-
-def scope(path, common):
-    """'cs', 'common' or None (out of scope). Books are always out."""
-    s = path.as_posix()
-    if "/BOOK/" in s or "z-lib" in s.lower():
-        return None
-    if "/B.Tech/CS/" in s or "POST 2018 Papers/CSE/" in s or "Old Question Papers/B.Tech/CS/" in s:
-        return "cs"
-    m = re.search(r"/B\.Tech/[A-Z]+/([A-Z]{2}\d{4})", s) or re.search(r"\b([A-Z]{2})[ -]*?(\d{4})\b", path.name.upper())
-    code = (m.group(1) if m and m.lastindex == 1 else m.group(1) + m.group(2)) if m else None
-    if code and code.startswith("CS"):
-        return "cs"
-    return "common" if code in common else None
 
 
 def pages(path):
@@ -61,19 +48,52 @@ def pages(path):
         return 0
 
 
+INVENTORY = REPO / "work" / "inventory_final.csv"
+# Semester 1-2 pairs: the inventory writes the code printed on the page; the graph has a tree for one of each pair.
+PAIRED = {"CH1101": "CH1201", "PH1201": "PH1101", "EE1201": "EE1101", "CE1201": "CE1101", "ME1102": "ME1202",
+          "old:CS102": "CS1201"}  # old code: its one new file is slides on trees (Data Structure)
+ASSESS_KINDS = {"pyq", "solution", "tutorial", "assignment", "lab"}
+
+
 def plan():
-    """Unique in-scope files in priority order: CS assessments, CS notes, common assessments, common notes."""
-    common = {c for c in program_courses() if not c.startswith("CS")}
+    """Unique in-scope files in priority order: CS assessments, CS notes, common assessments, common notes.
+
+    The raw folder was reorganised on 2026-11-12, so scope comes from the content-checked inventory
+    (joined by hash through catalog.csv), not from paths. Files OCR'd before keep their ledger scope and kind,
+    and their course hint and folder from the path they had then, so earlier tags still line up.
+    """
+    import csv
+    sys.path.insert(0, str(Path(__file__).parent))
+    inv = {r["sha256"]: r for r in csv.DictReader(INVENTORY.open(encoding="utf-8"))}
+    by12 = {s[:12]: s for s in inv}
+    ledger = OUT / "ledger.jsonl"
+    done = {r["sha"]: r for r in map(json.loads, ledger.read_text(encoding="utf-8").splitlines() if ledger.exists() else [])}
+    # frozen copy of the manifest from before the raw folder was reorganised (clean.py rewrites manifest.json)
+    man = REPO / "work" / "03_clean" / "manifest_before_reorg.json"
+    prior = {m["sha"]: m for m in json.loads(man.read_text(encoding="utf-8"))} if man.exists() else {}
+    progs = set()
+    for b in ("cse", "aids"):
+        p = json.loads((REPO / f"kg/{b}/program.json").read_text(encoding="utf-8"))
+        progs |= {c for cs in [*p["semesters"].values(), *p.get("electives", {}).values()] for c in cs}
     seen, files = set(), []
-    for p in sorted(RAW.rglob("*")):
-        if not p.is_file() or p.suffix.lower() not in EXTS or not (sc := scope(p, common)):
+    for row in csv.DictReader((RAW / "catalog.csv").open(encoding="utf-8")):
+        p = RAW / row["path"]
+        sha = by12.get(row["sha256_12"])
+        if not sha or sha in seen or p.suffix.lower() not in EXTS | {".pptx"}:
             continue
-        sha = hashlib.sha256(p.read_bytes()).hexdigest()
-        if sha in seen:
-            continue
+        r = inv[sha]
+        if sha in done:
+            sc, kind = done[sha]["scope"], done[sha]["kind"]
+            # files were renamed after the first clean: keep the hint and folder it saw
+            hint, folder = (prior[sha]["course_hint"], prior[sha]["folder"]) if sha in prior else (PAIRED.get(r["course"], r["course"]), p.parent.name)
+        else:
+            code = PAIRED.get(r["course"], r["course"])
+            cs = code.startswith(("CS", "old:CS")) and ("cse" in r["branch"] or "aids" in r["branch"])
+            if r["kind"] == "book" or not (cs or to_alias(code) in progs) or not re.search("cse|aids|common", r["branch"]):
+                continue
+            sc, kind, folder, hint = ("cs" if cs else "common"), ("assessment" if r["kind"] in ASSESS_KINDS else "notes"), p.parent.name, code
         seen.add(sha)
-        kind = "assessment" if ASSESSMENT.search(p.relative_to(RAW).as_posix()) else "notes"
-        files.append({"path": p, "sha": sha, "scope": sc, "kind": kind, "pages": pages(p)})
+        files.append({"path": p, "folder": folder, "hint": hint, "sha": sha, "scope": sc, "kind": kind, "pages": pages(p)})
     order = {("cs", "assessment"): 0, ("cs", "notes"): 1, ("common", "assessment"): 2, ("common", "notes"): 3}
     return sorted(files, key=lambda f: (order[f["scope"], f["kind"]], f["path"].as_posix()))
 
@@ -178,6 +198,21 @@ def main():
     if not a.run:
         print("dry run: nothing uploaded. Add --run to upload.")
         return
+
+    for f in [f for f in todo if f["path"].suffix.lower() == ".pptx"]:  # free, local, never uploaded
+        from pptx import Presentation
+        try:
+            slides = Presentation(f["path"]).slides
+        except Exception as e:  # one damaged deck must not stop the batch
+            print(f"pptx FAIL {f['sha'][:12]}: {e}")
+            continue
+        md = "\n\n".join(f"{{{n}}}" + "-" * 48 + "\n\n" + "\n".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame)
+                         for n, s in enumerate(slides))
+        (OUT / f["sha"]).mkdir(parents=True, exist_ok=True)
+        (OUT / f["sha"] / "result.md").write_text(md, encoding="utf-8")
+        f["pages"] = len(slides)
+        print(f"pptx {f['sha'][:12]} {len(slides)} slides, read locally")
+    todo = [f for f in todo if f["path"].suffix.lower() != ".pptx"]
 
     key = api_key()
     for i, f in enumerate(todo, 1):

@@ -52,10 +52,6 @@
     "requires_untaught": "distributed_system_characteristics"
   },
   {
-    "skill": "hardware_security",
-    "requires_untaught": "cache_basics"
-  },
-  {
     "skill": "hypervisors_vm_management",
     "requires_untaught": "virtualization_basics"
   },
@@ -84,8 +80,8 @@
     "requires_untaught": "distributed_file_systems"
   },
   {
-    "skill": "tlb",
-    "requires_untaught": "cache_basics"
+    "skill": "mips_arithmetic_memory",
+    "requires_untaught": "mips_instruction_formats"
   },
   {
     "skill": "vm_forensics",

@@ -15,6 +15,8 @@ no_text (scanned and not OCR'd yet: needs a look at the page), unreadable.
 import csv, hashlib, json, re, sys
 from collections import Counter
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from codes import to_real  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "Internal Scrapped Data"
@@ -41,11 +43,11 @@ def catalogue():
     """code -> (title, branch). Semester 1-2 courses of any programme are 'common'."""
     names, progs = {}, {}
     for p in REPO.glob("kg/*/courses/*.json"):
-        c = json.loads(p.read_text(encoding="utf-8"))
+        c = json.loads(to_real(p.read_text(encoding="utf-8")))  # kg/ holds aliases; raw data real codes
         names[c["course_id"].split("_")[0]] = c["course_name"]
     common = set()
     for p in REPO.glob("kg/*/program.json"):
-        prog = json.loads(p.read_text(encoding="utf-8"))
+        prog = json.loads(to_real(p.read_text(encoding="utf-8")))
         for sem, cs in prog["semesters"].items():
             for c in cs:
                 c = c.split("_")[0]

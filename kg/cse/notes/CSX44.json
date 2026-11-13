@@ -1,0 +1,1595 @@
+[
+ {
+  "id": "n_csx44_5b71d4_fd6f27e3",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Chapter 3 scope and learning goals",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_2d06e611",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Payment scenario, data layers and state transitions",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_7ef87bba",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Generic transaction fields and structure",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_9ba81412",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Serialization and transaction identifiers",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_d752cfe1",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transaction lifecycle, validation and finality",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.5
+   },
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_9892844e",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "UTXO model, inputs and outputs",
+  "pages": [
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_784be4c2",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "UTXO worked example and value conservation",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_e765f985",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Change, coin selection, UTXO set, double spending",
+  "pages": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.6
+   },
+   {
+    "skill": "blockchain_attacks",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_1160171f",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "UTXO calculation knowledge check and answers",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_de092aae",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Account model, nonces and UTXO comparison",
+  "pages": [
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "ethereum_evm_gas",
+    "w": 0.5
+   },
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_4c012098",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transaction fees and the mempool",
+  "pages": [
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.5
+   },
+   {
+    "skill": "ethereum_evm_gas",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_f0f2792d",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Why pending transactions differ across nodes",
+  "pages": [
+   43
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_3a0eb414",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Block header and body structure",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "blocks_chaining",
+    "w": 0.7
+   },
+   {
+    "skill": "merkle_trees",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_a8dd460e",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Previous-block hash and Merkle root",
+  "pages": [
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "blocks_chaining",
+    "w": 0.5
+   },
+   {
+    "skill": "merkle_trees",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_93f1133e",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transaction ordering within a block",
+  "pages": [
+   48
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_080d7316",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Block timestamp limits and clock skew",
+  "pages": [
+   49
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_6a04f218",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Block size and capacity tradeoffs",
+  "pages": [
+   50
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_research_topics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_c2fed290",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Coinbase transaction and asset creation",
+  "pages": [
+   51
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_network_mining",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_b4449c28",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Coin versus token comparison",
+  "pages": [
+   52
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_f1f62235",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Full nodes versus lightweight clients",
+  "pages": [
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "full_light_nodes_explorers",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_7670ed78",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Explorer fields for block 966,591",
+  "pages": [
+   55,
+   56,
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "full_light_nodes_explorers",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_fd246075",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Block size and interval in explorer",
+  "pages": [
+   59,
+   60
+  ],
+  "covers": [
+   {
+    "skill": "full_light_nodes_explorers",
+    "w": 0.5
+   },
+   {
+    "skill": "proof_of_work",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_8f718389",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transaction value: average, median, inputs",
+  "pages": [
+   61,
+   62,
+   63,
+   64,
+   65
+  ],
+  "covers": [
+   {
+    "skill": "full_light_nodes_explorers",
+    "w": 0.5
+   },
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_8e6aa4e2",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transaction outputs and inputs counts",
+  "pages": [
+   66,
+   67,
+   68
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_74bd7f25",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "SegWit and witness data explained",
+  "pages": [
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_a795718b",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transaction fees and fee rates",
+  "pages": [
+   77,
+   78,
+   79,
+   80
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_5853a954",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Average and median fee, header fields",
+  "pages": [
+   81,
+   82,
+   83
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.3
+   },
+   {
+    "skill": "merkle_trees",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_51ea9b0a",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Mining difficulty and nonce",
+  "pages": [
+   84,
+   85,
+   86
+  ],
+  "covers": [
+   {
+    "skill": "proof_of_work",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_3047ef2f",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Bits, target and block weight",
+  "pages": [
+   87,
+   88,
+   89,
+   90
+  ],
+  "covers": [
+   {
+    "skill": "proof_of_work",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_0d2979fc",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Block reward: subsidy plus fees",
+  "pages": [
+   91,
+   92
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_network_mining",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_52de5813",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Block fields as a settlement analogy",
+  "pages": [
+   93,
+   94
+  ],
+  "covers": [
+   {
+    "skill": "merkle_trees",
+    "w": 0.35
+   },
+   {
+    "skill": "blocks_chaining",
+    "w": 0.35
+   },
+   {
+    "skill": "proof_of_work",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_7f8a759c",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Block height, confirmations and privacy",
+  "pages": [
+   95,
+   96
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.4
+   },
+   {
+    "skill": "blockchain_privacy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_10ac0085",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Common transaction errors",
+  "pages": [
+   97
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.6
+   },
+   {
+    "skill": "wallets_keys",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_7b65553b",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Indian example: agricultural supply chain",
+  "pages": [
+   98
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_applications",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_2cb77fd6",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Indian example: university credit transfer",
+  "pages": [
+   99
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_applications",
+    "w": 0.5
+   },
+   {
+    "skill": "blockchain_types",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_846829f5",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transaction life cycle and UTXO quiz",
+  "pages": [
+   100,
+   101,
+   102,
+   103
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.6
+   },
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_edeb55be",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transaction status and Merkle root quiz",
+  "pages": [
+   104,
+   105,
+   106,
+   107
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.6
+   },
+   {
+    "skill": "merkle_trees",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_aad89220",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Common misconceptions about wallets and transactions",
+  "pages": [
+   108
+  ],
+  "covers": [
+   {
+    "skill": "wallets_keys",
+    "w": 0.3
+   },
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.3
+   },
+   {
+    "skill": "ethereum_evm_gas",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_de5c3653",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transaction data design checklist",
+  "pages": [
+   109
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.6
+   },
+   {
+    "skill": "blockchain_attacks",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_6126dc57",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Chapter summary: transactions",
+  "pages": [
+   110
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_9163ccc9",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Chapter summary: state models",
+  "pages": [
+   111
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.5
+   },
+   {
+    "skill": "ethereum_evm_gas",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_081847f0",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Chapter summary: blocks and storage",
+  "pages": [
+   112
+  ],
+  "covers": [
+   {
+    "skill": "blocks_chaining",
+    "w": 0.5
+   },
+   {
+    "skill": "full_light_nodes_explorers",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_67cb17e7",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Key terminology review",
+  "pages": [
+   113
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.4
+   },
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.3
+   },
+   {
+    "skill": "blocks_chaining",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_01c6b947",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Revision questions on transactions and blocks",
+  "pages": [
+   114
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.4
+   },
+   {
+    "skill": "merkle_trees",
+    "w": 0.3
+   },
+   {
+    "skill": "blocks_chaining",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_9bfc20dd",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Classroom discussion questions",
+  "pages": [
+   115
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_applications",
+    "w": 0.5
+   },
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_5b71d4_4de46d1e",
+  "course_id": "CSX44",
+  "from_source": "src_5b71d41b0fe1",
+  "title": "Transition to consensus and networks",
+  "pages": [
+   116
+  ],
+  "covers": [
+   {
+    "skill": "bft_consensus",
+    "w": 0.3
+   },
+   {
+    "skill": "proof_of_work",
+    "w": 0.3
+   },
+   {
+    "skill": "proof_of_stake",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_3b70cc6d",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Course roadmap and learning objectives",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "decentralization_trust",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_6f263cf2",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Ledgers: records, events and state",
+  "pages": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.6
+   },
+   {
+    "skill": "decentralization_trust",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_378c2368",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Centralized record keeping and its risks",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "decentralization_trust",
+    "w": 0.7
+   },
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_cf0ea816",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Different meanings of trust",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "decentralization_trust",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_c7ddf1c3",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Distributed systems and database architectures",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "decentralization_trust",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_e091ac6d",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Historical path toward blockchain",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_history",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_dd1daa3c",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Digital money problem and double spending",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_attacks",
+    "w": 0.5
+   },
+   {
+    "skill": "decentralization_trust",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_d71d3614",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Bitcoin's high-level contribution",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "bitcoin_network_mining",
+    "w": 0.6
+   },
+   {
+    "skill": "proof_of_work",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_0fe1c8bc",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Blockchain definition and block structure",
+  "pages": [
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "blocks_chaining",
+    "w": 0.6
+   },
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_4c79f0cb",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Nodes, propagation and consensus roles",
+  "pages": [
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "proof_of_work",
+    "w": 0.4
+   },
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_a8f2a7e7",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Wallets, addresses, keys and signatures",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "wallets_keys",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_57ab18f4",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Introductory transaction walkthrough",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.6
+   },
+   {
+    "skill": "wallets_keys",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_7fc1feb2",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Hashes, hash pointers and tamper evidence",
+  "pages": [
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "crypto_hash_properties",
+    "w": 0.5
+   },
+   {
+    "skill": "blocks_chaining",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_5f34706c",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Transparency, traceability and auditability",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_2790a616",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Decentralization and fault tolerance",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "decentralization_trust",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_248d8735",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Pseudonymity versus anonymity",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_privacy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_fd60ab01",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Public, private, consortium and permissioned types",
+  "pages": [
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_cd2b3fae",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Blockchain versus database and use cases",
+  "pages": [
+   43,
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_applications",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_96422ed7",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Benefits, limitations and myths",
+  "pages": [
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_applications",
+    "w": 0.5
+   },
+   {
+    "skill": "decentralization_trust",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_ca74a075",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Knowledge check and architecture MCQ",
+  "pages": [
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_applications",
+    "w": 0.6
+   },
+   {
+    "skill": "decentralization_trust",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx44_fdb52e_ed1d2e5b",
+  "course_id": "CSX44",
+  "from_source": "src_fdb52ececc38",
+  "title": "Chapter summary and terminology review",
+  "pages": [
+   52,
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

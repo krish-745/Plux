@@ -20,8 +20,8 @@ Every course module must be defined as a node in our DAG. The node must explicit
 **Required JSON Structure:**
 ```json
 {
-  "node_id": "MA2101_M1",
-  "course_id": "MA2101",
+  "node_id": "MAX03_M1",
+  "course_id": "MAX03",
   "course_type": "Core",
   "course_name": "Design and Analysis of Algorithms",
   "credits": 4,
@@ -40,7 +40,7 @@ Every course module must be defined as a node in our DAG. The node must explicit
 ```json
 {
   "question_id": "q_algo_m1_01",
-  "parent_node_id": "MA2101_M1",
+  "parent_node_id": "MAX03_M1",
   "question_type": "continuous_grading",
   "tested_micro_skills": [
     "micro_complexity_analysis"

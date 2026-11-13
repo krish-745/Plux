@@ -12,17 +12,17 @@ Skill ─requires─ Skill        (prerequisite; may cross courses)
 - **Course**: one per syllabus entry.
 - **Topic**: any node with children. A course's top-level topics are its **macro skills** and its **modules**, in syllabus order.
 - **Skill**: a node with no children. It is the smallest unit: questions test it and mastery is tracked on it. One skill should be checkable by one short question.
-- **Depth is free.** CS1101 goes 3 levels deep in most places and 4 under control flow. CS1201 sorting goes 5 deep (course → Search and sorting → Sorting → n log n sorts → merge sort).
-- **One node per concept.** A concept is defined once, in the course that first teaches it. A later course that covers it again adds a `ref` to that node instead of copying it. The node then rolls up into both courses (for example, CS2101's analysis framework reuses CS1201's asymptotic notations).
+- **Depth is free.** CSX02 goes 3 levels deep in most places and 4 under control flow. CSX03 sorting goes 5 deep (course → Search and sorting → Sorting → n log n sorts → merge sort).
+- **One node per concept.** A concept is defined once, in the course that first teaches it. A later course that covers it again adds a `ref` to that node instead of copying it. The node then rolls up into both courses (for example, CSX06's analysis framework reuses CSX03's asymptotic notations).
 - **Provenance.** `source: "syllabus"` means the name comes from the syllabus text. `inferred` (the default) means we broke it down further. Inferred nodes need a human check.
 
-## Source files: `kg/courses/<COURSE_ID>.json`
+## Source files: `kg/<folder>/courses/<COURSE_ID>.json`
 
-One file per course, nested so it reads like the syllabus:
+One file per course, nested so it reads like the syllabus. `<folder>` is `common` (first-year courses), `cse` or `aids`:
 
 ```json
 {
-  "course_id": "CS2101", "course_name": "Algorithm", "course_type": "Core",
+  "course_id": "CSX06", "course_name": "Algorithm", "course_type": "Core",
   "semester": 3, "ltpc": "3-0-3-4.5", "credits": 4.5,
   "topics": [
     {"id": "analysis_framework", "name": "Analysis framework", "source": "syllabus", "children": [
@@ -40,9 +40,9 @@ One file per course, nested so it reads like the syllabus:
 | `children` | Present means topic; absent means leaf skill. |
 | `ref` | Reuses a node defined anywhere, with its whole subtree. It must not point to its own ancestor. |
 | `requires` | Leaf skills only. It may name a leaf or a topic; a topic means all of its leaves. The target must be taught in the same or an earlier semester. A skill from an elective counts only if it is in the same course or brought in with a `ref`, because a student may skip any elective. |
-| `course_type` | `Core`, `DE` (department elective), `IDE`, `Minor` or `HSS`. |
+| `course_type` | `Core`, `DE` (department elective) or `IDE` (interdisciplinary elective). |
 
-## Generated files: `python kg/build.py` → `kg/out/`
+## Generated files: `python kg/build.py` → `kg/<programme>/out/` (for example `kg/cse/out/`)
 
 Validates everything above and fails with a list of every problem.
 
@@ -61,16 +61,14 @@ Questions and note chunks hang off leaf skills with weighted links. They never c
 | File | Holds |
 | --- | --- |
 | `kg/sources.json` | One row per original file: `id` (`src_<sha12>`), `sha256`, `kind`, `course_id`, a neutral `label`, `pages`. No file names: the originals contain people's names. |
-| `kg/<branch>/questions/<COURSE>.json` | `{"stems": [...], "questions": [...], "unmatched": [...]}` |
-| `kg/<branch>/notes/<COURSE>.json` | A list of note chunks |
+| `kg/<folder>/questions/<COURSE>.json` | `{"stems": [...], "questions": [...], "unmatched": [...]}` |
+| `kg/<folder>/notes/<COURSE>.json` | A list of note chunks |
 
 Question fields: `id`, `course_id`, `source_kind` (`pyq`, `tutorial`, `assignment`, `derived`), `from_source`, `exam`, `year`, `number`, `marks`, `paper_marks`, `format` (`mcq`, `msq`, `short`, `long`, `numeric`, `code`, `proof`), optional `stem` (shared setup in the same file), `derived_from` (a note id, only for `derived`), `tests` (`[{"skill", "w"}]`, leaf skills, weights sum to 1) and `review`.
 
+**Generated questions and solutions (2026-11-12).** A `derived` question is model-written from one note (`derived_from` the note id) and is objective (`mcq`, `msq` or `numeric`; `build.py` rejects any other format). Its id is `<note id>_d1`, it shares the note's `from_source`, and it `tests` what the note covers, scaled to sum to 1. PYQs are never rewritten or converted: each gets a worked solution as asked. Options, answer keys and solutions are text, so they live in `work/06_text/answers.json` (`{id: {options, answer, solution, written_by}}`, or `{unsolvable: reason}` when the OCR text lacks a figure or data, or the note had nothing testable), never in `kg/`. The flow is `uv run pipeline/prep_gen.py [COURSE...]`, then a Haiku subagent per batch following `pipeline/GENERATE.md`, then `pipeline/check_gen.py <in> <out>` (the independent checker), then `link.py` (which reads `work/08_gen/out/`). Everything is `review.status: proposed` with `written_by`. No person has checked Haiku's answer keys.
+
 Note fields: `id` (`n_<course>_<source sha6>_<first 8 hex of the chunk text's sha256>`, so re-chunking keeps ids stable), `course_id`, `from_source`, `title`, `pages`, `covers` (`[{"skill", "w"}]`, leaf skills, weights sum to at most 1) and `review`.
-
-A note may carry `duplicate_of` (another note's id): it repeats the same slides as that note, which is the copy to keep. `build.py` requires the target to exist and not itself be a duplicate, keeps duplicates in `graph.json` but out of `skill_to_notes`, so retrieval returns only the kept copy.
-
-`kg/skill_definitions.json` holds one sentence per leaf skill: `{skill id: {"definition": ..., "review": {"status": "proposed"|"approved", "written_by"|"by": ...}}}`. It is optional; `build.py` checks the ids are leaf skills, the text is 5 to 40 words and an approval names a handle, and `coverage.json` lists `skills_without_definition`. Written by a model from the skill name, module and course only, so every definition is `proposed`.
 
 `review.status` is `proposed` (tagged by a model, unchecked) or `approved` (`review.by` must be a handle from `team.yaml`). On notes, `review.tagged_from` is `full_text` (the tagger read the whole chunk) or `title` (first pass, from the title and opening words only: trust it less). `unmatched` holds questions no skill fits, with a `missing` description: they are gaps in the skill graph, not errors.
 
@@ -78,7 +76,7 @@ The question and note text is not in `kg/`. `pipeline/link.py` writes it to `wor
 
 These files are generated by the pipeline in `pipeline/` (register and OCR, clean, chunk, tag, link). Run `uv run pipeline/link.py` after re-tagging; it rewrites them. Note tags live in two folders: `work/05_tag/out/` (full text) wins over `work/05_tag/out_v1/` (title pass) for the same chunk. `uv run pipeline/prep_tag.py` writes batches only for chunks with no full-text tag yet, and `uv run pipeline/check_tags.py <batch> <output>` checks a tagger's output.
 
-**How note chunks are cut (current method, 2026-11-11).** `chunk.py` makes small rule chunks (slide headings, up to 600 words; a single page over 600 words is cut at its headings). A model then reads them and decides which neighbouring chunks form one topic, and tags each topic, in one call per batch of about 40 (`pipeline/GROUP_AND_TAG.md`; Haiku ran it for all CSE notes: 2,189 rule chunks became 1,340 topic groups). `check_groups.py` checks every batch independently, `apply_groups.py` merges the chunk files and writes the tag lines, then `link.py` and `build.py` run. The model returns chunk numbers and tags, never text, so no note text can be altered. Against Sonnet's earlier per-chunk tags on 1,923 identical chunks the top skill matched 90% of the time. A group covers at most 3 skills, so minor skills can disappear: 31 skills that had a note before have none now, 21 gained one. Six hand-written overrides (`tagged_by: claude-session-manual`) cover the CS1101 binary-search notes, because the model was not shown CS1201's skills for CS1101 notes. The earlier method (Sonnet tags on rule chunks, then `merge_chunks.py` joining neighbours with the same skills) is kept in `work/*_sonnet`.
+**How note chunks are cut (current method, 2026-11-11).** `chunk.py` makes small rule chunks (slide headings, up to 600 words; a single page over 600 words is cut at its headings). A model then reads them and decides which neighbouring chunks form one topic, and tags each topic, in one call per batch of about 40 (`pipeline/GROUP_AND_TAG.md`; Haiku ran it for all CSE notes: 2,189 rule chunks became 1,340 topic groups). `check_groups.py` checks every batch independently, `apply_groups.py` merges the chunk files and writes the tag lines, then `link.py` and `build.py` run. The model returns chunk numbers and tags, never text, so no note text can be altered. Against Sonnet's earlier per-chunk tags on 1,923 identical chunks the top skill matched 90% of the time. A group covers at most 3 skills, so minor skills can disappear: 31 skills that had a note before have none now, 21 gained one. Six hand-written overrides (`tagged_by: claude-session-manual`) cover the CSX02 binary-search notes, because the model was not shown CSX03's skills for CSX02 notes. The earlier method (Sonnet tags on rule chunks, then `merge_chunks.py` joining neighbours with the same skills) is kept in `work/*_sonnet`.
 
 Other scripts in `pipeline/`:
 
@@ -87,18 +85,19 @@ Other scripts in `pipeline/`:
 | `merge_chunks.py` | Earlier method, superseded by the semantic grouping above. After tagging: joins neighbouring chunks that got the same skill set, up to 600 words, and averages their weights. The joined chunk keeps the first pid and lists the others in `merged_pids`; its note id changes because the text hash does. Back up `work/04_chunks` and `work/05_tag/out` first |
 | `audit_chunks.py` | Sizes, generic titles, tag status and same-skills-as-previous per chunk, written to `work/audit.json` |
 | `scrub_work.py` | Applies `clean.py`'s email and roll-number rules to the live working copies after a rule changes, without re-chunking |
-| `dedupe_notes.py` | Finds near-duplicate notes (the same slides in several decks). `link.py` calls it and sets `duplicate_of` on the weaker copy (the shorter text; ties keep the smaller id); run on its own it only writes `work/duplicates.json` |
+| `dedupe_notes.py` | Finds near-duplicate notes (the same slides in several decks). `link.py` calls it and drops the weaker copy (the shorter text; ties keep the smaller id), so the JSON never holds duplicates; run on its own it only writes `work/duplicates.json` |
 | `GROUP_AND_TAG.md`, `check_groups.py`, `apply_groups.py` | Group and tag in one model call: the task for a subagent, an independent checker, and the step that merges the chunk files and writes the tag lines `link.py` reads |
-| `prep_defs.py`, `DEFINE_SKILLS.md`, `check_defs.py`, `apply_defs.py` | One-line skill definitions: batch the skills by course, the task for a subagent, an independent checker, and the step that writes `kg/skill_definitions.json` |
 | `compare_tags.py`, `compare_groups.py`, `gold_sample.py` | Checking: a model run against the first run's tags, Haiku's chunk groups against the merge rule, and a 30-item sheet for hand-checking |
+
+**Course codes are aliases (2026-11-13).** `kg/` never holds the institute's course codes. Every course id, module id, item id, label and file name uses an invented alias: two letters, `X`, two digits (`CSX07`; the letters keep the department). `build.py` fails if a real-shaped code (capitals and three or four digits) appears anywhere in `kg/` outside `out/`. The table from real code to alias is `pipeline/course_aliases.json`. It is internal and never shipped, and it is never regenerated, because every id here and every pipeline output in `work/` depends on it; new codes are only appended. The pipeline keeps real codes, since the raw data uses them, and converts at the boundary with `pipeline/codes.py`: `to_alias()` wherever its data meets `kg/` (`link.py`, `prep_tag.py`, `prep_gen.py`, `ocr_datalab.py`), and `to_real()` only in the inventory tools that compare `kg/` with raw folder names. `pipeline/` and `kb/` still contain real codes. For a submission copy of the whole repo, run `uv run pipeline/codes.py <SUBMISSION_DIR>`: it rewrites that copy, drops the table and fails if a real code is left. To add a course, first add its real code to the table with the next free alias for its department, then name the course file and every id by the alias.
 
 To try another model without touching the first run, set `FUNDA_SFX` (for example `_pilot`): `chunk.py`, `prep_tag.py` and `link.py` then read and write `work/04_chunks<sfx>` and `work/05_tag<sfx>`, and `link.py` writes `work/kg<sfx>` and `work/06_text<sfx>` instead of `kg/` and `work/06_text`. `FUNDA_BATCH` sets the chunks per batch (default 70; use about 40 for Haiku). Pilot result so far: Haiku agreed with the Sonnet tags on the top skill for 91% of 75 notes and 89% of 19 questions.
 
 Papers whose folder has an old pre-2018 code (`old:CSxxx`) are assigned to a current course by the tagger from the paper's own content. `work/old_code_mapping.csv` lists each assignment with its evidence and a confidence; three are low. Notes and questions that fit no skill are listed in `work/gap_list.md`.
 
-`clean.py` removes emails and roll numbers of batch years 15 to 29 as well as the name, roll and institute rules above. `scripts/anonymity-check.sh` also fails on a roll-number pattern or an email address in any tracked file.
+`clean.py` removes emails and roll numbers of batch years 15 to 29 as well as its name, roll and institute rules. `scripts/anonymity-check.sh` also fails on a roll-number pattern or an email address in any tracked file.
 
-Extra outputs per programme in `out/`: `index.json` (`skill_to_questions`, `skill_to_notes`, `question_to_skills`, `skill_to_prereqs`), `questions.json` (§3 format, `parent_node_id` derived as the item's course module teaching most of its skills, `difficulty_weight` = marks / paper marks or 0.5) and `coverage.json` (skills with no questions or notes, counts per course, unmatched questions). `graph.json` also gets `question` and `note` nodes with `tests`, `covers` and `derived_from` edges.
+Extra outputs per programme in `out/`: `index.json` (`skill_to_questions`, `skill_to_notes`, `question_to_skills`, `skill_to_prereqs`), `questions.json` (§3 format, `parent_node_id` derived as the item's course module teaching most of its skills, `difficulty_weight` = the question's 1 to 10 difficulty divided by 10, or 0.5 when it has none) and `coverage.json` (skills with no questions or notes, counts per course, unmatched questions). `graph.json` also gets `question` and `note` nodes with `tests`, `covers` and `derived_from` edges.
 
 ## Questions (§3)
 
@@ -111,3 +110,130 @@ Shape unchanged. `python kg/build.py questions.json` checks:
 ## Checks
 
 `python -m unittest kg/test_build.py` covers cycles, unknown refs, duplicate ids, prerequisites taught in a later semester, how topic prerequisites expand, shared-node roll-up and question validation.
+
+## Postgres (T006)
+
+Status: approved by tech-pm, 2026-11-13. This section is the one schema doc T006 asks for. T006 merges two models of the same graph: the JSON and `kg/build.py` on `wbs/4.1-skill-graph`, and the SQL migrations and retrieval code from `wbs/3.1-kb-ingest` (now in `kb/`). It says how the JSON above becomes tables in Postgres. The target model is D004 and is not restated here; this section maps the JSON onto tables and lists where it differs from D004. The tables are created by `kb/migrations/004_graph.sql` (tested by `kb/tests/test_graph_schema.py`) and filled by `python kg/build.py --load` (still to write).
+
+### Where edits live
+
+- The JSON files in `kg/` are the **seed**: reviewed in git, and the only input `build.py --load` reads.
+- The database is the **runtime copy**. Admin edits (PS §6) change the database and take effect at once; each one is logged in the `reviews` table from migration 001.
+- `build.py --load` fills the `kg_*` tables only when they are empty, so a container restart keeps admin edits. `build.py --load --reset` empties and reloads them in one transaction, and throws away admin edits. A later command will write reviewed edits back to the JSON so they survive a reset.
+
+### Tables
+
+One table per kind of item, plus one table of all nodes and one of all edges. Every item has a row in `kg_nodes` and a row in its own table with the same `id`, so both ends of every edge have a foreign key and every graph query is plain SQL. Names start with `kg_` because migration 002 already has a `courses` table.
+
+| Table | One row per | Columns |
+| --- | --- | --- |
+| `kg_nodes` | every item | `id` (the JSON id, text, primary key), `kind` (`course`, `topic`, `skill`, `question`, `stem`, `note`, `goal`) |
+| `kg_edges` | every link | `id` (bigserial, so a `reviews` row can name one edge), `src`, `dst` (both reference `kg_nodes.id`), `type` (`part_of`, `requires`, `tests`, `covers`, `derived_from`, `needs`), `w` (weight, 0 to 1, may be null); unique (`src`, `dst`, `type`) |
+| `kg_courses` | course | `id`, `name`, `course_code`, `programmes` (text array: `cse`, `aids`), `semester`, `course_type` (`Core`, `DE`, `IDE`), `credits`, `has_lab` |
+| `kg_topics` | topic | `id`, `name` |
+| `kg_goals` | career goal (`goal_software_engineer`, `goal_ai_engineer`) | `id`, `name` |
+| `kg_skills` | skill | `id`, `name`, `aliases` (text array) |
+| `kg_questions` | question or stem | `id`, `source` (`pyq`, `tutorial`, `assignment`, `derived`: the JSON's `source_kind`, same values), `format`, `question_text`, `difficulty` (1 to 10), `stem_id` (references `kg_questions.id`) |
+| `kg_question_sources` | question from a past paper, tutorial or assignment (`source` is `pyq`, `tutorial` or `assignment`) | `question_id` (primary key, references `kg_questions.id`), `document_id` (the file, references `documents.id`), `exam` (MSE, ESE, quiz; empty for tutorials and assignments), `year`, `number`, `marks`, `paper_marks` (empty when the file gives none) |
+| `kg_answers` | question with an answer key or a reason it has none | `question_id` (primary key, references `kg_questions.id`), `options` (text array, `mcq` and `msq` only), `answer`, `solution`, `unsolvable` (why there is no answer); exactly one of `answer` and `unsolvable` is set |
+| `kg_notes` | note | `id`, `name`, `document_id` (the file, references `documents.id`), `pages` (int array), `note_text` |
+
+- **Courses.** Each course is one file, even when both programmes teach it (53 of the 66 courses in the two `program.json` files), so one row per course is enough; `programmes` lists where it is taught. `elective` is not a separate column: a course is an elective when `course_type` is `DE` or `IDE`. `has_lab` is true when the P in the course's L-T-P-C is above 0.
+- **A topic or skill can belong to several courses.** No table names "the" course of a topic or skill. Each course that covers it links to it with its own `part_of` edge (the JSON's `ref`), and the courses an item belongs to are found by walking `part_of` up (a view, `kg_node_courses`). In CSE today 73 topics and skills have more than one parent.
+- **Each item sits in the table for its kind, enforced by the database.** `kg_nodes` is unique on (`id`, `kind`). Each item table has a `kind` column fixed by a CHECK (`kg_courses.kind = 'course'`, `kg_questions.kind IN ('question', 'stem')`, and so on) and a foreign key on (`id`, `kind`) to `kg_nodes`. A skill row that points at a note node is rejected on insert.
+- **Goals** (tech-1, 2026-11-13) are the two career goals in `docs/product/journeys.md`, Software engineer and AI engineer. Each links straight to leaf skills with a `needs` edge whose weight is the skill's relevance to that goal. The links come from `kg/goals.json`, written by `pipeline/apply_goals.py` from a model's ratings (`pipeline/GOALS.md`: every leaf skill rated for both goals, checked by `pipeline/check_goal_links.py`), and are `proposed` until a person checks them. The product's cards are not nodes: tech-2's T007 groups skills into cards separately. Cards with no course skill (mock rounds, timed sets, code review, a deployed project) are not in the graph.
+- **Stems** are `kg_questions` rows whose `kg_nodes.kind` is `stem`; a question points at its stem with `stem_id`. Stems have no difficulty and no `tests` edges.
+- **`kg_question_sources` covers past papers, tutorials and assignments** (tech-1, 2026-11-13). Derived questions have no row: their source is the note in their `derived_from` edge.
+- **Answers** come from `work/06_text/answers.json` through the text seed, like question text. 3,662 entries on 2026-11-13: 3,439 with an answer and solution (1,635 of them with options), 186 questions marked unsolvable, and 37 entries for notes that had nothing testable, which are not questions and are not loaded. No person has checked the answer keys yet.
+- **Files** are `documents` rows (stream 3), never file names: original file names contain people's names.
+- **Load order.** Courses are not nodes in `graph.json` today (402 CSE and 388 AIDS `part_of` links point at a course id), so the loader writes course rows first.
+- **Broken links stop the load.** 22 `tests` links (4 CSE, 18 AIDS, all from questions) point at a skill id that is not in the graph. The loader refuses edges with an unknown end and lists them; the fix goes in the JSON.
+- **CSE and AIDS share ids.** 6,722 ids are in both graphs with identical content, so they load once.
+- **Aliases** are other names for a skill ("DFA" for "deterministic finite automaton", "BST" for "binary search tree"). Keyword search expands a query with them (cse_kbv1 §7.3). They live in `kg/skill_aliases.json` (`{skill id: [alias, ...]}`, plus `_review`), written by `pipeline/apply_aliases.py` from a model's proposals (`pipeline/ALIASES.md`: 0 to 5 per skill, abbreviations and true synonyms only, never a broader or narrower idea; checked by `pipeline/check_aliases.py`). `build.py` checks the ids are leaf skills; the loader fills `kg_skills.aliases`. All `proposed` until a person checks them.
+- **Note vectors are per window, not per note** (I-402): 90% of notes are longer than the embedder's 256-token limit. Where the window rows live is the notes-and-chunks question below.
+- **Text** (`question_text`, `note_text`) is not in `kg/` today; it comes from a seed file (see Size budget). The columns are empty until then.
+- **Not carried over from the JSON:** the `missing` reason on unmatched questions, `tagged_from`, and the `ltpc` string (only `credits` and `has_lab` are kept).
+- **Derived things are views, not columns**: modules (a course's top-level topics), `teaches_micro`, `requires_micro`, `parent_node_id`, coverage, and per-programme gaps.
+
+### Weights
+
+Some edges have a weight `w` between 0 and 1; the others leave it null.
+
+| Edge | `w` means | Starting value |
+| --- | --- | --- |
+| `tests` (question → skill) | how much of the question is on this skill | from the tagger; a question's weights sum to 1 |
+| `covers` (note → skill) | how much of the note teaches this skill | from the tagger; a note's weights sum to at most 1 |
+| `part_of` (skill → topic) | how much of the topic this skill is | the skill's share of past-paper marks (marks × `tests` weight) among the topic's skills; an equal split when none has a past-paper question. A topic's skills sum to 1 |
+| `part_of` (topic → topic, topic → course) | not stored | none: the tree link only |
+| `requires` | not used yet | none |
+| `needs` (goal → skill) | how much the skill matters to the goal | a model's rating on a fixed scale (1.0 core, 0.7 important, 0.4 useful background, 0.2 marginal); 0 means no edge |
+
+Skill → topic `part_of` weights are computed by `build.py --load`, not stored in the JSON, because they change whenever questions are added. An admin may edit one; `--reset` recomputes it.
+
+### Question difficulty (1 to 10)
+
+Each question gets a difficulty from 1 (easiest in the database) to 10 (hardest in the database). The scale is comparative: it ranks every question against every other question, past papers, tutorials, assignments and derived questions together, CSE and AIDS together. Stems are not ranked, and neither are questions marked unsolvable in `kg_answers` (their text lacks a figure or data) until their text is fixed.
+
+- Only the final value is stored: `kg_questions.difficulty`, a whole number from 1 to 10. The loader computes it for all questions at once (`kg/load_pg.py` `difficulty_ranks`): the distinct raw scores, in order, are split into 10 contiguous groups as close to equal size as possible, so ties share a value, the easiest group gets 1, the hardest gets 10, and every level is used. (`cume_dist` left 1 and 2 empty and a stretched mid-rank left 2 and 5 empty, because 706 questions tie at the lowest score.)
+- Because the scale is comparative, adding questions changes everyone's value: the loader recomputes `difficulty` for every question whenever questions are added.
+- **Raw score: a model rating** (tech-1, 2026-11-13). `pipeline/DIFFICULTY.md` rates every question, with its stem, on four criteria scored 1 to 4: concepts combined, length of the work, insight needed, and amount of calculation. The raw score is their sum, 4 to 16. The flow is `pipeline/prep_difficulty.py` (batches), a Haiku subagent per batch, `pipeline/check_difficulty.py` (the checker), then `pipeline/apply_difficulty.py`, which writes `work/10_difficulty/ratings.json`; the loader ranks it (`kg/load_pg.py` `difficulty_ranks`). It is not stored in a table. Marks are not used: no derived question has marks and 268 of 1,915 other questions have none, so a marks-based rank would leave out half the questions. The rating is `proposed` until people check a sample.
+- **Later:** real student results replace the model rating. Switching the raw score rescores every question.
+
+### Review and trust labels (dropped for now)
+
+D004 puts `layer` (academic, curated, inferred) and `status` (proposed, reviewed, verified, contested, rejected) on every node and edge. This schema leaves them out (tech-1, 2026-11-13). **Drift from D004, for its owner to settle.** What this costs:
+- a link a model guessed and a link a person checked look the same;
+- D004 lets planning trust only `reviewed` or `verified` prerequisites, so stream 5 has no way to tell them apart;
+- an admin approval (PS §6) is recorded only as a row in the `reviews` table (`table_name` + `row_id`; an edge's `row_id` is its `id`), not on the item itself.
+
+Today nothing is reviewed anyway: every tag and every `requires` link in the JSON is `proposed`. `review.by` holds team handles and goes only into `reviews.reviewer`, never into anything that ships. D004's `edge_evidence` table is deferred.
+
+### Shared tables (one owner each)
+
+- **`documents`** (001, stream 3) is the one home for source files. `build.py --load` inserts a row only for a `sources.json` sha256 that is missing, never updates one, and fills only `sha256`, `title` (the neutral `label`), `doc_type` (`kind`), `course_code` (the alias), `page_count` and `bucket = 'kg_seed'`. It never fills `dev_path`. `dev_only` stays at its default (`true`) until the product lead clears a document to ship. A note or question finds its document by `from_source` → `sources.json` sha256 → `documents.sha256`.
+- **Course codes in the database are aliases everywhere** (tech-1, 2026-11-13): `kg_courses.course_code`, and also stream 3's `documents.course_code` and 002 `courses.code`, so the two sides join on the same code and the shipped database is anonymous. `kb/src/kb/load.py` (taken over from stream 3 under T006) converts with `pipeline/codes.py` `to_alias()` when it fills `documents` and `courses`; still to write.
+- **Courses and programmes** are modelled twice: migration 002 (stream 3: `courses`, `programmes`, `programme_courses`) and `program.json` plus the course files here. **Open question for the tech lead and tech-3:** which is the one home? This is the core of T006. Default unless they object: official facts (code, title, credits, course prerequisites) live in 002; the skill tree lives in `kg_nodes`, `kg_topics` and `kg_skills`; `kg_courses` exists only until 002's `courses` and `programme_courses` are filled, then becomes a view over them. Two mismatches to settle first: 002's `course_type` values (`core | elective | open | lab | other`) differ from the JSON's (`Core`, `DE`, `IDE`), and `CSX39_AIDS` is a node id, not a course code.
+
+### Notes and chunks: open question for the tech lead
+
+Migration 003 (`chunks`) cuts document pages into pieces of about 1,500 characters for free-text search. Notes are cut differently (by topic, across pages), so a note does not map onto chunks.
+
+| Option | What | Cost |
+| --- | --- | --- |
+| A (default unless the tech lead objects) | `kg_notes` keeps its own text and full-text index, and its vector windows sit in their own table (`kg_note_windows`: `note_id`, window number, `embedding halfvec(384)`). Skill lookups read `kg_notes`. `chunks` stays for documents that are not in the graph (other departments, rules) | Two text stores, and a search over everything has to query both. `chunks` stays `vector(384)` (003 unchanged) |
+| B | Write each note into `chunks` with a `note_id` column | One store, but `chunks` keys on a single page and a note spans pages, so 003 has to change |
+
+Under A, T006's retrieval tests check skill → notes → document → pages through `kg_notes`, and the 003 chunk tests keep passing unchanged.
+
+### Gaps against D004
+
+The JSON has no data for these; nothing is invented to fill them:
+- no Domain level above courses;
+- only `part_of`, no `IS_A`;
+- no `RELATED_TO` or `APPLIES_TO` links;
+- no Programme → Course → Module axis separate from the skill tree (modules are derived);
+- no LearningOutcome or ALU (waiting on the product lead, D004).
+
+### Graph queries: recursive SQL, no AGE
+
+Decided 2026-11-12: the graph is not loaded into Apache AGE. Multi-hop queries (all prerequisites of a skill, the path down from a course) are recursive SQL (`WITH RECURSIVE`) on `kg_edges`, D004 option D. I-401 measured this on the CSE graph: 30 of 30 prerequisite closures correct, about 0.8 ms per query against about 21 ms in AGE Cypher. The tech lead agreed on 2026-11-13; this replaces D005.
+
+- **Indexes:** `kg_edges (src, type)` for walking down and `kg_edges (dst, type)` for walking up ("which skills need this one").
+- **Cycles:** `build.py` already rejects `requires` cycles, and `UNION` (not `UNION ALL`) in each recursive query stops a walk even if one slips in.
+- **Image:** the Postgres image no longer needs the AGE package or `shared_preload_libraries=age` (I-401 option b). The Dockerfile belongs to stream 7.
+
+### Load the graph (the seed)
+
+`kg/seed/kg.seed.gz` (2.4 MB) is the whole graph in one file: every `kg_*` table with all text, answers, difficulty, goals and aliases, plus the `documents` rows it points at (without `dev_path` or `course_raw`). Anyone can fill a database from it, without the JSON, `work/` or the pipeline:
+
+    docker compose -f kb/compose.kb.yaml up -d
+    uv sync --project kb
+    uv run --project kb python kg/build.py --load-seed          # add --reset to replace a graph already loaded
+
+To change the graph: edit `kg/*.json` (or re-run the pipeline), then `uv run --project kb python kg/build.py --load --reset --export-seed`, which checks the JSON, loads it and rewrites the seed. The same graph gives the same file. `kb/tests/test_seed.py` fails if the seed is stale (its counts differ from what the JSON loads), if it holds a private term, a real course code or an email, or if it does not load into an empty database. The text in it comes from `work/06_text`, scrubbed by `pipeline/scrub_text.py` (course codes to aliases, unknown codes to `[course]`, emails, roll numbers, private terms, and three hand edits); `link.py` runs that scrub on every write. Text in git: the team has consent for the notes and papers (tech-1, 2026-11-13).
+
+### Size budget (planning for the strictest reading: data counts toward 5 GB)
+
+- The seed is `kg/*.json` plus one file of note and question text with precomputed vectors (`.jsonl.gz`). It holds no PDFs or page images, only anonymised text. Target: under 100 MB.
+- Vectors are `halfvec(384)`: half the size of `vector(384)`. The vector index needs `hnsw.ef_search` of 100 or more (I-401).
+- The text seed passes `scripts/anonymity-check.sh` before it is committed: notes can carry lecturer or institute names.

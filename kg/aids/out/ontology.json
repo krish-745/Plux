@@ -95,8 +95,11 @@
     "edge_detection",
     "frequency_domain_filtering",
     "geometric_image_transforms",
+    "homogeneous_coordinates",
     "image_convolution",
-    "image_reconstruction"
+    "image_reconstruction",
+    "transforms_2d",
+    "transforms_3d"
   ],
   "image_analysis": [
     "clustering_segmentation",
@@ -805,6 +808,8 @@
     "cpu_performance_power",
     "instruction_codes_formats",
     "instruction_cycle",
+    "mips_arithmetic_memory",
+    "mips_branches_procedures",
     "von_neumann_components"
   ],
   "memory_organization": [
@@ -1111,6 +1116,7 @@
   ],
   "ai_learning_intro": [
     "decision_tree_id3",
+    "least_squares_normal_equation",
     "naive_bayes_ai"
   ],
   "ai_applications_course": [
@@ -1151,6 +1157,7 @@
     "android_testing_debugging"
   ],
   "os_basics": [
+    "io_subsystem_design",
     "os_objectives",
     "os_types",
     "system_calls_dual_mode"
@@ -1184,6 +1191,8 @@
     "deadlock_prevention"
   ],
   "memory_management": [
+    "amat",
+    "cache_basics",
     "contiguous_allocation",
     "logical_physical_addresses",
     "page_table_structures",
@@ -1655,6 +1664,7 @@
   "pr_clustering": [
     "cluster_validity_indices",
     "fuzzy_cmeans",
+    "genetic_algorithm_basics",
     "gmm_em"
   ],
   "pr_feature_methods": [
@@ -1668,6 +1678,7 @@
     "structural_pr"
   ],
   "pl_intro": [
+    "compiler_vs_interpreter",
     "pl_design_criteria",
     "pl_history_evolution"
   ],

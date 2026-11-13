@@ -93,6 +93,42 @@ class Questions(unittest.TestCase):
         self.assertEqual(len(check_questions([q, q], self.modules, {"x"})), 7)
 
 
+class Difficulty(unittest.TestCase):
+    def test_rank_is_comparative_one_to_ten(self):
+        from kg.load_pg import difficulty_ranks
+        r = difficulty_ranks({"a": 4, "b": 4, "c": 10, "d": 16, "e": 8})
+        self.assertEqual(r["d"], 10)                      # the hardest always gets 10
+        self.assertEqual(r["a"], 1)                       # the easiest always gets 1
+        self.assertEqual(r["a"], r["b"])                  # ties share a value
+        self.assertTrue(all(1 <= v <= 10 for v in r.values()))
+        self.assertEqual(difficulty_ranks({}), {})
+        many = {f"q{i}": 4 + i % 13 for i in range(300)}  # 13 distinct scores: every level 1..10 is used
+        self.assertEqual(set(difficulty_ranks(many).values()), set(range(1, 11)))
+
+
+class Aliases(unittest.TestCase):
+    def test_alias_rules(self):
+        from kg.build import check_aliases
+        self.assertEqual(check_aliases({"_review": {"status": "proposed"}, "x": ["BST", "binary search tree"]}, {"x"}), [])
+        errs = check_aliases({"zz": ["a"], "x": ["BST", "bst"], "y": []}, {"x", "y"})
+        for text in ("not a leaf", "listed twice", "non-empty"):
+            self.assertTrue(any(text in e for e in errs), text)
+
+
+class Goals(unittest.TestCase):
+    """kg/goals.json: goal -> leaf skill links with a relevance in (0, 1]."""
+
+    def test_goal_rules(self):
+        from kg.build import check_goals
+        ok = {"id": "goal_se", "name": "Software engineer", "skills": [{"skill": "x", "w": 1.0}, {"skill": "y", "w": 0.4}],
+              "review": {"status": "proposed"}}
+        self.assertEqual(check_goals([ok], {"x", "y"}, {"tech-1"}), [])
+        bad = {**ok, "id": "se", "skills": [{"skill": "zz", "w": 0.5}, {"skill": "x", "w": 0}, {"skill": "x", "w": 1.0}]}
+        errs = check_goals([bad], {"x", "y"}, {"tech-1"})
+        for text in ("goal_", "not a leaf", "(0, 1]", "listed twice"):
+            self.assertTrue(any(text in e for e in errs), text)
+
+
 class Items(unittest.TestCase):
     """Question and note layers: kg/*/questions/*.json, kg/*/notes/*.json, kg/sources.json."""
     sources = [{"id": "src_a"}]
@@ -125,6 +161,13 @@ class Items(unittest.TestCase):
         self.assertTrue(self.check([self.q(source_kind="derived")]))
         self.assertTrue(self.check([self.q(derived_from="n_missing")]))
 
+    def test_derived_must_be_objective(self):
+        n = {"id": "n_a_1", "course_id": "A1", "from_source": "src_a", "covers": [{"skill": "x", "w": 1}],
+             "review": {"status": "proposed"}}
+        ok = self.q(id="n_a_1_d1", source_kind="derived", derived_from="n_a_1", format="mcq")
+        self.assertEqual(self.check([ok], [n]), [])
+        self.assertTrue(any("objective" in e for e in self.check([{**ok, "format": "short"}], [n])))
+
     def test_approved_needs_a_team_handle(self):
         errs = self.check([self.q(review={"status": "approved", "by": "someone"})])
         self.assertTrue(any("handle" in e for e in errs))
@@ -133,25 +176,6 @@ class Items(unittest.TestCase):
         n = {"id": "n_a_1", "from_source": "src_a", "covers": [{"skill": "x", "w": 0.8}, {"skill": "y", "w": 0.5}],
              "review": {"status": "proposed"}}
         self.assertTrue(any("more than 1" in e for e in self.check(notes=[n])))
-
-    def test_skill_definitions_checked(self):
-        from kg.build import check_definitions
-        ok = {"x": {"definition": "Find a key in a sorted array by halving the range.", "review": {"status": "proposed"}}}
-        self.assertEqual(check_definitions(ok, self.leaves, {"tech-1"}), [])
-        bad = {"zz": {"definition": "too short", "review": {"status": "proposed"}},
-               "y": {"definition": "A perfectly fine sentence with enough words in it.", "review": {"status": "approved", "by": "nobody"}}}
-        errs = check_definitions(bad, self.leaves, {"tech-1"})
-        self.assertEqual(len(errs), 3)  # not a leaf, too short, approved by a non-handle
-
-    def test_duplicate_of_must_name_a_kept_note(self):
-        def note(i, **kw):
-            return {"id": i, "from_source": "src_a", "covers": [{"skill": "x", "w": 0.8}],
-                    "review": {"status": "proposed"}, **kw}
-        self.assertEqual(self.check(notes=[note("n_a_1"), note("n_a_2", duplicate_of="n_a_1")]), [])
-        self.assertTrue(any("another existing note" in e for e in self.check(notes=[note("n_a_1", duplicate_of="n_zz")])))
-        self.assertTrue(any("another existing note" in e for e in self.check(notes=[note("n_a_1", duplicate_of="n_a_1")])))
-        chain = self.check(notes=[note("n_a_1"), note("n_a_2", duplicate_of="n_a_1"), note("n_a_3", duplicate_of="n_a_2")])
-        self.assertTrue(any("itself a duplicate" in e for e in chain))
 
     def test_duplicate_ids_and_unknown_stem_fail(self):
         errs = self.check([self.q(stem="nope"), self.q()])

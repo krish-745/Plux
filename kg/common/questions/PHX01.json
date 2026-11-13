@@ -1,0 +1,3760 @@
+{
+ "stems": [
+  {
+   "id": "q_phx01_ese2024_31de94_s5",
+   "from_source": "src_31de9483ef97",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_phx01_ese_bf418d_s2",
+   "from_source": "src_bf418dba2cd0",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_s1",
+   "from_source": "src_e44831f79f96",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_phx01_mse_bd9222_s8",
+   "from_source": "src_bd922207cc2c",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_phx01_tutorial2025_9aadd1_s5",
+   "from_source": "src_9aadd1d8295e",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_s4",
+   "from_source": "src_e6a978430e27",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_s5",
+   "from_source": "src_e6a978430e27",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_phx01_ese2024_31de94_1",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "1",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "time_dilation_length_contraction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_2",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "2",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lorentz_transformation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_3",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "euler_equations_rigid",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_4",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_5_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_ese2024_31de94_s5",
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_5_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_ese2024_31de94_s5",
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_6",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "6",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_7",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "7",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 0.5
+    },
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_8",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "8",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "longitudinal_transverse_waves",
+     "w": 0.7
+    },
+    {
+     "skill": "wave_equation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_9",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "9",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fictitious_forces",
+     "w": 0.7
+    },
+    {
+     "skill": "angular_velocity_vector",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2024_31de94_10",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_31de9483ef97",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "10",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_1",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_algebra",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_2",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_3",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "3",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_5",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "5",
+   "marks": 2,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_6",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "6",
+   "marks": 2,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_7",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "7",
+   "marks": 2,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_8",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "8",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "moment_of_inertia",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_10",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "10",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_11",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "11",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_12",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "12",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "system_of_particles_momentum",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_13",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "13",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_14",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "14",
+   "marks": 2,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_15",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "15",
+   "marks": 2,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_1",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_algebra",
+     "w": 0.6
+    },
+    {
+     "skill": "central_force_conservation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_2_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_ese_bf418d_s2",
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_2_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(b)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_ese_bf418d_s2",
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_3",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 0.7
+    },
+    {
+     "skill": "work_energy_conservation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_4",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "system_of_particles_momentum",
+     "w": 0.6
+    },
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_5",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "5",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "euler_equations_rigid",
+     "w": 0.6
+    },
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_6",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "6",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fictitious_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_7",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "7",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "michelson_morley_postulates",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_8",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "8",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "time_dilation_length_contraction",
+     "w": 0.6
+    },
+    {
+     "skill": "lorentz_transformation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese_bf418d_9",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bf418dba2cd0",
+   "exam": "ESE",
+   "year": null,
+   "number": "9",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial_aba711_1",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_aba71170e3ac",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial_aba711_2",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_aba71170e3ac",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial_aba711_3",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_aba71170e3ac",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial_aba711_4",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_aba71170e3ac",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial_aba711_5",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_aba71170e3ac",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2023_d33045_1_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_d33045847c22",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "1(a)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2023_d33045_1_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_d33045847c22",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 0.6
+    },
+    {
+     "skill": "laplacian_curvilinear",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2023_d33045_2_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_d33045847c22",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "2(a)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2023_d33045_2_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_d33045847c22",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "2(b)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2023_d33045_3_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_d33045847c22",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "3(a)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2023_d33045_3_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_d33045847c22",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "3(b)",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 0.7
+    },
+    {
+     "skill": "system_of_particles_momentum",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2023_d33045_4_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_d33045847c22",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "4(a)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fictitious_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2023_d33045_4_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_d33045847c22",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "4(b)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simple_harmonic_oscillator",
+     "w": 0.6
+    },
+    {
+     "skill": "potential_equilibrium",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2023_d33045_5",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_d33045847c22",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "5",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_1_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_ese2010_e44831_s1",
+   "tests": [
+    {
+     "skill": "fictitious_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_1_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_ese2010_e44831_s1",
+   "tests": [
+    {
+     "skill": "fictitious_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_2",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "2",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fictitious_forces",
+     "w": 0.7
+    },
+    {
+     "skill": "angular_velocity_vector",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_3",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "3",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "time_dilation_length_contraction",
+     "w": 0.5
+    },
+    {
+     "skill": "lorentz_transformation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_4",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "relativity_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "lorentz_transformation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_5",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "5",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "relativity_applications",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_6",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "6",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "relativity_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "lorentz_transformation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_7",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "7",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "wavefunction_expectation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_8",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "8",
+   "marks": 9,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "wavefunction_expectation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_ese2010_e44831_9",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_e44831f79f96",
+   "exam": "ESE",
+   "year": 2010,
+   "number": "9",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "de_broglie_wave_particle",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_1_i_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "1(i)(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_algebra",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_1_i_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "1(i)(b)",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_algebra",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_1_i_c",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "1(i)(c)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_algebra",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_1_ii",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "1(ii)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_algebra",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_2_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "2(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_algebra",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_2_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "2(b)",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 0.5
+    },
+    {
+     "skill": "potential_equilibrium",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_2_c",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "2(c)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "variable_mass_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_3_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "3(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "system_of_particles_momentum",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_3_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "3(b)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_3_c",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "3(c)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "system_of_particles_momentum",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_4_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "collisions_cm_frame",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_4_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "4(b)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "collisions_cm_frame",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_4_c",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "4(c)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "variable_mass_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_5_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "5(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 0.5
+    },
+    {
+     "skill": "potential_equilibrium",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_5_b_i",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "5(b)(i)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_5_b_ii",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "5(b)(ii)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simple_harmonic_oscillator",
+     "w": 0.5
+    },
+    {
+     "skill": "potential_equilibrium",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_6_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "6(a)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "central_force_conservation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_6_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "6(b)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "system_of_particles_momentum",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_6_c",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "6(c)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "angular_velocity_vector",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_7_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "7(a)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse2013_5ca106_7_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_5ca1061908e0",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "7(b)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse_bd9222_1",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bd922207cc2c",
+   "exam": "MSE",
+   "year": null,
+   "number": "1",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 0.6
+    },
+    {
+     "skill": "laplacian_curvilinear",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse_bd9222_2",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bd922207cc2c",
+   "exam": "MSE",
+   "year": null,
+   "number": "2",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse_bd9222_3",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bd922207cc2c",
+   "exam": "MSE",
+   "year": null,
+   "number": "3",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse_bd9222_4",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bd922207cc2c",
+   "exam": "MSE",
+   "year": null,
+   "number": "4",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse_bd9222_5",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bd922207cc2c",
+   "exam": "MSE",
+   "year": null,
+   "number": "5",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simple_harmonic_oscillator",
+     "w": 0.5
+    },
+    {
+     "skill": "potential_equilibrium",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse_bd9222_6",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bd922207cc2c",
+   "exam": "MSE",
+   "year": null,
+   "number": "6",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse_bd9222_7",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bd922207cc2c",
+   "exam": "MSE",
+   "year": null,
+   "number": "7",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse_bd9222_8_a",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bd922207cc2c",
+   "exam": "MSE",
+   "year": null,
+   "number": "8(a)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_mse_bd9222_s8",
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_mse_bd9222_8_b",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_bd922207cc2c",
+   "exam": "MSE",
+   "year": null,
+   "number": "8(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_mse_bd9222_s8",
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_9aadd1_1",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_9aadd1d8295e",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_9aadd1_2",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_9aadd1d8295e",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_9aadd1_3",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_9aadd1d8295e",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_9aadd1_4",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_9aadd1d8295e",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 0.6
+    },
+    {
+     "skill": "laplacian_curvilinear",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_9aadd1_5_a",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_9aadd1d8295e",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_tutorial2025_9aadd1_s5",
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_9aadd1_5_b",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_9aadd1d8295e",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_tutorial2025_9aadd1_s5",
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_9aadd1_6",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_9aadd1d8295e",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_9aadd1_7",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_9aadd1d8295e",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gradient_divergence_curl",
+     "w": 0.6
+    },
+    {
+     "skill": "laplacian_curvilinear",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_1",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_e6a978430e27",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 0.5
+    },
+    {
+     "skill": "simple_harmonic_oscillator",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_2",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_e6a978430e27",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_3",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_e6a978430e27",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 0.5
+    },
+    {
+     "skill": "system_of_particles_momentum",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_4_a",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_e6a978430e27",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_tutorial2025_e6a978_s4",
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_4_b",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_e6a978430e27",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_tutorial2025_e6a978_s4",
+   "tests": [
+    {
+     "skill": "simple_harmonic_oscillator",
+     "w": 0.5
+    },
+    {
+     "skill": "potential_equilibrium",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_5_a",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_e6a978430e27",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_tutorial2025_e6a978_s5",
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_5_b",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_e6a978430e27",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_tutorial2025_e6a978_s5",
+   "tests": [
+    {
+     "skill": "potential_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_5_c",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_e6a978430e27",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "5(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_phx01_tutorial2025_e6a978_s5",
+   "tests": [
+    {
+     "skill": "simple_harmonic_oscillator",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_e6a978_6",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_e6a978430e27",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "variable_mass_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "work_energy_conservation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_327aa1_1",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_327aa124162f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_327aa1_2",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_327aa124162f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_327aa1_3",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_327aa124162f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_327aa1_4",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_327aa124162f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_327aa1_5",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_327aa124162f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 0.6
+    },
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_phx01_tutorial2025_327aa1_6",
+   "course_id": "PHX01",
+   "source_kind": "tutorial",
+   "from_source": "src_327aa124162f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "damped_forced_oscillations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "n_phx01_45d21e_7ffcad95_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_45d21e690f7c",
+   "derived_from": "n_phx01_45d21e_7ffcad95",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_45d21e_5d48a9b6_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_45d21e690f7c",
+   "derived_from": "n_phx01_45d21e_5d48a9b6",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_45d21e_5f2a5461_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_45d21e690f7c",
+   "derived_from": "n_phx01_45d21e_5f2a5461",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_45d21e_7a760b43_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_45d21e690f7c",
+   "derived_from": "n_phx01_45d21e_7a760b43",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_45d21e_5ac6d0ff_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_45d21e690f7c",
+   "derived_from": "n_phx01_45d21e_5ac6d0ff",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_45d21e_ff8d5504_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_45d21e690f7c",
+   "derived_from": "n_phx01_45d21e_ff8d5504",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_45d21e_ab6715e2_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_45d21e690f7c",
+   "derived_from": "n_phx01_45d21e_ab6715e2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_45d21e_87204429_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_45d21e690f7c",
+   "derived_from": "n_phx01_45d21e_87204429",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_4ca901_d7616f3a_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_4ca901408fe8",
+   "derived_from": "n_phx01_4ca901_d7616f3a",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "moment_of_inertia",
+     "w": 0.571
+    },
+    {
+     "skill": "angular_velocity_vector",
+     "w": 0.429
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_4ca901_3695c410_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_4ca901408fe8",
+   "derived_from": "n_phx01_4ca901_3695c410",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "moment_of_inertia",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_4ca901_a30a64c9_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_4ca901408fe8",
+   "derived_from": "n_phx01_4ca901_a30a64c9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "moment_of_inertia",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_4ca901_5f05a4a2_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_4ca901408fe8",
+   "derived_from": "n_phx01_4ca901_5f05a4a2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "moment_of_inertia",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_4ca901_485b8a02_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_4ca901408fe8",
+   "derived_from": "n_phx01_4ca901_485b8a02",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 0.667
+    },
+    {
+     "skill": "angular_velocity_vector",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_4ca901_32cc22d9_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_4ca901408fe8",
+   "derived_from": "n_phx01_4ca901_32cc22d9",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_4ca901_e8da0cce_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_4ca901408fe8",
+   "derived_from": "n_phx01_4ca901_e8da0cce",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 0.667
+    },
+    {
+     "skill": "moment_of_inertia",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_4ca901_f5a57846_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_4ca901408fe8",
+   "derived_from": "n_phx01_4ca901_f5a57846",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_4ca901_a639e815_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_4ca901408fe8",
+   "derived_from": "n_phx01_4ca901_a639e815",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_81c621_47cc3c84_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_81c621094f68",
+   "derived_from": "n_phx01_81c621_47cc3c84",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_81c621_9c79de5b_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_81c621094f68",
+   "derived_from": "n_phx01_81c621_9c79de5b",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_81c621_d76d737e_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_81c621094f68",
+   "derived_from": "n_phx01_81c621_d76d737e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "simple_harmonic_oscillator",
+     "w": 0.778
+    },
+    {
+     "skill": "work_energy_conservation",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_81c621_62c95e0f_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_81c621094f68",
+   "derived_from": "n_phx01_81c621_62c95e0f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 0.429
+    },
+    {
+     "skill": "potential_equilibrium",
+     "w": 0.571
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_81c621_47581e56_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_81c621094f68",
+   "derived_from": "n_phx01_81c621_47581e56",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_81c621_693029b7_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_81c621094f68",
+   "derived_from": "n_phx01_81c621_693029b7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "work_energy_conservation",
+     "w": 0.556
+    },
+    {
+     "skill": "potential_equilibrium",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_caf286_9688ba69_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_caf286e1a0a3",
+   "derived_from": "n_phx01_caf286_9688ba69",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "time_dilation_length_contraction",
+     "w": 0.667
+    },
+    {
+     "skill": "relativity_applications",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_caf286_f46099c0_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_caf286e1a0a3",
+   "derived_from": "n_phx01_caf286_f46099c0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "lorentz_transformation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_caf286_d4921120_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_caf286e1a0a3",
+   "derived_from": "n_phx01_caf286_d4921120",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "lorentz_transformation",
+     "w": 0.667
+    },
+    {
+     "skill": "relativity_applications",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_caf286_be99ba4d_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_caf286e1a0a3",
+   "derived_from": "n_phx01_caf286_be99ba4d",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "time_dilation_length_contraction",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_caf286_6b341842_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_caf286e1a0a3",
+   "derived_from": "n_phx01_caf286_6b341842",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "time_dilation_length_contraction",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_caf286_7fdad074_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_caf286e1a0a3",
+   "derived_from": "n_phx01_caf286_7fdad074",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "time_dilation_length_contraction",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_caf286_96f94ad1_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_caf286e1a0a3",
+   "derived_from": "n_phx01_caf286_96f94ad1",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "michelson_morley_postulates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d07da9_2f6593f2_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d07da9820a2e",
+   "derived_from": "n_phx01_d07da9_2f6593f2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d07da9_33e56c9e_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d07da9820a2e",
+   "derived_from": "n_phx01_d07da9_33e56c9e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d07da9_07216c1d_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d07da9820a2e",
+   "derived_from": "n_phx01_d07da9_07216c1d",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 0.7
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d07da9_48177464_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d07da9820a2e",
+   "derived_from": "n_phx01_d07da9_48177464",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 0.6
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d07da9_f3219c5d_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d07da9820a2e",
+   "derived_from": "n_phx01_d07da9_f3219c5d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d22f0c_cda4ff6e_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d22f0ce29e79",
+   "derived_from": "n_phx01_d22f0c_cda4ff6e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "angular_velocity_vector",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d22f0c_3fd444f3_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d22f0ce29e79",
+   "derived_from": "n_phx01_d22f0c_3fd444f3",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "angular_velocity_vector",
+     "w": 0.6
+    },
+    {
+     "skill": "vector_algebra",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d22f0c_c400ccb2_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d22f0ce29e79",
+   "derived_from": "n_phx01_d22f0c_c400ccb2",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "angular_velocity_vector",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d22f0c_4a69a520_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d22f0ce29e79",
+   "derived_from": "n_phx01_d22f0c_4a69a520",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "angular_velocity_vector",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d22f0c_84574aef_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d22f0ce29e79",
+   "derived_from": "n_phx01_d22f0c_84574aef",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "angular_velocity_vector",
+     "w": 0.5
+    },
+    {
+     "skill": "vector_algebra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d22f0c_53a8ca81_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d22f0ce29e79",
+   "derived_from": "n_phx01_d22f0c_53a8ca81",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 0.5
+    },
+    {
+     "skill": "system_of_particles_momentum",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d22f0c_061a87c6_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d22f0ce29e79",
+   "derived_from": "n_phx01_d22f0c_061a87c6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 0.6
+    },
+    {
+     "skill": "angular_velocity_vector",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d22f0c_9fa88fa5_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d22f0ce29e79",
+   "derived_from": "n_phx01_d22f0c_9fa88fa5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "system_of_particles_momentum",
+     "w": 0.667
+    },
+    {
+     "skill": "central_force_conservation",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_d22f0c_c96a0a1a_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_d22f0ce29e79",
+   "derived_from": "n_phx01_d22f0c_c96a0a1a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "gyroscopic_motion",
+     "w": 0.667
+    },
+    {
+     "skill": "inertia_tensor_principal_axes",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_885362c6_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_885362c6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 0.7
+    },
+    {
+     "skill": "longitudinal_transverse_waves",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_082d6bd9_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_082d6bd9",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_2bcba370_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_2bcba370",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_498c8f82_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_498c8f82",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_1c4e0259_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_1c4e0259",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_07f06994_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_07f06994",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 0.7
+    },
+    {
+     "skill": "simple_harmonic_oscillator",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_e1c4af0f_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_e1c4af0f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "wave_equation",
+     "w": 0.8
+    },
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_4c4ebc9e_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_4c4ebc9e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "longitudinal_transverse_waves",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_e49d949f_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_e49d949f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "wave_equation",
+     "w": 0.8
+    },
+    {
+     "skill": "longitudinal_transverse_waves",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_5c833e43_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_5c833e43",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "wave_equation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_e5667a_303f19c0_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_e5667a4eefe3",
+   "derived_from": "n_phx01_e5667a_303f19c0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "wave_equation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_phx01_6e941a_beb1a6a2_d1",
+   "course_id": "PHX01",
+   "source_kind": "derived",
+   "from_source": "src_6e941a88ffd7",
+   "derived_from": "n_phx01_6e941a_beb1a6a2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "orthogonal_coordinates",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_phx01_quiz2025_42b02e_4",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "reading a vector field from a plot"
+  },
+  {
+   "id": "q_phx01_quiz2025_42b02e_9",
+   "course_id": "PHX01",
+   "source_kind": "pyq",
+   "from_source": "src_42b02efe8d5b",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "9",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "torque of a force on a rigid body"
+  }
+ ]
+}

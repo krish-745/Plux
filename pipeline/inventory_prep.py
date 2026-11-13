@@ -9,8 +9,10 @@ Writes work/inventory/catalogue.txt, work/inventory/img/<sha12>.png (first page 
 work/inventory/batches/bNN.json: [{"id", "path", "ext", "pages", "text"} | {..., "image"}].
 One entry per unique sha256; duplicates take the first path.
 """
-import csv, json, re, shutil, subprocess, zipfile
+import csv, json, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from codes import to_real  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "Internal Scrapped Data"
@@ -75,7 +77,7 @@ def catalogue():
     """Every known code and title: kg courses, the ME syllabus, and the scraped folder names."""
     seen = {}
     for p in REPO.glob("kg/*/courses/*.json"):
-        c = json.loads(p.read_text(encoding="utf-8"))
+        c = json.loads(to_real(p.read_text(encoding="utf-8")))  # kg/ holds aliases; raw data real codes
         seen[c["course_id"].split("_")[0]] = c["course_name"]
     import importlib.util
     spec = importlib.util.spec_from_file_location("inv", REPO / "pipeline/inventory.py")

@@ -70,10 +70,12 @@ def main():
         src = OCR / f["sha"] / "result.md"
         if not src.exists():
             continue
-        (CLEAN / f"{f['sha']}.md").write_text(clean(src.read_text(encoding="utf-8")), encoding="utf-8")
+        out = CLEAN / f"{f['sha']}.md"
+        if not out.exists():  # earlier files may carry scrub_work.py patches; papers are cut against this text
+            out.write_text(clean(src.read_text(encoding="utf-8")), encoding="utf-8")
         manifest.append({"sha": f["sha"], "scope": f["scope"], "kind": f["kind"],
-                         "course_hint": course_hint(f["path"]), "pages": f["pages"],
-                         "folder": f["path"].relative_to(RAW).parts[-2]})
+                         "course_hint": f["hint"], "pages": f["pages"],
+                         "folder": f["folder"]})
     (CLEAN / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     left = sum(bool(ROLL.search(p.read_text(encoding="utf-8")) or INSTITUTE.search(p.read_text(encoding="utf-8")))
                for p in CLEAN.glob("*.md"))

@@ -1,0 +1,3614 @@
+{
+ "stems": [],
+ "questions": [
+  {
+   "id": "q_cex01_other_2c9633_1",
+   "course_id": "CEX01",
+   "source_kind": "pyq",
+   "from_source": "src_2c963346192e",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.7
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_other_2c9633_2",
+   "course_id": "CEX01",
+   "source_kind": "pyq",
+   "from_source": "src_2c963346192e",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "projection_points_lines",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_other_2c9633_3",
+   "course_id": "CEX01",
+   "source_kind": "pyq",
+   "from_source": "src_2c963346192e",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_other_2c9633_4",
+   "course_id": "CEX01",
+   "source_kind": "pyq",
+   "from_source": "src_2c963346192e",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_other_2c9633_5",
+   "course_id": "CEX01",
+   "source_kind": "pyq",
+   "from_source": "src_2c963346192e",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_other_2c9633_6",
+   "course_id": "CEX01",
+   "source_kind": "pyq",
+   "from_source": "src_2c963346192e",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_other_2c9633_7",
+   "course_id": "CEX01",
+   "source_kind": "pyq",
+   "from_source": "src_2c963346192e",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_tutorial_535652_1",
+   "course_id": "CEX01",
+   "source_kind": "tutorial",
+   "from_source": "src_5356529fb914",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_tutorial_535652_2",
+   "course_id": "CEX01",
+   "source_kind": "tutorial",
+   "from_source": "src_5356529fb914",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_tutorial_535652_3",
+   "course_id": "CEX01",
+   "source_kind": "tutorial",
+   "from_source": "src_5356529fb914",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_cex01_tutorial_535652_4",
+   "course_id": "CEX01",
+   "source_kind": "tutorial",
+   "from_source": "src_5356529fb914",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "n_cex01_138d46_b0cccb59_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_b0cccb59",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_26d87621_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_26d87621",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_d98e79c2_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_d98e79c2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 0.8
+    },
+    {
+     "skill": "drafting_tools_sheets",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_0c4aa3a9_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_0c4aa3a9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_eb633d1b_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_eb633d1b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_abd881da_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_abd881da",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_9cbe69ec_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_9cbe69ec",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_f71b365f_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_f71b365f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_52ea725d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_52ea725d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_42100eb1_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_42100eb1",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_071ab7e1_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_071ab7e1",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_138d46_4bfbf996_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_138d46fa36be",
+   "derived_from": "n_cex01_138d46_4bfbf996",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_fb229dfd_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_fb229dfd",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_95243370_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_95243370",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_71ac792a_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_71ac792a",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_ecebae60_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_ecebae60",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_1359f3a4_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_1359f3a4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_f7a48cea_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_f7a48cea",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_425cad89_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_425cad89",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_34f7446e_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_34f7446e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_5c772cb6_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_5c772cb6",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_cb47d352_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_cb47d352",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_243f44b0_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_243f44b0",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_1cf8abb0_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_1cf8abb0",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_3524c2_a50a22d6_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_3524c294c734",
+   "derived_from": "n_cex01_3524c2_a50a22d6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.5
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_da763b6e_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_da763b6e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "projection_points_lines",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_e8c8dd80_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_e8c8dd80",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.8
+    },
+    {
+     "skill": "projection_planes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_9c000f6d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_9c000f6d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_198e2882_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_198e2882",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_bbdcbc8f_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_bbdcbc8f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_d2c0afac_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_d2c0afac",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_6d55693e_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_6d55693e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_5353f9e3_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_5353f9e3",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.8
+    },
+    {
+     "skill": "projection_planes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_ea69bb9b_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_ea69bb9b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_d0895eec_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_d0895eec",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_c1a9f60f_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_c1a9f60f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_197d1f4b_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_197d1f4b",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_1ef66f02_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_1ef66f02",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_9a663a_c9198b4d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_9a663af4d4b1",
+   "derived_from": "n_cex01_9a663a_c9198b4d",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_b80f60ac_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_b80f60ac",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_6f72754c_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_6f72754c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_0b510ab5_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_0b510ab5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_54da952c_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_54da952c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_ddf809c9_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_ddf809c9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_03c601cd_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_03c601cd",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_eae1f93a_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_eae1f93a",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_bc1a1333_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_bc1a1333",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_fc97126e_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_fc97126e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_7cf38493_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_7cf38493",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_27cef1ed_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_27cef1ed",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_8568a295_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_8568a295",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_f0be7b54_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_f0be7b54",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_1fb989d2_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_1fb989d2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_2748dab4_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_2748dab4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_0f63e256_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_0f63e256",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_ef30c098_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_ef30c098",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_f3e41672_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_f3e41672",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_aed4c6bb_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_aed4c6bb",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_27c2074d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_27c2074d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_b7b3b1_62b4f399_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_b7b3b186b712",
+   "derived_from": "n_cex01_b7b3b1_62b4f399",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_628c6e_8eb35b31_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_628c6e048739",
+   "derived_from": "n_cex01_628c6e_8eb35b31",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "surface_development",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_628c6e_95243d83_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_628c6e048739",
+   "derived_from": "n_cex01_628c6e_95243d83",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "surface_development",
+     "w": 0.7
+    },
+    {
+     "skill": "projection_solids",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_628c6e_655523d0_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_628c6e048739",
+   "derived_from": "n_cex01_628c6e_655523d0",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_solids",
+     "w": 0.625
+    },
+    {
+     "skill": "surface_development",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_628c6e_0d5e4fcd_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_628c6e048739",
+   "derived_from": "n_cex01_628c6e_0d5e4fcd",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "surface_development",
+     "w": 0.7
+    },
+    {
+     "skill": "true_shape_of_section",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_628c6e_bdb03d36_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_628c6e048739",
+   "derived_from": "n_cex01_628c6e_bdb03d36",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "sectional_views",
+     "w": 0.3
+    },
+    {
+     "skill": "surface_development",
+     "w": 0.4
+    },
+    {
+     "skill": "projection_solids",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_891bed29_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_891bed29",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.8
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_b1f414c9_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_b1f414c9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_23ff352c_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_23ff352c",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_c14e9e10_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_c14e9e10",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_00004607_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_00004607",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_16143ef2_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_16143ef2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_a9a8ca98_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_a9a8ca98",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_1116553f_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_1116553f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_db799adb_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_db799adb",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_ccc7688c_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_ccc7688c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_6a3bdb24_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_6a3bdb24",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_da510ce5_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_da510ce5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_1407c39f_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_1407c39f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_a82e211d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_a82e211d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_2983a222_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_2983a222",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_8be1b345_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_8be1b345",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_3cd8c402_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_3cd8c402",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_6ce59078_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_6ce59078",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_c43db4_ec58aeda_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_c43db4e5e63d",
+   "derived_from": "n_cex01_c43db4_ec58aeda",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_d4eb0b33_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_d4eb0b33",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_07bee0a0_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_07bee0a0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_e9a2d112_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_e9a2d112",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 0.571
+    },
+    {
+     "skill": "projection_points_lines",
+     "w": 0.429
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_9c21be61_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_9c21be61",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_f5ea2e5f_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_f5ea2e5f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_b322a5f7_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_b322a5f7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_solids",
+     "w": 0.667
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_961d6784_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_961d6784",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_849a7b7d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_849a7b7d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_07fa6582_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_07fa6582",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_31af857a_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_31af857a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 0.7
+    },
+    {
+     "skill": "projection_solids",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_b530245a_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_b530245a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_4d76127e_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_4d76127e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_705e3b84_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_705e3b84",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_solids",
+     "w": 0.625
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_ec7e1064_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_ec7e1064",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 0.7
+    },
+    {
+     "skill": "projection_solids",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_822bd75d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_822bd75d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_6d1def52_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_6d1def52",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_71922da2_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_71922da2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_7a4fa5ba_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_7a4fa5ba",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.7
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_640bcf7d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_640bcf7d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.5
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_13968fd0_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_13968fd0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.5
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_d24ac5ad_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_d24ac5ad",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.5
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_9941a263_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_9941a263",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_20aaeeca_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_20aaeeca",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_54e54398_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_54e54398",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_e9af6eff_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_e9af6eff",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_3d544f3e_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_3d544f3e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 0.75
+    },
+    {
+     "skill": "projection_planes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_11ad22b5_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_11ad22b5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e018cb_fd29de4b_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e018cba190d6",
+   "derived_from": "n_cex01_e018cb_fd29de4b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_243e76f7_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_243e76f7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_595b0d98_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_595b0d98",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_1336cb0c_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_1336cb0c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_45b36410_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_45b36410",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_05954bae_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_05954bae",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.667
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_ce1b383e_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_ce1b383e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.6
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_1ce52409_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_1ce52409",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.6
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_26f635cf_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_26f635cf",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.6
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_d1d29ca6_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_d1d29ca6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_4ef56d86_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_4ef56d86",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_0fdc305a_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_0fdc305a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_97c79f27_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_97c79f27",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_e6f27ccb_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_e6f27ccb",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_0155b85a_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_0155b85a",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_e7721514_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_e7721514",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_68fb3fc7_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_68fb3fc7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_planes",
+     "w": 0.556
+    },
+    {
+     "skill": "projection_points_lines",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e29502_d447e8c4_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e295023712d0",
+   "derived_from": "n_cex01_e29502_d447e8c4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_a45790bf_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_a45790bf",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_a996c663_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_a996c663",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_3ce5cedf_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_3ce5cedf",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_solids",
+     "w": 0.667
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_4635f88e_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_4635f88e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_solids",
+     "w": 0.7
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_cf64a040_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_cf64a040",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_2d627cb7_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_2d627cb7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_3d0631c8_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_3d0631c8",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_beeaf81c_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_beeaf81c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_b39566ee_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_b39566ee",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_21f31496_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_21f31496",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_ae95ab43_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_ae95ab43",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_principles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_9584c772_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_9584c772",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_8549722e_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_8549722e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_d30761fc_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_d30761fc",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.667
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_b4cda156_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_b4cda156",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.6
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_10001043_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_10001043",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.6
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_739d277a_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_739d277a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.6
+    },
+    {
+     "skill": "projection_principles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_7f1fae3d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_7f1fae3d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_eaf10b70_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_eaf10b70",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_1841d863_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_1841d863",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_e6300f3f_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_e6300f3f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_1d1544be_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_1d1544be",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_072dc36a_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_072dc36a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_c4d89c86_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_c4d89c86",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 0.556
+    },
+    {
+     "skill": "projection_planes",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_4fcfb495_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_4fcfb495",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_64aa9dea_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_64aa9dea",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_535c1fcc_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_535c1fcc",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_ec8dec37_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_ec8dec37",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_1192b8dd_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_1192b8dd",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_4a6402b7_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_4a6402b7",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_e2e18e_48b1ede4_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_e2e18ecb09fa",
+   "derived_from": "n_cex01_e2e18e_48b1ede4",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "projection_points_lines",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_b260c12d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_b260c12d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_c4e99665_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_c4e99665",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_e7ab3203_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_e7ab3203",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_edf70084_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_edf70084",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_d3dcba4b_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_d3dcba4b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_80759bbf_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_80759bbf",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_297439f5_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_297439f5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_10134c75_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_10134c75",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_4bca03b6_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_4bca03b6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_a2704cf8_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_a2704cf8",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_4a40be3c_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_4a40be3c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_471ec533_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_471ec533",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_4c0b8afe_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_4c0b8afe",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_b7c260bc_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_b7c260bc",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_7c75b02a_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_7c75b02a",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_11ceb2cb_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_11ceb2cb",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_7f3cce8d_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_7f3cce8d",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_1eb6eeab_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_1eb6eeab",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_cex01_f27422_1ec2f54b_d1",
+   "course_id": "CEX01",
+   "source_kind": "derived",
+   "from_source": "src_f27422a2cebf",
+   "derived_from": "n_cex01_f27422_1ec2f54b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "geometric_constructions",
+     "w": 0.667
+    },
+    {
+     "skill": "line_types_dimensioning",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": []
+}

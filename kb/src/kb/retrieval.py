@@ -4,7 +4,7 @@ import re
 import psycopg
 
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"  # D002; to be served behind LiteLLM (open TL item)
-CODE_RE = re.compile(r"\b([A-Z]{2}\s?-?\d{3,4})\b")
+CODE_RE = re.compile(r"\b([A-Z]{2}X\d{2}|[A-Z]{2}\s?-?\d{3,4})\b")  # aliases (CSX07): the database holds no real codes
 _model = None
 
 
@@ -128,3 +128,4 @@ def search_content(conn, query: str, k: int = 10, mode: str = "hybrid", course=N
            FROM chunks c JOIN documents d ON d.id=c.document_id WHERE c.id = ANY(%s)""", (ids,)).fetchall()
     by = {r[0]: r for r in rows}
     return [dict(zip(["chunk_id", "sha256", "title", "course", "doc_type", "page", "snippet"], by[i])) for i in ids]
+

@@ -1,7 +1,7 @@
 [
   {
-    "node_id": "CS2205_M1",
-    "course_id": "CS2205",
+    "node_id": "CSX15_M1",
+    "course_id": "CSX15",
     "course_type": "Core",
     "course_name": "Data Analytics and Visualization",
     "credits": 4.5,
@@ -23,8 +23,8 @@
     ]
   },
   {
-    "node_id": "CS2205_M2",
-    "course_id": "CS2205",
+    "node_id": "CSX15_M2",
+    "course_id": "CSX15",
     "course_type": "Core",
     "course_name": "Data Analytics and Visualization",
     "credits": 4.5,
@@ -44,8 +44,8 @@
     ]
   },
   {
-    "node_id": "CS2205_M3",
-    "course_id": "CS2205",
+    "node_id": "CSX15_M3",
+    "course_id": "CSX15",
     "course_type": "Core",
     "course_name": "Data Analytics and Visualization",
     "credits": 4.5,
@@ -67,8 +67,8 @@
     ]
   },
   {
-    "node_id": "CS2205_M4",
-    "course_id": "CS2205",
+    "node_id": "CSX15_M4",
+    "course_id": "CSX15",
     "course_type": "Core",
     "course_name": "Data Analytics and Visualization",
     "credits": 4.5,
@@ -88,8 +88,8 @@
     ]
   },
   {
-    "node_id": "CS2205_M5",
-    "course_id": "CS2205",
+    "node_id": "CSX15_M5",
+    "course_id": "CSX15",
     "course_type": "Core",
     "course_name": "Data Analytics and Visualization",
     "credits": 4.5,
@@ -108,8 +108,8 @@
     ]
   },
   {
-    "node_id": "CS2205_M6",
-    "course_id": "CS2205",
+    "node_id": "CSX15_M6",
+    "course_id": "CSX15",
     "course_type": "Core",
     "course_name": "Data Analytics and Visualization",
     "credits": 4.5,
@@ -131,8 +131,8 @@
     ]
   },
   {
-    "node_id": "CS2205_M7",
-    "course_id": "CS2205",
+    "node_id": "CSX15_M7",
+    "course_id": "CSX15",
     "course_type": "Core",
     "course_name": "Data Analytics and Visualization",
     "credits": 4.5,
@@ -148,8 +148,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS3105_M1",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M1",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -170,8 +170,8 @@
     ]
   },
   {
-    "node_id": "CS3105_M2",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M2",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -190,8 +190,8 @@
     ]
   },
   {
-    "node_id": "CS3105_M3",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M3",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -213,8 +213,8 @@
     ]
   },
   {
-    "node_id": "CS3105_M4",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M4",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -234,8 +234,8 @@
     ]
   },
   {
-    "node_id": "CS3105_M5",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M5",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -256,8 +256,8 @@
     ]
   },
   {
-    "node_id": "CS3105_M6",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M6",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -278,8 +278,8 @@
     ]
   },
   {
-    "node_id": "CS3105_M7",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M7",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -303,8 +303,8 @@
     ]
   },
   {
-    "node_id": "CS3105_M8",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M8",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -323,8 +323,8 @@
     ]
   },
   {
-    "node_id": "CS3105_M9",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M9",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -345,8 +345,8 @@
     ]
   },
   {
-    "node_id": "CS3105_M10",
-    "course_id": "CS3105",
+    "node_id": "CSX23_M10",
+    "course_id": "CSX23",
     "course_type": "Core",
     "course_name": "Natural Language Processing",
     "credits": 4.5,
@@ -368,8 +368,8 @@
     ]
   },
   {
-    "node_id": "CS3204_M1",
-    "course_id": "CS3204",
+    "node_id": "CSX28_M1",
+    "course_id": "CSX28",
     "course_type": "Core",
     "course_name": "Computer Vision",
     "credits": 4.5,
@@ -389,8 +389,8 @@
     ]
   },
   {
-    "node_id": "CS3204_M2",
-    "course_id": "CS3204",
+    "node_id": "CSX28_M2",
+    "course_id": "CSX28",
     "course_type": "Core",
     "course_name": "Computer Vision",
     "credits": 4.5,
@@ -403,19 +403,23 @@
       "edge_detection",
       "frequency_domain_filtering",
       "geometric_image_transforms",
+      "homogeneous_coordinates",
       "image_convolution",
-      "image_reconstruction"
+      "image_reconstruction",
+      "transforms_2d",
+      "transforms_3d"
     ],
     "requires_micro": [
       "digital_image_representation",
       "matrix_inverse",
+      "matrix_operations",
       "partial_derivatives",
       "riemann_integral"
     ]
   },
   {
-    "node_id": "CS3204_M3",
-    "course_id": "CS3204",
+    "node_id": "CSX28_M3",
+    "course_id": "CSX28",
     "course_type": "Core",
     "course_name": "Computer Vision",
     "credits": 4.5,
@@ -442,8 +446,8 @@
     ]
   },
   {
-    "node_id": "CS3204_M4",
-    "course_id": "CS3204",
+    "node_id": "CSX28_M4",
+    "course_id": "CSX28",
     "course_type": "Core",
     "course_name": "Computer Vision",
     "credits": 4.5,
@@ -462,8 +466,8 @@
     ]
   },
   {
-    "node_id": "CS4105_AIDS_M1",
-    "course_id": "CS4105_AIDS",
+    "node_id": "CSX39_AIDS_M1",
+    "course_id": "CSX39_AIDS",
     "course_type": "DE",
     "course_name": "Nature Inspired Algorithms",
     "credits": 3,
@@ -480,8 +484,8 @@
     ]
   },
   {
-    "node_id": "CS4105_AIDS_M2",
-    "course_id": "CS4105_AIDS",
+    "node_id": "CSX39_AIDS_M2",
+    "course_id": "CSX39_AIDS",
     "course_type": "DE",
     "course_name": "Nature Inspired Algorithms",
     "credits": 3,
@@ -501,8 +505,8 @@
     ]
   },
   {
-    "node_id": "CS4105_AIDS_M3",
-    "course_id": "CS4105_AIDS",
+    "node_id": "CSX39_AIDS_M3",
+    "course_id": "CSX39_AIDS",
     "course_type": "DE",
     "course_name": "Nature Inspired Algorithms",
     "credits": 3,
@@ -522,8 +526,8 @@
     ]
   },
   {
-    "node_id": "CS4105_AIDS_M4",
-    "course_id": "CS4105_AIDS",
+    "node_id": "CSX39_AIDS_M4",
+    "course_id": "CSX39_AIDS",
     "course_type": "DE",
     "course_name": "Nature Inspired Algorithms",
     "credits": 3,
@@ -541,8 +545,8 @@
     ]
   },
   {
-    "node_id": "CS4105_AIDS_M5",
-    "course_id": "CS4105_AIDS",
+    "node_id": "CSX39_AIDS_M5",
+    "course_id": "CSX39_AIDS",
     "course_type": "DE",
     "course_name": "Nature Inspired Algorithms",
     "credits": 3,
@@ -562,8 +566,8 @@
     ]
   },
   {
-    "node_id": "CS4105_AIDS_M6",
-    "course_id": "CS4105_AIDS",
+    "node_id": "CSX39_AIDS_M6",
+    "course_id": "CSX39_AIDS",
     "course_type": "DE",
     "course_name": "Nature Inspired Algorithms",
     "credits": 3,
@@ -581,8 +585,8 @@
     ]
   },
   {
-    "node_id": "CS4105_AIDS_M7",
-    "course_id": "CS4105_AIDS",
+    "node_id": "CSX39_AIDS_M7",
+    "course_id": "CSX39_AIDS",
     "course_type": "DE",
     "course_name": "Nature Inspired Algorithms",
     "credits": 3,
@@ -600,8 +604,8 @@
     ]
   },
   {
-    "node_id": "CS4105_AIDS_M8",
-    "course_id": "CS4105_AIDS",
+    "node_id": "CSX39_AIDS_M8",
+    "course_id": "CSX39_AIDS",
     "course_type": "DE",
     "course_name": "Nature Inspired Algorithms",
     "credits": 3,
@@ -619,8 +623,8 @@
     ]
   },
   {
-    "node_id": "CS4111_M1",
-    "course_id": "CS4111",
+    "node_id": "CSX45_M1",
+    "course_id": "CSX45",
     "course_type": "DE",
     "course_name": "Evolutionary Computing",
     "credits": 3,
@@ -638,8 +642,8 @@
     ]
   },
   {
-    "node_id": "CS4111_M2",
-    "course_id": "CS4111",
+    "node_id": "CSX45_M2",
+    "course_id": "CSX45",
     "course_type": "DE",
     "course_name": "Evolutionary Computing",
     "credits": 3,
@@ -661,8 +665,8 @@
     ]
   },
   {
-    "node_id": "CS4111_M3",
-    "course_id": "CS4111",
+    "node_id": "CSX45_M3",
+    "course_id": "CSX45",
     "course_type": "DE",
     "course_name": "Evolutionary Computing",
     "credits": 3,
@@ -681,8 +685,8 @@
     ]
   },
   {
-    "node_id": "CS4111_M4",
-    "course_id": "CS4111",
+    "node_id": "CSX45_M4",
+    "course_id": "CSX45",
     "course_type": "DE",
     "course_name": "Evolutionary Computing",
     "credits": 3,
@@ -701,8 +705,8 @@
     ]
   },
   {
-    "node_id": "CS4111_M5",
-    "course_id": "CS4111",
+    "node_id": "CSX45_M5",
+    "course_id": "CSX45",
     "course_type": "DE",
     "course_name": "Evolutionary Computing",
     "credits": 3,
@@ -720,8 +724,8 @@
     ]
   },
   {
-    "node_id": "CS4111_M6",
-    "course_id": "CS4111",
+    "node_id": "CSX45_M6",
+    "course_id": "CSX45",
     "course_type": "DE",
     "course_name": "Evolutionary Computing",
     "credits": 3,
@@ -739,8 +743,8 @@
     ]
   },
   {
-    "node_id": "CE1101_M1",
-    "course_id": "CE1101",
+    "node_id": "CEX01_M1",
+    "course_id": "CEX01",
     "course_type": "Core",
     "course_name": "Engineering Graphics",
     "credits": 2.5,
@@ -758,8 +762,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CE1101_M2",
-    "course_id": "CE1101",
+    "node_id": "CEX01_M2",
+    "course_id": "CEX01",
     "course_type": "Core",
     "course_name": "Engineering Graphics",
     "credits": 2.5,
@@ -777,8 +781,8 @@
     ]
   },
   {
-    "node_id": "CE1101_M3",
-    "course_id": "CE1101",
+    "node_id": "CEX01_M3",
+    "course_id": "CEX01",
     "course_type": "Core",
     "course_name": "Engineering Graphics",
     "credits": 2.5,
@@ -798,8 +802,8 @@
     ]
   },
   {
-    "node_id": "CE1101_M4",
-    "course_id": "CE1101",
+    "node_id": "CEX01_M4",
+    "course_id": "CEX01",
     "course_type": "Core",
     "course_name": "Engineering Graphics",
     "credits": 2.5,
@@ -818,8 +822,8 @@
     ]
   },
   {
-    "node_id": "CE1101_M5",
-    "course_id": "CE1101",
+    "node_id": "CEX01_M5",
+    "course_id": "CEX01",
     "course_type": "Core",
     "course_name": "Engineering Graphics",
     "credits": 2.5,
@@ -837,8 +841,8 @@
     ]
   },
   {
-    "node_id": "CE1101_M6",
-    "course_id": "CE1101",
+    "node_id": "CEX01_M6",
+    "course_id": "CEX01",
     "course_type": "Core",
     "course_name": "Engineering Graphics",
     "credits": 2.5,
@@ -857,8 +861,8 @@
     ]
   },
   {
-    "node_id": "CH1201_M1",
-    "course_id": "CH1201",
+    "node_id": "CHX02_M1",
+    "course_id": "CHX02",
     "course_type": "Core",
     "course_name": "Chemistry",
     "credits": 5.5,
@@ -878,8 +882,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CH1201_M2",
-    "course_id": "CH1201",
+    "node_id": "CHX02_M2",
+    "course_id": "CHX02",
     "course_type": "Core",
     "course_name": "Chemistry",
     "credits": 5.5,
@@ -897,8 +901,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CH1201_M3",
-    "course_id": "CH1201",
+    "node_id": "CHX02_M3",
+    "course_id": "CHX02",
     "course_type": "Core",
     "course_name": "Chemistry",
     "credits": 5.5,
@@ -918,8 +922,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CH1201_M4",
-    "course_id": "CH1201",
+    "node_id": "CHX02_M4",
+    "course_id": "CHX02",
     "course_type": "Core",
     "course_name": "Chemistry",
     "credits": 5.5,
@@ -945,8 +949,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M1",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M1",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -963,8 +967,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS1101_M2",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M2",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -985,8 +989,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M3",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M3",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1008,8 +1012,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M4",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M4",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1028,8 +1032,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M5",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M5",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1048,8 +1052,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M6",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M6",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1070,8 +1074,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M7",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M7",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1093,8 +1097,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M8",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M8",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1115,8 +1119,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M9",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M9",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1139,8 +1143,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M10",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M10",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1161,8 +1165,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M11",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M11",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1181,8 +1185,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M12",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M12",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1203,8 +1207,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M13",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M13",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1224,8 +1228,8 @@
     ]
   },
   {
-    "node_id": "CS1101_M14",
-    "course_id": "CS1101",
+    "node_id": "CSX02_M14",
+    "course_id": "CSX02",
     "course_type": "Core",
     "course_name": "Foundations of Programming",
     "credits": 4.5,
@@ -1240,8 +1244,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS1201_M1",
-    "course_id": "CS1201",
+    "node_id": "CSX03_M1",
+    "course_id": "CSX03",
     "course_type": "Core",
     "course_name": "Data Structure",
     "credits": 4.5,
@@ -1256,8 +1260,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS1201_M2",
-    "course_id": "CS1201",
+    "node_id": "CSX03_M2",
+    "course_id": "CSX03",
     "course_type": "Core",
     "course_name": "Data Structure",
     "credits": 4.5,
@@ -1281,8 +1285,8 @@
     ]
   },
   {
-    "node_id": "CS1201_M3",
-    "course_id": "CS1201",
+    "node_id": "CSX03_M3",
+    "course_id": "CSX03",
     "course_type": "Core",
     "course_name": "Data Structure",
     "credits": 4.5,
@@ -1300,8 +1304,8 @@
     ]
   },
   {
-    "node_id": "CS1201_M4",
-    "course_id": "CS1201",
+    "node_id": "CSX03_M4",
+    "course_id": "CSX03",
     "course_type": "Core",
     "course_name": "Data Structure",
     "credits": 4.5,
@@ -1333,8 +1337,8 @@
     ]
   },
   {
-    "node_id": "CS1201_M5",
-    "course_id": "CS1201",
+    "node_id": "CSX03_M5",
+    "course_id": "CSX03",
     "course_type": "Core",
     "course_name": "Data Structure",
     "credits": 4.5,
@@ -1353,8 +1357,8 @@
     ]
   },
   {
-    "node_id": "CS1201_M6",
-    "course_id": "CS1201",
+    "node_id": "CSX03_M6",
+    "course_id": "CSX03",
     "course_type": "Core",
     "course_name": "Data Structure",
     "credits": 4.5,
@@ -1384,8 +1388,8 @@
     ]
   },
   {
-    "node_id": "CS1201_M7",
-    "course_id": "CS1201",
+    "node_id": "CSX03_M7",
+    "course_id": "CSX03",
     "course_type": "Core",
     "course_name": "Data Structure",
     "credits": 4.5,
@@ -1415,8 +1419,8 @@
     ]
   },
   {
-    "node_id": "CS1201_M8",
-    "course_id": "CS1201",
+    "node_id": "CSX03_M8",
+    "course_id": "CSX03",
     "course_type": "Core",
     "course_name": "Data Structure",
     "credits": 4.5,
@@ -1450,8 +1454,8 @@
     ]
   },
   {
-    "node_id": "CS1201_M9",
-    "course_id": "CS1201",
+    "node_id": "CSX03_M9",
+    "course_id": "CSX03",
     "course_type": "Core",
     "course_name": "Data Structure",
     "credits": 4.5,
@@ -1473,8 +1477,8 @@
     ]
   },
   {
-    "node_id": "EE1101_M1",
-    "course_id": "EE1101",
+    "node_id": "EEX02_M1",
+    "course_id": "EEX02",
     "course_type": "Core",
     "course_name": "Electrical Sciences",
     "credits": 4.5,
@@ -1496,8 +1500,8 @@
     ]
   },
   {
-    "node_id": "EE1101_M2",
-    "course_id": "EE1101",
+    "node_id": "EEX02_M2",
+    "course_id": "EEX02",
     "course_type": "Core",
     "course_name": "Electrical Sciences",
     "credits": 4.5,
@@ -1517,8 +1521,8 @@
     ]
   },
   {
-    "node_id": "EE1101_M3",
-    "course_id": "EE1101",
+    "node_id": "EEX02_M3",
+    "course_id": "EEX02",
     "course_type": "Core",
     "course_name": "Electrical Sciences",
     "credits": 4.5,
@@ -1551,8 +1555,8 @@
     ]
   },
   {
-    "node_id": "EE1101_M4",
-    "course_id": "EE1101",
+    "node_id": "EEX02_M4",
+    "course_id": "EEX02",
     "course_type": "Core",
     "course_name": "Electrical Sciences",
     "credits": 4.5,
@@ -1575,8 +1579,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "EE1101_M5",
-    "course_id": "EE1101",
+    "node_id": "EEX02_M5",
+    "course_id": "EEX02",
     "course_type": "Core",
     "course_name": "Electrical Sciences",
     "credits": 4.5,
@@ -1599,8 +1603,8 @@
     ]
   },
   {
-    "node_id": "HS1101_M1",
-    "course_id": "HS1101",
+    "node_id": "HSX01_M1",
+    "course_id": "HSX01",
     "course_type": "Core",
     "course_name": "English for Professionals",
     "credits": 2.5,
@@ -1622,8 +1626,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "HS1101_M2",
-    "course_id": "HS1101",
+    "node_id": "HSX01_M2",
+    "course_id": "HSX01",
     "course_type": "Core",
     "course_name": "English for Professionals",
     "credits": 2.5,
@@ -1641,8 +1645,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "HS1101_M3",
-    "course_id": "HS1101",
+    "node_id": "HSX01_M3",
+    "course_id": "HSX01",
     "course_type": "Core",
     "course_name": "English for Professionals",
     "credits": 2.5,
@@ -1660,8 +1664,8 @@
     ]
   },
   {
-    "node_id": "HS1101_M4",
-    "course_id": "HS1101",
+    "node_id": "HSX01_M4",
+    "course_id": "HSX01",
     "course_type": "Core",
     "course_name": "English for Professionals",
     "credits": 2.5,
@@ -1682,8 +1686,8 @@
     ]
   },
   {
-    "node_id": "HS1101_M5",
-    "course_id": "HS1101",
+    "node_id": "HSX01_M5",
+    "course_id": "HSX01",
     "course_type": "Core",
     "course_name": "English for Professionals",
     "credits": 2.5,
@@ -1709,8 +1713,8 @@
     ]
   },
   {
-    "node_id": "MA1101_M1",
-    "course_id": "MA1101",
+    "node_id": "MAX01_M1",
+    "course_id": "MAX01",
     "course_type": "Core",
     "course_name": "Calculus and Linear Algebra",
     "credits": 4,
@@ -1736,8 +1740,8 @@
     ]
   },
   {
-    "node_id": "MA1101_M2",
-    "course_id": "MA1101",
+    "node_id": "MAX01_M2",
+    "course_id": "MAX01",
     "course_type": "Core",
     "course_name": "Calculus and Linear Algebra",
     "credits": 4,
@@ -1759,8 +1763,8 @@
     ]
   },
   {
-    "node_id": "MA1101_M3",
-    "course_id": "MA1101",
+    "node_id": "MAX01_M3",
+    "course_id": "MAX01",
     "course_type": "Core",
     "course_name": "Calculus and Linear Algebra",
     "credits": 4,
@@ -1783,8 +1787,8 @@
     ]
   },
   {
-    "node_id": "MA1101_M4",
-    "course_id": "MA1101",
+    "node_id": "MAX01_M4",
+    "course_id": "MAX01",
     "course_type": "Core",
     "course_name": "Calculus and Linear Algebra",
     "credits": 4,
@@ -1811,8 +1815,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "MA1201_M1",
-    "course_id": "MA1201",
+    "node_id": "MAX02_M1",
+    "course_id": "MAX02",
     "course_type": "Core",
     "course_name": "Probability Theory and Ordinary Differential Equations",
     "credits": 4,
@@ -1840,8 +1844,8 @@
     ]
   },
   {
-    "node_id": "MA1201_M2",
-    "course_id": "MA1201",
+    "node_id": "MAX02_M2",
+    "course_id": "MAX02",
     "course_type": "Core",
     "course_name": "Probability Theory and Ordinary Differential Equations",
     "credits": 4,
@@ -1865,8 +1869,8 @@
     ]
   },
   {
-    "node_id": "MA1201_M3",
-    "course_id": "MA1201",
+    "node_id": "MAX02_M3",
+    "course_id": "MAX02",
     "course_type": "Core",
     "course_name": "Probability Theory and Ordinary Differential Equations",
     "credits": 4,
@@ -1895,8 +1899,8 @@
     ]
   },
   {
-    "node_id": "ME1201_M1",
-    "course_id": "ME1201",
+    "node_id": "MEX03_M1",
+    "course_id": "MEX03",
     "course_type": "Core",
     "course_name": "Mechanical Fabrication",
     "credits": 1.5,
@@ -1914,8 +1918,8 @@
     ]
   },
   {
-    "node_id": "ME1201_M2",
-    "course_id": "ME1201",
+    "node_id": "MEX03_M2",
+    "course_id": "MEX03",
     "course_type": "Core",
     "course_name": "Mechanical Fabrication",
     "credits": 1.5,
@@ -1933,8 +1937,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "ME1201_M3",
-    "course_id": "ME1201",
+    "node_id": "MEX03_M3",
+    "course_id": "MEX03",
     "course_type": "Core",
     "course_name": "Mechanical Fabrication",
     "credits": 1.5,
@@ -1951,8 +1955,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "ME1201_M4",
-    "course_id": "ME1201",
+    "node_id": "MEX03_M4",
+    "course_id": "MEX03",
     "course_type": "Core",
     "course_name": "Mechanical Fabrication",
     "credits": 1.5,
@@ -1968,8 +1972,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "ME1201_M5",
-    "course_id": "ME1201",
+    "node_id": "MEX03_M5",
+    "course_id": "MEX03",
     "course_type": "Core",
     "course_name": "Mechanical Fabrication",
     "credits": 1.5,
@@ -1988,8 +1992,8 @@
     ]
   },
   {
-    "node_id": "ME1201_M6",
-    "course_id": "ME1201",
+    "node_id": "MEX03_M6",
+    "course_id": "MEX03",
     "course_type": "Core",
     "course_name": "Mechanical Fabrication",
     "credits": 1.5,
@@ -2007,8 +2011,8 @@
     ]
   },
   {
-    "node_id": "ME1201_M7",
-    "course_id": "ME1201",
+    "node_id": "MEX03_M7",
+    "course_id": "MEX03",
     "course_type": "Core",
     "course_name": "Mechanical Fabrication",
     "credits": 1.5,
@@ -2027,8 +2031,8 @@
     ]
   },
   {
-    "node_id": "ME1202_M1",
-    "course_id": "ME1202",
+    "node_id": "MEX04_M1",
+    "course_id": "MEX04",
     "course_type": "Core",
     "course_name": "Engineering Mechanics",
     "credits": 4,
@@ -2051,8 +2055,8 @@
     ]
   },
   {
-    "node_id": "ME1202_M2",
-    "course_id": "ME1202",
+    "node_id": "MEX04_M2",
+    "course_id": "MEX04",
     "course_type": "Core",
     "course_name": "Engineering Mechanics",
     "credits": 4,
@@ -2073,8 +2077,8 @@
     ]
   },
   {
-    "node_id": "ME1202_M3",
-    "course_id": "ME1202",
+    "node_id": "MEX04_M3",
+    "course_id": "MEX04",
     "course_type": "Core",
     "course_name": "Engineering Mechanics",
     "credits": 4,
@@ -2097,8 +2101,8 @@
     ]
   },
   {
-    "node_id": "ME1202_M4",
-    "course_id": "ME1202",
+    "node_id": "MEX04_M4",
+    "course_id": "MEX04",
     "course_type": "Core",
     "course_name": "Engineering Mechanics",
     "credits": 4,
@@ -2116,8 +2120,8 @@
     ]
   },
   {
-    "node_id": "ME1202_M5",
-    "course_id": "ME1202",
+    "node_id": "MEX04_M5",
+    "course_id": "MEX04",
     "course_type": "Core",
     "course_name": "Engineering Mechanics",
     "credits": 4,
@@ -2137,8 +2141,8 @@
     ]
   },
   {
-    "node_id": "ME1202_M6",
-    "course_id": "ME1202",
+    "node_id": "MEX04_M6",
+    "course_id": "MEX04",
     "course_type": "Core",
     "course_name": "Engineering Mechanics",
     "credits": 4,
@@ -2157,8 +2161,8 @@
     ]
   },
   {
-    "node_id": "PH1101_M1",
-    "course_id": "PH1101",
+    "node_id": "PHX01_M1",
+    "course_id": "PHX01",
     "course_type": "Core",
     "course_name": "Physics",
     "credits": 5.5,
@@ -2179,8 +2183,8 @@
     ]
   },
   {
-    "node_id": "PH1101_M2",
-    "course_id": "PH1101",
+    "node_id": "PHX01_M2",
+    "course_id": "PHX01",
     "course_type": "Core",
     "course_name": "Physics",
     "credits": 5.5,
@@ -2198,8 +2202,8 @@
     ]
   },
   {
-    "node_id": "PH1101_M3",
-    "course_id": "PH1101",
+    "node_id": "PHX01_M3",
+    "course_id": "PHX01",
     "course_type": "Core",
     "course_name": "Physics",
     "credits": 5.5,
@@ -2222,8 +2226,8 @@
     ]
   },
   {
-    "node_id": "PH1101_M4",
-    "course_id": "PH1101",
+    "node_id": "PHX01_M4",
+    "course_id": "PHX01",
     "course_type": "Core",
     "course_name": "Physics",
     "credits": 5.5,
@@ -2246,8 +2250,8 @@
     ]
   },
   {
-    "node_id": "PH1101_M5",
-    "course_id": "PH1101",
+    "node_id": "PHX01_M5",
+    "course_id": "PHX01",
     "course_type": "Core",
     "course_name": "Physics",
     "credits": 5.5,
@@ -2268,8 +2272,8 @@
     ]
   },
   {
-    "node_id": "PH1101_M6",
-    "course_id": "PH1101",
+    "node_id": "PHX01_M6",
+    "course_id": "PHX01",
     "course_type": "Core",
     "course_name": "Physics",
     "credits": 5.5,
@@ -2289,8 +2293,8 @@
     ]
   },
   {
-    "node_id": "PH1101_M7",
-    "course_id": "PH1101",
+    "node_id": "PHX01_M7",
+    "course_id": "PHX01",
     "course_type": "Core",
     "course_name": "Physics",
     "credits": 5.5,
@@ -2308,8 +2312,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "PH1101_M8",
-    "course_id": "PH1101",
+    "node_id": "PHX01_M8",
+    "course_id": "PHX01",
     "course_type": "Core",
     "course_name": "Physics",
     "credits": 5.5,
@@ -2325,8 +2329,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2101_M1",
-    "course_id": "CS2101",
+    "node_id": "CSX06_M1",
+    "course_id": "CSX06",
     "course_type": "Core",
     "course_name": "Algorithm",
     "credits": 4.5,
@@ -2361,8 +2365,8 @@
     ]
   },
   {
-    "node_id": "CS2101_M2",
-    "course_id": "CS2101",
+    "node_id": "CSX06_M2",
+    "course_id": "CSX06",
     "course_type": "Core",
     "course_name": "Algorithm",
     "credits": 4.5,
@@ -2388,8 +2392,8 @@
     ]
   },
   {
-    "node_id": "CS2101_M3",
-    "course_id": "CS2101",
+    "node_id": "CSX06_M3",
+    "course_id": "CSX06",
     "course_type": "Core",
     "course_name": "Algorithm",
     "credits": 4.5,
@@ -2443,8 +2447,8 @@
     ]
   },
   {
-    "node_id": "CS2101_M4",
-    "course_id": "CS2101",
+    "node_id": "CSX06_M4",
+    "course_id": "CSX06",
     "course_type": "Core",
     "course_name": "Algorithm",
     "credits": 4.5,
@@ -2485,8 +2489,8 @@
     ]
   },
   {
-    "node_id": "CS2101_M5",
-    "course_id": "CS2101",
+    "node_id": "CSX06_M5",
+    "course_id": "CSX06",
     "course_type": "Core",
     "course_name": "Algorithm",
     "credits": 4.5,
@@ -2526,8 +2530,8 @@
     ]
   },
   {
-    "node_id": "CS2101_M6",
-    "course_id": "CS2101",
+    "node_id": "CSX06_M6",
+    "course_id": "CSX06",
     "course_type": "Core",
     "course_name": "Algorithm",
     "credits": 4.5,
@@ -2551,8 +2555,8 @@
     ]
   },
   {
-    "node_id": "CS2101_M7",
-    "course_id": "CS2101",
+    "node_id": "CSX06_M7",
+    "course_id": "CSX06",
     "course_type": "Core",
     "course_name": "Algorithm",
     "credits": 4.5,
@@ -2581,8 +2585,8 @@
     ]
   },
   {
-    "node_id": "CS2102_M1",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M1",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2603,8 +2607,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2102_M2",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M2",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2622,8 +2626,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2102_M3",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M3",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2649,8 +2653,8 @@
     ]
   },
   {
-    "node_id": "CS2102_M4",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M4",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2671,8 +2675,8 @@
     ]
   },
   {
-    "node_id": "CS2102_M5",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M5",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2692,8 +2696,8 @@
     ]
   },
   {
-    "node_id": "CS2102_M6",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M6",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2710,15 +2714,19 @@
       "cpu_performance_power",
       "instruction_codes_formats",
       "instruction_cycle",
+      "mips_arithmetic_memory",
+      "mips_branches_procedures",
       "von_neumann_components"
     ],
     "requires_micro": [
+      "mips_instruction_formats",
+      "recursion_call_stack",
       "registers_shift_registers"
     ]
   },
   {
-    "node_id": "CS2102_M7",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M7",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2737,8 +2745,8 @@
     ]
   },
   {
-    "node_id": "CS2102_M8",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M8",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2759,8 +2767,8 @@
     ]
   },
   {
-    "node_id": "CS2102_M9",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M9",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2779,8 +2787,8 @@
     ]
   },
   {
-    "node_id": "CS2102_M10",
-    "course_id": "CS2102",
+    "node_id": "CSX07_M10",
+    "course_id": "CSX07",
     "course_type": "Core",
     "course_name": "Digital Logic and Computer Organization",
     "credits": 4.5,
@@ -2800,8 +2808,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2103_M1",
-    "course_id": "CS2103",
+    "node_id": "CSX08_M1",
+    "course_id": "CSX08",
     "course_type": "Core",
     "course_name": "Artificial Intelligence Concepts",
     "credits": 3,
@@ -2819,8 +2827,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2103_M2",
-    "course_id": "CS2103",
+    "node_id": "CSX08_M2",
+    "course_id": "CSX08",
     "course_type": "Core",
     "course_name": "Artificial Intelligence Concepts",
     "credits": 3,
@@ -2844,8 +2852,8 @@
     ]
   },
   {
-    "node_id": "CS2103_M3",
-    "course_id": "CS2103",
+    "node_id": "CSX08_M3",
+    "course_id": "CSX08",
     "course_type": "Core",
     "course_name": "Artificial Intelligence Concepts",
     "credits": 3,
@@ -2872,8 +2880,8 @@
     ]
   },
   {
-    "node_id": "CS2103_M4",
-    "course_id": "CS2103",
+    "node_id": "CSX08_M4",
+    "course_id": "CSX08",
     "course_type": "Core",
     "course_name": "Artificial Intelligence Concepts",
     "credits": 3,
@@ -2894,8 +2902,8 @@
     ]
   },
   {
-    "node_id": "CS2104_M1",
-    "course_id": "CS2104",
+    "node_id": "CSX09_M1",
+    "course_id": "CSX09",
     "course_type": "Core",
     "course_name": "Discrete Mathematics",
     "credits": 3,
@@ -2918,8 +2926,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2104_M2",
-    "course_id": "CS2104",
+    "node_id": "CSX09_M2",
+    "course_id": "CSX09",
     "course_type": "Core",
     "course_name": "Discrete Mathematics",
     "credits": 3,
@@ -2940,8 +2948,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2104_M3",
-    "course_id": "CS2104",
+    "node_id": "CSX09_M3",
+    "course_id": "CSX09",
     "course_type": "Core",
     "course_name": "Discrete Mathematics",
     "credits": 3,
@@ -2962,8 +2970,8 @@
     ]
   },
   {
-    "node_id": "CS2104_M4",
-    "course_id": "CS2104",
+    "node_id": "CSX09_M4",
+    "course_id": "CSX09",
     "course_type": "Core",
     "course_name": "Discrete Mathematics",
     "credits": 3,
@@ -2983,8 +2991,8 @@
     ]
   },
   {
-    "node_id": "CS2104_M5",
-    "course_id": "CS2104",
+    "node_id": "CSX09_M5",
+    "course_id": "CSX09",
     "course_type": "Core",
     "course_name": "Discrete Mathematics",
     "credits": 3,
@@ -3002,8 +3010,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2104_M6",
-    "course_id": "CS2104",
+    "node_id": "CSX09_M6",
+    "course_id": "CSX09",
     "course_type": "Core",
     "course_name": "Discrete Mathematics",
     "credits": 3,
@@ -3037,8 +3045,8 @@
     ]
   },
   {
-    "node_id": "CS2104_M7",
-    "course_id": "CS2104",
+    "node_id": "CSX09_M7",
+    "course_id": "CSX09",
     "course_type": "Core",
     "course_name": "Discrete Mathematics",
     "credits": 3,
@@ -3058,8 +3066,8 @@
     ]
   },
   {
-    "node_id": "CS2104_M8",
-    "course_id": "CS2104",
+    "node_id": "CSX09_M8",
+    "course_id": "CSX09",
     "course_type": "Core",
     "course_name": "Discrete Mathematics",
     "credits": 3,
@@ -3079,8 +3087,8 @@
     ]
   },
   {
-    "node_id": "CS2105_M1",
-    "course_id": "CS2105",
+    "node_id": "CSX10_M1",
+    "course_id": "CSX10",
     "course_type": "Core",
     "course_name": "Optimization Techniques",
     "credits": 3,
@@ -3106,8 +3114,8 @@
     ]
   },
   {
-    "node_id": "CS2105_M2",
-    "course_id": "CS2105",
+    "node_id": "CSX10_M2",
+    "course_id": "CSX10",
     "course_type": "Core",
     "course_name": "Optimization Techniques",
     "credits": 3,
@@ -3131,8 +3139,8 @@
     ]
   },
   {
-    "node_id": "CS2105_M3",
-    "course_id": "CS2105",
+    "node_id": "CSX10_M3",
+    "course_id": "CSX10",
     "course_type": "Core",
     "course_name": "Optimization Techniques",
     "credits": 3,
@@ -3153,8 +3161,8 @@
     ]
   },
   {
-    "node_id": "CS2105_M4",
-    "course_id": "CS2105",
+    "node_id": "CSX10_M4",
+    "course_id": "CSX10",
     "course_type": "Core",
     "course_name": "Optimization Techniques",
     "credits": 3,
@@ -3175,8 +3183,8 @@
     ]
   },
   {
-    "node_id": "CS2105_M5",
-    "course_id": "CS2105",
+    "node_id": "CSX10_M5",
+    "course_id": "CSX10",
     "course_type": "Core",
     "course_name": "Optimization Techniques",
     "credits": 3,
@@ -3199,8 +3207,8 @@
     ]
   },
   {
-    "node_id": "CS2201_M1",
-    "course_id": "CS2201",
+    "node_id": "CSX11_M1",
+    "course_id": "CSX11",
     "course_type": "Core",
     "course_name": "Formal Language and Automata Theory",
     "credits": 3,
@@ -3219,8 +3227,8 @@
     ]
   },
   {
-    "node_id": "CS2201_M2",
-    "course_id": "CS2201",
+    "node_id": "CSX11_M2",
+    "course_id": "CSX11",
     "course_type": "Core",
     "course_name": "Formal Language and Automata Theory",
     "credits": 3,
@@ -3248,8 +3256,8 @@
     ]
   },
   {
-    "node_id": "CS2201_M3",
-    "course_id": "CS2201",
+    "node_id": "CSX11_M3",
+    "course_id": "CSX11",
     "course_type": "Core",
     "course_name": "Formal Language and Automata Theory",
     "credits": 3,
@@ -3277,8 +3285,8 @@
     ]
   },
   {
-    "node_id": "CS2201_M4",
-    "course_id": "CS2201",
+    "node_id": "CSX11_M4",
+    "course_id": "CSX11",
     "course_type": "Core",
     "course_name": "Formal Language and Automata Theory",
     "credits": 3,
@@ -3297,8 +3305,8 @@
     ]
   },
   {
-    "node_id": "CS2201_M5",
-    "course_id": "CS2201",
+    "node_id": "CSX11_M5",
+    "course_id": "CSX11",
     "course_type": "Core",
     "course_name": "Formal Language and Automata Theory",
     "credits": 3,
@@ -3321,8 +3329,8 @@
     ]
   },
   {
-    "node_id": "CS2201_M6",
-    "course_id": "CS2201",
+    "node_id": "CSX11_M6",
+    "course_id": "CSX11",
     "course_type": "Core",
     "course_name": "Formal Language and Automata Theory",
     "credits": 3,
@@ -3345,8 +3353,8 @@
     ]
   },
   {
-    "node_id": "CS2201_M7",
-    "course_id": "CS2201",
+    "node_id": "CSX11_M7",
+    "course_id": "CSX11",
     "course_type": "Core",
     "course_name": "Formal Language and Automata Theory",
     "credits": 3,
@@ -3374,8 +3382,8 @@
     ]
   },
   {
-    "node_id": "CS2202_M1",
-    "course_id": "CS2202",
+    "node_id": "CSX12_M1",
+    "course_id": "CSX12",
     "course_type": "Core",
     "course_name": "Database and Warehousing",
     "credits": 4,
@@ -3392,8 +3400,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2202_M2",
-    "course_id": "CS2202",
+    "node_id": "CSX12_M2",
+    "course_id": "CSX12",
     "course_type": "Core",
     "course_name": "Database and Warehousing",
     "credits": 4,
@@ -3420,8 +3428,8 @@
     ]
   },
   {
-    "node_id": "CS2202_M3",
-    "course_id": "CS2202",
+    "node_id": "CSX12_M3",
+    "course_id": "CSX12",
     "course_type": "Core",
     "course_name": "Database and Warehousing",
     "credits": 4,
@@ -3449,8 +3457,8 @@
     ]
   },
   {
-    "node_id": "CS2202_M4",
-    "course_id": "CS2202",
+    "node_id": "CSX12_M4",
+    "course_id": "CSX12",
     "course_type": "Core",
     "course_name": "Database and Warehousing",
     "credits": 4,
@@ -3470,8 +3478,8 @@
     ]
   },
   {
-    "node_id": "CS2202_M5",
-    "course_id": "CS2202",
+    "node_id": "CSX12_M5",
+    "course_id": "CSX12",
     "course_type": "Core",
     "course_name": "Database and Warehousing",
     "credits": 4,
@@ -3496,8 +3504,8 @@
     ]
   },
   {
-    "node_id": "CS2202_M6",
-    "course_id": "CS2202",
+    "node_id": "CSX12_M6",
+    "course_id": "CSX12",
     "course_type": "Core",
     "course_name": "Database and Warehousing",
     "credits": 4,
@@ -3521,8 +3529,8 @@
     ]
   },
   {
-    "node_id": "CS2202_M7",
-    "course_id": "CS2202",
+    "node_id": "CSX12_M7",
+    "course_id": "CSX12",
     "course_type": "Core",
     "course_name": "Database and Warehousing",
     "credits": 4,
@@ -3540,8 +3548,8 @@
     ]
   },
   {
-    "node_id": "CS2202_M8",
-    "course_id": "CS2202",
+    "node_id": "CSX12_M8",
+    "course_id": "CSX12",
     "course_type": "Core",
     "course_name": "Database and Warehousing",
     "credits": 4,
@@ -3557,8 +3565,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2202_M9",
-    "course_id": "CS2202",
+    "node_id": "CSX12_M9",
+    "course_id": "CSX12",
     "course_type": "Core",
     "course_name": "Database and Warehousing",
     "credits": 4,
@@ -3578,8 +3586,8 @@
     ]
   },
   {
-    "node_id": "CS2203_M1",
-    "course_id": "CS2203",
+    "node_id": "CSX13_M1",
+    "course_id": "CSX13",
     "course_type": "Core",
     "course_name": "Artificial Intelligence",
     "credits": 4.5,
@@ -3598,8 +3606,8 @@
     ]
   },
   {
-    "node_id": "CS2203_M2",
-    "course_id": "CS2203",
+    "node_id": "CSX13_M2",
+    "course_id": "CSX13",
     "course_type": "Core",
     "course_name": "Artificial Intelligence",
     "credits": 4.5,
@@ -3628,8 +3636,8 @@
     ]
   },
   {
-    "node_id": "CS2203_M3",
-    "course_id": "CS2203",
+    "node_id": "CSX13_M3",
+    "course_id": "CSX13",
     "course_type": "Core",
     "course_name": "Artificial Intelligence",
     "credits": 4.5,
@@ -3648,8 +3656,8 @@
     ]
   },
   {
-    "node_id": "CS2203_M4",
-    "course_id": "CS2203",
+    "node_id": "CSX13_M4",
+    "course_id": "CSX13",
     "course_type": "Core",
     "course_name": "Artificial Intelligence",
     "credits": 4.5,
@@ -3674,8 +3682,8 @@
     ]
   },
   {
-    "node_id": "CS2203_M5",
-    "course_id": "CS2203",
+    "node_id": "CSX13_M5",
+    "course_id": "CSX13",
     "course_type": "Core",
     "course_name": "Artificial Intelligence",
     "credits": 4.5,
@@ -3686,16 +3694,19 @@
     ],
     "teaches_micro": [
       "decision_tree_id3",
+      "least_squares_normal_equation",
       "naive_bayes_ai"
     ],
     "requires_micro": [
       "conditional_probability_bayes",
-      "decision_tree_intro"
+      "decision_tree_intro",
+      "linear_regression_intro",
+      "matrix_inverse"
     ]
   },
   {
-    "node_id": "CS2203_M6",
-    "course_id": "CS2203",
+    "node_id": "CSX13_M6",
+    "course_id": "CSX13",
     "course_type": "Core",
     "course_name": "Artificial Intelligence",
     "credits": 4.5,
@@ -3712,8 +3723,8 @@
     ]
   },
   {
-    "node_id": "CS2204_M1",
-    "course_id": "CS2204",
+    "node_id": "CSX14_M1",
+    "course_id": "CSX14",
     "course_type": "Core",
     "course_name": "IT Workshop",
     "credits": 3,
@@ -3730,8 +3741,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS2204_M2",
-    "course_id": "CS2204",
+    "node_id": "CSX14_M2",
+    "course_id": "CSX14",
     "course_type": "Core",
     "course_name": "IT Workshop",
     "credits": 3,
@@ -3752,8 +3763,8 @@
     ]
   },
   {
-    "node_id": "CS2204_M3",
-    "course_id": "CS2204",
+    "node_id": "CSX14_M3",
+    "course_id": "CSX14",
     "course_type": "Core",
     "course_name": "IT Workshop",
     "credits": 3,
@@ -3774,8 +3785,8 @@
     ]
   },
   {
-    "node_id": "CS2204_M4",
-    "course_id": "CS2204",
+    "node_id": "CSX14_M4",
+    "course_id": "CSX14",
     "course_type": "Core",
     "course_name": "IT Workshop",
     "credits": 3,
@@ -3794,8 +3805,8 @@
     ]
   },
   {
-    "node_id": "CS2204_M5",
-    "course_id": "CS2204",
+    "node_id": "CSX14_M5",
+    "course_id": "CSX14",
     "course_type": "Core",
     "course_name": "IT Workshop",
     "credits": 3,
@@ -3815,8 +3826,8 @@
     ]
   },
   {
-    "node_id": "CS2204_M6",
-    "course_id": "CS2204",
+    "node_id": "CSX14_M6",
+    "course_id": "CSX14",
     "course_type": "Core",
     "course_name": "IT Workshop",
     "credits": 3,
@@ -3840,8 +3851,8 @@
     ]
   },
   {
-    "node_id": "CS2204_M7",
-    "course_id": "CS2204",
+    "node_id": "CSX14_M7",
+    "course_id": "CSX14",
     "course_type": "Core",
     "course_name": "IT Workshop",
     "credits": 3,
@@ -3859,8 +3870,8 @@
     ]
   },
   {
-    "node_id": "CS3101_M1",
-    "course_id": "CS3101",
+    "node_id": "CSX19_M1",
+    "course_id": "CSX19",
     "course_type": "Core",
     "course_name": "Operating System",
     "credits": 4.5,
@@ -3870,17 +3881,20 @@
       "os_basics"
     ],
     "teaches_micro": [
+      "io_subsystem_design",
       "os_objectives",
       "os_types",
       "system_calls_dual_mode"
     ],
     "requires_micro": [
+      "buses",
+      "dma",
       "interrupts"
     ]
   },
   {
-    "node_id": "CS3101_M2",
-    "course_id": "CS3101",
+    "node_id": "CSX19_M2",
+    "course_id": "CSX19",
     "course_type": "Core",
     "course_name": "Operating System",
     "credits": 4.5,
@@ -3906,8 +3920,8 @@
     ]
   },
   {
-    "node_id": "CS3101_M3",
-    "course_id": "CS3101",
+    "node_id": "CSX19_M3",
+    "course_id": "CSX19",
     "course_type": "Core",
     "course_name": "Operating System",
     "credits": 4.5,
@@ -3928,8 +3942,8 @@
     ]
   },
   {
-    "node_id": "CS3101_M4",
-    "course_id": "CS3101",
+    "node_id": "CSX19_M4",
+    "course_id": "CSX19",
     "course_type": "Core",
     "course_name": "Operating System",
     "credits": 4.5,
@@ -3950,8 +3964,8 @@
     ]
   },
   {
-    "node_id": "CS3101_M5",
-    "course_id": "CS3101",
+    "node_id": "CSX19_M5",
+    "course_id": "CSX19",
     "course_type": "Core",
     "course_name": "Operating System",
     "credits": 4.5,
@@ -3972,8 +3986,8 @@
     ]
   },
   {
-    "node_id": "CS3101_M6",
-    "course_id": "CS3101",
+    "node_id": "CSX19_M6",
+    "course_id": "CSX19",
     "course_type": "Core",
     "course_name": "Operating System",
     "credits": 4.5,
@@ -3983,6 +3997,8 @@
       "memory_management"
     ],
     "teaches_micro": [
+      "amat",
+      "cache_basics",
       "contiguous_allocation",
       "logical_physical_addresses",
       "page_table_structures",
@@ -3992,14 +4008,13 @@
     ],
     "requires_micro": [
       "base_conversion",
-      "cache_basics",
       "hash_functions",
       "memory_hierarchy"
     ]
   },
   {
-    "node_id": "CS3101_M7",
-    "course_id": "CS3101",
+    "node_id": "CSX19_M7",
+    "course_id": "CSX19",
     "course_type": "Core",
     "course_name": "Operating System",
     "credits": 4.5,
@@ -4018,8 +4033,8 @@
     ]
   },
   {
-    "node_id": "CS3101_M8",
-    "course_id": "CS3101",
+    "node_id": "CSX19_M8",
+    "course_id": "CSX19",
     "course_type": "Core",
     "course_name": "Operating System",
     "credits": 4.5,
@@ -4041,8 +4056,8 @@
     ]
   },
   {
-    "node_id": "CS3101_M9",
-    "course_id": "CS3101",
+    "node_id": "CSX19_M9",
+    "course_id": "CSX19",
     "course_type": "Core",
     "course_name": "Operating System",
     "credits": 4.5,
@@ -4059,8 +4074,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS3102_M1",
-    "course_id": "CS3102",
+    "node_id": "CSX20_M1",
+    "course_id": "CSX20",
     "course_type": "Core",
     "course_name": "Computer Network",
     "credits": 4.5,
@@ -4078,8 +4093,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS3102_M2",
-    "course_id": "CS3102",
+    "node_id": "CSX20_M2",
+    "course_id": "CSX20",
     "course_type": "Core",
     "course_name": "Computer Network",
     "credits": 4.5,
@@ -4101,8 +4116,8 @@
     ]
   },
   {
-    "node_id": "CS3102_M3",
-    "course_id": "CS3102",
+    "node_id": "CSX20_M3",
+    "course_id": "CSX20",
     "course_type": "Core",
     "course_name": "Computer Network",
     "credits": 4.5,
@@ -4125,8 +4140,8 @@
     ]
   },
   {
-    "node_id": "CS3102_M4",
-    "course_id": "CS3102",
+    "node_id": "CSX20_M4",
+    "course_id": "CSX20",
     "course_type": "Core",
     "course_name": "Computer Network",
     "credits": 4.5,
@@ -4155,8 +4170,8 @@
     ]
   },
   {
-    "node_id": "CS3102_M5",
-    "course_id": "CS3102",
+    "node_id": "CSX20_M5",
+    "course_id": "CSX20",
     "course_type": "Core",
     "course_name": "Computer Network",
     "credits": 4.5,
@@ -4178,8 +4193,8 @@
     ]
   },
   {
-    "node_id": "CS3102_M6",
-    "course_id": "CS3102",
+    "node_id": "CSX20_M6",
+    "course_id": "CSX20",
     "course_type": "Core",
     "course_name": "Computer Network",
     "credits": 4.5,
@@ -4198,8 +4213,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS3102_M7",
-    "course_id": "CS3102",
+    "node_id": "CSX20_M7",
+    "course_id": "CSX20",
     "course_type": "Core",
     "course_name": "Computer Network",
     "credits": 4.5,
@@ -4221,8 +4236,8 @@
     ]
   },
   {
-    "node_id": "CS3102_M8",
-    "course_id": "CS3102",
+    "node_id": "CSX20_M8",
+    "course_id": "CSX20",
     "course_type": "Core",
     "course_name": "Computer Network",
     "credits": 4.5,
@@ -4239,8 +4254,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS3102_M9",
-    "course_id": "CS3102",
+    "node_id": "CSX20_M9",
+    "course_id": "CSX20",
     "course_type": "Core",
     "course_name": "Computer Network",
     "credits": 4.5,
@@ -4258,8 +4273,8 @@
     ]
   },
   {
-    "node_id": "CS3103_M1",
-    "course_id": "CS3103",
+    "node_id": "CSX21_M1",
+    "course_id": "CSX21",
     "course_type": "Core",
     "course_name": "Machine Learning",
     "credits": 4.5,
@@ -4277,8 +4292,8 @@
     ]
   },
   {
-    "node_id": "CS3103_M2",
-    "course_id": "CS3103",
+    "node_id": "CSX21_M2",
+    "course_id": "CSX21",
     "course_type": "Core",
     "course_name": "Machine Learning",
     "credits": 4.5,
@@ -4300,8 +4315,8 @@
     ]
   },
   {
-    "node_id": "CS3103_M3",
-    "course_id": "CS3103",
+    "node_id": "CSX21_M3",
+    "course_id": "CSX21",
     "course_type": "Core",
     "course_name": "Machine Learning",
     "credits": 4.5,
@@ -4326,8 +4341,8 @@
     ]
   },
   {
-    "node_id": "CS3103_M4",
-    "course_id": "CS3103",
+    "node_id": "CSX21_M4",
+    "course_id": "CSX21",
     "course_type": "Core",
     "course_name": "Machine Learning",
     "credits": 4.5,
@@ -4357,8 +4372,8 @@
     ]
   },
   {
-    "node_id": "CS3103_M5",
-    "course_id": "CS3103",
+    "node_id": "CSX21_M5",
+    "course_id": "CSX21",
     "course_type": "Core",
     "course_name": "Machine Learning",
     "credits": 4.5,
@@ -4379,8 +4394,8 @@
     ]
   },
   {
-    "node_id": "CS3103_M6",
-    "course_id": "CS3103",
+    "node_id": "CSX21_M6",
+    "course_id": "CSX21",
     "course_type": "Core",
     "course_name": "Machine Learning",
     "credits": 4.5,
@@ -4406,8 +4421,8 @@
     ]
   },
   {
-    "node_id": "CS3201_M1",
-    "course_id": "CS3201",
+    "node_id": "CSX25_M1",
+    "course_id": "CSX25",
     "course_type": "Core",
     "course_name": "Cyber Security",
     "credits": 4,
@@ -4426,8 +4441,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS3201_M2",
-    "course_id": "CS3201",
+    "node_id": "CSX25_M2",
+    "course_id": "CSX25",
     "course_type": "Core",
     "course_name": "Cyber Security",
     "credits": 4,
@@ -4447,8 +4462,8 @@
     ]
   },
   {
-    "node_id": "CS3201_M3",
-    "course_id": "CS3201",
+    "node_id": "CSX25_M3",
+    "course_id": "CSX25",
     "course_type": "Core",
     "course_name": "Cyber Security",
     "credits": 4,
@@ -4470,8 +4485,8 @@
     ]
   },
   {
-    "node_id": "CS3201_M4",
-    "course_id": "CS3201",
+    "node_id": "CSX25_M4",
+    "course_id": "CSX25",
     "course_type": "Core",
     "course_name": "Cyber Security",
     "credits": 4,
@@ -4494,8 +4509,8 @@
     ]
   },
   {
-    "node_id": "CS3201_M5",
-    "course_id": "CS3201",
+    "node_id": "CSX25_M5",
+    "course_id": "CSX25",
     "course_type": "Core",
     "course_name": "Cyber Security",
     "credits": 4,
@@ -4521,8 +4536,8 @@
     ]
   },
   {
-    "node_id": "CS3201_M6",
-    "course_id": "CS3201",
+    "node_id": "CSX25_M6",
+    "course_id": "CSX25",
     "course_type": "Core",
     "course_name": "Cyber Security",
     "credits": 4,
@@ -4541,8 +4556,8 @@
     ]
   },
   {
-    "node_id": "CS3202_M1",
-    "course_id": "CS3202",
+    "node_id": "CSX26_M1",
+    "course_id": "CSX26",
     "course_type": "Core",
     "course_name": "Deep Learning",
     "credits": 4.5,
@@ -4560,8 +4575,8 @@
     ]
   },
   {
-    "node_id": "CS3202_M2",
-    "course_id": "CS3202",
+    "node_id": "CSX26_M2",
+    "course_id": "CSX26",
     "course_type": "Core",
     "course_name": "Deep Learning",
     "credits": 4.5,
@@ -4587,8 +4602,8 @@
     ]
   },
   {
-    "node_id": "CS3202_M3",
-    "course_id": "CS3202",
+    "node_id": "CSX26_M3",
+    "course_id": "CSX26",
     "course_type": "Core",
     "course_name": "Deep Learning",
     "credits": 4.5,
@@ -4610,8 +4625,8 @@
     ]
   },
   {
-    "node_id": "CS3202_M4",
-    "course_id": "CS3202",
+    "node_id": "CSX26_M4",
+    "course_id": "CSX26",
     "course_type": "Core",
     "course_name": "Deep Learning",
     "credits": 4.5,
@@ -4634,8 +4649,8 @@
     ]
   },
   {
-    "node_id": "CS3202_M5",
-    "course_id": "CS3202",
+    "node_id": "CSX26_M5",
+    "course_id": "CSX26",
     "course_type": "Core",
     "course_name": "Deep Learning",
     "credits": 4.5,
@@ -4659,8 +4674,8 @@
     ]
   },
   {
-    "node_id": "CS3202_M6",
-    "course_id": "CS3202",
+    "node_id": "CSX26_M6",
+    "course_id": "CSX26",
     "course_type": "Core",
     "course_name": "Deep Learning",
     "credits": 4.5,
@@ -4682,8 +4697,8 @@
     ]
   },
   {
-    "node_id": "CS3202_M7",
-    "course_id": "CS3202",
+    "node_id": "CSX26_M7",
+    "course_id": "CSX26",
     "course_type": "Core",
     "course_name": "Deep Learning",
     "credits": 4.5,
@@ -4704,8 +4719,8 @@
     ]
   },
   {
-    "node_id": "CS3202_M8",
-    "course_id": "CS3202",
+    "node_id": "CSX26_M8",
+    "course_id": "CSX26",
     "course_type": "Core",
     "course_name": "Deep Learning",
     "credits": 4.5,
@@ -4727,8 +4742,8 @@
     ]
   },
   {
-    "node_id": "CS3202_M9",
-    "course_id": "CS3202",
+    "node_id": "CSX26_M9",
+    "course_id": "CSX26",
     "course_type": "Core",
     "course_name": "Deep Learning",
     "credits": 4.5,
@@ -4757,8 +4772,8 @@
     ]
   },
   {
-    "node_id": "CS3205_M1",
-    "course_id": "CS3205",
+    "node_id": "CSX29_M1",
+    "course_id": "CSX29",
     "course_type": "DE",
     "course_name": "Object-Oriented Programming",
     "credits": 3,
@@ -4777,8 +4792,8 @@
     ]
   },
   {
-    "node_id": "CS3205_M2",
-    "course_id": "CS3205",
+    "node_id": "CSX29_M2",
+    "course_id": "CSX29",
     "course_type": "DE",
     "course_name": "Object-Oriented Programming",
     "credits": 3,
@@ -4799,8 +4814,8 @@
     ]
   },
   {
-    "node_id": "CS3205_M3",
-    "course_id": "CS3205",
+    "node_id": "CSX29_M3",
+    "course_id": "CSX29",
     "course_type": "DE",
     "course_name": "Object-Oriented Programming",
     "credits": 3,
@@ -4818,8 +4833,8 @@
     ]
   },
   {
-    "node_id": "CS3205_M4",
-    "course_id": "CS3205",
+    "node_id": "CSX29_M4",
+    "course_id": "CSX29",
     "course_type": "DE",
     "course_name": "Object-Oriented Programming",
     "credits": 3,
@@ -4841,8 +4856,8 @@
     ]
   },
   {
-    "node_id": "CS3205_M5",
-    "course_id": "CS3205",
+    "node_id": "CSX29_M5",
+    "course_id": "CSX29",
     "course_type": "DE",
     "course_name": "Object-Oriented Programming",
     "credits": 3,
@@ -4861,8 +4876,8 @@
     ]
   },
   {
-    "node_id": "CS3205_M6",
-    "course_id": "CS3205",
+    "node_id": "CSX29_M6",
+    "course_id": "CSX29",
     "course_type": "DE",
     "course_name": "Object-Oriented Programming",
     "credits": 3,
@@ -4885,8 +4900,8 @@
     ]
   },
   {
-    "node_id": "CS3205_M7",
-    "course_id": "CS3205",
+    "node_id": "CSX29_M7",
+    "course_id": "CSX29",
     "course_type": "DE",
     "course_name": "Object-Oriented Programming",
     "credits": 3,
@@ -4908,8 +4923,8 @@
     ]
   },
   {
-    "node_id": "CS3205_M8",
-    "course_id": "CS3205",
+    "node_id": "CSX29_M8",
+    "course_id": "CSX29",
     "course_type": "DE",
     "course_name": "Object-Oriented Programming",
     "credits": 3,
@@ -4930,8 +4945,8 @@
     ]
   },
   {
-    "node_id": "CS3206_M1",
-    "course_id": "CS3206",
+    "node_id": "CSX30_M1",
+    "course_id": "CSX30",
     "course_type": "DE",
     "course_name": "Agile Computing",
     "credits": 3,
@@ -4947,8 +4962,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS3206_M2",
-    "course_id": "CS3206",
+    "node_id": "CSX30_M2",
+    "course_id": "CSX30",
     "course_type": "DE",
     "course_name": "Agile Computing",
     "credits": 3,
@@ -4967,8 +4982,8 @@
     ]
   },
   {
-    "node_id": "CS3206_M3",
-    "course_id": "CS3206",
+    "node_id": "CSX30_M3",
+    "course_id": "CSX30",
     "course_type": "DE",
     "course_name": "Agile Computing",
     "credits": 3,
@@ -4986,8 +5001,8 @@
     ]
   },
   {
-    "node_id": "CS3206_M4",
-    "course_id": "CS3206",
+    "node_id": "CSX30_M4",
+    "course_id": "CSX30",
     "course_type": "DE",
     "course_name": "Agile Computing",
     "credits": 3,
@@ -5006,8 +5021,8 @@
     ]
   },
   {
-    "node_id": "CS3206_M5",
-    "course_id": "CS3206",
+    "node_id": "CSX30_M5",
+    "course_id": "CSX30",
     "course_type": "DE",
     "course_name": "Agile Computing",
     "credits": 3,
@@ -5026,8 +5041,8 @@
     ]
   },
   {
-    "node_id": "CS3206_M6",
-    "course_id": "CS3206",
+    "node_id": "CSX30_M6",
+    "course_id": "CSX30",
     "course_type": "DE",
     "course_name": "Agile Computing",
     "credits": 3,
@@ -5046,8 +5061,8 @@
     ]
   },
   {
-    "node_id": "CS3206_M7",
-    "course_id": "CS3206",
+    "node_id": "CSX30_M7",
+    "course_id": "CSX30",
     "course_type": "DE",
     "course_name": "Agile Computing",
     "credits": 3,
@@ -5064,8 +5079,8 @@
     ]
   },
   {
-    "node_id": "CS3206_M8",
-    "course_id": "CS3206",
+    "node_id": "CSX30_M8",
+    "course_id": "CSX30",
     "course_type": "DE",
     "course_name": "Agile Computing",
     "credits": 3,
@@ -5087,8 +5102,8 @@
     ]
   },
   {
-    "node_id": "CS3206_M9",
-    "course_id": "CS3206",
+    "node_id": "CSX30_M9",
+    "course_id": "CSX30",
     "course_type": "DE",
     "course_name": "Agile Computing",
     "credits": 3,
@@ -5105,8 +5120,8 @@
     ]
   },
   {
-    "node_id": "CS3207_M1",
-    "course_id": "CS3207",
+    "node_id": "CSX31_M1",
+    "course_id": "CSX31",
     "course_type": "DE",
     "course_name": "Software Engineering",
     "credits": 3,
@@ -5127,8 +5142,8 @@
     ]
   },
   {
-    "node_id": "CS3207_M2",
-    "course_id": "CS3207",
+    "node_id": "CSX31_M2",
+    "course_id": "CSX31",
     "course_type": "DE",
     "course_name": "Software Engineering",
     "credits": 3,
@@ -5150,8 +5165,8 @@
     ]
   },
   {
-    "node_id": "CS3207_M3",
-    "course_id": "CS3207",
+    "node_id": "CSX31_M3",
+    "course_id": "CSX31",
     "course_type": "DE",
     "course_name": "Software Engineering",
     "credits": 3,
@@ -5172,8 +5187,8 @@
     ]
   },
   {
-    "node_id": "CS3207_M4",
-    "course_id": "CS3207",
+    "node_id": "CSX31_M4",
+    "course_id": "CSX31",
     "course_type": "DE",
     "course_name": "Software Engineering",
     "credits": 3,
@@ -5193,8 +5208,8 @@
     ]
   },
   {
-    "node_id": "CS3207_M5",
-    "course_id": "CS3207",
+    "node_id": "CSX31_M5",
+    "course_id": "CSX31",
     "course_type": "DE",
     "course_name": "Software Engineering",
     "credits": 3,
@@ -5216,8 +5231,8 @@
     ]
   },
   {
-    "node_id": "CS3207_M6",
-    "course_id": "CS3207",
+    "node_id": "CSX31_M6",
+    "course_id": "CSX31",
     "course_type": "DE",
     "course_name": "Software Engineering",
     "credits": 3,
@@ -5237,8 +5252,8 @@
     ]
   },
   {
-    "node_id": "CS3208_M1",
-    "course_id": "CS3208",
+    "node_id": "CSX32_M1",
+    "course_id": "CSX32",
     "course_type": "DE",
     "course_name": "Bayesian Data Analysis",
     "credits": 3,
@@ -5259,8 +5274,8 @@
     ]
   },
   {
-    "node_id": "CS3208_M2",
-    "course_id": "CS3208",
+    "node_id": "CSX32_M2",
+    "course_id": "CSX32",
     "course_type": "DE",
     "course_name": "Bayesian Data Analysis",
     "credits": 3,
@@ -5282,8 +5297,8 @@
     ]
   },
   {
-    "node_id": "CS3208_M3",
-    "course_id": "CS3208",
+    "node_id": "CSX32_M3",
+    "course_id": "CSX32",
     "course_type": "DE",
     "course_name": "Bayesian Data Analysis",
     "credits": 3,
@@ -5304,8 +5319,8 @@
     ]
   },
   {
-    "node_id": "CS3208_M4",
-    "course_id": "CS3208",
+    "node_id": "CSX32_M4",
+    "course_id": "CSX32",
     "course_type": "DE",
     "course_name": "Bayesian Data Analysis",
     "credits": 3,
@@ -5330,8 +5345,8 @@
     ]
   },
   {
-    "node_id": "CS3208_M5",
-    "course_id": "CS3208",
+    "node_id": "CSX32_M5",
+    "course_id": "CSX32",
     "course_type": "DE",
     "course_name": "Bayesian Data Analysis",
     "credits": 3,
@@ -5350,8 +5365,8 @@
     ]
   },
   {
-    "node_id": "CS3208_M6",
-    "course_id": "CS3208",
+    "node_id": "CSX32_M6",
+    "course_id": "CSX32",
     "course_type": "DE",
     "course_name": "Bayesian Data Analysis",
     "credits": 3,
@@ -5370,8 +5385,8 @@
     ]
   },
   {
-    "node_id": "CS3208_M7",
-    "course_id": "CS3208",
+    "node_id": "CSX32_M7",
+    "course_id": "CSX32",
     "course_type": "DE",
     "course_name": "Bayesian Data Analysis",
     "credits": 3,
@@ -5392,8 +5407,8 @@
     ]
   },
   {
-    "node_id": "CS3209_M1",
-    "course_id": "CS3209",
+    "node_id": "CSX33_M1",
+    "course_id": "CSX33",
     "course_type": "DE",
     "course_name": "Data Mining",
     "credits": 3,
@@ -5416,8 +5431,8 @@
     ]
   },
   {
-    "node_id": "CS3209_M2",
-    "course_id": "CS3209",
+    "node_id": "CSX33_M2",
+    "course_id": "CSX33",
     "course_type": "DE",
     "course_name": "Data Mining",
     "credits": 3,
@@ -5440,8 +5455,8 @@
     ]
   },
   {
-    "node_id": "CS3209_M3",
-    "course_id": "CS3209",
+    "node_id": "CSX33_M3",
+    "course_id": "CSX33",
     "course_type": "DE",
     "course_name": "Data Mining",
     "credits": 3,
@@ -5462,8 +5477,8 @@
     ]
   },
   {
-    "node_id": "CS3209_M4",
-    "course_id": "CS3209",
+    "node_id": "CSX33_M4",
+    "course_id": "CSX33",
     "course_type": "DE",
     "course_name": "Data Mining",
     "credits": 3,
@@ -5489,8 +5504,8 @@
     ]
   },
   {
-    "node_id": "CS3209_M5",
-    "course_id": "CS3209",
+    "node_id": "CSX33_M5",
+    "course_id": "CSX33",
     "course_type": "DE",
     "course_name": "Data Mining",
     "credits": 3,
@@ -5511,8 +5526,8 @@
     ]
   },
   {
-    "node_id": "CS3209_M6",
-    "course_id": "CS3209",
+    "node_id": "CSX33_M6",
+    "course_id": "CSX33",
     "course_type": "DE",
     "course_name": "Data Mining",
     "credits": 3,
@@ -5531,8 +5546,8 @@
     ]
   },
   {
-    "node_id": "CS3209_M7",
-    "course_id": "CS3209",
+    "node_id": "CSX33_M7",
+    "course_id": "CSX33",
     "course_type": "DE",
     "course_name": "Data Mining",
     "credits": 3,
@@ -5552,8 +5567,8 @@
     ]
   },
   {
-    "node_id": "CS3210_M1",
-    "course_id": "CS3210",
+    "node_id": "CSX34_M1",
+    "course_id": "CSX34",
     "course_type": "DE",
     "course_name": "Information Retrieval",
     "credits": 3,
@@ -5569,8 +5584,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS3210_M2",
-    "course_id": "CS3210",
+    "node_id": "CSX34_M2",
+    "course_id": "CSX34",
     "course_type": "DE",
     "course_name": "Information Retrieval",
     "credits": 3,
@@ -5592,8 +5607,8 @@
     ]
   },
   {
-    "node_id": "CS3210_M3",
-    "course_id": "CS3210",
+    "node_id": "CSX34_M3",
+    "course_id": "CSX34",
     "course_type": "DE",
     "course_name": "Information Retrieval",
     "credits": 3,
@@ -5621,8 +5636,8 @@
     ]
   },
   {
-    "node_id": "CS3210_M4",
-    "course_id": "CS3210",
+    "node_id": "CSX34_M4",
+    "course_id": "CSX34",
     "course_type": "DE",
     "course_name": "Information Retrieval",
     "credits": 3,
@@ -5640,8 +5655,8 @@
     ]
   },
   {
-    "node_id": "CS3210_M5",
-    "course_id": "CS3210",
+    "node_id": "CSX34_M5",
+    "course_id": "CSX34",
     "course_type": "DE",
     "course_name": "Information Retrieval",
     "credits": 3,
@@ -5664,8 +5679,8 @@
     ]
   },
   {
-    "node_id": "CS3210_M6",
-    "course_id": "CS3210",
+    "node_id": "CSX34_M6",
+    "course_id": "CSX34",
     "course_type": "DE",
     "course_name": "Information Retrieval",
     "credits": 3,
@@ -5684,8 +5699,8 @@
     ]
   },
   {
-    "node_id": "CS3210_M7",
-    "course_id": "CS3210",
+    "node_id": "CSX34_M7",
+    "course_id": "CSX34",
     "course_type": "DE",
     "course_name": "Information Retrieval",
     "credits": 3,
@@ -5708,8 +5723,8 @@
     ]
   },
   {
-    "node_id": "CS4101_M1",
-    "course_id": "CS4101",
+    "node_id": "CSX35_M1",
+    "course_id": "CSX35",
     "course_type": "DE",
     "course_name": "Pattern Recognition",
     "credits": 3,
@@ -5729,8 +5744,8 @@
     ]
   },
   {
-    "node_id": "CS4101_M2",
-    "course_id": "CS4101",
+    "node_id": "CSX35_M2",
+    "course_id": "CSX35",
     "course_type": "DE",
     "course_name": "Pattern Recognition",
     "credits": 3,
@@ -5749,8 +5764,8 @@
     ]
   },
   {
-    "node_id": "CS4101_M3",
-    "course_id": "CS4101",
+    "node_id": "CSX35_M3",
+    "course_id": "CSX35",
     "course_type": "DE",
     "course_name": "Pattern Recognition",
     "credits": 3,
@@ -5775,8 +5790,8 @@
     ]
   },
   {
-    "node_id": "CS4101_M4",
-    "course_id": "CS4101",
+    "node_id": "CSX35_M4",
+    "course_id": "CSX35",
     "course_type": "DE",
     "course_name": "Pattern Recognition",
     "credits": 3,
@@ -5788,17 +5803,19 @@
     "teaches_micro": [
       "cluster_validity_indices",
       "fuzzy_cmeans",
+      "genetic_algorithm_basics",
       "gmm_em"
     ],
     "requires_micro": [
       "cluster_evaluation",
+      "exploration_exploitation",
       "kmeans_algorithm",
       "parametric_density_estimation"
     ]
   },
   {
-    "node_id": "CS4101_M5",
-    "course_id": "CS4101",
+    "node_id": "CSX35_M5",
+    "course_id": "CSX35",
     "course_type": "DE",
     "course_name": "Pattern Recognition",
     "credits": 3,
@@ -5820,8 +5837,8 @@
     ]
   },
   {
-    "node_id": "CS4101_M6",
-    "course_id": "CS4101",
+    "node_id": "CSX35_M6",
+    "course_id": "CSX35",
     "course_type": "DE",
     "course_name": "Pattern Recognition",
     "credits": 3,
@@ -5844,8 +5861,8 @@
     ]
   },
   {
-    "node_id": "CS4102_M1",
-    "course_id": "CS4102",
+    "node_id": "CSX36_M1",
+    "course_id": "CSX36",
     "course_type": "DE",
     "course_name": "Principles of Programming Languages",
     "credits": 3,
@@ -5855,14 +5872,17 @@
       "pl_intro"
     ],
     "teaches_micro": [
+      "compiler_vs_interpreter",
       "pl_design_criteria",
       "pl_history_evolution"
     ],
-    "requires_micro": []
+    "requires_micro": [
+      "programming_paradigms_overview"
+    ]
   },
   {
-    "node_id": "CS4102_M2",
-    "course_id": "CS4102",
+    "node_id": "CSX36_M2",
+    "course_id": "CSX36",
     "course_type": "DE",
     "course_name": "Principles of Programming Languages",
     "credits": 3,
@@ -5898,8 +5918,8 @@
     ]
   },
   {
-    "node_id": "CS4102_M3",
-    "course_id": "CS4102",
+    "node_id": "CSX36_M3",
+    "course_id": "CSX36",
     "course_type": "DE",
     "course_name": "Principles of Programming Languages",
     "credits": 3,
@@ -5929,8 +5949,8 @@
     ]
   },
   {
-    "node_id": "CS4102_M4",
-    "course_id": "CS4102",
+    "node_id": "CSX36_M4",
+    "course_id": "CSX36",
     "course_type": "DE",
     "course_name": "Principles of Programming Languages",
     "credits": 3,
@@ -5952,8 +5972,8 @@
     ]
   },
   {
-    "node_id": "CS4103_M1",
-    "course_id": "CS4103",
+    "node_id": "CSX37_M1",
+    "course_id": "CSX37",
     "course_type": "DE",
     "course_name": "Social Networks",
     "credits": 3,
@@ -5973,8 +5993,8 @@
     ]
   },
   {
-    "node_id": "CS4103_M2",
-    "course_id": "CS4103",
+    "node_id": "CSX37_M2",
+    "course_id": "CSX37",
     "course_type": "DE",
     "course_name": "Social Networks",
     "credits": 3,
@@ -6001,8 +6021,8 @@
     ]
   },
   {
-    "node_id": "CS4103_M3",
-    "course_id": "CS4103",
+    "node_id": "CSX37_M3",
+    "course_id": "CSX37",
     "course_type": "DE",
     "course_name": "Social Networks",
     "credits": 3,
@@ -6024,8 +6044,8 @@
     ]
   },
   {
-    "node_id": "CS4103_M4",
-    "course_id": "CS4103",
+    "node_id": "CSX37_M4",
+    "course_id": "CSX37",
     "course_type": "DE",
     "course_name": "Social Networks",
     "credits": 3,
@@ -6049,8 +6069,8 @@
     ]
   },
   {
-    "node_id": "CS4103_M5",
-    "course_id": "CS4103",
+    "node_id": "CSX37_M5",
+    "course_id": "CSX37",
     "course_type": "DE",
     "course_name": "Social Networks",
     "credits": 3,
@@ -6074,8 +6094,8 @@
     ]
   },
   {
-    "node_id": "CS4103_M6",
-    "course_id": "CS4103",
+    "node_id": "CSX37_M6",
+    "course_id": "CSX37",
     "course_type": "DE",
     "course_name": "Social Networks",
     "credits": 3,
@@ -6094,8 +6114,8 @@
     ]
   },
   {
-    "node_id": "CS4103_M7",
-    "course_id": "CS4103",
+    "node_id": "CSX37_M7",
+    "course_id": "CSX37",
     "course_type": "DE",
     "course_name": "Social Networks",
     "credits": 3,
@@ -6115,8 +6135,8 @@
     ]
   },
   {
-    "node_id": "CS4104_M1",
-    "course_id": "CS4104",
+    "node_id": "CSX38_M1",
+    "course_id": "CSX38",
     "course_type": "DE",
     "course_name": "Multimedia System",
     "credits": 3,
@@ -6132,8 +6152,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS4104_M2",
-    "course_id": "CS4104",
+    "node_id": "CSX38_M2",
+    "course_id": "CSX38",
     "course_type": "DE",
     "course_name": "Multimedia System",
     "credits": 3,
@@ -6154,8 +6174,8 @@
     ]
   },
   {
-    "node_id": "CS4104_M3",
-    "course_id": "CS4104",
+    "node_id": "CSX38_M3",
+    "course_id": "CSX38",
     "course_type": "DE",
     "course_name": "Multimedia System",
     "credits": 3,
@@ -6184,8 +6204,8 @@
     ]
   },
   {
-    "node_id": "CS4104_M4",
-    "course_id": "CS4104",
+    "node_id": "CSX38_M4",
+    "course_id": "CSX38",
     "course_type": "DE",
     "course_name": "Multimedia System",
     "credits": 3,
@@ -6204,8 +6224,8 @@
     ]
   },
   {
-    "node_id": "CS4104_M5",
-    "course_id": "CS4104",
+    "node_id": "CSX38_M5",
+    "course_id": "CSX38",
     "course_type": "DE",
     "course_name": "Multimedia System",
     "credits": 3,
@@ -6225,8 +6245,8 @@
     ]
   },
   {
-    "node_id": "CS4104_M6",
-    "course_id": "CS4104",
+    "node_id": "CSX38_M6",
+    "course_id": "CSX38",
     "course_type": "DE",
     "course_name": "Multimedia System",
     "credits": 3,
@@ -6245,8 +6265,8 @@
     ]
   },
   {
-    "node_id": "CS4104_M7",
-    "course_id": "CS4104",
+    "node_id": "CSX38_M7",
+    "course_id": "CSX38",
     "course_type": "DE",
     "course_name": "Multimedia System",
     "credits": 3,
@@ -6265,8 +6285,8 @@
     ]
   },
   {
-    "node_id": "CS4106_M1",
-    "course_id": "CS4106",
+    "node_id": "CSX40_M1",
+    "course_id": "CSX40",
     "course_type": "DE",
     "course_name": "Graph Machine Learning",
     "credits": 3,
@@ -6295,8 +6315,8 @@
     ]
   },
   {
-    "node_id": "CS4106_M2",
-    "course_id": "CS4106",
+    "node_id": "CSX40_M2",
+    "course_id": "CSX40",
     "course_type": "DE",
     "course_name": "Graph Machine Learning",
     "credits": 3,
@@ -6317,8 +6337,8 @@
     ]
   },
   {
-    "node_id": "CS4106_M3",
-    "course_id": "CS4106",
+    "node_id": "CSX40_M3",
+    "course_id": "CSX40",
     "course_type": "DE",
     "course_name": "Graph Machine Learning",
     "credits": 3,
@@ -6338,8 +6358,8 @@
     ]
   },
   {
-    "node_id": "CS4106_M4",
-    "course_id": "CS4106",
+    "node_id": "CSX40_M4",
+    "course_id": "CSX40",
     "course_type": "DE",
     "course_name": "Graph Machine Learning",
     "credits": 3,
@@ -6366,8 +6386,8 @@
     ]
   },
   {
-    "node_id": "CS4106_M5",
-    "course_id": "CS4106",
+    "node_id": "CSX40_M5",
+    "course_id": "CSX40",
     "course_type": "DE",
     "course_name": "Graph Machine Learning",
     "credits": 3,
@@ -6395,8 +6415,8 @@
     ]
   },
   {
-    "node_id": "CS4107_M1",
-    "course_id": "CS4107",
+    "node_id": "CSX41_M1",
+    "course_id": "CSX41",
     "course_type": "DE",
     "course_name": "Bioinformatics",
     "credits": 3,
@@ -6413,8 +6433,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS4107_M2",
-    "course_id": "CS4107",
+    "node_id": "CSX41_M2",
+    "course_id": "CSX41",
     "course_type": "DE",
     "course_name": "Bioinformatics",
     "credits": 3,
@@ -6434,8 +6454,8 @@
     ]
   },
   {
-    "node_id": "CS4107_M3",
-    "course_id": "CS4107",
+    "node_id": "CSX41_M3",
+    "course_id": "CSX41",
     "course_type": "DE",
     "course_name": "Bioinformatics",
     "credits": 3,
@@ -6459,8 +6479,8 @@
     ]
   },
   {
-    "node_id": "CS4107_M4",
-    "course_id": "CS4107",
+    "node_id": "CSX41_M4",
+    "course_id": "CSX41",
     "course_type": "DE",
     "course_name": "Bioinformatics",
     "credits": 3,
@@ -6484,8 +6504,8 @@
     ]
   },
   {
-    "node_id": "CS4107_M5",
-    "course_id": "CS4107",
+    "node_id": "CSX41_M5",
+    "course_id": "CSX41",
     "course_type": "DE",
     "course_name": "Bioinformatics",
     "credits": 3,
@@ -6502,8 +6522,8 @@
     ]
   },
   {
-    "node_id": "CS4107_M6",
-    "course_id": "CS4107",
+    "node_id": "CSX41_M6",
+    "course_id": "CSX41",
     "course_type": "DE",
     "course_name": "Bioinformatics",
     "credits": 3,
@@ -6525,8 +6545,8 @@
     ]
   },
   {
-    "node_id": "CS4107_M7",
-    "course_id": "CS4107",
+    "node_id": "CSX41_M7",
+    "course_id": "CSX41",
     "course_type": "DE",
     "course_name": "Bioinformatics",
     "credits": 3,
@@ -6544,8 +6564,8 @@
     ]
   },
   {
-    "node_id": "CS4108_M1",
-    "course_id": "CS4108",
+    "node_id": "CSX42_M1",
+    "course_id": "CSX42",
     "course_type": "DE",
     "course_name": "Time Series Analysis",
     "credits": 3,
@@ -6569,8 +6589,8 @@
     ]
   },
   {
-    "node_id": "CS4108_M2",
-    "course_id": "CS4108",
+    "node_id": "CSX42_M2",
+    "course_id": "CSX42",
     "course_type": "DE",
     "course_name": "Time Series Analysis",
     "credits": 3,
@@ -6594,8 +6614,8 @@
     ]
   },
   {
-    "node_id": "CS4108_M3",
-    "course_id": "CS4108",
+    "node_id": "CSX42_M3",
+    "course_id": "CSX42",
     "course_type": "DE",
     "course_name": "Time Series Analysis",
     "credits": 3,
@@ -6619,8 +6639,8 @@
     ]
   },
   {
-    "node_id": "CS4108_M4",
-    "course_id": "CS4108",
+    "node_id": "CSX42_M4",
+    "course_id": "CSX42",
     "course_type": "DE",
     "course_name": "Time Series Analysis",
     "credits": 3,
@@ -6643,8 +6663,8 @@
     ]
   },
   {
-    "node_id": "CS4108_M5",
-    "course_id": "CS4108",
+    "node_id": "CSX42_M5",
+    "course_id": "CSX42",
     "course_type": "DE",
     "course_name": "Time Series Analysis",
     "credits": 3,
@@ -6666,8 +6686,8 @@
     ]
   },
   {
-    "node_id": "CS4109_M1",
-    "course_id": "CS4109",
+    "node_id": "CSX43_M1",
+    "course_id": "CSX43",
     "course_type": "DE",
     "course_name": "Computational Data Analysis",
     "credits": 3,
@@ -6683,8 +6703,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS4109_M2",
-    "course_id": "CS4109",
+    "node_id": "CSX43_M2",
+    "course_id": "CSX43",
     "course_type": "DE",
     "course_name": "Computational Data Analysis",
     "credits": 3,
@@ -6707,8 +6727,8 @@
     ]
   },
   {
-    "node_id": "CS4109_M3",
-    "course_id": "CS4109",
+    "node_id": "CSX43_M3",
+    "course_id": "CSX43",
     "course_type": "DE",
     "course_name": "Computational Data Analysis",
     "credits": 3,
@@ -6732,8 +6752,8 @@
     ]
   },
   {
-    "node_id": "CS4109_M4",
-    "course_id": "CS4109",
+    "node_id": "CSX43_M4",
+    "course_id": "CSX43",
     "course_type": "DE",
     "course_name": "Computational Data Analysis",
     "credits": 3,
@@ -6754,8 +6774,8 @@
     ]
   },
   {
-    "node_id": "CS4109_M5",
-    "course_id": "CS4109",
+    "node_id": "CSX43_M5",
+    "course_id": "CSX43",
     "course_type": "DE",
     "course_name": "Computational Data Analysis",
     "credits": 3,
@@ -6778,8 +6798,8 @@
     ]
   },
   {
-    "node_id": "CS4110_M1",
-    "course_id": "CS4110",
+    "node_id": "CSX44_M1",
+    "course_id": "CSX44",
     "course_type": "DE",
     "course_name": "Blockchain Technology",
     "credits": 3,
@@ -6795,8 +6815,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS4110_M2",
-    "course_id": "CS4110",
+    "node_id": "CSX44_M2",
+    "course_id": "CSX44",
     "course_type": "DE",
     "course_name": "Blockchain Technology",
     "credits": 3,
@@ -6820,8 +6840,8 @@
     ]
   },
   {
-    "node_id": "CS4110_M3",
-    "course_id": "CS4110",
+    "node_id": "CSX44_M3",
+    "course_id": "CSX44",
     "course_type": "DE",
     "course_name": "Blockchain Technology",
     "credits": 3,
@@ -6840,8 +6860,8 @@
     ]
   },
   {
-    "node_id": "CS4110_M4",
-    "course_id": "CS4110",
+    "node_id": "CSX44_M4",
+    "course_id": "CSX44",
     "course_type": "DE",
     "course_name": "Blockchain Technology",
     "credits": 3,
@@ -6865,8 +6885,8 @@
     ]
   },
   {
-    "node_id": "CS4110_M5",
-    "course_id": "CS4110",
+    "node_id": "CSX44_M5",
+    "course_id": "CSX44",
     "course_type": "DE",
     "course_name": "Blockchain Technology",
     "credits": 3,
@@ -6889,8 +6909,8 @@
     ]
   },
   {
-    "node_id": "CS4110_M6",
-    "course_id": "CS4110",
+    "node_id": "CSX44_M6",
+    "course_id": "CSX44",
     "course_type": "DE",
     "course_name": "Blockchain Technology",
     "credits": 3,
@@ -6913,8 +6933,8 @@
     ]
   },
   {
-    "node_id": "CS4201_M1",
-    "course_id": "CS4201",
+    "node_id": "CSX48_M1",
+    "course_id": "CSX48",
     "course_type": "DE",
     "course_name": "Multivariate Analysis",
     "credits": 3,
@@ -6938,8 +6958,8 @@
     ]
   },
   {
-    "node_id": "CS4201_M2",
-    "course_id": "CS4201",
+    "node_id": "CSX48_M2",
+    "course_id": "CSX48",
     "course_type": "DE",
     "course_name": "Multivariate Analysis",
     "credits": 3,
@@ -6960,8 +6980,8 @@
     ]
   },
   {
-    "node_id": "CS4201_M3",
-    "course_id": "CS4201",
+    "node_id": "CSX48_M3",
+    "course_id": "CSX48",
     "course_type": "DE",
     "course_name": "Multivariate Analysis",
     "credits": 3,
@@ -6985,8 +7005,8 @@
     ]
   },
   {
-    "node_id": "CS4201_M4",
-    "course_id": "CS4201",
+    "node_id": "CSX48_M4",
+    "course_id": "CSX48",
     "course_type": "DE",
     "course_name": "Multivariate Analysis",
     "credits": 3,
@@ -7004,8 +7024,8 @@
     ]
   },
   {
-    "node_id": "CS4201_M5",
-    "course_id": "CS4201",
+    "node_id": "CSX48_M5",
+    "course_id": "CSX48",
     "course_type": "DE",
     "course_name": "Multivariate Analysis",
     "credits": 3,
@@ -7026,8 +7046,8 @@
     ]
   },
   {
-    "node_id": "CS4201_M6",
-    "course_id": "CS4201",
+    "node_id": "CSX48_M6",
+    "course_id": "CSX48",
     "course_type": "DE",
     "course_name": "Multivariate Analysis",
     "credits": 3,
@@ -7050,8 +7070,8 @@
     ]
   },
   {
-    "node_id": "CS4201_M7",
-    "course_id": "CS4201",
+    "node_id": "CSX48_M7",
+    "course_id": "CSX48",
     "course_type": "DE",
     "course_name": "Multivariate Analysis",
     "credits": 3,
@@ -7071,8 +7091,8 @@
     ]
   },
   {
-    "node_id": "CS4202_M1",
-    "course_id": "CS4202",
+    "node_id": "CSX49_M1",
+    "course_id": "CSX49",
     "course_type": "DE",
     "course_name": "Generative AI",
     "credits": 3,
@@ -7091,8 +7111,8 @@
     ]
   },
   {
-    "node_id": "CS4202_M2",
-    "course_id": "CS4202",
+    "node_id": "CSX49_M2",
+    "course_id": "CSX49",
     "course_type": "DE",
     "course_name": "Generative AI",
     "credits": 3,
@@ -7115,8 +7135,8 @@
     ]
   },
   {
-    "node_id": "CS4202_M3",
-    "course_id": "CS4202",
+    "node_id": "CSX49_M3",
+    "course_id": "CSX49",
     "course_type": "DE",
     "course_name": "Generative AI",
     "credits": 3,
@@ -7139,8 +7159,8 @@
     ]
   },
   {
-    "node_id": "CS4202_M4",
-    "course_id": "CS4202",
+    "node_id": "CSX49_M4",
+    "course_id": "CSX49",
     "course_type": "DE",
     "course_name": "Generative AI",
     "credits": 3,
@@ -7162,8 +7182,8 @@
     ]
   },
   {
-    "node_id": "CS4202_M5",
-    "course_id": "CS4202",
+    "node_id": "CSX49_M5",
+    "course_id": "CSX49",
     "course_type": "DE",
     "course_name": "Generative AI",
     "credits": 3,
@@ -7185,8 +7205,8 @@
     ]
   },
   {
-    "node_id": "CS4202_M6",
-    "course_id": "CS4202",
+    "node_id": "CSX49_M6",
+    "course_id": "CSX49",
     "course_type": "DE",
     "course_name": "Generative AI",
     "credits": 3,
@@ -7207,8 +7227,8 @@
     ]
   },
   {
-    "node_id": "CS4202_M7",
-    "course_id": "CS4202",
+    "node_id": "CSX49_M7",
+    "course_id": "CSX49",
     "course_type": "DE",
     "course_name": "Generative AI",
     "credits": 3,
@@ -7226,8 +7246,8 @@
     ]
   },
   {
-    "node_id": "CS4203_M1",
-    "course_id": "CS4203",
+    "node_id": "CSX50_M1",
+    "course_id": "CSX50",
     "course_type": "DE",
     "course_name": "Statistical Machine Learning",
     "credits": 3,
@@ -7252,8 +7272,8 @@
     ]
   },
   {
-    "node_id": "CS4203_M2",
-    "course_id": "CS4203",
+    "node_id": "CSX50_M2",
+    "course_id": "CSX50",
     "course_type": "DE",
     "course_name": "Statistical Machine Learning",
     "credits": 3,
@@ -7275,8 +7295,8 @@
     ]
   },
   {
-    "node_id": "CS4203_M3",
-    "course_id": "CS4203",
+    "node_id": "CSX50_M3",
+    "course_id": "CSX50",
     "course_type": "DE",
     "course_name": "Statistical Machine Learning",
     "credits": 3,
@@ -7305,8 +7325,8 @@
     ]
   },
   {
-    "node_id": "CS4203_M4",
-    "course_id": "CS4203",
+    "node_id": "CSX50_M4",
+    "course_id": "CSX50",
     "course_type": "DE",
     "course_name": "Statistical Machine Learning",
     "credits": 3,
@@ -7325,8 +7345,8 @@
     ]
   },
   {
-    "node_id": "CS4203_M5",
-    "course_id": "CS4203",
+    "node_id": "CSX50_M5",
+    "course_id": "CSX50",
     "course_type": "DE",
     "course_name": "Statistical Machine Learning",
     "credits": 3,
@@ -7357,8 +7377,8 @@
     ]
   },
   {
-    "node_id": "CS4203_M6",
-    "course_id": "CS4203",
+    "node_id": "CSX50_M6",
+    "course_id": "CSX50",
     "course_type": "DE",
     "course_name": "Statistical Machine Learning",
     "credits": 3,
@@ -7386,8 +7406,8 @@
     ]
   },
   {
-    "node_id": "CS4204_M1",
-    "course_id": "CS4204",
+    "node_id": "CSX51_M1",
+    "course_id": "CSX51",
     "course_type": "DE",
     "course_name": "Text Mining",
     "credits": 3,
@@ -7402,8 +7422,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS4204_M2",
-    "course_id": "CS4204",
+    "node_id": "CSX51_M2",
+    "course_id": "CSX51",
     "course_type": "DE",
     "course_name": "Text Mining",
     "credits": 3,
@@ -7422,8 +7442,8 @@
     ]
   },
   {
-    "node_id": "CS4204_M3",
-    "course_id": "CS4204",
+    "node_id": "CSX51_M3",
+    "course_id": "CSX51",
     "course_type": "DE",
     "course_name": "Text Mining",
     "credits": 3,
@@ -7443,8 +7463,8 @@
     ]
   },
   {
-    "node_id": "CS4204_M4",
-    "course_id": "CS4204",
+    "node_id": "CSX51_M4",
+    "course_id": "CSX51",
     "course_type": "DE",
     "course_name": "Text Mining",
     "credits": 3,
@@ -7464,8 +7484,8 @@
     ]
   },
   {
-    "node_id": "CS4204_M5",
-    "course_id": "CS4204",
+    "node_id": "CSX51_M5",
+    "course_id": "CSX51",
     "course_type": "DE",
     "course_name": "Text Mining",
     "credits": 3,
@@ -7484,8 +7504,8 @@
     ]
   },
   {
-    "node_id": "CS4204_M6",
-    "course_id": "CS4204",
+    "node_id": "CSX51_M6",
+    "course_id": "CSX51",
     "course_type": "DE",
     "course_name": "Text Mining",
     "credits": 3,
@@ -7505,8 +7525,8 @@
     ]
   },
   {
-    "node_id": "CS4204_M7",
-    "course_id": "CS4204",
+    "node_id": "CSX51_M7",
+    "course_id": "CSX51",
     "course_type": "DE",
     "course_name": "Text Mining",
     "credits": 3,
@@ -7527,8 +7547,8 @@
     ]
   },
   {
-    "node_id": "CS4204_M8",
-    "course_id": "CS4204",
+    "node_id": "CSX51_M8",
+    "course_id": "CSX51",
     "course_type": "DE",
     "course_name": "Text Mining",
     "credits": 3,
@@ -7545,8 +7565,8 @@
     ]
   },
   {
-    "node_id": "CS4205_M1",
-    "course_id": "CS4205",
+    "node_id": "CSX52_M1",
+    "course_id": "CSX52",
     "course_type": "DE",
     "course_name": "Cloud Computing",
     "credits": 3,
@@ -7572,8 +7592,8 @@
     ]
   },
   {
-    "node_id": "CS4205_M2",
-    "course_id": "CS4205",
+    "node_id": "CSX52_M2",
+    "course_id": "CSX52",
     "course_type": "DE",
     "course_name": "Cloud Computing",
     "credits": 3,
@@ -7588,6 +7608,8 @@
       "nosql_data_models"
     ],
     "requires_micro": [
+      "amat",
+      "cache_basics",
       "contiguous_allocation",
       "database_models",
       "hash_functions",
@@ -7600,8 +7622,8 @@
     ]
   },
   {
-    "node_id": "CS4205_M3",
-    "course_id": "CS4205",
+    "node_id": "CSX52_M3",
+    "course_id": "CSX52",
     "course_type": "DE",
     "course_name": "Cloud Computing",
     "credits": 3,
@@ -7624,8 +7646,8 @@
     ]
   },
   {
-    "node_id": "CS4205_M4",
-    "course_id": "CS4205",
+    "node_id": "CSX52_M4",
+    "course_id": "CSX52",
     "course_type": "DE",
     "course_name": "Cloud Computing",
     "credits": 3,
@@ -7652,8 +7674,8 @@
     ]
   },
   {
-    "node_id": "CS4205_M5",
-    "course_id": "CS4205",
+    "node_id": "CSX52_M5",
+    "course_id": "CSX52",
     "course_type": "DE",
     "course_name": "Cloud Computing",
     "credits": 3,
@@ -7681,8 +7703,8 @@
     ]
   },
   {
-    "node_id": "CS4206_M1",
-    "course_id": "CS4206",
+    "node_id": "CSX53_M1",
+    "course_id": "CSX53",
     "course_type": "DE",
     "course_name": "Quantum Computing",
     "credits": 3,
@@ -7703,8 +7725,8 @@
     ]
   },
   {
-    "node_id": "CS4206_M2",
-    "course_id": "CS4206",
+    "node_id": "CSX53_M2",
+    "course_id": "CSX53",
     "course_type": "DE",
     "course_name": "Quantum Computing",
     "credits": 3,
@@ -7725,8 +7747,8 @@
     ]
   },
   {
-    "node_id": "CS4206_M3",
-    "course_id": "CS4206",
+    "node_id": "CSX53_M3",
+    "course_id": "CSX53",
     "course_type": "DE",
     "course_name": "Quantum Computing",
     "credits": 3,
@@ -7747,8 +7769,8 @@
     ]
   },
   {
-    "node_id": "CS4206_M4",
-    "course_id": "CS4206",
+    "node_id": "CSX53_M4",
+    "course_id": "CSX53",
     "course_type": "DE",
     "course_name": "Quantum Computing",
     "credits": 3,
@@ -7771,8 +7793,8 @@
     ]
   },
   {
-    "node_id": "CS4206_M5",
-    "course_id": "CS4206",
+    "node_id": "CSX53_M5",
+    "course_id": "CSX53",
     "course_type": "DE",
     "course_name": "Quantum Computing",
     "credits": 3,
@@ -7796,8 +7818,8 @@
     ]
   },
   {
-    "node_id": "CS4207_M1",
-    "course_id": "CS4207",
+    "node_id": "CSX54_M1",
+    "course_id": "CSX54",
     "course_type": "DE",
     "course_name": "Drone Data Processing",
     "credits": 3,
@@ -7813,8 +7835,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS4207_M2",
-    "course_id": "CS4207",
+    "node_id": "CSX54_M2",
+    "course_id": "CSX54",
     "course_type": "DE",
     "course_name": "Drone Data Processing",
     "credits": 3,
@@ -7835,8 +7857,8 @@
     ]
   },
   {
-    "node_id": "CS4207_M3",
-    "course_id": "CS4207",
+    "node_id": "CSX54_M3",
+    "course_id": "CSX54",
     "course_type": "DE",
     "course_name": "Drone Data Processing",
     "credits": 3,
@@ -7855,8 +7877,8 @@
     ]
   },
   {
-    "node_id": "CS4207_M4",
-    "course_id": "CS4207",
+    "node_id": "CSX54_M4",
+    "course_id": "CSX54",
     "course_type": "DE",
     "course_name": "Drone Data Processing",
     "credits": 3,
@@ -7878,8 +7900,8 @@
     ]
   },
   {
-    "node_id": "CS4207_M5",
-    "course_id": "CS4207",
+    "node_id": "CSX54_M5",
+    "course_id": "CSX54",
     "course_type": "DE",
     "course_name": "Drone Data Processing",
     "credits": 3,
@@ -7901,8 +7923,8 @@
     ]
   },
   {
-    "node_id": "CS4207_M6",
-    "course_id": "CS4207",
+    "node_id": "CSX54_M6",
+    "course_id": "CSX54",
     "course_type": "DE",
     "course_name": "Drone Data Processing",
     "credits": 3,
@@ -7921,8 +7943,8 @@
     ]
   },
   {
-    "node_id": "CS4208_M1",
-    "course_id": "CS4208",
+    "node_id": "CSX55_M1",
+    "course_id": "CSX55",
     "course_type": "DE",
     "course_name": "Edge Computing",
     "credits": 3,
@@ -7941,8 +7963,8 @@
     ]
   },
   {
-    "node_id": "CS4208_M2",
-    "course_id": "CS4208",
+    "node_id": "CSX55_M2",
+    "course_id": "CSX55",
     "course_type": "DE",
     "course_name": "Edge Computing",
     "credits": 3,
@@ -7962,8 +7984,8 @@
     ]
   },
   {
-    "node_id": "CS4208_M3",
-    "course_id": "CS4208",
+    "node_id": "CSX55_M3",
+    "course_id": "CSX55",
     "course_type": "DE",
     "course_name": "Edge Computing",
     "credits": 3,
@@ -7983,8 +8005,8 @@
     ]
   },
   {
-    "node_id": "CS4208_M4",
-    "course_id": "CS4208",
+    "node_id": "CSX55_M4",
+    "course_id": "CSX55",
     "course_type": "DE",
     "course_name": "Edge Computing",
     "credits": 3,
@@ -8003,8 +8025,8 @@
     ]
   },
   {
-    "node_id": "CS4208_M5",
-    "course_id": "CS4208",
+    "node_id": "CSX55_M5",
+    "course_id": "CSX55",
     "course_type": "DE",
     "course_name": "Edge Computing",
     "credits": 3,
@@ -8031,8 +8053,8 @@
     ]
   },
   {
-    "node_id": "CS4208_M6",
-    "course_id": "CS4208",
+    "node_id": "CSX55_M6",
+    "course_id": "CSX55",
     "course_type": "DE",
     "course_name": "Edge Computing",
     "credits": 3,
@@ -8055,8 +8077,8 @@
     ]
   },
   {
-    "node_id": "CS4209_M1",
-    "course_id": "CS4209",
+    "node_id": "CSX56_M1",
+    "course_id": "CSX56",
     "course_type": "DE",
     "course_name": "Wireless Networks",
     "credits": 3,
@@ -8076,8 +8098,8 @@
     ]
   },
   {
-    "node_id": "CS4209_M2",
-    "course_id": "CS4209",
+    "node_id": "CSX56_M2",
+    "course_id": "CSX56",
     "course_type": "DE",
     "course_name": "Wireless Networks",
     "credits": 3,
@@ -8097,8 +8119,8 @@
     ]
   },
   {
-    "node_id": "CS4209_M3",
-    "course_id": "CS4209",
+    "node_id": "CSX56_M3",
+    "course_id": "CSX56",
     "course_type": "DE",
     "course_name": "Wireless Networks",
     "credits": 3,
@@ -8116,8 +8138,8 @@
     ]
   },
   {
-    "node_id": "CS4209_M4",
-    "course_id": "CS4209",
+    "node_id": "CSX56_M4",
+    "course_id": "CSX56",
     "course_type": "DE",
     "course_name": "Wireless Networks",
     "credits": 3,
@@ -8138,8 +8160,8 @@
     ]
   },
   {
-    "node_id": "CS4209_M5",
-    "course_id": "CS4209",
+    "node_id": "CSX56_M5",
+    "course_id": "CSX56",
     "course_type": "DE",
     "course_name": "Wireless Networks",
     "credits": 3,
@@ -8158,8 +8180,8 @@
     ]
   },
   {
-    "node_id": "CS4209_M6",
-    "course_id": "CS4209",
+    "node_id": "CSX56_M6",
+    "course_id": "CSX56",
     "course_type": "DE",
     "course_name": "Wireless Networks",
     "credits": 3,
@@ -8182,8 +8204,8 @@
     ]
   },
   {
-    "node_id": "CS4210_M1",
-    "course_id": "CS4210",
+    "node_id": "CSX57_M1",
+    "course_id": "CSX57",
     "course_type": "DE",
     "course_name": "Computer Security",
     "credits": 3,
@@ -8201,8 +8223,8 @@
     "requires_micro": []
   },
   {
-    "node_id": "CS4210_M2",
-    "course_id": "CS4210",
+    "node_id": "CSX57_M2",
+    "course_id": "CSX57",
     "course_type": "DE",
     "course_name": "Computer Security",
     "credits": 3,
@@ -8225,8 +8247,8 @@
     ]
   },
   {
-    "node_id": "CS4210_M3",
-    "course_id": "CS4210",
+    "node_id": "CSX57_M3",
+    "course_id": "CSX57",
     "course_type": "DE",
     "course_name": "Computer Security",
     "credits": 3,
@@ -8249,8 +8271,8 @@
     ]
   },
   {
-    "node_id": "CS4210_M4",
-    "course_id": "CS4210",
+    "node_id": "CSX57_M4",
+    "course_id": "CSX57",
     "course_type": "DE",
     "course_name": "Computer Security",
     "credits": 3,
@@ -8269,8 +8291,8 @@
     ]
   },
   {
-    "node_id": "CS4210_M5",
-    "course_id": "CS4210",
+    "node_id": "CSX57_M5",
+    "course_id": "CSX57",
     "course_type": "DE",
     "course_name": "Computer Security",
     "credits": 3,
@@ -8297,8 +8319,8 @@
     ]
   },
   {
-    "node_id": "CS4211_M1",
-    "course_id": "CS4211",
+    "node_id": "CSX58_M1",
+    "course_id": "CSX58",
     "course_type": "DE",
     "course_name": "Cryptography",
     "credits": 3,
@@ -8321,8 +8343,8 @@
     ]
   },
   {
-    "node_id": "CS4211_M2",
-    "course_id": "CS4211",
+    "node_id": "CSX58_M2",
+    "course_id": "CSX58",
     "course_type": "DE",
     "course_name": "Cryptography",
     "credits": 3,
@@ -8345,8 +8367,8 @@
     ]
   },
   {
-    "node_id": "CS4211_M3",
-    "course_id": "CS4211",
+    "node_id": "CSX58_M3",
+    "course_id": "CSX58",
     "course_type": "DE",
     "course_name": "Cryptography",
     "credits": 3,
@@ -8368,8 +8390,8 @@
     ]
   },
   {
-    "node_id": "CS4211_M4",
-    "course_id": "CS4211",
+    "node_id": "CSX58_M4",
+    "course_id": "CSX58",
     "course_type": "DE",
     "course_name": "Cryptography",
     "credits": 3,
@@ -8389,8 +8411,8 @@
     ]
   },
   {
-    "node_id": "CS4211_M5",
-    "course_id": "CS4211",
+    "node_id": "CSX58_M5",
+    "course_id": "CSX58",
     "course_type": "DE",
     "course_name": "Cryptography",
     "credits": 3,
@@ -8413,8 +8435,8 @@
     ]
   },
   {
-    "node_id": "CS4211_M6",
-    "course_id": "CS4211",
+    "node_id": "CSX58_M6",
+    "course_id": "CSX58",
     "course_type": "DE",
     "course_name": "Cryptography",
     "credits": 3,
@@ -8437,8 +8459,8 @@
     ]
   },
   {
-    "node_id": "CS4211_M7",
-    "course_id": "CS4211",
+    "node_id": "CSX58_M7",
+    "course_id": "CSX58",
     "course_type": "DE",
     "course_name": "Cryptography",
     "credits": 3,
@@ -8457,8 +8479,8 @@
     ]
   },
   {
-    "node_id": "CS4212_M1",
-    "course_id": "CS4212",
+    "node_id": "CSX59_M1",
+    "course_id": "CSX59",
     "course_type": "DE",
     "course_name": "Big Data Analytics",
     "credits": 3,
@@ -8476,8 +8498,8 @@
     ]
   },
   {
-    "node_id": "CS4212_M2",
-    "course_id": "CS4212",
+    "node_id": "CSX59_M2",
+    "course_id": "CSX59",
     "course_type": "DE",
     "course_name": "Big Data Analytics",
     "credits": 3,
@@ -8497,8 +8519,8 @@
     ]
   },
   {
-    "node_id": "CS4212_M3",
-    "course_id": "CS4212",
+    "node_id": "CSX59_M3",
+    "course_id": "CSX59",
     "course_type": "DE",
     "course_name": "Big Data Analytics",
     "credits": 3,
@@ -8521,8 +8543,8 @@
     ]
   },
   {
-    "node_id": "CS4212_M4",
-    "course_id": "CS4212",
+    "node_id": "CSX59_M4",
+    "course_id": "CSX59",
     "course_type": "DE",
     "course_name": "Big Data Analytics",
     "credits": 3,
@@ -8540,8 +8562,8 @@
     ]
   },
   {
-    "node_id": "CS4212_M5",
-    "course_id": "CS4212",
+    "node_id": "CSX59_M5",
+    "course_id": "CSX59",
     "course_type": "DE",
     "course_name": "Big Data Analytics",
     "credits": 3,
@@ -8561,8 +8583,8 @@
     ]
   },
   {
-    "node_id": "CS4212_M6",
-    "course_id": "CS4212",
+    "node_id": "CSX59_M6",
+    "course_id": "CSX59",
     "course_type": "DE",
     "course_name": "Big Data Analytics",
     "credits": 3,
@@ -8581,8 +8603,8 @@
     ]
   },
   {
-    "node_id": "CS4212_M7",
-    "course_id": "CS4212",
+    "node_id": "CSX59_M7",
+    "course_id": "CSX59",
     "course_type": "DE",
     "course_name": "Big Data Analytics",
     "credits": 3,
@@ -8610,8 +8632,8 @@
     ]
   },
   {
-    "node_id": "CS4212_M8",
-    "course_id": "CS4212",
+    "node_id": "CSX59_M8",
+    "course_id": "CSX59",
     "course_type": "DE",
     "course_name": "Big Data Analytics",
     "credits": 3,
@@ -8637,8 +8659,8 @@
     ]
   },
   {
-    "node_id": "CS4213_M1",
-    "course_id": "CS4213",
+    "node_id": "CSX60_M1",
+    "course_id": "CSX60",
     "course_type": "DE",
     "course_name": "Computer Forensics",
     "credits": 3,
@@ -8657,8 +8679,8 @@
     ]
   },
   {
-    "node_id": "CS4213_M2",
-    "course_id": "CS4213",
+    "node_id": "CSX60_M2",
+    "course_id": "CSX60",
     "course_type": "DE",
     "course_name": "Computer Forensics",
     "credits": 3,
@@ -8679,8 +8701,8 @@
     ]
   },
   {
-    "node_id": "CS4213_M3",
-    "course_id": "CS4213",
+    "node_id": "CSX60_M3",
+    "course_id": "CSX60",
     "course_type": "DE",
     "course_name": "Computer Forensics",
     "credits": 3,
@@ -8698,8 +8720,8 @@
     ]
   },
   {
-    "node_id": "CS4213_M4",
-    "course_id": "CS4213",
+    "node_id": "CSX60_M4",
+    "course_id": "CSX60",
     "course_type": "DE",
     "course_name": "Computer Forensics",
     "credits": 3,
@@ -8720,8 +8742,8 @@
     ]
   },
   {
-    "node_id": "CS4213_M5",
-    "course_id": "CS4213",
+    "node_id": "CSX60_M5",
+    "course_id": "CSX60",
     "course_type": "DE",
     "course_name": "Computer Forensics",
     "credits": 3,
@@ -8741,8 +8763,8 @@
     ]
   },
   {
-    "node_id": "CS4213_M6",
-    "course_id": "CS4213",
+    "node_id": "CSX60_M6",
+    "course_id": "CSX60",
     "course_type": "DE",
     "course_name": "Computer Forensics",
     "credits": 3,
@@ -8761,8 +8783,8 @@
     ]
   },
   {
-    "node_id": "CS4213_M7",
-    "course_id": "CS4213",
+    "node_id": "CSX60_M7",
+    "course_id": "CSX60",
     "course_type": "DE",
     "course_name": "Computer Forensics",
     "credits": 3,
@@ -8784,8 +8806,8 @@
     ]
   },
   {
-    "node_id": "CS4213_M8",
-    "course_id": "CS4213",
+    "node_id": "CSX60_M8",
+    "course_id": "CSX60",
     "course_type": "DE",
     "course_name": "Computer Forensics",
     "credits": 3,

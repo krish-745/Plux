@@ -1,4 +1,4 @@
-"""Build the course skill graph from kg/courses/*.json and write kg/out/.
+"""Build the course skill graph from kg/*/courses/*.json and write kg/<programme>/out/.
 
 Usage: python kg/build.py [questions.json ...]
 Reads kg/*/courses/*.json; writes kg/<branch>/out/ for every kg/<branch>/program.json.
@@ -187,6 +187,7 @@ def program_view(program, graph, ontology, modules):
 
 FORMATS = {"mcq", "msq", "short", "long", "numeric", "code", "proof"}
 SOURCE_KINDS = {"pyq", "tutorial", "assignment", "derived"}
+OBJECTIVE = {"mcq", "msq", "numeric"}  # auto-gradable: generated questions must be one of these
 STATUSES = {"proposed", "approved"}
 
 
@@ -209,6 +210,24 @@ def check_weights(where, links, total_is_one):
         errors.append(f"{where}: 'tests' weights sum to {s:.2f}, not 1")
     if not total_is_one and s > 1.01:
         errors.append(f"{where}: 'covers' weights sum to {s:.2f}, more than 1")
+    return errors
+
+
+# The institute's course codes (two capitals, three or four digits) must not appear in kg/: it holds only invented
+# aliases such as CSX07 (pipeline/codes.py). Item ids are lower case and built from the course id, so checking the
+# capitalised form and the file names is enough, and it never trips on hash fragments inside ids.
+REAL_CODE = re.compile(r"(?<![0-9A-Za-z])(?:CE|CH|CS|EE|HS|MA|ME|PH)\d{3,4}(?![0-9A-Za-z])")
+
+
+def real_course_codes(root):
+    errors = []
+    for p in sorted(root.rglob("*")):
+        if "__pycache__" in p.parts or "out" in p.relative_to(root).parts:
+            continue  # out/ is rebuilt from the checked files
+        if REAL_CODE.search(p.name):
+            errors.append(f"{p.relative_to(root)}: real course code in the file name")
+        elif p.is_file() and p.suffix in (".json", ".md", ".py", ".sql", ".txt") and (m := REAL_CODE.search(p.read_text(encoding="utf-8"))):
+            errors.append(f"{p.relative_to(root)}: real course code {m.group()} (use the alias, pipeline/codes.py)")
     return errors
 
 
@@ -254,6 +273,8 @@ def check_items(sources, qfiles, nfiles, leaf_ids, handles):
                 errors.append(f"{where}: derived_from is required for derived questions and forbidden otherwise")
             if q.get("derived_from") and q["derived_from"] not in note_ids:
                 errors.append(f"{where}: derived_from points to unknown note '{q['derived_from']}'")
+            if q.get("source_kind") == "derived" and q.get("format") not in OBJECTIVE:
+                errors.append(f"{where}: derived questions must be objective ({sorted(OBJECTIVE)})")
             if q.get("stem") and q["stem"] not in stems:
                 errors.append(f"{where}: stem '{q['stem']}' is not in the same file")
             m, pm = q.get("marks"), q.get("paper_marks")
@@ -270,29 +291,50 @@ def check_items(sources, qfiles, nfiles, leaf_ids, handles):
                 if c.get("skill") not in leaf_ids:
                     errors.append(f"{where}: '{c.get('skill')}' is not a leaf skill")
             errors += check_weights(where, covers, False)
-            d = n.get("duplicate_of")
-            if d and (d == n["id"] or d not in note_ids):
-                errors.append(f"{where}: duplicate_of must name another existing note")
-            elif d and next(m for notes_ in nfiles.values() for m in notes_ if m["id"] == d).get("duplicate_of"):
-                errors.append(f"{where}: duplicate_of points to a note that is itself a duplicate")
     return errors
 
 
-def check_definitions(defs, leaf_ids, handles):
-    """kg/skill_definitions.json: {leaf skill id: {"definition": str, "review": {...}}}. Returns a list of problems."""
-    errors = []
-    for sid, d in defs.items():
-        where = f"skill_definitions.json: {sid}"
-        if sid not in leaf_ids:
-            errors.append(f"{where}: not a leaf skill")
-        text = (d or {}).get("definition")
-        if not isinstance(text, str) or not 5 <= len(text.split()) <= 40:
-            errors.append(f"{where}: definition must be a sentence of 5 to 40 words")
-        r = (d or {}).get("review") or {}
+def check_goals(goals, leaf_ids, handles):
+    """kg/goals.json: [{"id": "goal_...", "name", "skills": [{"skill", "w"}], "review"}]. Returns a list of problems."""
+    errors, seen = [], set()
+    for g in goals:
+        where = f"goals.json: {g.get('id')}"
+        if not ID.match(g.get("id", "")) or not g["id"].startswith("goal_"):
+            errors.append(f"{where}: id must be lowercase snake_case starting with goal_")
+        if g.get("id") in seen:
+            errors.append(f"{where}: duplicate id")
+        seen.add(g.get("id"))
+        if not g.get("name"):
+            errors.append(f"{where}: name is missing")
+        skills = [l.get("skill") for l in g.get("skills", [])]
+        if len(skills) != len(set(skills)):
+            errors.append(f"{where}: a skill is listed twice")
+        for l in g.get("skills", []):
+            if l.get("skill") not in leaf_ids:
+                errors.append(f"{where}: '{l.get('skill')}' is not a leaf skill")
+            if not isinstance(l.get("w"), (int, float)) or not 0 < l["w"] <= 1:
+                errors.append(f"{where}: relevance for '{l.get('skill')}' must be in (0, 1]")
+        r = g.get("review") or {}
         if r.get("status") not in STATUSES:
             errors.append(f"{where}: review.status must be proposed or approved")
         if r.get("status") == "approved" and r.get("by") not in handles:
             errors.append(f"{where}: approved items need review.by set to a handle from team.yaml")
+    return errors
+
+
+def check_aliases(aliases, leaf_ids):
+    """kg/skill_aliases.json: {"_review": {...}, skill id: [alias, ...]}. Returns a list of problems."""
+    errors = []
+    for sid, al in aliases.items():
+        if sid == "_review":
+            continue
+        where = f"skill_aliases.json: {sid}"
+        if sid not in leaf_ids:
+            errors.append(f"{where}: not a leaf skill")
+        if not isinstance(al, list) or not al or not all(isinstance(a, str) and a.strip() for a in al):
+            errors.append(f"{where}: must be a non-empty list of names")
+        elif len({a.lower() for a in al}) != len(al):
+            errors.append(f"{where}: an alias is listed twice")
     return errors
 
 
@@ -305,8 +347,8 @@ def module_for(skills, course_id, modules):
     return next((m["node_id"] for m in modules if skills and skills[0] in m["teaches_micro"]), None)
 
 
-def items_view(view, qfiles, nfiles, sources, modules, defs=None):
-    """Add a programme's questions and notes to its view: graph nodes and edges, index, §3 questions, coverage."""
+def items_view(view, qfiles, nfiles, sources, modules, goals=()):
+    """Add a programme's questions, notes and goals to its view: graph nodes and edges, index, §3 questions, coverage."""
     wanted = {c["course_id"] for c in view["graph"]["courses"]}
     skills = {n["id"] for n in view["graph"]["nodes"] if n["is_leaf"]}
     qs = [(q, f) for f in qfiles.values() for q in f.get("questions", []) if q.get("course_id") in wanted]
@@ -325,23 +367,28 @@ def items_view(view, qfiles, nfiles, sources, modules, defs=None):
     for n in ns:
         node = {"id": n["id"], "type": "note", "course_id": n["course_id"], "title": n.get("title"),
                 "status": n["review"]["status"]}
-        if n.get("duplicate_of"):
-            node["duplicate_of"] = n["duplicate_of"]
         nodes.append(node)
         for c in n["covers"]:
             edges.append({"from": n["id"], "type": "covers", "to": c["skill"], "w": c["w"]})
-            if not n.get("duplicate_of"):  # the kept copy is the one retrieval returns
-                index["skill_to_notes"].setdefault(c["skill"], []).append(n["id"])
+            index["skill_to_notes"].setdefault(c["skill"], []).append(n["id"])
+    index["goal_to_skills"] = {}
+    for g in goals:  # a goal links only to the skills this programme teaches
+        links = [l for l in g["skills"] if l["skill"] in skills]
+        nodes.append({"id": g["id"], "type": "goal", "name": g["name"], "status": g["review"]["status"]})
+        for l in links:
+            edges.append({"from": g["id"], "type": "needs", "to": l["skill"], "w": l["w"]})
+        index["goal_to_skills"][g["id"]] = [l["skill"] for l in sorted(links, key=lambda l: -l["w"])]
     for e in edges:
         if e["type"] == "requires":
             index["skill_to_prereqs"].setdefault(e["from"], []).append(e["to"])
+    from load_pg import difficulty_ranks, ratings  # the same 1 to 10 rank the database gets, as a 0 to 1 weight
+    diff = difficulty_ranks(ratings())
     questions = []
     for q, _ in qs:
         sk = [t["skill"] for t in q["tests"]]
-        m, pm = q.get("marks"), q.get("paper_marks")
         questions.append({"question_id": q["id"], "parent_node_id": module_for(sk, q["course_id"], modules),
                           "question_type": q["format"], "tested_micro_skills": sk,
-                          "difficulty_weight": round(min(m / pm, 1.0), 3) if m and pm else 0.5})
+                          "difficulty_weight": diff[q["id"]] / 10 if q["id"] in diff else 0.5})
     unmatched = [{"file": p, **u} for p, f in qfiles.items() for u in f.get("unmatched", []) if u.get("course_id") in wanted]
     view["index"] = index
     view["questions"] = questions
@@ -351,12 +398,32 @@ def items_view(view, qfiles, nfiles, sources, modules, defs=None):
         "skills_without_notes": sorted(skills - set(index["skill_to_notes"])),
         "questions_by_course": {c: sum(q["course_id"] == c for q, _ in qs) for c in sorted(wanted)},
         "notes_by_course": {c: sum(n["course_id"] == c for n in ns) for c in sorted(wanted)},
-        "skills_without_definition": sorted(skills - set(defs or {})),
         "unmatched_questions": unmatched,
     }
 
 
+def db_conn():
+    """The dev database, with every migration applied (kb is not installed as a package; pytest uses pythonpath)."""
+    sys.path.insert(0, str(HERE.parent / "kb" / "src"))
+    from kb.db import connect, migrate
+    conn = connect()
+    migrate(conn)
+    return conn
+
+
 def main(argv):
+    load_db, reset, export, from_seed = ("--load" in argv, "--reset" in argv, "--export-seed" in argv, "--load-seed" in argv)
+    argv = [a for a in argv if a not in ("--load", "--reset", "--export-seed", "--load-seed")]
+    if reset and not (load_db or from_seed):
+        print("--reset only goes with --load or --load-seed", file=sys.stderr)
+        return 2
+    if from_seed:  # no JSON, work/ or pipeline needed: kg/seed/kg.seed.gz holds the whole graph
+        conn = db_conn()
+        from load_pg import load_seed
+        with conn:
+            counts = load_seed(conn, reset=reset)
+        print("loaded seed: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+        return 0
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/courses/*.json"))]
     graph, ontology, modules, errors = build(courses)
     programs = [(p.parent, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(HERE.glob("*/program.json"))]
@@ -369,17 +436,20 @@ def main(argv):
         team = HERE.parent / "team.yaml"
         handles = set(re.findall(r"handle:\s*([\w-]+)", team.read_text(encoding="utf-8"))) if team.exists() else set()
         errors += check_items(sources, qfiles, nfiles, leaf_ids, handles)
-        dpath = HERE / "skill_definitions.json"
-        defs = json.loads(dpath.read_text(encoding="utf-8")) if dpath.exists() else {}
-        errors += check_definitions(defs, leaf_ids, handles)
+        gpath = HERE / "goals.json"
+        goals = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []
+        errors += check_goals(goals, leaf_ids, handles)
+        apath = HERE / "skill_aliases.json"
+        errors += check_aliases(json.loads(apath.read_text(encoding="utf-8")) if apath.exists() else {}, leaf_ids)
         for folder, prog in programs:
             view, errs = program_view(prog, graph, ontology, modules)
             errors += errs
             if not errors:
-                items_view(view, qfiles, nfiles, sources, modules, defs)
+                items_view(view, qfiles, nfiles, sources, modules, goals)
                 errors += [f"{prog['program_id']} questions.json: {e}" for e in
                            check_questions(view["questions"], modules, leaf_ids) if "parent_node_id" not in e]
             views.append((folder, prog, view))
+    errors += real_course_codes(HERE)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
@@ -393,6 +463,18 @@ def main(argv):
         g = view["graph"]
         print(f"{prog['program_id']}: {len(g['courses'])} courses, {len(view['modules'])} modules, "
               f"{len(g['nodes'])} nodes, {len(view['gaps'])} untaught prerequisites -> kg/{folder.name}/out/")
+    if load_db:  # needs psycopg: uv run --project kb python kg/build.py --load
+        from load_pg import load, rows
+        data = rows(courses, graph, [p for _, p in programs], sources, qfiles, nfiles, goals)
+        with db_conn() as conn:
+            counts = load(conn, data, sources, reset)
+        print("loaded: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+    if export:  # after a load: write kg/seed/kg.seed.gz from the database
+        from load_pg import SEED, export_seed
+        with db_conn() as conn:
+            counts = export_seed(conn)
+        print(f"seed: {SEED.relative_to(HERE.parent)} ({SEED.stat().st_size / 1e6:.1f} MB): "
+              + ", ".join(f"{k} {v}" for k, v in counts.items()))
     return 0
 
 

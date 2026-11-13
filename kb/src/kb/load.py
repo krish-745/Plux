@@ -1,5 +1,11 @@
-"""Load inventory, extracted pages and catalogue facts into Postgres. All loaders are idempotent."""
+"""Load inventory, extracted pages and catalogue facts into Postgres. All loaders are idempotent.
+
+Course codes go into the database as aliases (CSX07), never the institute's codes (kg/SCHEMA.md, tech-1 2026-11-13):
+every code-bearing column passes through pipeline/codes.py to_alias(). dev_path keeps the raw path: it is a dev-only
+locator, never exported, and the file could not be found without it.
+"""
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -8,14 +14,22 @@ import psycopg
 from .db import clean_title
 
 NULL = lambda v: None if pd.isna(v) else v
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "pipeline"))
+from codes import to_alias  # noqa: E402
+
+
+def alias(v):
+    """to_alias for a value that may be missing."""
+    v = NULL(v)
+    return to_alias(v) if isinstance(v, str) else v
 
 
 def load_documents(conn: psycopg.Connection, inv: pd.DataFrame) -> int:
     sel = inv[inv.canonical & inv.exclude_reason.isna() & inv.error.isna()]
     rows = []
     for r in sel.itertuples():
-        rows.append((r.sha256, clean_title(r.rel_path), NULL(r.doc_type), r.bucket, NULL(r.department),
-                     NULL(r.course_code), NULL(r.course_raw),
+        rows.append((r.sha256, alias(clean_title(r.rel_path)), NULL(r.doc_type), r.bucket, NULL(r.department),
+                     alias(r.course_code), alias(r.course_raw),
                      None if pd.isna(r.exam_year) else int(r.exam_year), NULL(r.semester), NULL(r.exam_kind),
                      None if pd.isna(r.pdf_pages) else int(r.pdf_pages), r.rel_path))
     with conn.cursor() as cur:
@@ -87,7 +101,7 @@ def load_courses(conn: psycopg.Connection, courses_json: Path) -> int:
     n = 0
     with conn.cursor() as cur:
         for c in data:
-            code = c["courseCode"].strip()
+            code = to_alias(c["courseCode"].strip())
             cur.execute(
                 """INSERT INTO courses (code,title,department,credits,description,academic_year,
                                         allowed_branches,external_ref,status)
@@ -136,6 +150,7 @@ def load_curricula(conn: psycopg.Connection, data_root: Path) -> dict:
             code = r["code"].split("/")[0]
             if "X" in code[2:] or not code[4:6].isdigit():
                 continue  # generic slot such as HS21XX, not a course
+            code = to_alias(code)  # after the slot check: an alias has an X in it too
             cid = conn.execute("SELECT id FROM courses WHERE code=%s AND curriculum_version='current'",
                                (code,)).fetchone()
             if cid is None:

@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from check_tags import check  # noqa: E402
 from link import find, links, note_tags  # noqa: E402
+from codes import to_alias  # noqa: E402
 
 
 class Link(unittest.TestCase):
@@ -31,7 +32,7 @@ class Link(unittest.TestCase):
                 (d / "notes_CS2101_1.jsonl").write_text("\n".join(json.dumps({"sha": "s", "pid": p, "covers": skill}) for p in pids))
             tags = note_tags([(old, "title"), (new, "full_text")])
         self.assertEqual({k[1]: (v[0]["covers"], v[1], v[2]) for k, v in tags.items()},
-                         {"n1": ("full", "CS2101", "full_text"), "n2": ("title", "CS2101", "title")})
+                         {"n1": ("full", to_alias("CS2101"), "full_text"), "n2": ("title", to_alias("CS2101"), "title")})
 
     def test_check_tags_catches_missing_chunk_and_unknown_skill(self):
         batch = "=== chunk sha=s pid=n1 pages=[1] | A\ntext\n=== chunk sha=s pid=n2 pages=[2] | B\ntext\n"

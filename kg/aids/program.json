@@ -3,21 +3,21 @@
   "program_name": "B.Tech in Artificial Intelligence and Data Science",
   "department": "Computer Science and Engineering",
   "semesters": {
-    "1": ["MA1101", "CS1101", "PH1101", "CE1101", "EE1101", "HS1101"],
-    "2": ["MA1201", "CS1201", "CH1201", "ME1201", "ME1202"],
-    "3": ["CS2101", "CS2102", "CS2103", "CS2104", "CS2105"],
-    "4": ["CS2201", "CS2202", "CS2203", "CS2204", "CS2205"],
-    "5": ["CS3101", "CS3102", "CS3103", "CS3105"],
-    "6": ["CS3201", "CS3202", "CS3204"],
+    "1": ["MAX01", "CSX02", "PHX01", "CEX01", "EEX02", "HSX01"],
+    "2": ["MAX02", "CSX03", "CHX02", "MEX03", "MEX04"],
+    "3": ["CSX06", "CSX07", "CSX08", "CSX09", "CSX10"],
+    "4": ["CSX11", "CSX12", "CSX13", "CSX14", "CSX15"],
+    "5": ["CSX19", "CSX20", "CSX21", "CSX23"],
+    "6": ["CSX25", "CSX26", "CSX28"],
     "7": [],
     "8": []
   },
   "electives": {
-    "DE-I": ["CS3205", "CS3206", "CS3207", "CS3208", "CS3209", "CS3210"],
-    "DE-II": ["CS4101", "CS4102", "CS4103", "CS4104", "CS4105_AIDS"],
-    "DE-III": ["CS4106", "CS4107", "CS4108", "CS4109", "CS4110", "CS4111"],
-    "DE-IV": ["CS4201", "CS4202", "CS4203", "CS4204"],
-    "DE-V": ["CS4205", "CS4206", "CS4207", "CS4208", "CS4209"],
-    "DE-VI": ["CS4210", "CS4211", "CS4212", "CS4213"]
+    "DE-I": ["CSX29", "CSX30", "CSX31", "CSX32", "CSX33", "CSX34"],
+    "DE-II": ["CSX35", "CSX36", "CSX37", "CSX38", "CSX39_AIDS"],
+    "DE-III": ["CSX40", "CSX41", "CSX42", "CSX43", "CSX44", "CSX45"],
+    "DE-IV": ["CSX48", "CSX49", "CSX50", "CSX51"],
+    "DE-V": ["CSX52", "CSX53", "CSX54", "CSX55", "CSX56"],
+    "DE-VI": ["CSX57", "CSX58", "CSX59", "CSX60"]
   }
 }

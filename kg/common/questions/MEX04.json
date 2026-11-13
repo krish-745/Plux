@@ -1,0 +1,5615 @@
+{
+ "stems": [
+  {
+   "id": "q_mex04_quiz2026_610164_s1",
+   "from_source": "src_6101645ef4ae",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_quiz2026_610164_s2",
+   "from_source": "src_6101645ef4ae",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_other_63b958_s1",
+   "from_source": "src_63b95814312d",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_other_63b958_s2",
+   "from_source": "src_63b95814312d",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_other_63b958_s3",
+   "from_source": "src_63b95814312d",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_other_63b958_s4",
+   "from_source": "src_63b95814312d",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese_67a548_s1",
+   "from_source": "src_67a548305e74",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese_67a548_s2",
+   "from_source": "src_67a548305e74",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese_67a548_s3",
+   "from_source": "src_67a548305e74",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese_67a548_s4",
+   "from_source": "src_67a548305e74",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese_67a548_s5",
+   "from_source": "src_67a548305e74",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_s1",
+   "from_source": "src_d5568e628f1a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_s2",
+   "from_source": "src_d5568e628f1a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_s4",
+   "from_source": "src_d5568e628f1a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_s5",
+   "from_source": "src_d5568e628f1a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_mse_489910_s1",
+   "from_source": "src_489910b7afb8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_mse_489910_s2",
+   "from_source": "src_489910b7afb8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_mse_489910_s3",
+   "from_source": "src_489910b7afb8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_mse_489910_s4",
+   "from_source": "src_489910b7afb8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_s1",
+   "from_source": "src_07a1ea84eee4",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_s2",
+   "from_source": "src_07a1ea84eee4",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_s3",
+   "from_source": "src_07a1ea84eee4",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_s4",
+   "from_source": "src_07a1ea84eee4",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_scables",
+   "from_source": "src_f1566d2cdbbd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_sforces",
+   "from_source": "src_f1566d2cdbbd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_sq1",
+   "from_source": "src_f1566d2cdbbd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_sq2",
+   "from_source": "src_f1566d2cdbbd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_sq_1",
+   "from_source": "src_d9193cab6c32",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_sq_2",
+   "from_source": "src_d9193cab6c32",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_s1",
+   "from_source": "src_9531b40c7692",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_s2",
+   "from_source": "src_9531b40c7692",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_tutorial_7f0d61_s1",
+   "from_source": "src_7f0d615600b3",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_tutorial_7f0d61_s2",
+   "from_source": "src_7f0d615600b3",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_s1",
+   "from_source": "src_af85dd1dc9aa",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_s2",
+   "from_source": "src_af85dd1dc9aa",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_s3",
+   "from_source": "src_af85dd1dc9aa",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_s4",
+   "from_source": "src_af85dd1dc9aa",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex04_quiz2026_610164_1_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_6101645ef4ae",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_610164_s1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_610164_1_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_6101645ef4ae",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_610164_s1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_610164_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_6101645ef4ae",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(c)",
+   "marks": 2,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_610164_s1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_610164_1_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_6101645ef4ae",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(d)",
+   "marks": 6,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_610164_s1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_610164_2_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_6101645ef4ae",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(a)",
+   "marks": 4,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_610164_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_610164_2_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_6101645ef4ae",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(b)",
+   "marks": 2,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_610164_s2",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_610164_2_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_6101645ef4ae",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(c)",
+   "marks": 4,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_610164_s2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_610164_2_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_6101645ef4ae",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(d)",
+   "marks": 3,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_610164_s2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_1_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "1(a)",
+   "marks": 12,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s1",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_1_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s1",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "1(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s1",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_1_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "1(d)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s1",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_2_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "2(a)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_2_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "2(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s2",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_2_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "2(c)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s2",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_2_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "2(d)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s2",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_2_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "2(e)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.6
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_2_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "2(f)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s2",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_2_g",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "2(g)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s2",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_2_h",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "2(h)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_2_i",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "2(i)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s2",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_3_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "3(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s3",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_3_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "3(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s3",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_3_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "3(c)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s3",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_3_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "3(d)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s3",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_3_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "3(e)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s3",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_3_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "3(f)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s3",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_4_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.5
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_4_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "4(b)",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.5
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_4_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "4(c)",
+   "marks": 0.5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_4_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "4(d)",
+   "marks": 11,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.8
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_4_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "4(e)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_other_63b958_4_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_63b95814312d",
+   "exam": "Other",
+   "year": null,
+   "number": "4(f)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_other_63b958_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.6
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_1_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(a)",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s1",
+   "tests": [
+    {
+     "skill": "wedge_screw_friction",
+     "w": 0.6
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_1_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(b)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s1",
+   "tests": [
+    {
+     "skill": "wedge_screw_friction",
+     "w": 0.6
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(c)",
+   "marks": 9,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s1",
+   "tests": [
+    {
+     "skill": "wedge_screw_friction",
+     "w": 0.6
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_2_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_2_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_2_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(c)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_2_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(d)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s2",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    },
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_2_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(e)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s2",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_2_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(f)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s2",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.7
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_3_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(a)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s3",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_3_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(b)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s3",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_3_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(c)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s3",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_3_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(d)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s3",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.5
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_4_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s4",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_4_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s4",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_4_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(c)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s4",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.7
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_4_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(d)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s4",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_4_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(e)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s4",
+   "tests": [
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_4_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(f)",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s4",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_5_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(a)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s5",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.7
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_5_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s5",
+   "tests": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_5_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(c)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s5",
+   "tests": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_67a548_5_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_67a548305e74",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(d)",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_67a548_s5",
+   "tests": [
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.5
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_1_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "1(a)",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s1",
+   "tests": [
+    {
+     "skill": "wedge_screw_friction",
+     "w": 0.6
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_1_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "1(b)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s1",
+   "tests": [
+    {
+     "skill": "wedge_screw_friction",
+     "w": 0.6
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "1(c)",
+   "marks": 9,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s1",
+   "tests": [
+    {
+     "skill": "wedge_screw_friction",
+     "w": 0.6
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_2_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "2(a)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_2_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "2(b)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_2_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "2(c)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_2_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "2(d)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s2",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    },
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_2_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "2(e)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s2",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_2_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "2(f)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s2",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.7
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_3",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "3",
+   "marks": 20,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_4_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s4",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_4_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(b)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s4",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_4_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(c)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s4",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.7
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_4_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(d)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s4",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_4_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(e)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s4",
+   "tests": [
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_4_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "4(f)",
+   "marks": 1,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s4",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_5_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "5(a)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s5",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.7
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_5_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "5(b)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s5",
+   "tests": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_5_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "5(c)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s5",
+   "tests": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese2026_d5568e_5_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d5568e628f1a",
+   "exam": "ESE",
+   "year": 2026,
+   "number": "5(d)",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese2026_d5568e_s5",
+   "tests": [
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.5
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_1_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(a)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s1",
+   "tests": [
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_1_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s1",
+   "tests": [
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(c)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s1",
+   "tests": [
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_1_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(d)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s1",
+   "tests": [
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_1_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(e)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s1",
+   "tests": [
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_1_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(f)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s1",
+   "tests": [
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_1_g",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(g)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s1",
+   "tests": [
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_2_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(a)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_2_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(b)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s2",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_2_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(c)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s2",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_2_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(d)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s2",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_2_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(e)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s2",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_2_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(f)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s2",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_3_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s3",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_3_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s3",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_3_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(c)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s3",
+   "tests": [
+    {
+     "skill": "axially_loaded_members",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_3_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(d)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s3",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.6
+    },
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_3_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(e)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s3",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.5
+    },
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_3_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(f)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s3",
+   "tests": [
+    {
+     "skill": "axially_loaded_members",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_4_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s4",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_4_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_4_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(c)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s4",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_4_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(d)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s4",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_4_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(e)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s4",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_4_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(f)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s4",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.6
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_4_g",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(g)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s4",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_4_h",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(h)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse_489910_4_i",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_489910b7afb8",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(i)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse_489910_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.5
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_1_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_1_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(b)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(c)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_1_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(d)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_1_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(e)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_1_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(f)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_2_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(a)",
+   "marks": 16,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s2",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_2_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s2",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_2_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(c)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s2",
+   "tests": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_3_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(a)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s3",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_3_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s3",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_3_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(c)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s3",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_3_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(d)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s3",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_3_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(e)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s3",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_3_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(f)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s3",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_3_g",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(g)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s3",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_4_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_4_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_4_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(c)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s4",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    },
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_4_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(d)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_4_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(e)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.5
+    },
+    {
+     "skill": "truss_method_of_sections",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_4_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(f)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_4_g",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(g)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.5
+    },
+    {
+     "skill": "truss_method_of_sections",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_4_h",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(h)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s4",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_ese_07a1ea_4_i",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_07a1ea84eee4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(i)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_ese_07a1ea_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "(a)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_scables",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_scables",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "(c)",
+   "marks": 1.5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_scables",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "(d)",
+   "marks": 4.5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_scables",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "(e)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_scables",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "(f)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_scables",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_g",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "(g)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_scables",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(c)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_sq1",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.6
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_1_d_iii",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(d)(iii)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_sq1",
+   "tests": [
+    {
+     "skill": "dry_friction",
+     "w": 0.6
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_1_d_iv",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(d)(iv)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_sq1",
+   "tests": [
+    {
+     "skill": "dry_friction",
+     "w": 0.6
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_2_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(e)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_sq2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_2_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(f)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_sq2",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_2_g",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(g)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_sq2",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_f1566d_2_h",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_f1566d2cdbbd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(h)",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_f1566d_sq2",
+   "tests": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_1_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d9193cab6c32",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_d9193c_sq_1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_1_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d9193cab6c32",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_d9193c_sq_1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d9193cab6c32",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(c)",
+   "marks": 2,
+   "paper_marks": 25,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_d9193c_sq_1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_1_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d9193cab6c32",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1(d)",
+   "marks": 6,
+   "paper_marks": 25,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_d9193c_sq_1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_2_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d9193cab6c32",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(a)",
+   "marks": 4,
+   "paper_marks": 25,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_d9193c_sq_2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_2_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d9193cab6c32",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(b)",
+   "marks": 2,
+   "paper_marks": 25,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_d9193c_sq_2",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_2_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d9193cab6c32",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(c)",
+   "marks": 4,
+   "paper_marks": 25,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_d9193c_sq_2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz2026_d9193c_2_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_d9193cab6c32",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(d)",
+   "marks": 3,
+   "paper_marks": 25,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz2026_d9193c_sq_2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_1_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_9531b40c7692",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz_9531b4_s1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_1_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_9531b40c7692",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz_9531b4_s1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_9531b40c7692",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(c)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz_9531b4_s1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_1_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_9531b40c7692",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(d)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz_9531b4_s1",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_2_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_9531b40c7692",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz_9531b4_s2",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_2_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_9531b40c7692",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz_9531b4_s2",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_2_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_9531b40c7692",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(c)",
+   "marks": 7,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz_9531b4_s2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_quiz_9531b4_2_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_9531b40c7692",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(d)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_quiz_9531b4_s2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_6fa07c_1",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_6fa07c0ab604",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_7f0d61_1_a",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_7f0d615600b3",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_tutorial_7f0d61_s1",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_7f0d61_1_b",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_7f0d615600b3",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_tutorial_7f0d61_s1",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_7f0d61_2_a",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_7f0d615600b3",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_tutorial_7f0d61_s2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_7f0d61_2_b",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_7f0d615600b3",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_tutorial_7f0d61_s2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_1_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_1_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1(b)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_1_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1(c)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_1_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1(d)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_1_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1(e)",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_1_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1(f)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s1",
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_2_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2(a)",
+   "marks": 16,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s2",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_2_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2(b)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s2",
+   "tests": [
+    {
+     "skill": "equivalent_force_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_2_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2(c)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s2",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.6
+    },
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_3_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(a)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s3",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_3_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(b)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s3",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_3_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(c)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s3",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_3_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(d)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s3",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.6
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_3_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(e)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s3",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.6
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_3_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(f)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s3",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_3_g",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(g)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s3",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_4_a",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_4_b",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(b)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_4_c",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(c)",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s4",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_4_d",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(d)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_4_e",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(e)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_4_f",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(f)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_4_g",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(g)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_4_h",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(h)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s4",
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.5
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_mse2026_af85dd_4_i",
+   "course_id": "MEX04",
+   "source_kind": "pyq",
+   "from_source": "src_af85dd1dc9aa",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(i)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex04_mse2026_af85dd_s4",
+   "tests": [
+    {
+     "skill": "static_indeterminacy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_2fe3aa_1",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_2fe3aa6ce2d2",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_2fe3aa_2",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_2fe3aa6ce2d2",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "centroids",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_797f57_1",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_797f57a2b4df",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.7
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_797f57_2",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_797f57a2b4df",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.7
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_797f57_3",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_797f57a2b4df",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "truss_method_of_joints",
+     "w": 0.7
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_797f57_4",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_797f57a2b4df",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "truss_method_of_sections",
+     "w": 0.7
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex04_tutorial_797f57_5",
+   "course_id": "MEX04",
+   "source_kind": "tutorial",
+   "from_source": "src_797f57a2b4df",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "n_mex04_699a1f_ef3f23f0_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_ef3f23f0",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.6
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_ffaed318_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_ffaed318",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_6ff11553_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_6ff11553",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.625
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_26a2f49c_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_26a2f49c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.6
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_84f721b1_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_84f721b1",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.5
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_edad5d81_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_edad5d81",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.7
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_2a82e9c2_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_2a82e9c2",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.7
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_f662c2e7_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_f662c2e7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.7
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_75989688_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_75989688",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.75
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_02d32db4_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_02d32db4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_9d693548_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_9d693548",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.7
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_8edafcaa_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_8edafcaa",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.7
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_17d6bb1b_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_17d6bb1b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_26b784aa_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_26b784aa",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_6b7ca941_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_6b7ca941",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.6
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_4555ce58_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_4555ce58",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.778
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_be7df675_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_be7df675",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_d52938a0_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_d52938a0",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.8
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_31aa2c35_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_31aa2c35",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.8
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_ef15ada2_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_ef15ada2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_a81344e0_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_a81344e0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_b907e349_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_b907e349",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_976e91b7_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_976e91b7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_4bf768bb_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_4bf768bb",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.7
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_95e86eb9_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_95e86eb9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.7
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_87029e03_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_87029e03",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.7
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_mex04_699a1f_96012606_d1",
+   "course_id": "MEX04",
+   "source_kind": "derived",
+   "from_source": "src_699a1f67357f",
+   "derived_from": "n_mex04_699a1f_96012606",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.7
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": []
+}

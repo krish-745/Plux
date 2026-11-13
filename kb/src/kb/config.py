@@ -7,7 +7,7 @@ class Settings(BaseSettings):
 
     kb_data_root: Path | None = None
     kb_work_dir: Path | None = None
-    database_url: str = "postgresql://kb:kb@localhost:5432/kb"
+    database_url: str = "host=127.0.0.1 port=5432 dbname=kb user=kb password=kb"  # not localhost: on Windows it tries IPv6 first and stalls
     kb_chandra_max_pages: int = 0
     chandra_api_key: str = ""
     kb_llm_daily_cap: int = 1000

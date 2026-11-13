@@ -14,6 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "kg"))
 from build import build  # noqa: E402
+from codes import to_alias  # noqa: E402
 from link import CHUNK_DIR as CHUNKS, TAG_OUT, TAG_ROOT as TAG, note_tags  # noqa: E402
 
 BATCH_WORDS = 30000  # about 40k tokens: one tagging agent reads a batch in full
@@ -48,7 +49,7 @@ def main():
     for f in sorted(CHUNKS.glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         if d["kind"] == "notes":
-            chunks[d["course_hint"]] += [(d["sha"], p) for p in d["pieces"] if (d["sha"], p["pid"]) not in done]
+            chunks[to_alias(d["course_hint"])] += [(d["sha"], p) for p in d["pieces"] if (d["sha"], p["pid"]) not in done]
     for old in (TAG / "in").glob("notes_*"):
         old.unlink()
     sizes = {}

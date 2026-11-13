@@ -1,7 +1,7 @@
 """Stage 4: cut cleaned notes into topic chunks.
 
 Usage: uv run pipeline/chunk.py
-Reads work/03_clean/, writes work/04_chunks/<sha>.json for every notes file and prints the count.
+Reads work/03_clean/, writes work/04_chunks/<sha>.json for every notes file that has none yet and prints the count.
 Consecutive pages under the same heading are grouped and cut at ~600 words.
 Papers are not chunked here: the tagger marks where each question starts and link.py cuts them.
 """
@@ -72,7 +72,8 @@ def main():
     CHUNKS.mkdir(parents=True, exist_ok=True)
     count = 0
     for m in json.loads((CLEAN / "manifest.json").read_text(encoding="utf-8")):
-        if m["kind"] == "assessment":
+        # existing files hold the model's topic groups (apply_groups.py); delete one to re-chunk it
+        if m["kind"] == "assessment" or (CHUNKS / f"{m['sha']}.json").exists():
             continue
         pieces = split_notes(pages_of((CLEAN / f"{m['sha']}.md").read_text(encoding="utf-8")))
         count += len(pieces)

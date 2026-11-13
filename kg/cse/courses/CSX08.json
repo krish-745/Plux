@@ -1,0 +1,49 @@
+{
+  "course_id": "CSX08",
+  "course_name": "Artificial Intelligence Concepts",
+  "course_type": "Core",
+  "semester": 3,
+  "ltpc": "2-0-2-3",
+  "credits": 3,
+  "topics": [
+    {"id": "ai_foundations", "name": "Historical evolution, concepts and subfields of AI", "source": "syllabus", "children": [
+      {"id": "ai_history", "name": "History of AI: symbolic AI, AI winters, the deep learning era", "source": "syllabus"},
+      {"id": "ai_ml_dl_ds_relations", "name": "How AI, ML, DL and data science relate", "source": "syllabus"},
+      {"id": "ai_applications", "name": "AI subfields and applications", "source": "syllabus"},
+      {"id": "ai_ethics_societal", "name": "Ethics, societal impact and responsible AI", "source": "syllabus"}
+    ]},
+    {"id": "data_science_pipeline", "name": "Stages of data science", "source": "syllabus", "children": [
+      {"id": "data_collection", "name": "Data collection and data types", "source": "syllabus"},
+      {"id": "data_preprocessing", "name": "Data pre-processing", "source": "syllabus", "children": [
+        {"id": "missing_values_outliers", "name": "Handling missing values and outliers", "requires": ["data_collection"]},
+        {"id": "feature_scaling_encoding", "name": "Feature scaling and categorical encoding", "requires": ["data_collection"]}
+      ]},
+      {"id": "exploratory_data_analysis", "name": "Exploratory data analysis: summary statistics and plots", "source": "syllabus", "requires": ["expectation_variance"]},
+      {"id": "model_evaluation", "name": "Model development and evaluation", "source": "syllabus", "children": [
+        {"id": "train_test_split_cv", "name": "Train/validation/test splits and cross-validation", "requires": ["data_collection"]},
+        {"id": "classification_metrics", "name": "Accuracy, precision, recall, F1 and the confusion matrix", "requires": ["train_test_split_cv"]},
+        {"id": "regression_metrics", "name": "MSE, MAE and R-squared", "requires": ["train_test_split_cv"]},
+        {"id": "overfitting_underfitting", "name": "Overfitting, underfitting and the bias-variance trade-off", "requires": ["train_test_split_cv"]}
+      ]}
+    ]},
+    {"id": "ml_intro", "name": "Machine learning", "source": "syllabus", "children": [
+      {"id": "supervised_vs_unsupervised", "name": "Supervised vs. unsupervised learning", "source": "syllabus"},
+      {"id": "intro_classification", "name": "Classification techniques", "source": "syllabus", "children": [
+        {"id": "knn_classifier", "name": "k-nearest neighbours", "requires": ["supervised_vs_unsupervised", "feature_scaling_encoding"]},
+        {"id": "decision_tree_intro", "name": "Decision trees", "requires": ["supervised_vs_unsupervised"]},
+        {"id": "logistic_regression_intro", "name": "Logistic regression", "requires": ["supervised_vs_unsupervised"]}
+      ]},
+      {"id": "linear_regression_intro", "name": "Linear regression", "requires": ["supervised_vs_unsupervised", "matrix_operations"]},
+      {"id": "kmeans_intro", "name": "Clustering with k-means", "source": "syllabus", "requires": ["supervised_vs_unsupervised"]},
+      {"id": "feature_selection", "name": "Feature selection", "source": "syllabus", "requires": ["exploratory_data_analysis"]},
+      {"id": "dimensionality_reduction_intro", "name": "Dimensionality reduction with PCA", "source": "syllabus", "requires": ["eigenvalues_eigenvectors", "feature_scaling_encoding"]}
+    ]},
+    {"id": "dl_intro", "name": "Deep learning", "source": "syllabus", "children": [
+      {"id": "neural_network_intro", "name": "Neural networks: neurons, layers and activations", "source": "syllabus", "requires": ["logistic_regression_intro"]},
+      {"id": "cnn_intro", "name": "CNNs for image analysis", "source": "syllabus", "requires": ["neural_network_intro"]},
+      {"id": "rnn_intro", "name": "RNNs for sequential data", "source": "syllabus", "requires": ["neural_network_intro"]},
+      {"id": "attention_intro", "name": "Attention mechanisms", "source": "syllabus", "requires": ["rnn_intro"]},
+      {"id": "gan_intro", "name": "Generative adversarial networks", "source": "syllabus", "requires": ["neural_network_intro"]}
+    ]}
+  ]
+}

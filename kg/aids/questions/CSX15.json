@@ -1,0 +1,1236 @@
+{
+ "stems": [],
+ "questions": [
+  {
+   "id": "n_csx15_04a469_cb0a70f4_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_cb0a70f4",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "da_arma_arima",
+     "w": 0.7
+    },
+    {
+     "skill": "da_ts_components",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_37571738_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_37571738",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_forecast_accuracy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_f87318ea_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_f87318ea",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_forecast_accuracy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_f7b6dfed_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_f7b6dfed",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_0c126f8a_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_0c126f8a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_1384edde_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_1384edde",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.778
+    },
+    {
+     "skill": "da_etl",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_acf8c68c_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_acf8c68c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "kmeans_intro",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_4cecffcc_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_4cecffcc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_93748cbd_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_93748cbd",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.571
+    },
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.429
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_c790fe21_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_c790fe21",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_8f3ea164_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_8f3ea164",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "kmeans_intro",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_efbd76b6_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_efbd76b6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "kmeans_intro",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_aee06ed2_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_aee06ed2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "kmeans_intro",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_8303d104_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_8303d104",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.75
+    },
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_04a469_3b64988f_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_04a46969dd88",
+   "derived_from": "n_csx15_04a469_3b64988f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "kmeans_intro",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_16ebf5_81404e9c_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_16ebf560bb7c",
+   "derived_from": "n_csx15_16ebf5_81404e9c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "exploration_vs_presentation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_16ebf5_953d49cc_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_16ebf560bb7c",
+   "derived_from": "n_csx15_16ebf5_953d49cc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_chart_selection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_16ebf5_a8785add_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_16ebf560bb7c",
+   "derived_from": "n_csx15_16ebf5_a8785add",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_chart_selection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_16ebf5_8ba0b798_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_16ebf560bb7c",
+   "derived_from": "n_csx15_16ebf5_8ba0b798",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_chart_selection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_16ebf5_8fd524b6_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_16ebf560bb7c",
+   "derived_from": "n_csx15_16ebf5_8fd524b6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.556
+    },
+    {
+     "skill": "da_chart_selection",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_16ebf5_1eed830c_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_16ebf560bb7c",
+   "derived_from": "n_csx15_16ebf5_1eed830c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_chart_selection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_16ebf5_b5350c86_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_16ebf560bb7c",
+   "derived_from": "n_csx15_16ebf5_b5350c86",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_16ebf5_38f06512_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_16ebf560bb7c",
+   "derived_from": "n_csx15_16ebf5_38f06512",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_16ebf5_e63e23a4_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_16ebf560bb7c",
+   "derived_from": "n_csx15_16ebf5_e63e23a4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_507850d4_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_507850d4",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_1f91b9ee_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_1f91b9ee",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.556
+    },
+    {
+     "skill": "missing_values_outliers",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_0a94a048_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_0a94a048",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_6c11b2bb_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_6c11b2bb",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_b7da4795_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_b7da4795",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_5b6d5218_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_5b6d5218",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.7
+    },
+    {
+     "skill": "da_chart_selection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_d62af5a3_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_d62af5a3",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_64c9d758_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_64c9d758",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "da_ts_components",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_98fabe44_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_98fabe44",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_ac381e87_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_ac381e87",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_a30da736_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_a30da736",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_78c119_7ace778e_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_78c1198686d2",
+   "derived_from": "n_csx15_78c119_7ace778e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_9b9c2263_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_9b9c2263",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_arma_arima",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_2077c483_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_2077c483",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_ts_components",
+     "w": 0.556
+    },
+    {
+     "skill": "da_arma_arima",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_da516dc4_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_da516dc4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_arma_arima",
+     "w": 0.6
+    },
+    {
+     "skill": "da_ts_components",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_505597ba_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_505597ba",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_ts_components",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_17da2d68_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_17da2d68",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "da_ts_components",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_2c23a5f8_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_2c23a5f8",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_acf_pacf",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_b9f5f165_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_b9f5f165",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "da_arma_arima",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_45162462_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_45162462",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_acf_pacf",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_7f15c2f8_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_7f15c2f8",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_arma_arima",
+     "w": 0.7
+    },
+    {
+     "skill": "da_acf_pacf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_d38af6e9_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_d38af6e9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_ts_components",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_5b3423cc_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_5b3423cc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_acf_pacf",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_7759e590_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_7759e590",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_ts_components",
+     "w": 0.6
+    },
+    {
+     "skill": "da_arma_arima",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_b01287ce_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_b01287ce",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_acf_pacf",
+     "w": 0.6
+    },
+    {
+     "skill": "da_arma_arima",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_6a8ff668_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_6a8ff668",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_arma_arima",
+     "w": 0.6
+    },
+    {
+     "skill": "da_acf_pacf",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_2598697e_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_2598697e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_forecast_accuracy",
+     "w": 0.6
+    },
+    {
+     "skill": "da_arma_arima",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_79e07653_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_79e07653",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "da_arma_arima",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_2c6f6f2f_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_2c6f6f2f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "da_arma_arima",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_7388b692_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_7388b692",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_forecast_accuracy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_36f48559_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_36f48559",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_forecast_accuracy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_a844636e_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_a844636e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "da_forecast_accuracy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_0b4cd021_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_0b4cd021",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_5fd20723_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_5fd20723",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_50369fc1_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_50369fc1",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_38bdce7b_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_38bdce7b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_b7d6c217_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_b7d6c217",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_6aaf79c1_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_6aaf79c1",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_58faedfc_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_58faedfc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_17edf0bf_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_17edf0bf",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx15_9282a2_fa1f1e5f_d1",
+   "course_id": "CSX15",
+   "source_kind": "derived",
+   "from_source": "src_9282a267b19d",
+   "derived_from": "n_csx15_9282a2_fa1f1e5f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": []
+}

@@ -16,6 +16,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 from dedupe_notes import find_duplicates  # noqa: E402
+from codes import to_alias  # noqa: E402  kg/ holds course-code aliases; work/ holds real codes
 
 KG, WORK = REPO / "kg", REPO / "work"
 SFX = os.environ.get("FUNDA_SFX", "")  # "_haiku" reads and writes the Haiku run's folders, leaving the first run alone
@@ -76,7 +77,7 @@ def note_tags(tiers):
     tags = {}
     for folder, tier in tiers:
         for f in sorted(folder.glob("notes_*.jsonl")):
-            cid = re.match(r"notes_([A-Z]{2}\d{4}(?:_AIDS)?)", f.stem).group(1)
+            cid = to_alias(re.match(r"notes_([A-Z]{2}(?:\d{4}|X\d{2})(?:_AIDS)?)", f.stem).group(1))
             for line in f.read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     r = json.loads(line)
@@ -102,7 +103,7 @@ def main():
     # papers
     for f in sorted(TAG_OUT.glob("papers_*.json")):
         for paper in json.loads(f.read_text(encoding="utf-8")):
-            sha, cid = paper.get("sha"), paper.get("course_id")
+            sha, cid = paper.get("sha"), to_alias(paper.get("course_id") or "none")
             if sha not in manifest or cid not in branches:
                 dropped["paper_without_known_course"] += 1
                 continue
@@ -190,13 +191,46 @@ def main():
         ntext[nid] = piece["text"]
         dropped[f"notes_from_{tier}"] += 1
 
-    # mark the weaker copy of notes that repeat the same slides in another deck
+    # drop the weaker copy of notes that repeat the same slides in another deck
     all_notes = [n for notes in nfiles.values() for n in notes]
     _, drop_of = find_duplicates(ntext, [n["id"] for n in all_notes])
-    for n in all_notes:
-        if n["id"] in drop_of:
-            n["duplicate_of"] = drop_of[n["id"]]
-    dropped["notes_marked_duplicate"] = len(drop_of)
+    for k in nfiles:
+        nfiles[k] = [n for n in nfiles[k] if n["id"] not in drop_of]
+    for i in drop_of:
+        ntext.pop(i, None)
+    dropped["notes_dropped_duplicate"] = len(drop_of)
+
+    # generated (pipeline/GENERATE.md): solutions for questions, and one objective question derived from each note.
+    # A derived question tests what its note covers, scaled to sum to 1. PYQs are never converted.
+    answers = {}
+    parents = {n["id"]: (k, n, n["covers"]) for k, ns in nfiles.items() for n in ns}
+    parents.update({q["id"]: (k, q, q["tests"]) for k, f in qfiles.items() for q in f["questions"]})  # for solutions
+    for p in sorted((WORK / f"08_gen{SFX}" / "out").glob("*.jsonl")):
+        for line in filter(str.strip, p.read_text(encoding="utf-8").splitlines()):
+            r = json.loads(line)
+            pid = to_alias(r.get("from") or r.get("qid"))
+            if pid not in parents:
+                dropped["generated_for_unknown_item"] += 1
+                continue
+            if "skip" in r or "unsolvable" in r:
+                answers[pid] = {"unsolvable": r.get("unsolvable") or r.get("skip")}
+                dropped["generated_skipped_or_unsolvable"] += 1
+                continue
+            key, parent, plinks = parents[pid]
+            writer = r.get("written_by", "claude-haiku")
+            if "qid" in r:
+                answers[pid] = {"answer": r["answer"], "solution": r["solution"], "written_by": writer}
+                continue
+            o = r
+            did, total = f"{pid}_d1", sum(l["w"] for l in plinks)
+            qfiles[key]["questions"].append({
+                "id": did, "course_id": parent["course_id"], "source_kind": "derived", "from_source": parent["from_source"],
+                "derived_from": pid, "format": o["format"],
+                "tests": [{"skill": l["skill"], "w": round(l["w"] / total, 3)} for l in plinks],
+                "review": {"status": "proposed", "written_by": writer}})
+            qtext[did] = o["text"]
+            answers[did] = {"options": o.get("options"), "answer": o["answer"], "solution": o["solution"], "written_by": writer}
+            dropped["generated_questions"] += 1
 
     # write: a run with FUNDA_SFX set writes to work/kg<sfx> and work/06_text<sfx>, never over kg/ or work/06_text
     out_kg = KG if not SFX else WORK / f"kg{SFX}"
@@ -216,8 +250,11 @@ def main():
         (out_kg / br / "notes").mkdir(parents=True, exist_ok=True)
         (out_kg / br / "notes" / f"{cid}.json").write_text(json.dumps(notes, indent=1) + "\n", encoding="utf-8")
     out_text.mkdir(exist_ok=True)
-    (out_text / "questions.json").write_text(json.dumps(qtext, indent=1, ensure_ascii=False), encoding="utf-8")
-    (out_text / "notes.json").write_text(json.dumps(ntext, indent=1, ensure_ascii=False), encoding="utf-8")
+    from scrub_text import manual_fixes, walk as scrub  # course codes to aliases, emails, rolls, private terms (pipeline/scrub_text.py)
+    qtext, ntext, answers = manual_fixes(scrub(qtext), scrub(ntext), scrub(answers))
+    (out_text / "questions.json").write_text(json.dumps(scrub(qtext), indent=1, ensure_ascii=False), encoding="utf-8")
+    (out_text / "notes.json").write_text(json.dumps(scrub(ntext), indent=1, ensure_ascii=False), encoding="utf-8")
+    (out_text / "answers.json").write_text(json.dumps(scrub(answers), indent=1, ensure_ascii=False), encoding="utf-8")
     (TAG_ROOT / "missing_concepts.json").write_text(json.dumps(
         [{"course_id": c, "concept": m, "note_chunks": n} for (c, m), n in sorted(missing_notes.items(), key=lambda x: -x[1])],
         indent=1), encoding="utf-8")

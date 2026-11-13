@@ -1,0 +1,698 @@
+{
+ "stems": [
+  {
+   "id": "q_csx23_ese_a062ac_s1",
+   "from_source": "src_a062ac0c35d8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx23_ese_a062ac_s3",
+   "from_source": "src_a062ac0c35d8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx23_ese_a062ac_s4",
+   "from_source": "src_a062ac0c35d8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx23_ese_a062ac_s5",
+   "from_source": "src_a062ac0c35d8",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_csx23_ese_a062ac_1_a",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(a)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s1",
+   "tests": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.5
+    },
+    {
+     "skill": "pos_tagging",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_1_b",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(b)",
+   "marks": 6,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s1",
+   "tests": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_2",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "2",
+   "marks": 13,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "question_answering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_3_b",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(b)",
+   "marks": 6,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s3",
+   "tests": [
+    {
+     "skill": "natural_language_generation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_3_c",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(c)",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s3",
+   "tests": [
+    {
+     "skill": "natural_language_generation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_4_a",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(a)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s4",
+   "tests": [
+    {
+     "skill": "machine_translation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_4_b",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(b)",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s4",
+   "tests": [
+    {
+     "skill": "machine_translation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_4_c",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(c)",
+   "marks": 5,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s4",
+   "tests": [
+    {
+     "skill": "machine_translation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_4_d",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(d)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s4",
+   "tests": [
+    {
+     "skill": "machine_translation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_5_a",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(a)",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s5",
+   "tests": [
+    {
+     "skill": "aspect_opinion_mining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx23_ese_a062ac_5_b",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(b)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s5",
+   "tests": [
+    {
+     "skill": "nlp_sentiment_classification",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "n_csx23_9f3a01_5b6ef13f_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_5b6ef13f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "transformer_blocks",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_0f29c942_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_0f29c942",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "contextual_embeddings",
+     "w": 0.7
+    },
+    {
+     "skill": "word2vec",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_e85e14bd_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_e85e14bd",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_1106e2bf_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_1106e2bf",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_27c41a41_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_27c41a41",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_49d53647_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_49d53647",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_3c73b37c_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_3c73b37c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_d76a96ef_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_d76a96ef",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_eb388e6e_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_eb388e6e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 0.6
+    },
+    {
+     "skill": "contextual_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_094a1074_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_094a1074",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "transformer_blocks",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_bf000121_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_bf000121",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "transformer_blocks",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_ea426765_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_ea426765",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "transformer_blocks",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_01b59b99_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_01b59b99",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "transformer_blocks",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_a1d617af_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_a1d617af",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 0.556
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_4721f227_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_4721f227",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_8801b038_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_8801b038",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "self_attention",
+     "w": 0.7
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_cdfcff29_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_cdfcff29",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "positional_encoding",
+     "w": 0.75
+    },
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_fea0a93a_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_fea0a93a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "softmax_multiclass",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_1ec69357_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_1ec69357",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "softmax_multiclass",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx23_9f3a01_872bf62d_d1",
+   "course_id": "CSX23",
+   "source_kind": "derived",
+   "from_source": "src_9f3a010c9ca7",
+   "derived_from": "n_csx23_9f3a01_872bf62d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.625
+    },
+    {
+     "skill": "softmax_multiclass",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_csx23_ese_a062ac_3_a",
+   "course_id": "CSX23",
+   "source_kind": "pyq",
+   "from_source": "src_a062ac0c35d8",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(a)",
+   "marks": 4,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx23_ese_a062ac_s3",
+   "missing": "dialogue systems: empathy, personalization"
+  }
+ ]
+}
