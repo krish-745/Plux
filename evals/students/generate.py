@@ -218,6 +218,8 @@ def apply_edges_hidden(rng, spec, h):
         h["takes_checks_prob"] = round(rng.uniform(0.05, 0.15), 2)
     for c, v in spec.get("mastery_pin", {}).items():  # named students: facts fixed by students.md
         h["mastery"][c] = v
+    if "claim_bias_pin" in spec:  # named students: a deliberate over- or under-claimer
+        h["claim_bias"] = spec["claim_bias_pin"]
     if spec["dims"]["disruptor"] == "leadership_meetings":  # meetings take half the stated hours, after other caps
         h["real_hours"] = h["stated_hours"] * 0.5
     h["real_hours"] = round(h["real_hours"], 1)
@@ -368,6 +370,7 @@ def build_visible(rng, sid, spec, h):
         lv = level(clip(h["mastery"][c] + h["claim_bias"] + rng.gauss(0, 0.08)))
         if c == spec.get("tool_card"):
             lv = "advanced"
+        lv = spec.get("claim_level_pin", {}).get(c, lv)  # after the draw, so the rng stream doesn't shift
         claims.append({"card": c, "level": lv, "source": "self_declared", "strength": "weak", "as_of": "2026-11-01"})
 
     # assessed diagnostic: hidden mastery + small noise
@@ -393,7 +396,10 @@ def build_visible(rng, sid, spec, h):
     fallback = None
     if d["certainty"] == "dual_with_fallback" or "dual_goal_fallback" in e:
         fb = rng.choice([g for g in GOALS if g != d["goal"]])
+        fb = spec.get("fallback_pin", fb)
         fallback = {"type": fb, "journey": GOALS[fb][0]}
+        if spec.get("fallback_status"):
+            fallback["status"] = spec["fallback_status"]
     history = []
     if "goal_changed" in e:
         prev = rng.choice([g for g in GOALS if g != d["goal"]])
@@ -606,6 +612,10 @@ def coverage_specs(rng, existing_dims, n):
     return specs
 
 
+NAMED_OVERCLAIM = {"N02": ("framing_a_problem", "picking_a_segment", "getting_users", "customer_interviews",
+                           "mock_investor_round")}
+
+
 def named_specs():
     """The 3 students in docs/product/students.md. Fixed by the PRD, not generated."""
     return [
@@ -613,6 +623,7 @@ def named_specs():
             "group": "named", "programme": "mech", "year": 2, "semester": 3, "edges": ["near_cutoff"],
             "appendix_a": "switch_to_software", "stated_hours": 8, "cgpa": 7.4, "slots": 2, "headroom": 6,
             "claims_pin": [("arrays", "intermediate"), ("recursion", "intermediate")],
+            "fallback_pin": "ai_engineer", "fallback_status": "exploring",  # students.md 6.1: AI engineer (exploring)
             "mastery_pin": {"arrays": 0.84, "recursion": 0.28},
             "dims": {"evidence": "all_self_declared", "budget": "free_only", "consistency": "steady", "disruptor": "none",
                      "certainty": "dual_with_fallback", "resource_style": "code_first", "ai_use": "study_aid",
@@ -623,7 +634,11 @@ def named_specs():
             "mastery_pin": {**{c: 0.88 for c in ("arrays", "recursion", "search_trees", "graphs", "scheduling",
                                                  "databases", "networks", "code_review", "timed_sets")},
                             **{c: 0.15 for c in ("framing_a_problem", "customer_interviews", "picking_a_segment",
-                                                 "unit_economics", "getting_users", "pitching")}},
+                                                 "unit_economics", "getting_users", "pitching",
+                                                 "mock_investor_round")}},
+            # Deliberate overclaim (tech-pm, 2026-11-13): real mastery 0.15 on Customers and Business cards, yet he
+            # claims intermediate on all five he names, so the app must test those claims, not trust them.
+            "claim_bias_pin": 0.25, "claim_level_pin": {c: "intermediate" for c in NAMED_OVERCLAIM["N02"]},
             "dims": {"evidence": "all_self_declared", "budget": "small_paid", "consistency": "steady",
                      "disruptor": "leadership_meetings", "certainty": "clear", "resource_style": "text_first",
                      "ai_use": "study_aid", "motivation": "intrinsic", "goal": "startup", "in_mvp": True}}),

@@ -111,8 +111,9 @@ goal:
   statement: A software engineering role at placements
   certainty: dual_with_fallback
   fallback:
-    type: product_role
-    journey: founder
+    type: ai_engineer
+    journey: ai
+    status: exploring
   history: []
   weeks_to_target: 84
   supported: true

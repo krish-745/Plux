@@ -222,6 +222,18 @@ def main():
         for f in sorted(HERE.glob("*/*.yaml")):
             hsh.update(f.name.encode() + f.read_bytes())
         return hsh.hexdigest()
+    # named students: facts the PRD and tech-pm pinned (T005 reply, 2026-11-13)
+    fb = named["N01"]["goal"].get("fallback") or {}
+    ok(fb.get("type") == "ai_engineer" and fb.get("status") == "exploring",
+       "N01: backup goal must be AI engineer, marked exploring (students.md 6.1)")
+    rank = {"beginner": 0, "intermediate": 1, "advanced": 2}
+    claims = {c["card"]: c["level"] for c in named["N02"]["skill_claims"]}
+    h2 = hidden["N02"]
+    ok(h2["claim_bias"] > 0, "N02: claim_bias must be positive (deliberate overclaimer)")
+    for c in G.NAMED_OVERCLAIM["N02"]:
+        ok(c in claims and rank[claims[c]] > rank[G.level(h2["mastery"][c])],
+           f"N02: claim on {c} must sit above his real mastery level")
+
     before = digest()
     subprocess.run([sys.executable, str(HERE / "generate.py")], check=True, capture_output=True)
     ok(digest() == before, "regenerating changed the output: generator is not deterministic")

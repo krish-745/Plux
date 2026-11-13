@@ -48,7 +48,7 @@ mastery:
   getting_users: 0.15
   pitching: 0.15
   first_version: 0.11
-  mock_investor_round: 0.35
+  mock_investor_round: 0.15
   visual_hierarchy: 0.33
   layout_spacing: 0.28
   colour_contrast: 0.28
@@ -61,7 +61,7 @@ mastery:
 pace: 0.72
 real_hours_per_week: 4.0
 weekly_lapse_prob: 0.05
-claim_bias: 0.0
+claim_bias: 0.25
 takes_checks_prob: 0.66
 withheld:
   reason: 'late joiner: transcript not yet shared'
@@ -235,7 +235,7 @@ withheld:
     strength: strong
     as_of: '2026-06-15'
   cgpa: 8.1
-goal_weeks_needed: 43.7
+goal_weeks_needed: 45.5
 goal_reachable: true
 sim:
   half_life_days: 15.7
