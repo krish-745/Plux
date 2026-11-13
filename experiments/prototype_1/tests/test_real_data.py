@@ -1,0 +1,128 @@
+"""Real team data through the prototype: the adapter, the half-credit fix and the faster prerequisite order.
+
+Tests that need pulled data skip when it is absent (experiments/kg/pull.sh, experiments/prototype_1/pull_students.sh).
+"""
+
+from __future__ import annotations
+
+import copy
+
+import networkx as nx
+import pytest
+
+from experiments.prototype_1 import realdata as R
+from experiments.prototype_1.event_store import Store
+from experiments.prototype_1.graph import KnowledgeGraph, mock_seed
+from experiments.prototype_1.orchestrator import Buddy
+from experiments.prototype_1.schemas import Calibration
+
+
+def _real_world():
+    kglib = pytest.importorskip("experiments.kg.kglib", reason="experiments/kg not present")
+    if not (kglib.BASE / "SOURCE.json").exists():
+        pytest.skip("run experiments/kg/pull.sh")
+    if not (R.STUDENTS_DIR / "SOURCE.json").exists():
+        pytest.skip("run experiments/prototype_1/pull_students.sh")
+    from experiments.prototype_1.real_run import make_world
+
+    return make_world()
+
+
+def test_prereqs_equals_the_old_full_sort():
+    kg = KnowledgeGraph(mock_seed()[0])
+    order = list(nx.lexicographical_topological_sort(kg.G_kc))
+    for m in kg.micro:
+        anc = nx.ancestors(kg.G_kc, m)
+        assert kg.prereqs(m) == [n for n in order if n in anc]
+
+
+def test_half_credits_plan_and_verify():
+    seed, students = mock_seed()
+    seed = copy.deepcopy(seed)
+    for c in seed["courses"]:
+        c["credits"] = c["credits"] + 0.5  # 4.5, 3.5: the real catalogue has these
+    kg = KnowledgeGraph(seed)
+    st = Store(kg, Calibration())
+    st.reset_all(students)
+    out = Buddy(st).initial_plan("riya")  # raises PlanInvalid if the verifier disagrees with the solver
+    assert out["version"] == 1
+
+
+def test_profile_dict_maps_the_visible_fields():
+    kg = KnowledgeGraph(mock_seed()[0])
+    p = {
+        "id": "X1",
+        "programme": {"name": "B.Tech Test"},
+        "year": 2,
+        "semester": 3,
+        "cgpa": {"value": None},
+        "goal": {"type": "civil_services", "journey": None},
+        "courses_completed": [
+            {"code": "CS101", "grade_point": 8.0},
+            {"code": "CS999", "grade_point": 9.0},  # not in the catalogue: dropped
+            {"code": "MA201", "grade_point": None},  # said, not shown: a bare pass
+        ],
+        "skill_claims": [{"card": "arrays", "level": "intermediate"}],
+        "constraints": {
+            "open_elective_slots_left": {"value": 2},
+            "credit_headroom_next_sem": {"value": 6},
+            "hours_per_week": {"value": 5},
+        },
+    }
+    d = R.profile_dict(p, kg, {"arrays": ["micro_arrays", "micro_pointers"]})
+    assert d["completed_courses"] == {"CS101": 0.8, "MA201": R.UNKNOWN_GRADE}
+    assert d["self_declared_skills"] == {"micro_arrays": 0.55, "micro_pointers": 0.55}
+    assert d["goal_id"] == "GOAL_CIVIL_SERVICES"
+    assert d["cgpa"] == 0.0  # not disclosed
+    assert d["weekly_hours_available"] == 5.0
+
+
+def test_leaf_truth_is_deterministic_and_follows_the_card():
+    h = {"id": "X1", "mastery": {"arrays": 0.9}, "general_ability": 0.3}
+    c2l = {"arrays": ["a"]}
+    t1 = R.leaf_truth(h, c2l, ["a", "b"], seed=1)
+    assert t1 == R.leaf_truth(h, c2l, ["a", "b"], seed=1)
+    assert t1["a"] > 0.6 > t1["b"]  # a card leaf near 0.9, any other near the general ability
+
+
+def test_real_seed_is_valid_and_every_goal_exists():
+    kg, c2l = _real_world()
+    assert kg.validate() == []
+    assert len(kg.micro) > 1000 and len(kg.courses) == 61
+    assert {"GOAL_SDE", "GOAL_CIVIL_SERVICES"} <= set(kg.goals)
+    assert kg.goals["GOAL_SDE"].targets  # the card map reaches the graph
+    assert not kg.goals["GOAL_CIVIL_SERVICES"].targets  # a goal the product doesn't support has no topic map
+    assert any(c.credits % 1 for c in kg.courses.values())  # half credits are really in the data
+
+
+def test_every_real_student_gets_a_verified_plan():
+    kg, c2l = _real_world()
+    ids = R.student_ids()
+    assert len(ids) == 63
+    profs = [R.profile_dict(R.read_student(s)[0], kg, c2l) for s in ids]
+    st = Store(kg, Calibration())
+    st.reset_all(profs)
+    b = Buddy(st)
+    for p in profs:
+        b.initial_plan(p["student_id"])  # PlanInvalid fails the test
+    assert all(st.latest_plan(p["student_id"]) for p in profs)
+    # the elective cap must bind on real data: no student is planned more electives than slots (S025 had 0 slots)
+    for p in profs:
+        planned = [c for v in st.latest_plan(p["student_id"])[1]["semesters"].values() for c in v]
+        electives = sum(1 for c in planned if kg.courses[c].course_type == "Open_Elective")
+        assert electives <= p["remaining_open_electives"], p["student_id"]
+
+
+def test_closed_loop_runs_clean_for_one_student():
+    from experiments.prototype_1.real_run import run_student, score
+
+    kg, c2l = _real_world()
+    p, h = R.read_student("N01")
+    prof = R.profile_dict(p, kg, c2l)
+    truth = R.leaf_truth(h, c2l, sorted(kg.micro), 0)
+    st = Store(kg, Calibration())
+    st.reset_all([prof])
+    log = run_student(Buddy(st), "N01", truth, weeks=2, seed=0)
+    s = score(log)
+    assert s["invalid_plans"] == 0 and s["events"] > 0
+    assert s["mae_after"] < s["mae_prior_on_same_leaves"]  # the evidence moved belief toward the truth

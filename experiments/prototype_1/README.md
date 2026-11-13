@@ -132,6 +132,48 @@ Every plan carries a coverage statement computed from data, and the explanation 
 
 These are observations from one prototype on a mock seed, not T010 results. Those need tech-pm's harness (sim-1), three strategies each and a report in `ops/insights/`.
 
+## Real team data (2026-11-12)
+
+`realdata.py` builds the prototype's inputs from what the other streams hold, and `real_run.py` runs a closed loop on it. Nothing is copied: the graph comes from `experiments/kg`, the students and `cards.yaml` from `pull_students.sh` (git-ignored `data/real/`), card topics from `engine/data/cards.sample.json`.
+
+```bash
+experiments/kg/pull.sh && python -m experiments.kg.build identity   # stream 4's graph
+experiments/prototype_1/pull_students.sh                            # stream 2's 63 students and hidden truth
+python -m experiments.prototype_1.real_run --n 63 --weeks 6 --seed 0
+```
+
+| Piece | From | Result |
+| --- | --- | --- |
+| Topics and prerequisites | stream 4 graph, CSE | 1,586 leaf topics; graph validates |
+| Courses | same graph | 61 courses with credits (half credits too), semester, type, hours from `ltpc` |
+| Resources | notes and past-question tags | 1,236: one reading, one exercise and one quiz item per tagged topic |
+| Goals | journeys from `cards.yaml`, topics from the engine card map | `GOAL_SDE` 74 topics, `GOAL_AI` 44. Product, designer, higher studies, finance and civil services: none |
+| Students | stream 2 profiles | 63 of 63 pass the verifier, but only 21 have anything planned (see below) |
+
+**What is a plan, and what is empty.** 21 students (12 SDE, 9 AI) get courses and a week of work. The other 42 get a plan that is valid and empty: their goals have no topic map, so nothing is planned and the coverage statement says so. "63 of 63 verified" therefore means 21 real plans and 42 empty ones.
+
+**Closed loop** (21 students, 6 weeks, 3 seeds). A wiring check, not a T010 result. Answers follow sim-1's rule (guess floor 0.2, one right or wrong answer per item, learning closes 10% of the gap), with a truth per topic.
+
+| Seed | Belief error | No-update baseline | Proven | Proven with true mastery under 0.6 | Under 0.8 (harness bar) |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0.155 | 0.200 | 199 | 16 | 75 |
+| 1 | 0.148 | 0.191 | 212 | 21 | 80 |
+| 2 | 0.142 | 0.195 | 221 | 14 | 68 |
+
+Evidence moves belief toward the truth every time. **Proof is the weak part:** about 8% of "proven" topics are well below the goal's 0.70, and about 35% are below the harness bar of 0.8. That is a first number for A1's false-Proven rate. No plan failed verification. The first version of this run used a smooth score (truth plus noise) and showed zero false-proven; that was an artefact of the easy answer rule.
+
+What the integration found:
+- **Half credits broke the solver** (10 of 63 students failed). Fixed in `macro.py`; a test covers it.
+- **The elective cap never bound.** The solver caps only `Open_Elective`; the catalogue's electives are `DE`. One student got a department elective with no slots. `DE` now maps to `Open_Elective`; a test checks every real plan.
+- **Most planned students are not CSE.** 14 of 21 are mechanical, chemical, EE, EP or economics students, planned against a CSE-only catalogue. A branch-aware catalogue is stream 3's and 4's.
+- **`prereqs()` was 10 times too slow on 1,586 topics** (a full topological sort per call). It now sorts by one stored order, with the same output.
+- **T2 fires on about 40% of events** (about 850 of 2,100 per run). Hidden mastery is low for most cards, so some of this is right, but the T2 threshold has not been checked against this data.
+- **Card ids differ between the harness and the engine sample** (`framing_problem` and `framing_a_problem`; `picking_segment` and `picking_a_segment`). 17 of the harness's 37 cards have no engine card at all, and only 57 of 288 profile claims reach a graph topic.
+
+Choices of mine, not in the data (constants at the top of `realdata.py`): goal level 0.70; a support card counts half; a course needs another when 3 or more of its topics need the other's; a completed course with no grade is a bare pass (0.5); claim levels beginner, intermediate and advanced are 0.25, 0.55 and 0.85; resource minutes; item difficulty (0.3 to 0.7, from the id); and the hidden truth of a topic outside any card is the student's general ability.
+
+Profile fields not used yet: the `diagnostic` scores (the only strong skill evidence a profile holds), `not_same_semester`, the `eligibility` rules, the fallback goal and the preferences. CGPA that is not disclosed becomes 0.0, and the last semester is fixed at 8.
+
 ## Not in it yet
 
 From the notes, not built:

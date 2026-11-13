@@ -1,0 +1,352 @@
+"""Real team data in the prototype's shapes (an experiment, stream 5).
+
+Reads, never copies, what other streams own:
+- stream 4's graph (`experiments/kg`): leaf skills, `requires`, courses, and the question and note tags.
+- stream 2's synthetic students (`evals/students`, pulled by `pull_students.sh` into git-ignored `data/real/`).
+- the sample card map in `engine/data/cards.sample.json` (T007), which turns journeys into goals.
+
+Every number or rule that is this module's own choice sits in a named constant below, so a reader can
+see which part of the integration is data and which part is a guess.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+from experiments.prototype_1.graph import KnowledgeGraph
+from experiments.prototype_1 import ordinance as O
+
+ROOT = Path(__file__).resolve().parents[2]
+CARDS_SAMPLE = ROOT / "engine" / "data" / "cards.sample.json"
+STUDENTS_DIR = Path(__file__).resolve().parent / "data" / "real" / "students"
+ALIAS_FILE = STUDENTS_DIR.parent / "course_alias.json"
+
+# ---- choices made here, not found in the data ----
+GOAL_LEVEL = 0.70  # the mock seed's level for a goal topic
+SUPPORT_WEIGHT = 0.5  # a support card counts half of a core card; stretch cards are left out (engine weight 0)
+MIN_PREREQ_LINKS = None  # None: no course-to-course prerequisites are invented (leaf `requires` still apply). An int N: a course needs another when N of its leaves require that course's leaves
+UNKNOWN_GRADE = 0.5  # a course the student says they finished, with no grade shown: a bare pass
+READING_MINUTES = 20  # one note
+EXERCISE_MINUTES = 30  # one past question worked through
+QUIZ_MINUTES = 10
+CLAIM_LEVEL = {
+    "beginner": 0.25,
+    "intermediate": 0.55,
+    "advanced": 0.85,
+}  # midpoints of the generator's 0.35 / 0.70 cut-offs
+# harness goal type -> goal id. The last three are goals the product does not support; they get no topic map.
+TYPE_GOAL = {
+    "sde": "GOAL_SDE",
+    "ai_engineer": "GOAL_AI",
+    "startup": "GOAL_FOUNDER",
+    "product_role": "GOAL_FOUNDER",
+    "designer": "GOAL_DESIGNER",
+    "higher_studies": "GOAL_HIGHER_STUDIES",
+    "finance_consulting": "GOAL_FINANCE",
+    "civil_services": "GOAL_CIVIL_SERVICES",
+}
+# the harness names the journeys sde, ai, product, designer; the engine sample calls product "founder"
+JOURNEY_OF_GOAL = {"GOAL_SDE": "sde", "GOAL_FOUNDER": "product", "GOAL_AI": "ai", "GOAL_DESIGNER": "designer"}
+ENGINE_JOURNEY = {"founder": "product"}
+GOAL_NAMES = {
+    "GOAL_SDE": "Software engineer",
+    "GOAL_FOUNDER": "Product or founder",
+    "GOAL_AI": "AI engineer",
+    "GOAL_DESIGNER": "Designer",
+    "GOAL_HIGHER_STUDIES": "Higher studies",
+    "GOAL_FINANCE": "Finance or consulting",
+    "GOAL_CIVIL_SERVICES": "Civil services",
+}
+# A department elective of the only branch we have (CSE) is an elective choice for everyone else, and the solver's
+# slot cap applies only to Open_Elective. Mapping DE to Dept_Elective left the cap unused (found on S025).
+COURSE_TYPE = {"Core": "Core", "DE": "Open_Elective", "IDE": "Open_Elective", "Minor": "Minor", "HSS": "Open_Elective"}
+
+
+class GraphIndex:
+    """Parent and child maps over a kg graph.json, with leaves per node and per course."""
+
+    def __init__(self, graph: dict):
+        self.nodes = {n["id"]: n for n in graph["nodes"] if n.get("type") not in ("question", "note", "goal")}
+        self.children: dict[str, list[str]] = defaultdict(list)
+        for e in graph["edges"]:
+            if e["type"] == "part_of":
+                self.children[e["to"]].append(e["from"])
+        self._leaves: dict[str, list[str]] = {}
+
+    def leaves(self, node: str) -> list[str]:
+        """Leaf skills under a topic or a course id, in a stable order."""
+        if node in self._leaves:
+            return self._leaves[node]
+        if self.nodes.get(node, {}).get("is_leaf"):
+            out = [node]
+        else:
+            out, seen, stack = [], set(), [node]
+            while stack:
+                x = stack.pop()
+                for c in self.children.get(x, []):
+                    if c in seen or c not in self.nodes:
+                        continue
+                    seen.add(c)
+                    (out.append(c) if self.nodes[c].get("is_leaf") else stack.append(c))
+            out.sort()
+        self._leaves[node] = out
+        return out
+
+
+def load_cards(path: Path = CARDS_SAMPLE) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["cards"]
+
+
+def card_leaves(cards: list[dict], idx: GraphIndex) -> dict[str, list[str]]:
+    """Card id -> its leaf skills. Topics the graph doesn't have are skipped, and reported by `check_cards`."""
+    out = {}
+    for c in cards:
+        ls = sorted({lf for t in c["topics"] if t in idx.nodes for lf in idx.leaves(t)})
+        out[c["id"]] = ls
+    return out
+
+
+def check_cards(cards: list[dict], idx: GraphIndex) -> list[str]:
+    return [f"card {c['id']}: topic {t} not in the graph" for c in cards for t in c["topics"] if t not in idx.nodes]
+
+
+def harness_journeys(path: Path | None = None) -> dict[str, dict[str, str]] | None:
+    """Card -> journey -> C or S from the harness's `cards.yaml` (the app may read it), or None if not pulled."""
+    path = path or STUDENTS_DIR / "cards.yaml"
+    if not path.exists():
+        return None
+    return {cid: c["journeys"] for cid, c in load_yaml(path)["cards"].items()}
+
+
+def _journey_weights(
+    cards: list[dict], c2l: dict[str, list[str]], harness: dict[str, dict[str, str]] | None
+) -> dict[str, dict[str, float]]:
+    """Journey -> leaf -> weight: 1.0 for a core card, 0.5 for a support card; stretch cards are left out.
+
+    Topics come from the engine sample's card map. Which journeys a card belongs to comes from the harness's
+    `cards.yaml` when it is pulled (it names all four journeys); otherwise from the engine sample (sde and founder).
+    """
+    w = {"C": 1.0, "S": SUPPORT_WEIGHT}
+    out: dict[str, dict[str, float]] = defaultdict(dict)
+    for c in cards:
+        if harness is not None:
+            member = harness.get(c["id"], {})
+        else:
+            member = {
+                ENGINE_JOURNEY.get(j["journey_id"], j["journey_id"]): {"core": "C", "support": "S"}.get(j["weight"], "")
+                for j in c["journeys"]
+            }
+        for journey, level in member.items():
+            if level not in w:
+                continue
+            for lf in c2l[c["id"]]:
+                out[journey][lf] = max(out[journey].get(lf, 0.0), w[level])
+    return out
+
+
+KG_GOAL = {"goal_software_engineer": "GOAL_SDE", "goal_ai_engineer": "GOAL_AI"}  # stream 4's goal nodes
+
+
+def kg_goal_weights(graph: dict, leafset: set[str]) -> dict[str, dict[str, float]]:
+    """Goal id -> leaf -> relevance, from the graph's `needs` edges (model-rated, `proposed` until checked)."""
+    out: dict[str, dict[str, float]] = defaultdict(dict)
+    for e in graph["edges"]:
+        if e["type"] == "needs" and e["from"] in KG_GOAL and e["to"] in leafset:
+            out[KG_GOAL[e["from"]]][e["to"]] = float(e["w"])
+    return out
+
+
+def build_seed(graph: dict, cards: list[dict] | None = None, goals_from: str = "kg") -> dict:
+    """A full prototype seed from stream 4's graph: leaves, courses, resources and journey goals.
+
+    Not in the data, so empty or invented here: course CGPA cut-offs, mutex pairs and substitutes (none),
+    milestones (none), and prerequisites between courses (derived, see MIN_PREREQ_LINKS).
+    """
+    cards = load_cards() if cards is None else cards
+    idx = GraphIndex(graph)
+    leaves = sorted(i for i, n in idx.nodes.items() if n.get("is_leaf"))
+    leafset = set(leaves)
+
+    # leaf prerequisites; a requirement on a topic means all of its leaves
+    req: dict[str, set[str]] = {lf: set() for lf in leaves}
+    for e in graph["edges"]:
+        if e["type"] == "requires" and e["from"] in leafset:
+            req[e["from"]].update(x for x in idx.leaves(e["to"]) if x in leafset and x != e["from"])
+
+    # which course owns each leaf (the course that defines it)
+    owner = {lf: idx.nodes[lf]["course_id"] for lf in leaves}
+    by_course = {c["course_id"]: c for c in graph["courses"]}
+    sem = {k: c["semester"] for k, c in by_course.items()}
+
+    # ordinance 8.4(a): every first-year course is passed before a third-year course
+    first_year_core = {k for k, c in by_course.items() if c["semester"] <= O.FIRST_YEAR_LAST_SEM and c["course_type"] == "Core"}
+    courses = []
+    for code, c in sorted(by_course.items()):
+        taught = idx.leaves(code)
+        links: dict[str, int] = defaultdict(int)
+        for lf in taught:
+            for r in req.get(lf, ()):
+                d = owner.get(r)
+                if d and d != code and sem.get(d, 99) < sem[code]:
+                    links[d] += 1
+        hours = sum(float(x) for x in c["ltpc"].split("-")[:3])
+        courses.append(
+            dict(
+                code=code,
+                title=c["course_name"],
+                credits=c["credits"],
+                semester_offered="Odd" if c["semester"] % 2 else "Even",
+                course_type=COURSE_TYPE.get(c["course_type"], "Open_Elective"),
+                min_cgpa=0.0,
+                semester=c["semester"],
+                weekly_workload_hrs=hours,
+                prereqs=sorted(
+                    {d for d, n in links.items() if MIN_PREREQ_LINKS is not None and n >= MIN_PREREQ_LINKS}
+                    | (first_year_core - {code} if c["semester"] >= O.THIRD_YEAR_FIRST_SEM else set())
+                ),
+                teaches={lf: (1.0 if idx.nodes[lf].get("source") == "syllabus" else 0.8) for lf in taught},
+            )
+        )
+
+    # resources: a note that covers the leaf, and the past questions that test it
+    notes_for: dict[str, list[tuple[float, str]]] = defaultdict(list)
+    qs_for: dict[str, list[tuple[float, str]]] = defaultdict(list)
+    for e in graph["edges"]:
+        if e["type"] == "covers" and e["to"] in leafset:
+            notes_for[e["to"]].append((-e.get("w", 0.0), e["from"]))
+        elif e["type"] == "tests" and e["to"] in leafset:
+            qs_for[e["to"]].append((-e.get("w", 0.0), e["from"]))
+    resources = []
+    for lf in leaves:
+        if notes_for[lf]:
+            n = sorted(notes_for[lf])[0][1]
+            resources.append(
+                dict(
+                    id=f"note_{n}__{lf}",
+                    micro=lf,
+                    activity="reading",
+                    minutes=READING_MINUTES,
+                    source=f"kg:{n}",
+                    passive=True,
+                )
+            )
+        qs = [q for _, q in sorted(qs_for[lf])]
+        if qs:
+            resources.append(
+                dict(
+                    id=f"ex_{qs[0]}__{lf}",
+                    micro=lf,
+                    activity="active_exercise",
+                    minutes=EXERCISE_MINUTES,
+                    source=f"kg:{qs[0]}",
+                    passive=False,
+                )
+            )
+            q2 = qs[1] if len(qs) > 1 else qs[0]
+            resources.append(
+                dict(
+                    id=f"quiz_{q2}__{lf}",
+                    micro=lf,
+                    activity="quiz_item",
+                    minutes=QUIZ_MINUTES,
+                    source=f"kg:{q2}",
+                    passive=False,
+                )
+            )
+
+    # goals from journeys; a journey the card map doesn't cover gets a goal with no topic map
+    jw = _journey_weights(cards, card_leaves(cards, idx), harness_journeys())
+    kgw = kg_goal_weights(graph, leafset) if goals_from == "kg" else {}
+    goals = []
+    for gid in GOAL_NAMES:
+        # stream 4's rated `needs` edges where the graph has them (sde, ai); the card map for the other journeys
+        wts = kgw.get(gid) or jw.get(JOURNEY_OF_GOAL.get(gid, ""), {})
+        goals.append(
+            dict(id=gid, name=GOAL_NAMES[gid], targets={lf: GOAL_LEVEL for lf in wts}, weights=dict(wts), milestones=[])
+        )
+    return dict(
+        note="seed from stream 4's graph; goals from the graph's needs edges (sde, ai), else engine/data/cards.sample.json; invented parts: realdata.py",
+        micro=[dict(id=lf, requires=sorted(req[lf])) for lf in leaves],
+        courses=courses,
+        resources=resources,
+        goals=goals,
+        milestones=[],
+        mutex=[],
+        substitutes=[],
+    )
+
+
+# ---- students ----
+
+
+def load_yaml(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def student_ids(root: Path = STUDENTS_DIR) -> list[str]:
+    return sorted(p.stem for sub in ("profiles", "named") for p in (root / sub).glob("*.yaml"))
+
+
+def read_student(sid: str, root: Path = STUDENTS_DIR) -> tuple[dict, dict]:
+    """(visible profile, hidden truth). The profile is what the app may read; the truth is for scoring only."""
+    sub = "named" if sid.startswith("N") else "profiles"
+    return load_yaml(root / sub / f"{sid}.yaml"), load_yaml(root / "hidden" / f"{sid}.yaml")
+
+
+def load_aliases(path: Path = ALIAS_FILE) -> dict[str, str]:
+    """Real course code -> graph alias; empty if not built (then codes are used as they are)."""
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases: dict[str, str] | None = None) -> dict:
+    """A harness profile as a `StudentProfile` dict. Only fields the app may see are read.
+
+    Courses outside the graph are dropped (the profile counts them in `courses_outside_kb`). A completed course with
+    no grade shown gets UNKNOWN_GRADE. A card claim becomes a claim on each leaf of that card.
+    """
+    c = p["constraints"]
+    aliases = load_aliases() if aliases is None else aliases
+    done = {}
+    for x in p["courses_completed"]:
+        code = aliases.get(x["code"], x["code"])
+        if code in kg.courses:
+            gp = x.get("grade_point")
+            if gp is not None and gp < O.PASS_GRADE_POINT:
+                continue  # an F is not a completed course (ordinance 13.2)
+            done[code] = round(gp / 10.0, 3) if gp is not None else UNKNOWN_GRADE
+    claims: dict[str, float] = {}
+    for cl in p.get("skill_claims", []):
+        for lf in c2l.get(cl["card"], []):
+            claims[lf] = max(claims.get(lf, 0.0), CLAIM_LEVEL[cl["level"]])
+    cg = p["cgpa"]["value"]
+    return dict(
+        student_id=p["id"],
+        programme=p["programme"]["name"],
+        year=p["year"],
+        cgpa=float(cg) if cg is not None else 0.0,  # not disclosed
+        goal_id=TYPE_GOAL[p["goal"]["type"]],
+        completed_courses=done,
+        self_declared_skills=claims,
+        remaining_open_electives=int(c["open_elective_slots_left"]["value"]),
+        next_sem_credit_headroom=int(c["credit_headroom_next_sem"]["value"]),
+        weekly_hours_available=float(c["hours_per_week"]["value"]),
+        current_semester=p["semester"],
+        last_semester=8,
+    )
+
+
+def leaf_truth(h: dict, c2l: dict[str, list[str]], all_leaves: list[str], seed: int = 0) -> dict[str, float]:
+    """Hidden mastery per leaf. A leaf in a card gets the card's mastery; any other leaf gets the student's
+    general ability. Both get small seeded noise (sd 0.05) so leaves of one card differ."""
+    rng = random.Random(f"{h['id']}-{seed}")
+    out: dict[str, float] = {}
+    for card, m in h["mastery"].items():
+        for lf in c2l.get(card, []):
+            out[lf] = max(out.get(lf, 0.0), m)
+    ga = h["general_ability"]
+    return {lf: min(1.0, max(0.0, out.get(lf, ga) + rng.gauss(0, 0.05))) for lf in all_leaves}
