@@ -50,3 +50,10 @@ All on `wbs/2.2-harness` (commit 227c5c1), all in `evals/`.
 
 - Another session's worktree has `main` checked out, so this handoff was committed from a temporary worktree.
 - `evals/students/events/S004.csv` was open in another program during regeneration. `semester.py` now overwrites files in place.
+
+## Addendum (same day)
+
+- **Not built yet:** no v2 cohort data exists. What shipped is layer 4 on v1 (sim-1, synthetic items, one mastery number per card), the alias fix, and the v2 design with `pull.py` and the crosswalk. Until sim-2-lite lands, A1/A3 winners on sim-1 are provisional.
+- **The confidence column is wrong outside onboarding.** The event logs put sim-1's 0..1 confidence on every attempt, but the UI asks only in the onboarding check (Sure, Think so or Guessing). The fix is `git stash` on the laptop that wrote this handoff (`ui_confidence` in `semester.py`). Close `S004.csv` in Excel, then `git stash pop`, `python evals/students/semester.py`, `python -m evals`, and commit. It's noted in `evals/students/README.md` known limits (145fdd8).
+- **Real codes stay in git history.** Earlier commits on `wbs/2.2-harness` still hold real course codes. T003's fresh submission history must cover `evals/students/` too.
+- **Findings are only in this handoff.** The stream 1 and stream 5 findings above weren't posted to those streams' trails.
