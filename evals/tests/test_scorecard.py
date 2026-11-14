@@ -78,3 +78,18 @@ def test_pipeline_mode_scores_every_stage():
                              stage="all"), CFG)
     assert set(d["arms"]["classic"]["stages"]) == {"personalisation", "adaptation", "mastery"}
     assert d["winner"] == "classic"
+
+
+def test_never_saying_proven_cannot_win():
+    # I-502: an arm that almost never calls Proven has low false-Proven and no checks_to_proven. It must lose.
+    base = {"false_proven": 0.30, "correct_proven_share": 0.50, "checks_to_proven": 3, "reached_goal": 0.40}
+    never = {"false_proven": 0.0, "correct_proven_share": 0.02, "reached_goal": 0.45}
+    d = scorecard.decide(res({"base": (1, base), "never": (1, never)}), CFG)
+    assert d["arms"]["never"]["metrics"]["checks_to_proven"] == -1.0  # baseline reports it, arm can't
+    assert d["winner"] == "base"
+
+
+def test_unreported_value_is_missing_not_zero():
+    d = scorecard.decide(res({"base": (1, {"false_proven": 0.3, "calibration_ece": None}),
+                              "x": (1, {"false_proven": 0.1, "calibration_ece": None})}), CFG)
+    assert "calibration_ece" in d["arms"]["x"]["missing"] and "calibration_ece" not in d["arms"]["x"]["metrics"]

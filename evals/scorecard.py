@@ -15,7 +15,7 @@ The rules, in order:
 1. Gates: an arm that fails one is out. An unreported gate makes the result provisional.
 2. Score: each metric against the baseline, as direction * (arm - baseline) / scale, clipped to [-1, 1].
    A difference inside the seed-to-seed spread is a tie (0). Missing metrics are listed, and their weight is left out.
-3. Veto: an arm clearly worse than the baseline on a metric weighted >= veto_weight cannot win.
+3. Veto: an arm at least veto_score below the baseline on a metric weighted >= veto_weight cannot win.
 4. Winner: the highest positive score. Within tie_margin of it, the simplest arm wins. None positive: the baseline.
 5. Sensitivity: each weight moved by +-sensitivity. If the winner flips, it is the leads' call, not the metric's.
 """
@@ -55,13 +55,13 @@ def gate_check(arm, base, cfg):
     """(failures, unchecked) for one arm's metrics."""
     failures, unchecked = [], []
     for g in cfg.get("gates", []):
-        if g["metric"] not in arm:
+        if not _has(arm, g["metric"]):
             unchecked.append(g["metric"])
         elif not OPS[g["op"]](_mean(arm[g["metric"]]), g["value"]):
             failures.append(f"{g['metric']} {_mean(arm[g['metric']]):g} (needs {g['op']} {g['value']})")
     for g in cfg.get("relative_gates", []):
         m = g["metric"]
-        if m in arm and m in base and _mean(arm[m]) - _mean(base[m]) > g["max_increase"]:
+        if _has(arm, m) and _has(base, m) and _mean(arm[m]) - _mean(base[m]) > g["max_increase"]:
             failures.append(f"{m} +{_mean(arm[m]) - _mean(base[m]):g} over baseline (limit +{g['max_increase']})")
     return failures, unchecked
 
@@ -75,12 +75,24 @@ def metric_score(arm_v, base_v, spec):
     return max(-1.0, min(1.0, diff / spec["scale"]))
 
 
-def stage_score(arm, base, specs, weights):
-    """(weighted score, per-metric scores, missing metric names, vetoed-by list) for one stage."""
+def _has(doc, name):
+    v = doc.get(name)
+    return v is not None and (not isinstance(v, list) or (v and all(x is not None for x in v)))
+
+
+def stage_score(arm, base, specs, weights, missing_penalty=None):
+    """(weighted score, per-metric scores, missing metric names) for one stage.
+
+    A metric neither side reports is left out. One the baseline reports and the arm doesn't scores missing_penalty,
+    so an arm can't escape a metric by never reaching it (I-502: "never say Proven" had no checks_to_proven).
+    """
     scores, missing = {}, []
     for name, spec in specs.items():
-        if name in arm and name in base:
+        if _has(arm, name) and _has(base, name):
             scores[name] = metric_score(arm[name], base[name], spec)
+        elif _has(base, name) and missing_penalty is not None:
+            scores[name] = float(missing_penalty)
+            missing.append(name)
         else:
             missing.append(name)
     total = sum(weights[n] for n in scores)
@@ -101,11 +113,11 @@ def score_arms(results, cfg, weights=None):
         for st in stages:
             specs = cfg["metrics"][st]
             w = {n: weights[(st, n)] for n in specs}
-            s, ms, miss = stage_score(arm, base, specs, w)
+            s, ms, miss = stage_score(arm, base, specs, w, cfg.get("missing_penalty"))
             per_stage[st] = s
             metrics.update(ms)
             missing += miss
-            veto += [n for n, v in ms.items() if v < 0 and specs[n]["weight"] >= cfg["veto_weight"]]
+            veto += [n for n, v in ms.items() if v <= cfg.get("veto_score", -1e-9) and specs[n]["weight"] >= cfg["veto_weight"]]
         sw = cfg["stages"]
         score = sum(sw[st] * per_stage[st] for st in stages) / sum(sw[st] for st in stages)
         out[name] = {"score": round(score, 4), "stages": {k: round(v, 4) for k, v in per_stage.items()},

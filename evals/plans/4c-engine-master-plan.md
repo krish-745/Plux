@@ -604,18 +604,21 @@ Decided 2026-11-14 (tech-pm): **the three stages count equally**, as in the PS.
 | | Trade-off stated in numbers | 20 | "Explain the trade-offs" |
 | | Struggle lead time, false alarms | 8 + 7 | Feeds the right change; a false alarm annoys the student |
 | | Overrides honoured | 10 | The PS names overrides; mostly a gate already |
-| Mastery | False-Proven rate | 30 | Worst harm: the student thinks they're ready and fails the exam or interview; both other stages depend on it |
-| | Checks to Proven | 15 | The over-practice side; too many checks and students drop off |
-| | Diagnosis usable, questions | 10 + 10 | "Short and adaptive" |
-| | Calibration, error vs truth | 8 + 7 | "Weighing evidence by its reliability" |
-| | Reviews per card | 10 | Keeps proof valid; the PS is silent, so low |
-| | Generated questions wrong | 10 | "Generated questions … reliable" |
+| Mastery (v2) | False-Proven rate | 25 | Worst harm: the student thinks they're ready and fails the exam or interview; both other stages depend on it |
+| | Correct-Proven share (proven **and** truly at the goal level) | 20 | The other half of false-Proven. Without it, "never say Proven" won (I-502: P-C proved 6% of cards and led on sim-1). Weight 20 so a large drop is a veto |
+| | Reached goal at the end | 10 | "Move the student toward the goal" |
+| | Lapsed days (shown Proven while truly below the bar) | 10 | Proof that's stale is as misleading as proof that's wrong |
+| | Checks to Proven | 5 | Over-practice; mostly handled by the +2 gate |
+| | Diagnosis usable, questions | 5 + 5 | "Short and adaptive" |
+| | Calibration, error vs truth | 5 + 5 | "Weighing evidence by its reliability" |
+| | Reviews per card | 5 | Keeps proof valid; the PS is silent, so low |
+| | Generated questions wrong | 5 | "Generated questions … reliable" |
 
 ### 14.5 The winner rule
 
 1. Gates first. An unreported gate makes the result **provisional**, never a pass.
 2. Each metric scores against the simplest arm: the difference divided by the metric's `scale` (the gap that counts as a full point), capped at ±1. A gap inside the seed-to-seed spread scores 0, so run 3 or more seeds.
-3. **Veto:** an arm clearly worse than the baseline on a metric weighted 20 or more can't win, whatever else it gains.
+3. **Veto:** an arm at least half a point (`veto_score` −0.5) below the baseline on a metric weighted 20 or more can't win. A metric the baseline reports and the arm can't (because it never got there) scores −1, not a free pass (v2).
 4. The highest positive score wins. Within 0.05 of the top, the **simplest arm** wins (Pelánek & Řihák 2017: the threshold matters more than the model). If no arm is positive: "baseline, no clear winner", which is a finding (T010).
 5. **Sensitivity:** every weight is moved by ±10. If the winner changes, the verdict is "leads' call", and the report shows which weight flipped it.
 

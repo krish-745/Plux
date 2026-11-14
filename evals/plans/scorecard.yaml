@@ -5,13 +5,15 @@
 # better: higher | lower.  scale: the difference that counts as a full point (score +-1 at one scale).
 # Smaller differences score in proportion; differences inside the seed-to-seed spread score 0 (a tie).
 
-version: 1
+version: 2
 status: proposed
+missing_penalty: -1  # a metric the baseline reports and an arm can't (it never got there) scores this, not a free pass
 
 # PS section 7 gives Personalisation, Adaptation and Mastery 15% each. Decided 2026-11-14 (tech-pm): equal.
 stages: {personalisation: 1, adaptation: 1, mastery: 1}
 
 veto_weight: 20      # an arm clearly worse than the baseline on a metric weighted >= this cannot win
+veto_score: -0.5     # 'clearly worse' = at least half a scale below the baseline (v2; v1 vetoed any loss beyond noise)
 tie_margin: 0.05     # weighted scores this close are a tie; the simpler arm (lower complexity) wins
 sensitivity: 10      # each weight is moved by +-this; if the winner flips, the leads decide, not the metric
 
@@ -52,12 +54,17 @@ metrics:
     struggle_lead_time:  {weight: 8,  better: lower,  scale: 1.0,  source: "PS 7 'based on behaviour'; attempts from onset to flag"}
     struggle_false_alarms: {weight: 7, better: lower, scale: 2.0,  source: "same; flags per 100 attempts with no struggle"}
     override_honoured:   {weight: 10, better: higher, scale: 0.05, source: "PS 7 'student overrides (e.g. rejecting a recommended course)'"}
+  # v2 (2026-11-14, tech-pm, after I-502 section 7): false-Proven alone rewarded "never say Proven" (P-C proved 6% of
+  # cards and led on sim-1). correct_proven_share closes that hole; reached_goal and lapsed_share score the outcome.
   mastery:
-    false_proven:        {weight: 30, better: lower,  scale: 0.02, source: "PS 7 'determine whether the target skill was acquired'; M-14"}
-    checks_to_proven:    {weight: 15, better: lower,  scale: 1.0,  source: "PS 7 'efficiently'; over-practice, M-15"}
-    diagnosis_usable:    {weight: 10, better: higher, scale: 0.05, source: "PS 7 'diagnostic short and adaptive'; M-07 usable share"}
-    diagnosis_questions: {weight: 10, better: lower,  scale: 1.0,  source: "same; M-07 median questions"}
-    calibration_ece:     {weight: 8,  better: lower,  scale: 0.01, source: "PS 7 'weighing evidence by its reliability'"}
-    belief_rmse:         {weight: 7,  better: lower,  scale: 0.01, source: "same; error vs hidden truth"}
-    reviews_per_card:    {weight: 10, better: lower,  scale: 0.5,  source: "keeps proof valid over time (A2); PS silent, so weighted low"}
-    generated_items_wrong: {weight: 10, better: lower, scale: 0.02, source: "PS 7 'generated questions ... reliable'"}
+    false_proven:        {weight: 25, better: lower,  scale: 0.02, source: "PS 7 'determine whether the target skill was acquired'; M-14"}
+    correct_proven_share: {weight: 20, better: higher, scale: 0.10, source: "same, the other half: share of cards proven AND truly at the goal level (proven_share x (1 - false_proven))"}
+    reached_goal:        {weight: 10, better: higher, scale: 0.10, source: "PS 7 'move the student toward the goal'; share of student-cards at the goal level at the end"}
+    lapsed_share:        {weight: 10, better: lower,  scale: 0.10, source: "PS 7 'mastery based on tested evidence'; share of days shown Proven while truly below the goal level"}
+    checks_to_proven:    {weight: 5,  better: lower,  scale: 1.0,  source: "PS 7 'efficiently'; over-practice, M-15 (also a gate below)"}
+    diagnosis_usable:    {weight: 5,  better: higher, scale: 0.05, source: "PS 7 'diagnostic short and adaptive'; M-07 usable share"}
+    diagnosis_questions: {weight: 5,  better: lower,  scale: 1.0,  source: "same; M-07 median questions"}
+    calibration_ece:     {weight: 5,  better: lower,  scale: 0.01, source: "PS 7 'weighing evidence by its reliability'"}
+    belief_rmse:         {weight: 5,  better: lower,  scale: 0.01, source: "same; error vs hidden truth"}
+    reviews_per_card:    {weight: 5,  better: lower,  scale: 0.5,  source: "keeps proof valid over time (A2); PS silent, so weighted low"}
+    generated_items_wrong: {weight: 5, better: lower, scale: 0.02, source: "PS 7 'generated questions ... reliable'"}
