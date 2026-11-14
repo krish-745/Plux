@@ -31,10 +31,10 @@ gates:
   - {metric: works_without_model, op: "==", value: 1.0, source: "PS 7 Engineering 'graceful handling of LLM timeouts'"}
   - {metric: llm_computes_checkable, op: "==", value: 0, source: "PS 5 rule checks, credit totals and scheduling are deterministic"}
 
-# Limits measured against the baseline arm. Decided 2026-11-14 (tech-pm): up to 2 extra checks per card
-# are worth it to cut false-Proven towards 3%.
+# Limits measured against the baseline arm. Decided 2026-11-14 (tech-pm, D017): up to 4 extra checks per card
+# are worth it to cut false-Proven to under 10% (T020: bar + Elo needs about +3.5). Was +2.
 relative_gates:
-  - {metric: checks_to_proven, max_increase: 2, source: "tech-pm 2026-11-14; over-practice budget"}
+  - {metric: checks_to_proven, max_increase: 4, source: "tech-pm 2026-11-14, D017; over-practice budget"}
 
 targets:  # reported next to each arm; not used in the score
   false_proven: 0.03

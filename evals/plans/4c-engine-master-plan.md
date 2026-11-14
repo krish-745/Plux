@@ -586,7 +586,7 @@ The PS settles most cases itself. "Mastery based on tested evidence", "say clear
 | Strong vs weak quiz gives different plans | always | 7, "Demonstrating adaptation" |
 | Works with the model down | always | 7 Engineering, "LLM timeouts and rate limits" |
 | No LLM computes something checkable | 0 cases | 5, rule checks, credit totals and scheduling are deterministic |
-| Checks to Proven over the baseline | at most +2 | tech-pm, 2026-11-14: up to 2 extra checks per card to cut false-Proven towards 3% |
+| Checks to Proven over the baseline | at most +4 | tech-pm, 2026-11-14 (D017, was +2): up to 4 extra checks per card to cut false-Proven under 10% |
 
 ### 14.4 Weights within each stage (each stage sums to 100; the stages count equally, as PS section 7 does)
 

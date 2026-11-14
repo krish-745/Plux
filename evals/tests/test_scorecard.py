@@ -35,11 +35,11 @@ def test_failed_gate_is_out_however_good():
     assert d["arms"]["llm"]["gate_failures"] and d["winner"] == "base"
 
 
-def test_over_practice_budget_two_extra_checks():
+def test_over_practice_budget_four_extra_checks():
     ok = scorecard.decide(res({"base": (1, {"false_proven": 0.08, "checks_to_proven": 4}),
-                               "strict": (2, {"false_proven": 0.03, "checks_to_proven": 6})}), CFG)
+                               "strict": (2, {"false_proven": 0.03, "checks_to_proven": 8})}), CFG)
     too_many = scorecard.decide(res({"base": (1, {"false_proven": 0.08, "checks_to_proven": 4}),
-                                     "strict": (2, {"false_proven": 0.01, "checks_to_proven": 7})}), CFG)
+                                     "strict": (2, {"false_proven": 0.01, "checks_to_proven": 9})}), CFG)
     assert not ok["arms"]["strict"]["gate_failures"]
     assert too_many["arms"]["strict"]["gate_failures"] and too_many["winner"] == "base"
 
