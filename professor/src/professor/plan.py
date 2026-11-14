@@ -254,7 +254,8 @@ class Planner:
                    'semester': data.course_info.get(data.topic_course.get(c.id), {}).get('semester'),
                    'weight': m.weight, 'order': m.order, 'proof': now_states[c.id].proof,
                    'leaves_seen': now_states[c.id].leaves_seen, 'leaves_total': now_states[c.id].leaves_total,
-                   'failing': list(now_states[c.id].failing_leaves)} for c, m in journey] if with_states else None
+                   'failing': list(now_states[c.id].failing_leaves),
+                   'test_out_offered': now_states[c.id].test_out_offered} for c, m in journey] if with_states else None
         out_steps = []
         for i in range(max(1, min(steps, MAX_STEPS))):
             st = next_step(student, minutes, cmap)

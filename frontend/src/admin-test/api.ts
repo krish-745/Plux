@@ -350,6 +350,7 @@ export interface TopicState {
   leaves_seen: number
   leaves_total: number
   failing: string[]
+  test_out_offered: boolean
 }
 
 export interface StudentAttempt {

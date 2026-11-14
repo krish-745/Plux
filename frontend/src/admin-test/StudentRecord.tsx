@@ -16,6 +16,11 @@ const PROOF_LABEL: Record<TopicState['proof'], string> = {
   not_started: 'Not started'
 }
 const PROOF_ORDER: TopicState['proof'][] = ['proven', 'review_due', 'practising', 'you_said_so', 'not_started']
+/** A finished course with no check yet: the engine calls it practising and offers a prove-it. */
+function shown(t: TopicState): TopicState['proof'] {
+  return t.proof === 'practising' && t.test_out_offered ? 'you_said_so' : t.proof
+}
+
 const GOAL_LABEL: Record<string, string> = { goal_software_engineer: 'Software engineer', goal_ai_engineer: 'AI engineer' }
 
 export default function StudentRecord({ id, version }: { id: string; version: number }) {
@@ -35,7 +40,7 @@ export default function StudentRecord({ id, version }: { id: string; version: nu
 
   const counts = useMemo(() => {
     const c: Partial<Record<TopicState['proof'], number>> = {}
-    for (const t of rec?.topics ?? []) c[t.proof] = (c[t.proof] ?? 0) + 1
+    for (const t of rec?.topics ?? []) c[shown(t)] = (c[shown(t)] ?? 0) + 1
     return c
   }, [rec])
 
@@ -49,7 +54,7 @@ export default function StudentRecord({ id, version }: { id: string; version: nu
   if (error) return <p className={s.error}>{error}</p>
   if (!rec) return <p className={s.muted}>Loading the student…</p>
   const p = rec.profile
-  const topics = (rec.topics ?? []).filter((t) => !filter || t.proof === filter)
+  const topics = (rec.topics ?? []).filter((t) => !filter || shown(t) === filter)
 
   return (
     <div className={s.detail}>
@@ -137,7 +142,7 @@ export default function StudentRecord({ id, version }: { id: string; version: nu
                     </td>
                     <td>{t.weight}</td>
                     <td className={t.proof === 'proven' ? s.better : t.failing.length ? s.worse : undefined}>
-                      {PROOF_LABEL[t.proof]}
+                      {PROOF_LABEL[shown(t)]}
                       {t.failing.length ? ` (${t.failing.length} failing)` : ''}
                     </td>
                     <td className={s.numCell}>
