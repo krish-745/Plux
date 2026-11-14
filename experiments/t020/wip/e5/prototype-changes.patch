@@ -1,0 +1,146 @@
+diff --git a/experiments/prototype_1/event_store.py b/experiments/prototype_1/event_store.py
+index ec01b98..121fe57 100644
+--- a/experiments/prototype_1/event_store.py
++++ b/experiments/prototype_1/event_store.py
+@@ -33,6 +33,7 @@ class Store:
+         self.kg = kg
+         self.calib = calib
+         self.now_days: float | None = None  # set by a simulation clock; None = no projection
++        self.proof = None  # optional proof.ProofTracker (E5 flag): overrides proficiency_demonstrated; None = unchanged
+         self.db = sqlite3.connect(str(path))
+         self._create()
+ 
+@@ -98,9 +99,10 @@ class Store:
+     def planning_states(self, student_id: str) -> dict[str, SkillKTState]:
+         """What the planner should believe now: the stored states, projected to `now_days` when a clock is set."""
+         raw = self.states(student_id)
+-        if self.now_days is None:
+-            return raw
+-        return {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()}
++        out = raw if self.now_days is None else {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()}
++        if self.proof is not None:  # E5: the proof rule (CARD-09 bar + Elo) decides Proven, not the V7 gate
++            out = {k: v.model_copy(update={"proficiency_demonstrated": self.proof.counts_as_proven(student_id, k)}) for k, v in out.items()}
++        return out
+ 
+     def state(self, student_id: str, skill_id: str) -> SkillKTState:
+         return self.states(student_id)[skill_id]
+diff --git a/experiments/prototype_1/micro.py b/experiments/prototype_1/micro.py
+index 189bd39..5f3ac9f 100644
+--- a/experiments/prototype_1/micro.py
++++ b/experiments/prototype_1/micro.py
+@@ -272,6 +272,20 @@ def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState) -> dict:
+     return {"micro": micro, "reason": "BRIDGE_VERIFY", "checks_left": left, "items": items}
+ 
+ 
++def review_block(micro: str, kg: KnowledgeGraph, done: int) -> dict:
++    """A review: one quick check question (MCQ or short) on a Proven topic. Minutes are the question's own, which
++    come from the existing 1.8 minutes per mark assumption (realdata.MINUTES_PER_MARK). Questions rotate by the
++    reviews already done, so a review asks something not asked last time while there is anything else."""
++    res = kg.resources_for(micro)
++    quiz = [r for r in res if r.activity == "quiz_item"] or [r for r in res if not r.passive]
++    quiz = [r for r in quiz if r.format in CHECK_FORMATS] or quiz
++    if not quiz:
++        return {"micro": micro, "reason": "REVIEW", "items": []}
++    r = quiz[done % len(quiz)]
++    item = {"id": r.id, "activity": r.activity, "minutes": r.minutes, "passive": False, "format": r.format, "time_basis": r.time_basis}
++    return {"micro": micro, "reason": "REVIEW", "items": [item]}
++
++
+ def needed_micro(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], profile: StudentProfile) -> list[str]:
+     """Goal targets not yet proven, with their unproven ancestors, foundations first."""
+     need = set()
+@@ -318,6 +332,8 @@ def build_week(
+     t3_unlock: str = DEFAULT_RULES["t3_unlock"],
+     current_courses: list[str] | None = None,
+     academic_share: float = ACADEMIC_SHARE,
++    reviews: list[tuple[str, int]] | None = None,
++    review_cap_share: float | None = None,
+ ) -> dict:
+     """The week, computed from the current state alone.
+ 
+@@ -360,6 +376,22 @@ def build_week(
+         return True
+ 
+     held, deferred = [], []
++    # 0. reviews (E5, flag: `reviews` is None by default, so the default week is unchanged): each due review is one
++    # quick check question on a Proven topic, ahead of everything else, up to review_cap_share of the week if capped
++    review_blocks: list[str] = []
++    review_skipped: list[str] = []
++    review_used = 0
++    for k, done in reviews or []:
++        b = review_block(k, kg, done)
++        mins = sum(i["minutes"] for i in b["items"])
++        if not b["items"] or (review_cap_share is not None and review_used + mins > int(budget * review_cap_share)):
++            review_skipped.append(k)
++            continue
++        if add(k, b):
++            review_blocks.append(k)
++            review_used += mins
++        else:
++            review_skipped.append(k)
+ 
+     def lessons(keys: list[str], reason: str, cap: int) -> None:
+         """Lessons (and checks that come due) for keys, in order, while this side's minutes stay under cap."""
+@@ -432,7 +464,7 @@ def build_week(
+     deferred = list(dict.fromkeys(k for k in deferred if k not in chosen))
+ 
+     # order shown: paths first as given, then the rest foundations first
+-    order = [k for _, path in paths for k in path if k in chosen]
++    order = list(review_blocks) + [k for _, path in paths for k in path if k in chosen and k not in review_blocks]
+     order += [k for k in needed if k in chosen and k not in order]
+     order = list(dict.fromkeys(order))
+     return {
+@@ -443,6 +475,7 @@ def build_week(
+         "held": held,
+         "unverified": [k for k in needed if flagged(states[k])],
+         "no_material": no_material,
++        **({"review_minutes": review_used, "reviews_skipped": review_skipped} if reviews is not None else {}),
+         "self_study": self_study(goal, kg, states, profile),
+         # due a check, but the catalogue has no question for it: it cannot be confirmed until one is written
+         "no_check_material": [
+diff --git a/experiments/prototype_1/orchestrator.py b/experiments/prototype_1/orchestrator.py
+index 1a1aea8..2cd87ac 100644
+--- a/experiments/prototype_1/orchestrator.py
++++ b/experiments/prototype_1/orchestrator.py
+@@ -69,6 +69,20 @@ class Buddy:
+             programme=old.get("programme", {}),
+         )
+ 
++    def _review_args(self, student_id: str) -> dict:
++        """E5 flag: due reviews for the week builder. Empty (so the default plan is unchanged) unless reviews are on."""
++        proof = self.store.proof
++        if proof is None or not self.rules.get("reviews"):
++            return {}
++        now = self.store.now_days or 0.0
++        return {"reviews": proof.due_reviews(student_id, now), "review_cap_share": self.rules.get("review_cap_share")}
++
++    def refresh_week(self, student_id: str) -> dict:
++        """Recompose the week at the start of a session (E5): the clock has moved since the last event."""
++        old = self._current(student_id)
++        plan = self._compose(student_id, self._kept_macro(old), old.get("remediation", {}), old.get("decisions", {}))
++        return self._finish(student_id, plan, "NO_TRIGGER", "week start", None, {}, [])
++
+     def _compose(self, student_id: str, mres: macro.MacroResult, remediation: dict, decisions: dict) -> dict:
+         p = self.store.profile(student_id)
+         states = self.store.planning_states(student_id)
+@@ -94,6 +108,7 @@ class Buddy:
+                 self.rules["t3_unlock"],
+                 current_courses=mres.semesters.get(p.current_semester, []),
+                 academic_share=self.rules.get("academic_share", micro.ACADEMIC_SHARE),
++                **self._review_args(student_id),
+             ),
+             "options": divergence.offers(goal, self.kg, states, decisions),
+             "decisions": decisions,
+diff --git a/experiments/prototype_1/verify.py b/experiments/prototype_1/verify.py
+index 459dfd1..6fac476 100644
+--- a/experiments/prototype_1/verify.py
++++ b/experiments/prototype_1/verify.py
+@@ -103,7 +103,7 @@ def verify_plan(
+         if m not in kg.micro:
+             v.append(f"unknown micro-topic {m}")
+             continue
+-        if states[m].proficiency_demonstrated and b["reason"] != "BRIDGE_VERIFY":
++        if states[m].proficiency_demonstrated and b["reason"] not in ("BRIDGE_VERIFY", "REVIEW"):
+             v.append(f"{m} is already proven but planned again")
+         order.append(m)
+         known = {r.id for r in kg.learning.get(m, [])}

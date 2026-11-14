@@ -1,0 +1,5889 @@
+{
+ "provenance": {
+  "graph": "1d32a5d",
+  "branch": "8f5b5c0",
+  "harness": "af107e4"
+ },
+ "params": {
+  "weeks": 14,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "skip": 0.1,
+  "forget_h": 60.0,
+  "engine": "V7_floor_decay",
+  "goal_bar": 0.7
+ },
+ "runs": [
+  {
+   "arm": "control",
+   "sid": "S028",
+   "seed": 0,
+   "weeks": 14,
+   "events": 870,
+   "secs": 1532,
+   "targets": 1019,
+   "targets_ok": 15,
+   "target_mean": 0.3,
+   "proven_ever": 6,
+   "proven_end": 6,
+   "proven_end_lapsed": 3,
+   "lapsed_days": 105.0,
+   "demotions": 0,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 484
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 488
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 481
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "arm": "A",
+   "sid": "S028",
+   "seed": 0,
+   "weeks": 14,
+   "events": 880,
+   "secs": 1535,
+   "targets": 1019,
+   "targets_ok": 14,
+   "target_mean": 0.3,
+   "proven_ever": 6,
+   "proven_end": 6,
+   "proven_end_lapsed": 3,
+   "lapsed_days": 63.0,
+   "demotions": 0,
+   "review_due": 1,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 484
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 488
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 488
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 481
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 478
+    }
+   ],
+   "reviews": [
+    {
+     "week": 4,
+     "node": "base_conversion",
+     "true": 0.869,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "ai_applications",
+     "true": 0.888,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "base_conversion",
+     "true": 0.83,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.853,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "base_conversion",
+     "true": 0.804,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.884,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.824,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.85,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "base_conversion",
+     "true": 0.746,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.821,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "ai_applications",
+     "true": 0.76,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.758,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "base_conversion",
+     "true": 0.641,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "bucket_sort",
+     "true": 0.876,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "ai_applications",
+     "true": 0.651,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "boolean_algebra_laws",
+     "true": 0.89,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bucket_sort",
+     "true": 0.843,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "limit_epsilon_delta",
+     "true": 0.878,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.649,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "boolean_algebra_laws",
+     "true": 0.855,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "bucket_sort",
+     "true": 0.815,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "limit_epsilon_delta",
+     "true": 0.844,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "arm": "B",
+   "sid": "S028",
+   "seed": 0,
+   "weeks": 14,
+   "events": 898,
+   "secs": 1567,
+   "targets": 1019,
+   "targets_ok": 13,
+   "target_mean": 0.299,
+   "proven_ever": 5,
+   "proven_end": 4,
+   "proven_end_lapsed": 2,
+   "lapsed_days": 35.0,
+   "demotions": 1,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 488
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 488
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 488
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 484
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 484
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 487
+    }
+   ],
+   "reviews": [
+    {
+     "week": 4,
+     "node": "base_conversion",
+     "true": 0.869,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "ai_applications",
+     "true": 0.888,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.853,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.884,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.824,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.85,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.821,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "ai_applications",
+     "true": 0.76,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.758,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bucket_sort",
+     "true": 0.879,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "bucket_sort",
+     "true": 0.845,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "ai_applications",
+     "true": 0.651,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bucket_sort",
+     "true": 0.817,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.649,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "arm": "control",
+   "sid": "N01",
+   "seed": 0,
+   "weeks": 14,
+   "events": 700,
+   "secs": 950,
+   "targets": 1019,
+   "targets_ok": 16,
+   "target_mean": 0.478,
+   "proven_ever": 12,
+   "proven_end": 12,
+   "proven_end_lapsed": 9,
+   "lapsed_days": 224.0,
+   "demotions": 0,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 469
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 475,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 464
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 463
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 460
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 462
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 457
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 457
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 453
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 455
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 451
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 451
+    },
+    {
+     "week": 14,
+     "skipped": true,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 449
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "arm": "A",
+   "sid": "N01",
+   "seed": 0,
+   "weeks": 14,
+   "events": 723,
+   "secs": 833,
+   "targets": 1019,
+   "targets_ok": 15,
+   "target_mean": 0.478,
+   "proven_ever": 11,
+   "proven_end": 10,
+   "proven_end_lapsed": 7,
+   "lapsed_days": 119.0,
+   "demotions": 0,
+   "review_due": 2,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 469
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 465
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 21,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 462
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 34,
+     "n_reviews": 7,
+     "review_skipped": 0,
+     "deferred": 460
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 21,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 450
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 33,
+     "n_reviews": 8,
+     "review_skipped": 0,
+     "deferred": 451
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 19,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 453
+    },
+    {
+     "week": 14,
+     "skipped": true,
+     "budget": 480,
+     "total": 480,
+     "review": 15,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 452
+    }
+   ],
+   "reviews": [
+    {
+     "week": 4,
+     "node": "ai_applications",
+     "true": 0.912,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 4,
+     "node": "base_conversion",
+     "true": 0.908,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 4,
+     "node": "c_while_do_while",
+     "true": 0.885,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "ai_applications",
+     "true": 0.872,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "algorithm_specification",
+     "true": 0.877,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "base_conversion",
+     "true": 0.87,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "c_while_do_while",
+     "true": 0.851,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.84,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "algorithm_specification",
+     "true": 0.844,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "base_conversion",
+     "true": 0.837,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_function_definition_call",
+     "true": 0.894,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_while_do_while",
+     "true": 0.822,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 7,
+     "node": "algorithm_specification",
+     "true": 0.816,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_function_definition_call",
+     "true": 0.858,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "ai_applications",
+     "true": 0.773,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "base_conversion",
+     "true": 0.771,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.904,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bucket_sort",
+     "true": 0.893,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_while_do_while",
+     "true": 0.759,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 8,
+     "node": "c_for_loop",
+     "true": 0.876,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_function_definition_call",
+     "true": 0.828,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 9
+    },
+    {
+     "week": 9,
+     "node": "algorithm_specification",
+     "true": 0.754,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.866,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bucket_sort",
+     "true": 0.857,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "c_if_else",
+     "true": 0.892,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.835,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bucket_sort",
+     "true": 0.827,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "c_for_loop",
+     "true": 0.801,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "c_function_definition_call",
+     "true": 0.764,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 10,
+     "node": "c_if_else",
+     "true": 0.856,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "boolean_algebra_laws",
+     "true": 0.879,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bucket_sort",
+     "true": 0.792,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_if_else",
+     "true": 0.826,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "ai_applications",
+     "true": 0.658,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "base_conversion",
+     "true": 0.657,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.769,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "boolean_algebra_laws",
+     "true": 0.845,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "bucket_sort",
+     "true": 0.773,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "c_while_do_while",
+     "true": 0.649,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 12,
+     "node": "c_for_loop",
+     "true": 0.743,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "c_nested_loops",
+     "true": 0.847,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "algorithm_specification",
+     "true": 0.647,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "boolean_algebra_laws",
+     "true": 0.817,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "c_if_else",
+     "true": 0.762,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    },
+    {
+     "week": 13,
+     "node": "c_nested_loops",
+     "true": 0.819,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "arm": "B",
+   "sid": "N01",
+   "seed": 0,
+   "weeks": 14,
+   "events": 732,
+   "secs": 723,
+   "targets": 1019,
+   "targets_ok": 16,
+   "target_mean": 0.478,
+   "proven_ever": 11,
+   "proven_end": 9,
+   "proven_end_lapsed": 6,
+   "lapsed_days": 119.0,
+   "demotions": 2,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 469
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 465
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 21,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 462
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 34,
+     "n_reviews": 7,
+     "review_skipped": 0,
+     "deferred": 460
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 21,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 452
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 29,
+     "n_reviews": 7,
+     "review_skipped": 0,
+     "deferred": 452
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 19,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 453
+    },
+    {
+     "week": 14,
+     "skipped": true,
+     "budget": 480,
+     "total": 476,
+     "review": 11,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 452
+    }
+   ],
+   "reviews": [
+    {
+     "week": 4,
+     "node": "ai_applications",
+     "true": 0.912,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 4,
+     "node": "base_conversion",
+     "true": 0.908,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 4,
+     "node": "c_while_do_while",
+     "true": 0.885,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "ai_applications",
+     "true": 0.872,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "algorithm_specification",
+     "true": 0.877,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "base_conversion",
+     "true": 0.87,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "c_while_do_while",
+     "true": 0.851,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.84,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "algorithm_specification",
+     "true": 0.844,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "base_conversion",
+     "true": 0.837,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_function_definition_call",
+     "true": 0.894,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_while_do_while",
+     "true": 0.822,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 7,
+     "node": "algorithm_specification",
+     "true": 0.816,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_function_definition_call",
+     "true": 0.858,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "ai_applications",
+     "true": 0.773,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "base_conversion",
+     "true": 0.771,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.904,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bucket_sort",
+     "true": 0.893,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_while_do_while",
+     "true": 0.759,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 8,
+     "node": "c_for_loop",
+     "true": 0.876,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_function_definition_call",
+     "true": 0.828,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 9
+    },
+    {
+     "week": 9,
+     "node": "algorithm_specification",
+     "true": 0.754,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.866,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bucket_sort",
+     "true": 0.857,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "c_if_else",
+     "true": 0.892,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.835,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bucket_sort",
+     "true": 0.827,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "c_for_loop",
+     "true": 0.801,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "c_function_definition_call",
+     "true": 0.764,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 10,
+     "node": "c_if_else",
+     "true": 0.856,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "boolean_algebra_laws",
+     "true": 0.879,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_if_else",
+     "true": 0.826,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "ai_applications",
+     "true": 0.658,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "base_conversion",
+     "true": 0.657,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.769,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "boolean_algebra_laws",
+     "true": 0.845,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "c_while_do_while",
+     "true": 0.649,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 12,
+     "node": "c_for_loop",
+     "true": 0.743,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "c_nested_loops",
+     "true": 0.847,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "algorithm_specification",
+     "true": 0.647,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "boolean_algebra_laws",
+     "true": 0.817,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "c_if_else",
+     "true": 0.762,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    },
+    {
+     "week": 13,
+     "node": "c_nested_loops",
+     "true": 0.819,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "arm": "control",
+   "sid": "S028",
+   "seed": 1,
+   "weeks": 14,
+   "events": 784,
+   "secs": 1009,
+   "targets": 1019,
+   "targets_ok": 15,
+   "target_mean": 0.301,
+   "proven_ever": 7,
+   "proven_end": 7,
+   "proven_end_lapsed": 6,
+   "lapsed_days": 112.0,
+   "demotions": 0,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": true,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 493
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 484
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 481
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 482
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 483
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 484
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "arm": "A",
+   "sid": "S028",
+   "seed": 1,
+   "weeks": 14,
+   "events": 803,
+   "secs": 1032,
+   "targets": 1019,
+   "targets_ok": 16,
+   "target_mean": 0.302,
+   "proven_ever": 7,
+   "proven_end": 6,
+   "proven_end_lapsed": 4,
+   "lapsed_days": 35.0,
+   "demotions": 0,
+   "review_due": 3,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": true,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 493
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 488
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 22,
+     "n_reviews": 6,
+     "review_skipped": 0,
+     "deferred": 483
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 484
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 479
+    }
+   ],
+   "reviews": [
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.888,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "base_conversion",
+     "true": 0.884,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.852,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "base_conversion",
+     "true": 0.849,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "ai_applications",
+     "true": 0.823,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "algorithm_specification",
+     "true": 0.848,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "base_conversion",
+     "true": 0.821,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "multivariable_chain_rule",
+     "true": 0.858,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "algorithm_specification",
+     "true": 0.819,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.898,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bucket_sort",
+     "true": 0.842,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "multivariable_chain_rule",
+     "true": 0.827,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "ai_applications",
+     "true": 0.76,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "algorithm_specification",
+     "true": 0.796,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "base_conversion",
+     "true": 0.758,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.861,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bucket_sort",
+     "true": 0.814,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "multivariable_chain_rule",
+     "true": 0.802,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 2
+    },
+    {
+     "week": 11,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.83,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bucket_sort",
+     "true": 0.791,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "algorithm_specification",
+     "true": 0.739,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "multivariable_chain_rule",
+     "true": 0.744,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "algorithm_specification",
+     "true": 0.715,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.766,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "boolean_algebra_laws",
+     "true": 0.874,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bucket_sort",
+     "true": 0.736,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "ai_applications",
+     "true": 0.65,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "base_conversion",
+     "true": 0.649,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.738,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "boolean_algebra_laws",
+     "true": 0.841,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "arm": "B",
+   "sid": "S028",
+   "seed": 1,
+   "weeks": 14,
+   "events": 801,
+   "secs": 977,
+   "targets": 1019,
+   "targets_ok": 16,
+   "target_mean": 0.301,
+   "proven_ever": 7,
+   "proven_end": 4,
+   "proven_end_lapsed": 3,
+   "lapsed_days": 35.0,
+   "demotions": 3,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": true,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 493
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 488
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 22,
+     "n_reviews": 6,
+     "review_skipped": 0,
+     "deferred": 483
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 483
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 487
+    }
+   ],
+   "reviews": [
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.888,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "base_conversion",
+     "true": 0.884,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.852,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "base_conversion",
+     "true": 0.849,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "ai_applications",
+     "true": 0.823,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "algorithm_specification",
+     "true": 0.848,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "base_conversion",
+     "true": 0.821,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "multivariable_chain_rule",
+     "true": 0.858,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "algorithm_specification",
+     "true": 0.819,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.898,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bucket_sort",
+     "true": 0.842,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "multivariable_chain_rule",
+     "true": 0.827,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "ai_applications",
+     "true": 0.76,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "algorithm_specification",
+     "true": 0.796,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "base_conversion",
+     "true": 0.758,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.861,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bucket_sort",
+     "true": 0.814,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "multivariable_chain_rule",
+     "true": 0.802,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 2
+    },
+    {
+     "week": 11,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.83,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bucket_sort",
+     "true": 0.791,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "algorithm_specification",
+     "true": 0.739,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "multivariable_chain_rule",
+     "true": 0.744,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.766,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "boolean_algebra_laws",
+     "true": 0.874,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bucket_sort",
+     "true": 0.736,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "ai_applications",
+     "true": 0.65,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "base_conversion",
+     "true": 0.649,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "boolean_algebra_laws",
+     "true": 0.841,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "arm": "control",
+   "sid": "N01",
+   "seed": 1,
+   "weeks": 14,
+   "events": 693,
+   "secs": 604,
+   "targets": 1019,
+   "targets_ok": 17,
+   "target_mean": 0.478,
+   "proven_ever": 15,
+   "proven_end": 15,
+   "proven_end_lapsed": 10,
+   "lapsed_days": 224.0,
+   "demotions": 0,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 3,
+     "skipped": true,
+     "budget": 480,
+     "total": 478,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 467
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 467
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 475,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 457
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 458
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 453
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 454
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 453
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 448
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 443
+    },
+    {
+     "week": 14,
+     "skipped": true,
+     "budget": 480,
+     "total": 473,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 443
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "arm": "A",
+   "sid": "N01",
+   "seed": 1,
+   "weeks": 14,
+   "events": 663,
+   "secs": 532,
+   "targets": 1019,
+   "targets_ok": 16,
+   "target_mean": 0.477,
+   "proven_ever": 12,
+   "proven_end": 11,
+   "proven_end_lapsed": 7,
+   "lapsed_days": 119.0,
+   "demotions": 0,
+   "review_due": 4,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 3,
+     "skipped": true,
+     "budget": 480,
+     "total": 479,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 467
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 467
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 475,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 462
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 29,
+     "n_reviews": 7,
+     "review_skipped": 0,
+     "deferred": 458
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 460
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 37,
+     "n_reviews": 7,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 457
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 21,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 458
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 7,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 457
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 28,
+     "n_reviews": 6,
+     "review_skipped": 0,
+     "deferred": 455
+    },
+    {
+     "week": 14,
+     "skipped": true,
+     "budget": 480,
+     "total": 476,
+     "review": 20,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 449
+    }
+   ],
+   "reviews": [
+    {
+     "week": 4,
+     "node": "base_conversion",
+     "true": 0.857,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "algorithm_specification",
+     "true": 0.861,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "base_conversion",
+     "true": 0.827,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "c_if_else",
+     "true": 0.879,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "c_while_do_while",
+     "true": 0.878,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.9,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "algorithm_specification",
+     "true": 0.831,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_if_else",
+     "true": 0.846,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_while_do_while",
+     "true": 0.844,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.863,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "algorithm_specification",
+     "true": 0.805,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "base_conversion",
+     "true": 0.763,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.895,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_function_definition_call",
+     "true": 0.862,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_if_else",
+     "true": 0.817,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_while_do_while",
+     "true": 0.808,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 8,
+     "node": "ai_applications",
+     "true": 0.832,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.858,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_function_definition_call",
+     "true": 0.831,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "algorithm_specification",
+     "true": 0.746,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.828,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bucket_sort",
+     "true": 0.88,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "c_while_do_while",
+     "true": 0.748,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 9,
+     "node": "c_for_loop",
+     "true": 0.844,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "c_function_definition_call",
+     "true": 0.805,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 9
+    },
+    {
+     "week": 9,
+     "node": "c_if_else",
+     "true": 0.756,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    },
+    {
+     "week": 10,
+     "node": "ai_applications",
+     "true": 0.767,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "algorithm_specification",
+     "true": 0.721,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bucket_sort",
+     "true": 0.846,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "c_for_loop",
+     "true": 0.816,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "base_conversion",
+     "true": 0.652,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.764,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bucket_sort",
+     "true": 0.818,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_for_loop",
+     "true": 0.793,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_function_definition_call",
+     "true": 0.746,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 5
+    },
+    {
+     "week": 12,
+     "node": "c_function_definition_call",
+     "true": 0.721,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    },
+    {
+     "week": 13,
+     "node": "algorithm_specification",
+     "true": 0.652,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "boolean_algebra_laws",
+     "true": 0.898,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bucket_sort",
+     "true": 0.756,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "c_while_do_while",
+     "true": 0.643,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 13,
+     "node": "c_for_loop",
+     "true": 0.737,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "c_if_else",
+     "true": 0.647,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    }
+   ]
+  },
+  {
+   "arm": "B",
+   "sid": "N01",
+   "seed": 1,
+   "weeks": 14,
+   "events": 660,
+   "secs": 545,
+   "targets": 1019,
+   "targets_ok": 16,
+   "target_mean": 0.477,
+   "proven_ever": 10,
+   "proven_end": 7,
+   "proven_end_lapsed": 5,
+   "lapsed_days": 77.0,
+   "demotions": 3,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 3,
+     "skipped": true,
+     "budget": 480,
+     "total": 479,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 467
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 467
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 475,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 462
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 24,
+     "n_reviews": 6,
+     "review_skipped": 0,
+     "deferred": 458
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 460
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 32,
+     "n_reviews": 6,
+     "review_skipped": 0,
+     "deferred": 459
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 460
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 21,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 460
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 19,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 14,
+     "skipped": true,
+     "budget": 480,
+     "total": 471,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 455
+    }
+   ],
+   "reviews": [
+    {
+     "week": 4,
+     "node": "base_conversion",
+     "true": 0.857,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "algorithm_specification",
+     "true": 0.861,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "base_conversion",
+     "true": 0.827,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "c_if_else",
+     "true": 0.879,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "c_while_do_while",
+     "true": 0.878,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.9,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "algorithm_specification",
+     "true": 0.831,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_if_else",
+     "true": 0.846,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_while_do_while",
+     "true": 0.844,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.863,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "algorithm_specification",
+     "true": 0.805,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "base_conversion",
+     "true": 0.763,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.895,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_function_definition_call",
+     "true": 0.862,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_if_else",
+     "true": 0.817,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "ai_applications",
+     "true": 0.832,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.858,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_function_definition_call",
+     "true": 0.831,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "algorithm_specification",
+     "true": 0.746,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.828,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bucket_sort",
+     "true": 0.88,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "c_for_loop",
+     "true": 0.844,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "c_function_definition_call",
+     "true": 0.805,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 9
+    },
+    {
+     "week": 9,
+     "node": "c_if_else",
+     "true": 0.756,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    },
+    {
+     "week": 10,
+     "node": "ai_applications",
+     "true": 0.767,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "bucket_sort",
+     "true": 0.846,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "c_for_loop",
+     "true": 0.816,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "base_conversion",
+     "true": 0.652,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.764,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bucket_sort",
+     "true": 0.818,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_for_loop",
+     "true": 0.793,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_function_definition_call",
+     "true": 0.746,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 5
+    },
+    {
+     "week": 13,
+     "node": "boolean_algebra_laws",
+     "true": 0.898,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bucket_sort",
+     "true": 0.756,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "c_for_loop",
+     "true": 0.737,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "c_if_else",
+     "true": 0.647,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    }
+   ]
+  },
+  {
+   "arm": "control",
+   "sid": "S028",
+   "seed": 2,
+   "weeks": 14,
+   "events": 823,
+   "secs": 1018,
+   "targets": 1019,
+   "targets_ok": 8,
+   "target_mean": 0.3,
+   "proven_ever": 3,
+   "proven_end": 3,
+   "proven_end_lapsed": 2,
+   "lapsed_days": 63.0,
+   "demotions": 0,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 490
+    },
+    {
+     "week": 3,
+     "skipped": true,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 490
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 490
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 488
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 482
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 484
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 483
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 488
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "arm": "A",
+   "sid": "S028",
+   "seed": 2,
+   "weeks": 14,
+   "events": 829,
+   "secs": 1013,
+   "targets": 1019,
+   "targets_ok": 9,
+   "target_mean": 0.3,
+   "proven_ever": 4,
+   "proven_end": 4,
+   "proven_end_lapsed": 2,
+   "lapsed_days": 28.0,
+   "demotions": 0,
+   "review_due": 1,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 490
+    },
+    {
+     "week": 3,
+     "skipped": true,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 490
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 490
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 482
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 484
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 482
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 488
+    }
+   ],
+   "reviews": [
+    {
+     "week": 6,
+     "node": "algorithm_specification",
+     "true": 0.802,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.892,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "algorithm_specification",
+     "true": 0.781,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "ai_applications",
+     "true": 0.856,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "algorithm_specification",
+     "true": 0.764,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "ai_applications",
+     "true": 0.826,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "algorithm_specification",
+     "true": 0.715,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "ai_applications",
+     "true": 0.762,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "algorithm_specification",
+     "true": 0.693,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.879,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.845,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.817,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "algorithm_specification",
+     "true": 0.632,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "c_data_types",
+     "true": 0.735,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "arm": "B",
+   "sid": "S028",
+   "seed": 2,
+   "weeks": 14,
+   "events": 835,
+   "secs": 1032,
+   "targets": 1019,
+   "targets_ok": 13,
+   "target_mean": 0.3,
+   "proven_ever": 4,
+   "proven_end": 3,
+   "proven_end_lapsed": 1,
+   "lapsed_days": 7.0,
+   "demotions": 1,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 491
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 490
+    },
+    {
+     "week": 3,
+     "skipped": true,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 490
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 490
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 489
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 472,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 485
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 482
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 486
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 487
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 484
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 4,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 486
+    }
+   ],
+   "reviews": [
+    {
+     "week": 6,
+     "node": "algorithm_specification",
+     "true": 0.802,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.892,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "algorithm_specification",
+     "true": 0.781,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "ai_applications",
+     "true": 0.856,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "algorithm_specification",
+     "true": 0.764,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "ai_applications",
+     "true": 0.826,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "algorithm_specification",
+     "true": 0.715,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "ai_applications",
+     "true": 0.762,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.879,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.845,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.817,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "c_data_types",
+     "true": 0.735,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "arm": "control",
+   "sid": "N01",
+   "seed": 2,
+   "weeks": 14,
+   "events": 775,
+   "secs": 617,
+   "targets": 1019,
+   "targets_ok": 16,
+   "target_mean": 0.479,
+   "proven_ever": 16,
+   "proven_end": 16,
+   "proven_end_lapsed": 10,
+   "lapsed_days": 259.0,
+   "demotions": 0,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 467
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 466
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 462
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 459
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 470,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 455
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 449
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 448
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "arm": "A",
+   "sid": "N01",
+   "seed": 2,
+   "weeks": 14,
+   "events": 799,
+   "secs": 676,
+   "targets": 1019,
+   "targets_ok": 17,
+   "target_mean": 0.479,
+   "proven_ever": 15,
+   "proven_end": 15,
+   "proven_end_lapsed": 8,
+   "lapsed_days": 147.0,
+   "demotions": 0,
+   "review_due": 3,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 467
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 463
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 20,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 462
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 476,
+     "review": 25,
+     "n_reviews": 6,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 475,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 459
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 28,
+     "n_reviews": 6,
+     "review_skipped": 0,
+     "deferred": 458
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 25,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 457
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 473,
+     "review": 17,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 455
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 28,
+     "n_reviews": 6,
+     "review_skipped": 0,
+     "deferred": 455
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 20,
+     "n_reviews": 5,
+     "review_skipped": 0,
+     "deferred": 452
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 478,
+     "review": 19,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 449
+    }
+   ],
+   "reviews": [
+    {
+     "week": 4,
+     "node": "base_conversion",
+     "true": 0.905,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 4,
+     "node": "c_if_else",
+     "true": 0.9,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 4,
+     "node": "c_while_do_while",
+     "true": 0.891,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "ai_applications",
+     "true": 0.905,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "algorithm_specification",
+     "true": 0.883,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "base_conversion",
+     "true": 0.867,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "c_if_else",
+     "true": 0.857,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "c_while_do_while",
+     "true": 0.855,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.867,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "algorithm_specification",
+     "true": 0.848,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "base_conversion",
+     "true": 0.835,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_while_do_while",
+     "true": 0.818,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 6,
+     "node": "c_for_loop",
+     "true": 0.877,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_if_else",
+     "true": 0.827,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.835,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "algorithm_specification",
+     "true": 0.82,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_for_loop",
+     "true": 0.844,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_function_definition_call",
+     "true": 0.859,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "base_conversion",
+     "true": 0.769,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.906,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_while_do_while",
+     "true": 0.756,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 8,
+     "node": "c_for_loop",
+     "true": 0.816,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_function_definition_call",
+     "true": 0.829,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_if_else",
+     "true": 0.763,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    },
+    {
+     "week": 9,
+     "node": "ai_applications",
+     "true": 0.769,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "algorithm_specification",
+     "true": 0.757,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.868,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "c_2d_arrays",
+     "true": 0.884,
+     "passed": false,
+     "state": "Review due",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "c_function_definition_call",
+     "true": 0.803,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 9
+    },
+    {
+     "week": 10,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.836,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "c_for_loop",
+     "true": 0.755,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "c_2d_arrays",
+     "true": 0.843,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_1d_arrays",
+     "true": 0.904,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_nested_loops",
+     "true": 0.834,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_2d_arrays",
+     "true": 0.815,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_function_definition_call",
+     "true": 0.745,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 12,
+     "node": "base_conversion",
+     "true": 0.656,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.77,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "c_while_do_while",
+     "true": 0.648,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 12,
+     "node": "c_1d_arrays",
+     "true": 0.866,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "c_if_else",
+     "true": 0.652,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    },
+    {
+     "week": 12,
+     "node": "c_nested_loops",
+     "true": 0.808,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "ai_applications",
+     "true": 0.656,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "algorithm_specification",
+     "true": 0.649,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "boolean_algebra_laws",
+     "true": 0.894,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "c_nested_loops",
+     "true": 0.786,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "c_2d_arrays",
+     "true": 0.754,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "boolean_algebra_laws",
+     "true": 0.857,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "bucket_sort",
+     "true": 0.849,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "c_for_loop",
+     "true": 0.647,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    },
+    {
+     "week": 14,
+     "node": "graph_terminology",
+     "true": 0.897,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "arm": "B",
+   "sid": "N01",
+   "seed": 2,
+   "weeks": 14,
+   "events": 780,
+   "secs": 656,
+   "targets": 1019,
+   "targets_ok": 15,
+   "target_mean": 0.478,
+   "proven_ever": 12,
+   "proven_end": 10,
+   "proven_end_lapsed": 6,
+   "lapsed_days": 91.0,
+   "demotions": 2,
+   "review_due": 0,
+   "week_rows": [
+    {
+     "week": 1,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 2,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 467
+    },
+    {
+     "week": 3,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 0,
+     "n_reviews": 0,
+     "review_skipped": 0,
+     "deferred": 468
+    },
+    {
+     "week": 4,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 12,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 463
+    },
+    {
+     "week": 5,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 462
+    },
+    {
+     "week": 6,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 462
+    },
+    {
+     "week": 7,
+     "skipped": false,
+     "budget": 480,
+     "total": 469,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 8,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 459
+    },
+    {
+     "week": 9,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 21,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 460
+    },
+    {
+     "week": 10,
+     "skipped": false,
+     "budget": 480,
+     "total": 479,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 461
+    },
+    {
+     "week": 11,
+     "skipped": false,
+     "budget": 480,
+     "total": 480,
+     "review": 5,
+     "n_reviews": 1,
+     "review_skipped": 0,
+     "deferred": 459
+    },
+    {
+     "week": 12,
+     "skipped": false,
+     "budget": 480,
+     "total": 474,
+     "review": 8,
+     "n_reviews": 2,
+     "review_skipped": 0,
+     "deferred": 460
+    },
+    {
+     "week": 13,
+     "skipped": false,
+     "budget": 480,
+     "total": 471,
+     "review": 16,
+     "n_reviews": 4,
+     "review_skipped": 0,
+     "deferred": 456
+    },
+    {
+     "week": 14,
+     "skipped": false,
+     "budget": 480,
+     "total": 477,
+     "review": 15,
+     "n_reviews": 3,
+     "review_skipped": 0,
+     "deferred": 456
+    }
+   ],
+   "reviews": [
+    {
+     "week": 4,
+     "node": "base_conversion",
+     "true": 0.905,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 4,
+     "node": "c_if_else",
+     "true": 0.9,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 4,
+     "node": "c_while_do_while",
+     "true": 0.891,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "ai_applications",
+     "true": 0.905,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "algorithm_specification",
+     "true": 0.883,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "base_conversion",
+     "true": 0.867,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 5,
+     "node": "c_while_do_while",
+     "true": 0.855,
+     "passed": false,
+     "state": "Practising",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "ai_applications",
+     "true": 0.867,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "algorithm_specification",
+     "true": 0.848,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "base_conversion",
+     "true": 0.835,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 6,
+     "node": "c_for_loop",
+     "true": 0.877,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "ai_applications",
+     "true": 0.835,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "algorithm_specification",
+     "true": 0.82,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_for_loop",
+     "true": 0.844,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 7,
+     "node": "c_function_definition_call",
+     "true": 0.859,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "base_conversion",
+     "true": 0.769,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.906,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_for_loop",
+     "true": 0.816,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 8,
+     "node": "c_function_definition_call",
+     "true": 0.829,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "ai_applications",
+     "true": 0.769,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "algorithm_specification",
+     "true": 0.757,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.868,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 9,
+     "node": "c_function_definition_call",
+     "true": 0.803,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 9
+    },
+    {
+     "week": 10,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.836,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 10,
+     "node": "c_for_loop",
+     "true": 0.755,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 11,
+     "node": "c_function_definition_call",
+     "true": 0.745,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 5
+    },
+    {
+     "week": 12,
+     "node": "base_conversion",
+     "true": 0.656,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 12,
+     "node": "bitcoin_transaction_structure",
+     "true": 0.77,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "ai_applications",
+     "true": 0.656,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "algorithm_specification",
+     "true": 0.649,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "boolean_algebra_laws",
+     "true": 0.894,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 13,
+     "node": "recursion_base_and_recursive_case",
+     "true": 0.844,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "boolean_algebra_laws",
+     "true": 0.857,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    },
+    {
+     "week": 14,
+     "node": "c_for_loop",
+     "true": 0.647,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 7
+    },
+    {
+     "week": 14,
+     "node": "recursion_base_and_recursive_case",
+     "true": 0.816,
+     "passed": true,
+     "state": "Proven",
+     "minutes": 4
+    }
+   ]
+  }
+ ]
+}

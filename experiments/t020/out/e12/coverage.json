@@ -1,0 +1,28 @@
+{
+ "provenance": {
+  "graph": "1d32a5d",
+  "harness": "af107e4",
+  "branch": "8f5b5c0",
+  "worktree_head": "8f5b5c0"
+ },
+ "coverage": {
+  "GOAL_SDE": {
+   "targets": 1019,
+   "q0": 574,
+   "q1": 86,
+   "q2": 60,
+   "q3plus": 299,
+   "can_meet_bar": 359,
+   "can_meet_bar_and_one_review": 299
+  },
+  "GOAL_AI": {
+   "targets": 1003,
+   "q0": 602,
+   "q1": 84,
+   "q2": 51,
+   "q3plus": 266,
+   "can_meet_bar": 317,
+   "can_meet_bar_and_one_review": 266
+  }
+ }
+}

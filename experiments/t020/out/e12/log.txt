@@ -1,0 +1,54 @@
+S028 0 open events 520 proven b/c 4 4
+S026 0 open events 213 proven b/c 2 5
+S013 0 open events 460 proven b/c 5 10
+N01 0 open events 436 proven b/c 6 13
+S004 0 open events 484 proven b/c 4 11
+S028 1 open events 511 proven b/c 4 4
+S026 1 open events 202 proven b/c 1 4
+S013 1 open events 465 proven b/c 4 12
+N01 1 open events 438 proven b/c 6 10
+S004 1 open events 481 proven b/c 6 10
+S028 2 open events 515 proven b/c 3 5
+S026 2 open events 214 proven b/c 3 4
+S013 2 open events 463 proven b/c 5 12
+N01 2 open events 438 proven b/c 7 16
+S004 2 open events 477 proven b/c 6 9
+wrote C:\Users\Predator\AppData\Local\Temp\claude\12c1109fc1cb0443\a1e0d575-b13a-4e76-b108-6e6cdd627318\scratchpad\e12\experiments\t020\out\e12\run_pad0.json
+S028 0 open events 648 proven b/c 3 3
+S026 0 open events 297 proven b/c 2 7
+S013 0 open events 635 proven b/c 5 11
+N01 0 open events 531 proven b/c 4 16
+S004 0 open events 568 proven b/c 4 10
+S028 1 open events 676 proven b/c 4 4
+S026 1 open events 300 proven b/c 2 9
+S013 1 open events 616 proven b/c 2 8
+N01 1 open events 527 proven b/c 5 16
+S004 1 open events 578 proven b/c 6 13
+S028 2 open events 662 proven b/c 4 4
+S026 2 open events 294 proven b/c 1 9
+S013 2 open events 600 proven b/c 0 17
+N01 2 open events 522 proven b/c 6 14
+S004 2 open events 582 proven b/c 8 13
+wrote C:\Users\Predator\AppData\Local\Temp\claude\12c1109fc1cb0443\a1e0d575-b13a-4e76-b108-6e6cdd627318\scratchpad\e12\experiments\t020\out\e12\run_pad3.json
+S028 0 closed_b events 503 proven b/c 6 6
+S026 0 closed_b events 208 proven b/c 4 5
+S013 0 closed_b events 466 proven b/c 9 9
+N01 0 closed_b events 415 proven b/c 8 10
+S004 0 closed_b events 485 proven b/c 7 8
+S028 0 closed_c events 506 proven b/c 4 6
+S026 0 closed_c events 206 proven b/c 1 3
+S013 0 closed_c events 464 proven b/c 2 11
+N01 0 closed_c events 436 proven b/c 2 15
+S004 0 closed_c events 475 proven b/c 2 10
+wrote C:\Users\Predator\AppData\Local\Temp\claude\12c1109fc1cb0443\a1e0d575-b13a-4e76-b108-6e6cdd627318\scratchpad\e12\experiments\t020\out\e12\closed_pad0.json
+S028 0 closed_b events 661 proven b/c 4 5
+S026 0 closed_b events 308 proven b/c 6 6
+S013 0 closed_b events 620 proven b/c 10 12
+N01 0 closed_b events 533 proven b/c 9 14
+S004 0 closed_b events 580 proven b/c 8 9
+S028 0 closed_c events 655 proven b/c 3 5
+S026 0 closed_c events 302 proven b/c 1 6
+S013 0 closed_c events 607 proven b/c 2 10
+N01 0 closed_c events 536 proven b/c 2 20
+S004 0 closed_c events 582 proven b/c 2 11
+wrote C:\Users\Predator\AppData\Local\Temp\claude\12c1109fc1cb0443\a1e0d575-b13a-4e76-b108-6e6cdd627318\scratchpad\e12\experiments\t020\out\e12\closed_pad3.json
