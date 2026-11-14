@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_karpathy",
+  "name": "karpathy (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:karpathy"
+ },
+ "resources": [
+  {
+   "id": "r_954942e1fcd2",
+   "title": "Neural Networks: Zero to Hero (Karpathy)",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://karpathy.ai/zero-to-hero.html",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.4
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.3
+    },
+    {
+     "skill": "decoder_only_transformer",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

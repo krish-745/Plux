@@ -1,0 +1,374 @@
+[
+ {
+  "id": "n_hsx01_36ac20_c7e8f9f4",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Why communication breaks down; types intro",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.5
+   },
+   {
+    "skill": "communication_types_forms",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_14aea571",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Interpersonal communication and homophily",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "communication_types_forms",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_2b918fc5",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Intrapersonal and extrapersonal communication",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "communication_types_forms",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_eb32a27b",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Mass and media communication",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "communication_types_forms",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_f07b6953",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Internal and external organisational communication flow",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "communication_types_forms",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_36d76c56",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Horizontal flow, grapevine and ethics",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "communication_types_forms",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_ad1ef389",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Communication breakdown and barriers introduction",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_30822e90",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Breakdown at the source and noise",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_8ae4d60e",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Faltering with words and indecisive content",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_472bae71",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Breakdown between people: perception differences",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_182e11cc",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Improper sifting and semantic gap",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_cbf3003e",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Poor listening and emotional states",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "active_listening",
+    "w": 0.5
+   },
+   {
+    "skill": "communication_barriers",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_78235bbc",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Different backgrounds and organisational breakdown",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "intercultural_neutral_language",
+    "w": 0.5
+   },
+   {
+    "skill": "communication_barriers",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_43c09c4c",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Abstruse messages and plain language",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_a28ad01c",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Innumerable channels, status disparity, trust",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_0d9ae8ba",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Transfer stations and wrong medium",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_193b9310",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Media richness and unethical communication",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx01_36ac20_7efdb7b3",
+  "course_id": "HSX01",
+  "from_source": "src_36ac2077a6cf",
+  "title": "Physical distractions and chapter 2 exercises",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "communication_barriers",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

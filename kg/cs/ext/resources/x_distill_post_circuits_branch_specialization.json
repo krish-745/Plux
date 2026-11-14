@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_circuits_branch_specialization",
+  "name": "Distill: circuits branch specialization",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--circuits-branch-specialization"
+ },
+ "resources": [
+  {
+   "id": "r_84030e6ea589",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--circuits-branch-specialization/blob/454304db4bc0ab02f44bececd0d6f48f128d3a47/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_84030e6ea589",
+   "covers": [
+    {
+     "skill": "x_weight_visualisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

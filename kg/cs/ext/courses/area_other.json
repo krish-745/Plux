@@ -1,0 +1,145 @@
+{
+ "course_id": "area_other",
+ "course_name": "Other external topics",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "distributed_systems",
+  "interview_prep",
+  "system_design"
+ ],
+ "topics": [
+  {
+   "id": "x_oop_design",
+   "name": "Object-oriented class design",
+   "children": [
+    {
+     "id": "x_encapsulation",
+     "name": "Encapsulation and information hiding",
+     "requires": [
+      "x_classes_attributes"
+     ]
+    },
+    {
+     "id": "x_composition_vs_inheritance",
+     "name": "Composition vs. inheritance",
+     "requires": [
+      "x_inheritance",
+      "x_encapsulation"
+     ]
+    },
+    {
+     "id": "x_class_responsibilities",
+     "name": "Assigning responsibilities to classes (CRC cards)",
+     "requires": [
+      "x_composition_vs_inheritance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_reliability",
+   "name": "Reliability engineering",
+   "children": [
+    {
+     "id": "x_slos_and_slis",
+     "name": "Service level indicators and objectives",
+     "requires": [
+      "x_service_monitoring"
+     ]
+    },
+    {
+     "id": "x_error_budgets",
+     "name": "Error budgets and release decisions",
+     "requires": [
+      "x_slos_and_slis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_payment_apis",
+   "name": "Payment API design",
+   "children": [
+    {
+     "id": "x_idempotent_api_design",
+     "name": "Idempotency keys for safe retries",
+     "requires": [
+      "x_rest_api_json",
+      "x_atomic_transactions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_system_design",
+   "name": "Designing large systems",
+   "children": [
+    {
+     "id": "x_large_system_design",
+     "name": "Designing a large system from requirements to components",
+     "requires": [
+      "scalability_patterns",
+      "x_design_trade_offs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_tries",
+   "name": "Tries",
+   "children": [
+    {
+     "id": "x_trie_insert_search",
+     "name": "Trie insert and search",
+     "requires": [
+      "tree_terminology"
+     ]
+    },
+    {
+     "id": "x_trie_prefix_search",
+     "name": "Prefix search with a trie",
+     "requires": [
+      "x_trie_insert_search"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_modular_arithmetic",
+   "name": "Modular arithmetic",
+   "children": [
+    {
+     "id": "x_modular_arithmetic_basics",
+     "name": "Modular arithmetic: reducing sums and products",
+     "requires": [
+      "x_primes_and_divisibility"
+     ]
+    },
+    {
+     "id": "x_modular_division",
+     "name": "Division modulo a prime with Fermat's little theorem",
+     "requires": [
+      "x_modular_arithmetic_basics",
+      "x_binary_exponentiation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_problem_solving",
+   "name": "Solving unfamiliar algorithm problems",
+   "children": [
+    {
+     "id": "x_approaching_unfamiliar_problems",
+     "name": "Approaching an unfamiliar algorithm problem",
+     "requires": [
+      "brute_force"
+     ]
+    }
+   ]
+  }
+ ]
+}

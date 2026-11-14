@@ -1,0 +1,1010 @@
+{
+ "course": {
+  "id": "x_cs50_sql",
+  "name": "CS50 SQL: Introduction to Databases with SQL",
+  "url": null,
+  "licence": null,
+  "item": "cs50:sql"
+ },
+ "resources": [
+  {
+   "id": "r_99dbe0815462",
+   "title": "Week 0 Querying - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://cs50.harvard.edu/sql/weeks/0/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_99dbe0815462",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_793c21365041",
+   "title": "Week 1 Relating - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://cs50.harvard.edu/sql/weeks/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_793c21365041",
+   "covers": [
+    {
+     "skill": "sql_joins",
+     "w": 0.4
+    },
+    {
+     "skill": "relations_keys",
+     "w": 0.2
+    },
+    {
+     "skill": "er_relationships_cardinality",
+     "w": 0.2
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_858ece59fd98",
+   "title": "Week 2 Designing - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://cs50.harvard.edu/sql/weeks/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_858ece59fd98",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.4
+    },
+    {
+     "skill": "integrity_constraints",
+     "w": 0.3
+    },
+    {
+     "skill": "normal_forms_1nf_3nf",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b1f732af0be",
+   "title": "Week 3 Writing - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://cs50.harvard.edu/sql/weeks/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6b1f732af0be",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_functions_procedures",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_089cba63e1d8",
+   "title": "Week 4 Viewing - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://cs50.harvard.edu/sql/weeks/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_089cba63e1d8",
+   "covers": [
+    {
+     "skill": "sql_views",
+     "w": 0.7
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f637b97581ae",
+   "title": "Week 5 Optimizing - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://cs50.harvard.edu/sql/weeks/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f637b97581ae",
+   "covers": [
+    {
+     "skill": "sql_indexing",
+     "w": 0.4
+    },
+    {
+     "skill": "acid_properties",
+     "w": 0.2
+    },
+    {
+     "skill": "concurrency_control_locking",
+     "w": 0.2
+    },
+    {
+     "skill": "query_optimization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d689c4d0e78f",
+   "title": "Week 6 Scaling - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://cs50.harvard.edu/sql/weeks/6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d689c4d0e78f",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    },
+    {
+     "skill": "db_security_users",
+     "w": 0.1
+    },
+    {
+     "skill": "sql_ddl",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37e4ea8ade80",
+   "title": "Final Project - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://cs50.harvard.edu/sql/project/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_37e4ea8ade80",
+   "covers": [
+    {
+     "skill": "schema_design_practice",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e80012a47aed",
+   "title": "In a Snap - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://cs50.harvard.edu/sql/psets/5/snap/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e80012a47aed",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e75e9728332",
+   "title": "your.harvard - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://cs50.harvard.edu/sql/psets/5/your.harvard/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6e75e9728332",
+   "covers": [
+    {
+     "skill": "sql_indexing",
+     "w": 0.7
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d8e336d2899",
+   "title": "From the Deep - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://cs50.harvard.edu/sql/psets/6/deep/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7d8e336d2899",
+   "covers": [
+    {
+     "skill": "cap_theorem",
+     "w": 0.5
+    },
+    {
+     "skill": "replication_consistency_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a90c4f23af60",
+   "title": "Lecture 0 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://cs50.harvard.edu/sql/notes/0/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a90c4f23af60",
+   "covers": [
+    {
+     "skill": "dbms_vs_files",
+     "w": 0.5
+    },
+    {
+     "skill": "database_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ee15a14809e",
+   "title": "Problem Set 0 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://cs50.harvard.edu/sql/psets/0/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7ee15a14809e",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19956f0c25ea",
+   "title": "Lecture 1 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://cs50.harvard.edu/sql/notes/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_19956f0c25ea",
+   "covers": [
+    {
+     "skill": "relations_keys",
+     "w": 0.5
+    },
+    {
+     "skill": "er_relationships_cardinality",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a76ca0779c73",
+   "title": "Problem Set 1 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://cs50.harvard.edu/sql/psets/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a76ca0779c73",
+   "covers": [
+    {
+     "skill": "sql_joins",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.2
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b594aa35549e",
+   "title": "Lecture 2 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://cs50.harvard.edu/sql/notes/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b594aa35549e",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_forms_1nf_3nf",
+     "w": 0.2
+    },
+    {
+     "skill": "integrity_constraints",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91b0f6bc1db1",
+   "title": "Problem Set 2 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://cs50.harvard.edu/sql/psets/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_91b0f6bc1db1",
+   "covers": [
+    {
+     "skill": "schema_design_practice",
+     "w": 0.6
+    },
+    {
+     "skill": "er_to_relational",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9f12ff0ad14",
+   "title": "Lecture 3 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://cs50.harvard.edu/sql/notes/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d9f12ff0ad14",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.6
+    },
+    {
+     "skill": "integrity_constraints",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4a460e2edcd",
+   "title": "Problem Set 3 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://cs50.harvard.edu/sql/psets/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c4a460e2edcd",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.4
+    },
+    {
+     "skill": "data_cleaning_integration",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4552e979a59",
+   "title": "Lecture 4 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://cs50.harvard.edu/sql/notes/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b4552e979a59",
+   "covers": [
+    {
+     "skill": "sql_views",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04669ec0b980",
+   "title": "Problem Set 4 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://cs50.harvard.edu/sql/psets/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_04669ec0b980",
+   "covers": [
+    {
+     "skill": "sql_views",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b978727c55d",
+   "title": "Lecture 5 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://cs50.harvard.edu/sql/notes/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0b978727c55d",
+   "covers": [
+    {
+     "skill": "sql_indexing",
+     "w": 0.4
+    },
+    {
+     "skill": "query_optimization",
+     "w": 0.2
+    },
+    {
+     "skill": "concurrency_control_locking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bff43f3beae7",
+   "title": "Lecture 6 - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://cs50.harvard.edu/sql/notes/6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bff43f3beae7",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.5
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05a4cc27d5bd",
+   "title": "Happy to Connect - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://cs50.harvard.edu/sql/psets/6/connect/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_05a4cc27d5bd",
+   "covers": [
+    {
+     "skill": "schema_design_practice",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_ddl",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00c83f8d524c",
+   "title": "Donât Panic! - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://cs50.harvard.edu/sql/psets/6/dont-panic/python/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_00c83f8d524c",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffe95bc59989",
+   "title": "Donât Panic! - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://cs50.harvard.edu/sql/psets/6/dont-panic/java/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ffe95bc59989",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_febd18e515aa",
+   "title": "Cyberchase - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://cs50.harvard.edu/sql/psets/0/cyberchase/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_febd18e515aa",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.4
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86b8774bba5c",
+   "title": "36 Views - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://cs50.harvard.edu/sql/psets/0/views/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_86b8774bba5c",
+   "covers": [
+    {
+     "skill": "sql_views",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7fab59a98d25",
+   "title": "Normals - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://cs50.harvard.edu/sql/psets/0/normals/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7fab59a98d25",
+   "covers": [
+    {
+     "skill": "sql_aggregation",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd7d8e280d1e",
+   "title": "Players - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://cs50.harvard.edu/sql/psets/0/players/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dd7d8e280d1e",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14205e710648",
+   "title": "Packages, Please - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://cs50.harvard.edu/sql/psets/1/packages/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_14205e710648",
+   "covers": [
+    {
+     "skill": "sql_joins",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12e81f8396b9",
+   "title": "DESE - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://cs50.harvard.edu/sql/psets/1/dese/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_12e81f8396b9",
+   "covers": [
+    {
+     "skill": "sql_aggregation",
+     "w": 0.4
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a159721e117",
+   "title": "Moneyball - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://cs50.harvard.edu/sql/psets/1/moneyball/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1a159721e117",
+   "covers": [
+    {
+     "skill": "sql_aggregation",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_655fa8293d64",
+   "title": "ATL - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://cs50.harvard.edu/sql/psets/2/atl/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_655fa8293d64",
+   "covers": [
+    {
+     "skill": "schema_design_practice",
+     "w": 0.7
+    },
+    {
+     "skill": "er_to_relational",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f45ac49be58",
+   "title": "Happy to Connect - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://cs50.harvard.edu/sql/psets/2/connect/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7f45ac49be58",
+   "covers": [
+    {
+     "skill": "schema_design_practice",
+     "w": 0.6
+    },
+    {
+     "skill": "er_relationships_cardinality",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8338bcce77f4",
+   "title": "CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://cs50.harvard.edu/sql/psets/2/donuts/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8338bcce77f4",
+   "covers": [
+    {
+     "skill": "schema_design_practice",
+     "w": 0.6
+    },
+    {
+     "skill": "er_to_relational",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a4903527f20",
+   "title": "Donât Panic! - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://cs50.harvard.edu/sql/psets/3/dont-panic/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a4903527f20",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9a129978351",
+   "title": "Meteorite Cleaning - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://cs50.harvard.edu/sql/psets/3/meteorites/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e9a129978351",
+   "covers": [
+    {
+     "skill": "data_cleaning_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_dml",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19f09eddd12d",
+   "title": "Census Taker - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://cs50.harvard.edu/sql/psets/4/census/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_19f09eddd12d",
+   "covers": [
+    {
+     "skill": "sql_views",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cff58e492b0a",
+   "title": "The Private Eye - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://cs50.harvard.edu/sql/psets/4/private/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cff58e492b0a",
+   "covers": [
+    {
+     "skill": "sql_joins",
+     "w": 0.4
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.2
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c336bfba5095",
+   "title": "Bed and Breakfast - CS50's Introduction to Databases with SQL",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://cs50.harvard.edu/sql/psets/4/bnb/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c336bfba5095",
+   "covers": [
+    {
+     "skill": "sql_views",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

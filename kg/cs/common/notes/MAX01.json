@@ -1,0 +1,927 @@
+[
+ {
+  "id": "n_max01_056b15_1ed077b3",
+  "course_id": "MAX01",
+  "from_source": "src_056b15aae648",
+  "title": "Linear map examples: differentiation and integration",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "linear_map_definition",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_056b15_14f6ddaa",
+  "course_id": "MAX01",
+  "from_source": "src_056b15aae648",
+  "title": "Composition, associativity and identity of linear maps",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "linear_map_definition",
+    "w": 0.5
+   },
+   {
+    "skill": "matrix_of_linear_map",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_056b15_72675cea",
+  "course_id": "MAX01",
+  "from_source": "src_056b15aae648",
+  "title": "Matrices as linear maps; linear functionals as tuples",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "matrix_of_linear_map",
+    "w": 0.6
+   },
+   {
+    "skill": "linear_map_definition",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_104620_2105f332",
+  "course_id": "MAX01",
+  "from_source": "src_104620e9f052",
+  "title": "Limit definition and existence conditions",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_104620_1d9fe993",
+  "course_id": "MAX01",
+  "from_source": "src_104620e9f052",
+  "title": "Trivial limit examples and failing cases",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_104620_a5576023",
+  "course_id": "MAX01",
+  "from_source": "src_104620e9f052",
+  "title": "Limit laws, polynomials and common-factor cancellation",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "continuity_one_var",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_10e45b_85bc252e",
+  "course_id": "MAX01",
+  "from_source": "src_10e45b99e885",
+  "title": "Chain rule for z = f(x, y)",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "multivariable_chain_rule",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_10e45b_96cc6292",
+  "course_id": "MAX01",
+  "from_source": "src_10e45b99e885",
+  "title": "Chain rule with polar coordinates example",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "multivariable_chain_rule",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_10e45b_9e0fd9f6",
+  "course_id": "MAX01",
+  "from_source": "src_10e45b99e885",
+  "title": "Polar example: verifying partial derivatives",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "multivariable_chain_rule",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_10e45b_5ca659ef",
+  "course_id": "MAX01",
+  "from_source": "src_10e45b99e885",
+  "title": "Directional derivatives: definition and example",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "partial_derivatives",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_10e45b_ab28405d",
+  "course_id": "MAX01",
+  "from_source": "src_10e45b99e885",
+  "title": "Directional derivative existence examples",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "partial_derivatives",
+    "w": 0.5
+   },
+   {
+    "skill": "limits_two_var",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_3679fd_df05a897",
+  "course_id": "MAX01",
+  "from_source": "src_3679fd9b9367",
+  "title": "Basis lemma and dimension of vector spaces",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "basis_dimension",
+    "w": 0.6
+   },
+   {
+    "skill": "span_linear_independence",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_64e710_0932d93b",
+  "course_id": "MAX01",
+  "from_source": "src_64e71081fea3",
+  "title": "Extending a basis; dimension of sum of subspaces",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "basis_dimension",
+    "w": 0.6
+   },
+   {
+    "skill": "vector_space_axioms",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_7dc4d1_3f6d3efd",
+  "course_id": "MAX01",
+  "from_source": "src_7dc4d1e9d691",
+  "title": "Limits of function values and neighbourhoods",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_7dc4d1_889441fe",
+  "course_id": "MAX01",
+  "from_source": "src_7dc4d1e9d691",
+  "title": "Limit laws in one variable",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "continuity_one_var",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_7dc4d1_9a03d347",
+  "course_id": "MAX01",
+  "from_source": "src_7dc4d1e9d691",
+  "title": "Precise epsilon-delta definition of limit",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_7dc4d1_850a8681",
+  "course_id": "MAX01",
+  "from_source": "src_7dc4d1e9d691",
+  "title": "Epsilon-delta proof for 5x - 3",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_7dc4d1_ece0fddf",
+  "course_id": "MAX01",
+  "from_source": "src_7dc4d1e9d691",
+  "title": "Setting up the x-squared limit example",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.7
+   },
+   {
+    "skill": "continuity_one_var",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_7dc4d1_96086cf5",
+  "course_id": "MAX01",
+  "from_source": "src_7dc4d1e9d691",
+  "title": "Steps to prove limit, applied to x-squared",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_dc11c0_8aab5248",
+  "course_id": "MAX01",
+  "from_source": "src_dc11c06314ae",
+  "title": "Surface integral derivation via projection",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "area_volume_applications",
+    "w": 0.6
+   },
+   {
+    "skill": "tangent_plane_normal",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_dc11c0_95e1a4c1",
+  "course_id": "MAX01",
+  "from_source": "src_dc11c06314ae",
+  "title": "Surface area formula and paraboloid example",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "area_volume_applications",
+    "w": 0.7
+   },
+   {
+    "skill": "change_variables_integration",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_dc11c0_d92183cd",
+  "course_id": "MAX01",
+  "from_source": "src_dc11c06314ae",
+  "title": "Surface area of hemisphere cap example",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "area_volume_applications",
+    "w": 0.7
+   },
+   {
+    "skill": "change_variables_integration",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_dc11c0_6efe3c7b",
+  "course_id": "MAX01",
+  "from_source": "src_dc11c06314ae",
+  "title": "Polar coordinates for two-variable limits",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "limits_two_var",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_0d2421_ef47fbae",
+  "course_id": "MAX01",
+  "from_source": "src_0d2421331fe6",
+  "title": "Two-variable limits and continuity definitions",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "limits_two_var",
+    "w": 0.6
+   },
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_0d2421_80ba9054",
+  "course_id": "MAX01",
+  "from_source": "src_0d2421331fe6",
+  "title": "Path tests for two-variable limits",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "limits_two_var",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_0d2421_15fb5b14",
+  "course_id": "MAX01",
+  "from_source": "src_0d2421331fe6",
+  "title": "Partial derivatives and their existence",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "partial_derivatives",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_116914_cd652ab7",
+  "course_id": "MAX01",
+  "from_source": "src_116914810b31",
+  "title": "Subspaces, direct sums and span",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "span_linear_independence",
+    "w": 0.5
+   },
+   {
+    "skill": "vector_space_axioms",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_116914_5ec6a3fa",
+  "course_id": "MAX01",
+  "from_source": "src_116914810b31",
+  "title": "Span as smallest containing subspace",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "span_linear_independence",
+    "w": 0.6
+   },
+   {
+    "skill": "vector_space_axioms",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_b20408_20a3cf03",
+  "course_id": "MAX01",
+  "from_source": "src_b2040855ebfc",
+  "title": "Coordinates and basis of a subspace",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "basis_dimension",
+    "w": 0.7
+   },
+   {
+    "skill": "span_linear_independence",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_b20408_377ca02f",
+  "course_id": "MAX01",
+  "from_source": "src_b2040855ebfc",
+  "title": "Basis, dimension and extension of subspaces",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "basis_dimension",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_c3e82b_048001f5",
+  "course_id": "MAX01",
+  "from_source": "src_c3e82be9efc1",
+  "title": "Definition of linear maps and examples",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "linear_map_definition",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_c3e82b_9949f9e2",
+  "course_id": "MAX01",
+  "from_source": "src_c3e82be9efc1",
+  "title": "Linear maps: inclusion, projection, left multiplication",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "linear_map_definition",
+    "w": 0.7
+   },
+   {
+    "skill": "matrix_operations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_c3e82b_73f061cc",
+  "course_id": "MAX01",
+  "from_source": "src_c3e82be9efc1",
+  "title": "Scalar multiples and space of linear maps",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "linear_map_definition",
+    "w": 0.6
+   },
+   {
+    "skill": "vector_space_axioms",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_d2614e_2f5ebd1e",
+  "course_id": "MAX01",
+  "from_source": "src_d2614e0790ec",
+  "title": "Algebraic and geometric multiplicity of eigenvalues",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.6
+   },
+   {
+    "skill": "range_null_space",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_d2614e_569ef678",
+  "course_id": "MAX01",
+  "from_source": "src_d2614e0790ec",
+  "title": "Complex eigenvectors and special matrix definitions",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.5
+   },
+   {
+    "skill": "special_matrices",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_d2614e_cf85529d",
+  "course_id": "MAX01",
+  "from_source": "src_d2614e0790ec",
+  "title": "Symmetric and skew-symmetric matrices",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "special_matrices",
+    "w": 0.6
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_d2614e_93d31b9a",
+  "course_id": "MAX01",
+  "from_source": "src_d2614e0790ec",
+  "title": "Orthogonal matrices: determinant and eigenvalues",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "special_matrices",
+    "w": 0.5
+   },
+   {
+    "skill": "determinants",
+    "w": 0.2
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_d2614e_5e88ad03",
+  "course_id": "MAX01",
+  "from_source": "src_d2614e0790ec",
+  "title": "Complex matrices and conjugate transpose",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "matrix_operations",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max01_d2614e_aa2c554f",
+  "course_id": "MAX01",
+  "from_source": "src_d2614e0790ec",
+  "title": "Hermitian, skew-Hermitian and unitary matrices",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "special_matrices",
+    "w": 0.6
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

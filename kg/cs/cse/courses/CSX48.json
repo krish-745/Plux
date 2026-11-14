@@ -1,0 +1,45 @@
+{
+  "course_id": "CSX48",
+  "course_name": "Multivariate Analysis",
+  "course_type": "DE",
+  "semester": 8,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "multivariate_normal", "name": "Multivariate normal distribution theory", "source": "syllabus", "children": [
+      {"id": "random_vectors_covariance", "name": "Random vectors, mean vectors and covariance matrices", "requires": ["expectation_variance", "matrix_operations"]},
+      {"id": "mvn_joint_marginal_conditional", "name": "Joint, marginal and conditional multivariate normal distributions", "source": "syllabus", "requires": ["random_vectors_covariance", "normal_distribution", "matrix_inverse"]},
+      {"id": "mvn_linear_functions", "name": "Distributions of linear functions of MVN variables", "source": "syllabus", "requires": ["mvn_joint_marginal_conditional"]},
+      {"id": "mvn_quadratic_forms", "name": "Quadratic forms of MVN variables and chi-square", "source": "syllabus", "requires": ["mvn_linear_functions", "diagonalization"]}
+    ]},
+    {"id": "mv_correlation_regression", "name": "Correlation analysis, regression and prediction", "source": "syllabus", "children": [
+      {"id": "simple_partial_multiple_correlation", "name": "Simple, partial and multiple correlation", "source": "syllabus", "requires": ["random_vectors_covariance"]},
+      {"id": "multivariate_regression", "name": "Multivariate linear regression", "source": "syllabus", "requires": ["least_squares_normal_equation", "random_vectors_covariance"]},
+      {"id": "best_linear_predictor", "name": "Best prediction and best linear prediction functions", "source": "syllabus", "requires": ["mvn_joint_marginal_conditional"]}
+    ]},
+    {"id": "mv_sampling_distributions", "name": "Multivariate sampling distributions", "source": "syllabus", "children": [
+      {"id": "mean_vector_sampling", "name": "Sampling distribution of the mean vector", "source": "syllabus", "requires": ["mvn_linear_functions", "sampling_distributions"]},
+      {"id": "correlation_sampling", "name": "Sampling distributions of correlation coefficients", "source": "syllabus", "requires": ["simple_partial_multiple_correlation"]},
+      {"id": "sum_of_squares_partition", "name": "Partitioning sums of squares", "source": "syllabus", "requires": ["mvn_quadratic_forms"]},
+      {"id": "wishart_distribution", "name": "Wishart distribution", "source": "syllabus", "requires": ["mvn_quadratic_forms"]},
+      {"id": "hotelling_t2", "name": "Hotelling's T-squared distribution", "source": "syllabus", "requires": ["wishart_distribution", "mean_vector_sampling"]}
+    ]},
+    {"id": "mv_inequalities", "name": "Multivariate probability inequalities via dependence and heterogeneity", "source": "syllabus", "children": [
+      {"id": "mv_probability_inequalities", "name": "Multivariate probability inequalities", "source": "syllabus", "requires": ["probability_inequalities", "random_vectors_covariance"]}
+    ]},
+    {"id": "mv_estimation", "name": "Estimation of parameter vectors", "source": "syllabus", "children": [
+      {"id": "mv_mle", "name": "Maximum likelihood for the mean vector and covariance", "requires": ["maximum_likelihood", "mvn_joint_marginal_conditional"]},
+      {"id": "confidence_regions", "name": "Elliptical and rectangular confidence regions", "source": "syllabus", "requires": ["hotelling_t2", "mv_probability_inequalities"]}
+    ]},
+    {"id": "mv_hypothesis_testing", "name": "Hypothesis testing for parameter vectors", "source": "syllabus", "children": [
+      {"id": "hotelling_test", "name": "Testing mean vectors with Hotelling's T-squared", "source": "syllabus", "requires": ["hotelling_t2", "test_normal_mean"]},
+      {"id": "manova", "name": "MANOVA", "requires": ["hotelling_test", "sum_of_squares_partition"]},
+      {"id": "covariance_tests", "name": "Testing covariance structure", "requires": ["wishart_distribution", "hypotheses_errors"]}
+    ]},
+    {"id": "mv_discriminant", "name": "Discriminant analysis and classification theory", "source": "syllabus", "children": [
+      {"id": "lda_qda_gaussian", "name": "Linear and quadratic discriminant analysis under Gaussian assumptions", "source": "syllabus", "requires": ["mvn_joint_marginal_conditional", "bayes_classifier"]},
+      {"id": "misclassification_cost", "name": "Misclassification probabilities and costs", "source": "syllabus", "requires": ["lda_qda_gaussian"]},
+      {"id": "mv_applications", "name": "Applications in medicine and pattern recognition", "source": "syllabus", "requires": ["misclassification_cost"]}
+    ]}
+  ]
+}

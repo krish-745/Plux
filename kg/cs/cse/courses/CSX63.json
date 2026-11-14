@@ -1,0 +1,35 @@
+{
+  "course_id": "CSX63",
+  "course_name": "Parallel Computing",
+  "course_type": "DE",
+  "semester": 8,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "parallel_models", "name": "Parallel programming models", "source": "syllabus", "children": [
+      {"id": "flynn_taxonomy", "name": "Flynn's taxonomy: SIMD and MIMD", "source": "syllabus", "requires": ["superscalar"]},
+      {"id": "pram_model", "name": "PRAM model and its variants: EREW, CREW, CRCW", "source": "syllabus", "requires": ["flynn_taxonomy"]},
+      {"id": "interconnection_networks", "name": "Network models: line, ring, mesh and hypercube", "source": "syllabus", "requires": ["graph_terminology"]},
+      {"id": "parallel_performance_metrics", "name": "Speedup, efficiency, cost, work and Amdahl's/Gustafson's laws", "source": "syllabus", "requires": ["performance_metrics", "big_o"]}
+    ]},
+    {"id": "pram_design_techniques", "name": "Algorithm design techniques for PRAM", "source": "syllabus", "children": [
+      {"id": "balanced_trees_parallel", "name": "Balancing with binary-tree reductions", "source": "syllabus", "requires": ["pram_model", "tree_terminology"]},
+      {"id": "parallel_divide_conquer", "name": "Parallel divide and conquer", "source": "syllabus", "requires": ["pram_model", "divide_and_conquer_pattern"]},
+      {"id": "parallel_prefix", "name": "Parallel prefix computation", "source": "syllabus", "requires": ["balanced_trees_parallel"]},
+      {"id": "pointer_jumping", "name": "Pointer jumping", "source": "syllabus", "requires": ["pram_model", "singly_linked_list"]},
+      {"id": "symmetry_breaking", "name": "Symmetry breaking and deterministic coin tossing", "source": "syllabus", "requires": ["pointer_jumping"]},
+      {"id": "parallel_pipelining_cascading", "name": "Pipelining and accelerated cascading", "source": "syllabus", "requires": ["parallel_prefix"]}
+    ]},
+    {"id": "pram_algorithms", "name": "Algorithms for PRAM", "source": "syllabus", "children": [
+      {"id": "list_ranking", "name": "List ranking", "source": "syllabus", "requires": ["pointer_jumping"]},
+      {"id": "parallel_sorting_searching", "name": "Parallel sorting and searching: bitonic and merge-based", "source": "syllabus", "requires": ["parallel_divide_conquer", "merge_sort"]},
+      {"id": "parallel_tree_algorithms", "name": "Tree algorithms: Euler tour technique", "source": "syllabus", "requires": ["list_ranking"]},
+      {"id": "parallel_graph_algorithms", "name": "Graph algorithms: connected components and MST", "source": "syllabus", "requires": ["pointer_jumping", "kruskal_mst"]}
+    ]},
+    {"id": "parallel_complexity", "name": "Parallel complexity", "source": "syllabus", "children": [
+      {"id": "pram_lower_bounds", "name": "Lower bounds for PRAM models", "source": "syllabus", "requires": ["pram_model"]},
+      {"id": "class_nc", "name": "The class NC", "source": "syllabus", "requires": ["class_p", "parallel_performance_metrics"]},
+      {"id": "p_completeness", "name": "P-completeness", "source": "syllabus", "requires": ["class_nc", "polynomial_reductions"]}
+    ]}
+  ]
+}

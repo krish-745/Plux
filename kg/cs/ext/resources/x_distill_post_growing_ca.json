@@ -1,0 +1,80 @@
+{
+ "course": {
+  "id": "x_distill_post_growing_ca",
+  "name": "Distill: growing ca",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--growing-ca"
+ },
+ "resources": [
+  {
+   "id": "r_4226f7954337",
+   "title": "article",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/distillpub/post--growing-ca/blob/a12c7efa541b5770043a8d5470bffeacfd7b0435/article.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4226f7954337",
+   "covers": [
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ca_training_by_regeneration",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc399a05a92b",
+   "title": "demo",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/distillpub/post--growing-ca/blob/a12c7efa541b5770043a8d5470bffeacfd7b0435/demo.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cc399a05a92b",
+   "covers": [
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ca_training_by_regeneration",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5525e879fcd7",
+   "title": "index",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/distillpub/post--growing-ca/blob/a12c7efa541b5770043a8d5470bffeacfd7b0435/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5525e879fcd7",
+   "covers": [
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ca_training_by_regeneration",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "course_id": "HSX01",
+  "course_name": "English for Professionals",
+  "course_type": "Core",
+  "semester": 1,
+  "ltpc": "2-0-1-2.5",
+  "credits": 2.5,
+  "topics": [
+    {"id": "professional_communication_intro", "name": "Introduction to professional communication", "source": "syllabus", "children": [
+      {"id": "lsrw_skills", "name": "Listening, speaking, reading and writing (LSRW)", "source": "syllabus"},
+      {"id": "phonetics_sounds", "name": "Phonetics: production and articulation of English sounds", "source": "syllabus"},
+      {"id": "rhythm_intonation", "name": "Rhythm, intonation and connected speech", "source": "syllabus", "requires": ["phonetics_sounds"]},
+      {"id": "grammar_essentials", "name": "Grammar", "source": "syllabus", "children": [
+        {"id": "sentence_construction_agreement", "name": "Grammatically correct sentences and subject-verb agreement", "source": "syllabus"},
+        {"id": "tenses", "name": "Tenses", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
+        {"id": "active_passive_voice", "name": "Active and passive voice", "source": "syllabus", "requires": ["tenses"]}
+      ]},
+      {"id": "advanced_vocabulary", "name": "Advanced vocabulary", "source": "syllabus"},
+      {"id": "persuasion_negotiation", "name": "Persuading and negotiating with brevity and clarity", "source": "syllabus", "requires": ["advanced_vocabulary"]}
+    ]},
+    {"id": "technical_communication", "name": "Characteristics of technical communication", "source": "syllabus", "children": [
+      {"id": "communication_types_forms", "name": "Types and forms of communication: formal and informal", "source": "syllabus"},
+      {"id": "nonverbal_communication", "name": "Verbal and non-verbal communication", "source": "syllabus", "requires": ["communication_types_forms"]},
+      {"id": "communication_barriers", "name": "Communication barriers and remedies", "source": "syllabus", "requires": ["communication_types_forms"]},
+      {"id": "intercultural_neutral_language", "name": "Intercultural communication and neutral language", "source": "syllabus", "requires": ["communication_barriers"]}
+    ]},
+    {"id": "listening_reading", "name": "Listening and reading", "source": "syllabus", "children": [
+      {"id": "active_listening", "name": "Types of listening and active-listening strategies", "source": "syllabus", "requires": ["lsrw_skills"]},
+      {"id": "reading_comprehension", "name": "Reading comprehension, interpretation and critical analysis", "source": "syllabus", "requires": ["lsrw_skills"]}
+    ]},
+    {"id": "comprehension_composition", "name": "Comprehension and composition", "source": "syllabus", "children": [
+      {"id": "summarisation_precis", "name": "Summarisation and précis writing", "source": "syllabus", "requires": ["reading_comprehension"]},
+      {"id": "business_letters", "name": "Business letters, notices, agendas and minutes", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
+      {"id": "cv_resume", "name": "Writing a CV or résumé", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
+      {"id": "e_communication", "name": "Email and electronic communication", "source": "syllabus", "requires": ["business_letters"]}
+    ]},
+    {"id": "academic_professional_writing", "name": "Academic and professional writing and speaking", "source": "syllabus", "children": [
+      {"id": "statement_of_purpose", "name": "Statement of purpose", "source": "syllabus", "requires": ["cv_resume"]},
+      {"id": "project_reports", "name": "Writing project reports", "source": "syllabus", "requires": ["summarisation_precis"]},
+      {"id": "research_proposals_abstracts", "name": "Writing research proposals and abstracts", "source": "syllabus", "requires": ["project_reports"]},
+      {"id": "presentations", "name": "Developing and delivering persuasive presentations", "source": "syllabus", "requires": ["persuasion_negotiation", "nonverbal_communication"]},
+      {"id": "group_discussions", "name": "Group discussions", "source": "syllabus", "requires": ["active_listening", "persuasion_negotiation"]},
+      {"id": "interviews_nervousness", "name": "Interviews, telephone etiquette and handling nervousness", "source": "syllabus", "requires": ["presentations"]}
+    ]}
+  ]
+}

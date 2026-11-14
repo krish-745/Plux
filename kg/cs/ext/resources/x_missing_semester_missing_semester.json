@@ -1,0 +1,205 @@
+{
+ "course": {
+  "id": "x_missing_semester_missing_semester",
+  "name": "The Missing Semester of Your CS Education",
+  "url": null,
+  "licence": null,
+  "item": "missing_semester:missing-semester"
+ },
+ "resources": [
+  {
+   "id": "r_d39111e935af",
+   "title": "command line",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/command-line.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d39111e935af",
+   "covers": [
+    {
+     "skill": "x_shell_job_control_ssh",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eade64968fdf",
+   "title": "course shell",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/course-shell.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eade64968fdf",
+   "covers": [
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f2fcbfa734a",
+   "title": "data wrangling",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/data-wrangling.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5f2fcbfa734a",
+   "covers": [
+    {
+     "skill": "text_processing_tools",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ce405bd6abe",
+   "title": "debugging profiling",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/debugging-profiling.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0ce405bd6abe",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06ef17e42ebd",
+   "title": "editors",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/editors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_06ef17e42ebd",
+   "covers": [
+    {
+     "skill": "x_vim_text_editing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37d0ccb1ecd4",
+   "title": "metaprogramming",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/metaprogramming.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_37d0ccb1ecd4",
+   "covers": [
+    {
+     "skill": "x_build_systems_ci",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52c8f3bf7b4d",
+   "title": "potpourri",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/potpourri.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_52c8f3bf7b4d",
+   "covers": [
+    {
+     "skill": "x_cli_system_utilities",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2d5c86cae42",
+   "title": "qa",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/qa.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a2d5c86cae42",
+   "covers": [
+    {
+     "skill": "x_shell_scripting_tool_choice",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4da44e76be2",
+   "title": "shell tools",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/shell-tools.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c4da44e76be2",
+   "covers": [
+    {
+     "skill": "first_shell_script",
+     "w": 0.5
+    },
+    {
+     "skill": "shell_control_structures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7e34b049857",
+   "title": "version control",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/version-control.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b7e34b049857",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

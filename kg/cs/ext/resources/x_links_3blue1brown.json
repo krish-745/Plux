@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_3blue1brown",
+  "name": "3blue1brown (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:3blue1brown"
+ },
+ "resources": [
+  {
+   "id": "r_02442ea8ea1a",
+   "title": "3Blue1Brown",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.3blue1brown.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_map_definition",
+     "w": 0.2
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

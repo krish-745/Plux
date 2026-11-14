@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_distill_post_gan_open_problems",
+  "name": "Distill: gan open problems",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--gan-open-problems"
+ },
+ "resources": [
+  {
+   "id": "r_bc89c891b46b",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--gan-open-problems/blob/1ae57e85d2de4311be4c4fe569a0b4f68879269d/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bc89c891b46b",
+   "covers": [
+    {
+     "skill": "gan_training_problems",
+     "w": 0.4
+    },
+    {
+     "skill": "gan_minimax_loss",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

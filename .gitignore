@@ -11,3 +11,15 @@
 # scraped open courseware corpus and its source archives (13.5 GB + 8.5 GB): never commit
 External Scrapped Data/
 External Scrapped Data (source archives)/
+# pipeline intermediates (OCR output, chunks): never commit
+work/
+__pycache__/
+
+# raw source files (exam papers, notes, rules) and local setup notes: never commit
+Internal Scrapped Data/
+docs/SETUP-windows.md
+
+# real course code -> alias table: internal, never committed (share it privately; pipeline/codes.py)
+pipeline/course_aliases.json
+# reading material: other people's papers, not ours to ship
+kg/*.pdf

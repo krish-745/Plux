@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_linuxcommand",
+  "name": "linuxcommand (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:linuxcommand"
+ },
+ "resources": [
+  {
+   "id": "r_ece07e672f81",
+   "title": "The Linux Command Line (Shotts)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://linuxcommand.org",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.5
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,906 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_7960_deep_learning_fall_2024",
+  "name": "Deep Learning",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-7960-deep-learning-fall-2024"
+ },
+ "resources": [
+  {
+   "id": "r_12468999e795",
+   "title": "Deep Learning: Lec 02. How to Train a Neural Net captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=vidCX_dMCu0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_167cc91231fb",
+   "title": "Deep Learning: Lec 24. Inference Methods for Deep Learning captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=mbgFTqKxR7A",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_approximate_inference_deep_learning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a7bec0b9a61",
+   "title": "Deep Learning: Lec 01. Introduction to Deep Learning captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=6FkRvTtUc-o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "big_data_motivation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22cba0df10f4",
+   "title": "Deep Learning: Lec 08. Architectures: Transformers captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=Q1HOKrNeh2M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.6
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_252f55ea7d9a",
+   "title": "Deep Learning: Lec 14. Generative Models: Basics captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=hJlrAHqGOS8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 0.5
+    },
+    {
+     "skill": "elbo",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b10804b3e8e",
+   "title": "Deep Learning: Lec 15. Generative Models: Representation Learning Meets Generative Modeling captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=8zzfcYIELdo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 0.4
+    },
+    {
+     "skill": "autoencoders",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3287f3395a24",
+   "title": "Deep Learning: Lec 11. Representation Learning: Reconstruction-Based captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=QxOzQRtd440",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38644ae9c7d8",
+   "title": "Deep Learning: Lec 21. Language Models captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=9GWd3SAWLbA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.5
+    },
+    {
+     "skill": "ngram_language_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41ddc6fa7ae8",
+   "title": "Deep Learning: PyTorch Tutorial captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=o5gPABcGZwc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "computational_graphs",
+     "w": 0.5
+    },
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4698634c5e5d",
+   "title": "Deep Learning: Lec 12. Representation Learning: Similarity-Based captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=yUh1fEGGdl4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_contrastive_representation_learning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a82630edaf9",
+   "title": "Deep Learning: Lec 06. Generalization Theory captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=EiO8BBa-xdc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f3323801da6",
+   "title": "Deep Learning: Lec 19. Transfer Learning: Data captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=RUdQMHV-7KM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51139dcb0a21",
+   "title": "Deep Learning: Lec 16. Generative Models: Conditional Models captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=zaMcHuJwe1w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_conditional_generative_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d9e74d01bd8",
+   "title": "Deep Learning: Lec 05. Architectures: Graphs captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=0niIwb37nF0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_gnn_message_passing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71f4dc5a08f8",
+   "title": "Deep Learning: Lec 04. Architectures: Grids captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=bxVkZ4M-hIE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8aff27f9414f",
+   "title": "Deep Learning: Lec 07. Scaling Rules for Optimization captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=VcGPE4s_oNw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "lr_schedules",
+     "w": 0.4
+    },
+    {
+     "skill": "second_order_taylor_view",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c5f4f7de059",
+   "title": "Deep Learning: Lec 20. Scaling Laws captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=7hbf4klU3ks",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_neural_scaling_laws",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b19e1e96cdc1",
+   "title": "Deep Learning: Lec 18. Transfer Learning: Models captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=tNfuZ9Imt3M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.4
+    },
+    {
+     "skill": "llm_finetuning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1cab5163c89",
+   "title": "Deep Learning: Lec 10. Architectures: Memory captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=IiHknRHA-Gk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b822064cff47",
+   "title": "Deep Learning: Lec 03. Approximation Theory captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=ySaoWrv3T_Q",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "universal_approximation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c346a011d84f",
+   "title": "Deep Learning: Lec 17. Generalization: Out-of-Distribution (OOD) captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=tjD9LIzIIek",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_out_of_distribution_generalisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e46f8dc9547f",
+   "title": "Lecture 1: Introduction to Deep Learning",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec1_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e46f8dc9547f",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.4
+    },
+    {
+     "skill": "big_data_motivation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a494aaf94105",
+   "title": "Lecture 2: How to Train a Neural Net",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec2_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a494aaf94105",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.3
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7db2ac9fdc3",
+   "title": "Lecture 3: Approximation Theory",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec3_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d7db2ac9fdc3",
+   "covers": [
+    {
+     "skill": "universal_approximation",
+     "w": 0.8
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bddd7b92da4",
+   "title": "Lecture 4: Architectures for Grids",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec4_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8bddd7b92da4",
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.5
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.3
+    },
+    {
+     "skill": "positional_encoding",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b5ab40fdbd4",
+   "title": "Lecture 5: Graph Neural Networks",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec5_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3b5ab40fdbd4",
+   "covers": [
+    {
+     "skill": "x_gnn_message_passing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d0ff8f34ed9",
+   "title": "Lecture 6: Neural Network Generalization",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec6_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4d0ff8f34ed9",
+   "covers": [
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9137f619108",
+   "title": "Lecture 7: Scaling Rules for Optimization",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec7_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d9137f619108",
+   "covers": [
+    {
+     "skill": "second_order_taylor_view",
+     "w": 0.5
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e72290651ce5",
+   "title": "Lecture 8: Transformers",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec8_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e72290651ce5",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "positional_encoding",
+     "w": 0.3
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17b3fa52fe51",
+   "title": "Lecture 10: Memory and Sequence Modeling",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec10_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17b3fa52fe51",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c0ea53f8ad6",
+   "title": "Lecture 11: Representation Learning I",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec11_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c0ea53f8ad6",
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.6
+    },
+    {
+     "skill": "feature_engineering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11bdb827080e",
+   "title": "Lecture 12: Similarity-Based Representation Learning",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec12_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_11bdb827080e",
+   "covers": [
+    {
+     "skill": "x_contrastive_representation_learning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdb640b02e8f",
+   "title": "Lecture 14: Deep Generative Models I",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec14_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cdb640b02e8f",
+   "covers": [
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 0.4
+    },
+    {
+     "skill": "gan_architecture",
+     "w": 0.3
+    },
+    {
+     "skill": "forward_reverse_diffusion",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b6adcad7943",
+   "title": "Lecture 15: Deep Generative Models II",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec15_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1b6adcad7943",
+   "covers": [
+    {
+     "skill": "elbo",
+     "w": 0.4
+    },
+    {
+     "skill": "vae_variants",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_388654100754",
+   "title": "Lecture 16: Deep Generative Models III",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec16_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_388654100754",
+   "covers": [
+    {
+     "skill": "structured_prediction",
+     "w": 0.5
+    },
+    {
+     "skill": "multimodal_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44d46a8cc80b",
+   "title": "Lecture 17: Out-of-Distribution Generalization",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec17_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_44d46a8cc80b",
+   "covers": [
+    {
+     "skill": "x_out_of_distribution_generalisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4295ed4e56a3",
+   "title": "Lecture 18: Transfer Learning I",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec18_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4295ed4e56a3",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.4
+    },
+    {
+     "skill": "prompt_engineering",
+     "w": 0.3
+    },
+    {
+     "skill": "llm_finetuning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f025e970d572",
+   "title": "Lecture 20: Scaling Laws",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec20_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f025e970d572",
+   "covers": [
+    {
+     "skill": "x_neural_scaling_laws",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf733935598e",
+   "title": "Lecture 21: Language Models",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec21_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cf733935598e",
+   "covers": [
+    {
+     "skill": "prompt_engineering",
+     "w": 0.5
+    },
+    {
+     "skill": "llm_finetuning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64cb81754528",
+   "title": "Lecture 24: Inference Methods for Deep Learning",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec24_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_64cb81754528",
+   "covers": [
+    {
+     "skill": "x_approximate_inference_deep_learning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98d3218c1b1e",
+   "title": "6.7960 Homework 2",
+   "role": "practice",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_hw2_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_98d3218c1b1e",
+   "covers": [
+    {
+     "skill": "second_order_taylor_view",
+     "w": 0.5
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

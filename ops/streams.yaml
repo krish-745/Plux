@@ -59,9 +59,7 @@ paths:
   - {glob: "prompts/*", stream: 6}
   # 4 graph and retrieval
   - {glob: "kg/*", stream: 4}
-  - {glob: "kb/src/kb/retrieval.py", stream: 4}
   - {glob: "kb/src/kb/load.py", stream: 4}
-  - {glob: "kb/migrations/003_retrieval.sql", stream: 4}
   - {glob: "kb/tests/test_age_pgvector.py", stream: 4}
   - {glob: "kb/tests/test_load.py", stream: 4}
   - {glob: "kb/tests/test_seed.py", stream: 4}
