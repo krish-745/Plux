@@ -48,3 +48,14 @@ class Recorder:
         if isinstance(reply, Exception):
             raise reply
         return reply
+
+
+def tool_reply(*calls, text: str = ""):
+    """A LiteLLM response asking for tools: calls are (name, arguments dict). No calls means a plain text reply."""
+    import json as _json
+    tcs = [SimpleNamespace(id=f"call_{i}", type="function",
+                           function=SimpleNamespace(name=name, arguments=_json.dumps(args)))
+           for i, (name, args) in enumerate(calls)]
+    return SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(content=text or None, tool_calls=tcs or None))],
+        usage=SimpleNamespace(prompt_tokens=100, completion_tokens=20), _hidden_params={"response_cost": 0.0001})

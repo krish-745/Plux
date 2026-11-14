@@ -17,7 +17,7 @@ from psycopg.types.json import Jsonb
 from .config import PACKAGE_ROOT
 
 MIGRATIONS = PACKAGE_ROOT / 'migrations'
-TABLES = ('student_turns', 'student_conversations', 'student_plans', 'student_attempts', 'student_evidence',
+TABLES = ('student_memories', 'student_turns', 'student_conversations', 'student_plans', 'student_attempts', 'student_evidence',
           'student_sessions', 'student_courses_done', 'student_profiles')
 
 
@@ -191,6 +191,41 @@ class Students:
     def set_state(self, cid: int, state: dict[str, Any]) -> None:
         with self._lock:
             self._db().execute('UPDATE student_conversations SET state = %s WHERE id = %s', (Jsonb(state), cid))
+
+    # -- memory (Claude-style: index of one-liners every turn, bodies on demand) -----------------------------------
+    def memories(self, sid: str) -> list[dict[str, Any]]:
+        return self._all('SELECT * FROM student_memories WHERE student_id = %s ORDER BY type, name', (sid,))
+
+    def memory(self, mid: int) -> dict[str, Any] | None:
+        return self._one('SELECT * FROM student_memories WHERE id = %s', (mid,))
+
+    def save_memory(self, sid: str, type_: str, name: str, description: str, body: str, source: str,
+                    turn_id: int | None = None) -> tuple[dict[str, Any], bool]:
+        """Insert, or update the memory with the same name (never a duplicate). Returns (row, created)."""
+        before = self._one('SELECT id FROM student_memories WHERE student_id = %s AND name = %s', (sid, name))
+        row = self._one(
+            'INSERT INTO student_memories (student_id, type, name, description, body, source, source_turn_id) '
+            'VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (student_id, name) DO UPDATE SET type = EXCLUDED.type, '
+            'description = EXCLUDED.description, body = EXCLUDED.body, source = EXCLUDED.source, '
+            'source_turn_id = EXCLUDED.source_turn_id, updated_at = now() RETURNING *',
+            (sid, type_, name, description, body, source, turn_id))
+        return row, before is None
+
+    def update_memory(self, mid: int, **fields: Any) -> dict[str, Any] | None:
+        sets = {k: v for k, v in fields.items() if k in ('type', 'description', 'body') and v is not None}
+        if not sets:
+            return self.memory(mid)
+        cols = ', '.join(f'{k} = %s' for k in sets)
+        return self._one(f"UPDATE student_memories SET {cols}, source = 'student', updated_at = now() "
+                         'WHERE id = %s RETURNING *', (*sets.values(), mid))
+
+    def delete_memory(self, mid: int) -> bool:
+        return self._one('DELETE FROM student_memories WHERE id = %s RETURNING id', (mid,)) is not None
+
+    def set_summary(self, cid: int, summary: str, upto: int) -> None:
+        with self._lock:
+            self._db().execute('UPDATE student_conversations SET summary = %s, summary_upto = %s WHERE id = %s',
+                               (summary, upto, cid))
 
     # -- reset -----------------------------------------------------------------------------------------------------
     def wipe(self) -> int:

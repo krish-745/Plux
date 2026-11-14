@@ -1,4 +1,4 @@
-"""The Professor's chat on a real student record: ask back, placement check, plan from saved evidence, prove-it.
+"""The code-led chat (PROFESSOR_CHAT_MODE=code, and the fallback when the model fails) on a real student record: ask back, placement check, plan from saved evidence, prove-it.
 
 The keyword rules run anywhere. The rest needs a database with the seed (PROFESSOR_TEST_DATABASE_URL; it WIPES the
 student_* tables there, so point it at a test database, not the lab's) and the engine (PROFESSOR_ENGINE_DIR).
@@ -79,10 +79,11 @@ def lab(settings, store):
     g = PgGraph(URL)
     assert g.load()['loaded']
 
-    def make(rec=None):
+    def make(rec=None, mode='code'):
         door = ModelDoor(replace(settings, llm_daily_cap=100), store, completion_fn=rec or Recorder(),
                          sleep_fn=lambda s: None)
-        app = create_app(settings=replace(settings, engine_dir=ENGINE_DIR), store=store, door=door, graph=g, students=st)
+        app = create_app(settings=replace(settings, engine_dir=ENGINE_DIR, chat_mode=mode), store=store, door=door,
+                         graph=g, students=st)
         return TestClient(app)
     return make, st
 

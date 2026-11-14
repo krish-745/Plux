@@ -40,6 +40,7 @@ class Settings:
     llm_reasoning_effort: str = ""  # low | medium | high | xhigh; empty = the model's default
     # Effort per call type, overriding the default: {"chat_understand": "low"} (LLM_EFFORT_BY_CALL).
     llm_effort_by_call: dict[str, str] = field(default_factory=dict)
+    chat_mode: str = "agent"  # agent: Claude-style tool loop; code: the cheaper code-led flow (PROFESSOR_CHAT_MODE)
     llm_api_key: str = ""
     llm_api_base: str = ""
     openrouter_data_collection: str = ""
@@ -95,6 +96,7 @@ def load_settings(env_file: Path | None = None) -> Settings:
         llm_daily_cap=_int("LLM_DAILY_CAP", 500),
         llm_reasoning_effort=_env("LLM_REASONING_EFFORT").lower(),
         llm_effort_by_call=_effort_map(_env("LLM_EFFORT_BY_CALL")),
+        chat_mode="code" if _env("PROFESSOR_CHAT_MODE").lower() == "code" else "agent",
         llm_api_key=_env("LLM_API_KEY"),
         llm_api_base=_env("LLM_API_BASE"),
         openrouter_data_collection=_env("OPENROUTER_DATA_COLLECTION"),

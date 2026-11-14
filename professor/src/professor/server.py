@@ -19,7 +19,9 @@ from .config import Settings, has_provider_key, load_settings
 from .graph import Graph
 from .pg_graph import PgGraph
 from .ask import NoteIndex, ask
-from .chat import turn as chat_turn
+from .agent import agent_turn
+from .chat import turn as code_turn
+from . import memory as mem
 from .guidance import Guide
 from .students import Students
 from .plan import Planner
@@ -78,6 +80,13 @@ class ChatRequest(BaseModel):
     model: str | None = None
     fake: bool | None = None
     use_cache: bool = True
+
+
+class MemoryRequest(BaseModel):
+    type: str | None = None
+    name: str | None = Field(default=None, max_length=80)
+    description: str | None = Field(default=None, max_length=200)
+    body: str | None = Field(default=None, max_length=1000)
 
 
 class ReferenceRequest(BaseModel):
@@ -280,6 +289,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, doo
         with tracing.observe("professor.turn", as_type="chain",
                              input={"conversation_id": req.conversation_id, "message_chars": len(req.message)}) as obs:
             try:
+                chat_turn = agent_turn if settings.chat_mode == "agent" else code_turn
                 out = chat_turn(students=st, door=door, planner=planner, notes_index=notes_index, guide=guide,
                                 conversation_id=req.conversation_id, message=req.message, model=req.model,
                                 fake=req.fake, use_cache=req.use_cache)
@@ -320,6 +330,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, doo
                               "semester": names.get(c, {}).get("semester")} for c in courses],
             "evidence": {"rows": len(evidence), "by_source": {}},
             "sessions": [], "plans": st.plans(sid), "topics": None, "readiness": None, "next_step": None,
+            "memories": st.memories(sid),
         }
         for e in evidence:
             key = f"{e['source']} {'pass' if e['passed'] else 'fail'}"
@@ -343,6 +354,39 @@ def create_app(settings: Settings | None = None, store: Store | None = None, doo
                 out["readiness"] = plan["journey"]["readiness_now"]
                 out["next_step"] = plan["steps"][0]
         return out
+
+    # -- a student's memory: they can see, add, edit and delete every fact ----------------------
+    @app.post("/api/lab/students/{sid}/memories")
+    def memory_add(sid: str, req: MemoryRequest) -> dict[str, Any]:
+        st = _need_students()
+        if st.profile(sid) is None:
+            raise HTTPException(404, "No student with that id.")
+        clean, why = mem.check(req.type or "", req.name or req.description or "", req.description or "", req.body or "")
+        if clean is None:
+            raise HTTPException(400, f"Not saved: {why}")
+        row, created = st.save_memory(sid, clean["type"], clean["name"], clean["description"], clean["body"], "student")
+        return {"memory": row, "created": created}
+
+    @app.put("/api/lab/students/{sid}/memories/{mid}")
+    def memory_edit(sid: str, mid: int, req: MemoryRequest) -> dict[str, Any]:
+        st = _need_students()
+        m = st.memory(mid)
+        if m is None or m["student_id"] != sid:
+            raise HTTPException(404, "No such memory.")
+        merged = {k: getattr(req, k) if getattr(req, k) is not None else m[k] for k in ("type", "description", "body")}
+        clean, why = mem.check(merged["type"], m["name"], merged["description"], merged["body"])
+        if clean is None:
+            raise HTTPException(400, f"Not saved: {why}")
+        return {"memory": st.update_memory(mid, type=clean["type"], description=clean["description"], body=clean["body"])}
+
+    @app.delete("/api/lab/students/{sid}/memories/{mid}")
+    def memory_delete(sid: str, mid: int) -> dict[str, Any]:
+        st = _need_students()
+        m = st.memory(mid)
+        if m is None or m["student_id"] != sid:
+            raise HTTPException(404, "No such memory.")
+        st.delete_memory(mid)
+        return {"deleted": mid}
 
     # -- references: one saved result per test -------------------------------------------------
     @app.get("/api/lab/references")

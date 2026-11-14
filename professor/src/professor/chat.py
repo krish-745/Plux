@@ -210,6 +210,7 @@ class Turn:
             cid, state, history = conv['id'], conv['state'] or {}, conv['turns']
             profile = self.students.profile(state['student_id'])
         self.students.add_turn(cid, 'student', message)
+        self.cid = cid
 
         if state.get('mode') in ('placement', 'test_out') and state.get('attempt_id'):
             reply, state = self.answer(profile, state, message)
@@ -400,7 +401,8 @@ class Turn:
                 {**state, 'mode': 'test_out', 'session_id': session['id'], 'attempt_id': q['attempt_id']})
 
     # -- the plan --------------------------------------------------------------------------------------------------
-    def plan(self, profile: dict, state: dict, lead: str = '') -> tuple[str, dict]:
+    def make_plan(self, profile: dict, lead: str = '') -> tuple[dict | None, dict | None, str | None]:
+        """The engine's plan from saved evidence, saved to plan history. Returns (plan, facts for wording, error)."""
         t0 = time.perf_counter()
         courses = self.students.courses_done(profile['id'])
         evidence = self.students.evidence(profile['id'])
@@ -408,41 +410,54 @@ class Turn:
                                  evidence_rows=evidence, steps=PLAN_STEPS, minutes=profile['minutes_per_session'])
         if not plan.get('ok'):
             self.step('engine', 'Engine plans', t0, {'error': plan.get('error')})
-            self.meta['kind'] = 'error'
-            return f"{lead}\n\nI couldn't make the plan: {plan.get('error')}".strip(), state
+            return None, None, plan.get('error')
         for st in plan['steps'][:3]:
             st['materials'] = self.planner.materials([k['id'] for k in st.get('skills', [])])
         saved = self.students.save_plan(profile['id'], profile['goal_id'], plan['journey']['readiness_now'],
                                         [{k: s.get(k) for k in ('n', 'kind', 'reason', 'topic', 'course', 'semester',
                                                                 'weight', 'preview')} for s in plan['steps']],
                                         plan['graph_loaded_at'])
+        plan['plan_id'] = saved['id']
         self.step('engine', 'Engine plans from saved evidence', t0, {
             'goal': plan['goal']['name'], 'journey': plan['journey'], 'courses_done': len(courses),
             'evidence_rows': len(evidence), 'evidence_used': plan['evidence_used'], 'plan_id': saved['id'],
             'steps': [f"{s['kind']}: {s.get('topic', {}).get('name')}" for s in plan['steps']], 'timing': plan['timing']})
-
-        t0 = time.perf_counter()
         facts = {'student_said': {'goal': plan['goal']['name'], 'programme': PROGRAMME_NAMES[profile['programme']],
                                   'semesters_finished': profile['semesters_done']},
                  'checks_so_far': lead or None,
                  'readiness_now_percent': round(plan['journey']['readiness_now'] * 100),
                  'steps': [{'n': s['n'], 'do': s['kind'], 'topic': s.get('topic', {}).get('name'),
                             'course': s.get('course'), 'semester': s.get('semester')} for s in plan['steps']]}
+        self.meta.update({'kind': 'plan', 'plan': plan, 'plan_id': saved['id']})
+        return plan, facts, None
+
+    def checked_wording(self, text: str, ok: bool, error: str | None, facts: dict) -> str:
+        """The model's wording if it checks out against the plan's facts, else the code-written plan."""
+        t0 = time.perf_counter()
+        problems = check_plan_text(text, facts) if ok else [f'model failed: {error}']
+        body = text if ok and not problems else plan_text_by_code(facts)
+        self.step('check_text', 'Check the wording against the plan', t0, {
+            'problems': problems, 'shown': 'model' if ok and not problems else 'code (fallback)'})
+        return body
+
+    @staticmethod
+    def next_hint(plan: dict) -> str:
+        first = plan['steps'][0]
+        return ('\n\nSay "test me" to check step 1 now.' if first['kind'] in ('test_out', 'practise', 'unblock', 'review')
+                else '\n\nWhen you have studied step 1, say "test me".' if first['kind'] == 'learn' else '')
+
+    def plan(self, profile: dict, state: dict, lead: str = '') -> tuple[str, dict]:
+        plan, facts, error = self.make_plan(profile, lead)
+        if plan is None:
+            self.meta['kind'] = 'error'
+            return f"{lead}\n\nI couldn't make the plan: {error}".strip(), state
+        t0 = time.perf_counter()
         call = self.door.complete_text(call_type='chat_plan', system=EXPLAIN_SYSTEM,
                                        user=json.dumps(facts, ensure_ascii=False), model=self.model, fake=self.fake,
                                        use_cache=self.use_cache)
         self.step('explain', 'Model tells the plan', t0, {**_call(call), 'sent': facts})
-        t0 = time.perf_counter()
-        problems = check_plan_text(call.text, facts) if call.ok else [f'model failed: {call.error}']
-        body = call.text if call.ok and not problems else plan_text_by_code(facts)
-        self.step('check_text', 'Check the wording against the plan', t0, {
-            'problems': problems, 'shown': 'model' if body == call.text else 'code (fallback)'})
-        first = plan['steps'][0]
-        tail = ('\n\nSay "test me" to check step 1 now.' if first['kind'] in ('test_out', 'practise', 'unblock', 'review')
-                else '\n\nWhen you have studied step 1, say "test me".' if first['kind'] == 'learn' else '')
-        self.meta.update({'kind': 'plan', 'plan': plan, 'plan_id': saved['id']})
-        return (f'{lead}\n\n{body}' if lead else body) + tail, state
-
+        body = self.checked_wording(call.text, call.ok, call.error, facts)
+        return (f'{lead}\n\n{body}' if lead else body) + self.next_hint(plan), state
 
 def turn(*, students, door, planner, notes_index, guide, conversation_id: int | None, message: str,
          model: str | None = None, fake: bool | None = None, use_cache: bool = True) -> dict[str, Any]:
