@@ -30,6 +30,21 @@ describe('Plan at a distance (PLAN-04)', () => {
     expect(screen.getByText(/Operating Systems mid-sem, 9 days/)).toBeTruthy()
     expect(screen.getAllByText('Scheduling').length).toBeGreaterThanOrEqual(7)
   })
+  it('the week is seven days of card objects, not text rows (override)', () => {
+    render(<WeekView />)
+    expect(document.querySelectorAll('.mv-strip > li')).toHaveLength(7)
+    expect(document.querySelectorAll('.mv-strip a.sc-slot .sc').length).toBeGreaterThan(0)
+    expect(document.querySelector('.mv-sess')).toBeNull()
+  })
+  it('a day with two sessions is one pile that opens in place (review W2)', async () => {
+    const { fireEvent } = await import('@testing-library/react')
+    render(<WeekView />)
+    const pile = document.querySelector<HTMLButtonElement>('.mv-day-pile')!
+    expect(pile.querySelector('.mv-pile-n')!.textContent).toBe('+1')
+    const day = pile.closest('.mv-day')!
+    fireEvent.click(pile)
+    expect(day.querySelectorAll('a.sc-slot')).toHaveLength(2)
+  })
   it('no sprint for the founder journey', () => {
     log.today = 10
     journey.personaId = 'pm'
@@ -60,6 +75,9 @@ describe('voice (YOU-05)', () => {
     expect(screen.getByRole('radio', { name: /Crisp/ }).getAttribute('aria-checked')).toBe('true')
     expect(screen.getByRole('radio', { name: /Warm/ }).getAttribute('aria-checked')).toBe('false')
     expect(screen.getByText(/Wrong turn at 3/)).toBeTruthy()
+    // Y5: a sample for both cases.
+    expect(screen.getByText('When you get it right')).toBeTruthy()
+    expect(screen.getByText(/Right\. Next one\./)).toBeTruthy()
     prefs.voice = 'Warm'
   })
 })

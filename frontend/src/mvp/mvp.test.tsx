@@ -88,19 +88,22 @@ describe('/mvp screens', () => {
     expect(screen.queryByText('I moved Databases up to Sem 5')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Something else' })).toBeNull()
   })
-  it('Plan reads near to far, with History apart, and a forecast', async () => {
+  it('Plan opens on Journey, reads near to far, then History, and a forecast', async () => {
     mvp(<MapScreen />)
-    expect(screen.getByText(/Likely \d+–\d+% by then/)).toBeTruthy()
-    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Today', 'This week', 'Journey', 'Degree']))
-    fireEvent.click(screen.getByRole('button', { name: 'Which courses feed these?' }))
+    expect(screen.getByText(/^Likely \d+–\d+% by .+ at 6 hours a week\.$/)).toBeTruthy()
+    // The override: no Today tab in Plan (Home owns today), and Plan opens on Journey.
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Week', 'Journey', 'Degree', 'History'])
+    expect(screen.getByRole('tab', { name: 'Journey' }).getAttribute('aria-selected')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: 'Which courses teach these?' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Open the Data Structures skills' }))
-    expect(await screen.findByRole('navigation', { name: 'Where you are' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /History/ }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Degree' }))
+    expect(await screen.findByRole('button', { name: 'Open the Data Structures skills' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: 'History' }))
     expect(await screen.findByText('Your first plan', {}, { timeout: 3000 })).toBeTruthy()
   })
   it('History decides a waiting change in its row (review P7)', async () => {
     mvp(<MapScreen />)
-    fireEvent.click(screen.getByRole('button', { name: /History/ }))
+    fireEvent.click(screen.getByRole('tab', { name: 'History' }))
     const row = await screen.findByRole('group', { name: /^Decide: / }, { timeout: 3000 })
     const id = log.changes.find((c) => c.state === 'proposed' && row.getAttribute('aria-label') === `Decide: ${c.title}`)!.id
     fireEvent.click(screen.getAllByRole('button', { name: /Approve/ })[0]!)
@@ -117,6 +120,15 @@ describe('/mvp screens', () => {
     expect(screen.getAllByRole('button', { name: 'This is wrong' }).length).toBeGreaterThan(0)
     fireEvent.click(screen.getAllByRole('button', { name: 'I know this' })[0]!)
     expect(screen.getByRole('dialog')).toBeTruthy()
+  })
+  it('a belief can be removed and brought back with Undo (review Y2)', () => {
+    mvp(<YouScreen />)
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Best time' }))
+    // The row is leaving (its exit transition keeps it in the DOM a moment); its place now offers Undo.
+    expect(screen.getByRole('status').textContent).toMatch(/Removed Best time/)
+    fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
+    expect(screen.getAllByRole('button', { name: 'Edit Best time' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByText('After class, around 20 minutes').length).toBeGreaterThan(0)
   })
   it('the Board still renders', () => {
     mvp(<LearnBoard />)

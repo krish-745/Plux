@@ -1,0 +1,46 @@
+/* You on /mvp (review Y1-Y5). Loaded after plan.css; everything is scoped to the MVP edition. */
+
+/* Y1: what Funda believes about you, as one list of compact rows: icon, what it is over the belief and where it came
+   from (one line when it fits), then Edit and Remove. One surface with hairlines, not a slab per row. */
+[data-edition='mvp'] .you.mv .knows.mv-beliefs { display: block; padding: 4px 16px; border-radius: 24px; background: var(--row); border: 0.5px solid var(--row-line); }
+[data-edition='mvp'] .you.mv .mv-beliefs > li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; min-height: 56px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+[data-edition='mvp'] .you.mv .mv-beliefs > li:first-child { border-top: 0; }
+[data-edition='mvp'] .you.mv .mv-beliefs .know-i { grid-row: 1 / 3; grid-column: 1; width: 32px; height: 32px; }
+[data-edition='mvp'] .you.mv .mv-beliefs > li > small { grid-column: 2; grid-row: 1; align-self: end; font-size: 13px; line-height: 16px; color: var(--soft); }
+[data-edition='mvp'] .mv-b-v { grid-column: 2; grid-row: 2; min-width: 0; font-size: 16px; line-height: 24px; text-wrap: pretty; }
+[data-edition='mvp'] .mv-b-v b { font-weight: 400; }
+[data-edition='mvp'] .knows .mv-b-v small.mv-src-line { display: inline; margin: 0 0 0 8px; font-size: 13px; color: var(--soft); white-space: nowrap; }
+[data-edition='mvp'] .you.mv .mv-beliefs .know-acts { grid-column: 3; grid-row: 1 / 3; opacity: 1; transform: none; gap: 8px; }
+[data-edition='mvp'] .you.mv .mv-beliefs .know-acts .pill { height: 36px; }
+[data-edition='mvp'] .you.mv .mv-beliefs .know-acts .pill:active { transform: scale(0.96); }
+[data-edition='mvp'] .you.mv .mv-beliefs .know-edit { grid-column: 2 / -1; grid-row: 2; }
+/* Y2: after Remove, the row's place says what went and offers Undo. */
+[data-edition='mvp'] .you.mv .mv-beliefs > li.mv-b-undo { grid-template-columns: minmax(0, 1fr) auto; font-size: 14px; color: var(--soft); }
+[data-edition='mvp'] .mv-b-undo b { font-weight: 600; color: var(--text); }
+[data-edition='mvp'] .mv-b-undo .pill { height: 36px; }
+@media (max-width: 600px) {
+  [data-edition='mvp'] .you.mv .mv-beliefs > li { grid-template-columns: 32px minmax(0, 1fr); row-gap: 4px; align-items: start; padding: 12px 0; }
+  [data-edition='mvp'] .you.mv .mv-beliefs > li > small, [data-edition='mvp'] .mv-b-v, [data-edition='mvp'] .you.mv .mv-beliefs .know-acts, [data-edition='mvp'] .you.mv .mv-beliefs .know-edit { grid-column: 2; }
+  [data-edition='mvp'] .you.mv .mv-beliefs .know-acts { margin-top: 4px; }
+  [data-edition='mvp'] .knows .mv-b-v small.mv-src-line { display: block; margin: 0; }
+  [data-edition='mvp'] .you.mv .mv-beliefs > li.mv-b-undo { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+
+/* Y4: the proof tiles in one row, each with its two answers as real buttons. */
+[data-edition='mvp'] .you.mv .proof.mv-proof { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+[data-edition='mvp'] .mv-proof .proof-item { align-content: start; padding: 12px 8px; }
+[data-edition='mvp'] .mv-proof .proof-item b { font-size: 15px; line-height: 20px; }
+[data-edition='mvp'] .mv-proof .proof-item small { font-size: 13px; color: var(--soft); }
+[data-edition='mvp'] .mv-proof .mv-contest { margin-top: 4px; }
+[data-edition='mvp'] .mv-proof .mv-contest-acts { flex-direction: column; gap: 8px; }
+[data-edition='mvp'] .mv-proof .mv-contest-acts .pill { justify-content: center; width: 100%; min-height: 36px; height: auto; padding: 6px 4px; font-size: 13px; line-height: 16px; white-space: nowrap; text-align: center; }
+[data-edition='mvp'] .mv-proof .mv-contest-acts .pill:active { transform: scale(0.96); }
+@media (max-width: 600px) {
+  [data-edition='mvp'] .you.mv .proof.mv-proof { grid-auto-columns: 136px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+  [data-edition='mvp'] .mv-proof .proof-item { scroll-snap-align: start; }
+}
+
+/* Y5: how the voice sounds when you miss and when you get it right. */
+[data-edition='mvp'] .mv-voice-sample { display: grid; gap: 12px; margin-top: 4px; }
+[data-edition='mvp'] .mv-voice-sample dt { font-size: 13px; font-weight: 700; color: var(--soft); }
+[data-edition='mvp'] .mv-voice-sample dd { margin: 2px 0 0; font-size: 16px; line-height: 24px; color: var(--text); text-wrap: pretty; }
