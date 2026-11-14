@@ -123,6 +123,7 @@ An outside review (Fable, as critic) checked this draft against the sources. Wha
 1. *By 17 Nov (T010 freeze):* sim-2-lite on the 8 graph-backed cards only; bar vectors run against 5.1 `engine/cards.py` and 1.2 `mvp/evidence.ts`; the Riya fixture. If sim-2-lite misses the date, every A1/A3 winner on sim-1 is reported as provisional.
 2. *By 23 Nov:* the event envelope and its JSON Schemas; twins (pairs of students identical but for one trait).
 3. *By 29 Nov:* two-semester calendar, ordinance rules, the Fork.
+   *Decided 2026-11-14 (tech-pm): v1's 63 students stay frozen until T010 ends; v2 fixes them.* The prototype run found: transcripts missing for 33 of 63 past semester one, 228 of 837 courses ungraded, no CPI per semester, 14 of 21 plannable students on non-CS branches against a CSE-only catalogue, and 19 of 63 with no supported goal and no supported fallback (42 of 63 got empty plans in the run). v2 builds every transcript and CPI the way `evals/students/records.py` does (R001-R028), keeps most students on CSE and AI&DS, and gives unsupported goals a supported fallback or a topic map.
 4. *By 4 Dec:* Professor (dock) gold, safety gold, and the PS seed export split from the eval bundle.
 
 **Design changes.**

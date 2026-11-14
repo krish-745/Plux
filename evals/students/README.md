@@ -121,6 +121,7 @@ The check recomputes SPI, CPI, standing and every registration count from the ro
 
 ## Open
 
+- **Transcripts, CPI per semester, branches and goals in S001-S060** (decided 2026-11-14, tech-pm): left as they are while T010 freezes them (17 Nov). Cohort v2 fixes them (`evals/cohort/DESIGN.md`, build order 3). Until then, use R001-R028 to test the ordinance rules.
 - **Count.** This follows the PRD (`scope.md:27`: "60, plus the 3"). I001 put the 3 inside the 60. The product lead decides; changing it is one line in `generate.py`.
 - **Anchors.** tech-pm checks S001–S009 against the persona file outside the repo and corrects them in `anchor_specs()`, never with interview text in the repo.
 - **I001 edge cases** are tagged `source: I001` and can be dropped if the product lead says no.
