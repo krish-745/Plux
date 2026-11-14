@@ -1,15 +1,55 @@
-# What is built today (stream 5 notes, 2026-11-12)
+# What is built today, and how it fits the architecture (stream 5 notes, 2026-11-14)
 
-A map of the code on `wbs/5.1-research` as it runs now. It records what exists, not what the team has agreed. Nothing here is a decision. Where a design choice is only tech-2's proposal, it says so. The agreed design lives in `ops/decisions/` (D009, D010); the prototype's own design notes are in `experiments/prototype_1/README.md`.
+A map of the code on `wbs/5.1-research` as it runs now, set against the architecture the team is working to. It records what exists, not what the team has agreed. Where a design choice is only tech-2's proposal, it says so. The agreed design lives in `ops/decisions/` (D009, D010, D011, D013, D015). The v1 architecture drafts are on `wbs/2.3-architecture-v1` (`docs/architecture/`), still proposals. The prototype's own design notes are in `experiments/prototype_1/README.md`.
 
-Checked by running the suites on 2026-11-12:
+Checked by running the suites on 2026-11-14:
 
 | Suite | Command (repo root) | Result |
 | --- | --- | --- |
 | `app/` | `.venv/bin/python -m pytest -q tests` | 83 passed, 1 skipped |
-| `engine/` | `.venv/bin/python -m pytest -q engine/tests` | 15 passed |
-| `experiments/prototype_1/` | `.venv/bin/python -m pytest -q experiments/prototype_1/tests` | 163 passed |
+| `engine/` | `.venv/bin/python -m pytest -q engine/tests` | 23 passed (8 need the pulled graph and students) |
+| `experiments/prototype_1/` | `.venv/bin/python -m pytest -q experiments/prototype_1/tests` | 199 passed |
 | `experiments/kg/` | `.venv/bin/python -m pytest -q experiments/kg/tests` | 23 passed |
+
+## 0. The complete pipeline, target and today
+
+The target is D009's five layers inside one FastAPI app (`app/`), over one Postgres 16. The LLM proposes, code checks, the student decides. Streams meet only at three records (Evidence, Change, Fact) and an append-only `events` table.
+
+```mermaid
+flowchart TB
+  subgraph OFF["Offline build (streams 3, 4): never at runtime"]
+    SRC[sources, registry, OCR] --> KGJ[reviewed kg JSON in git]
+    KGJ --> LOAD[kb/build: load into Postgres]
+  end
+  LOAD --> PG[("One Postgres 16 (stream 7)<br/>graph: plain tables + recursive SQL (D013)<br/>pgvector + FTS, student store,<br/>Evidence, Change, Fact, events")]
+  UI[Next.js: Desk, Plan, Board, You, Fork, Admin (D011)] --> API[FastAPI app/]
+  API --> TURN[Professor turn (stream 6)<br/>guard, route, context, handler, validate, reply]
+  API --> ENG[Engine (stream 5, no LLM)<br/>check, plan, next_step, diagnose,<br/>update_mastery, adapt, forecast]
+  TURN --> GW[LiteLLM gateway app/llm<br/>the only way out, to the provider]
+  TURN --> ENG
+  ENG --> PG
+  TURN --> PG
+  PG --> WRK[Workers (5, 6, 7)<br/>evidence to mastery to adapt,<br/>session_end to memory, kb_changed to re-check]
+  WRK --> ENG
+  EV[Eval (stream 2): simulator, gold sets, events.yaml] -.gates every merge.-> API
+  TR[Langfuse (D015): off unless keys set] -.traces.-> API
+```
+
+**Where each box stands on this branch** (stream 5's part is the Engine and the Workers' adaptation logic):
+
+| Box | Target | On this branch today |
+| --- | --- | --- |
+| Offline build | `kb/` build package, reviewed `kg/` JSON | Not here. Stream 4 owns it; `experiments/kg/` only pulls its graph |
+| Store | Postgres 16, plain tables, recursive SQL (D013 replaced D005's AGE) | `app/` runs SQLite by default; the prototype keeps JSON blobs in SQLite. Neither is Postgres yet |
+| API and frontend | FastAPI routes; Next.js (D011) | `GET /health` only; no frontend here |
+| Professor turn | stream 6's seven steps | Not here. `app/llm/` parses goals and writes explanations only |
+| LiteLLM gateway | one gateway at `app/llm/` (T008) | `app/llm/client.py`; `kb/` has a second wrapper still to merge |
+| Engine | pure functions from D010 | `engine/` (contracts, stub-level) plus `app/planner` and `app/validator` (plan, check) |
+| Workers | poll `events`, run adaptation | `experiments/prototype_1/` runs the adaptation loop in-process, no event bus |
+| Eval | stream 2's harness | Imports `engine/` only (section 6) |
+| Tracing | Langfuse, off by default (D015; T016, T017) | Not on this branch; the tracing branches are pending |
+
+**How one student's loop would run end to end, using today's parts.** Free text to plan: `app/pipeline.py:personalise`. Plan to the next step: `engine.next_step`. Evidence in, belief and plan out: `prototype_1` (`Buddy.process_event`). A plan is accepted only after an independent check: `app.validator` for the baseline, `prototype_1/verify.py` for the adaptation loop. These parts are not wired into one call chain, and the D010 `update_mastery` and `adapt` signatures are not built.
 
 ## 1. The four pieces
 
@@ -45,7 +85,7 @@ flowchart LR
 | `experiments/prototype_1/` | The adaptation loop: evidence in, belief update, triggers T1 to T7, plan change out | Works end to end on a mock seed |
 | `experiments/kg/` | Pulls stream 4's graph and builds seeded variants for tests | Works; three variants |
 
-Links that exist: `engine/check.py` delegates to `app.validator.check.validate`, so `engine` depends on `app`. `prototype_1` can load the micro layer of a real graph through `graph.micro_layer_from_kg()`. Nothing else is shared.
+Links that exist (the table above shows the target; these are the real imports): `engine/check.py` delegates to `app.validator.check.validate`, so `engine` depends on `app`. `prototype_1` can load the micro layer of a real graph through `graph.micro_layer_from_kg()`. Nothing else is shared.
 
 ## 2. `app/` : the baseline pipeline
 
@@ -98,7 +138,7 @@ Gaps in `app/` (from the code):
 
 ## 3. `engine/` : the D010 contracts
 
-Pure functions, no LLM, no store. Built on sample data (`engine/data/cards.sample.json`: 23 cards, 15 of them one-leaf and 8 graph-backed; `graph.sample.json`). Marked as stubs until stream 4 owns the real card map.
+Pure functions, no LLM, no store. The contracts run on sample data (`engine/data/cards.sample.json`: 23 cards, 15 of them one-leaf and 8 graph-backed; `graph.sample.json`) and, since 2026-11-13, on stream 4's real CSE graph with two of stream 2's students (`engine/tests/test_real_graph.py`, skipped unless the graph and students are pulled). Card ids still differ from the harness's, so the card map stays a stub until stream 4 owns it.
 
 | Function | File | Rule |
 | --- | --- | --- |
@@ -156,6 +196,9 @@ flowchart TD
 | `graph.py` | 4-layer graph, mock seed, `micro_layer_from_kg()` |
 | `event_store.py` | SQLite log, cache, replay, admin edit, reset, plan versions |
 | `verify.py` | Independent plan check |
+| `ordinance.py` | The ordinance's credit and contact-hour caps as numbers with clause cites; converts to the graph's credit scale (half the ordinance's) |
+| `kt_variants.py`, `kt_bench.py` | Six alternative belief updates (V1 to V6) and a benchmark, for A1 and A2. `app/student_state.py` stays the baseline |
+| `realdata.py`, `real_run.py`, `course_alias.py` | Real graph and students in, closed loop out (section 6b) |
 | `narrate.py` | Explanation; the coverage and T4 sentences are written in code and not sent to the model |
 
 ### 4.3 The seven triggers
@@ -199,7 +242,7 @@ erDiagram
 - The catalogue (topics, prerequisites, courses, goals) is read-only to students.
 - The **evidence log is the source of truth**; `student_skill_state` is a cache that `replay()` rebuilds with a frozen `Calibration`.
 - Onboarding claims seed the priors once and never enter the log.
-- Gaps: JSON blobs in SQLite rather than columns; no migrations (D005 says Postgres with raw SQL); forgetting is applied only when an event arrives.
+- Gaps: JSON blobs in SQLite rather than columns; no migrations (the target is Postgres, D013, with one Alembic chain owned by stream 7); forgetting is applied only when an event arrives.
 
 ### 4.5 Proposals that are not decisions
 
@@ -209,7 +252,7 @@ erDiagram
 
 ### 4.6 Not built
 
-Milestone planning; strengths mapped to electives; conformal widths from a seed cohort; SIMILAR_SUBSTITUTE edges (loaded, unused); a real item bank (the mock has one quiz item per topic, so a three-item check repeats it); Postgres; an HTTP API; the D010 signatures; a live LLM run.
+Milestone planning; strengths mapped to electives; conformal widths from a seed cohort; SIMILAR_SUBSTITUTE edges (loaded, unused); a real item bank (the mock has one quiz item per topic, so a three-item check repeats it); Postgres; an HTTP API; the D010 signatures (`update_mastery`, `adapt`); a live LLM run.
 
 ## 5. `experiments/kg/` : graph variants
 
@@ -236,3 +279,6 @@ Stream 2's harness (`python -m evals` on `wbs/2.2-harness`) imports `engine/` fr
 | `next_step` order: D009 vs HOME-09 | open question, both PS leads |
 | The two LLM arms of R1 need a key, a model and a call budget | the user |
 | `engine` imports `app.validator` (and SQLAlchemy) for `check` | design question for tech-2 |
+| D009 and D010 are still `proposed`; D013 (Postgres, no AGE) and D015 (tracing) are agreed. Stream 5 code must not depend on AGE or Cypher | tech lead, product lead |
+| `engine` and `prototype_1` carry two belief models (`app/student_state.py` max-ratchet, `kt_engine`); A1 picks one | T010 A1 |
+| Half credits in the plan schema (T014) | tech-3 |
