@@ -35,6 +35,7 @@ def verify_plan(
         if not profile.current_semester <= s <= profile.last_semester:
             v.append(f"semester {s} is outside the student's remaining semesters")
         credits = 0
+        own = _own_courses(profile, kg)
         for c in cs:
             if c not in kg.courses:
                 v.append(f"unknown course {c}")
@@ -43,7 +44,7 @@ def verify_plan(
                 v.append(f"{c} planned twice")
             placed[c] = s
             course = kg.courses[c]
-            credits += course.credits
+            credits += 0 if c in own else course.credits  # the programme's own courses do not use the extra headroom
             if not _runs_in(course, s, profile.current_semester):
                 v.append(f"{c} is not offered in semester {s} (programme semester {course.semester})")
             if profile.cgpa < course.min_cgpa:
@@ -73,7 +74,11 @@ def verify_plan(
                 continue
             if p not in placed or placed[p] >= s:
                 v.append(f"{c} in semester {s} needs {p} first")
-    electives = sum(1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective")
+    v += _programme_violations(plan, profile, kg, placed)
+    own = _own_courses(profile, kg)
+    electives = sum(
+        1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective" and c not in own
+    )
     if electives > profile.remaining_open_electives:
         v.append(f"{electives} open electives, only {profile.remaining_open_electives} slots")
     by_slot: dict[str, list[str]] = {}
@@ -128,6 +133,47 @@ def verify_plan(
         if b and b.get("goal") not in kg.goals:
             v.append(f"option B for {topic} names unknown goal {b.get('goal')}")
     return sorted(set(v))
+
+
+def _own_courses(profile: StudentProfile, kg: KnowledgeGraph) -> set[str]:
+    """The programme's compulsory courses and slot options from the current semester on (empty for another programme)."""
+    if not kg.follows_programme(profile.programme):
+        return set()
+    cur, last = profile.current_semester, profile.last_semester
+    return {
+        c.code
+        for c in kg.courses.values()
+        if c.semester is not None and cur <= c.semester <= last and (c.course_type == "Core" or c.elective_slot)
+    }
+
+
+def _programme_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, placed: dict[str, int]) -> list[str]:
+    """Re-derived here, not taken from the solver: every compulsory course still ahead is planned in its semester, and
+    every elective slot still ahead (and not used by a completed course) holds exactly one course. A gap is allowed
+    only when the plan names it with a reason, and a rejected-options reason is checked."""
+    if not kg.follows_programme(profile.programme):
+        return []
+    cur, last, done = profile.current_semester, profile.last_semester, profile.completed_courses
+    declared = plan.get("programme", {}).get("not_placed", {})
+    v = []
+    for c in sorted(kg.courses.values(), key=lambda c: c.code):
+        if c.course_type == "Core" and c.semester is not None and cur <= c.semester <= last and c.code not in done:
+            if c.code not in placed and c.code not in declared:
+                v.append(f"compulsory {c.code} (semester {c.semester}) is not planned")
+    slots: dict[str, list[str]] = {}
+    for c in kg.courses.values():
+        if c.elective_slot:
+            slots.setdefault(c.elective_slot, []).append(c.code)
+    for slot, opts in sorted(slots.items()):
+        sem = kg.courses[opts[0]].semester
+        if sem is None or not cur <= sem <= last or any(o in done for o in opts):
+            continue
+        n = sum(1 for o in opts if o in placed)
+        if n == 0 and slot not in declared:
+            v.append(f"elective slot {slot} (semester {sem}) has no course")
+        if n == 0 and declared.get(slot) == "ALL_OPTIONS_REJECTED" and not all(o in profile.locked_out_nodes for o in opts):
+            v.append(f"elective slot {slot} is said to have every option rejected, but it does not")
+    return v
 
 
 def _t3_violations(plan: dict, kg: KnowledgeGraph, states: dict[str, SkillKTState], rules: dict) -> list[str]:

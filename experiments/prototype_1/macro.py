@@ -39,6 +39,50 @@ class MacroResult:
     self_paced: list[str]  # goal topics no planned course covers: the weekly OER pool takes them
     mus: list[str] = field(default_factory=list)
     dropped_requests: list[str] = field(default_factory=list)
+    programme: dict = field(default_factory=dict)  # what the programme requires and how it was met (see requirements)
+
+
+@dataclass
+class Requirements:
+    """What a student's own programme requires from the semesters still ahead. Empty for a student of another
+    programme (the catalogue holds one programme's semesters and slots) and for the mock seed."""
+
+    cores: list[str] = field(default_factory=list)  # compulsory, not completed, programme semester still ahead
+    slots: dict[str, list[str]] = field(default_factory=dict)  # slot still ahead and not yet used -> its options
+    backlog_cores: list[str] = field(default_factory=list)  # compulsory, semester already passed, not completed
+    missed_slots: list[str] = field(default_factory=list)  # slot whose semester passed with no course taken
+
+    @property
+    def courses(self) -> set[str]:
+        return set(self.cores) | {c for opts in self.slots.values() for c in opts}
+
+
+def requirements(profile: StudentProfile, kg: KnowledgeGraph) -> Requirements:
+    """Compulsory courses and elective slots are forced only from the current semester on. Earlier ones a student
+    missed are reported (backlog_cores, missed_slots), not forced: they may be retaken, but the planner does not
+    assume when."""
+    if not kg.follows_programme(profile.programme):
+        return Requirements()
+    cur, last, done = profile.current_semester, profile.last_semester, profile.completed_courses
+    r = Requirements()
+    for c in sorted(kg.courses.values(), key=lambda c: c.code):
+        if c.course_type != "Core" or c.semester is None or c.code in done:
+            continue
+        if cur <= c.semester <= last:
+            r.cores.append(c.code)
+        elif c.semester < cur:
+            r.backlog_cores.append(c.code)
+    for slot, opts in sorted(kg.slots().items()):
+        if any(o in done for o in opts):
+            continue
+        sem = kg.courses[opts[0]].semester
+        if sem is None:
+            continue
+        if cur <= sem <= last:
+            r.slots[slot] = opts
+        elif sem < cur:
+            r.missed_slots.append(slot)
+    return r
 
 
 def semesters(profile: StudentProfile) -> list[int]:
@@ -75,6 +119,7 @@ def candidates(
     considered: set[str] = set()
     todo = [r.course for r in requests] + list(goal.courses)
     todo += [code for code, c in kg.courses.items() if unmet & set(c.teaches)]
+    todo += sorted(requirements(profile, kg).courses)  # the programme's own, whatever the goal
     while todo:
         c = todo.pop()
         if c in considered or c not in kg.courses:
@@ -108,6 +153,38 @@ def candidates(
     return cands, excluded
 
 
+def _earliest(course, current: int) -> int | None:
+    """The first semester from now a course can run in (its own, or for a backlog the next of the same parity)."""
+    if course.semester is None:
+        return current
+    if course.semester >= current:
+        return course.semester
+    return current + ((course.semester - current) % 2)
+
+
+def blocked(code: str, profile: StudentProfile, kg: KnowledgeGraph, seen=None) -> str | None:
+    """Why a course cannot be planned in time, or None: a prerequisite that is neither completed nor able to run in an
+    earlier semester (recursively). Checked before solving, so an impossible requirement is reported, not searched."""
+    seen = set() if seen is None else seen
+    if code in seen:
+        return None
+    seen.add(code)
+    c = kg.courses[code]
+    mine = _earliest(c, profile.current_semester)
+    for p in c.prereqs:
+        if p in profile.completed_courses:
+            continue
+        if p not in kg.courses:
+            return f"needs {p}, which is not in the catalogue"
+        e = _earliest(kg.courses[p], profile.current_semester)
+        if mine is not None and e is not None and e >= mine:
+            return f"needs {p} first, and {p} cannot run before semester {mine}"
+        why = blocked(p, profile, kg, seen)
+        if why:
+            return f"needs {p} first, which {why}"
+    return None
+
+
 class _Model:
     def __init__(self, profile, goal, kg, states, cands, requests, rules):
         self.m = cp_model.CpModel()
@@ -116,12 +193,28 @@ class _Model:
         self.x = {(c, s): self.m.NewBoolVar(f"x_{c}_{s}") for c in cands for s in self.sems}
         self.groups: dict[str, cp_model.IntVar] = {}
         m, x, sems = self.m, self.x, self.sems
+        self.req = req = requirements(profile, kg)
+        own = req.courses  # the programme's courses: not extras, so the extra-credit and open-elective caps skip them
 
         def group(name):
             lit = self.groups.get(name)
             if lit is None:
                 lit = self.groups[name] = m.NewBoolVar(name)
             return lit
+
+        self.blocked: dict[str, str] = {}
+        for c in req.cores:  # every compulsory course still ahead, in its own semester
+            why = blocked(c, profile, kg)
+            if why:
+                self.blocked[c] = why
+            elif c in cands:
+                m.Add(sum(x[c, s] for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_CORE_{c}"))
+        for slot, opts in req.slots.items():  # exactly one course in every elective slot still ahead
+            live = [c for c in opts if c in cands and not blocked(c, profile, kg)]
+            if not live and opts:
+                self.blocked[slot] = blocked(opts[0], profile, kg) or "no option can be planned"
+            if live:
+                m.Add(sum(x[c, s] for c in live for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_SLOT_{slot}"))
 
         for c in cands:
             m.Add(sum(x[c, s] for s in sems) <= 1)
@@ -141,7 +234,8 @@ class _Model:
             limit = profile.next_sem_credit_headroom if s == profile.current_semester else cap
             if limit is None:  # no institute cap set (real-data path until the ordinances are added)
                 continue
-            tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands)  # exact for half credits
+            # extra credits only: the programme's own courses do not use the headroom
+            tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands if c not in own)
             m.Add(tenths <= round(limit * 10)).OnlyEnforceIf(group(f"CREDIT_CAP_S{s}"))
         tot_cap = rules.get("max_total_credits_per_sem", DEFAULT_RULES["max_total_credits_per_sem"])
         hrs_cap = rules.get("max_contact_hours_per_sem", DEFAULT_RULES["max_contact_hours_per_sem"])
@@ -158,7 +252,7 @@ class _Model:
                 tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in cands)
                 tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
-        electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective"]
+        electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective" and c not in own]
         m.Add(sum(x[c, s] for c in electives for s in sems) <= profile.remaining_open_electives).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
         )
@@ -188,13 +282,15 @@ class _Model:
             v = sum(goal.weights.get(k, 1.0) * d for k, d in kg.courses[c].teaches.items() if k in unmet)
             v += 1.0 if c in goal.courses else 0.0
             value[c] = int(round(v * SCALE))
+        self.value = value
         n = len(sems)
         # most coverage first; then earlier semesters; ties broken by course code order
         m.Maximize(
             sum((value[c] * (n + 1) * 10 - (s - sems[0]) * 10 - i) * x[c, s] for i, c in enumerate(cands) for s in sems)
         )
 
-    def solve(self, active: list[str]) -> tuple[bool, cp_model.CpSolver]:
+    def solve(self, active: list[str], first: bool = False) -> tuple[bool, cp_model.CpSolver]:
+        """first=True stops at the first feasible plan: enough to tell feasible from not (the MUS search)."""
         self.m.ClearAssumptions()
         for name, lit in self.groups.items():
             if name not in active:
@@ -204,6 +300,7 @@ class _Model:
         solver.parameters.num_workers = 1
         solver.parameters.random_seed = 0
         solver.parameters.max_deterministic_time = 5.0
+        solver.parameters.stop_after_first_solution = first
         st = solver.Solve(self.m)
         return st in (cp_model.OPTIMAL, cp_model.FEASIBLE), solver
 
@@ -216,7 +313,7 @@ def mus(model: _Model, active: list[str]) -> list[str]:
     core = list(active)
     for g in list(active):
         trial = [x for x in core if x != g]
-        ok, _ = model.solve(trial)
+        ok, _ = model.solve(trial, first=True)
         if not ok:
             core = trial
     return sorted(core)
@@ -237,27 +334,78 @@ def solve_macro(
     all_groups = sorted(model.groups)
     ok, solver = model.solve(all_groups)
     conflict, dropped = [], []
+    active = list(all_groups)
     if not ok:
-        conflict = mus(model, all_groups)
-        user = [g for g in conflict if g.startswith("USER_")]
-        if not user:
-            raise RuntimeError(f"rules alone are infeasible: {conflict}")
-        # closest valid plan: drop the student requests in the conflict, one at a time until feasible
-        active = list(all_groups)
-        for g in user:
-            active.remove(g)
-            dropped.append(g)
+        # programme requirements first: keep each one that still fits, in course order (fast feasibility checks)
+        prog = [g for g in all_groups if g.startswith("PROGRAMME_")]
+        base = [g for g in all_groups if g not in prog]
+        if prog and model.solve(base, first=True)[0]:
+            keep = []
+            for g in prog:
+                if model.solve(base + keep + [g], first=True)[0]:
+                    keep.append(g)
+                else:
+                    dropped.append(g)
+            active = base + keep
+            conflict = sorted(dropped)
             ok, solver = model.solve(active)
-            if ok:
-                break
-        if not ok:
-            active = [g for g in all_groups if not g.startswith("USER_")]
-            dropped = sorted(g for g in all_groups if g.startswith("USER_"))
-            ok, solver = model.solve(active)
+    while not ok:
+        # then the student's requests: drop one in the conflict at a time; a rule of the institute is never dropped
+        core = mus(model, active)
+        conflict = sorted(set(conflict) | set(core))
+        drop = [g for g in core if g.startswith("USER_")] or [g for g in core if g.startswith("PROGRAMME_")]
+        if not drop:
+            raise RuntimeError(f"rules alone are infeasible: {core}")
+        active.remove(drop[0])
+        dropped.append(drop[0])
+        ok, solver = model.solve(active)
     for r in requests:  # name why a request was impossible on its own
         if r.course not in cands:
             conflict = sorted(set(conflict) | {f"{r.course}: {excluded.get(r.course, 'UNKNOWN_COURSE')}"})
     plan = model.plan(solver)
     covered = {k for cs in plan.values() for c in cs for k in kg.courses[c].teaches}
     self_paced = [t for t in unmet_targets(goal, states, profile) if t not in covered]
-    return MacroResult("OK" if not conflict else "INFEASIBLE_RELAXED", plan, excluded, self_paced, conflict, dropped)
+    status = "OK" if not conflict else "INFEASIBLE_RELAXED"
+    prog = _programme_report(model, plan, excluded, dropped, profile, kg)
+    return MacroResult(status, plan, excluded, self_paced, conflict, [d for d in dropped if d.startswith("USER_")], prog)
+
+
+def _programme_report(model: _Model, plan, excluded, dropped, profile, kg) -> dict:
+    """How the plan meets the programme: each slot's pick and why, and anything required that could not be placed."""
+    req = model.req
+    if not (req.cores or req.slots or req.backlog_cores or req.missed_slots):
+        return {}
+    placed = {c for cs in plan.values() for c in cs}
+    not_placed = {}
+    for c in req.cores:
+        if c not in placed:
+            g = f"PROGRAMME_CORE_{c}"
+            if c in model.blocked:
+                not_placed[c] = model.blocked[c]
+            else:
+                not_placed[c] = (
+                    "could not be fitted with the institute's credit, hour and prerequisite rules"
+                    if g in dropped
+                    else excluded.get(c, "not plannable")
+                )
+    slots = {}
+    for slot, opts in req.slots.items():
+        pick = [c for c in opts if c in placed]
+        if pick:
+            fits = model.value.get(pick[0], 0) > 0
+            slots[slot] = {"course": pick[0], "pick": "goal fit" if fits else "no goal signal: first option"}
+        elif all(o in profile.locked_out_nodes for o in opts):
+            not_placed[slot] = "ALL_OPTIONS_REJECTED"
+        elif slot in model.blocked:
+            not_placed[slot] = model.blocked[slot]
+        elif f"PROGRAMME_SLOT_{slot}" in dropped:
+            not_placed[slot] = "could not be fitted with the institute's credit, hour and prerequisite rules"
+        else:
+            not_placed[slot] = "no option can be planned"
+    return {
+        "required": sorted(req.cores),
+        "slots": slots,
+        "not_placed": not_placed,
+        "backlog_cores": req.backlog_cores,
+        "missed_slots": req.missed_slots,
+    }

@@ -62,7 +62,11 @@ class Buddy:
     def _kept_macro(old: dict) -> macro.MacroResult:
         """The semester plan as it stands: micro triggers do not re-solve it."""
         return macro.MacroResult(
-            "OK", {int(s): cs for s, cs in old["semesters"].items()}, old["excluded"], old["self_paced"]
+            "OK",
+            {int(s): cs for s, cs in old["semesters"].items()},
+            old["excluded"],
+            old["self_paced"],
+            programme=old.get("programme", {}),
         )
 
     def _compose(self, student_id: str, mres: macro.MacroResult, remediation: dict, decisions: dict) -> dict:
@@ -76,6 +80,7 @@ class Buddy:
             "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded),
             "standing": ordinance.standing(p.cgpa if p.cgpa_known else None, p.consecutive_low_cpi_semesters),
             "semesters": {str(s): cs for s, cs in mres.semesters.items()},
+            "programme": mres.programme,
             "excluded": mres.excluded,
             "self_paced": mres.self_paced,
             "remediation": remediation,
@@ -217,6 +222,8 @@ class Buddy:
         return self._finish(sid, plan, trig, reason, event_id, {}, mres.mus)
 
     def reject_course(self, sid: str, code: str) -> dict:
+        if code in self._current(sid).get("programme", {}).get("required", []):
+            raise ValueError(f"{code} is compulsory in the student's programme and cannot be rejected")
         p = self.store.profile(sid)
         p.locked_out_nodes = set(p.locked_out_nodes) | {code}
         self.store.update_profile(p)

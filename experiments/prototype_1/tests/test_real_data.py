@@ -88,7 +88,7 @@ def test_leaf_truth_is_deterministic_and_follows_the_card():
 def test_real_seed_is_valid_and_every_goal_exists():
     kg, c2l = _real_world()
     assert kg.validate() == []
-    assert len(kg.micro) > 1000 and len(kg.courses) == 61
+    assert len(kg.micro) > 1000 and len(kg.courses) >= 61  # 61 on graph 6047260, 129 on 1d32a5d (IDE, HSS, projects)
     assert {"GOAL_SDE", "GOAL_CIVIL_SERVICES"} <= set(kg.goals)
     assert kg.goals["GOAL_SDE"].targets  # the card map reaches the graph
     assert not kg.goals["GOAL_CIVIL_SERVICES"].targets  # a goal the product doesn't support has no topic map
@@ -108,8 +108,10 @@ def test_every_real_student_gets_a_verified_plan():
     assert all(st.latest_plan(p["student_id"]) for p in profs)
     # the elective cap must bind on real data: no student is planned more electives than slots (S025 had 0 slots)
     for p in profs:
-        planned = [c for v in st.latest_plan(p["student_id"])[1]["semesters"].values() for c in v]
-        electives = sum(1 for c in planned if kg.courses[c].course_type == "Open_Elective")
+        plan = st.latest_plan(p["student_id"])[1]
+        planned = [c for v in plan["semesters"].values() for c in v]
+        own = set(plan.get("programme", {}).get("required", [])) | {c for c in planned if kg.courses[c].elective_slot and plan.get("programme")}
+        electives = sum(1 for c in planned if kg.courses[c].course_type == "Open_Elective" and c not in own)
         assert electives <= p["remaining_open_electives"], p["student_id"]
 
 
@@ -134,8 +136,10 @@ def test_every_de_course_has_a_slot_and_slots_hold_one_course_each():
     for c in kg.courses.values():
         if c.elective_slot:
             slots.setdefault(c.elective_slot, []).append(c.code)
-    assert sorted(slots) == ["DE-I", "DE-II", "DE-III", "DE-IV", "DE-V", "DE-VI"]
-    assert sum(len(v) for v in slots.values()) == 33
+    de = {k: v for k, v in slots.items() if k.startswith("DE-")}
+    assert sorted(de) == ["DE-I", "DE-II", "DE-III", "DE-IV", "DE-V", "DE-VI"]
+    assert sum(len(v) for v in de.values()) == 33
+    assert {"HSS-I", "HSS-II", "IDE-I", "IDE-II", "IDE-III"} <= set(slots)  # graph 1d32a5d adds these
     assert slots["DE-I"] and all(kg.courses[c].semester == 6 for c in slots["DE-I"])
 
 
@@ -203,3 +207,61 @@ def test_courses_run_only_in_their_programme_semester():
     prof = StudentProfile(**{**profs[0], "current_semester": 3, "last_semester": 8, "completed_courses": {}})
     out = verify_plan({"semesters": {"5": ["CSX09"]}}, prof, kg, {}, {})  # CSX09 is a semester 3 course
     assert any("CSX09 is not offered in semester 5" in x for x in out), out
+
+
+def test_cse_plans_hold_every_compulsory_course_and_one_course_per_slot():
+    """A CSE student's plan has every compulsory course still ahead in its own semester, and exactly one course in
+    every elective slot still ahead. A gap is allowed only when the plan names it with a reason."""
+    kg, c2l = _real_world()
+    profs = [R.profile_dict(R.read_student(s)[0], kg, c2l) for s in R.student_ids()]
+    st = Store(kg, Calibration())
+    st.reset_all(profs)
+    b = Buddy(st)
+    gaps, cse = {}, 0
+    for p in profs:
+        sid = p["student_id"]
+        b.initial_plan(sid)
+        plan = st.latest_plan(sid)[1]
+        prog = plan.get("programme", {})
+        if not kg.follows_programme(p["programme"]):
+            assert prog == {}, sid  # the rules are the CSE programme's, not another branch's
+            continue
+        cse += 1
+        where = {c: int(s) for s, cs in plan["semesters"].items() for c in cs}
+        for c in prog["required"]:
+            assert where.get(c) == kg.courses[c].semester or c in prog["not_placed"], (sid, c)
+        for slot, opts in kg.slots().items():
+            if slot in prog["slots"]:
+                picked = [o for o in opts if o in where]
+                assert picked == [prog["slots"][slot]["course"]], (sid, slot, picked)
+        if prog["not_placed"]:
+            gaps[sid] = prog["not_placed"]
+    assert cse == 25
+    # N02 has no completed course at all and S020 has 32 compulsory courses missing: both are blocked by 8.4(a)
+    assert set(gaps) == {"N02", "S020"}, gaps
+    assert all(why.startswith(("needs", "could not be fitted")) for g in gaps.values() for why in g.values())
+
+
+def test_verifier_requires_compulsory_courses_and_filled_slots_and_compulsory_cannot_be_rejected():
+    kg, c2l = _real_world()
+    p = R.profile_dict(R.read_student("S028")[0], kg, c2l)
+    st = Store(kg, Calibration())
+    st.reset_all([p])
+    b = Buddy(st)
+    b.initial_plan("S028")
+    plan = st.latest_plan("S028")[1]
+    from experiments.prototype_1.verify import verify_plan
+
+    prof = st.profile("S028")
+    assert verify_plan(plan, prof, kg, st.planning_states("S028"), {}) == []
+    broken = copy.deepcopy(plan)
+    broken["semesters"]["3"] = [c for c in broken["semesters"]["3"] if c not in ("CSX07", "HSX03")]
+    out = verify_plan(broken, prof, kg, st.planning_states("S028"), {})
+    assert any("compulsory CSX07" in x for x in out) and any("slot HSS-I" in x for x in out), out
+    with pytest.raises(ValueError, match="compulsory"):
+        b.reject_course("S028", "CSX07")
+    # rejecting a slot option swaps in another option from the same slot
+    pick = plan["programme"]["slots"]["DE-I"]["course"]
+    b.reject_course("S028", pick)
+    new = st.latest_plan("S028")[1]["programme"]["slots"]["DE-I"]["course"]
+    assert new != pick and kg.courses[new].elective_slot == "DE-I"

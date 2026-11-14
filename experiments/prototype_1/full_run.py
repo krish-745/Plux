@@ -32,7 +32,7 @@ from experiments.prototype_1.schemas import Calibration
 from experiments.prototype_1.verify import verify_plan
 
 OUT = Path(__file__).resolve().parent / "data" / "real" / "plans" / "full_run"
-DEFAULT_STUDENTS = "N01,N02,S004,S009,S026"
+DEFAULT_STUDENTS = "S028,S026,S013,N01,S004"  # three CSE students, two from other branches
 
 
 def _versions(st: Store, sid: str) -> list[dict]:
@@ -109,6 +109,16 @@ def report_student(kg, st: Store, sid: str, out: Path, weeks: int, notes: list[s
     L = [f"# Semester plan: {sid}", "", f"Goal {vs[0]['plan']['goal_id']}; semester {prof.current_semester} to {prof.last_semester}; "
          f"{len(vs)} versions. One DE per slot is enforced by the solver and the verifier.", "", "## At the start (v1)", ""]
     L += _sem_table(kg, vs[0]["plan"]) + ["", f"## At the end (v{vs[-1]['v']})", ""] + _sem_table(kg, vs[-1]["plan"])
+    pg = vs[-1]["plan"].get("programme", {})
+    L += ["", "## Programme requirements (last version)", ""]
+    if not pg:
+        L += ["None: the student is not in the programme the catalogue holds, so no course or slot is compulsory."]
+    else:
+        L += [f"- compulsory courses still ahead: {len(pg['required'])}", "", "| Slot | Course | Why this one |", "| --- | --- | --- |"]
+        L += [f"| {s} | {_course(kg, x['course'])} | {x['pick']} |" for s, x in sorted(pg["slots"].items())]
+        L += [""] + [f"- not placed: {k}: {why}" for k, why in sorted(pg["not_placed"].items())]
+        L += [f"- backlog (semester passed, not completed, not forced): {', '.join(pg['backlog_cores']) or 'none'}"]
+        L += [f"- slots missed in past semesters: {', '.join(pg['missed_slots']) or 'none'}"]
     L += ["", "## Every version where the semester plan changed", ""]
     changes = 0
     for a, b in zip(vs, vs[1:]):

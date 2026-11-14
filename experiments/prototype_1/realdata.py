@@ -67,6 +67,16 @@ GOAL_NAMES = {
 COURSE_TYPE = {"Core": "Core", "DE": "Open_Elective", "IDE": "Open_Elective", "Minor": "Minor", "HSS": "Open_Elective"}
 
 
+# Data exceptions on graph 1d32a5d, each to be settled by its owner:
+# - CSX65 (summer internship, 0-0-12) runs in the summer, so it adds no weekly contact hours to semester 7. Counted,
+#   it puts semester 7 at 36 hours, over the ordinance's 32 (8.4(b)), for every CSE student.
+# - IKX01 joined the first year in that graph, after stream 2 made the synthetic students, so none has it on record.
+#   As an 8.4(a) prerequisite it would block every third-year course for every student. It stays a compulsory course
+#   (a backlog where its semester has passed) but does not gate the third year until the students are regenerated.
+SUMMER_COURSES = {"CSX65"}
+NOT_YET_ON_STUDENT_RECORDS = {"IKX01"}
+
+
 class GraphIndex:
     """Parent and child maps over a kg graph.json, with leaves per node and per course."""
 
@@ -199,7 +209,11 @@ def build_seed(
     sem = {k: c["semester"] for k, c in by_course.items()}
 
     # ordinance 8.4(a): every first-year course is passed before a third-year course
-    first_year_core = {k for k, c in by_course.items() if c["semester"] <= O.FIRST_YEAR_LAST_SEM and c["course_type"] == "Core"}
+    first_year_core = {
+        k
+        for k, c in by_course.items()
+        if c["semester"] <= O.FIRST_YEAR_LAST_SEM and c["course_type"] == "Core" and k not in NOT_YET_ON_STUDENT_RECORDS
+    }
     courses = []
     for code, c in sorted(by_course.items()):
         taught = idx.leaves(code)
@@ -209,7 +223,7 @@ def build_seed(
                 d = owner.get(r)
                 if d and d != code and sem.get(d, 99) < sem[code]:
                     links[d] += 1
-        hours = sum(float(x) for x in c["ltpc"].split("-")[:3])
+        hours = 0.0 if code in SUMMER_COURSES else sum(float(x) for x in c["ltpc"].split("-")[:3])
         courses.append(
             dict(
                 code=code,
@@ -286,6 +300,7 @@ def build_seed(
             dict(id=gid, name=GOAL_NAMES[gid], targets={lf: GOAL_LEVEL for lf in wts}, weights=dict(wts), milestones=[])
         )
     return dict(
+        programme=graph.get("program", {}).get("program_name"),
         note="seed from stream 4's graph; goals from the graph's needs edges (sde, ai), else engine/data/cards.sample.json; invented parts: realdata.py",
         micro=[dict(id=lf, requires=sorted(req[lf])) for lf in leaves],
         courses=courses,
