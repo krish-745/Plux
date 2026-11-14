@@ -61,7 +61,8 @@ class Settings:
 
 
 def load_settings(env_file: Path | None = None) -> Settings:
-    load_dotenv(env_file or PACKAGE_ROOT / ".env", override=False)
+    # PROFESSOR_ENV_FILE points at a .env elsewhere (a worktree reads the main checkout's key without copying it).
+    load_dotenv(env_file or os.environ.get("PROFESSOR_ENV_FILE") or PACKAGE_ROOT / ".env", override=False)
     data_dir = Path(_env("PROFESSOR_DATA_DIR") or ".data")
     if not data_dir.is_absolute():
         data_dir = PACKAGE_ROOT / data_dir

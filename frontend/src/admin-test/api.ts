@@ -174,6 +174,7 @@ export interface PlanStep {
   skills?: { id: string; name: string }[]
   skill_count?: number
   needs_first?: string[]
+  preview?: boolean
   materials?: {
     notes: { id: string; name: string }[]
     questions: { id: string; text: string; difficulty: number | null }[]
@@ -249,8 +250,37 @@ export interface ChatTraceStep {
   detail: Record<string, unknown>
 }
 
+export interface ChatQuestion {
+  attempt_id: number
+  question_id: string
+  topic_id: string
+  topic: string
+  course: string | null
+  format: string
+  source: string
+  difficulty: number | null
+  text: string
+  stem: string | null
+  options: string[] | null
+  n: number
+  of: number
+}
+
+export interface Verdict {
+  correct: boolean | null
+  checked_by: 'code' | 'model' | null
+  expected: string | null
+  got: string
+  reason: string
+}
+
 export interface ChatTurnMeta {
-  kind?: 'ask_back' | 'plan' | 'answer' | 'other' | 'error'
+  kind?: 'ask_back' | 'plan' | 'answer' | 'other' | 'error' | 'question' | 'checked' | 'check_stopped'
+  student_id?: string
+  question?: ChatQuestion
+  verdict?: Verdict
+  session?: { id: number; kind: 'placement' | 'test_out'; result?: Record<string, unknown> }
+  plan_id?: number
   intent?: string
   slots?: ChatSlots
   asking_for?: string
@@ -274,18 +304,94 @@ export interface ChatTurn {
 
 export interface Conversation {
   id: number
+  student_id: string
   created_at: string
   updated_at: string
-  state: { slots?: ChatSlots; pending?: string | null; asked?: string | null }
+  state: {
+    student_id?: string
+    slots?: ChatSlots
+    pending?: string | null
+    asked?: string | null
+    mode?: 'placement' | 'test_out' | null
+    session_id?: number | null
+    attempt_id?: number | null
+  }
   turns: ChatTurn[]
 }
 
 export interface ConversationRow {
   id: number
+  student_id: string
   created_at: string
   updated_at: string
   turns: number
   first: string | null
+}
+
+export interface StudentProfile {
+  id: string
+  label: string
+  programme: 'cse' | 'aids' | null
+  semesters_done: number | null
+  goal_id: string | null
+  minutes_per_session: number
+  created_at: string
+  updated_at: string
+}
+
+export interface TopicState {
+  id: string
+  name: string
+  course: string | null
+  semester: number | null
+  weight: 'core' | 'support' | 'stretch'
+  order: number
+  proof: 'not_started' | 'you_said_so' | 'practising' | 'proven' | 'review_due'
+  leaves_seen: number
+  leaves_total: number
+  failing: string[]
+}
+
+export interface StudentAttempt {
+  id: number
+  question_id: string
+  topic_id: string
+  question: string
+  answer_text: string | null
+  correct: boolean | null
+  checked_by: string | null
+  check_detail: Partial<Verdict>
+  answered_at: string | null
+}
+
+export interface StudentSession {
+  id: number
+  kind: 'placement' | 'test_out'
+  topic_ids: string[]
+  status: 'open' | 'done' | 'stopped'
+  result: Record<string, unknown>
+  created_at: string
+  attempts: StudentAttempt[]
+}
+
+export interface StudentPlan {
+  id: number
+  goal_id: string
+  readiness: number
+  steps: { n: number; kind: string; reason: string; topic?: { id: string; name: string }; course?: string | null; preview?: boolean }[]
+  graph_loaded_at: string | null
+  made_at: string
+}
+
+export interface StudentRecord {
+  profile: StudentProfile
+  courses_done: { id: string; name: string; semester: number | null }[]
+  evidence: { rows: number; by_source: Record<string, number> }
+  sessions: StudentSession[]
+  plans: StudentPlan[]
+  topics: TopicState[] | null
+  readiness: number | null
+  next_step: PlanStep | null
 }
 
 export const api = {
@@ -316,6 +422,8 @@ export const api = {
     call<{ conversation: Conversation }>('/api/lab/chat', { method: 'POST', body: JSON.stringify(body) }),
   chats: () => call<{ conversations: ConversationRow[] }>('/api/lab/chats'),
   chatGet: (id: number) => call<{ conversation: Conversation }>(`/api/lab/chats/${id}`),
+  students: () => call<{ students: (StudentProfile & { evidence: number; plans: number; courses_done: number })[] }>('/api/lab/students'),
+  student: (id: string) => call<StudentRecord>(`/api/lab/students/${encodeURIComponent(id)}`),
   planOptions: () => call<PlanOptions>('/api/lab/plan/options'),
   plan: (body: PlanRequest) => call<PlanResult>('/api/lab/plan', { method: 'POST', body: JSON.stringify(body) }),
   reset: (scope: 'students' | 'everything', clear_references: boolean) =>

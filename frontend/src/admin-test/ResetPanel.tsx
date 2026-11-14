@@ -5,8 +5,8 @@ import s from './admin-test.module.css'
 type Scope = 'students' | 'everything'
 
 const WHAT: Record<Scope, string> = {
-  students: 'Wipes student progress, plans and facts. Keeps the graph and courses.',
-  everything: 'Students, plus the model call log and cache. Reloads the saved graph once it is wired in.'
+  students: 'Wipes every test student: profiles, checks, evidence, plans and conversations. Keeps the graph.',
+  everything: 'Students, plus the model call log and cache, and reloads the graph from the seed.'
 }
 
 export default function ResetPanel({ onReset }: { onReset: () => void }) {

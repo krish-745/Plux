@@ -6,6 +6,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { api, type ChatSlots, type ChatTraceStep, type ChatTurn, type Conversation, type ConversationRow } from './api'
+import StudentRecord from './StudentRecord'
 import s from './admin-test.module.css'
 
 const STARTERS = [
@@ -19,7 +20,10 @@ const KIND_LABEL: Record<string, string> = {
   plan: 'Made a plan',
   answer: 'Answered from notes',
   other: 'Said what it can do',
-  error: 'Something failed'
+  error: 'Something failed',
+  question: 'Asked a check question',
+  checked: 'Checked the answer',
+  check_stopped: 'Stopped the check'
 }
 
 const SLOT_LABEL: Record<string, string> = { goal: 'Goal', programme: 'Programme', semesters_done: 'Semesters finished' }
@@ -121,7 +125,10 @@ function Step({ t }: { t: ChatTraceStep }) {
     ) : (
       <>
         <p className={s.muted}>
-          {String(d.goal)}: {String(j.topics)} topics in this programme · {String(d.claimed_topics)} from finished courses · ready{' '}
+          {String(d.goal)}: {String(j.topics)} topics in this programme
+          {d.evidence_rows != null ? ` · ${String(d.evidence_rows)} saved facts used` : ''}
+          {d.courses_done != null ? ` · ${String(d.courses_done)} courses done` : ''}
+          {d.claimed_topics != null ? ` · ${String(d.claimed_topics)} from finished courses` : ''} · ready{' '}
           {Math.round(Number(j.readiness_now ?? 0) * 100)}%
         </p>
         <ol className={s.notes}>
@@ -140,6 +147,45 @@ function Step({ t }: { t: ChatTraceStep }) {
           <pre className={s.reply}>{JSON.stringify(d.sent, null, 2)}</pre>
         </details>
       </>
+    )
+  } else if (t.step === 'save_profile') {
+    const saved = (d.saved ?? {}) as Record<string, unknown>
+    body = (
+      <p className={s.muted}>
+        Saved to {String(d.student_id)}:{' '}
+        {Object.entries(saved).map(([k, v]) => `${k} = ${show(v)}`).join(', ') || 'nothing new'}
+        {Number(d.courses_done_from_semesters) > 0 ? ` · ${String(d.courses_done_from_semesters)} courses marked done` : ''}
+      </p>
+    )
+  } else if (t.step === 'placement' || t.step === 'prove_it') {
+    body = (
+      <>
+        {d.topics != null && <p className={s.muted}>Topics: {list(d.topics).join(' · ')}</p>}
+        {d.topic != null && <p className={s.muted}>Topic: {String(d.topic)}</p>}
+        {d.rule != null && <p className={s.muted}>Rule: {String(d.rule)}</p>}
+        {d.skipped != null && <p className={s.muted}>Skipped: {String(d.skipped)}</p>}
+        {d.no_questions != null && <p className={s.muted}>No checkable questions for this topic.</p>}
+      </>
+    )
+  } else if (t.step === 'check_answer') {
+    body = (
+      <p className={s.muted}>
+        <span className={d.correct ? s.chipOk : d.correct === false ? s.chipBad : s.chip}>
+          {d.correct ? 'right' : d.correct === false ? 'wrong' : 'not checked'}
+        </span>{' '}
+        by {String(d.checked_by ?? 'nobody')} · {String(d.format)} ({String(d.source)}) · got {String(d.got || '—')} · key{' '}
+        {String(d.key || d.expected || '—')} · {String(d.reason)}
+      </p>
+    )
+  } else if (t.step === 'finish_check' || t.step === 'stop_check') {
+    const r = ((t.step === 'stop_check' ? d.result : d) ?? {}) as Record<string, unknown>
+    body = (
+      <p className={s.muted}>
+        {String(r.asked)} answered · {list(r.right).length} right · {list(r.wrong).length} wrong
+        {list(r.courses_passed).length ? ` · all right in ${list(r.courses_passed).length} course(s)` : ''}
+        {list(r.topics_proven_by_course).length ? ` · ${list(r.topics_proven_by_course).length} more topics proven by course` : ''}
+        {r.proven != null ? ` · ${r.proven ? 'proven' : 'not proven'}` : ''}
+      </p>
     )
   } else if (t.step === 'search') {
     body = (
@@ -185,8 +231,9 @@ function ProfessorTurn({ turn }: { turn: ChatTurn }) {
       {m.kind === 'plan' && m.plan && (
         <ol className={s.notes}>
           {m.plan.steps.map((st) => (
-            <li key={st.n}>
+            <li key={st.n} className={st.preview ? s.muted : undefined}>
               <strong>{st.kind === 'test_out' ? 'Prove it' : st.kind}</strong>: {st.topic?.name}
+              {st.n === 1 ? ' (now)' : ''}
               <span className={s.nodeMeta}>
                 {' '}
                 · {st.course}
@@ -234,7 +281,12 @@ export default function ChatPanel({ onCalled }: { onCalled?: () => void }) {
   const [fake, setFake] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [recVersion, setRecVersion] = useState(0)
   const end = useRef<HTMLDivElement>(null)
+  const lastQuestion = conv?.state.mode ? [...(conv.turns ?? [])].reverse().find((t) => t.meta?.question)?.meta.question : undefined
+  const letters = lastQuestion && (lastQuestion.format === 'mcq' || lastQuestion.format === 'msq')
+    ? 'ABCDEFGH'.slice(0, lastQuestion.options?.length ?? 4).split('')
+    : []
 
   const refresh = () =>
     api
@@ -250,9 +302,9 @@ export default function ChatPanel({ onCalled }: { onCalled?: () => void }) {
     end.current?.scrollIntoView({ block: 'nearest' })
   }, [conv?.turns.length])
 
-  async function send(e?: React.FormEvent) {
+  async function send(e?: React.FormEvent, override?: string) {
     e?.preventDefault()
-    const text = message.trim()
+    const text = (override ?? message).trim()
     if (!text) return
     setBusy(true)
     setError(null)
@@ -260,6 +312,7 @@ export default function ChatPanel({ onCalled }: { onCalled?: () => void }) {
       const r = await api.chat({ conversation_id: conv?.id ?? null, message: text, fake, use_cache: true })
       setConv(r.conversation)
       setMessage('')
+      setRecVersion((v) => v + 1)
       onCalled?.()
       void refresh()
     } catch (err) {
@@ -303,8 +356,8 @@ export default function ChatPanel({ onCalled }: { onCalled?: () => void }) {
             {rows.map((r) => (
               <li key={r.id} className={s.nodeItem}>
                 <button className={s.linkBtn} onClick={() => void open(r.id)}>
-                  #{r.id} {r.first ? r.first.slice(0, 48) : '(empty)'}
-                  {r.first && r.first.length > 48 ? '…' : ''}
+                  #{r.id} {r.student_id} · {r.first ? r.first.slice(0, 40) : '(empty)'}
+                  {r.first && r.first.length > 40 ? '…' : ''}
                 </button>
                 <span className={s.nodeMeta}>
                   {r.turns} turns{conv?.id === r.id ? ' · open' : ''}
@@ -321,6 +374,17 @@ export default function ChatPanel({ onCalled }: { onCalled?: () => void }) {
               {conv ? `Conversation #${conv.id} · what the Professor knows so far` : 'New conversation · nothing known yet'}
             </span>
             <Slots slots={conv?.state.slots ?? {}} asked={conv?.state.asked} />
+            {conv?.state.mode && (
+              <span className={s.chipWarn}>
+                In a {conv.state.mode === 'placement' ? 'placement check' : 'prove-it'}: messages are read as answers
+              </span>
+            )}
+            {conv && (
+              <details>
+                <summary>Student record ({conv.student_id})</summary>
+                <StudentRecord id={conv.student_id} version={recVersion} />
+              </details>
+            )}
           </div>
 
           <div className={s.transcript}>
@@ -365,6 +429,18 @@ export default function ChatPanel({ onCalled }: { onCalled?: () => void }) {
                 }
               }}
             />
+            {letters.length > 0 && (
+              <div className={s.chips}>
+                {letters.map((l) => (
+                  <button key={l} type="button" className={s.secondary} disabled={busy} onClick={() => void send(undefined, l)}>
+                    {l}
+                  </button>
+                ))}
+                <button type="button" className={s.secondary} disabled={busy} onClick={() => void send(undefined, 'skip')}>
+                  Skip the check
+                </button>
+              </div>
+            )}
             <div className={s.actions}>
               <button className={s.primary} disabled={busy || !message.trim()}>
                 {busy ? 'Thinking…' : 'Send'}
