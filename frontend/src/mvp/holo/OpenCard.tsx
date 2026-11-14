@@ -279,7 +279,7 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
       <div className="hc-acts">
         {card.back && (
           <button className="pill" onClick={turn} disabled={!landed}>
-            Turn over
+            {flipped ? 'See front' : 'Turn over'}
           </button>
         )}
         <button className="pill" onClick={closeCard}>
