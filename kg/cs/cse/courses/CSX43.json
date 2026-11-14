@@ -1,0 +1,37 @@
+{
+  "course_id": "CSX43",
+  "course_name": "Computational Data Analysis",
+  "course_type": "DE",
+  "semester": 7,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "cda_data_formation", "name": "Multi-dimensional data formation", "source": "syllabus", "children": [
+      {"id": "acquisition_systems", "name": "Data from physical acquisition: remote sensing, geoscience, medical imaging", "source": "syllabus"},
+      {"id": "acquisition_challenges", "name": "Acquisition drawbacks: noise, blur, missing samples", "source": "syllabus", "requires": ["acquisition_systems"]}
+    ]},
+    {"id": "cda_models", "name": "Mathematical models for data formation and analysis", "source": "syllabus", "children": [
+      {"id": "probabilistic_data_models", "name": "Probability models of data and noise", "source": "syllabus", "requires": ["normal_distribution", "acquisition_challenges"]},
+      {"id": "linear_inverse_problems", "name": "Linear inverse problems and least squares", "source": "syllabus", "requires": ["least_squares_normal_equation"]},
+      {"id": "l1_l2_regularized_inversion", "name": "L1 and L2 regularisers and their minimisers", "source": "syllabus", "requires": ["linear_inverse_problems", "regularization_l1_l2"]},
+      {"id": "multiscale_cascade_models", "name": "Cascade and multiscale modelling", "source": "syllabus", "requires": ["linear_inverse_problems"]}
+    ]},
+    {"id": "cda_interpretation", "name": "Data interpretation", "source": "syllabus", "children": [
+      {"id": "cda_missing_corrupted", "name": "Handling missing or corrupted data and outliers", "source": "syllabus", "requires": ["missing_values_outliers"]},
+      {"id": "interpolation_methods", "name": "Interpolation and curve-based approximation", "source": "syllabus", "requires": ["cda_missing_corrupted"]},
+      {"id": "sparse_regularization", "name": "Sparse regularisers", "source": "syllabus", "requires": ["l1_l2_regularized_inversion"]},
+      {"id": "nonconvex_optimization", "name": "Non-convex optimisation and minimisers", "source": "syllabus", "requires": ["sparse_regularization", "convex_functions"]},
+      {"id": "ml_imputation", "name": "Machine-learning-based imputation", "source": "syllabus", "requires": ["cda_missing_corrupted", "knn_classifier"]}
+    ]},
+    {"id": "cda_compression", "name": "Data compression", "source": "syllabus", "children": [
+      {"id": "cda_lossless", "name": "Lossless compression techniques", "source": "syllabus", "requires": ["huffman_encoding"]},
+      {"id": "cda_lossy_jpeg", "name": "Lossy compression and JPEG", "source": "syllabus", "requires": ["cda_lossless", "matrix_operations"]},
+      {"id": "learned_compression", "name": "Machine-learning-based compression", "source": "syllabus", "requires": ["cda_lossy_jpeg", "autoencoders"]}
+    ]},
+    {"id": "cda_statistical_signal", "name": "Statistical models, ML preprocessing and signal processing", "source": "syllabus", "children": [
+      {"id": "fourier_transform_basics", "name": "Fourier transform and filtering of multi-dimensional signals", "source": "syllabus", "requires": ["riemann_integral", "matrix_operations"]},
+      {"ref": "data_preprocessing"},
+      {"id": "cda_domain_applications", "name": "Applications across domains", "source": "syllabus", "requires": ["fourier_transform_basics", "l1_l2_regularized_inversion"]}
+    ]}
+  ]
+}

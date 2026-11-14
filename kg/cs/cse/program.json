@@ -1,0 +1,23 @@
+{
+  "program_id": "cse",
+  "program_name": "B.Tech in Computer Science and Engineering",
+  "department": "Computer Science and Engineering",
+  "semesters": {
+    "1": ["MAX01", "CSX02", "PHX01", "CEX01", "EEX02", "HSX01"],
+    "2": ["MAX02", "CSX03", "CHX02", "MEX03", "MEX04"],
+    "3": ["CSX06", "CSX07", "CSX08", "CSX09", "CSX10"],
+    "4": ["CSX11", "CSX12", "CSX13", "CSX14", "CSX16"],
+    "5": ["CSX19", "CSX20", "CSX21", "CSX22"],
+    "6": ["CSX25", "CSX26", "CSX27"],
+    "7": [],
+    "8": []
+  },
+  "electives": {
+    "DE-I": ["CSX29", "CSX30", "CSX31", "CSX32", "CSX33", "CSX34"],
+    "DE-II": ["CSX35", "CSX36", "CSX37", "CSX38", "CSX39"],
+    "DE-III": ["CSX40", "CSX41", "CSX42", "CSX43", "CSX44", "CSX46"],
+    "DE-IV": ["CSX48", "CSX49", "CSX50", "CSX51", "CSX61"],
+    "DE-V": ["CSX52", "CSX53", "CSX54", "CSX55", "CSX56", "CSX62", "CSX63"],
+    "DE-VI": ["CSX57", "CSX58", "CSX59", "CSX60"]
+  }
+}

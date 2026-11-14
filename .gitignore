@@ -7,3 +7,16 @@
 .anonymity-local
 .bias-local
 .coach-local.yaml
+
+# pipeline intermediates (OCR output, chunks): never commit
+work/
+__pycache__/
+
+# raw source files (exam papers, notes, rules) and local setup notes: never commit
+Internal Scrapped Data/
+docs/SETUP-windows.md
+
+# real course code -> alias table: internal, never committed (share it privately; pipeline/codes.py)
+pipeline/course_aliases.json
+# reading material: other people's papers, not ours to ship
+kg/*.pdf

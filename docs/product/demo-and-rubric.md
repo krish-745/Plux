@@ -10,17 +10,17 @@ depends_on: "students, scope"
 
 A 3 to 5 minute video, and the same path live.
 
-| Beat | Shows | Rubric line |
-| --- | --- | --- |
-| 1. Riya signs up, claims two skills, is checked, sees "You're N skills from SDE-ready" | Onboarding, short adaptive diagnosis, evidence by strength | Mastery, Personalisation |
-| 2. Her plan: two electives and an online-credit course by code; the minor shown as not possible yet with the best valid option | Valid plan, real codes, "not possible" | Personalisation, Adaptation |
-| 3. Ten minutes on the Board: a live lesson on Search trees, a miss, a walk-through, a variant passed alone. The card moves | Learning, practice, feedback, mastery | UX, Mastery |
-| 4. Time machine, three weeks on: a weak Recursion check. A change card inserts a prerequisite and says why | Adaptation with reasons | Adaptation |
-| 5. She rejects an elective. One tap for the reason, a valid swap, the trade-off stated | Student override | Adaptation |
-| 6. Admin moves a course to another semester. "This affects 12 plans." Riya's desk shows the change | Admin, re-processing | Data, Engineering |
-| 7. Kabir's hours halve. The forecast drops; the Professor proposes trimming to core | A different student, a different plan | Personalisation |
-| 8. Meher's checkpoint. The Fork: three journeys, proof against pull. She leads with one | Explore then converge; interest against evidence | Adaptation, Product Thinking |
-| 9. "Why did my plan change?" in the dock, mid-lesson, then back to the lesson | Memory, side question, explanation | UX |
+| ID | Beat | Shows | Rubric line |
+| --- | --- | --- | --- |
+| DEMO-01 | 1. Riya signs up, claims two skills, is checked, sees "You're N skills from SDE-ready" | Onboarding, short adaptive diagnosis, evidence by strength | Mastery, Personalisation |
+| DEMO-02 | 2. Her plan: two electives and an online-credit course by code; the minor shown as not possible yet with the best valid option | Valid plan, real codes, "not possible" | Personalisation, Adaptation |
+| DEMO-03 | 3. Ten minutes on the Board: a live lesson on Search trees, a miss, a walk-through, a variant passed alone. The card moves | Learning, practice, feedback, mastery | UX, Mastery |
+| DEMO-04 | 4. Time machine, three weeks on: a weak Recursion check. A change card inserts a prerequisite and says why | Adaptation with reasons | Adaptation |
+| DEMO-05 | 5. She rejects an elective. One tap for the reason, a valid swap, the trade-off stated | Student override | Adaptation |
+| DEMO-06 | 6. Admin moves a course to another semester. "This affects 12 plans." Riya's desk shows the change | Admin, re-processing | Data, Engineering |
+| DEMO-07 | 7. Kabir's hours halve. The forecast drops; the Professor proposes trimming to core | A different student, a different plan | Personalisation |
+| DEMO-08 | 8. Meher's checkpoint. The Fork: three journeys, proof against pull. She leads with one | Explore then converge; interest against evidence | Adaptation, Product Thinking |
+| DEMO-09 | 9. "Why did my plan change?" in the dock, mid-lesson, then back to the lesson | Memory, side question, explanation | UX |
 
 ---
 
@@ -38,11 +38,11 @@ A 3 to 5 minute video, and the same path live.
 
 **Experience requirements for engineering.** These are what the student must feel; the tech lead owns how.
 
-- Home appears with a next step without waiting on a model.
-- A lesson's first chapter starts within about three seconds, with named steps shown while it loads. [prototype: named loading steps]
-- A plan proposal arrives within about ten seconds, with progress shown.
-- A model timeout or rate limit never shows an error. The student gets the stock scene or a plain "I'll have that in a moment".
-- The same student state always gives the same plan.
+- **NFR-01** Home appears with a next step without waiting on a model.
+- **NFR-02** A lesson's first chapter starts within about three seconds, with named steps shown while it loads. [prototype: named loading steps]
+- **NFR-03** A plan proposal arrives within about ten seconds, with progress shown.
+- **NFR-04** A model timeout or rate limit never shows an error. The student gets the stock scene or a plain "I'll have that in a moment".
+- **NFR-05** The same student state always gives the same plan.
 
 The PS's "small asks" are tracked line by line in `docs/ps-checklist.md`.
 

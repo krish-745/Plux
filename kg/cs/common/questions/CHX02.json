@@ -1,0 +1,2111 @@
+{
+ "stems": [
+  {
+   "id": "q_chx02_quiz2026_831852_s2",
+   "from_source": "src_831852be9200",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_s3",
+   "from_source": "src_831852be9200",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_s5",
+   "from_source": "src_831852be9200",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_s9",
+   "from_source": "src_b4689d63b482",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_s10",
+   "from_source": "src_b4689d63b482",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_chx02_ese2025_19fdfc_2",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "spectroscopic_elucidation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_3",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "spectroscopic_elucidation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_5",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "chirality_in_biology",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_8",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "conformational_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_10",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "10",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coordination_compounds",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_11",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "11",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "crystal_field_theory",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_12",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "12",
+   "marks": 4.5,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "crystal_field_theory",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_13",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "13",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "organometallic_chemistry",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_14",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "14",
+   "marks": 1.5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "organometallic_chemistry",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_15",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "15",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bioinorganic_chemistry",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_16",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "16",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bioinorganic_chemistry",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_17",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "17",
+   "marks": 1.5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bioinorganic_chemistry",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_18",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "18",
+   "marks": 1.5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bioinorganic_chemistry",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_tutorial_e36f4d_1",
+   "course_id": "CHX02",
+   "source_kind": "tutorial",
+   "from_source": "src_e36f4dd1df9b",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "conformational_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_tutorial_e36f4d_3",
+   "course_id": "CHX02",
+   "source_kind": "tutorial",
+   "from_source": "src_e36f4dd1df9b",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stereo_regio_chemistry",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_tutorial_e36f4d_5",
+   "course_id": "CHX02",
+   "source_kind": "tutorial",
+   "from_source": "src_e36f4dd1df9b",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stereo_regio_chemistry",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_1",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_831852be9200",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 0.6
+    },
+    {
+     "skill": "phase_change_third_law",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_2_a",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_831852be9200",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": 20,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_quiz2026_831852_s2",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_3_a",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_831852be9200",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "3(a)",
+   "marks": null,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_quiz2026_831852_s3",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_3_b",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_831852be9200",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "3(b)",
+   "marks": null,
+   "paper_marks": 20,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_quiz2026_831852_s3",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_4",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_831852be9200",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "4",
+   "marks": 4,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "basic_electrochemistry",
+     "w": 0.6
+    },
+    {
+     "skill": "second_law_entropy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_5_a",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_831852be9200",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": 20,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_quiz2026_831852_s5",
+   "tests": [
+    {
+     "skill": "chemical_equilibrium",
+     "w": 0.5
+    },
+    {
+     "skill": "second_law_entropy",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_5_b",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_831852be9200",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_quiz2026_831852_s5",
+   "tests": [
+    {
+     "skill": "chemical_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_1",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_2",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_3",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_5",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_6",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "6",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "basic_electrochemistry",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_7",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "7",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "conductance_kohlrausch",
+     "w": 0.5
+    },
+    {
+     "skill": "chemical_equilibrium",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_8",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "8",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "chemical_equilibrium",
+     "w": 0.7
+    },
+    {
+     "skill": "second_law_entropy",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_9_b",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "9(b)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_mse2026_b4689d_s9",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_10_a",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "10(a)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_mse2026_b4689d_s10",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_10_b",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "10(b)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_mse2026_b4689d_s10",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_other_0d9bf9_p1",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_0d9bf94b2dfb",
+   "exam": "Other",
+   "year": null,
+   "number": "P1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_other_0d9bf9_p2",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_0d9bf94b2dfb",
+   "exam": "Other",
+   "year": null,
+   "number": "P2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_chx02_other_0d9bf9_p3",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_0d9bf94b2dfb",
+   "exam": "Other",
+   "year": null,
+   "number": "P3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "n_chx02_020170_d4af11b9_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_d4af11b9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_7d3fa7bc_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_7d3fa7bc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_64cb7d5a_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_64cb7d5a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_101aed6e_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_101aed6e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_979c3c36_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_979c3c36",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_7a2ce62c_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_7a2ce62c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_a4a427e4_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_a4a427e4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_56fbb2a9_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_56fbb2a9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_ecfb4ee9_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_ecfb4ee9",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "zeroth_first_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_ae84c908_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_ae84c908",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_bfdf7be2_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_bfdf7be2",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_a52cfffe_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_a52cfffe",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_f9e2c20b_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_f9e2c20b",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_0ec45710_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_0ec45710",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 0.6
+    },
+    {
+     "skill": "second_law_entropy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_4a4234a2_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_4a4234a2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_a52dca50_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_a52dca50",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_7be9c6fe_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_7be9c6fe",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_59f890a8_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_59f890a8",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_ec974376_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_ec974376",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_c98e06df_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_c98e06df",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_a5c9bbde_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_a5c9bbde",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_f0d94bd0_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_f0d94bd0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_2be1a81f_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_2be1a81f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 0.6
+    },
+    {
+     "skill": "second_law_entropy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_3f5a60e0_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_3f5a60e0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 0.6
+    },
+    {
+     "skill": "phase_change_third_law",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_3a55ac3c_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_3a55ac3c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_df7fb121_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_df7fb121",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_b2253044_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_b2253044",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_1c6b3da1_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_1c6b3da1",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "phase_change_third_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_262c8bfc_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_262c8bfc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_08b54428_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_08b54428",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_b1103eeb_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_b1103eeb",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_4d4c0c20_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_4d4c0c20",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_7e32de62_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_7e32de62",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_9b36f998_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_9b36f998",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_2cb7f4d9_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_2cb7f4d9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_91d13973_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_91d13973",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_750fb2e4_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_750fb2e4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_6b566936_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_6b566936",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_7e6064fd_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_7e6064fd",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "chemical_equilibrium",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_1ca6834e_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_1ca6834e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "chemical_equilibrium",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_3aa86256_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_3aa86256",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "chemical_equilibrium",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_3307b404_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_3307b404",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "chemical_equilibrium",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_2dfe3d3c_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_2dfe3d3c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "chemical_equilibrium",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_6243697c_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_6243697c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "chemical_equilibrium",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_7dc64a5a_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_7dc64a5a",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "conductance_kohlrausch",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_5e068ea3_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_5e068ea3",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "conductance_kohlrausch",
+     "w": 0.6
+    },
+    {
+     "skill": "chemical_equilibrium",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_2978b606_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_2978b606",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_30d4b333_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_30d4b333",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "second_law_entropy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_43ca3f92_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_43ca3f92",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "basic_electrochemistry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_0f6afad7_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_0f6afad7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "basic_electrochemistry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_727dd15b_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_727dd15b",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "basic_electrochemistry",
+     "w": 0.6
+    },
+    {
+     "skill": "chemical_equilibrium",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_f110a727_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_f110a727",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "basic_electrochemistry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_226e78b1_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_226e78b1",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "basic_electrochemistry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_956a57d1_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_956a57d1",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "basic_electrochemistry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_f154dcc3_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_f154dcc3",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "conductance_kohlrausch",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_d9fdad2e_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_d9fdad2e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "conductance_kohlrausch",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_6b6d609f_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_6b6d609f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "conductance_kohlrausch",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_020170_c2551adc_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_0201705bffdf",
+   "derived_from": "n_chx02_020170_c2551adc",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "basic_electrochemistry",
+     "w": 0.5
+    },
+    {
+     "skill": "conductance_kohlrausch",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_edfdec_c8622ad2_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_edfdec7be394",
+   "derived_from": "n_chx02_edfdec_c8622ad2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stereo_regio_chemistry",
+     "w": 0.6
+    },
+    {
+     "skill": "axial_chirality",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_edfdec_6c3f4189_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_edfdec7be394",
+   "derived_from": "n_chx02_edfdec_6c3f4189",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stereo_regio_chemistry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_edfdec_a8b92db8_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_edfdec7be394",
+   "derived_from": "n_chx02_edfdec_a8b92db8",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stereo_regio_chemistry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_chx02_edfdec_acb1f106_d1",
+   "course_id": "CHX02",
+   "source_kind": "derived",
+   "from_source": "src_edfdec7be394",
+   "derived_from": "n_chx02_edfdec_acb1f106",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stereo_regio_chemistry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_chx02_ese2025_19fdfc_1",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "symmetry elements of molecules"
+  },
+  {
+   "id": "q_chx02_ese2025_19fdfc_9",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_19fdfca11798",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "9",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "organic reaction products"
+  },
+  {
+   "id": "q_chx02_tutorial_e36f4d_4",
+   "course_id": "CHX02",
+   "source_kind": "tutorial",
+   "from_source": "src_e36f4dd1df9b",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "symmetry elements of molecules"
+  },
+  {
+   "id": "q_chx02_quiz2026_831852_2_b",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_831852be9200",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_quiz2026_831852_s2",
+   "missing": "ionic strength of electrolyte solutions"
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_4",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "partial molar volumes of solution components"
+  },
+  {
+   "id": "q_chx02_mse2026_b4689d_9_a",
+   "course_id": "CHX02",
+   "source_kind": "pyq",
+   "from_source": "src_b4689d63b482",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "9(a)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_chx02_mse2026_b4689d_s9",
+   "missing": "Raoult's law and Henry's law"
+  }
+ ]
+}

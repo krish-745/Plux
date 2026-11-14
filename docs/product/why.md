@@ -1,7 +1,7 @@
 ---
 stream: 1
 owner: product-lead
-sections: "§1 The problem, §4.6, Appendix B"
+sections: "§1 The problem, §4.6, Appendices B and C"
 read_when: "You need the reasoning or history behind a choice, or are writing the pitch"
 depends_on: "index"
 ---
@@ -48,3 +48,60 @@ Funda does not compete with outside courses. The rule is: **learn anywhere, prov
 - Outside research on learning products and learning science, used for: one proof a day as the streak rule, never refusing help, reactions tied to performance, showing the student their model, and the definition of repeated failure in the struggle protocol.
 
 <!-- /prd:19 -->
+
+<!-- prd:20 -->
+## Appendix C: reasoning behind the requirements
+
+Moved here from the requirement files (T011 idea 2) so they keep only what must be true. Each heading names the section the reasoning belongs to; that section has a "Why: why.md" line where the text was.
+
+### §5 Explore, then converge
+
+This is our product instinct and a core idea of Funda. No published study or product we found does it [untested].
+
+### §5.1 The idea
+
+A first-year who is trying design, coding and event management at once is not confused. They are sampling. The usual tools punish this: each one assumes a single fixed goal, so the student either lies to the tool or gets a plan that is wrong within a month.
+
+Funda treats holding several goals as the normal early state, makes each one cheap to try, collects honest evidence on all of them, and brings the student to a well-informed choice at natural moments in the institute's calendar.
+
+### §5.7 Committing
+
+Committing gets its own moment because a stated commitment changes behaviour.
+
+### §8.2 Hints and points
+
+We discussed charging for hints. The better mechanism is already in the design: a hint lowers evidence strength, which halves the points earned. The incentive is identical and help is never behind a price.
+
+### §8.2 Paying
+
+This settles the open question of "how much the user can pay".
+
+### §8.3 Pace and support
+
+We discussed many modes: learn, practice, revision, pressure, guided, free. They reduce to two dials and one derived state.
+
+### §8.5 The struggle protocol
+
+Our team's observation was that every skill has a hill where most people quit, and that getting over it with a hand held is what makes the rest enjoyable.
+
+### §7.3 Live-generated lessons
+
+This settles the question of scripted versus generated lessons.
+
+### §7.3 Answers computed by code
+
+A weak model can produce a dull lesson. It cannot mark a right answer wrong.
+
+### §7.6 Admin
+
+Adobe said it will test with the admin page: add a course, ask for a plan, see whether the course is used.
+
+### §7.6 The time machine
+
+The time machine is how adaptation is demonstrated without months of real use, which the PS explicitly asks for.
+
+### §10.1 Card count
+
+Thirty-five cards is above the PS's indicative 20 to 30. That is deliberate (four journeys in the prototype's card style) and the leads can trim it; the card list is an open question in `ops/status.md`.
+
+<!-- /prd:20 -->

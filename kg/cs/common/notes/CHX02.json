@@ -1,0 +1,1318 @@
+[
+ {
+  "id": "n_chx02_020170_d4af11b9",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Systems, heat and work definitions",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "zeroth_first_law",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_7d3fa7bc",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Internal energy and the first law",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "zeroth_first_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_64cb7d5a",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Expansion work and isothermal expansion",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "zeroth_first_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_101aed6e",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Zeroth law of thermodynamics",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "zeroth_first_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_979c3c36",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Heat transactions and calorimetry",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "zeroth_first_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_7a2ce62c",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Heat capacity at constant volume",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "zeroth_first_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_a4a427e4",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Enthalpy and heat capacity at constant pressure",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "zeroth_first_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_56fbb2a9",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Adiabatic changes and standard enthalpies",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "zeroth_first_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_ecfb4ee9",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Enthalpy of hydration from a cycle",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "zeroth_first_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_ae84c908",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Second law statements and entropy",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_bfdf7be2",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Entropy as state function and Carnot cycle",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_a52cfffe",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Carnot efficiency and combined engines",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_f9e2c20b",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Clausius inequality and refrigerators",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_0ec45710",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Entropy of vaporisation and heating",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "phase_change_third_law",
+    "w": 0.6
+   },
+   {
+    "skill": "second_law_entropy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_4a4234a2",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Entropy change for expansion and heating",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_a52dca50",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Statistical entropy and Boltzmann distribution",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_7be9c6fe",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Third law and residual entropy",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "phase_change_third_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_59f890a8",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Reaction entropy and total entropy change",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_ec974376",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Helmholtz and Gibbs energies",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_c98e06df",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Fundamental equation and Gibbs-Helmholtz",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_a5c9bbde",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Physical equilibria and phase transitions",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "phase_change_third_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_f0d94bd0",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Boiling, critical and triple points",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "phase_change_third_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_2be1a81f",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Phase stability and chemical potential",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "phase_change_third_law",
+    "w": 0.6
+   },
+   {
+    "skill": "second_law_entropy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_3f5a60e0",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Pressure effect on chemical potential of ice",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 0.6
+   },
+   {
+    "skill": "phase_change_third_law",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_3a55ac3c",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Clapeyron equation and solid-liquid boundary",
+  "pages": [
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "phase_change_third_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_df7fb121",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Water's unusual phase diagram",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "phase_change_third_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_b2253044",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Liquid-vapour boundary and Clausius-Clapeyron",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "phase_change_third_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_1c6b3da1",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Solid-vapour boundary",
+  "pages": [
+   41
+  ],
+  "covers": [
+   {
+    "skill": "phase_change_third_law",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_262c8bfc",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Partial molar volume",
+  "pages": [
+   42
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_08b54428",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Chemical potential as partial molar Gibbs energy",
+  "pages": [
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_b1103eeb",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Spontaneous mixing of perfect gases",
+  "pages": [
+   46
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_4d4c0c20",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Gibbs energy and entropy of mixing example",
+  "pages": [
+   47
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_7e32de62",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Raoult's law and ideal solutions",
+  "pages": [
+   48
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_9b36f998",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Raoult's law deviations in real mixtures",
+  "pages": [
+   49
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_2cb7f4d9",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Chemical potential of a solvent in a liquid mixture",
+  "pages": [
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_91d13973",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Henry's law for ideal-dilute solutions",
+  "pages": [
+   52
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_750fb2e4",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Solute chemical potential and molality",
+  "pages": [
+   53
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_6b566936",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Activities and standard states",
+  "pages": [
+   54
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_7e6064fd",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Equilibrium, Gibbs energy and reaction quotient",
+  "pages": [
+   55,
+   56
+  ],
+  "covers": [
+   {
+    "skill": "chemical_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_1ca6834e",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Reaction Gibbs energy and equilibrium constant",
+  "pages": [
+   57,
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "chemical_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_3aa86256",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Equilibrium composition and degree of dissociation",
+  "pages": [
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "chemical_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_3307b404",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Molecular origin of the equilibrium constant",
+  "pages": [
+   63
+  ],
+  "covers": [
+   {
+    "skill": "chemical_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_2dfe3d3c",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Response of equilibria to pressure",
+  "pages": [
+   64
+  ],
+  "covers": [
+   {
+    "skill": "chemical_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_6243697c",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Temperature response and van 't Hoff equation",
+  "pages": [
+   65
+  ],
+  "covers": [
+   {
+    "skill": "chemical_equilibrium",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_7dc64a5a",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Conductivity and Kohlrausch's law",
+  "pages": [
+   66,
+   67,
+   68
+  ],
+  "covers": [
+   {
+    "skill": "conductance_kohlrausch",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_5e068ea3",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Weak electrolytes and Ostwald dilution",
+  "pages": [
+   69,
+   70
+  ],
+  "covers": [
+   {
+    "skill": "conductance_kohlrausch",
+    "w": 0.6
+   },
+   {
+    "skill": "chemical_equilibrium",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_2978b606",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Ion activities and mean activity coefficients",
+  "pages": [
+   71,
+   72,
+   73
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_30d4b333",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Ionic strength and extended Debye-Huckel law",
+  "pages": [
+   74
+  ],
+  "covers": [
+   {
+    "skill": "second_law_entropy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_43ca3f92",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Electrochemical cells and half-reactions",
+  "pages": [
+   75,
+   76
+  ],
+  "covers": [
+   {
+    "skill": "basic_electrochemistry",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_0f6afad7",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Types of electrodes",
+  "pages": [
+   77
+  ],
+  "covers": [
+   {
+    "skill": "basic_electrochemistry",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_727dd15b",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Nernst equation and cells at equilibrium",
+  "pages": [
+   78,
+   79,
+   80
+  ],
+  "covers": [
+   {
+    "skill": "basic_electrochemistry",
+    "w": 0.6
+   },
+   {
+    "skill": "chemical_equilibrium",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_f110a727",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Standard electrode potentials",
+  "pages": [
+   81,
+   82,
+   83
+  ],
+  "covers": [
+   {
+    "skill": "basic_electrochemistry",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_226e78b1",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Standard potentials and the Cu+ couple",
+  "pages": [
+   84
+  ],
+  "covers": [
+   {
+    "skill": "basic_electrochemistry",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_956a57d1",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Electrochemical series and applications",
+  "pages": [
+   85,
+   86,
+   87,
+   88
+  ],
+  "covers": [
+   {
+    "skill": "basic_electrochemistry",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_f154dcc3",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Drift speed and ionic mobilities",
+  "pages": [
+   89,
+   90
+  ],
+  "covers": [
+   {
+    "skill": "conductance_kohlrausch",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_d9fdad2e",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Mobility, conductivity and Onsager theory",
+  "pages": [
+   91,
+   92
+  ],
+  "covers": [
+   {
+    "skill": "conductance_kohlrausch",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_6b6d609f",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Transport numbers and moving boundary",
+  "pages": [
+   93
+  ],
+  "covers": [
+   {
+    "skill": "conductance_kohlrausch",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_020170_c2551adc",
+  "course_id": "CHX02",
+  "from_source": "src_0201705bffdf",
+  "title": "Worked problems on ionic strength and cells",
+  "pages": [
+   94,
+   95,
+   96,
+   97
+  ],
+  "covers": [
+   {
+    "skill": "basic_electrochemistry",
+    "w": 0.5
+   },
+   {
+    "skill": "conductance_kohlrausch",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_edfdec_c8622ad2",
+  "course_id": "CHX02",
+  "from_source": "src_edfdec7be394",
+  "title": "Classifying stereoisomers by symmetry",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "stereo_regio_chemistry",
+    "w": 0.6
+   },
+   {
+    "skill": "axial_chirality",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_edfdec_6c3f4189",
+  "course_id": "CHX02",
+  "from_source": "src_edfdec7be394",
+  "title": "Optical activity and its criteria",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "stereo_regio_chemistry",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_edfdec_a8b92db8",
+  "course_id": "CHX02",
+  "from_source": "src_edfdec7be394",
+  "title": "Chirality as non-superimposable mirror images",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "stereo_regio_chemistry",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_chx02_edfdec_acb1f106",
+  "course_id": "CHX02",
+  "from_source": "src_edfdec7be394",
+  "title": "D/L and R/S configuration naming rules",
+  "pages": [
+   6,
+   7,
+   9,
+   10,
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "stereo_regio_chemistry",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

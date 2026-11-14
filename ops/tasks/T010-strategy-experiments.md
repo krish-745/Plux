@@ -43,6 +43,10 @@ Every slot marked **EXP** in D009 gets an experiment: at least 3 strategies (one
 | D1 | tech-1 | Tagging questions and notes to skills | LLM zero-shot · embedding kNN · graph candidates then LLM pick (stream 5's phase 3 code as baseline) | Precision and recall on 100 hand-labelled items |
 | D2 | tech-1 | Difficulty of new items | LLM estimate · embedding regression · none (Elo learns it) | Correlation with simulated truth; feeds A3 |
 
+## X00 status (tech-pm, 2026-11-12)
+
+Usable on `wbs/2.2-harness`: `python -m evals` runs simulator sim-1 (all nine validity checks pass) and prints the 13 measures. Simulator design, limits and bars are in `evals/README.md`. sim-1 freezes on 17 Nov. Before then, tech-2: do the A-experiments need prerequisite links between cards, or truth at the leaf level? sim-1 has neither.
+
 ## Dates
 
 | When | What |

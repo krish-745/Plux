@@ -1,0 +1,54 @@
+{
+  "course_id": "CSX29",
+  "course_name": "Object-Oriented Programming",
+  "course_type": "DE",
+  "semester": 6,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "oop_intro", "name": "Introduction to object-oriented programming", "source": "syllabus", "children": [
+      {"id": "procedural_vs_oop", "name": "Programming paradigms and the benefits of OOP", "source": "syllabus", "requires": ["programming_paradigms_overview"]},
+      {"id": "classes_objects_methods", "name": "Classes, objects and methods", "source": "syllabus", "requires": ["procedural_vs_oop", "c_struct_basics"]}
+    ]},
+    {"id": "oop_classes_objects", "name": "Classes and objects", "source": "syllabus", "children": [
+      {"id": "defining_classes", "name": "Defining classes: fields, methods and this", "source": "syllabus", "requires": ["classes_objects_methods"]},
+      {"id": "constructors_destructors", "name": "Constructors and destructors", "source": "syllabus", "requires": ["defining_classes"]},
+      {"id": "object_lifecycle_memory", "name": "Object lifecycle, heap allocation and garbage collection", "source": "syllabus", "requires": ["constructors_destructors", "c_free_and_leaks"]},
+      {"id": "static_members", "name": "Static vs. instance members", "requires": ["defining_classes"]}
+    ]},
+    {"id": "encapsulation", "name": "Encapsulation and data hiding", "source": "syllabus", "children": [
+      {"id": "access_modifiers", "name": "Access modifiers: public, private, protected", "source": "syllabus", "requires": ["defining_classes"]},
+      {"id": "getters_setters_invariants", "name": "Getters, setters and keeping data valid", "source": "syllabus", "requires": ["access_modifiers"]}
+    ]},
+    {"id": "inheritance_polymorphism", "name": "Inheritance and polymorphism", "source": "syllabus", "children": [
+      {"id": "inheritance_basics", "name": "Base and derived classes, super calls", "source": "syllabus", "requires": ["access_modifiers", "constructors_destructors"]},
+      {"id": "method_overloading", "name": "Method overloading", "source": "syllabus", "requires": ["defining_classes"]},
+      {"id": "method_overriding", "name": "Method overriding", "source": "syllabus", "requires": ["inheritance_basics"]},
+      {"id": "dynamic_binding", "name": "Dynamic binding and virtual dispatch", "source": "syllabus", "requires": ["method_overriding"]}
+    ]},
+    {"id": "abstraction_interfaces", "name": "Abstraction and interfaces", "source": "syllabus", "children": [
+      {"id": "abstract_classes", "name": "Abstract classes and methods", "source": "syllabus", "requires": ["dynamic_binding"]},
+      {"id": "interfaces", "name": "Interfaces and implementing them", "source": "syllabus", "requires": ["abstract_classes"]},
+      {"id": "multiple_inheritance", "name": "Multiple inheritance and the diamond problem", "source": "syllabus", "requires": ["interfaces"]}
+    ]},
+    {"id": "oo_design", "name": "Object-oriented design principles", "source": "syllabus", "children": [
+      {"id": "solid_principles", "name": "SOLID principles", "source": "syllabus", "requires": ["interfaces"]},
+      {"id": "design_patterns", "name": "Design patterns", "source": "syllabus", "children": [
+        {"id": "singleton_pattern", "name": "Singleton", "source": "syllabus", "requires": ["static_members"]},
+        {"id": "factory_pattern", "name": "Factory", "source": "syllabus", "requires": ["interfaces"]},
+        {"id": "observer_pattern", "name": "Observer", "source": "syllabus", "requires": ["interfaces"]}
+      ]},
+      {"id": "uml_class_diagrams", "name": "UML class and sequence diagrams", "source": "syllabus", "requires": ["inheritance_basics"]}
+    ]},
+    {"id": "oop_exceptions_io", "name": "Exception handling and file I/O", "source": "syllabus", "children": [
+      {"id": "exceptions", "name": "Throwing, catching and defining exceptions", "source": "syllabus", "requires": ["inheritance_basics", "c_error_handling"]},
+      {"id": "oop_file_io", "name": "File input and output with streams", "source": "syllabus", "requires": ["exceptions", "c_file_text_io"]},
+      {"id": "gui_event_handling", "name": "Basic GUIs and event handling", "requires": ["observer_pattern"]}
+    ]},
+    {"id": "oop_advanced", "name": "Advanced OOP concepts", "source": "syllabus", "children": [
+      {"id": "generics_templates", "name": "Generic programming and templates", "source": "syllabus", "requires": ["interfaces"]},
+      {"id": "reflection_metadata", "name": "Reflection and metadata", "source": "syllabus", "requires": ["defining_classes"]},
+      {"id": "oop_multithreading", "name": "Multithreading with objects: threads, synchronised methods", "source": "syllabus", "requires": ["thread_synchronization", "defining_classes"]}
+    ]}
+  ]
+}

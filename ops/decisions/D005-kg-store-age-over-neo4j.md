@@ -3,7 +3,7 @@ id: D005
 type: decision
 date: 2026-11-11
 owner: tech lead
-status: agreed
+status: superseded by D013 (2026-11-13): AGE is dropped; Postgres over Neo4j still holds
 source: KG store comparison against docs/PS.md, session on 2026-11-11
 confirms: D003, D004 storage split
 ---

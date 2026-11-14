@@ -1,0 +1,89 @@
+{
+  "course_id": "CSX02",
+  "course_name": "Foundations of Programming",
+  "course_type": "Core",
+  "semester": 1,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "c_programming_basics", "name": "Introduction and programming basics", "source": "syllabus", "children": [
+      {"id": "c_program_structure", "name": "Structure of a C program: headers, main, compile-link-run"},
+      {"id": "c_data_types", "name": "Primitive data types, sizes and variable declaration", "source": "syllabus"},
+      {"id": "c_formatted_io", "name": "Formatted input and output with printf and scanf"}
+    ]},
+    {"id": "c_expressions", "name": "Expressions", "source": "syllabus", "children": [
+      {"id": "c_arithmetic_operators", "name": "Arithmetic, increment and decrement operators", "requires": ["c_data_types"]},
+      {"id": "c_relational_logical_operators", "name": "Relational and logical operators, short-circuit evaluation"},
+      {"id": "c_bitwise_operators", "name": "Bitwise and shift operators", "requires": ["c_data_types"]},
+      {"id": "c_operator_precedence", "name": "Operator precedence and associativity", "requires": ["c_arithmetic_operators", "c_relational_logical_operators"]},
+      {"id": "c_type_conversion", "name": "Implicit type conversion and explicit casts", "requires": ["c_data_types"]}
+    ]},
+    {"id": "c_control_flow", "name": "Control and iterative statements", "source": "syllabus", "children": [
+      {"id": "c_conditionals", "name": "Conditional statements", "children": [
+        {"id": "c_if_else", "name": "if, else-if and nested if", "requires": ["c_relational_logical_operators"]},
+        {"id": "c_switch", "name": "switch-case and fall-through", "requires": ["c_if_else"]}
+      ]},
+      {"id": "c_loops", "name": "Loops", "children": [
+        {"id": "c_while_do_while", "name": "while and do-while loops", "requires": ["c_relational_logical_operators"]},
+        {"id": "c_for_loop", "name": "for loops", "requires": ["c_while_do_while"]},
+        {"id": "c_break_continue", "name": "break and continue", "requires": ["c_for_loop"]},
+        {"id": "c_nested_loops", "name": "Nested loops", "requires": ["c_for_loop"]}
+      ]}
+    ]},
+    {"id": "c_functions", "name": "Functions", "source": "syllabus", "children": [
+      {"id": "c_function_definition_call", "name": "Function prototype, definition, call and return", "requires": ["c_program_structure"]},
+      {"id": "c_pass_by_value", "name": "Passing arguments by value", "requires": ["c_function_definition_call"]},
+      {"id": "c_scope_lifetime", "name": "Variable scope and lifetime: local, global, static", "requires": ["c_function_definition_call"]}
+    ]},
+    {"id": "c_arrays", "name": "Arrays", "source": "syllabus", "children": [
+      {"id": "c_1d_arrays", "name": "Declaring, initialising and indexing 1D arrays", "requires": ["c_for_loop"]},
+      {"id": "c_arrays_in_functions", "name": "Passing arrays to functions", "requires": ["c_1d_arrays", "c_pass_by_value"]}
+    ]},
+    {"id": "c_recursion", "name": "Recursion vs. iteration", "source": "syllabus", "children": [
+      {"id": "recursion_base_and_recursive_case", "name": "Writing a recursive function: base case and recursive case", "requires": ["c_function_definition_call", "c_if_else"]},
+      {"id": "recursion_call_stack", "name": "How recursive calls use the call stack", "requires": ["recursion_base_and_recursive_case"]},
+      {"id": "recursion_vs_iteration", "name": "Converting between recursion and iteration, and their trade-offs", "source": "syllabus", "requires": ["recursion_call_stack", "c_for_loop"]}
+    ]},
+    {"id": "c_pointers", "name": "Pointers", "source": "syllabus", "children": [
+      {"id": "c_pointer_basics", "name": "Address-of and dereference operators, pointer declaration", "requires": ["c_data_types"]},
+      {"id": "c_pointer_arithmetic", "name": "Pointer arithmetic", "requires": ["c_pointer_basics"]},
+      {"id": "c_pass_by_reference", "name": "Passing pointers to functions to modify arguments", "requires": ["c_pointer_basics", "c_pass_by_value"]},
+      {"id": "c_pointer_array_relation", "name": "Relationship between arrays and pointers", "requires": ["c_pointer_arithmetic", "c_1d_arrays"]}
+    ]},
+    {"id": "c_2d_arrays_pointers", "name": "2D arrays with pointers", "source": "syllabus", "children": [
+      {"id": "c_2d_arrays", "name": "Declaring and traversing 2D arrays", "requires": ["c_1d_arrays", "c_nested_loops"]},
+      {"id": "c_2d_array_pointer_indexing", "name": "Row-major layout and pointer indexing of 2D arrays", "requires": ["c_2d_arrays", "c_pointer_array_relation"]},
+      {"id": "c_array_of_pointers", "name": "Arrays of pointers and pointers to pointers", "requires": ["c_pointer_array_relation"]}
+    ]},
+    {"id": "c_structures", "name": "Structures", "source": "syllabus", "children": [
+      {"id": "c_struct_basics", "name": "Defining structures and accessing members", "requires": ["c_data_types"]},
+      {"id": "c_struct_arrays_nesting", "name": "Arrays of structures and nested structures", "requires": ["c_struct_basics", "c_1d_arrays"]},
+      {"id": "c_struct_pointers", "name": "Pointers to structures and the arrow operator", "requires": ["c_struct_basics", "c_pointer_basics"]},
+      {"id": "c_unions", "name": "Unions and how they differ from structures", "source": "syllabus", "requires": ["c_struct_basics"]},
+      {"id": "c_enums", "name": "Enumerations and their default values"}
+    ]},
+    {"id": "c_strings", "name": "Strings", "source": "syllabus", "children": [
+      {"id": "c_string_char_arrays", "name": "Strings as null-terminated char arrays", "requires": ["c_1d_arrays"]},
+      {"id": "c_string_library", "name": "String library functions: strlen, strcpy, strcmp, strcat", "requires": ["c_string_char_arrays", "c_pointer_array_relation"]},
+      {"id": "c_string_io", "name": "Reading and writing strings safely", "requires": ["c_string_char_arrays", "c_formatted_io"]}
+    ]},
+    {"id": "c_dynamic_memory", "name": "Dynamic memory allocation", "source": "syllabus", "children": [
+      {"id": "c_malloc_calloc", "name": "Allocating memory with malloc and calloc", "source": "syllabus", "requires": ["c_pointer_basics"]},
+      {"id": "c_realloc", "name": "Resizing memory with realloc", "source": "syllabus", "requires": ["c_malloc_calloc"]},
+      {"id": "c_free_and_leaks", "name": "Freeing memory, leaks and dangling pointers", "source": "syllabus", "requires": ["c_malloc_calloc"]}
+    ]},
+    {"id": "c_file_handling", "name": "File handling", "source": "syllabus", "children": [
+      {"id": "c_file_open_close", "name": "Opening and closing files with fopen modes", "requires": ["c_pointer_basics"]},
+      {"id": "c_file_text_io", "name": "Text file I/O: fprintf, fscanf, fgets, fputs", "requires": ["c_file_open_close", "c_formatted_io"]},
+      {"id": "c_file_binary_io", "name": "Binary file I/O: fread and fwrite", "requires": ["c_file_open_close", "c_struct_basics"]}
+    ]},
+    {"id": "c_debugging", "name": "Debugging and error handling", "source": "syllabus", "children": [
+      {"id": "c_compile_errors", "name": "Reading compiler errors and warnings", "requires": ["c_program_structure"]},
+      {"id": "c_runtime_debugging", "name": "Finding runtime bugs with a debugger or tracing", "requires": ["c_compile_errors"]},
+      {"id": "c_error_handling", "name": "Checking return values and handling errors", "requires": ["c_function_definition_call"]}
+    ]},
+    {"id": "contemporary_languages", "name": "Contemporary programming languages and applications", "source": "syllabus", "children": [
+      {"id": "programming_paradigms_overview", "name": "Compiled vs. interpreted and procedural vs. object-oriented languages"}
+    ]}
+  ]
+}
