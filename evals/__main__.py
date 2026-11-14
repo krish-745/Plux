@@ -1,6 +1,6 @@
 """One command for every eval: python -m evals
 
-Order: students check, simulator validity, events.yaml schema, measures table.
+Order: students check, simulator validity, events.yaml schema, KB retrieval gold set, measures table.
 Exit 1 only when one of stream 2's own checks fails. Unwired measures are reported, never failed.
 Results also go to evals/out/results.json so trail findings can quote them.
 """
