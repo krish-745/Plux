@@ -66,10 +66,29 @@ into `src/professor/tracing.py`.
 
 ```bash
 docker compose -f kb/compose.kb.yaml up -d          # or any Postgres 16 with pgvector
-uv run --project kb python kg/build.py --load-seed  # stream 4's seed: the whole graph with its text
+uv run --project kb python kg/build.py --graph cs --load-seed  # stream 4's seed: the whole graph with its text
 ```
 
-Then set `PROFESSOR_GRAPH_SOURCE=postgres` and `DATABASE_URL`. The lab only reads these tables.
+Then set `PROFESSOR_GRAPH_SOURCE=postgres` and `DATABASE_URL`. The server only reads the `kg_*` tables. On start it
+creates the `student_*` tables next to them (`migrations/001_students.sql`, re-runnable): test students only, with
+graph ids kept as text and no foreign keys, so the seed reload (which deletes every `kg_*` row) never blocks on or
+deletes student data.
+
+## Guidance in the chat
+
+One conversation is one test student. The chat asks back for goal, programme and semesters finished, saves them,
+then runs a **placement check** on finished courses (`guidance.py`: goal topics, core first, 2 per course, 10 in all;
+a right answer proves that topic, and all right in a course proves its other goal topics). The plan then comes from
+saved evidence (`plan.py`: step 1 is real, later steps preview the order if each goes well). "test me" runs a
+**prove-it**, the engine's `test_out` (up to 3 questions of rising difficulty, stops at the first miss), on the first
+plan step that has checkable questions. "skip" stops any check.
+
+Answers are checked by code (`checker.py`: MCQ letter, multi-select set, number within 1%). A written answer is judged
+by the model only for questions written from our notes; past-paper, tutorial and assignment text never leaves the
+server. Questions written from notes are preferred, since past-paper text often carries scan noise.
+
+Lab endpoints: `POST /api/lab/chat`, `GET /api/lab/chats[/{id}]`, `GET /api/lab/students[/{id}]` (profile, courses
+done, proof per goal topic, checks with answers, plan history).
 
 ## Tests
 
@@ -78,10 +97,12 @@ cd professor && pytest
 ```
 
 Tests never call a real model: they pass a stand-in for `litellm.completion`. The database tests
-(`tests/test_pg_graph.py`) run only when `PROFESSOR_TEST_DATABASE_URL` points at a database with the seed loaded.
+run only when `PROFESSOR_TEST_DATABASE_URL` points at a database with the seed loaded, and the planning and chat tests
+also need the engine (`PROFESSOR_ENGINE_DIR`, or a tree with `engine/` at the root). **The chat tests wipe the
+`student_*` tables in that database**, so give them their own database, not the one the lab uses.
 
 ## Reset
 
-"Reset students" wipes student data (none exists yet). "Reset everything" also wipes the call log and cache, and
-reloads the graph files. The graph is built offline and only reloaded,
+"Reset students" wipes every `student_*` row (profiles, checks, evidence, plans, conversations); the graph is never
+touched. "Reset everything" also wipes the call log and cache, and reloads the graph from the seed. The graph is built offline and only reloaded,
 never rebuilt. Saved references are kept unless you tick "also clear references".
