@@ -83,6 +83,27 @@ python -m evals.adapters.app_rows --target app_harness   # the app's student/evi
 
 **Known limits.** 15 students have no supported goal or fallback, so the naive app gives them no practice; their logs hold only checks and skipped steps. 9 of the other 48 clear their queue early and have no practice in the last 4 weeks, which replay could misread as dropping out. ADP-09 is read as the share of checks passed per journey (N03 passes more software checks than design checks). The accuracy bar (0.52 against 0.5) is fragile, because practice items follow a staircase that holds accuracy near 50%. The `confidence` column holds sim-1's 0..1 number on every attempt, but the UI asks confidence only in the onboarding check, as Sure, Think so or Guessing. The fix is stashed on the laptop that wrote this, and the regeneration waits on a file lock. Until it lands, ignore `confidence` outside `onboarding_check` rows.
 
+## Transcript cohort: R001-R028 (ordinance cases)
+
+```
+python evals/cohort/pull.py              # the graph extract (git-ignored), once
+python evals/students/records.py         # rebuild records/ and hidden/records/
+python evals/students/check_records.py   # must print PASS; also step 1c of python -m evals
+```
+
+The 63 students above are frozen for T010 (17 Nov), so the rule cases live in a separate cohort with its own seed. Each student has a full graded transcript from the graph extract, SPI and CPI per semester, a registration for this semester, their own remaining semesters (up to 12), DE groups left and credit headroom, a planable goal, and a dated evidence log on the 7 cards with graph topics. `hidden/records/` holds the expected standing per semester, overload, lecture and lab counts, open backlogs and transitional grades.
+
+| Cases | Students |
+| --- | --- |
+| CPI watch (5.0 to under 5.5), below 5.0, under 5.0 twice running, recovered | R001-R008, R020-R022 |
+| F in a core course repeated, F open, F in a DE replaced in its group, DD repeated, repeat worse than the first try, I, X | R009-R015, R022 |
+| Overload allowed (CPI 8 or more from semester 5), too early, CPI just short | R016-R019, R025 |
+| Over six lecture courses, over four lab courses | R020, R021 |
+| Delayed past semester 8 | R011, R020, R022, R028 |
+| Strong vs weak quiz, overclaim, underclaim, rapid guessing, fails a check twice | R023-R027 |
+
+The check recomputes SPI, CPI and standing from the rows itself, and tests each case on the data, not the tag. Rules come from 5.1's `ordinance.py`. What it doesn't say is marked `assumed` in every hidden file, owner tech-3: the letter map, how an uncleared F counts in CPI, I and X left out of CPI, how a course with both lectures and labs counts toward 7.3, which semester each DE group runs in, and semester end dates.
+
 ## Assumptions to replace
 
 | Assumption | Replace with | Owner |
