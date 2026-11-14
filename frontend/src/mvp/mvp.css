@@ -553,6 +553,8 @@
 .mv-cf.claimed::before, .mv-cf.locked::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgb(var(--paper-rgb) / 0.42); pointer-events: none; }
 .mv-cf.locked::before { border-style: dashed; border-color: rgb(var(--paper-rgb) / 0.32); }
 .mv-cf-weight { justify-self: center; padding: 0 max(6px, 6cqw); height: max(18px, 16cqw); display: inline-flex; align-items: center; border-radius: 99px; font-size: max(11px, 8.5cqw); font-weight: 700; line-height: 1; background: color-mix(in srgb, currentColor 12%, transparent); transition: opacity 150ms ease; }
+/* Core is the default, so it carries no tag; the row keeps its height so every card's art sits at the same place */
+.mv-cf.core .mv-cf-weight { visibility: hidden; }
 /* A1: the art is the hero, about two thirds of the card's width, centred between the tag and the title. */
 .mv-cf-art { align-self: center; height: min(76cqw, 100%); width: auto; aspect-ratio: 1; overflow: visible; }
 .mv-cf .ca path { stroke-width: 1.5px; }
