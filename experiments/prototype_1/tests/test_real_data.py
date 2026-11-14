@@ -356,3 +356,28 @@ def test_a_check_asks_separate_quick_questions_answered_in_one_week():
     st.reset_all([prof])
     run_student(Buddy(st), "S028", truth, weeks=1, seed=0)
     assert st.states("S028")[three["micro"]].assessments_taken >= 3  # all three checks in the first week
+
+
+def test_external_material_loads_and_lessons_recommend_resources_that_cover_the_topic():
+    kg, _ = _real_world()
+    assert len(kg.ext_skills) >= 400 and sum(len(v) for v in kg.learning.values()) > 5000
+    assert set(kg.ext_goal_targets) == {"GOAL_SDE", "GOAL_AI"}
+    got = kg.learn_from("recursion_base_and_recursive_case")
+    assert [r.role for r in got] == ["teach", "video", "practice"] and all(r.url.startswith("http") for r in got)
+    # a student who prefers video is shown the video first
+    assert kg.learn_from("recursion_base_and_recursive_case", ["short_video"])[0].role == "video"
+    # a resource has no minutes and is never an item in the week
+    assert not hasattr(got[0], "minutes")
+
+
+def test_a_week_recommends_resources_and_a_self_study_list_without_changing_its_minutes():
+    kg, p, plan, wk = _first_week("S028")
+    lessons = [b for b in wk["blocks"] if b["reason"] != "BRIDGE_VERIFY"]
+    assert any(b.get("recommended") for b in lessons)
+    for b in wk["blocks"]:
+        for r in b.get("recommended", []):
+            assert r["id"] in {x.id for x in kg.learning[b["micro"]]} and r["url"]
+        assert all("url" not in i for i in b["items"])  # recommendations are not week items
+    ss = wk["self_study"]
+    assert 0 < len(ss) <= 5 and all(s["skill"] in kg.ext_skills and s["resources"] for s in ss)
+    assert wk["minutes"] <= wk["budget_minutes"]  # unchanged: the recommendations take no budget

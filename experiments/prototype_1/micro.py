@@ -143,7 +143,7 @@ def bundle(micro: str, kg: KnowledgeGraph, profile: StudentProfile, reason: str)
                 break
             active.append(r)
         pick = (preferred[:1] if _active_share(preferred[:1] + active) >= LESSON_ACTIVE else []) + active
-    return {
+    out = {
         "micro": micro,
         "reason": reason,
         "items": [
@@ -152,6 +152,53 @@ def bundle(micro: str, kg: KnowledgeGraph, profile: StudentProfile, reason: str)
             for r in pick
         ],
     }
+    rec = recommended(micro, kg, profile)
+    if rec:
+        out["recommended"] = rec
+    return out
+
+
+def recommended(skill: str, kg: KnowledgeGraph, profile: StudentProfile, limit: int = 3) -> list[dict]:
+    """Learning resources to read, watch or practise with for a skill: not timed, not answered, not counted in the week.
+    The student's preferred modality moves that kind to the front."""
+    return [
+        {"id": r.id, "role": r.role, "title": r.title, "url": r.url, "licence": r.licence, "course": r.course}
+        for r in kg.learn_from(skill, profile.preferred_modalities, limit)
+    ]
+
+
+SELF_STUDY_LIMIT = 5
+SELF_STUDY_MIN_PREREQ = 0.50  # the CSE prerequisites of a self-study topic should be at least this likely known
+
+
+def self_study(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], profile: StudentProfile) -> list[dict]:
+    """Skills the goal needs that only the external material defines. They have no questions, so they cannot be
+    checked or proven and stay out of the week's blocks; they are offered as a reading list, foundations first.
+    A topic comes up only when its CSE prerequisites look known, and after its own external prerequisites."""
+    targets = kg.ext_goal_targets.get(goal.id, {})
+    if not targets:
+        return []
+    depth: dict[str, int] = {}
+
+    def d(s: str, seen=()) -> int:
+        if s not in depth:
+            deps = [p for p in kg.ext_skills[s]["requires"] if p in kg.ext_skills and p not in seen]
+            depth[s] = 1 + max((d(p, seen + (s,)) for p in deps), default=-1)
+        return depth[s]
+
+    ready = []
+    for s, w in targets.items():
+        if s not in kg.ext_skills or not kg.learning.get(s):
+            continue
+        cse_pre = [p for p in kg.ext_skills[s]["requires"] if p in states]
+        if any(states[p].predicted_mean < SELF_STUDY_MIN_PREREQ for p in cse_pre):
+            continue
+        ready.append((d(s), -w, s))
+    out = []
+    for _, negw, s in sorted(ready)[:SELF_STUDY_LIMIT]:
+        out.append({"skill": s, "name": kg.ext_skills[s]["name"], "area": kg.ext_skills[s]["area"], "w": -negw,
+                    "resources": recommended(s, kg, profile)})
+    return out
 
 
 def flagged(s: SkillKTState) -> bool:
@@ -396,6 +443,7 @@ def build_week(
         "held": held,
         "unverified": [k for k in needed if flagged(states[k])],
         "no_material": no_material,
+        "self_study": self_study(goal, kg, states, profile),
         # due a check, but the catalogue has no question for it: it cannot be confirmed until one is written
         "no_check_material": [
             k for k in needed if bridge_due(states[k]) and not any(not r.passive for r in kg.resources_for(k))

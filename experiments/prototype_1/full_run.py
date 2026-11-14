@@ -99,6 +99,12 @@ def _week_lines(plan: dict) -> list[str]:
     for b in plan["week"]["blocks"]:
         items = ", ".join(f"{i['activity']} {i['minutes']}m" for i in b["items"])
         out.append(f"- `{b['micro']}` [{b['reason']}] {items}")
+        out += [f"    - learn: {r['role']}: [{r['title']}]({r['url']}) ({r['licence']})" for r in b.get("recommended", [])]
+    ss = plan["week"].get("self_study", [])
+    if ss:
+        out += ["", "Self-study (external topics the goal needs; no questions, so not checked):"]
+        for s in ss:
+            out += [f"- {s['name']} ({s['area']})"] + [f"    - {r['role']}: [{r['title']}]({r['url']})" for r in s["resources"]]
     return out
 
 

@@ -106,6 +106,12 @@ def verify_plan(
         if states[m].proficiency_demonstrated and b["reason"] != "BRIDGE_VERIFY":
             v.append(f"{m} is already proven but planned again")
         order.append(m)
+        known = {r.id for r in kg.learning.get(m, [])}
+        for r in b.get("recommended", []):  # a recommendation names a real resource that covers this topic
+            if r["id"] not in known:
+                v.append(f"{m} recommends {r['id']}, which does not cover it")
+            if not r.get("url"):
+                v.append(f"{m} recommends {r['id']} with no link")
         for i in b["items"]:
             if i["id"] not in kg.resources:
                 v.append(f"unknown resource {i['id']}")
@@ -115,6 +121,13 @@ def verify_plan(
         v.append(f"week uses {total} minutes, budget {profile.weekly_hours_available * 60:.0f}")
     if total and active / total < ACTIVE_SHARE:
         v.append(f"active practice is {active / total:.0%} of the week, under {ACTIVE_SHARE:.0%}")
+    for s in week.get("self_study", []):
+        if s["skill"] not in kg.ext_skills:
+            v.append(f"self-study names unknown skill {s['skill']}")
+        v += [f"self-study {s['skill']} recommends {r['id']}, which does not cover it"
+              for r in s["resources"] if r["id"] not in {x.id for x in kg.learning.get(s["skill"], [])}]
+        if len(week.get("self_study", [])) > 5:
+            v.append("self-study list is longer than 5")
     pos = {m: i for i, m in enumerate(order)}
     for m in order:
         for p in kg.direct_prereqs(m):

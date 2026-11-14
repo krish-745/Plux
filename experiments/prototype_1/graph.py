@@ -46,6 +46,22 @@ class Resource:
 
 
 @dataclass
+class LearningResource:
+    """A learning resource to recommend (external course page, video, problem set, discussion). It is never timed
+    or answered: it carries no minutes, makes no evidence and does not count toward the week's budget."""
+
+    id: str
+    skill: str
+    role: str  # teach | video | practice | discussion | platform
+    title: str
+    url: str
+    licence: str | None
+    w: float  # how much of the skill the resource covers (the graph's `covers` weight)
+    course: str  # the external course it belongs to
+    origin: str = "external"
+
+
+@dataclass
 class Goal:
     id: str
     name: str
@@ -76,6 +92,13 @@ class KnowledgeGraph:
         self.courses: dict[str, Course] = {c["code"]: Course(**c) for c in seed["courses"]}
         self.resources: dict[str, Resource] = {r["id"]: Resource(**r) for r in seed["resources"]}
         self.goals: dict[str, Goal] = {g["id"]: Goal(**g) for g in seed["goals"]}
+        # external material (stream 4, D016): learning resources by skill, the skills only the external areas define,
+        # and each goal's external targets. Empty on the mock seed.
+        self.learning: dict[str, list[LearningResource]] = {}
+        for r in seed.get("learning", []):
+            self.learning.setdefault(r["skill"], []).append(LearningResource(**r))
+        self.ext_skills: dict[str, dict] = {s["id"]: s for s in seed.get("ext_skills", [])}
+        self.ext_goal_targets: dict[str, dict[str, float]] = seed.get("ext_goal_targets", {})
         self.milestones: dict[str, dict] = {m["id"]: m for m in seed["milestones"]}
         self.programme: str | None = seed.get("programme")  # the programme whose semesters and slots the catalogue holds
         self.mutex: list[tuple[str, str]] = [tuple(p) for p in seed.get("mutex", [])]
@@ -136,6 +159,21 @@ class KnowledgeGraph:
 
     def resources_for(self, micro: str) -> list[Resource]:
         return sorted((r for r in self.resources.values() if r.micro == micro), key=lambda r: r.id)
+
+    def learn_from(self, skill: str, prefer: list[str] | None = None, limit: int = 3) -> list[LearningResource]:
+        """The best learning resources for a skill: one to teach it, one video, one to practise, best cover first.
+        `prefer` is the student's modality ("short_video") and moves that role to the front. A discussion or a platform
+        link comes only when nothing else exists."""
+        order = {"teach": 0, "video": 1, "practice": 2, "discussion": 3, "platform": 4}
+        if prefer and any(m in ("short_video", "video") for m in prefer):
+            order["video"] = -1
+        out, seen = [], set()
+        for r in sorted(self.learning.get(skill, []), key=lambda r: (order.get(r.role, 9), -r.w, r.id)):
+            if r.role in seen or (r.role in ("discussion", "platform") and out):
+                continue
+            seen.add(r.role)
+            out.append(r)
+        return out[:limit]
 
     def courses_teaching(self, micro: str) -> list[str]:
         return sorted(c.code for c in self.courses.values() if micro in c.teaches)

@@ -211,8 +211,58 @@ def question_minutes(node: dict, medians: dict[str, float]) -> tuple[int, str]:
     return max(MIN_QUESTION_MINUTES, round(marks * MINUTES_PER_MARK)), basis
 
 
+def load_external(graph_dir: str = "cs") -> dict:
+    """External material (stream 4, D016): `<graph>/ext/`. Returns learning resources (by skill), the skills only the
+    external areas define (with their prerequisites), and each goal's external targets from `goals.json`.
+    Empty when the graph has no `ext/` folder."""
+    from experiments.kg import kglib
+
+    root = kglib.BASE / graph_dir
+    if not (root / "ext").is_dir():
+        return {"learning": [], "ext_skills": [], "ext_goal_targets": {}}
+    skills: dict[str, dict] = {}
+
+    def walk(n: dict, parent: str) -> None:
+        kids = n.get("children")
+        if kids:
+            for c in kids:
+                walk(c, n.get("name", parent))
+        elif "ref" not in n:
+            skills[n["id"]] = {"id": n["id"], "name": n["name"], "area": parent, "requires": list(n.get("requires", []))}
+
+    for f in sorted((root / "ext" / "courses").glob("area_*.json")):
+        for t in json.loads(f.read_text(encoding="utf-8"))["topics"]:
+            walk(t, t.get("name", ""))
+    learning = []
+    for f in sorted((root / "ext" / "resources").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        course = d["course"]["name"]
+        for r in d["resources"]:
+            if not r.get("url"):
+                continue
+            for cv in r["covers"]:
+                learning.append(
+                    dict(id=r["id"], skill=cv["skill"], role=r["role"], title=r["title"], url=r["url"],
+                         licence=r.get("licence"), w=float(cv["w"]), course=course)
+                )
+    goals = json.loads((root / "goals.json").read_text(encoding="utf-8"))
+    targets = {
+        gid: {s["skill"]: float(s["w"]) for s in g["skills"] if s["skill"] in skills}
+        for g in goals
+        if (gid := EXT_GOAL.get(g["id"]))
+    }
+    return {"learning": learning, "ext_skills": list(skills.values()), "ext_goal_targets": targets}
+
+
+EXT_GOAL = {"goal_software_engineer": "GOAL_SDE", "goal_ai_engineer": "GOAL_AI"}
+
+
 def build_seed(
-    graph: dict, cards: list[dict] | None = None, goals_from: str = "kg", slots: dict[str, str] | None = None
+    graph: dict,
+    cards: list[dict] | None = None,
+    goals_from: str = "kg",
+    slots: dict[str, str] | None = None,
+    external: bool = True,
 ) -> dict:
     """A full prototype seed from stream 4's graph: leaves, courses, resources and journey goals.
 
@@ -342,7 +392,14 @@ def build_seed(
         goals.append(
             dict(id=gid, name=GOAL_NAMES[gid], targets={lf: GOAL_LEVEL for lf in wts}, weights=dict(wts), milestones=[])
         )
+    ext = load_external() if external else {"learning": [], "ext_skills": [], "ext_goal_targets": {}}
+    # a learning resource for a skill the graph knows (a CSE leaf or an external skill); anything else is dropped
+    known = leafset | {s["id"] for s in ext["ext_skills"]}
+    ext["learning"] = [r for r in ext["learning"] if r["skill"] in known]
     return dict(
+        learning=ext["learning"],
+        ext_skills=ext["ext_skills"],
+        ext_goal_targets=ext["ext_goal_targets"],
         programme=graph.get("program", {}).get("program_name"),
         note="seed from stream 4's graph; goals from the graph's needs edges (sde, ai), else engine/data/cards.sample.json; invented parts: realdata.py",
         micro=[dict(id=lf, requires=sorted(req[lf])) for lf in leaves],
