@@ -73,6 +73,8 @@
 
 /* the print: the card's name big, what it is, and Funda's name small */
 .pk-tag { position: absolute; left: 9%; top: calc(var(--crimp) + 0.9%); font: 700 calc(var(--pw) * 0.034) / 1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 248 236 / 0.8); }
+.pk-tag { transition: opacity 120ms ease-out; }
+.pk-ripping .pk-tag { opacity: 0; }
 .pk-mark { position: absolute; left: 9%; right: 9%; top: 26%; font: 800 calc(var(--pw) * 0.15) / 0.98 var(--ui); letter-spacing: -0.035em; color: #fff8ec; text-wrap: balance; }
 .pk-series { position: absolute; left: 9%; top: 21%; font: 700 calc(var(--pw) * 0.042) / 1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 248 236 / 0.78); }
 .pk-foot { position: absolute; bottom: calc(var(--crimp) + 3.4%); font: 600 calc(var(--pw) * 0.046) / 1 var(--ui); color: rgb(255 248 236 / 0.82); }

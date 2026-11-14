@@ -382,6 +382,8 @@ export function mountPack(o: PackOpts) {
     }
   }
   function start() {
+    /* the tear would cut through "Tear here": the label fades as it starts */
+    root.classList.add('pk-ripping')
     flap.classList.add('on')
     pack.classList.remove('tug')
     pack.classList.add('held')
