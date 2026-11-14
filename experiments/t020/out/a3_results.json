@@ -3,7 +3,7 @@
  "stage": "mastery",
  "baseline": "fixed10",
  "harness": "sim-1@47df556",
- "engine": "52beb12",
+ "engine": "ec6fe6f",
  "scope": "sim-1 only; 15 engine one-leaf cards; 63 students; seeds [1, 2, 3]",
  "params": {
   "usable": 0.15,
@@ -12,7 +12,8 @@
   "hint_credit": 0.5,
   "prior_sd": 1.5,
   "sd_stop": 0.6,
-  "truth": "mastery before the diagnostic"
+  "truth": "mastery before the diagnostic",
+  "learning_during_test": true
  },
  "arms": {
   "fixed10": {

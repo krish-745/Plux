@@ -34,7 +34,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 
 # ---- fixed arm parameters (set before any run; not tuned on the cohort)
-USABLE = 0.15  # M-07 "usable diagnosis": |belief - truth| <= 0.15. Proposed by tech-pm; tech-2 yes, tech lead pending
+USABLE = 0.15  # M-07 "usable diagnosis": |belief - truth| <= 0.15. Proposed by tech-pm; tech-2 and tech lead not yet
 MAX_Q = 12  # PRD 8.6: "find my gaps" stops by 12
 FIXED_N = 10  # A3-a
 HINT_CREDIT = 0.5  # same for every arm: a hinted right answer counts half (the engine's rule)
@@ -140,7 +140,8 @@ def run_card(arm, sim, card, items, T, D, from_elo, to_elo):
         mu, sd = post.mean_sd()
         elo_ab = D.diagnose(cdef, answers, ebank, "gaps").ability[leaf]
         belief = from_elo(elo_ab) if arm in ("fixed10", "elo") else from_elo(mu)
-        trace.append({"belief": belief, "sd": sd, "truth_now": sim.mastery[card]})
+        trace.append({"belief": belief, "elo_belief": from_elo(elo_ab), "post_belief": from_elo(mu), "sd": sd,
+                      "truth_now": sim.mastery[card]})
     if arm == "elo" and engine_stop is None:
         engine_stop = D.diagnose(cdef, answers, ebank, "gaps").asked
     return {"start_truth": start_truth, "trace": trace, "engine_stop": engine_stop}
@@ -161,7 +162,7 @@ def stop_at(arm, run, sd_stop=SD_STOP):
 ARMS = {"fixed10": 1, "elo": 2, "irt": 3, "elo_sd": 3}
 
 
-def run_all(seed, hidden, cards, ctx):
+def run_all(seed, hidden, cards, ctx, learning=True):
     T, D, bank, SimStudent, from_elo, to_elo = ctx
     items = bank()
     out = {arm: [] for arm in ARMS}
@@ -170,12 +171,14 @@ def run_all(seed, hidden, cards, ctx):
             for arm in ARMS:
                 # one simulated student per (student, card, seed): arms see the same student, cards don't share a stream
                 sim = SimStudent.from_hidden(h, run_seed=f"{seed}-{card}")
+                if not learning:  # side run: the student does not learn while answering
+                    sim.learning_rate = 0.0
                 out[arm].append(run_card(arm, sim, card, items[card], T, D, from_elo, to_elo))
     return out
 
 
 def summarise(arm, runs, sd_stop=SD_STOP):
-    usable, usable_now, sq, asked = [], [], [], []
+    usable, usable_now, sq, asked, bias_e, bias_p = [], [], [], [], [], []
     for r in runs:
         k = stop_at(arm, r, sd_stop)
         t = r["trace"][k - 1]
@@ -183,13 +186,26 @@ def summarise(arm, runs, sd_stop=SD_STOP):
         usable_now.append(abs(t["belief"] - t["truth_now"]) <= USABLE)
         sq.append((t["belief"] - r["start_truth"]) ** 2)
         asked.append(k)
+        bias_e.append(t["elo_belief"] - r["start_truth"])
+        bias_p.append(t["post_belief"] - r["start_truth"])
     curve = []
     for k in range(1, MAX_Q + 1):
         pts = [abs(r["trace"][k - 1]["belief"] - r["start_truth"]) <= USABLE for r in runs if len(r["trace"]) >= k]
         curve.append(round(statistics.mean(pts), 4) if pts else None)
     return {"usable": statistics.mean(usable), "usable_truth_at_stop": statistics.mean(usable_now),
             "rmse": math.sqrt(statistics.mean(sq)), "median_q": statistics.median(asked),
-            "mean_q": statistics.mean(asked), "curve": curve}
+            "mean_q": statistics.mean(asked), "curve": curve,
+            "bias_elo_belief": statistics.mean(bias_e), "bias_post_belief": statistics.mean(bias_p),
+            "bands": _bands(arm, runs, sd_stop)}
+
+
+def _bands(arm, runs, sd_stop):
+    out = {}
+    for lo, hi in ((0, .2), (.2, .4), (.4, 1.01)):
+        pts = [abs(r["trace"][stop_at(arm, r, sd_stop) - 1]["belief"] - r["start_truth"]) <= USABLE
+               for r in runs if lo <= r["start_truth"] < hi]
+        out[f"{lo}-{min(hi, 1)}"] = [len(pts), round(statistics.mean(pts), 3) if pts else None]
+    return out
 
 
 def repro(ctx, hidden, cards):
@@ -220,6 +236,7 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     ap.add_argument("--out", default=str(REPO / "experiments" / "t020" / "out"))
     ap.add_argument("--repro", action="store_true")
+    ap.add_argument("--no-learning", action="store_true", help="side run: sim students do not learn while answering")
     a = ap.parse_args(argv)
     T, D, bank, SimStudent, from_elo, to_elo, load_hidden, sim_version, hp = _load()
     ctx = (T, D, bank, SimStudent, from_elo, to_elo)
@@ -230,11 +247,11 @@ def main(argv=None):
         return
     per_seed = {}
     for s in a.seeds:
-        runs = run_all(s, hidden, cards, ctx)
+        runs = run_all(s, hidden, cards, ctx, learning=not a.no_learning)
         per_seed[s] = {arm: summarise(arm, runs[arm]) for arm in ARMS}
         per_seed[s]["_sweep"] = {f"{arm}@sd{x}": summarise(arm, runs[arm], x) for arm in ("irt", "elo_sd")
                                  for x in SD_SWEEP}
-    again = run_all(a.seeds[0], hidden, cards, ctx)
+    again = run_all(a.seeds[0], hidden, cards, ctx, learning=not a.no_learning)
     rerun_same = float(all(summarise(arm, again[arm]) == per_seed[a.seeds[0]][arm] for arm in ARMS))
 
     harness = f"{sim_version}@{_commit(hp)}"
@@ -242,7 +259,8 @@ def main(argv=None):
                "engine": _commit(REPO), "scope": f"sim-1 only; {len(cards)} engine one-leaf cards; "
                f"{len(hidden)} students; seeds {a.seeds}",
                "params": {"usable": USABLE, "max_q": MAX_Q, "fixed_n": FIXED_N, "hint_credit": HINT_CREDIT,
-                          "prior_sd": PRIOR_SD, "sd_stop": SD_STOP, "truth": "mastery before the diagnostic"},
+                          "prior_sd": PRIOR_SD, "sd_stop": SD_STOP, "truth": "mastery before the diagnostic",
+                          "learning_during_test": not a.no_learning},
                "arms": {}}
     for arm, cx in ARMS.items():
         col = [per_seed[s][arm] for s in a.seeds]
@@ -252,7 +270,7 @@ def main(argv=None):
             "belief_rmse": [round(c["rmse"], 4) for c in col],
             "rerun_same": rerun_same}}
     detail = {"per_seed": {str(s): v for s, v in per_seed.items()}}
-    out = Path(a.out)
+    out = Path(a.out) / ("no_learning" if a.no_learning else "")
     out.mkdir(parents=True, exist_ok=True)
     (out / "a3_results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     (out / "a3_detail.json").write_text(json.dumps(detail, indent=1), encoding="utf-8")
@@ -260,7 +278,8 @@ def main(argv=None):
         c = [per_seed[s][arm] for s in a.seeds]
         print(f"{arm:8} usable {[round(x['usable'], 3) for x in c]}  at-stop-truth "
               f"{[round(x['usable_truth_at_stop'], 3) for x in c]}  medQ {[x['median_q'] for x in c]}  "
-              f"rmse {[round(x['rmse'], 3) for x in c]}")
+              f"rmse {[round(x['rmse'], 3) for x in c]}  bias elo/post {round(c[0]['bias_elo_belief'], 3)}/"
+              f"{round(c[0]['bias_post_belief'], 3)}  bands {c[0]['bands']}")
     print("rerun_same", rerun_same, "->", out / "a3_results.json")
 
 
