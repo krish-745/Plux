@@ -1,0 +1,63 @@
+# How an option wins: gates, weights and the winner rule (evals/plans/4c-engine-master-plan.md section 14).
+# Status: PROPOSED (tech-pm, 2026-11-14). The tech lead approves before T010 uses it; weights are untested.
+# Read by evals/scorecard.py. Every metric names the PS line or measure it serves.
+#
+# better: higher | lower.  scale: the difference that counts as a full point (score +-1 at one scale).
+# Smaller differences score in proportion; differences inside the seed-to-seed spread score 0 (a tie).
+
+version: 1
+status: proposed
+
+# PS section 7 gives Personalisation, Adaptation and Mastery 15% each. Decided 2026-11-14 (tech-pm): equal.
+stages: {personalisation: 1, adaptation: 1, mastery: 1}
+
+veto_weight: 20      # an arm clearly worse than the baseline on a metric weighted >= this cannot win
+tie_margin: 0.05     # weighted scores this close are a tie; the simpler arm (lower complexity) wins
+sensitivity: 10      # each weight is moved by +-this; if the winner flips, the leads decide, not the metric
+
+# Pass/fail. An arm that fails one is out, whatever it scores. Checked only where the metric is reported;
+# an unreported gate makes the result provisional, never a pass.
+gates:
+  - {metric: plan_valid, op: "==", value: 1.0, source: "PS 7 'valid against all constraints'; M-03"}
+  - {metric: kb_only, op: "==", value: 1.0, source: "PS 7 'only courses that exist in the knowledge base'; M-04"}
+  - {metric: mastered_reassigned, op: "==", value: 0, source: "PS 7 'without redundant content'; M-05"}
+  - {metric: rerun_same, op: "==", value: 1.0, source: "PS 7 Engineering 'consistent results on re-runs'; M-06"}
+  - {metric: same_grade, op: "==", value: 1.0, source: "PS 7 'grading reliable'; M-08"}
+  - {metric: claims_never_prove, op: "==", value: 1.0, source: "PS 7 'mastery based on tested evidence'; PS 3 self-declared skills are weak"}
+  - {metric: infeasible_names_option, op: "==", value: 1.0, source: "PS 7 'say clearly when a request is not possible and offer the best valid option'"}
+  - {metric: strong_vs_weak_differs, op: "==", value: 1.0, source: "PS 7 'Demonstrating adaptation': same persona, strong vs weak quiz"}
+  - {metric: works_without_model, op: "==", value: 1.0, source: "PS 7 Engineering 'graceful handling of LLM timeouts'"}
+  - {metric: llm_computes_checkable, op: "==", value: 0, source: "PS 5 rule checks, credit totals and scheduling are deterministic"}
+
+# Limits measured against the baseline arm. Decided 2026-11-14 (tech-pm): up to 2 extra checks per card
+# are worth it to cut false-Proven towards 3%.
+relative_gates:
+  - {metric: checks_to_proven, max_increase: 2, source: "tech-pm 2026-11-14; over-practice budget"}
+
+targets:  # reported next to each arm; not used in the score
+  false_proven: 0.03
+
+metrics:
+  personalisation:
+    plan_fit:            {weight: 35, better: higher, scale: 0.10, source: "PS 7 'reflect the student's skills, gaps, goal and preferences'; share of different-evidence pairs given different plans"}
+    infeasible_quality:  {weight: 20, better: higher, scale: 0.10, source: "PS 7 'say clearly when not possible'; human rating 0-1, kappa reported"}
+    time_realism:        {weight: 20, better: higher, scale: 0.05, source: "PS 7 'realistic for the semester calendar and weekly time'"}
+    explanation_truth:   {weight: 15, better: higher, scale: 0.05, source: "PS 7 'citing course codes'; claim-check pass rate (codes and numbers)"}
+    tokens_per_plan:     {weight: 5,  better: lower,  scale: 1000, source: "PS 7 Engineering 'token cost'"}
+    latency_p50_ms:      {weight: 5,  better: lower,  scale: 500,  source: "PS 7 Engineering 'latency'"}
+  adaptation:
+    event_coverage:      {weight: 30, better: higher, scale: 0.09, source: "PS 7 'behaviour, goal changes, interest-evidence mismatch and overrides'; M-09 share of 11"}
+    churn:               {weight: 25, better: lower,  scale: 0.5,  source: "PS 7 'efficiently, without redundant content'; M-16 unrequired moves per event"}
+    tradeoff_stated:     {weight: 20, better: higher, scale: 0.05, source: "PS 7 'explain the trade-offs'; share of changes with every change field"}
+    struggle_lead_time:  {weight: 8,  better: lower,  scale: 1.0,  source: "PS 7 'based on behaviour'; attempts from onset to flag"}
+    struggle_false_alarms: {weight: 7, better: lower, scale: 2.0,  source: "same; flags per 100 attempts with no struggle"}
+    override_honoured:   {weight: 10, better: higher, scale: 0.05, source: "PS 7 'student overrides (e.g. rejecting a recommended course)'"}
+  mastery:
+    false_proven:        {weight: 30, better: lower,  scale: 0.02, source: "PS 7 'determine whether the target skill was acquired'; M-14"}
+    checks_to_proven:    {weight: 15, better: lower,  scale: 1.0,  source: "PS 7 'efficiently'; over-practice, M-15"}
+    diagnosis_usable:    {weight: 10, better: higher, scale: 0.05, source: "PS 7 'diagnostic short and adaptive'; M-07 usable share"}
+    diagnosis_questions: {weight: 10, better: lower,  scale: 1.0,  source: "same; M-07 median questions"}
+    calibration_ece:     {weight: 8,  better: lower,  scale: 0.01, source: "PS 7 'weighing evidence by its reliability'"}
+    belief_rmse:         {weight: 7,  better: lower,  scale: 0.01, source: "same; error vs hidden truth"}
+    reviews_per_card:    {weight: 10, better: lower,  scale: 0.5,  source: "keeps proof valid over time (A2); PS silent, so weighted low"}
+    generated_items_wrong: {weight: 10, better: lower, scale: 0.02, source: "PS 7 'generated questions ... reliable'"}
