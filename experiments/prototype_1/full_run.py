@@ -134,7 +134,8 @@ def report_student(kg, st: Store, sid: str, out: Path, weeks: int, notes: list[s
     # ---- weekly plans: the plan the student faced at the start of week w = last version before day 7w
     W = [f"# Weekly plans: {sid}", ""]
     for w in range(weeks):
-        before = [v for v in vs if v["event"] is None or v["event"][0] < w * DAYS_PER_WEEK]
+        # the first version, then those an answer made before the week began (the commands come after the run)
+        before = [vs[0]] + [v for v in vs[1:] if v["event"] is not None and v["event"][0] < w * DAYS_PER_WEEK]
         v = before[-1] if w else vs[0]
         wk = v["plan"]["week"]
         mins = sum(i["minutes"] for b in wk["blocks"] for i in b["items"])
@@ -209,11 +210,13 @@ def main(argv=None) -> None:
             notes = []
             plan = st.latest_plan(sid)[1]
             planned = [c for cs in plan["semesters"].values() for c in cs]
-            pick = next((c for c in planned if kg.courses[c].elective_slot), planned[0] if planned else None)
+            des = [c for c in planned if (kg.courses[c].elective_slot or "").startswith("DE-")]
+            pick = next(iter(des), next((c for c in planned if kg.courses[c].elective_slot), planned[0] if planned else None))
             if pick:
                 buddy.reject_course(sid, pick)
                 notes.append(f"- v{st.latest_plan(sid)[0]}: student rejected {pick} ({kg.courses[pick].title})")
-            other = next(g for g in sorted(kg.goals) if g != plan["goal_id"])
+            # switch between the two goals the graph maps to skills, so the new goal can actually move the plan
+            other = "GOAL_AI" if plan["goal_id"] != "GOAL_AI" else "GOAL_SDE"
             buddy.change_goal(sid, other)
             notes.append(f"- v{st.latest_plan(sid)[0]}: goal changed {plan['goal_id']} -> {other}")
             info = report_student(kg, st, sid, out, a.weeks, notes)

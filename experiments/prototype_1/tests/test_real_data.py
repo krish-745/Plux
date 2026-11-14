@@ -171,13 +171,18 @@ def test_full_run_writes_every_version_and_the_reports(tmp_path):
 
     from experiments.prototype_1 import full_run
 
-    full_run.main(["--students", "N01", "--weeks", "1", "--out", str(tmp_path)])
+    full_run.main(["--students", "N01", "--weeks", "2", "--out", str(tmp_path)])
     for name in ("N01_semester_plan.md", "N01_weekly_plans.md", "N01_versions.md", "N01_plans.sqlite", "summary.md"):
         assert (tmp_path / name).exists(), name
     n = sqlite3.connect(tmp_path / "N01_plans.sqlite").execute("select count(*) from plan_versions").fetchone()[0]
     rows = [x for x in (tmp_path / "N01_versions.md").read_text().splitlines() if x.startswith("| ") and x[2].isdigit()]
     assert len(rows) == n > 2  # one row per saved version, including the two commands
     assert "T5_STUDENT_OVERRIDE" in "".join(rows) and "T6_GOAL_SWITCH" in "".join(rows)
+    # week 2 shows the plan after week 1's answers, not the one after the commands that end the run
+    import re
+
+    weeks = re.findall(r"^## Week (\d) \(plan v(\d+)\)", (tmp_path / "N01_weekly_plans.md").read_text(), re.M)
+    assert [int(w) for w, _ in weeks] == [1, 2] and 1 == int(weeks[0][1]) < int(weeks[1][1]) < n - 1
     # the two commands re-solve the semester plan, so the report lists them
     assert "T5_STUDENT_OVERRIDE" in (tmp_path / "N01_semester_plan.md").read_text()
 
