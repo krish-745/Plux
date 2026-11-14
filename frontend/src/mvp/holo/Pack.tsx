@@ -4,8 +4,12 @@
  * team's own card-pack demo (pouch.ts, NOTICE.md); once it is torn the card is fired up out of the pack and becomes an
  * ordinary open card (OpenCard.tsx), which turns over to its back.
  *
- * Sound is off until someone turns it on with the button in the corner. Reduced motion: no flight in, no tear to watch,
- * no ribbons or confetti; a press opens it and the card cross-fades in.
+ * The sequence, about 1.6 s: the pack flies in; nobody touching it, it tears itself across the top after 0.6 s (or the
+ * pointer drags the tear); the torn strip slides off; the card rises out in its foil with a short burst of confetti in
+ * its own colours (36 pieces, gone in 0.9 s); the card settles into the open view. A click off the pack or Escape skips
+ * to the end. Sound is off until someone turns it on with the button in the corner (the sfx hooks are in pouch.ts).
+ *
+ * Reduced motion: no flight in, no tear to watch, no confetti; the card fades in under a "Proven" stamp.
  */
 import { useEffect, useRef, useState } from 'react'
 import { proxy, ref } from 'valtio'
@@ -16,17 +20,36 @@ import { mountPack } from './pouch'
 import { holoOf, sidesOf } from './skill'
 import { sound, startSound } from './sfx'
 
-type Packed = { skill: Skill; home: Element | null; n: number }
+type Packed = { skill: Skill; home: Element | null; n: number; done: () => void }
 export const packed = proxy({ card: null as Packed | null })
 let count = 0
 
 /**
  * Opens a pack with this skill's card in it. `home` is where the card goes when it is put back (its slot on the
- * screen behind); without one it fades out. Does nothing while a pack or a card is already open.
+ * screen behind); without one it fades out. Resolves once the pack has gone: the card put back, or the screen left.
+ * While a pack or a card is already open it does nothing and resolves at once.
  */
-export function openPack(skill: Skill, opts: { home?: Element | null } = {}) {
-  if (packed.card || opened.card) return
-  packed.card = ref({ skill, home: opts.home ?? null, n: ++count })
+export function openPack(skill: Skill, opts: { home?: Element | null } = {}): Promise<void> {
+  if (packed.card || opened.card) return Promise.resolve()
+  return new Promise((done) => {
+    packed.card = ref({ skill, home: opts.home ?? null, n: ++count, done })
+  })
+}
+/** the pack's layer goes, and whoever is waiting on it hears so */
+function clear() {
+  const p = packed.card
+  packed.card = null
+  p?.done()
+}
+
+/** the card's own colours, for its confetti: its fill, a lighter and a deeper shade of it, and paper */
+function colorsOf(s: Skill) {
+  const css = getComputedStyle(document.querySelector('[data-edition]') ?? document.documentElement)
+  const v = (n: string) => css.getPropertyValue(n).trim()
+  const fill = v(s.proof === 'practising' ? '--c-blue' : s.proof === 'fading' ? '--c-lav' : '--c-pis')
+  const paper = v('--paper') || '#f6efe2'
+  if (!fill) return undefined
+  return [fill, `color-mix(in srgb, ${fill} 60%, white)`, `color-mix(in srgb, ${fill} 70%, black)`, paper]
 }
 
 const still = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -39,16 +62,17 @@ export default function PackLayer() {
 
 function Show({ p }: { p: Packed }) {
   const stage = useRef<HTMLDivElement>(null)
-  const fx = useRef<HTMLCanvasElement>(null)
+  const fx = useRef<HTMLDivElement>(null)
   const [reduce] = useState(still)
   const [state, setState] = useState<'on' | 'out'>('on')
   const [torn, setTorn] = useState(false)
   const [loud, setLoud] = useState(sound.on)
   const [said, say] = useState('')
+  const skip = useRef<() => void>(() => {})
 
   function close() {
     setState('out')
-    setTimeout(() => (packed.card = null), 220)
+    setTimeout(clear, 220)
   }
 
   useEffect(() => {
@@ -61,15 +85,17 @@ function Show({ p }: { p: Packed }) {
       series: PROOF_WORD.proven,
       reduce,
       say,
+      colors: colorsOf(s),
       onOpen: (slot, out) => {
         setTorn(true)
         openCard(slot, { ...sidesOf(s), ...holoOf(s), bare: true, home: p.home, kick: out.kick, mouth: out.mouth, onClose: close })
       }
     })
     m.hit.focus({ preventScroll: true })
-    /* before it is torn, Escape or a new screen puts the pack away; after, the open card has them */
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && !opened.card && close()
-    const gone = () => (packed.card = null)
+    /* before it is torn, Escape skips to the end; after, the open card has it. A new screen takes the pack away. */
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && !opened.card && m.skip()
+    skip.current = () => !opened.card && m.skip()
+    const gone = () => clear()
     addEventListener('keydown', key)
     addEventListener('hashchange', gone)
     return () => {
@@ -92,7 +118,7 @@ function Show({ p }: { p: Packed }) {
   return (
     <>
       <div className="pk-layer" data-state={state} data-torn={torn ? '' : undefined} data-still={reduce ? '' : undefined} role="dialog" aria-modal="true" aria-label={`A new card: ${p.skill.t}`}>
-        <div className="pk-backdrop" aria-hidden="true" />
+        <div className="pk-backdrop" aria-hidden="true" onClick={() => skip.current()} />
         <div ref={stage} className="pk-stage" />
         <button className="pk-sound" type="button" aria-pressed={loud} aria-label="Sound" onClick={toggleSound}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -109,12 +135,17 @@ function Show({ p }: { p: Packed }) {
             </g>
           </svg>
         </button>
-        {!torn && <p className="pk-hint">{reduce ? 'Press the pack to open it' : 'Drag across the top to tear it open'}</p>}
+        {!torn && <p className="pk-hint">{reduce ? 'Press the pack to open it' : 'Drag across the top to tear it open, or wait'}</p>}
+        {reduce && torn && (
+          <p className="pk-stamp" aria-hidden="true">
+            Proven
+          </p>
+        )}
         <p className="pk-say" aria-live="polite">
           {said}
         </p>
       </div>
-      <canvas ref={fx} className="pk-fx" aria-hidden="true" />
+      <div ref={fx} className="pk-fx" aria-hidden="true" />
     </>
   )
 }

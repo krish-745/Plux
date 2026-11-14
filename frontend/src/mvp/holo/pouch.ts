@@ -17,8 +17,13 @@ import { sfx } from './sfx'
 export interface PackOpts {
   /** the stage the pack is built in */
   root: HTMLElement
-  /** the confetti canvas, drawn over everything */
-  fx: HTMLCanvasElement
+  /** where the confetti goes: a box over everything; each piece is its own element, moved by transform only */
+  fx: HTMLElement
+  /** the confetti's colours (the card's own); the foil's warm bands without them */
+  colors?: string[]
+  /** the demo's fan of ribbons pouring out of the tear. Off by default: it redraws SVG paths every frame. The torn
+   * strip itself is the ribbon that slides off. */
+  fan?: boolean
   /** printed big on the front */
   mark: string
   /** printed small, top right */
@@ -41,6 +46,10 @@ const SKINS: [string, string][] = [
 /** the ribbons and the confetti, in the foil's warm colours instead of a rainbow */
 const BANDS = ['#f2a65a', '#e9a8a0', '#f9e27a', '#b9d68a', '#e89a3c', '#d98b6a', '#f6d2a2']
 const NR = 35
+/** 36 bits of confetti, each gone 0.9 s after it leaves the pack; the pack tears itself 0.6 s after it appears */
+const BITS = 36
+const LIFE = 0.9
+const AUTO = 600
 const CY = 107.5
 const SPAN = 1500
 const TIP = 36
@@ -81,6 +90,7 @@ let lastSkin = -1
 
 export function mountPack(o: PackOpts) {
   const { root, fx, reduce } = o
+  const fan = !!o.fan
   const handheld = matchMedia('(pointer: coarse)').matches
   const K = handheld ? 8 : 12
   const STEP = handheld ? 3.5 : 2.5
@@ -95,6 +105,7 @@ export function mountPack(o: PackOpts) {
   rays.setAttribute('class', 'pk-rays')
   rays.setAttribute('viewBox', '0 0 100 76')
   flow.append(rays)
+  if (!o.fan) flow.style.display = 'none'
   const pack = el('div', 'pk-pack')
   const front = el('div', 'pk-skin pk-front', `<span class="pk-tag">Tear here ⟶</span><span class="pk-lips"><i class="pk-lip"></i></span><span class="pk-series">${esc(o.series)}</span><b class="pk-mark">${esc(o.mark)}</b><span class="pk-foot pk-l">Funda</span><span class="pk-foot pk-r">1 card</span>`)
   const back = el('div', 'pk-skin pk-back', '<i class="pk-fin"></i><b class="pk-mark pk-sm">Funda</b><p class="pk-blurb">One card, earned</p>')
@@ -169,21 +180,14 @@ export function mountPack(o: PackOpts) {
   let PH = 0
   let gone = false
 
-  /* ── confetti: paper in still air, all on one canvas ── */
-  const fxc = fx.getContext('2d')
-  const BIT = [new Path2D(), new Path2D(), new Path2D('M0-6 1.3-1.3 6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z')]
-  BIT[0]!.arc(0, 0, 4.5, 0, 7)
-  BIT[1]!.roundRect(-3.5, -6, 7, 12, 2)
-  type Bit = { kind: number; fill: string; age?: number; inside?: boolean; lx: number; ly: number; lz: number; up: number; a: number; sp: number; r: number; r0: number; spin: number; c: number; slip: number; glide: number; sc: number; ph: number; x: number; y: number; z: number; vx: number; vy: number; vz: number }
-  let bits: Bit[] = reduce ? [] : Array.from({ length: handheld ? 130 : 240 }, (_, i) => ({ kind: i % 3, fill: [...BANDS, '#fff8ec'][i % 8]!, lx: 0, ly: 0, lz: 0, up: 0, a: 0, sp: 0, r: 0, r0: 0, spin: 0, c: 0, slip: 0, glide: 0, sc: 1, ph: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 }))
-  let fxUsed = false
+  /* ── confetti: a short burst of paper in still air, each piece an element moved by transform and faded by opacity ── */
+  const fill = o.colors?.length ? o.colors : [...BANDS, '#fff8ec']
+  type Bit = { el?: HTMLElement; kind: number; fill: string; age?: number; inside?: boolean; lx: number; ly: number; lz: number; up: number; a: number; sp: number; r: number; r0: number; spin: number; c: number; slip: number; glide: number; sc: number; ph: number; x: number; y: number; z: number; vx: number; vy: number; vz: number }
+  let bits: Bit[] = reduce ? [] : Array.from({ length: BITS }, (_, i) => ({ kind: i % 3, fill: fill[i % fill.length]!, lx: 0, ly: 0, lz: 0, up: 0, a: 0, sp: 0, r: 0, r0: 0, spin: 0, c: 0, slip: 0, glide: 0, sc: 1, ph: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 }))
 
   const measure = () => {
     PW = pack.offsetWidth
     PH = pack.offsetHeight
-    const d = Math.min(handheld ? 1.5 : 2, devicePixelRatio)
-    fx.width = innerWidth * d
-    fx.height = innerHeight * d
   }
 
   /* ── ribbons: a fan pours out of the whole torn part of the opening, the colours repeating across it. Each edge
@@ -573,7 +577,7 @@ export function mountPack(o: PackOpts) {
     }
     /* flows while it is torn, then goes up past the top of the screen, until the last of it has gone */
     glow.to = (state === 'idle' && tear.p.x > 0) || (state === 'open' && !reduce && !drained) ? 1 : 0
-    if (glow.x > 0.003 || glow.to) {
+    if (fan && (glow.x > 0.003 || glow.to)) {
       rays.style.opacity = glow.x.toFixed(3)
       pour(dt)
     }
@@ -627,13 +631,6 @@ export function mountPack(o: PackOpts) {
 
     /* confetti is paper in still air: gravity pulls it as hard as it pulls the pack, drag kills the pop and sets
        how fast it can fall, and it slips from side to side as it tumbles */
-    if (!fxc) return
-    if (fxUsed) {
-      fxc.setTransform(1, 0, 0, 1, 0, 0)
-      fxc.clearRect(0, 0, fx.width, fx.height)
-      fxUsed = false
-    }
-    const D = fx.width / innerWidth
     const ox = innerWidth / 2
     const oy = innerHeight * 0.4
     const R = Math.PI / 180
@@ -665,16 +662,20 @@ export function mountPack(o: PackOpts) {
       b.y += b.vy * dt
       b.r += b.spin * turn * dt
       b.ph += 7 * turn * dt
-      if (b.y >= innerHeight / 2 + 40) return false
+      /* the burst is short: each piece fades from 0.6 s and is gone by 0.9 s */
+      if (b.y >= innerHeight / 2 + 40 || b.age > LIFE) return (b.el?.remove(), false)
       const p = 1400 / (1400 - b.z)
-      const k = D * p * b.sc
+      const k = p * b.sc
       const cr = Math.cos(b.r * R)
       const sr = Math.sin(b.r * R)
       const cq = Math.cos((b.r - b.r0) * 0.7 * R)
-      fxc.setTransform(k * cr, k * sr, -k * sr * cq, k * cr * cq, (ox + b.x * p) * D, (oy + (innerHeight * 0.1 + b.y) * p) * D)
-      fxc.fillStyle = b.fill
-      fxc.fill(BIT[b.kind]!)
-      fxUsed = true
+      if (!b.el) {
+        b.el = el('i', `pk-bit k${b.kind}`)
+        b.el.style.background = b.fill
+        fx.append(b.el)
+      }
+      b.el.style.transform = `matrix(${(k * cr).toFixed(3)},${(k * sr).toFixed(3)},${(-k * sr * cq).toFixed(3)},${(k * cr * cq).toFixed(3)},${(ox + b.x * p).toFixed(1)},${(oy + (innerHeight * 0.1 + b.y) * p).toFixed(1)})`
+      b.el.style.opacity = clamp((LIFE - b.age) / 0.3, 0, 1).toFixed(2)
       return true
     })
   }
@@ -692,23 +693,44 @@ export function mountPack(o: PackOpts) {
     sfx()?.arrive()
   }
   const settle = setTimeout(() => state === 'enter' && (state = 'idle'), reduce ? 0 : 950)
+  /* nobody has taken hold of it: it tears itself open */
+  const auto = setTimeout(() => {
+    if (drag || tear.p.to || (state !== 'enter' && state !== 'idle')) return
+    state = 'idle'
+    tear.dir = Math.random() < 0.5 ? -1 : 1
+    start()
+    finishTear(0.3)
+    if (reduce) open()
+  }, AUTO)
   frame(0)
   const off = onTick(frame)
 
   return {
     /** tears it open from either side, as a press does */
     tear: () => hit.click(),
+    /** straight to the end: it is open, the card is out, no confetti */
+    skip() {
+      if (state === 'open') return
+      clearTimeout(auto)
+      state = 'idle'
+      if (!tear.dir) tear.dir = 1
+      start()
+      for (const b of bits) b.el?.remove()
+      bits = []
+      open()
+    },
     hit,
     destroy() {
       gone = true
       off()
       clearTimeout(settle)
+      clearTimeout(auto)
       removeEventListener('pointermove', track)
       removeEventListener('resize', resize)
       sfx()?.rip(0)
       ground.remove()
       scene.remove()
-      fxc?.clearRect(0, 0, fx.width, fx.height)
+      for (const b of bits) b.el?.remove()
     }
   }
 }
