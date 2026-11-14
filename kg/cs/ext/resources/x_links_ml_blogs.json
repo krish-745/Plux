@@ -1,0 +1,76 @@
+{
+ "course": {
+  "id": "x_links_ml_blogs",
+  "name": "ml_blogs (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:ml_blogs"
+ },
+ "resources": [
+  {
+   "id": "r_4e6d837248dc",
+   "title": "Jay Alammar's blog",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://jalammar.github.io/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62212858f02e",
+   "title": "Lil'Log (Lilian Weng)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://lilianweng.github.io/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    },
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0acf065c3ec",
+   "title": "colah's blog (Chris Olah)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://colah.github.io/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

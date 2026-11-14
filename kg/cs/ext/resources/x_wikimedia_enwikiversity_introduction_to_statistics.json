@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikiversity_introduction_to_statistics",
+  "name": "Wikiversity: Introduction to Statistics",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikiversity/Introduction_to_Statistics"
+ },
+ "resources": [
+  {
+   "id": "r_0253a179483e",
+   "title": "Introduction to Statistics/Still confused?",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikiversity.org/wiki/Introduction_to_Statistics/Still_confused?",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0253a179483e",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

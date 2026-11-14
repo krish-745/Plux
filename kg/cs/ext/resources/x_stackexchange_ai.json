@@ -1,0 +1,10 @@
+{
+ "course": {
+  "id": "x_stackexchange_ai",
+  "name": "ai.stackexchange.com",
+  "url": "https://ai.stackexchange.com",
+  "licence": "CC-BY-SA",
+  "item": "stackexchange:ai"
+ },
+ "resources": []
+}

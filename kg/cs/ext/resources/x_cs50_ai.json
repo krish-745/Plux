@@ -1,0 +1,529 @@
+{
+ "course": {
+  "id": "x_cs50_ai",
+  "name": "CS50 AI: Introduction to Artificial Intelligence with Python",
+  "url": null,
+  "licence": null,
+  "item": "cs50:ai"
+ },
+ "resources": [
+  {
+   "id": "r_38d9d09956f6",
+   "title": "Week 5 Neural Networks - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://cs50.harvard.edu/ai/weeks/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_38d9d09956f6",
+   "covers": [
+    {
+     "skill": "x_neural_networks_backprop",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7da59b14e091",
+   "title": "Lecture 0 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://cs50.harvard.edu/ai/notes/0/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7da59b14e091",
+   "covers": [
+    {
+     "skill": "ai_definitions",
+     "w": 0.6
+    },
+    {
+     "skill": "problem_formulation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c9d47d2d9d2",
+   "title": "Quiz 0 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://cs50.harvard.edu/ai/quizzes/0/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0c9d47d2d9d2",
+   "covers": [
+    {
+     "skill": "bfs_search_ai",
+     "w": 0.5
+    },
+    {
+     "skill": "dfs_iterative_deepening",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac7ba16d8841",
+   "title": "Lecture 1 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://cs50.harvard.edu/ai/notes/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ac7ba16d8841",
+   "covers": [
+    {
+     "skill": "entailment_model_checking",
+     "w": 0.5
+    },
+    {
+     "skill": "resolution_propositional",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d69249fcbc11",
+   "title": "Quiz 1 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://cs50.harvard.edu/ai/quizzes/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d69249fcbc11",
+   "covers": [
+    {
+     "skill": "entailment_model_checking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eee15c74bc1c",
+   "title": "Lecture 2 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://cs50.harvard.edu/ai/notes/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eee15c74bc1c",
+   "covers": [
+    {
+     "skill": "x_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4de97e90f6ba",
+   "title": "Quiz 2 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://cs50.harvard.edu/ai/quizzes/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4de97e90f6ba",
+   "covers": [
+    {
+     "skill": "x_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ef8587fa7b6",
+   "title": "Lecture 3 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://cs50.harvard.edu/ai/notes/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4ef8587fa7b6",
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f25fa7dc9edd",
+   "title": "Quiz 3 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://cs50.harvard.edu/ai/quizzes/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f25fa7dc9edd",
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_984f79ab7211",
+   "title": "Lecture 4 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://cs50.harvard.edu/ai/notes/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_984f79ab7211",
+   "covers": [
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.5
+    },
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ff55a147a83",
+   "title": "Quiz 4 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://cs50.harvard.edu/ai/quizzes/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0ff55a147a83",
+   "covers": [
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7cf71e1902e",
+   "title": "Lecture 5 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://cs50.harvard.edu/ai/notes/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b7cf71e1902e",
+   "covers": [
+    {
+     "skill": "x_neural_networks_backprop",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7cdcf4ad0a4d",
+   "title": "Quiz 5 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://cs50.harvard.edu/ai/quizzes/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7cdcf4ad0a4d",
+   "covers": [
+    {
+     "skill": "linear_discriminants_perceptron",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fae944666329",
+   "title": "Lecture 6 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://cs50.harvard.edu/ai/notes/6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fae944666329",
+   "covers": [
+    {
+     "skill": "x_nlp_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a37677d2e3e",
+   "title": "Degrees - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://cs50.harvard.edu/ai/projects/0/degrees/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0a37677d2e3e",
+   "covers": [
+    {
+     "skill": "bfs_search_ai",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbc1ca663e52",
+   "title": "Tic-Tac-Toe - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://cs50.harvard.edu/ai/projects/0/tictactoe/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bbc1ca663e52",
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68bf41f66ae9",
+   "title": "Knights - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://cs50.harvard.edu/ai/projects/1/knights/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68bf41f66ae9",
+   "covers": [
+    {
+     "skill": "entailment_model_checking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27b28735a805",
+   "title": "Minesweeper - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://cs50.harvard.edu/ai/projects/1/minesweeper/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_27b28735a805",
+   "covers": [
+    {
+     "skill": "entailment_model_checking",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a6327e1b09c",
+   "title": "PageRank - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://cs50.harvard.edu/ai/projects/2/pagerank/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a6327e1b09c",
+   "covers": [
+    {
+     "skill": "x_markov_chains_pagerank",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42f26d3828c9",
+   "title": "Heredity - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://cs50.harvard.edu/ai/projects/2/heredity/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_42f26d3828c9",
+   "covers": [
+    {
+     "skill": "probabilistic_graphical_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb9d9182a0cf",
+   "title": "Crossword - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://cs50.harvard.edu/ai/projects/3/crossword/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cb9d9182a0cf",
+   "covers": [
+    {
+     "skill": "csp_formulation",
+     "w": 0.4
+    },
+    {
+     "skill": "constraint_propagation",
+     "w": 0.3
+    },
+    {
+     "skill": "csp_backtracking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dabf6565ac46",
+   "title": "Shopping - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://cs50.harvard.edu/ai/projects/4/shopping/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dabf6565ac46",
+   "covers": [
+    {
+     "skill": "knn",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0bc18936ade",
+   "title": "Nim - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://cs50.harvard.edu/ai/projects/4/nim/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e0bc18936ade",
+   "covers": [
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa122604853b",
+   "title": "Traffic - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://cs50.harvard.edu/ai/projects/5/traffic/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa122604853b",
+   "covers": [
+    {
+     "skill": "x_convolutional_networks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7ae22afb4f6",
+   "title": "Lecture 6 - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://cs50.harvard.edu/ai/notes/6/old/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b7ae22afb4f6",
+   "covers": [
+    {
+     "skill": "x_nlp_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c2b19251e30",
+   "title": "Attention - CS50's Introduction to Artificial Intelligence with Python",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://cs50.harvard.edu/ai/projects/6/attention/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6c2b19251e30",
+   "covers": [
+    {
+     "skill": "x_attention_transformers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

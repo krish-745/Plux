@@ -1,0 +1,129 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_probability",
+  "name": "Wikibooks: Probability",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Probability"
+ },
+ "resources": [
+  {
+   "id": "r_4cbc3def0c30",
+   "title": "Probability/Probability Spaces",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Probability/Probability_Spaces",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4cbc3def0c30",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50c11062aa6b",
+   "title": "Probability/Conditional Probability",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Probability/Conditional_Probability",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_50c11062aa6b",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0004055bbeff",
+   "title": "Probability/Random Variables",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Probability/Random_Variables",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0004055bbeff",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f96ba901262c",
+   "title": "Probability/Important Distributions",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Probability/Important_Distributions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f96ba901262c",
+   "covers": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "poisson_distribution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cca28e3accf5",
+   "title": "Probability/Properties of Distributions",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Probability/Properties_of_Distributions",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_cca28e3accf5",
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3df3e8588c1",
+   "title": "Probability/Conditional Distributions",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://en.wikibooks.org/wiki/Probability/Conditional_Distributions",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e3df3e8588c1",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

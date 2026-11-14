@@ -1,0 +1,543 @@
+{
+ "course": {
+  "id": "x_mit_ocw_18_065_matrix_methods_in_data_analysis_signal_processing_and_machine_learning_spring_2018",
+  "name": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018"
+ },
+ "resources": [
+  {
+   "id": "r_492a60dca1f1",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 1: The Column Space of A Contains All Vectors Ax",
+   "role": "video",
+   "ord": 3,
+   "url": "https://www.youtube.com/watch?v=YiqIkSHSmyc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32235bf2fa3a",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 2: Multiplying and Factoring Matrices",
+   "role": "video",
+   "ord": 4,
+   "url": "https://www.youtube.com/watch?v=or6C4yBk_SY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec514c4ddf7c",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 3: Orthonormal Columns in Q Give Q’Q = I",
+   "role": "video",
+   "ord": 5,
+   "url": "https://www.youtube.com/watch?v=Xa2jPbURTjQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f558f21a1f61",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 4: Eigenvalues and Eigenvectors",
+   "role": "video",
+   "ord": 6,
+   "url": "https://www.youtube.com/watch?v=k095NdrHxY4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.6
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a204e2f03c9f",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 5: Positive Definite and Semidefinite Matrices",
+   "role": "video",
+   "ord": 7,
+   "url": "https://www.youtube.com/watch?v=xsP-S7yKaRA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.5
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_092abed6910a",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 7: Eckart-Young: The Closest Rank k Matrix to A",
+   "role": "video",
+   "ord": 9,
+   "url": "https://www.youtube.com/watch?v=Y4f7K9XF04k",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pca",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1923b051600c",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 9: Four Ways to Solve Least Squares Problems",
+   "role": "video",
+   "ord": 11,
+   "url": "https://www.youtube.com/watch?v=ZUU57Q3CFOU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_273961315867",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 10: Survey of Difficulties with Ax = b",
+   "role": "video",
+   "ord": 12,
+   "url": "https://www.youtube.com/watch?v=Z_5uLqcwDgM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07c82d789cec",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 11: Minimizing ‖x‖ Subject to Ax = b",
+   "role": "video",
+   "ord": 13,
+   "url": "https://www.youtube.com/watch?v=MuEW9pG9oxE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f7a4b00f7c0",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 12: Computing Eigenvalues and Singular Values",
+   "role": "video",
+   "ord": 14,
+   "url": "https://www.youtube.com/watch?v=d32WV1rKoVk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.5
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9cec263c1efc",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 14: Low Rank Changes in A and Its Inverse",
+   "role": "video",
+   "ord": 16,
+   "url": "https://www.youtube.com/watch?v=XhSk_Lw2X_U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e2e4bdfc419",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 18: Counting Parameters in SVD, LU, QR, Saddle Points",
+   "role": "video",
+   "ord": 20,
+   "url": "https://www.youtube.com/watch?v=xaSL8yFgqig",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.4
+    },
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c73ec8abb437",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 19: Saddle Points Continued, Maxmin Principle",
+   "role": "video",
+   "ord": 21,
+   "url": "https://www.youtube.com/watch?v=2K7CvGnebO0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "critical_points_hessian_test",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4c5ce65c78a",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 21: Minimizing a Function Step by Step",
+   "role": "video",
+   "ord": 23,
+   "url": "https://www.youtube.com/watch?v=nvXRJIBOREc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "second_order_taylor_view",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45ee910e397f",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 23: Accelerating Gradient Descent (Use Momentum)",
+   "role": "video",
+   "ord": 25,
+   "url": "https://www.youtube.com/watch?v=wrEcHhoJxjM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.6
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2e7c8afafec",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 25: Stochastic Gradient Descent",
+   "role": "video",
+   "ord": 27,
+   "url": "https://www.youtube.com/watch?v=k3AiUhwHQ28",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a411feff7922",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 26: Structure of Neural Nets for Deep Learning",
+   "role": "video",
+   "ord": 28,
+   "url": "https://www.youtube.com/watch?v=sx00s7nYmRM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dca3075130d4",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 27: Backpropagation: Find Partial Derivatives",
+   "role": "video",
+   "ord": 29,
+   "url": "https://www.youtube.com/watch?v=lZrIPRnoGQQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_371a3758b2ec",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 30: Completing a Rank-One Matrix, Circulants!",
+   "role": "video",
+   "ord": 30,
+   "url": "https://www.youtube.com/watch?v=p-bXJIa7QVI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_rank",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42f15794efea",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 32: ImageNet is a Convolutional Neural Network (CNN), The Convolution Rule",
+   "role": "video",
+   "ord": 32,
+   "url": "https://www.youtube.com/watch?v=hwDRfkPSXng",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.4
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af08f556d564",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 33: Neural Nets and the Learning Function",
+   "role": "video",
+   "ord": 33,
+   "url": "https://www.youtube.com/watch?v=L3-WFKCW-tY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.4
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.3
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4865923c70f5",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: 18.065 Course Introduction",
+   "role": "video",
+   "ord": 43,
+   "url": "https://www.youtube.com/watch?v=Cx5Z-OslNWE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.4
+    },
+    {
+     "skill": "big_data_motivation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_344a2a761256",
+   "title": "paxLhq30mBo (transcript)",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/paxlhq30mbo-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_344a2a761256",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e034723749c9",
+   "title": "18.065 All problem sets in one file",
+   "role": "practice",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/18065-all-problem-sets-in-one-file/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e034723749c9",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    },
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.2
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.2
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

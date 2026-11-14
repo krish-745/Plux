@@ -164,6 +164,18 @@
     "w": 1.0
    },
    {
+    "skill": "x_asymptotic_notation",
+    "w": 1.0
+   },
+   {
+    "skill": "x_hash_tables_lookup",
+    "w": 1.0
+   },
+   {
+    "skill": "x_sql_select_queries",
+    "w": 1.0
+   },
+   {
     "skill": "a_star_search",
     "w": 0.7
    },
@@ -917,6 +929,330 @@
    },
    {
     "skill": "web_vulnerabilities",
+    "w": 0.7
+   },
+   {
+    "skill": "x_api_integration_testing",
+    "w": 0.7
+   },
+   {
+    "skill": "x_approaching_unfamiliar_problems",
+    "w": 0.7
+   },
+   {
+    "skill": "x_architecture_decision_records",
+    "w": 0.7
+   },
+   {
+    "skill": "x_authorization_access_rules",
+    "w": 0.7
+   },
+   {
+    "skill": "x_backtracking_subsets",
+    "w": 0.7
+   },
+   {
+    "skill": "x_bipartite_check",
+    "w": 0.7
+   },
+   {
+    "skill": "x_black_glass_box_testing",
+    "w": 0.7
+   },
+   {
+    "skill": "x_build_systems_ci",
+    "w": 0.7
+   },
+   {
+    "skill": "x_capacity_estimates",
+    "w": 0.7
+   },
+   {
+    "skill": "x_case_expressions",
+    "w": 0.7
+   },
+   {
+    "skill": "x_ci_github_actions",
+    "w": 0.7
+   },
+   {
+    "skill": "x_class_responsibilities",
+    "w": 0.7
+   },
+   {
+    "skill": "x_classes_attributes",
+    "w": 0.7
+   },
+   {
+    "skill": "x_code_review_practice",
+    "w": 0.7
+   },
+   {
+    "skill": "x_coin_change",
+    "w": 0.7
+   },
+   {
+    "skill": "x_composition_over_inheritance",
+    "w": 0.7
+   },
+   {
+    "skill": "x_composition_vs_inheritance",
+    "w": 0.7
+   },
+   {
+    "skill": "x_continuous_deployment",
+    "w": 0.7
+   },
+   {
+    "skill": "x_css_box_model",
+    "w": 0.7
+   },
+   {
+    "skill": "x_css_flexbox",
+    "w": 0.7
+   },
+   {
+    "skill": "x_db_access_python",
+    "w": 0.7
+   },
+   {
+    "skill": "x_deadlock",
+    "w": 0.7
+   },
+   {
+    "skill": "x_design_trade_offs",
+    "w": 0.7
+   },
+   {
+    "skill": "x_dictionaries_key_value",
+    "w": 0.7
+   },
+   {
+    "skill": "x_dom_events",
+    "w": 0.7
+   },
+   {
+    "skill": "x_dom_selecting_manipulation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_dp_memoization",
+    "w": 0.7
+   },
+   {
+    "skill": "x_dp_tabulation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_edge_case_testing",
+    "w": 0.7
+   },
+   {
+    "skill": "x_encapsulation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_env_config",
+    "w": 0.7
+   },
+   {
+    "skill": "x_exceptions_tracebacks",
+    "w": 0.7
+   },
+   {
+    "skill": "x_express_routing",
+    "w": 0.7
+   },
+   {
+    "skill": "x_fetch_api",
+    "w": 0.7
+   },
+   {
+    "skill": "x_growth_rates",
+    "w": 0.7
+   },
+   {
+    "skill": "x_html_document_structure",
+    "w": 0.7
+   },
+   {
+    "skill": "x_html_form_controls",
+    "w": 0.7
+   },
+   {
+    "skill": "x_html_text_links",
+    "w": 0.7
+   },
+   {
+    "skill": "x_http_cookies_sessions",
+    "w": 0.7
+   },
+   {
+    "skill": "x_http_cors",
+    "w": 0.7
+   },
+   {
+    "skill": "x_http_request_response",
+    "w": 0.7
+   },
+   {
+    "skill": "x_idempotent_api_design",
+    "w": 0.7
+   },
+   {
+    "skill": "x_inheritance",
+    "w": 0.7
+   },
+   {
+    "skill": "x_iterators_generators",
+    "w": 0.7
+   },
+   {
+    "skill": "x_js_arrays_strings",
+    "w": 0.7
+   },
+   {
+    "skill": "x_js_async_promises",
+    "w": 0.7
+   },
+   {
+    "skill": "x_js_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "x_js_functions_closures",
+    "w": 0.7
+   },
+   {
+    "skill": "x_js_objects_prototypes",
+    "w": 0.7
+   },
+   {
+    "skill": "x_knapsack_01",
+    "w": 0.7
+   },
+   {
+    "skill": "x_large_system_design",
+    "w": 0.7
+   },
+   {
+    "skill": "x_longest_increasing_subsequence",
+    "w": 0.7
+   },
+   {
+    "skill": "x_max_subarray",
+    "w": 0.7
+   },
+   {
+    "skill": "x_node_runtime",
+    "w": 0.7
+   },
+   {
+    "skill": "x_null_three_valued_logic",
+    "w": 0.7
+   },
+   {
+    "skill": "x_processes",
+    "w": 0.7
+   },
+   {
+    "skill": "x_producer_consumer",
+    "w": 0.7
+   },
+   {
+    "skill": "x_race_conditions",
+    "w": 0.7
+   },
+   {
+    "skill": "x_react_components_props",
+    "w": 0.7
+   },
+   {
+    "skill": "x_react_controlled_inputs",
+    "w": 0.7
+   },
+   {
+    "skill": "x_react_state_events",
+    "w": 0.7
+   },
+   {
+    "skill": "x_recursive_queries",
+    "w": 0.7
+   },
+   {
+    "skill": "x_regex_patterns",
+    "w": 0.7
+   },
+   {
+    "skill": "x_rest_api_json",
+    "w": 0.7
+   },
+   {
+    "skill": "x_retry_backoff",
+    "w": 0.7
+   },
+   {
+    "skill": "x_safe_deployment_rollback",
+    "w": 0.7
+   },
+   {
+    "skill": "x_service_monitoring",
+    "w": 0.7
+   },
+   {
+    "skill": "x_slos_and_slis",
+    "w": 0.7
+   },
+   {
+    "skill": "x_sql_from_python",
+    "w": 0.7
+   },
+   {
+    "skill": "x_sql_schema_normalization",
+    "w": 0.7
+   },
+   {
+    "skill": "x_sql_updates_constraints",
+    "w": 0.7
+   },
+   {
+    "skill": "x_tdd_cycle",
+    "w": 0.7
+   },
+   {
+    "skill": "x_text_encodings_utf8",
+    "w": 0.7
+   },
+   {
+    "skill": "x_token_authentication",
+    "w": 0.7
+   },
+   {
+    "skill": "x_trie_insert_search",
+    "w": 0.7
+   },
+   {
+    "skill": "x_unit_tests",
+    "w": 0.7
+   },
+   {
+    "skill": "x_virtual_environments",
+    "w": 0.7
+   },
+   {
+    "skill": "x_web_apis_json",
+    "w": 0.7
+   },
+   {
+    "skill": "x_web_basics_http",
+    "w": 0.7
+   },
+   {
+    "skill": "x_web_xss_csrf",
+    "w": 0.7
+   },
+   {
+    "skill": "x_window_functions_frames",
     "w": 0.7
    },
    {
@@ -2189,6 +2525,646 @@
    },
    {
     "skill": "web_search_link_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "x_a11y_keyboard_focus",
+    "w": 0.4
+   },
+   {
+    "skill": "x_a11y_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "x_a11y_semantic_aria",
+    "w": 0.4
+   },
+   {
+    "skill": "x_accessibility_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "x_accessibility_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_accessible_dialogs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_accessible_forms",
+    "w": 0.4
+   },
+   {
+    "skill": "x_articulation_points_bridges",
+    "w": 0.4
+   },
+   {
+    "skill": "x_assertions_defensive",
+    "w": 0.4
+   },
+   {
+    "skill": "x_atomic_transactions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_augmented_balanced_trees",
+    "w": 0.4
+   },
+   {
+    "skill": "x_binary_exponentiation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_binary_integers_floats",
+    "w": 0.4
+   },
+   {
+    "skill": "x_binomial_pascal",
+    "w": 0.4
+   },
+   {
+    "skill": "x_build_vs_buy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_c_buffer_overflow",
+    "w": 0.4
+   },
+   {
+    "skill": "x_catalan_bracket_sequences",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cli_system_utilities",
+    "w": 0.4
+   },
+   {
+    "skill": "x_client_storage",
+    "w": 0.4
+   },
+   {
+    "skill": "x_combinatorial_counting",
+    "w": 0.4
+   },
+   {
+    "skill": "x_command_line_args",
+    "w": 0.4
+   },
+   {
+    "skill": "x_commit_policy_hooks",
+    "w": 0.4
+   },
+   {
+    "skill": "x_compiler_frontend",
+    "w": 0.4
+   },
+   {
+    "skill": "x_compiler_optimization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_constraint_satisfaction",
+    "w": 0.4
+   },
+   {
+    "skill": "x_content_security_policy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_context_managers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_context_switching",
+    "w": 0.4
+   },
+   {
+    "skill": "x_css_custom_properties",
+    "w": 0.4
+   },
+   {
+    "skill": "x_css_flex_grid_choice",
+    "w": 0.4
+   },
+   {
+    "skill": "x_css_flow_floats_positioning",
+    "w": 0.4
+   },
+   {
+    "skill": "x_css_grid",
+    "w": 0.4
+   },
+   {
+    "skill": "x_css_responsive_layout",
+    "w": 0.4
+   },
+   {
+    "skill": "x_css_selectors_cascade",
+    "w": 0.4
+   },
+   {
+    "skill": "x_css_text_backgrounds",
+    "w": 0.4
+   },
+   {
+    "skill": "x_csv_with_dictionaries",
+    "w": 0.4
+   },
+   {
+    "skill": "x_date_arithmetic",
+    "w": 0.4
+   },
+   {
+    "skill": "x_date_parsing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_dc_recurrence_modelling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_deadline_scheduling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_dependency_vulnerabilities",
+    "w": 0.4
+   },
+   {
+    "skill": "x_deploy_paas",
+    "w": 0.4
+   },
+   {
+    "skill": "x_deploy_static_site",
+    "w": 0.4
+   },
+   {
+    "skill": "x_design_to_responsive_page",
+    "w": 0.4
+   },
+   {
+    "skill": "x_divide_conquer_dp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_django_models_forms",
+    "w": 0.4
+   },
+   {
+    "skill": "x_django_views_templates",
+    "w": 0.4
+   },
+   {
+    "skill": "x_e2e_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_error_budgets",
+    "w": 0.4
+   },
+   {
+    "skill": "x_express_app_middleware",
+    "w": 0.4
+   },
+   {
+    "skill": "x_express_forms_validation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_express_templates_pages",
+    "w": 0.4
+   },
+   {
+    "skill": "x_expressions_variables",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fenwick_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_flask_requests_sessions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_flask_routes_templates",
+    "w": 0.4
+   },
+   {
+    "skill": "x_float_precision",
+    "w": 0.4
+   },
+   {
+    "skill": "x_git_automation_from_programs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_git_hooks_checks",
+    "w": 0.4
+   },
+   {
+    "skill": "x_git_in_ides_and_tools",
+    "w": 0.4
+   },
+   {
+    "skill": "x_git_submodules",
+    "w": 0.4
+   },
+   {
+    "skill": "x_github_hooks_and_api",
+    "w": 0.4
+   },
+   {
+    "skill": "x_hosted_git_services",
+    "w": 0.4
+   },
+   {
+    "skill": "x_html_css_layout",
+    "w": 0.4
+   },
+   {
+    "skill": "x_html_form_labels_validation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_html_form_submission",
+    "w": 0.4
+   },
+   {
+    "skill": "x_html_forms_server_validation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_html_images_media",
+    "w": 0.4
+   },
+   {
+    "skill": "x_incident_reports",
+    "w": 0.4
+   },
+   {
+    "skill": "x_interface_text",
+    "w": 0.4
+   },
+   {
+    "skill": "x_interprocess_communication",
+    "w": 0.4
+   },
+   {
+    "skill": "x_javascript_pages",
+    "w": 0.4
+   },
+   {
+    "skill": "x_js_modules",
+    "w": 0.4
+   },
+   {
+    "skill": "x_jsx_syntax",
+    "w": 0.4
+   },
+   {
+    "skill": "x_launch_checklist",
+    "w": 0.4
+   },
+   {
+    "skill": "x_layered_network_protocols",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lca",
+    "w": 0.4
+   },
+   {
+    "skill": "x_list_aliasing_cloning",
+    "w": 0.4
+   },
+   {
+    "skill": "x_list_comprehensions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lists_mutation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_llm_calls_from_web",
+    "w": 0.4
+   },
+   {
+    "skill": "x_load_performance_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_map_format_transform",
+    "w": 0.4
+   },
+   {
+    "skill": "x_master_theorem",
+    "w": 0.4
+   },
+   {
+    "skill": "x_modules_imports",
+    "w": 0.4
+   },
+   {
+    "skill": "x_nested_text_to_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_node_postgres_queries",
+    "w": 0.4
+   },
+   {
+    "skill": "x_on_call_support",
+    "w": 0.4
+   },
+   {
+    "skill": "x_open_redirects",
+    "w": 0.4
+   },
+   {
+    "skill": "x_open_source_licences",
+    "w": 0.4
+   },
+   {
+    "skill": "x_orm_models",
+    "w": 0.4
+   },
+   {
+    "skill": "x_orm_queries",
+    "w": 0.4
+   },
+   {
+    "skill": "x_output_encoding_xss",
+    "w": 0.4
+   },
+   {
+    "skill": "x_page_faults",
+    "w": 0.4
+   },
+   {
+    "skill": "x_page_replacement",
+    "w": 0.4
+   },
+   {
+    "skill": "x_peer_design_review",
+    "w": 0.4
+   },
+   {
+    "skill": "x_performance_improvement_techniques",
+    "w": 0.4
+   },
+   {
+    "skill": "x_polynomial_string_hashing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_presenting_designs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_primality_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_principal_authentication",
+    "w": 0.4
+   },
+   {
+    "skill": "x_process_memory_protection",
+    "w": 0.4
+   },
+   {
+    "skill": "x_profiling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_prototyping",
+    "w": 0.4
+   },
+   {
+    "skill": "x_python_conditionals_strings",
+    "w": 0.4
+   },
+   {
+    "skill": "x_python_functions_modules",
+    "w": 0.4
+   },
+   {
+    "skill": "x_python_io_fstrings",
+    "w": 0.4
+   },
+   {
+    "skill": "x_python_loops_collections",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_component_mocking",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_context",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_effects_refs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_global_state",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_list_keys",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_memoization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_router",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_server_state",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_styling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_use_reducer",
+    "w": 0.4
+   },
+   {
+    "skill": "x_recursive_descent_parser",
+    "w": 0.4
+   },
+   {
+    "skill": "x_reproducible_dev_environments",
+    "w": 0.4
+   },
+   {
+    "skill": "x_rerooting_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_running_scripts",
+    "w": 0.4
+   },
+   {
+    "skill": "x_same_origin_policy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_schema_migrations",
+    "w": 0.4
+   },
+   {
+    "skill": "x_secrets_management",
+    "w": 0.4
+   },
+   {
+    "skill": "x_security_threat_models",
+    "w": 0.4
+   },
+   {
+    "skill": "x_segment_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_semaphores",
+    "w": 0.4
+   },
+   {
+    "skill": "x_shared_memory_consistency",
+    "w": 0.4
+   },
+   {
+    "skill": "x_shell_job_control_ssh",
+    "w": 0.4
+   },
+   {
+    "skill": "x_shell_scripting_tool_choice",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sieve_factorization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sieve_of_eratosthenes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_software_doc_types",
+    "w": 0.4
+   },
+   {
+    "skill": "x_software_maintenance",
+    "w": 0.4
+   },
+   {
+    "skill": "x_special_methods",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sql_standard_dialects",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sqlstate_return_codes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ssh_keys_for_git",
+    "w": 0.4
+   },
+   {
+    "skill": "x_state_machine_invariants",
+    "w": 0.4
+   },
+   {
+    "skill": "x_state_machine_models",
+    "w": 0.4
+   },
+   {
+    "skill": "x_stdlib_modules",
+    "w": 0.4
+   },
+   {
+    "skill": "x_string_indexing_slicing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_style_pitfalls",
+    "w": 0.4
+   },
+   {
+    "skill": "x_subset_sum_dp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_summation_techniques",
+    "w": 0.4
+   },
+   {
+    "skill": "x_temporary_tables",
+    "w": 0.4
+   },
+   {
+    "skill": "x_text_tokenizing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_third_party_libraries",
+    "w": 0.4
+   },
+   {
+    "skill": "x_thread_level_parallelism",
+    "w": 0.4
+   },
+   {
+    "skill": "x_timesharing_scheduling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_tlb",
+    "w": 0.4
+   },
+   {
+    "skill": "x_tree_from_parent_records",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trie_prefix_search",
+    "w": 0.4
+   },
+   {
+    "skill": "x_tuples_immutability",
+    "w": 0.4
+   },
+   {
+    "skill": "x_unit_testing_react",
+    "w": 0.4
+   },
+   {
+    "skill": "x_usability_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_vm_page_maps",
+    "w": 0.4
+   },
+   {
+    "skill": "x_word_frequency_maps",
+    "w": 0.4
+   },
+   {
+    "skill": "x_writing_design_reports",
     "w": 0.4
    },
    {
@@ -4376,6 +5352,830 @@
     "w": 0.2
    },
    {
+    "skill": "x_a11y_testing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_accessible_data_tables",
+    "w": 0.2
+   },
+   {
+    "skill": "x_active_voice",
+    "w": 0.2
+   },
+   {
+    "skill": "x_affinity_mapping",
+    "w": 0.2
+   },
+   {
+    "skill": "x_aho_corasick",
+    "w": 0.2
+   },
+   {
+    "skill": "x_alloy_web_models",
+    "w": 0.2
+   },
+   {
+    "skill": "x_asset_pipeline",
+    "w": 0.2
+   },
+   {
+    "skill": "x_attention_transformers",
+    "w": 0.2
+   },
+   {
+    "skill": "x_base_conversion",
+    "w": 0.2
+   },
+   {
+    "skill": "x_big_integer_arithmetic",
+    "w": 0.2
+   },
+   {
+    "skill": "x_binary_multiplication",
+    "w": 0.2
+   },
+   {
+    "skill": "x_botnets_domain_flux",
+    "w": 0.2
+   },
+   {
+    "skill": "x_broken_profile_dp",
+    "w": 0.2
+   },
+   {
+    "skill": "x_browser_extensions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_burnside_lemma",
+    "w": 0.2
+   },
+   {
+    "skill": "x_canvas_drawing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_canvas_sprites",
+    "w": 0.2
+   },
+   {
+    "skill": "x_citing_software",
+    "w": 0.2
+   },
+   {
+    "skill": "x_client_routing_templates",
+    "w": 0.2
+   },
+   {
+    "skill": "x_code_review_gerrit",
+    "w": 0.2
+   },
+   {
+    "skill": "x_color_contrast",
+    "w": 0.2
+   },
+   {
+    "skill": "x_compiling_expressions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_compiling_statements",
+    "w": 0.2
+   },
+   {
+    "skill": "x_completion_rate",
+    "w": 0.2
+   },
+   {
+    "skill": "x_computability",
+    "w": 0.2
+   },
+   {
+    "skill": "x_continued_fractions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_control_flow_graphs",
+    "w": 0.2
+   },
+   {
+    "skill": "x_control_structure_alternatives",
+    "w": 0.2
+   },
+   {
+    "skill": "x_convex_hull",
+    "w": 0.2
+   },
+   {
+    "skill": "x_convex_hull_polygon_area",
+    "w": 0.2
+   },
+   {
+    "skill": "x_critiquing_design_papers",
+    "w": 0.2
+   },
+   {
+    "skill": "x_cross_browser_testing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_cross_products_segments",
+    "w": 0.2
+   },
+   {
+    "skill": "x_css_functions_clamp",
+    "w": 0.2
+   },
+   {
+    "skill": "x_css_keyframe_animations",
+    "w": 0.2
+   },
+   {
+    "skill": "x_css_resets_defaults",
+    "w": 0.2
+   },
+   {
+    "skill": "x_css_responsive_images",
+    "w": 0.2
+   },
+   {
+    "skill": "x_css_tooling",
+    "w": 0.2
+   },
+   {
+    "skill": "x_css_transforms",
+    "w": 0.2
+   },
+   {
+    "skill": "x_data_level_parallelism",
+    "w": 0.2
+   },
+   {
+    "skill": "x_datapath_control_fsm",
+    "w": 0.2
+   },
+   {
+    "skill": "x_db_access_r",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ddos_attacks",
+    "w": 0.2
+   },
+   {
+    "skill": "x_decommissioning",
+    "w": 0.2
+   },
+   {
+    "skill": "x_devtools_inspection",
+    "w": 0.2
+   },
+   {
+    "skill": "x_digit_sum_dp",
+    "w": 0.2
+   },
+   {
+    "skill": "x_digital_currency_bitcoin",
+    "w": 0.2
+   },
+   {
+    "skill": "x_digital_design_tradeoffs",
+    "w": 0.2
+   },
+   {
+    "skill": "x_discrete_log",
+    "w": 0.2
+   },
+   {
+    "skill": "x_divisor_sums",
+    "w": 0.2
+   },
+   {
+    "skill": "x_embedding_git_in_apps",
+    "w": 0.2
+   },
+   {
+    "skill": "x_eulerian_paths",
+    "w": 0.2
+   },
+   {
+    "skill": "x_express_file_uploads",
+    "w": 0.2
+   },
+   {
+    "skill": "x_extended_euclid",
+    "w": 0.2
+   },
+   {
+    "skill": "x_factorial_valuation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_fft_polynomial_multiplication",
+    "w": 0.2
+   },
+   {
+    "skill": "x_file_seek_tell",
+    "w": 0.2
+   },
+   {
+    "skill": "x_fixed_variable_encodings",
+    "w": 0.2
+   },
+   {
+    "skill": "x_formal_power_series",
+    "w": 0.2
+   },
+   {
+    "skill": "x_game_loop",
+    "w": 0.2
+   },
+   {
+    "skill": "x_game_state_lives",
+    "w": 0.2
+   },
+   {
+    "skill": "x_gaussian_elimination",
+    "w": 0.2
+   },
+   {
+    "skill": "x_git_daemon_and_smart_http",
+    "w": 0.2
+   },
+   {
+    "skill": "x_git_fast_import",
+    "w": 0.2
+   },
+   {
+    "skill": "x_git_libraries_embedding",
+    "w": 0.2
+   },
+   {
+    "skill": "x_git_transfer_protocols",
+    "w": 0.2
+   },
+   {
+    "skill": "x_git_with_mercurial",
+    "w": 0.2
+   },
+   {
+    "skill": "x_git_with_perforce",
+    "w": 0.2
+   },
+   {
+    "skill": "x_git_with_subversion",
+    "w": 0.2
+   },
+   {
+    "skill": "x_github_organizations",
+    "w": 0.2
+   },
+   {
+    "skill": "x_gitweb_browsing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_grading_design_reports",
+    "w": 0.2
+   },
+   {
+    "skill": "x_graph_models",
+    "w": 0.2
+   },
+   {
+    "skill": "x_halting_problem",
+    "w": 0.2
+   },
+   {
+    "skill": "x_heavy_light_decomposition",
+    "w": 0.2
+   },
+   {
+    "skill": "x_heuristic_evaluation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_hierarchical_landmark_routing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_hierarchical_page_maps",
+    "w": 0.2
+   },
+   {
+    "skill": "x_hosting_scientific_code",
+    "w": 0.2
+   },
+   {
+    "skill": "x_image_alt_text",
+    "w": 0.2
+   },
+   {
+    "skill": "x_immediate_constant_operands",
+    "w": 0.2
+   },
+   {
+    "skill": "x_impartial_games",
+    "w": 0.2
+   },
+   {
+    "skill": "x_incident_response_drills",
+    "w": 0.2
+   },
+   {
+    "skill": "x_inclusive_language",
+    "w": 0.2
+   },
+   {
+    "skill": "x_information_entropy",
+    "w": 0.2
+   },
+   {
+    "skill": "x_integer_partitions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_integer_solution_counting",
+    "w": 0.2
+   },
+   {
+    "skill": "x_integer_triangles",
+    "w": 0.2
+   },
+   {
+    "skill": "x_interconnect_topologies",
+    "w": 0.2
+   },
+   {
+    "skill": "x_interleaving_throughput",
+    "w": 0.2
+   },
+   {
+    "skill": "x_internet_design_survivability",
+    "w": 0.2
+   },
+   {
+    "skill": "x_interrupt_latency_priorities",
+    "w": 0.2
+   },
+   {
+    "skill": "x_interview_scripts",
+    "w": 0.2
+   },
+   {
+    "skill": "x_introspection",
+    "w": 0.2
+   },
+   {
+    "skill": "x_johnsons_rule",
+    "w": 0.2
+   },
+   {
+    "skill": "x_josephus_recurrence",
+    "w": 0.2
+   },
+   {
+    "skill": "x_js_form_validation_api",
+    "w": 0.2
+   },
+   {
+    "skill": "x_js_pubsub_messaging",
+    "w": 0.2
+   },
+   {
+    "skill": "x_keyboard_accessibility",
+    "w": 0.2
+   },
+   {
+    "skill": "x_keyboard_controls",
+    "w": 0.2
+   },
+   {
+    "skill": "x_kirchhoff_spanning_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "x_legacy_system_migration",
+    "w": 0.2
+   },
+   {
+    "skill": "x_linear_diophantine",
+    "w": 0.2
+   },
+   {
+    "skill": "x_lisp_pairs_boxes",
+    "w": 0.2
+   },
+   {
+    "skill": "x_llm_app_frameworks",
+    "w": 0.2
+   },
+   {
+    "skill": "x_log_structured_file_system",
+    "w": 0.2
+   },
+   {
+    "skill": "x_managing_outsourced_teams",
+    "w": 0.2
+   },
+   {
+    "skill": "x_markov_chains",
+    "w": 0.2
+   },
+   {
+    "skill": "x_markov_chains_pagerank",
+    "w": 0.2
+   },
+   {
+    "skill": "x_memory_corruption_defences",
+    "w": 0.2
+   },
+   {
+    "skill": "x_mex",
+    "w": 0.2
+   },
+   {
+    "skill": "x_min_cost_flow",
+    "w": 0.2
+   },
+   {
+    "skill": "x_model_validations_callbacks",
+    "w": 0.2
+   },
+   {
+    "skill": "x_moderated_interviews",
+    "w": 0.2
+   },
+   {
+    "skill": "x_modular_arithmetic_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "x_modular_division",
+    "w": 0.2
+   },
+   {
+    "skill": "x_mongoose_models",
+    "w": 0.2
+   },
+   {
+    "skill": "x_monte_carlo",
+    "w": 0.2
+   },
+   {
+    "skill": "x_monte_carlo_integration",
+    "w": 0.2
+   },
+   {
+    "skill": "x_montgomery_multiplication",
+    "w": 0.2
+   },
+   {
+    "skill": "x_multi_step_forms",
+    "w": 0.2
+   },
+   {
+    "skill": "x_neural_networks_backprop",
+    "w": 0.2
+   },
+   {
+    "skill": "x_newton_root_finding",
+    "w": 0.2
+   },
+   {
+    "skill": "x_nlp_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "x_numerical_differentiation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ode_solvers",
+    "w": 0.2
+   },
+   {
+    "skill": "x_optimization_problems",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ordering_pieces_chain",
+    "w": 0.2
+   },
+   {
+    "skill": "x_overlay_resilient_routing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_page_lifecycle_events",
+    "w": 0.2
+   },
+   {
+    "skill": "x_pandas_categorical_nullable",
+    "w": 0.2
+   },
+   {
+    "skill": "x_pandas_multiindex",
+    "w": 0.2
+   },
+   {
+    "skill": "x_pandas_text_columns",
+    "w": 0.2
+   },
+   {
+    "skill": "x_pandas_time_series",
+    "w": 0.2
+   },
+   {
+    "skill": "x_pandas_udfs_performance",
+    "w": 0.2
+   },
+   {
+    "skill": "x_penetration_testing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_plain_language",
+    "w": 0.2
+   },
+   {
+    "skill": "x_point_in_convex_polygon",
+    "w": 0.2
+   },
+   {
+    "skill": "x_policy_vs_mechanism",
+    "w": 0.2
+   },
+   {
+    "skill": "x_polynomial_interpolation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_primes_and_divisibility",
+    "w": 0.2
+   },
+   {
+    "skill": "x_primitive_roots",
+    "w": 0.2
+   },
+   {
+    "skill": "x_probability_bayes",
+    "w": 0.2
+   },
+   {
+    "skill": "x_processor_virtualization",
+    "w": 0.2
+   },
+   {
+    "skill": "x_project_style_guides",
+    "w": 0.2
+   },
+   {
+    "skill": "x_rails_controllers",
+    "w": 0.2
+   },
+   {
+    "skill": "x_rails_routes_associations",
+    "w": 0.2
+   },
+   {
+    "skill": "x_rails_views",
+    "w": 0.2
+   },
+   {
+    "skill": "x_random_dice",
+    "w": 0.2
+   },
+   {
+    "skill": "x_range_dp_knuth",
+    "w": 0.2
+   },
+   {
+    "skill": "x_react_class_components",
+    "w": 0.2
+   },
+   {
+    "skill": "x_real_time_deadlines",
+    "w": 0.2
+   },
+   {
+    "skill": "x_realtime_transit_design",
+    "w": 0.2
+   },
+   {
+    "skill": "x_rectangle_collision",
+    "w": 0.2
+   },
+   {
+    "skill": "x_research_ethics_privacy",
+    "w": 0.2
+   },
+   {
+    "skill": "x_research_planning",
+    "w": 0.2
+   },
+   {
+    "skill": "x_reverse_engineering",
+    "w": 0.2
+   },
+   {
+    "skill": "x_router_queue_management",
+    "w": 0.2
+   },
+   {
+    "skill": "x_rspec_specs",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ruby_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ruby_blocks_yield",
+    "w": 0.2
+   },
+   {
+    "skill": "x_security_engineering_failures",
+    "w": 0.2
+   },
+   {
+    "skill": "x_segment_intersection",
+    "w": 0.2
+   },
+   {
+    "skill": "x_self_hosting_git_server",
+    "w": 0.2
+   },
+   {
+    "skill": "x_self_hosting_gitlab",
+    "w": 0.2
+   },
+   {
+    "skill": "x_semantic_heading_structure",
+    "w": 0.2
+   },
+   {
+    "skill": "x_semaphore_implementation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_serving_git_access_control",
+    "w": 0.2
+   },
+   {
+    "skill": "x_signed_area_orientation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_signing_commits_gpg",
+    "w": 0.2
+   },
+   {
+    "skill": "x_simpson_integration",
+    "w": 0.2
+   },
+   {
+    "skill": "x_simulated_annealing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_skip_list",
+    "w": 0.2
+   },
+   {
+    "skill": "x_snoopy_cache_coherence",
+    "w": 0.2
+   },
+   {
+    "skill": "x_sparse_table",
+    "w": 0.2
+   },
+   {
+    "skill": "x_speculative_side_channels",
+    "w": 0.2
+   },
+   {
+    "skill": "x_sprague_grundy",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ssh_access_git_server",
+    "w": 0.2
+   },
+   {
+    "skill": "x_stars_bars_k_combinations",
+    "w": 0.2
+   },
+   {
+    "skill": "x_stimulus_controllers",
+    "w": 0.2
+   },
+   {
+    "skill": "x_success_metrics",
+    "w": 0.2
+   },
+   {
+    "skill": "x_suffix_array",
+    "w": 0.2
+   },
+   {
+    "skill": "x_supervisor_calls",
+    "w": 0.2
+   },
+   {
+    "skill": "x_svg_on_web",
+    "w": 0.2
+   },
+   {
+    "skill": "x_symbolic_quoted_lists",
+    "w": 0.2
+   },
+   {
+    "skill": "x_system_interfaces",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ternary_search",
+    "w": 0.2
+   },
+   {
+    "skill": "x_tor_anonymity",
+    "w": 0.2
+   },
+   {
+    "skill": "x_totient_divisor_sums",
+    "w": 0.2
+   },
+   {
+    "skill": "x_treap",
+    "w": 0.2
+   },
+   {
+    "skill": "x_trusting_software_provenance",
+    "w": 0.2
+   },
+   {
+    "skill": "x_two_sat",
+    "w": 0.2
+   },
+   {
+    "skill": "x_usability_benchmarking",
+    "w": 0.2
+   },
+   {
+    "skill": "x_user_journey_mapping",
+    "w": 0.2
+   },
+   {
+    "skill": "x_user_satisfaction",
+    "w": 0.2
+   },
+   {
+    "skill": "x_validating_model_fits",
+    "w": 0.2
+   },
+   {
+    "skill": "x_vector_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "x_vendor_performance_monitoring",
+    "w": 0.2
+   },
+   {
+    "skill": "x_vendor_proposal_evaluation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_vim_text_editing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_web_workers",
+    "w": 0.2
+   },
+   {
+    "skill": "x_weekday_from_week",
+    "w": 0.2
+   },
+   {
+    "skill": "x_win_lose_states",
+    "w": 0.2
+   },
+   {
+    "skill": "x_wireframing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_writing_final_design_report",
+    "w": 0.2
+   },
+   {
+    "skill": "x_z_function",
+    "w": 0.2
+   },
+   {
     "skill": "yacc_bison",
     "w": 0.2
    },
@@ -4579,6 +6379,18 @@
    },
    {
     "skill": "version_control_git",
+    "w": 1.0
+   },
+   {
+    "skill": "x_attention_transformers",
+    "w": 1.0
+   },
+   {
+    "skill": "x_neural_networks_backprop",
+    "w": 1.0
+   },
+   {
+    "skill": "x_probability_bayes",
     "w": 1.0
    },
    {
@@ -5271,6 +7083,98 @@
    },
    {
     "skill": "word_embeddings",
+    "w": 0.7
+   },
+   {
+    "skill": "x_approaching_unfamiliar_problems",
+    "w": 0.7
+   },
+   {
+    "skill": "x_convolutional_networks",
+    "w": 0.7
+   },
+   {
+    "skill": "x_csv_with_dictionaries",
+    "w": 0.7
+   },
+   {
+    "skill": "x_db_access_python",
+    "w": 0.7
+   },
+   {
+    "skill": "x_float_precision",
+    "w": 0.7
+   },
+   {
+    "skill": "x_gaussian_elimination",
+    "w": 0.7
+   },
+   {
+    "skill": "x_list_comprehensions",
+    "w": 0.7
+   },
+   {
+    "skill": "x_llm_app_frameworks",
+    "w": 0.7
+   },
+   {
+    "skill": "x_llm_calls_from_web",
+    "w": 0.7
+   },
+   {
+    "skill": "x_nlp_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "x_optimization_problems",
+    "w": 0.7
+   },
+   {
+    "skill": "x_pandas_categorical_nullable",
+    "w": 0.7
+   },
+   {
+    "skill": "x_python_conditionals_strings",
+    "w": 0.7
+   },
+   {
+    "skill": "x_python_functions_modules",
+    "w": 0.7
+   },
+   {
+    "skill": "x_python_loops_collections",
+    "w": 0.7
+   },
+   {
+    "skill": "x_sql_from_python",
+    "w": 0.7
+   },
+   {
+    "skill": "x_sql_select_queries",
+    "w": 0.7
+   },
+   {
+    "skill": "x_text_tokenizing",
+    "w": 0.7
+   },
+   {
+    "skill": "x_third_party_libraries",
+    "w": 0.7
+   },
+   {
+    "skill": "x_validating_model_fits",
+    "w": 0.7
+   },
+   {
+    "skill": "x_virtual_environments",
+    "w": 0.7
+   },
+   {
+    "skill": "x_web_apis_json",
+    "w": 0.7
+   },
+   {
+    "skill": "x_window_functions_frames",
     "w": 0.7
    },
    {
@@ -6791,6 +8695,270 @@
    },
    {
     "skill": "word2vec",
+    "w": 0.4
+   },
+   {
+    "skill": "x_asymptotic_notation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_binary_integers_floats",
+    "w": 0.4
+   },
+   {
+    "skill": "x_black_glass_box_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_build_systems_ci",
+    "w": 0.4
+   },
+   {
+    "skill": "x_capacity_estimates",
+    "w": 0.4
+   },
+   {
+    "skill": "x_case_expressions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ci_github_actions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_classes_attributes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_code_review_practice",
+    "w": 0.4
+   },
+   {
+    "skill": "x_combinatorial_counting",
+    "w": 0.4
+   },
+   {
+    "skill": "x_command_line_args",
+    "w": 0.4
+   },
+   {
+    "skill": "x_context_managers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_continuous_deployment",
+    "w": 0.4
+   },
+   {
+    "skill": "x_date_parsing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_db_access_r",
+    "w": 0.4
+   },
+   {
+    "skill": "x_design_trade_offs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_dictionaries_key_value",
+    "w": 0.4
+   },
+   {
+    "skill": "x_edge_case_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_exceptions_tracebacks",
+    "w": 0.4
+   },
+   {
+    "skill": "x_expressions_variables",
+    "w": 0.4
+   },
+   {
+    "skill": "x_flask_requests_sessions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_graph_models",
+    "w": 0.4
+   },
+   {
+    "skill": "x_hash_tables_lookup",
+    "w": 0.4
+   },
+   {
+    "skill": "x_information_entropy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_inheritance",
+    "w": 0.4
+   },
+   {
+    "skill": "x_iterators_generators",
+    "w": 0.4
+   },
+   {
+    "skill": "x_large_system_design",
+    "w": 0.4
+   },
+   {
+    "skill": "x_list_aliasing_cloning",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lists_mutation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_map_format_transform",
+    "w": 0.4
+   },
+   {
+    "skill": "x_markov_chains",
+    "w": 0.4
+   },
+   {
+    "skill": "x_markov_chains_pagerank",
+    "w": 0.4
+   },
+   {
+    "skill": "x_modules_imports",
+    "w": 0.4
+   },
+   {
+    "skill": "x_monte_carlo",
+    "w": 0.4
+   },
+   {
+    "skill": "x_monte_carlo_integration",
+    "w": 0.4
+   },
+   {
+    "skill": "x_newton_root_finding",
+    "w": 0.4
+   },
+   {
+    "skill": "x_null_three_valued_logic",
+    "w": 0.4
+   },
+   {
+    "skill": "x_numerical_differentiation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pandas_multiindex",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pandas_text_columns",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pandas_time_series",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pandas_udfs_performance",
+    "w": 0.4
+   },
+   {
+    "skill": "x_profiling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_python_io_fstrings",
+    "w": 0.4
+   },
+   {
+    "skill": "x_regex_patterns",
+    "w": 0.4
+   },
+   {
+    "skill": "x_reproducible_dev_environments",
+    "w": 0.4
+   },
+   {
+    "skill": "x_rest_api_json",
+    "w": 0.4
+   },
+   {
+    "skill": "x_running_scripts",
+    "w": 0.4
+   },
+   {
+    "skill": "x_safe_deployment_rollback",
+    "w": 0.4
+   },
+   {
+    "skill": "x_service_monitoring",
+    "w": 0.4
+   },
+   {
+    "skill": "x_simulated_annealing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_slos_and_slis",
+    "w": 0.4
+   },
+   {
+    "skill": "x_special_methods",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sql_schema_normalization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sql_updates_constraints",
+    "w": 0.4
+   },
+   {
+    "skill": "x_stdlib_modules",
+    "w": 0.4
+   },
+   {
+    "skill": "x_stochastic_thinking",
+    "w": 0.4
+   },
+   {
+    "skill": "x_string_indexing_slicing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_style_pitfalls",
+    "w": 0.4
+   },
+   {
+    "skill": "x_summation_techniques",
+    "w": 0.4
+   },
+   {
+    "skill": "x_survival_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "x_tdd_cycle",
+    "w": 0.4
+   },
+   {
+    "skill": "x_text_encodings_utf8",
+    "w": 0.4
+   },
+   {
+    "skill": "x_unit_tests",
+    "w": 0.4
+   },
+   {
+    "skill": "x_web_basics_http",
+    "w": 0.4
+   },
+   {
+    "skill": "x_word_frequency_maps",
     "w": 0.4
    },
    {
@@ -8939,6 +11107,318 @@
    },
    {
     "skill": "wishart_distribution",
+    "w": 0.2
+   },
+   {
+    "skill": "x_api_integration_testing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_architecture_decision_records",
+    "w": 0.2
+   },
+   {
+    "skill": "x_assertions_defensive",
+    "w": 0.2
+   },
+   {
+    "skill": "x_authorization_access_rules",
+    "w": 0.2
+   },
+   {
+    "skill": "x_backtracking_subsets",
+    "w": 0.2
+   },
+   {
+    "skill": "x_binary_exponentiation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_binomial_pascal",
+    "w": 0.2
+   },
+   {
+    "skill": "x_bipartite_check",
+    "w": 0.2
+   },
+   {
+    "skill": "x_build_vs_buy",
+    "w": 0.2
+   },
+   {
+    "skill": "x_class_responsibilities",
+    "w": 0.2
+   },
+   {
+    "skill": "x_cli_system_utilities",
+    "w": 0.2
+   },
+   {
+    "skill": "x_composition_over_inheritance",
+    "w": 0.2
+   },
+   {
+    "skill": "x_composition_vs_inheritance",
+    "w": 0.2
+   },
+   {
+    "skill": "x_constraint_satisfaction",
+    "w": 0.2
+   },
+   {
+    "skill": "x_data_level_parallelism",
+    "w": 0.2
+   },
+   {
+    "skill": "x_date_arithmetic",
+    "w": 0.2
+   },
+   {
+    "skill": "x_dependency_vulnerabilities",
+    "w": 0.2
+   },
+   {
+    "skill": "x_deploy_paas",
+    "w": 0.2
+   },
+   {
+    "skill": "x_django_models_forms",
+    "w": 0.2
+   },
+   {
+    "skill": "x_django_views_templates",
+    "w": 0.2
+   },
+   {
+    "skill": "x_dp_memoization",
+    "w": 0.2
+   },
+   {
+    "skill": "x_dp_tabulation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_encapsulation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_env_config",
+    "w": 0.2
+   },
+   {
+    "skill": "x_error_budgets",
+    "w": 0.2
+   },
+   {
+    "skill": "x_express_routing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_fft_polynomial_multiplication",
+    "w": 0.2
+   },
+   {
+    "skill": "x_file_seek_tell",
+    "w": 0.2
+   },
+   {
+    "skill": "x_flask_routes_templates",
+    "w": 0.2
+   },
+   {
+    "skill": "x_git_automation_from_programs",
+    "w": 0.2
+   },
+   {
+    "skill": "x_github_hooks_and_api",
+    "w": 0.2
+   },
+   {
+    "skill": "x_growth_rates",
+    "w": 0.2
+   },
+   {
+    "skill": "x_hosting_scientific_code",
+    "w": 0.2
+   },
+   {
+    "skill": "x_http_request_response",
+    "w": 0.2
+   },
+   {
+    "skill": "x_idempotent_api_design",
+    "w": 0.2
+   },
+   {
+    "skill": "x_incident_reports",
+    "w": 0.2
+   },
+   {
+    "skill": "x_introspection",
+    "w": 0.2
+   },
+   {
+    "skill": "x_launch_checklist",
+    "w": 0.2
+   },
+   {
+    "skill": "x_load_performance_testing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_master_theorem",
+    "w": 0.2
+   },
+   {
+    "skill": "x_max_subarray",
+    "w": 0.2
+   },
+   {
+    "skill": "x_modular_arithmetic_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "x_nested_text_to_tree",
+    "w": 0.2
+   },
+   {
+    "skill": "x_node_postgres_queries",
+    "w": 0.2
+   },
+   {
+    "skill": "x_node_runtime",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ode_solvers",
+    "w": 0.2
+   },
+   {
+    "skill": "x_on_call_support",
+    "w": 0.2
+   },
+   {
+    "skill": "x_open_source_licences",
+    "w": 0.2
+   },
+   {
+    "skill": "x_orm_models",
+    "w": 0.2
+   },
+   {
+    "skill": "x_orm_queries",
+    "w": 0.2
+   },
+   {
+    "skill": "x_peer_design_review",
+    "w": 0.2
+   },
+   {
+    "skill": "x_performance_improvement_techniques",
+    "w": 0.2
+   },
+   {
+    "skill": "x_polynomial_interpolation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_presenting_designs",
+    "w": 0.2
+   },
+   {
+    "skill": "x_random_dice",
+    "w": 0.2
+   },
+   {
+    "skill": "x_random_walks",
+    "w": 0.2
+   },
+   {
+    "skill": "x_recursive_descent_parser",
+    "w": 0.2
+   },
+   {
+    "skill": "x_recursive_queries",
+    "w": 0.2
+   },
+   {
+    "skill": "x_research_ethics_privacy",
+    "w": 0.2
+   },
+   {
+    "skill": "x_retry_backoff",
+    "w": 0.2
+   },
+   {
+    "skill": "x_schema_migrations",
+    "w": 0.2
+   },
+   {
+    "skill": "x_secrets_management",
+    "w": 0.2
+   },
+   {
+    "skill": "x_security_threat_models",
+    "w": 0.2
+   },
+   {
+    "skill": "x_shell_job_control_ssh",
+    "w": 0.2
+   },
+   {
+    "skill": "x_shell_scripting_tool_choice",
+    "w": 0.2
+   },
+   {
+    "skill": "x_simpson_integration",
+    "w": 0.2
+   },
+   {
+    "skill": "x_software_doc_types",
+    "w": 0.2
+   },
+   {
+    "skill": "x_software_maintenance",
+    "w": 0.2
+   },
+   {
+    "skill": "x_sql_standard_dialects",
+    "w": 0.2
+   },
+   {
+    "skill": "x_temporary_tables",
+    "w": 0.2
+   },
+   {
+    "skill": "x_thread_level_parallelism",
+    "w": 0.2
+   },
+   {
+    "skill": "x_trie_insert_search",
+    "w": 0.2
+   },
+   {
+    "skill": "x_trie_prefix_search",
+    "w": 0.2
+   },
+   {
+    "skill": "x_trusting_software_provenance",
+    "w": 0.2
+   },
+   {
+    "skill": "x_tuples_immutability",
+    "w": 0.2
+   },
+   {
+    "skill": "x_vector_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "x_vim_text_editing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_writing_design_reports",
     "w": 0.2
    },
    {

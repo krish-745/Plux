@@ -1,0 +1,57 @@
+"""T019 (D016): external areas, courses and files. Run: uv run --project kb python -m unittest kg/test_ext.py"""
+import unittest
+
+from build import build
+from ext import check_resources
+
+
+def course(cid, skills, ctype="Core", sem=3, origin=None, requires=()):
+    c = {"course_id": cid, "course_name": cid, "course_type": ctype, "semester": sem, "credits": 3,
+         "topics": [{"id": f"{cid.lower()}_t", "name": "t", "children": [
+             {"id": s, "name": s, **({"requires": list(requires)} if requires and s == skills[0] else {})} for s in skills]}]}
+    if origin:
+        c["origin"] = origin
+    return c
+
+
+class Areas(unittest.TestCase):
+    def test_external_area_may_require_any_cse_skill(self):
+        de = course("CSX99", ["late_skill"], ctype="DE", sem=8)
+        area = course("area_x", ["new_skill"], ctype="External", sem=99, origin="external", requires=["late_skill"])
+        self.assertEqual(build([de, area])[3], [])
+
+    def test_cse_skill_may_not_require_an_external_one(self):
+        area = course("area_x", ["new_skill"], ctype="External", sem=99, origin="external")
+        core = course("CSX98", ["old_skill"], requires=["new_skill"])
+        self.assertTrue(any("taught later" in e for e in build([area, core])[3]))
+
+
+def res(**kw):
+    r = {"id": "r_abc", "title": "Lecture 1", "role": "teach", "ord": 1, "url": "https://x", "from_source": "xsrc_1",
+         "covers": [{"skill": "bfs", "w": 0.6}], "review": {"status": "proposed"}}
+    r.update(kw)
+    return {"x.json": {"course": {"id": "x_c", "name": "C"}, "resources": [r]}}
+
+
+class Resources(unittest.TestCase):
+    leaves, sources = {"bfs", "dfs"}, {"xsrc_1"}
+
+    def errs(self, **kw):
+        return check_resources(res(**kw), self.leaves, self.sources, set())
+
+    def test_valid(self):
+        self.assertEqual(self.errs(), [])
+
+    def test_rules(self):
+        self.assertTrue(self.errs(role="lecture"))
+        self.assertTrue(self.errs(covers=[]))
+        self.assertTrue(self.errs(covers=[{"skill": "nope", "w": 0.5}]))
+        self.assertTrue(self.errs(covers=[{"skill": "bfs", "w": 0.7}, {"skill": "dfs", "w": 0.6}]))
+        self.assertTrue(self.errs(from_source="xsrc_9"))
+        self.assertTrue(self.errs(from_source=None, url=None))
+        self.assertTrue(self.errs(review={"status": "approved"}))
+        self.assertTrue(self.errs(id="R-1"))
+
+
+if __name__ == "__main__":
+    unittest.main()

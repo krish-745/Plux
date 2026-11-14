@@ -1,0 +1,179 @@
+{
+  "_about": "T019: for each skill area tag in External Scrapped Data's manifest, the kg/cs courses whose skill lists a tagging batch shows. Keeps batches small (D016: match CSE skills first).",
+  "dsa": [
+    "CSX03",
+    "CSX06",
+    "CSX02",
+    "CSX46",
+    "CSX09"
+  ],
+  "interview_prep": [
+    "CSX03",
+    "CSX06",
+    "CSX02"
+  ],
+  "programming": [
+    "CSX02",
+    "CSX03",
+    "CSX29",
+    "CSX36"
+  ],
+  "python": [
+    "CSX02",
+    "CSX14",
+    "CSX15"
+  ],
+  "compilers": [
+    "CSX22",
+    "CSX11",
+    "CSX36"
+  ],
+  "theory_of_computation": [
+    "CSX11"
+  ],
+  "computer_architecture": [
+    "CSX16",
+    "CSX07"
+  ],
+  "systems": [
+    "CSX19",
+    "CSX16",
+    "CSX07",
+    "CSX20"
+  ],
+  "operating_systems": [
+    "CSX19"
+  ],
+  "computer_networks": [
+    "CSX20",
+    "CSX56"
+  ],
+  "distributed_systems": [
+    "CSX62",
+    "CSX52",
+    "CSX63"
+  ],
+  "performance": [
+    "CSX63",
+    "CSX16"
+  ],
+  "databases": [
+    "CSX12",
+    "CSX59"
+  ],
+  "sql": [
+    "CSX12"
+  ],
+  "security": [
+    "CSX25",
+    "CSX57",
+    "CSX58"
+  ],
+  "software_engineering": [
+    "CSX31",
+    "CSX29",
+    "CSX30",
+    "CSX14"
+  ],
+  "system_design": [
+    "CSX31",
+    "CSX62",
+    "CSX52",
+    "CSX12"
+  ],
+  "web_development": [
+    "CSX14",
+    "CSX31"
+  ],
+  "git_tooling": [
+    "CSX14",
+    "CSX31"
+  ],
+  "machine_learning": [
+    "CSX21",
+    "CSX50",
+    "CSX35",
+    "CSX13",
+    "CSX33"
+  ],
+  "deep_learning": [
+    "CSX26",
+    "CSX49",
+    "CSX23",
+    "CSX28"
+  ],
+  "data_analysis": [
+    "CSX15",
+    "CSX17",
+    "CSX33",
+    "CSX43",
+    "CSX47"
+  ],
+  "statistics": [
+    "MAX02",
+    "CSX32",
+    "CSX48",
+    "CSX42",
+    "CSX50"
+  ],
+  "probability": [
+    "MAX02",
+    "CSX32"
+  ],
+  "linear_algebra": [
+    "MAX01"
+  ],
+  "engineering_maths": [
+    "MAX01",
+    "MAX02",
+    "CSX10"
+  ],
+  "maths_for_cs": [
+    "CSX09",
+    "MAX01",
+    "MAX02"
+  ],
+  "discrete_maths": [
+    "CSX09",
+    "CSX46"
+  ],
+  "numerical_methods": [
+    "CSX10",
+    "MAX01"
+  ],
+  "engineering_mechanics": [
+    "MEX04"
+  ],
+  "product_management": [
+    "CSX31",
+    "CSX30"
+  ],
+  "entrepreneurship": [
+    "CSX31"
+  ],
+  "_goals": {
+    "sde": [
+      "dsa",
+      "interview_prep",
+      "programming",
+      "python",
+      "compilers",
+      "theory_of_computation",
+      "computer_architecture",
+      "systems",
+      "operating_systems",
+      "computer_networks",
+      "distributed_systems",
+      "performance",
+      "databases",
+      "sql",
+      "security",
+      "software_engineering",
+      "system_design",
+      "web_development",
+      "git_tooling",
+      "maths_for_cs",
+      "discrete_maths"
+    ]
+  }
+}

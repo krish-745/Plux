@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_distill_post_multimodal",
+  "name": "Distill: multimodal",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--multimodal"
+ },
+ "resources": [
+  {
+   "id": "r_44060f481398",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--multimodal/blob/48e435468932a86894a889afa7ea1125a97c525d/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_44060f481398",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85db7e82fb2c",
+   "title": "paper",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/distillpub/post--multimodal/blob/48e435468932a86894a889afa7ea1125a97c525d/src/paper.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_85db7e82fb2c",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

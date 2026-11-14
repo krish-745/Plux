@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent  # the code; the graphs are in its subfolders
-GRAPHS = ("cs", "me")
+GRAPHS = ("cs", "me", "founder", "design")  # founder and design: standalone goal graphs (D016)
 ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph; --graph sets it on the command line
 ID = re.compile(r"^[a-z0-9_]+$")
 
@@ -86,7 +86,8 @@ def build(courses):
                 errors.append(f"{i} (sem {sem(i)}) requires {r} (sem {sem(r)}): taught later")
             # A student may skip any elective, so only core skills or ones this course covers can be assumed.
             home = course_by_id[nodes[r]["course_id"]]
-            if home["course_type"] != "Core" and r not in in_course[cid]:
+            external = course_by_id[cid].get("origin") == "external"  # an external area may build on any CSE skill (D016)
+            if home["course_type"] != "Core" and r not in in_course[cid] and not external:
                 errors.append(f"{i} ({cid}) requires {r} from elective {home['course_id']}: ref it here or require a core skill")
 
     # Kahn's algorithm over leaf prerequisites; whatever is left over sits on a cycle.
@@ -453,6 +454,9 @@ def main(argv):
         team = HERE.parent / "team.yaml"
         handles = set(re.findall(r"handle:\s*([\w-]+)", team.read_text(encoding="utf-8"))) if team.exists() else set()
         errors += check_items(sources, qfiles, nfiles, leaf_ids, handles)
+        from ext import ext_sources, load_resources, check_resources  # external courses and files (D016, kg/ext.py)
+        rfiles, xsources = load_resources(ROOT), ext_sources(ROOT)
+        errors += check_resources(rfiles, leaf_ids, {s["id"] for s in sources + xsources}, handles)
         gpath = ROOT / "goals.json"
         goals = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []
         errors += check_goals(goals, leaf_ids, handles)
@@ -484,7 +488,7 @@ def main(argv):
         from load_pg import load, rows
         data = rows(courses, graph, [p for _, p in programs], sources, qfiles, nfiles, goals)
         with db_conn() as conn:
-            counts = load(conn, data, sources, reset)
+            counts = load(conn, data, sources + xsources, reset)
         print("loaded: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
     if export:  # after a load: write kg/seed/kg.seed.gz from the database
         from load_pg import SEED, export_seed
