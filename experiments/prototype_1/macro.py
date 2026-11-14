@@ -151,6 +151,13 @@ class _Model:
         m.Add(sum(x[c, s] for c in electives for s in sems) <= profile.remaining_open_electives).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
         )
+        slots: dict[str, list[str]] = {}
+        for c in cands:
+            if kg.courses[c].elective_slot:
+                slots.setdefault(kg.courses[c].elective_slot, []).append(c)
+        for slot, cs in sorted(slots.items()):  # one course per DE slot, counting one the student already completed
+            used = sum(1 for k in profile.completed_courses if k in kg.courses and kg.courses[k].elective_slot == slot)
+            m.Add(sum(x[c, s] for c in cs for s in sems) <= max(0, 1 - used)).OnlyEnforceIf(group(f"ONE_PER_SLOT_{slot}"))
         pairs = {tuple(sorted(p)) for p in list(profile.mutex_course_pairs) + kg.mutex}
         for a, b in sorted(pairs):
             if a in cands and b in cands:

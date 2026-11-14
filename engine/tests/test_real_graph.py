@@ -20,7 +20,7 @@ from engine.cards import CardMap, Graph, load_card_map
 from engine.types import Answer, Evidence, Item, Journey, StudentSnapshot
 
 ROOT = Path(__file__).resolve().parents[2]
-GRAPH = ROOT / "experiments" / "kg" / "base" / "cse" / "out" / "graph.json"
+GRAPH = ROOT / "experiments" / "kg" / "base" / "cs" / "cse" / "out" / "graph.json"
 QUESTIONS = GRAPH.with_name("questions.json")
 ELO_SPREAD = 4.0  # difficulty_weight 0..1 -> Elo -2..+2
 STUDENTS = ROOT / "experiments" / "prototype_1" / "data" / "real" / "students"

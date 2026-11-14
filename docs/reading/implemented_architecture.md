@@ -256,7 +256,7 @@ Milestone planning; strengths mapped to electives; conformal widths from a seed 
 
 ## 5. `experiments/kg/` : graph variants
 
-- `pull.sh [ref]` copies stream 4's `kg/` (default `origin/wbs/4.1-skill-graph`) into the git-ignored `base/` and records the commit.
+- `pull.sh [ref]` copies stream 4's `kg/` (default `origin/wbs/4.2-me-graph`; graphs land in `base/cs/`) into the git-ignored `base/` and records the commit.
 - `kglib.py` loads, saves and validates a graph (ids, edge types, cycles, leaf-only `requires`, weight sums).
 - `python -m experiments.kg.build <variant> [--program cse|aids] [--seed N] [--set k=v]` writes `out/<program>/<variant>-<params>-s<seed>/graph.json` and a manifest. It exits 1 if the variant adds validation errors.
 - Variants: `identity` (control), `no_prereqs` (drop `requires` edges at a rate), `noisy_tags` (retarget `tests` edges at a rate).

@@ -1,6 +1,6 @@
-"""Load, validate and save stream 4's knowledge graph (kg/<program>/out/graph.json).
+"""Load, validate and save stream 4's knowledge graph (kg/cs/<program>/out/graph.json).
 
-The rules come from kg/SCHEMA.md on wbs/4.1-skill-graph. Only rules that can be
+The rules come from kg/SCHEMA.md on wbs/4.2-me-graph. Only rules that can be
 checked on graph.json alone are here; the semester and elective rules need the
 course source files and stay with kg/build.py.
 """
@@ -13,6 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE / "base"
+GRAPHS = BASE / "cs"  # kg/cs on wbs/4.2-me-graph: cse, aids and the shared common/ courses
 OUT = HERE / "out"
 PROGRAMS = ("cse", "aids")
 EDGE_TYPES = {"part_of", "requires", "tests", "covers", "needs", "derived_from"}
@@ -27,7 +28,7 @@ def base_source() -> dict:
     return json.loads(path.read_text())
 
 
-def load(program: str, root: Path = BASE) -> dict:
+def load(program: str, root: Path = GRAPHS) -> dict:
     path = root / program / "out" / "graph.json"
     if not path.exists():
         raise FileNotFoundError(f"{path} missing: run experiments/kg/pull.sh")

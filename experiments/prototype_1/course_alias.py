@@ -18,7 +18,7 @@ from collections import defaultdict
 from experiments.prototype_1.realdata import ALIAS_FILE, ROOT
 
 OLD_REF = "f8fc44e"  # stream 4's last commit with real codes in kg/<programme>/out/graph.json
-BASE = ROOT / "experiments" / "kg" / "base"
+BASE = ROOT / "experiments" / "kg" / "base" / "cs"
 
 
 def _key(c: dict) -> tuple:

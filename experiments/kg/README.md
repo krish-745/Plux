@@ -1,6 +1,6 @@
 # Knowledge-graph variants (stream 5)
 
-Stream 4 owns the graph (`kg/` on `wbs/4.1-skill-graph`, schema in its `kg/SCHEMA.md`). This folder copies it locally and builds changed versions of it for stream 5's experiments (T010). Nothing here changes stream 4's graph. A variant worth keeping goes to stream 4's owner as a task.
+Stream 4 owns the graph (`kg/` on `wbs/4.2-me-graph`, graphs in `kg/cs/`, schema in its `kg/SCHEMA.md`). This folder copies it locally and builds changed versions of it for stream 5's experiments (T010). Nothing here changes stream 4's graph. A variant worth keeping goes to stream 4's owner as a task.
 
 ```bash
 experiments/kg/pull.sh                                    # copy kg/ into base/ (git-ignored), records the commit

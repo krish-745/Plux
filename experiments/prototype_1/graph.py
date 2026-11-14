@@ -28,6 +28,7 @@ class Course:
     min_cgpa: float = 0.0
     semester: int | None = None  # the semester the programme puts a course in; None = not part of one (mock seed)
     weekly_workload_hrs: float = 6.0
+    elective_slot: str | None = None  # DE-I..DE-VI: a student takes at most one course per slot; None = no slot
     prereqs: list[str] = field(default_factory=list)
     teaches: dict[str, float] = field(default_factory=dict)  # micro -> coverage depth
 

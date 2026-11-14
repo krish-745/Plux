@@ -126,3 +126,36 @@ def test_closed_loop_runs_clean_for_one_student():
     s = score(log)
     assert s["invalid_plans"] == 0 and s["events"] > 0
     assert s["mae_after"] < s["mae_prior_on_same_leaves"]  # the evidence moved belief toward the truth
+
+
+def test_every_de_course_has_a_slot_and_slots_hold_one_course_each():
+    kg, _ = _real_world()
+    slots = {}
+    for c in kg.courses.values():
+        if c.elective_slot:
+            slots.setdefault(c.elective_slot, []).append(c.code)
+    assert sorted(slots) == ["DE-I", "DE-II", "DE-III", "DE-IV", "DE-V", "DE-VI"]
+    assert sum(len(v) for v in slots.values()) == 33
+    assert slots["DE-I"] and all(kg.courses[c].semester == 6 for c in slots["DE-I"])
+
+
+def test_verifier_rejects_two_courses_from_one_de_slot_and_planner_never_makes_one():
+    kg, c2l = _real_world()
+    ids = R.student_ids()
+    profs = [R.profile_dict(R.read_student(s)[0], kg, c2l) for s in ids]
+    st = Store(kg, Calibration())
+    st.reset_all(profs)
+    b = Buddy(st)
+    for p in profs:
+        b.initial_plan(p["student_id"])
+        planned = [c for v in st.latest_plan(p["student_id"])[1]["semesters"].values() for c in v]
+        slots = [kg.courses[c].elective_slot for c in planned if kg.courses[c].elective_slot]
+        assert len(slots) == len(set(slots)), p["student_id"]
+    # hand-made violation: two DE-I courses in semester 6
+    from experiments.prototype_1.schemas import StudentProfile
+    from experiments.prototype_1.verify import verify_plan
+
+    prof = StudentProfile(**{**profs[0], "current_semester": 6, "last_semester": 8, "completed_courses": {}})
+    plan = {"semesters": {"6": ["CSX29", "CSX30"]}}
+    out = verify_plan(plan, prof, kg, {}, {})
+    assert any("DE-I allows one course" in x for x in out), out

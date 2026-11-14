@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Copy stream 4's knowledge graph (kg/) into experiments/kg/base/, untouched.
-# Usage: experiments/kg/pull.sh [ref]   (default origin/wbs/4.1-skill-graph)
+# Usage: experiments/kg/pull.sh [ref]   (default origin/wbs/4.2-me-graph)
+# Layout is kept as upstream has it: base/cs/{cse,aids,common}, base/me/, base/build.py ... (kglib.GRAPHS = base/cs).
 set -euo pipefail
-ref="${1:-origin/wbs/4.1-skill-graph}"
+ref="${1:-origin/wbs/4.2-me-graph}"
 here="$(cd "$(dirname "$0")" && pwd)"
 cd "$(git -C "$here" rev-parse --show-toplevel)"
 git fetch -q origin 2>/dev/null || echo "warn: fetch failed, using local refs" >&2

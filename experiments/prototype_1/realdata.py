@@ -161,7 +161,20 @@ def kg_goal_weights(graph: dict, leafset: set[str]) -> dict[str, dict[str, float
     return out
 
 
-def build_seed(graph: dict, cards: list[dict] | None = None, goals_from: str = "kg") -> dict:
+def elective_slots(program_id: str) -> dict[str, str]:
+    """course code -> DE slot (DE-I..DE-VI), from the programme file's `electives`. Empty if there is none."""
+    from experiments.kg import kglib
+
+    path = kglib.GRAPHS / program_id / "program.json"
+    if not path.exists():
+        return {}
+    electives = json.loads(path.read_text(encoding="utf-8")).get("electives", {})
+    return {code: slot for slot, codes in electives.items() for code in codes}
+
+
+def build_seed(
+    graph: dict, cards: list[dict] | None = None, goals_from: str = "kg", slots: dict[str, str] | None = None
+) -> dict:
     """A full prototype seed from stream 4's graph: leaves, courses, resources and journey goals.
 
     Not in the data, so empty or invented here: course CGPA cut-offs, mutex pairs and substitutes (none),
@@ -181,6 +194,8 @@ def build_seed(graph: dict, cards: list[dict] | None = None, goals_from: str = "
     # which course owns each leaf (the course that defines it)
     owner = {lf: idx.nodes[lf]["course_id"] for lf in leaves}
     by_course = {c["course_id"]: c for c in graph["courses"]}
+    if slots is None:
+        slots = elective_slots(graph.get("program", {}).get("program_id", ""))
     sem = {k: c["semester"] for k, c in by_course.items()}
 
     # ordinance 8.4(a): every first-year course is passed before a third-year course
@@ -205,6 +220,7 @@ def build_seed(graph: dict, cards: list[dict] | None = None, goals_from: str = "
                 min_cgpa=0.0,
                 semester=c["semester"],
                 weekly_workload_hrs=hours,
+                elective_slot=slots.get(code),
                 prereqs=sorted(
                     {d for d, n in links.items() if MIN_PREREQ_LINKS is not None and n >= MIN_PREREQ_LINKS}
                     | (first_year_core - {code} if c["semester"] >= O.THIRD_YEAR_FIRST_SEM else set())

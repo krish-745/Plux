@@ -66,6 +66,15 @@ def verify_plan(
     electives = sum(1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective")
     if electives > profile.remaining_open_electives:
         v.append(f"{electives} open electives, only {profile.remaining_open_electives} slots")
+    by_slot: dict[str, list[str]] = {}
+    for c in sorted(placed):
+        if c in kg.courses and kg.courses[c].elective_slot:
+            by_slot.setdefault(kg.courses[c].elective_slot, []).append(c)
+    for slot, cs in sorted(by_slot.items()):
+        # a DE the student already completed uses the slot; their past is not the plan's fault, so only new courses count
+        done = sorted(k for k in profile.completed_courses if k in kg.courses and kg.courses[k].elective_slot == slot)
+        if len(cs) + len(done) > 1:
+            v.append(f"{slot} allows one course, but {', '.join(done + cs)} are taken or planned")
     pairs = {tuple(sorted(p)) for p in list(profile.mutex_course_pairs) + kg.mutex}
     for a, b in pairs:
         if a in placed and b in placed and placed[a] == placed[b]:
