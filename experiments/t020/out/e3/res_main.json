@@ -1,0 +1,1706 @@
+{
+ "provenance": {
+  "harness": "sim-1@af107e4",
+  "engine": "8f5b5c0",
+  "graph": "1d32a5d",
+  "branch": "8f5b5c0"
+ },
+ "quick": false,
+ "cells": {
+  "sim1|asbuilt": [
+   {
+    "fp_all": [
+     394,
+     848
+    ],
+    "fp_mcq": [
+     394,
+     848
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.8973544973544973,
+    "n_runs": 945,
+    "checks": 3.286556603773585,
+    "lapsed": 0.855424705587572,
+    "reached_goal": 0.027513227513227514,
+    "truth_end": 0.5074833119551353,
+    "worst": [
+     [
+      0.492,
+      "S010",
+      "metrics"
+     ],
+     [
+      0.512,
+      "S015",
+      "pitching"
+     ],
+     [
+      0.514,
+      "S030",
+      "code_review"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     360,
+     837
+    ],
+    "fp_mcq": [
+     360,
+     837
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.8857142857142857,
+    "n_runs": 945,
+    "checks": 3.3166069295101552,
+    "lapsed": 0.8421106662560313,
+    "reached_goal": 0.0328042328042328,
+    "truth_end": 0.5127624738470802,
+    "worst": [
+     [
+      0.504,
+      "S060",
+      "metrics"
+     ],
+     [
+      0.518,
+      "S001",
+      "mock_investor_round"
+     ],
+     [
+      0.52,
+      "S060",
+      "pitching"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     393,
+     850
+    ],
+    "fp_mcq": [
+     393,
+     850
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.8994708994708994,
+    "n_runs": 945,
+    "checks": 3.268235294117647,
+    "lapsed": 0.8597769516728625,
+    "reached_goal": 0.020105820105820106,
+    "truth_end": 0.5042271996483801,
+    "worst": [
+     [
+      0.497,
+      "S015",
+      "getting_users"
+     ],
+     [
+      0.503,
+      "S030",
+      "metrics"
+     ],
+     [
+      0.525,
+      "S017",
+      "framing_a_problem"
+     ]
+    ]
+   }
+  ],
+  "sim1|elo": [
+   {
+    "fp_all": [
+     25,
+     439
+    ],
+    "fp_mcq": [
+     25,
+     439
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.46455026455026455,
+    "n_runs": 945,
+    "checks": 6.7995444191343966,
+    "lapsed": 0.385233918128655,
+    "reached_goal": 0.2920634920634921,
+    "truth_end": 0.6517438420124061,
+    "worst": [
+     [
+      0.603,
+      "S052",
+      "getting_users"
+     ],
+     [
+      0.607,
+      "N02",
+      "customer_interviews"
+     ],
+     [
+      0.617,
+      "S014",
+      "metrics"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     31,
+     450
+    ],
+    "fp_mcq": [
+     31,
+     450
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.47619047619047616,
+    "n_runs": 945,
+    "checks": 6.5488888888888885,
+    "lapsed": 0.38506793668581035,
+    "reached_goal": 0.30264550264550266,
+    "truth_end": 0.6496514856565456,
+    "worst": [
+     [
+      0.599,
+      "S002",
+      "customer_interviews"
+     ],
+     [
+      0.619,
+      "S002",
+      "getting_users"
+     ],
+     [
+      0.621,
+      "S027",
+      "mock_investor_round"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     33,
+     446
+    ],
+    "fp_mcq": [
+     33,
+     446
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.47195767195767196,
+    "n_runs": 945,
+    "checks": 6.647982062780269,
+    "lapsed": 0.3960535588442565,
+    "reached_goal": 0.2920634920634921,
+    "truth_end": 0.6500738334424911,
+    "worst": [
+     [
+      0.579,
+      "S035",
+      "timed_sets"
+     ],
+     [
+      0.598,
+      "N02",
+      "framing_a_problem"
+     ],
+     [
+      0.601,
+      "N02",
+      "first_version"
+     ]
+    ]
+   }
+  ],
+  "sim1|guess": [
+   {
+    "fp_all": [
+     0,
+     184
+    ],
+    "fp_mcq": [
+     0,
+     184
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.19470899470899472,
+    "n_runs": 945,
+    "checks": 9.277173913043478,
+    "lapsed": 0.18318965517241378,
+    "reached_goal": 0.5005291005291005,
+    "truth_end": 0.6954932535992625,
+    "worst": [
+     [
+      0.7,
+      "S017",
+      "mock_investor_round"
+     ],
+     [
+      0.766,
+      "S022",
+      "pitching"
+     ],
+     [
+      0.769,
+      "S057",
+      "timed_sets"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     0,
+     188
+    ],
+    "fp_mcq": [
+     0,
+     188
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.19894179894179895,
+    "n_runs": 945,
+    "checks": 9.675531914893616,
+    "lapsed": 0.141396176078257,
+    "reached_goal": 0.5174603174603175,
+    "truth_end": 0.6967108220563426,
+    "worst": [
+     [
+      0.727,
+      "S006",
+      "code_review"
+     ],
+     [
+      0.733,
+      "S047",
+      "picking_a_segment"
+     ],
+     [
+      0.736,
+      "S039",
+      "deployed_project"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     0,
+     189
+    ],
+    "fp_mcq": [
+     0,
+     189
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.2,
+    "n_runs": 945,
+    "checks": 9.238095238095237,
+    "lapsed": 0.1288076588337685,
+    "reached_goal": 0.5079365079365079,
+    "truth_end": 0.6966785626961262,
+    "worst": [
+     [
+      0.731,
+      "S006",
+      "prioritising"
+     ],
+     [
+      0.736,
+      "S008",
+      "deployed_project"
+     ],
+     [
+      0.777,
+      "S009",
+      "code_review"
+     ]
+    ]
+   }
+  ],
+  "sim1|fastk": [
+   {
+    "fp_all": [
+     7,
+     358
+    ],
+    "fp_mcq": [
+     7,
+     358
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.37883597883597886,
+    "n_runs": 945,
+    "checks": 7.43854748603352,
+    "lapsed": 0.33376455368693403,
+    "reached_goal": 0.37671957671957673,
+    "truth_end": 0.6662300842394641,
+    "worst": [
+     [
+      0.627,
+      "S038",
+      "picking_a_segment"
+     ],
+     [
+      0.651,
+      "S045",
+      "pitching"
+     ],
+     [
+      0.652,
+      "S057",
+      "mock_rounds"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     7,
+     348
+    ],
+    "fp_mcq": [
+     7,
+     348
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.3682539682539683,
+    "n_runs": 945,
+    "checks": 7.2701149425287355,
+    "lapsed": 0.32016745540589736,
+    "reached_goal": 0.38412698412698415,
+    "truth_end": 0.6666017633249949,
+    "worst": [
+     [
+      0.602,
+      "S051",
+      "deployed_project"
+     ],
+     [
+      0.637,
+      "S043",
+      "mock_rounds"
+     ],
+     [
+      0.645,
+      "S055",
+      "customer_interviews"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     10,
+     369
+    ],
+    "fp_mcq": [
+     10,
+     369
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.3904761904761905,
+    "n_runs": 945,
+    "checks": 7.246612466124661,
+    "lapsed": 0.325066430469442,
+    "reached_goal": 0.37566137566137564,
+    "truth_end": 0.6652696013547112,
+    "worst": [
+     [
+      0.624,
+      "S035",
+      "timed_sets"
+     ],
+     [
+      0.632,
+      "S043",
+      "customer_interviews"
+     ],
+     [
+      0.659,
+      "S017",
+      "mock_rounds"
+     ]
+    ]
+   }
+  ],
+  "sim1|fastk_guess": [
+   {
+    "fp_all": [
+     0,
+     112
+    ],
+    "fp_mcq": [
+     0,
+     112
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.11851851851851852,
+    "n_runs": 945,
+    "checks": 9.830357142857142,
+    "lapsed": 0.2046908315565032,
+    "reached_goal": 0.5185185185185185,
+    "truth_end": 0.7042537741146246,
+    "worst": [
+     [
+      0.773,
+      "N02",
+      "code_review"
+     ],
+     [
+      0.773,
+      "S031",
+      "timed_sets"
+     ],
+     [
+      0.794,
+      "S037",
+      "prioritising"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     0,
+     116
+    ],
+    "fp_mcq": [
+     0,
+     116
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.12275132275132275,
+    "n_runs": 945,
+    "checks": 10.086206896551724,
+    "lapsed": 0.10545454545454545,
+    "reached_goal": 0.5407407407407407,
+    "truth_end": 0.7050056616870745,
+    "worst": [
+     [
+      0.746,
+      "S002",
+      "pitching"
+     ],
+     [
+      0.792,
+      "S051",
+      "mock_rounds"
+     ],
+     [
+      0.794,
+      "N03",
+      "deployed_project"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     0,
+     111
+    ],
+    "fp_mcq": [
+     0,
+     111
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.11746031746031746,
+    "n_runs": 945,
+    "checks": 9.927927927927929,
+    "lapsed": 0.11713147410358565,
+    "reached_goal": 0.5333333333333333,
+    "truth_end": 0.7067346952733159,
+    "worst": [
+     [
+      0.761,
+      "S002",
+      "mock_investor_round"
+     ],
+     [
+      0.766,
+      "N02",
+      "timed_sets"
+     ],
+     [
+      0.788,
+      "S029",
+      "timed_sets"
+     ]
+    ]
+   }
+  ],
+  "sim1b|asbuilt": [
+   {
+    "fp_all": [
+     30,
+     296
+    ],
+    "fp_mcq": [
+     30,
+     296
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.31322751322751324,
+    "n_runs": 945,
+    "checks": 2.52027027027027,
+    "lapsed": 0.5510713542750156,
+    "reached_goal": 0.37354497354497357,
+    "truth_end": 0.6507954400565592,
+    "worst": [
+     [
+      0.473,
+      "S052",
+      "first_version"
+     ],
+     [
+      0.581,
+      "S033",
+      "picking_a_segment"
+     ],
+     [
+      0.595,
+      "S039",
+      "mock_investor_round"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     38,
+     300
+    ],
+    "fp_mcq": [
+     38,
+     300
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.31746031746031744,
+    "n_runs": 945,
+    "checks": 2.546666666666667,
+    "lapsed": 0.5712095073797201,
+    "reached_goal": 0.364021164021164,
+    "truth_end": 0.6458162512069233,
+    "worst": [
+     [
+      0.511,
+      "S038",
+      "first_version"
+     ],
+     [
+      0.521,
+      "S040",
+      "code_review"
+     ],
+     [
+      0.572,
+      "S048",
+      "code_review"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     40,
+     319
+    ],
+    "fp_mcq": [
+     40,
+     319
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.33756613756613757,
+    "n_runs": 945,
+    "checks": 2.498432601880878,
+    "lapsed": 0.5528902870625246,
+    "reached_goal": 0.37142857142857144,
+    "truth_end": 0.6464616294710132,
+    "worst": [
+     [
+      0.431,
+      "S017",
+      "code_review"
+     ],
+     [
+      0.446,
+      "S052",
+      "metrics"
+     ],
+     [
+      0.482,
+      "S038",
+      "prototyping"
+     ]
+    ]
+   }
+  ],
+  "sim1b|elo": [
+   {
+    "fp_all": [
+     48,
+     372
+    ],
+    "fp_mcq": [
+     48,
+     372
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.39365079365079364,
+    "n_runs": 945,
+    "checks": 2.8736559139784945,
+    "lapsed": 0.396602804661268,
+    "reached_goal": 0.3915343915343915,
+    "truth_end": 0.655310679880287,
+    "worst": [
+     [
+      0.513,
+      "S030",
+      "timed_sets"
+     ],
+     [
+      0.599,
+      "S033",
+      "picking_a_segment"
+     ],
+     [
+      0.601,
+      "S057",
+      "framing_a_problem"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     42,
+     395
+    ],
+    "fp_mcq": [
+     42,
+     395
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.41798941798941797,
+    "n_runs": 945,
+    "checks": 2.789873417721519,
+    "lapsed": 0.4532765957446809,
+    "reached_goal": 0.3619047619047619,
+    "truth_end": 0.6496195816428398,
+    "worst": [
+     [
+      0.545,
+      "S060",
+      "timed_sets"
+     ],
+     [
+      0.591,
+      "S052",
+      "mock_rounds"
+     ],
+     [
+      0.599,
+      "N02",
+      "deployed_project"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     42,
+     391
+    ],
+    "fp_mcq": [
+     42,
+     391
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.41375661375661377,
+    "n_runs": 945,
+    "checks": 2.8260869565217392,
+    "lapsed": 0.4223408170776592,
+    "reached_goal": 0.3746031746031746,
+    "truth_end": 0.6529231895006661,
+    "worst": [
+     [
+      0.58,
+      "S025",
+      "picking_a_segment"
+     ],
+     [
+      0.589,
+      "S033",
+      "mock_investor_round"
+     ],
+     [
+      0.599,
+      "S038",
+      "prototyping"
+     ]
+    ]
+   }
+  ],
+  "sim1b|guess": [
+   {
+    "fp_all": [
+     26,
+     311
+    ],
+    "fp_mcq": [
+     26,
+     311
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.3291005291005291,
+    "n_runs": 945,
+    "checks": 3.9517684887459805,
+    "lapsed": 0.3389429397843807,
+    "reached_goal": 0.43597883597883597,
+    "truth_end": 0.6679900956801531,
+    "worst": [
+     [
+      0.61,
+      "S033",
+      "picking_a_segment"
+     ],
+     [
+      0.618,
+      "S002",
+      "prototyping"
+     ],
+     [
+      0.618,
+      "S057",
+      "framing_a_problem"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     31,
+     330
+    ],
+    "fp_mcq": [
+     31,
+     330
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.3492063492063492,
+    "n_runs": 945,
+    "checks": 3.9363636363636365,
+    "lapsed": 0.34895337773549,
+    "reached_goal": 0.41904761904761906,
+    "truth_end": 0.6650169562740389,
+    "worst": [
+     [
+      0.543,
+      "S030",
+      "timed_sets"
+     ],
+     [
+      0.614,
+      "S002",
+      "customer_interviews"
+     ],
+     [
+      0.631,
+      "S001",
+      "pitching"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     27,
+     334
+    ],
+    "fp_mcq": [
+     27,
+     334
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.35343915343915344,
+    "n_runs": 945,
+    "checks": 3.9550898203592815,
+    "lapsed": 0.32868872853943765,
+    "reached_goal": 0.42328042328042326,
+    "truth_end": 0.6666798843422382,
+    "worst": [
+     [
+      0.614,
+      "S002",
+      "metrics"
+     ],
+     [
+      0.638,
+      "S025",
+      "picking_a_segment"
+     ],
+     [
+      0.645,
+      "S001",
+      "prioritising"
+     ]
+    ]
+   }
+  ],
+  "sim1b|fastk": [
+   {
+    "fp_all": [
+     39,
+     337
+    ],
+    "fp_mcq": [
+     39,
+     337
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.3566137566137566,
+    "n_runs": 945,
+    "checks": 3.2967359050445104,
+    "lapsed": 0.39441964285714287,
+    "reached_goal": 0.4126984126984127,
+    "truth_end": 0.6612636223301733,
+    "worst": [
+     [
+      0.504,
+      "S030",
+      "timed_sets"
+     ],
+     [
+      0.599,
+      "S033",
+      "picking_a_segment"
+     ],
+     [
+      0.608,
+      "S045",
+      "timed_sets"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     37,
+     351
+    ],
+    "fp_mcq": [
+     37,
+     351
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.37142857142857144,
+    "n_runs": 945,
+    "checks": 3.116809116809117,
+    "lapsed": 0.4461870221525191,
+    "reached_goal": 0.3873015873015873,
+    "truth_end": 0.6575491955260754,
+    "worst": [
+     [
+      0.545,
+      "S060",
+      "timed_sets"
+     ],
+     [
+      0.58,
+      "N02",
+      "deployed_project"
+     ],
+     [
+      0.606,
+      "S052",
+      "mock_rounds"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     36,
+     356
+    ],
+    "fp_mcq": [
+     36,
+     356
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.37671957671957673,
+    "n_runs": 945,
+    "checks": 3.235955056179775,
+    "lapsed": 0.4128938034633841,
+    "reached_goal": 0.38835978835978835,
+    "truth_end": 0.6590848672387376,
+    "worst": [
+     [
+      0.58,
+      "S025",
+      "picking_a_segment"
+     ],
+     [
+      0.599,
+      "S038",
+      "prototyping"
+     ],
+     [
+      0.618,
+      "S043",
+      "code_review"
+     ]
+    ]
+   }
+  ],
+  "sim1b|fastk_guess": [
+   {
+    "fp_all": [
+     13,
+     241
+    ],
+    "fp_mcq": [
+     13,
+     241
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.25502645502645505,
+    "n_runs": 945,
+    "checks": 4.871369294605809,
+    "lapsed": 0.31635856295779563,
+    "reached_goal": 0.4666666666666667,
+    "truth_end": 0.6783135455864264,
+    "worst": [
+     [
+      0.584,
+      "S033",
+      "picking_a_segment"
+     ],
+     [
+      0.635,
+      "S010",
+      "mock_rounds"
+     ],
+     [
+      0.643,
+      "S002",
+      "mock_investor_round"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     22,
+     270
+    ],
+    "fp_mcq": [
+     22,
+     270
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.2857142857142857,
+    "n_runs": 945,
+    "checks": 5.062962962962963,
+    "lapsed": 0.3543776057176891,
+    "reached_goal": 0.4507936507936508,
+    "truth_end": 0.6747279191296076,
+    "worst": [
+     [
+      0.628,
+      "S002",
+      "customer_interviews"
+     ],
+     [
+      0.644,
+      "S002",
+      "framing_a_problem"
+     ],
+     [
+      0.646,
+      "S002",
+      "metrics"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     16,
+     257
+    ],
+    "fp_mcq": [
+     16,
+     257
+    ],
+    "fp_nonmcq": [
+     0,
+     0
+    ],
+    "proven_share": 0.27195767195767195,
+    "n_runs": 945,
+    "checks": 5.0505836575875485,
+    "lapsed": 0.3150506039830232,
+    "reached_goal": 0.4560846560846561,
+    "truth_end": 0.67663617259048,
+    "worst": [
+     [
+      0.632,
+      "S038",
+      "framing_a_problem"
+     ],
+     [
+      0.634,
+      "S002",
+      "customer_interviews"
+     ],
+     [
+      0.638,
+      "S025",
+      "picking_a_segment"
+     ]
+    ]
+   }
+  ],
+  "mixed|asbuilt": [
+   {
+    "fp_all": [
+     343,
+     827
+    ],
+    "fp_mcq": [
+     168,
+     391
+    ],
+    "fp_nonmcq": [
+     175,
+     436
+    ],
+    "proven_share": 0.8751322751322751,
+    "n_runs": 945,
+    "checks": 3.460701330108827,
+    "lapsed": 0.8357457186787551,
+    "reached_goal": 0.031746031746031744,
+    "truth_end": 0.5199724897269251,
+    "worst": [
+     [
+      0.521,
+      "S034",
+      "metrics"
+     ],
+     [
+      0.523,
+      "S034",
+      "first_version"
+     ],
+     [
+      0.525,
+      "S043",
+      "getting_users"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     328,
+     818
+    ],
+    "fp_mcq": [
+     153,
+     399
+    ],
+    "fp_nonmcq": [
+     175,
+     419
+    ],
+    "proven_share": 0.8656084656084656,
+    "n_runs": 945,
+    "checks": 3.502444987775061,
+    "lapsed": 0.8196909299404794,
+    "reached_goal": 0.047619047619047616,
+    "truth_end": 0.5255534434315756,
+    "worst": [
+     [
+      0.491,
+      "S045",
+      "prioritising"
+     ],
+     [
+      0.532,
+      "N02",
+      "framing_a_problem"
+     ],
+     [
+      0.54,
+      "S060",
+      "pitching"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     331,
+     822
+    ],
+    "fp_mcq": [
+     154,
+     397
+    ],
+    "fp_nonmcq": [
+     177,
+     425
+    ],
+    "proven_share": 0.8698412698412699,
+    "n_runs": 945,
+    "checks": 3.504866180048662,
+    "lapsed": 0.8344043762281587,
+    "reached_goal": 0.02962962962962963,
+    "truth_end": 0.5198267735805382,
+    "worst": [
+     [
+      0.534,
+      "S015",
+      "framing_a_problem"
+     ],
+     [
+      0.542,
+      "S034",
+      "metrics"
+     ],
+     [
+      0.543,
+      "S034",
+      "timed_sets"
+     ]
+    ]
+   }
+  ],
+  "mixed|elo": [
+   {
+    "fp_all": [
+     21,
+     430
+    ],
+    "fp_mcq": [
+     19,
+     386
+    ],
+    "fp_nonmcq": [
+     2,
+     44
+    ],
+    "proven_share": 0.455026455026455,
+    "n_runs": 945,
+    "checks": 6.755813953488372,
+    "lapsed": 0.3582295988934993,
+    "reached_goal": 0.31957671957671957,
+    "truth_end": 0.6559884927984696,
+    "worst": [
+     [
+      0.603,
+      "S052",
+      "getting_users"
+     ],
+     [
+      0.611,
+      "N02",
+      "customer_interviews"
+     ],
+     [
+      0.623,
+      "S057",
+      "metrics"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     23,
+     440
+    ],
+    "fp_mcq": [
+     22,
+     394
+    ],
+    "fp_nonmcq": [
+     1,
+     46
+    ],
+    "proven_share": 0.4656084656084656,
+    "n_runs": 945,
+    "checks": 6.4772727272727275,
+    "lapsed": 0.35232004759071983,
+    "reached_goal": 0.31851851851851853,
+    "truth_end": 0.654754782004366,
+    "worst": [
+     [
+      0.549,
+      "S042",
+      "prototyping"
+     ],
+     [
+      0.619,
+      "S002",
+      "getting_users"
+     ],
+     [
+      0.622,
+      "S043",
+      "mock_rounds"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     27,
+     443
+    ],
+    "fp_mcq": [
+     27,
+     392
+    ],
+    "fp_nonmcq": [
+     0,
+     51
+    ],
+    "proven_share": 0.4687830687830688,
+    "n_runs": 945,
+    "checks": 6.636568848758465,
+    "lapsed": 0.3629269729093051,
+    "reached_goal": 0.3047619047619048,
+    "truth_end": 0.6542119584370024,
+    "worst": [
+     [
+      0.601,
+      "S035",
+      "timed_sets"
+     ],
+     [
+      0.615,
+      "S010",
+      "metrics"
+     ],
+     [
+      0.625,
+      "S014",
+      "metrics"
+     ]
+    ]
+   }
+  ],
+  "mixed|guess": [
+   {
+    "fp_all": [
+     0,
+     202
+    ],
+    "fp_mcq": [
+     0,
+     10
+    ],
+    "fp_nonmcq": [
+     0,
+     192
+    ],
+    "proven_share": 0.21375661375661376,
+    "n_runs": 945,
+    "checks": 9.193069306930694,
+    "lapsed": 0.15002038320423972,
+    "reached_goal": 0.49947089947089945,
+    "truth_end": 0.6939589787486111,
+    "worst": [
+     [
+      0.755,
+      "S009",
+      "mock_investor_round"
+     ],
+     [
+      0.761,
+      "S029",
+      "prioritising"
+     ],
+     [
+      0.775,
+      "S044",
+      "pitching"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     0,
+     212
+    ],
+    "fp_mcq": [
+     0,
+     7
+    ],
+    "fp_nonmcq": [
+     0,
+     205
+    ],
+    "proven_share": 0.22433862433862434,
+    "n_runs": 945,
+    "checks": 9.264150943396226,
+    "lapsed": 0.11722488038277512,
+    "reached_goal": 0.5068783068783069,
+    "truth_end": 0.694566128657287,
+    "worst": [
+     [
+      0.739,
+      "S049",
+      "picking_a_segment"
+     ],
+     [
+      0.744,
+      "S047",
+      "picking_a_segment"
+     ],
+     [
+      0.766,
+      "S055",
+      "mock_investor_round"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     1,
+     217
+    ],
+    "fp_mcq": [
+     0,
+     9
+    ],
+    "fp_nonmcq": [
+     1,
+     208
+    ],
+    "proven_share": 0.22962962962962963,
+    "n_runs": 945,
+    "checks": 8.95852534562212,
+    "lapsed": 0.14035740878629932,
+    "reached_goal": 0.49523809523809526,
+    "truth_end": 0.6930228450417982,
+    "worst": [
+     [
+      0.688,
+      "S025",
+      "unit_economics"
+     ],
+     [
+      0.757,
+      "S021",
+      "code_review"
+     ],
+     [
+      0.765,
+      "S029",
+      "timed_sets"
+     ]
+    ]
+   }
+  ],
+  "mixed|fastk": [
+   {
+    "fp_all": [
+     3,
+     329
+    ],
+    "fp_mcq": [
+     3,
+     225
+    ],
+    "fp_nonmcq": [
+     0,
+     104
+    ],
+    "proven_share": 0.34814814814814815,
+    "n_runs": 945,
+    "checks": 7.492401215805471,
+    "lapsed": 0.28883892068683564,
+    "reached_goal": 0.40634920634920635,
+    "truth_end": 0.6721382596942267,
+    "worst": [
+     [
+      0.627,
+      "S038",
+      "picking_a_segment"
+     ],
+     [
+      0.668,
+      "S033",
+      "deployed_project"
+     ],
+     [
+      0.685,
+      "S053",
+      "getting_users"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     6,
+     329
+    ],
+    "fp_mcq": [
+     4,
+     221
+    ],
+    "fp_nonmcq": [
+     2,
+     108
+    ],
+    "proven_share": 0.34814814814814815,
+    "n_runs": 945,
+    "checks": 7.276595744680851,
+    "lapsed": 0.27631842791257266,
+    "reached_goal": 0.4074074074074074,
+    "truth_end": 0.6718997010364355,
+    "worst": [
+     [
+      0.637,
+      "S043",
+      "mock_rounds"
+     ],
+     [
+      0.645,
+      "S055",
+      "customer_interviews"
+     ],
+     [
+      0.655,
+      "S040",
+      "code_review"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     4,
+     347
+    ],
+    "fp_mcq": [
+     4,
+     235
+    ],
+    "fp_nonmcq": [
+     0,
+     112
+    ],
+    "proven_share": 0.3671957671957672,
+    "n_runs": 945,
+    "checks": 7.302593659942363,
+    "lapsed": 0.2739456050453291,
+    "reached_goal": 0.4126984126984127,
+    "truth_end": 0.6718946485775935,
+    "worst": [
+     [
+      0.674,
+      "S002",
+      "unit_economics"
+     ],
+     [
+      0.682,
+      "S058",
+      "mock_rounds"
+     ],
+     [
+      0.691,
+      "S017",
+      "deployed_project"
+     ]
+    ]
+   }
+  ],
+  "mixed|fastk_guess": [
+   {
+    "fp_all": [
+     0,
+     136
+    ],
+    "fp_mcq": [
+     0,
+     11
+    ],
+    "fp_nonmcq": [
+     0,
+     125
+    ],
+    "proven_share": 0.1439153439153439,
+    "n_runs": 945,
+    "checks": 9.272058823529411,
+    "lapsed": 0.18834841628959276,
+    "reached_goal": 0.5111111111111111,
+    "truth_end": 0.7002593252610344,
+    "worst": [
+     [
+      0.772,
+      "S009",
+      "mock_investor_round"
+     ],
+     [
+      0.773,
+      "S031",
+      "timed_sets"
+     ],
+     [
+      0.775,
+      "S014",
+      "framing_a_problem"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     0,
+     133
+    ],
+    "fp_mcq": [
+     0,
+     12
+    ],
+    "fp_nonmcq": [
+     0,
+     121
+    ],
+    "proven_share": 0.14074074074074075,
+    "n_runs": 945,
+    "checks": 9.390977443609023,
+    "lapsed": 0.096875,
+    "reached_goal": 0.5375661375661376,
+    "truth_end": 0.7027598025301971,
+    "worst": [
+     [
+      0.735,
+      "S002",
+      "metrics"
+     ],
+     [
+      0.782,
+      "S055",
+      "mock_investor_round"
+     ],
+     [
+      0.784,
+      "S031",
+      "first_version"
+     ]
+    ]
+   },
+   {
+    "fp_all": [
+     0,
+     140
+    ],
+    "fp_mcq": [
+     0,
+     14
+    ],
+    "fp_nonmcq": [
+     0,
+     126
+    ],
+    "proven_share": 0.14814814814814814,
+    "n_runs": 945,
+    "checks": 9.364285714285714,
+    "lapsed": 0.13276353276353275,
+    "reached_goal": 0.5185185185185185,
+    "truth_end": 0.701288253939409,
+    "worst": [
+     [
+      0.761,
+      "S002",
+      "mock_investor_round"
+     ],
+     [
+      0.763,
+      "S004",
+      "code_review"
+     ],
+     [
+      0.766,
+      "N02",
+      "timed_sets"
+     ]
+    ]
+   }
+  ]
+ }
+}

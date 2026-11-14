@@ -1,0 +1,38 @@
+sim | arm | FP% all (n) | FP% MCQ (n) | FP% nonMCQ (n) | proven% | checks | budget | lapsed% | goal%
+sim1 | asbuilt | 45.2 (2535) | 45.2 (2535) | nan (0) | 89.4 | 3.29 | 7.29 OK | 85.2 | 2.7
+sim1 | elo | 6.7 (1335) | 6.7 (1335) | nan (0) | 47.1 | 6.67 | 7.29 OK | 38.9 | 29.6
+sim1 | guess | 0.0 (561) | 0.0 (561) | nan (0) | 19.8 | 9.40 | 7.29 OVER | 15.1 | 50.9
+sim1 | fastk | 2.2 (1075) | 2.2 (1075) | nan (0) | 37.9 | 7.32 | 7.29 OVER | 32.6 | 37.9
+sim1 | fastk_guess | 0.0 (339) | 0.0 (339) | nan (0) | 12.0 | 9.95 | 7.29 OVER | 14.2 | 53.1
+sim1_g0 | asbuilt | 33.5 (2370) | 33.5 (2370) | nan (0) | 83.6 | 3.47 | 7.47 OK | 78.8 | 4.2
+sim1_g0 | elo | 0.1 (777) | 0.1 (777) | nan (0) | 27.4 | 7.64 | 7.47 OVER | 17.0 | 45.4
+sim1_g0 | guess | 0.0 (196) | 0.0 (196) | nan (0) | 6.9 | 10.01 | 7.47 OVER | 5.4 | 52.9
+sim1_g0 | fastk | 0.0 (531) | 0.0 (531) | nan (0) | 18.7 | 8.06 | 7.47 OVER | 13.3 | 49.6
+sim1_g0 | fastk_guess | 0.0 (87) | 0.0 (87) | nan (0) | 3.1 | 9.24 | 7.47 OVER | 12.9 | 52.9
+sim1b | asbuilt | 11.8 (915) | 11.8 (915) | nan (0) | 32.3 | 2.52 | 6.52 OK | 55.8 | 37.0
+sim1b | elo | 11.4 (1158) | 11.4 (1158) | nan (0) | 40.8 | 2.83 | 6.52 OK | 42.4 | 37.6
+sim1b | guess | 8.6 (975) | 8.6 (975) | nan (0) | 34.4 | 3.95 | 6.52 OK | 33.9 | 42.6
+sim1b | fastk | 10.7 (1044) | 10.7 (1044) | nan (0) | 36.8 | 3.22 | 6.52 OK | 41.8 | 39.6
+sim1b | fastk_guess | 6.6 (768) | 6.6 (768) | nan (0) | 27.1 | 4.99 | 6.52 OK | 32.9 | 45.8
+mixed | asbuilt | 40.6 (2467) | 40.0 (1187) | 41.2 (1280) | 87.0 | 3.49 | 7.49 OK | 83.0 | 3.6
+mixed | elo | 5.4 (1313) | 5.8 (1172) | 2.1 (141) | 46.3 | 6.62 | 7.49 OK | 35.8 | 31.4
+mixed | guess | 0.2 (631) | 0.0 (26) | 0.2 (605) | 22.3 | 9.14 | 7.49 OVER | 13.6 | 50.1
+mixed | fastk | 1.3 (1005) | 1.6 (681) | 0.6 (324) | 35.4 | 7.36 | 7.49 OK | 28.0 | 40.9
+mixed | fastk_guess | 0.0 (409) | 0.0 (37) | 0.0 (372) | 14.4 | 9.34 | 7.49 OVER | 13.9 | 52.2
+worst 3 (seed 1):
+sim1|elo [[0.603, 'S052', 'getting_users'], [0.607, 'N02', 'customer_interviews'], [0.617, 'S014', 'metrics']]
+sim1|guess [[0.7, 'S017', 'mock_investor_round'], [0.766, 'S022', 'pitching'], [0.769, 'S057', 'timed_sets']]
+sim1|fastk [[0.627, 'S038', 'picking_a_segment'], [0.651, 'S045', 'pitching'], [0.652, 'S057', 'mock_rounds']]
+sim1|fastk_guess [[0.773, 'N02', 'code_review'], [0.773, 'S031', 'timed_sets'], [0.794, 'S037', 'prioritising']]
+sim1b|elo [[0.513, 'S030', 'timed_sets'], [0.599, 'S033', 'picking_a_segment'], [0.601, 'S057', 'framing_a_problem']]
+sim1b|guess [[0.61, 'S033', 'picking_a_segment'], [0.618, 'S002', 'prototyping'], [0.618, 'S057', 'framing_a_problem']]
+sim1b|fastk [[0.504, 'S030', 'timed_sets'], [0.599, 'S033', 'picking_a_segment'], [0.608, 'S045', 'timed_sets']]
+sim1b|fastk_guess [[0.584, 'S033', 'picking_a_segment'], [0.635, 'S010', 'mock_rounds'], [0.643, 'S002', 'mock_investor_round']]
+mixed|elo [[0.603, 'S052', 'getting_users'], [0.611, 'N02', 'customer_interviews'], [0.623, 'S057', 'metrics']]
+mixed|guess [[0.755, 'S009', 'mock_investor_round'], [0.761, 'S029', 'prioritising'], [0.775, 'S044', 'pitching']]
+mixed|fastk [[0.627, 'S038', 'picking_a_segment'], [0.668, 'S033', 'deployed_project'], [0.685, 'S053', 'getting_users']]
+mixed|fastk_guess [[0.772, 'S009', 'mock_investor_round'], [0.773, 'S031', 'timed_sets'], [0.775, 'S014', 'framing_a_problem']]
+sim1_g0|elo [[0.7, 'S006', 'framing_a_problem'], [0.72, 'S055', 'prioritising'], [0.722, 'S039', 'picking_a_segment']]
+sim1_g0|guess [[0.801, 'S037', 'mock_rounds'], [0.819, 'S021', 'customer_interviews'], [0.827, 'S044', 'prioritising']]
+sim1_g0|fastk [[0.7, 'S006', 'framing_a_problem'], [0.759, 'N02', 'code_review'], [0.781, 'N02', 'timed_sets']]
+sim1_g0|fastk_guess [[0.821, 'S057', 'timed_sets'], [0.83, 'N03', 'mock_rounds'], [0.834, 'S021', 'customer_interviews']]
