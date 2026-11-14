@@ -90,6 +90,12 @@ The CSE graph (`base/cs/cse/out/graph.json`) holds:
 
 Each question node carries `format` (mcq, msq, short, numeric, long, proof, code) and `marks` where it came from a past paper. No question has a time field.
 
+### 2.1b External material (graph `4de3343`, T019, D016)
+
+`base/cs/ext/` holds material from outside the institute: 473 new leaf skills in 12 area files (`ext/courses/area_*.json`), 126 external courses and web sources with 6,537 resources (`ext/resources/*.json`: 3,542 teach, 1,258 discussion, 1,119 practice, 604 video, 14 platform; each links to up to 4 skills with a weight and has a licence and a link), and goal links in `base/cs/goals.json` (software engineer 1,546 skills, AI engineer 1,308). Everything is `proposed`: no person has checked it. `realdata.load_external` reads it. The built `cse/out/graph.json` does not include it.
+
+What the pipeline does with it, and what it does not: [section 6.6](#66-learning-resources-and-self-study) and `EXTERNAL_DATA_NEEDS.md`.
+
 ### 2.2 The programme file
 
 `base/cs/cse/program.json` lists the compulsory courses by semester and the elective slots:
@@ -321,6 +327,11 @@ Blocks are finally reordered so a prerequisite always comes before its dependent
 ### 6.4 Example: S028, week 1 (480 minutes)
 
 30 blocks, 81 items. About 287 minutes on CSX06-CSX10 (checks on C basics, number systems and Boolean algebra that the semester 3 courses need, then first lessons in Discrete Mathematics and Optimization Techniques), about 193 minutes on the software-engineer goal. 9 of 14 checks hold 3 separate MCQs; 23 topics are listed as `no_check_material`.
+
+### 6.6 Learning resources and self-study
+
+- **Recommended resources.** Every lesson block (course, goal, repair) carries up to three `recommended` resources for its topic: one to read, one video, one to practise with, best cover weight first (`KnowledgeGraph.learn_from`). A student whose preferred modality is video sees the video first. A discussion thread or a platform link appears only when nothing else exists. Each has its title, link, licence and external course. A resource has no minutes, produces no evidence and takes none of the week's budget; the verifier checks that it names a resource that covers the topic and has a link. Checks carry none: a student confirming something they know does not need a reading list, and a failed check starts a repair, which does.
+- **Self-study list.** The goal's external skills have no questions, so they cannot be checked or proven and never enter the blocks (the loop would repeat them every week). Each week the plan lists up to 5 (`self_study`), foundations first, only when the student's CSE prerequisites look known (predicted mean at least 0.50), each with its resources. The list repeats until the data has a completion signal.
 
 ---
 
@@ -577,6 +588,7 @@ sqlite3 experiments/prototype_1/data/real/plans/full_run/S028_plans.sqlite \
 | `ordinance.py`, `rules.py` | institute rules as numbers with their clause; run-time rules (`academic_share`, `t3_unlock`, caps) |
 | `kt_engine.py` | priors, the belief update, gates, calibration |
 | `kt_variants.py` | V0 to V7 |
+| `EXTERNAL_DATA_NEEDS.md` | what the pipeline needs from the external graph nodes (for stream 4) |
 | `normalizer.py` | an event to `(y_eff, w)` |
 | `event_store.py` | SQLite log, state cache, replay, plan versions |
 | `triggers.py` | T1 to T7 |
