@@ -106,8 +106,28 @@ def rules(message: str, asked: str | None) -> dict[str, Any]:
     return out
 
 
+def clear_without_model(message: str, state: dict) -> dict[str, Any] | None:
+    """Short messages the rules read for certain: the answer to what was just asked ("cse", "5", "AI roles"),
+    or a bare command ("test me", "plan", "what next"). These skip the model call. Anything longer goes to it."""
+    if len(message.split()) > 4:
+        return None
+    r = rules(message, state.get('asked'))
+    asked = state.get('asked')
+    if asked and r.get(asked) is not None and r['intent'] == 'plan':
+        return r
+    if r['intent'] == 'check' and not any(r[k] is not None for k in REQUIRED):
+        return r
+    if re.fullmatch(r"\s*(plan|my plan|next|what next|what'?s next|next step)\s*[?.!]*\s*", message.lower()):
+        return {**r, 'intent': 'plan'}
+    return None
+
+
 def understand(door, message: str, history: list[dict], state: dict, *, model: str | None, fake: bool | None,
                use_cache: bool) -> tuple[dict[str, Any], dict[str, Any]]:
+    sure = clear_without_model(message, state)
+    if sure is not None:
+        return sure, {'by': 'rules (a clear short reply, so no model call)', 'model_reply': '', 'call': {},
+                      'sent': None}
     facts = {'professor_asked_for': state.get('asked'), 'already_known': state.get('slots', {}),
              'recent_turns': [{'who': h['role'], 'text': h['text'][:600]} for h in history[-RECENT:]],
              'latest_message': message}
@@ -116,10 +136,44 @@ def understand(door, message: str, history: list[dict], state: dict, *, model: s
                                       model=model, fake=fake, use_cache=use_cache)
     if call.fake or parsed is None:
         result = rules(message, state.get('asked'))
-        by = 'rules (model faked)' if call.fake else 'rules (model reply did not fit)'
+        by = ('rules (model faked)' if call.fake else f'rules (model failed: {call.error})' if not call.ok
+              else 'rules (model reply did not fit)')
     else:
         result, by = parsed.model_dump(), 'model'
     return result, {'by': by, 'model_reply': call.text[:800], 'call': _call(call), 'sent': facts}
+
+
+NUMBER = re.compile(r'(?<![\w.])\d+(?:\.\d+)?(?![\w.])')
+
+
+def check_plan_text(text: str, facts: dict[str, Any]) -> list[str]:
+    """What is wrong with the model's wording of the plan, by code: it must name step 1's topic, and every number
+    it uses must come from the facts (step numbers, semesters, readiness, numbers inside names)."""
+    problems = []
+    steps = facts.get('steps') or []
+    if steps and steps[0].get('topic') and steps[0]['topic'].lower() not in (text or '').lower():
+        problems.append(f"does not name step 1 ({steps[0]['topic']})")
+    allowed = set(NUMBER.findall(json.dumps(facts, ensure_ascii=False)))
+    allowed |= {str(i) for i in range(len(steps) + 1)}
+    extra = sorted({n for n in NUMBER.findall(text or '') if n not in allowed})
+    if extra:
+        problems.append('uses numbers not in the facts: ' + ', '.join(extra[:5]))
+    return problems
+
+
+def plan_text_by_code(facts: dict[str, Any]) -> str:
+    """The plan in plain words without the model: used when the model fails or its wording does not check out."""
+    steps = facts['steps']
+    verb = {'test_out': 'Prove you know', 'learn': 'Learn', 'practise': 'Practise', 'unblock': 'Go back to',
+            'review': 'Review'}
+    lines = [f"You're {facts['readiness_now_percent']}% ready for {facts['student_said']['goal']}."]
+    if steps:
+        s0 = steps[0]
+        lines.append(f"Now: {verb.get(s0['do'], s0['do'])} {s0['topic']}" + (f" ({s0['course']})." if s0.get('course') else '.'))
+        if len(steps) > 1:
+            lines.append('If that goes well, then: ' + '; '.join(
+                f"{verb.get(s['do'], s['do']).lower()} {s['topic']}" for s in steps[1:]) + '.')
+    return '\n'.join(lines)
 
 
 def _call(c) -> dict[str, Any]:
@@ -378,8 +432,11 @@ class Turn:
                                        user=json.dumps(facts, ensure_ascii=False), model=self.model, fake=self.fake,
                                        use_cache=self.use_cache)
         self.step('explain', 'Model tells the plan', t0, {**_call(call), 'sent': facts})
-        body = call.text if call.ok else 'Here is your plan:\n' + '\n'.join(
-            f"{s['n']}. {s['kind']}: {s.get('topic', {}).get('name')}" for s in plan['steps'])
+        t0 = time.perf_counter()
+        problems = check_plan_text(call.text, facts) if call.ok else [f'model failed: {call.error}']
+        body = call.text if call.ok and not problems else plan_text_by_code(facts)
+        self.step('check_text', 'Check the wording against the plan', t0, {
+            'problems': problems, 'shown': 'model' if body == call.text else 'code (fallback)'})
         first = plan['steps'][0]
         tail = ('\n\nSay "test me" to check step 1 now.' if first['kind'] in ('test_out', 'practise', 'unblock', 'review')
                 else '\n\nWhen you have studied step 1, say "test me".' if first['kind'] == 'learn' else '')

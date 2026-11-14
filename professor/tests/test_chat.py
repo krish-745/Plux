@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from professor.chat import rules
+from professor.chat import check_plan_text, plan_text_by_code, rules
 from professor.checker import key_letter, key_letters
 from professor.llm import ModelDoor
 from professor.pg_graph import PgGraph
@@ -46,6 +46,24 @@ def test_rules_read_the_example_message():
 def test_rules_read_short_answers(msg, asked, key, value):
     r = rules(msg, asked)
     assert r[key] == value and r['intent'] == 'plan'
+
+
+FACTS = {'student_said': {'goal': 'Software engineer', 'programme': 'CSE', 'semesters_finished': 5},
+         'readiness_now_percent': 35,
+         'steps': [{'n': 1, 'do': 'test_out', 'topic': 'Balanced tree', 'course': 'Data Structure', 'semester': 2},
+                   {'n': 2, 'do': 'learn', 'topic': 'Graph traversal', 'course': 'Data Structure', 'semester': 2}]}
+
+
+def test_plan_text_check():
+    assert check_plan_text('First prove Balanced tree (semester 2), then graph traversal. You are 35% ready.', FACTS) == []
+    assert check_plan_text('Start with graphs.', FACTS) == ['does not name step 1 (Balanced tree)']
+    assert 'numbers not in the facts: 40' in check_plan_text('Balanced tree takes 40 minutes.', FACTS)[0]
+
+
+def test_plan_text_by_code():
+    t = plan_text_by_code(FACTS)
+    assert t.startswith("You're 35% ready for Software engineer.\nNow: Prove you know Balanced tree (Data Structure).")
+    assert check_plan_text(t, FACTS) == []
 
 
 @pytest.mark.parametrize('msg', ['test me', "I'm ready", 'start'])
@@ -120,7 +138,7 @@ def test_ask_back_then_placement_then_plan_from_evidence(lab):
     assert prof['text'].startswith('Not quite')
     conv, prof = say(c, conv['id'], 'skip')
     assert prof['meta']['kind'] == 'plan' and 'Stopped the check after 2 answers' in prof['text']
-    assert [t['step'] for t in prof['meta']['trace']] == ['stop_check', 'engine', 'explain']
+    assert [t['step'] for t in prof['meta']['trace']] == ['stop_check', 'engine', 'explain', 'check_text']
     assert st.session(placement['id'])['status'] == 'stopped'
 
     ev = st.evidence(sid)
@@ -170,19 +188,64 @@ def test_no_semesters_means_no_placement_and_test_me_runs_a_prove_it(lab):
 
 
 @live
-def test_model_fills_the_form(lab):
+def test_model_fills_the_form_and_its_wording_is_checked(lab):
     make, st = lab
     form1 = {'intent': 'plan', 'goal': 'ai_engineer', 'programme': None, 'semesters_done': 0}
     form2 = {'intent': 'plan', 'goal': None, 'programme': 'aids', 'semesters_done': None}
     rec = Recorder(fake_response(json.dumps(form1)), fake_response(json.dumps(form2)),
-                   fake_response('Start with the basics.'))
+                   fake_response('Start with Introduction and programming basics, then keep going.'))
     c = make(rec)
     conv, prof = say(c, None, 'plan for AI jobs, just starting', fake=False)
     assert prof['meta']['trace'][0]['detail']['by'] == 'model' and prof['meta']['asking_for'] == 'programme'
-    conv, prof = say(c, conv['id'], 'AI and DS', fake=False)
-    assert prof['text'].startswith('Start with the basics.') and prof['meta']['plan']['programme'] == 'aids'
+    conv, prof = say(c, conv['id'], 'I am in the AI and data science programme', fake=False)
+    assert prof['text'].startswith('Start with Introduction and programming basics')
+    assert prof['meta']['plan']['programme'] == 'aids'
+    check = next(t for t in prof['meta']['trace'] if t['step'] == 'check_text')['detail']
+    assert check == {'problems': [], 'shown': 'model'}
     sent = json.loads(rec.calls[1]['messages'][-1]['content'])
     assert sent['professor_asked_for'] == 'programme'
+
+
+@live
+def test_clear_short_replies_skip_the_model(lab):
+    make, st = lab
+    form = {'intent': 'plan', 'goal': 'software_engineer', 'programme': None, 'semesters_done': 0}
+    rec = Recorder(fake_response(json.dumps(form)), fake_response('Learn Introduction and programming basics first.'))
+    c = make(rec)
+    conv, prof = say(c, None, 'I want a plan for software developer roles', fake=False)
+    assert len(rec.calls) == 1 and prof['meta']['asking_for'] == 'programme'
+    conv, prof = say(c, conv['id'], 'cse', fake=False)
+    understood = prof['meta']['trace'][0]['detail']
+    assert understood['by'].startswith('rules (a clear short reply') and understood['changed'] == {'programme': 'cse'}
+    assert len(rec.calls) == 2  # only the plan wording, no understanding call
+    assert prof['meta']['kind'] == 'plan'
+
+
+@live
+def test_wording_that_invents_numbers_is_replaced(lab):
+    make, st = lab
+    form = {'intent': 'plan', 'goal': 'software_engineer', 'programme': 'cse', 'semesters_done': 0}
+    rec = Recorder(fake_response(json.dumps(form)),
+                   fake_response('Do Introduction and programming basics for 45 minutes a day, 99% guaranteed.'))
+    c = make(rec)
+    conv, prof = say(c, None, 'make me a plan for software engineering, CSE, first semester', fake=False)
+    check = next(t for t in prof['meta']['trace'] if t['step'] == 'check_text')['detail']
+    assert check['shown'] == 'code (fallback)' and '45' in check['problems'][0] and '99' in check['problems'][0]
+    assert prof['text'].startswith("You're 0% ready for Software engineer.")
+
+
+@live
+def test_the_chat_works_with_the_model_down(lab):
+    make, st = lab
+    rec = Recorder(*[ValueError('provider down') for _ in range(20)])
+    c = make(rec)
+    conv, prof = say(c, None, 'I need a plan to prepare for software roles, cleared 2 semesters, CSE', fake=False)
+    assert prof['meta']['trace'][0]['detail']['by'].startswith('rules (model failed')
+    assert prof['meta']['kind'] == 'question'  # the placement check needs no model
+    conv, prof = say(c, conv['id'], 'skip', fake=False)
+    assert prof['meta']['kind'] == 'plan' and "% ready for Software engineer" in prof['text']
+    check = next(t for t in prof['meta']['trace'] if t['step'] == 'check_text')['detail']
+    assert check['shown'] == 'code (fallback)'
 
 
 @live

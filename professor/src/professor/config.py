@@ -38,6 +38,8 @@ class Settings:
     llm_max_retries: int = 3
     llm_daily_cap: int = 500
     llm_reasoning_effort: str = ""  # low | medium | high | xhigh; empty = the model's default
+    # Effort per call type, overriding the default: {"chat_understand": "low"} (LLM_EFFORT_BY_CALL).
+    llm_effort_by_call: dict[str, str] = field(default_factory=dict)
     llm_api_key: str = ""
     llm_api_base: str = ""
     openrouter_data_collection: str = ""
@@ -60,6 +62,20 @@ class Settings:
         return seen
 
 
+EFFORTS = {"none", "minimal", "low", "medium", "high", "xhigh"}
+
+
+def _effort_map(raw: str) -> dict[str, str]:
+    """"chat_understand=low, chat_plan=low" -> {"chat_understand": "low", "chat_plan": "low"}; bad entries are dropped."""
+    out = {}
+    for part in raw.split(","):
+        name, _, effort = part.partition("=")
+        name, effort = name.strip(), effort.strip().lower()
+        if name and effort in EFFORTS:
+            out[name] = effort
+    return out
+
+
 def load_settings(env_file: Path | None = None) -> Settings:
     # PROFESSOR_ENV_FILE points at a .env elsewhere (a worktree reads the main checkout's key without copying it).
     load_dotenv(env_file or os.environ.get("PROFESSOR_ENV_FILE") or PACKAGE_ROOT / ".env", override=False)
@@ -78,6 +94,7 @@ def load_settings(env_file: Path | None = None) -> Settings:
         llm_max_retries=_int("LLM_MAX_RETRIES", 3),
         llm_daily_cap=_int("LLM_DAILY_CAP", 500),
         llm_reasoning_effort=_env("LLM_REASONING_EFFORT").lower(),
+        llm_effort_by_call=_effort_map(_env("LLM_EFFORT_BY_CALL")),
         llm_api_key=_env("LLM_API_KEY"),
         llm_api_base=_env("LLM_API_BASE"),
         openrouter_data_collection=_env("OPENROUTER_DATA_COLLECTION"),

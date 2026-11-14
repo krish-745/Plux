@@ -186,3 +186,55 @@ def test_effort_is_part_of_the_cache_key():
     from professor.llm.door import cache_key
 
     assert cache_key("m", "s", "u", None, False, "high") != cache_key("m", "s", "u", None, False, "low")
+
+
+def test_effort_per_call_type(settings, store):
+    from dataclasses import replace
+    rec = Recorder(fake_response('a'), fake_response('b'))
+    door = ModelDoor(replace(settings, llm_reasoning_effort='high', llm_effort_by_call={'chat_understand': 'low'}),
+                     store, completion_fn=rec, sleep_fn=lambda s: None)
+    door.complete_text(call_type='chat_understand', system='s', user='u1', model=MODEL_A)
+    door.complete_text(call_type='chat_plan', system='s', user='u2', model=MODEL_A)
+    assert [c['reasoning_effort'] for c in rec.calls] == ['low', 'high']
+
+
+def test_effort_map_from_env():
+    from professor.config import _effort_map
+    assert _effort_map('chat_understand=low, chat_plan = LOW, bad=turbo, =low') == {
+        'chat_understand': 'low', 'chat_plan': 'low'}
+
+
+def tool_response(name: str, args: str, text: str = '', call_id: str = 'c1'):
+    call = SimpleNamespace(id=call_id, type='function', function=SimpleNamespace(name=name, arguments=args))
+    return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text or None, tool_calls=[call]))],
+                           usage=SimpleNamespace(prompt_tokens=30, completion_tokens=8), _hidden_params={'response_cost': 0.001})
+
+
+TOOLS = [{'type': 'function', 'function': {'name': 'make_plan', 'description': 'plan',
+                                           'parameters': {'type': 'object', 'properties': {}}}}]
+MSGS = [{'role': 'system', 'content': 'be the professor'}, {'role': 'user', 'content': 'plan please'}]
+
+
+def test_tool_calls_come_back_parsed_cached_and_logged(settings, store):
+    rec = Recorder(tool_response('make_plan', '{"steps": 3}'))
+    door = ModelDoor(settings, store, completion_fn=rec, sleep_fn=lambda s: None)
+    r, calls = door.complete_tools(call_type='turn', messages=MSGS, tools=TOOLS, model=MODEL_A)
+    assert r.ok and calls == [{'id': 'c1', 'name': 'make_plan', 'arguments': {'steps': 3}, 'raw': '{"steps": 3}'}]
+    assert rec.calls[0]['tools'] == TOOLS and rec.calls[0]['tool_choice'] == 'auto'
+    again, calls2 = door.complete_tools(call_type='turn', messages=MSGS, tools=TOOLS, model=MODEL_A)
+    assert again.cached and calls2 == calls and len(rec.calls) == 1
+    assert store.recent_calls(5)[0]['call_type'] == 'turn'
+
+
+def test_bad_tool_arguments_are_kept_raw(settings, store):
+    door = ModelDoor(settings, store, completion_fn=Recorder(tool_response('make_plan', '{oops')), sleep_fn=lambda s: None)
+    _, calls = door.complete_tools(call_type='turn', messages=MSGS, tools=TOOLS, model=MODEL_A)
+    assert calls[0]['arguments'] == {'_unparsed': '{oops'}
+
+
+def test_fake_and_failing_tool_steps_return_no_calls(settings, store):
+    door = ModelDoor(settings, store, completion_fn=Recorder(ValueError('down')), sleep_fn=lambda s: None)
+    r, calls = door.complete_tools(call_type='turn', messages=MSGS, tools=TOOLS, model=MODEL_A, fake=True)
+    assert r.fake and calls == []
+    r, calls = door.complete_tools(call_type='turn', messages=MSGS, tools=TOOLS, model=MODEL_A)
+    assert not r.ok and 'down' in r.error and calls == []

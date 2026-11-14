@@ -88,6 +88,83 @@ class ModelDoor:
         return self._traced(call_type=call_type, system=system, user=user, model=model,
                             use_cache=use_cache, fake=fake, schema=schema)
 
+    def complete_tools(self, *, call_type: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]],
+                       model: str | None = None, use_cache: bool = True,
+                       fake: bool | None = None) -> tuple[CallResult, list[dict[str, Any]]]:
+        """One step of a tool loop (LiteLLM tool calling): the model either answers in text or asks for tools.
+        Returns the call and its tool calls as [{id, name, arguments (dict), raw}]. Same cap, cache, retries, log
+        and trace as every other call. The fake model never asks for tools: callers use their code path instead."""
+        effort = self.effort_for(call_type)
+        params = {"reasoning_effort": effort} if effort else {"temperature": 0}
+        meta = {"call_type": call_type, "tools": [t["function"]["name"] for t in tools], "use_cache": use_cache}
+        system = messages[0]["content"] if messages and messages[0].get("role") == "system" else ""
+        rest = json.dumps(messages[1:] if system else messages, ensure_ascii=False)
+        with tracing.observe(f"llm.{call_type}", as_type="generation", model=model or self.s.llm_model or None,
+                             input=_messages_in(system, rest), metadata=meta, model_parameters=params) as gen:
+            result, calls = self._call_tools(call_type, system, rest, messages, tools, model, use_cache, fake, effort)
+            _trace_result(gen, result, False)
+        return result, calls
+
+    def _call_tools(self, call_type: str, system: str, rest: str, messages: list[dict[str, Any]],
+                    tools: list[dict[str, Any]], model: str | None, use_cache: bool, fake: bool | None,
+                    effort: str) -> tuple[CallResult, list[dict[str, Any]]]:
+        use_fake = self.s.llm_fake if fake is None else fake
+        chosen = model or self.s.llm_model
+        if use_fake:
+            return self._log(call_type, chosen or "fake", system, rest, "", True, None, 0, 0, 0, 0.0, False, True, 1), []
+        if not chosen:
+            return self._fail(call_type, "(none)", system, rest, "No model set. Set LLM_MODEL in professor/.env."), []
+        if chosen not in self.s.models:
+            return self._fail(call_type, chosen, system, rest,
+                              f"Model '{chosen}' isn't in the allowed list (LLM_MODEL / LLM_MODELS)."), []
+        key = cache_key(chosen, json.dumps(messages, sort_keys=True, ensure_ascii=False),
+                        json.dumps(tools, sort_keys=True), "tools", False, effort)
+        if use_cache:
+            hit = self.store.cache_get(key)
+            if hit:
+                saved = json.loads(hit["text"])
+                r = self._log(call_type, chosen, system, rest, hit["text"], True, None, 0, hit["input_tokens"],
+                              hit["output_tokens"], 0.0, True, False, 0)
+                r.text = saved["text"]
+                return r, saved["tool_calls"]
+        if self.store.real_calls_today() >= self.s.llm_daily_cap:
+            return self._fail(call_type, chosen, system, rest,
+                              f"Daily cap of {self.s.llm_daily_cap} real calls reached (LLM_DAILY_CAP)."), []
+        kwargs = self._kwargs(chosen, "", "", None, effort)
+        kwargs["messages"] = messages
+        kwargs["tools"] = tools
+        kwargs["tool_choice"] = "auto"
+        completion = self._completion or _litellm_completion()
+        started = time.monotonic()
+        last_error, attempts = "", 0
+        for attempt in range(self.s.llm_max_retries + 1):
+            attempts = attempt + 1
+            try:
+                resp = completion(**kwargs)
+            except Exception as e:  # noqa: BLE001 - every provider failure becomes a logged result
+                last_error = f"{type(e).__name__}: {str(e)[:300]}"
+                if type(e).__name__ in RETRYABLE and attempt < self.s.llm_max_retries:
+                    self._sleep(retry_delay(e, attempt))
+                    continue
+                break
+            else:
+                ms = int((time.monotonic() - started) * 1000)
+                msg = resp.choices[0].message
+                text = getattr(msg, "content", None) or ""
+                calls = tool_calls_of(msg)
+                tin, tout = usage_of(resp)
+                cost = cost_of(resp)
+                logged = json.dumps({"text": text, "tool_calls": calls}, ensure_ascii=False)
+                if use_cache and (text or calls):
+                    self.store.cache_put(key, chosen, logged, tin, tout, cost)
+                r = self._log(call_type, chosen, system, rest, logged, True, None, ms, tin, tout, cost, False, False,
+                              attempts)
+                r.text = text
+                return r, calls
+        ms = int((time.monotonic() - started) * 1000)
+        return self._log(call_type, chosen, system, rest, "", False, last_error, ms, None, None, None, False, False,
+                         attempts), []
+
     def allowed_models(self) -> list[str]:
         return self.s.models
 
@@ -95,7 +172,7 @@ class ModelDoor:
     def _traced(self, *, call_type: str, system: str, user: str, model: str | None, use_cache: bool,
                 fake: bool | None, schema: type[BaseModel] | None) -> tuple[CallResult, Any]:
         """One Langfuse generation around the call (a no-op when tracing is off), nested under the request."""
-        effort = self.s.llm_reasoning_effort
+        effort = self.effort_for(call_type)
         params = {"reasoning_effort": effort} if effort else {"temperature": 0}
         meta = {"call_type": call_type, "schema": schema.__name__ if schema else None, "use_cache": use_cache}
         with tracing.observe(f"llm.{call_type}", as_type="generation", model=model or self.s.llm_model or None,
@@ -124,7 +201,7 @@ class ModelDoor:
         chosen = chosen or "fake"
 
         key = cache_key(chosen, system, user, schema.__name__ if schema else None, use_fake,
-                        self.s.llm_reasoning_effort)
+                        self.effort_for(call_type))
         if use_cache:
             hit = self.store.cache_get(key)
             if hit:
@@ -151,7 +228,7 @@ class ModelDoor:
 
     def _real(self, call_type: str, model: str, system: str, user: str, schema: type[BaseModel] | None,
               key: str, use_cache: bool) -> CallResult:
-        kwargs = self._kwargs(model, system, user, schema)
+        kwargs = self._kwargs(model, system, user, schema, self.effort_for(call_type))
         completion = self._completion or _litellm_completion()
         started = time.monotonic()
         attempts = 0
@@ -180,7 +257,13 @@ class ModelDoor:
         return self._log(call_type, model, system, user, "", False, last_error, ms, None, None, None,
                          False, False, attempts)
 
-    def _kwargs(self, model: str, system: str, user: str, schema: type[BaseModel] | None) -> dict[str, Any]:
+    def effort_for(self, call_type: str) -> str:
+        """The reasoning effort for this call type: LLM_EFFORT_BY_CALL, else LLM_REASONING_EFFORT."""
+        return self.s.llm_effort_by_call.get(call_type, self.s.llm_reasoning_effort)
+
+    def _kwargs(self, model: str, system: str, user: str, schema: type[BaseModel] | None,
+                effort: str | None = None) -> dict[str, Any]:
+        effort = self.s.llm_reasoning_effort if effort is None else effort
         sys_text = system
         if schema is not None:
             sys_text += "\n\nReply with one JSON object only, matching this schema:\n" + json.dumps(
@@ -190,9 +273,9 @@ class ModelDoor:
             "timeout": self.s.llm_timeout,
             "messages": [{"role": "system", "content": sys_text}, {"role": "user", "content": user}],
         }
-        if self.s.llm_reasoning_effort:
+        if effort:
             # Reasoning models take only their default temperature, so none is sent with an effort.
-            kw["reasoning_effort"] = self.s.llm_reasoning_effort
+            kw["reasoning_effort"] = effort
         else:
             kw["temperature"] = 0
         if schema is not None:
@@ -312,6 +395,24 @@ def cost_of(resp: Any) -> float | None:
         return float(cost)
     except (TypeError, ValueError):
         return None
+
+
+def tool_calls_of(msg: Any) -> list[dict[str, Any]]:
+    """The tool calls on a LiteLLM message as plain dicts. Arguments that aren't JSON are kept raw, unparsed."""
+    out = []
+    for tc in getattr(msg, "tool_calls", None) or []:
+        fn = tc["function"] if isinstance(tc, dict) else tc.function
+        name = fn["name"] if isinstance(fn, dict) else fn.name
+        raw = (fn["arguments"] if isinstance(fn, dict) else fn.arguments) or "{}"
+        try:
+            args = json.loads(raw) if isinstance(raw, str) else dict(raw)
+            if not isinstance(args, dict):
+                args = {"_unparsed": raw}
+        except (TypeError, ValueError):
+            args = {"_unparsed": raw}
+        out.append({"id": (tc["id"] if isinstance(tc, dict) else tc.id) or f"call_{len(out)}", "name": name,
+                    "arguments": args, "raw": raw if isinstance(raw, str) else json.dumps(raw)})
+    return out
 
 
 def parse_json(text: str, schema: type[T]) -> T:
