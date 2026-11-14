@@ -87,7 +87,9 @@ def run_student(
     skip_p: float = 0.0,
     forget_h: float | None = None,
     on_answer=None,
+    observer=None,
 ) -> dict:
+    """`observer(w, plan)`, if given, sees the plan the student faces at the start of each week (before skip)."""
     rng = random.Random(f"{sid}-{seed}-answers")
     skip_rng = random.Random(f"{sid}-{seed}-skips")
     truth = dict(truth)  # learning changes it
@@ -102,6 +104,8 @@ def run_student(
         if forget_h and w > 0:
             truth = decay_truth(truth, DAYS_PER_WEEK, forget_h)
         _, plan = st.latest_plan(sid)
+        if observer is not None:
+            observer(w, plan)
         items = week_items(plan)
         if skip_rng.random() < skip_p or not items:
             log["weeks"].append(0)
@@ -133,6 +137,11 @@ def run_student(
             log["events"] += 1
             log["versions_changed"] += bool(out["changed"])
             log["triggers"].update(t for t in out["triggers"] if t != "NO_TRIGGER")
+        if buddy.replan == "session":  # the week's answers are one study session: recompose once, at its end
+            out = buddy.flush_session(sid)
+            if out is not None:
+                log["versions_changed"] += bool(out["changed"])
+                log["triggers"].update(t for t in out["triggers"] if t != "NO_TRIGGER")
         log["weeks"].append(len(items))
     st.now_days = weeks * DAYS_PER_WEEK
     if forget_h:

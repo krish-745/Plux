@@ -28,7 +28,11 @@ class PlanInvalid(RuntimeError):
 
 
 class Buddy:
-    def __init__(self, store: Store, method: str = "ra4kt", llm=None, rules: dict | None = None):
+    def __init__(self, store: Store, method: str = "ra4kt", llm=None, rules: dict | None = None, replan: str = "event"):
+        if replan not in ("event", "trigger", "session"):
+            raise ValueError("replan must be 'event' (default), 'trigger' or 'session'")
+        self.replan = replan  # how often process_event recomposes the plan; see process_event
+        self._pending: dict[str, dict] = {}  # lazy modes: events seen since the last compose, per student
         self.store = store
         self.kg = store.kg
         self.method = method  # "ra4kt" or "baseline": the T010 comparison
@@ -166,14 +170,30 @@ class Buddy:
         p = self.store.profile(sid)
         found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id])
         states = self.store.planning_states(sid)
-        remediation = _prune_remediation(old.get("remediation", {}), states)
+        held = self._pending.get(sid)  # lazy modes: the saved plan is behind; the held remediation is current
+        remediation = _prune_remediation(held["rem"] if held else old.get("remediation", {}), states)
         for t in found:
             if t.code == triggers.T2:
                 remediation[t.node] = micro.remediation_path(t.node, self.kg, states, self.method)["path"]
         # T1, T3 and T4 need nothing here: the week, the holds and the offers are derived in _compose.
         # The semester plan is kept; T4 changes it only if the student picks an option.
-        plan = self._compose(sid, self._kept_macro(old), remediation, old.get("decisions", {}))
         top = found[0] if found else None
+        if self.replan != "event":
+            # lazy cadence: T2's remediation path is still worked out now (it reads the state at this event);
+            # the recompose waits for a trigger ("trigger") or for flush_session ("session").
+            pend = self._pending.setdefault(sid, dict(rem=None, top=None, event_id=None, kt={}))
+            pend["rem"] = remediation
+            pend["top"] = pend["top"] or top
+            pend["event_id"] = event.event_id
+            pend["kt"][event.node_id] = _kt_change(prev, new)
+            if self.replan == "session" or not found:
+                return {"version": self.store.latest_plan(sid)[0], "changed": False,
+                        "triggers": [t.code for t in found] or ["NO_TRIGGER"], "delta": None, "explanation": None,
+                        "deferred": True}
+            out = self._flush(sid)
+            out["triggers"] = [t.code for t in found]
+            return out
+        plan = self._compose(sid, self._kept_macro(old), remediation, old.get("decisions", {}))
         out = self._finish(
             sid,
             plan,
@@ -185,6 +205,21 @@ class Buddy:
         )
         out["triggers"] = [t.code for t in found] or ["NO_TRIGGER"]
         return out
+
+    def _flush(self, sid: str) -> dict:
+        """Recompose once from the current state, for the events held back since the last compose."""
+        pend = self._pending.pop(sid)
+        old = self._current(sid)
+        states = self.store.planning_states(sid)
+        remediation = _prune_remediation(pend["rem"], states)
+        plan = self._compose(sid, self._kept_macro(old), remediation, old.get("decisions", {}))
+        top = pend["top"]
+        return self._finish(sid, plan, top.code if top else "NO_TRIGGER", top.reason if top else "new evidence",
+                            pend["event_id"], pend["kt"], [])
+
+    def flush_session(self, sid: str) -> dict | None:
+        """End of a study session: in 'session' mode, recompose once for everything held back. None if nothing is held."""
+        return self._flush(sid) if sid in self._pending else None
 
     # ---- T4: the student picks an option ----
 
