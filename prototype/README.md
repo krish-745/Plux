@@ -49,3 +49,13 @@ Tests: `pytest prototype/api/tests` (needs the `db` service up). They include an
 - Answer keys aren't all reviewed. Any question can be reported from the practice screen; reports show on Admin.
 - Written and multi-part answers aren't graded, so they record no evidence.
 - CSE only; two goals (software engineer, AI engineer) have topic maps.
+
+## Notes for other streams (T022)
+
+Nothing here changes your paths. These are things the prototype ran into that your stream may want to fix at the source.
+
+- **Stream 1 (frontend):** `prototype/web` is a separate app and reads nothing from `frontend/`. Its API types are in `prototype/web/lib/api.ts` if you want to reuse the endpoints.
+- **Stream 4 (graph):** an exercise and a quiz often wrap the same question (`ex_<qid>__…`, `quiz_<qid>__…`); the app shows it once. Multi-part numeric keys (with `;` or `×`) can't be graded by code. Students can report a question; reports land in `p1_flags` and on Admin.
+- **Stream 5 (engine):** the simulator answers both wrappers of one question, so a simulated student can get "two different questions right" from one question, which a real student in the app can't. `Store` drops its tables when built; the app subclasses it to keep them. The engine trigger names are `T1_FAST_FORWARD_SKIP` and `T2_MICRO_STRUGGLE` (a test now checks every trigger has plain words).
+- **Stream 6 (LLM):** the tested model doesn't accept `temperature`, and `LiteLLMClient` always sends it; the app's subclass drops it. A change explanation is rejected if the model writes a number that isn't in the facts (it once summed minutes); prompt `explain-v2` asks it not to.
+- **Stream 7:** `experiments/prototype_1/realdata.py` imports `yaml`, which isn't in `pyproject.toml`.

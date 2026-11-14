@@ -122,7 +122,7 @@ function SemesterTab({ sid }: { sid: string }) {
                       <span className="font-mono text-xs text-muted-foreground">{c.code}</span> {c.name}
                     </ItemTitle>
                     <ItemDescription className="line-clamp-1">
-                      {c.type}
+                      {c.type.replaceAll("_", " ")}
                       {c.credits !== null && <span className="num"> · {c.credits} credits</span>}
                       {c.feeds.length > 0 && ` · covers ${c.feeds.slice(0, 2).join(", ")}${c.feeds.length > 2 ? "…" : ""}`}
                     </ItemDescription>

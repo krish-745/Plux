@@ -1,5 +1,5 @@
 # Prototype 1 (T022, docs/architecture/PrototypePlan_v1.md).
-# Start everything: docker compose -f prototype/compose.yaml up --build
+# Start everything: cd prototype && docker compose up --build   (or: sh prototype/up.sh)
 # The only outbound call is the model provider, from the api service, through LiteLLM.
 name: funda-p1
 
@@ -22,9 +22,17 @@ services:
     build:
       context: ..
       dockerfile: prototype/api/Dockerfile
-    profiles: [app]
-    env_file: [.env]
+    # The model is configured by env vars only (PS section 5). Compose reads them from prototype/.env or the shell;
+    # with none set the app still runs and every explanation falls back to wording built from the plan.
     environment:
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE: ${LLM_API_BASE:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-700}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-low}
+      FUNDA_TRACING: ${FUNDA_TRACING:-off}
       DATABASE_URL: postgresql://funda:funda@db:5432/funda
       P1_DATA_DIR: /data
       LITELLM_LOCAL_MODEL_COST_MAP: "True"
@@ -38,7 +46,6 @@ services:
   web:
     build:
       context: web
-    profiles: [app]
     environment:
       API_URL: http://api:8000
       NEXT_TELEMETRY_DISABLED: "1"

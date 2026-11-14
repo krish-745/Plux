@@ -142,13 +142,20 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
     if not items:
         raise HTTPException(409, "this block is no longer in the plan; reload the week")
     results, graded = [], []
+    shown_before = views.shown_this_week(w, sid)
     for a in body.answers:
         it = items.get(a.item_id)
         if it is None:
             raise HTTPException(400, f"{a.item_id} isn't in this block")
-        k = kg_read.key_for(kg_read.question_id(a.item_id))
-        correct = None if (k is None or a.shown) else grading.grade(k[0], a.response)
-        results.append({"item_id": a.item_id, "correct": correct, "shown": a.shown, **kg_read.item_reveal(a.item_id)})
+        qid = kg_read.question_id(a.item_id)
+        if a.shown:  # remembered on the server, so a reload can't turn a revealed answer into evidence
+            with db.cursor() as cur:
+                cur.execute("INSERT INTO p1_shown (student_id, question_id, day) VALUES (%s,%s,%s) "
+                            "ON CONFLICT DO NOTHING", (sid, qid, w.clock(sid)))
+        was_shown = a.shown or qid in shown_before
+        k = kg_read.key_for(qid)
+        correct = None if (k is None or was_shown) else grading.grade(k[0], a.response)
+        results.append({"item_id": a.item_id, "correct": correct, "shown": was_shown, **kg_read.item_reveal(a.item_id)})
         if correct is not None:
             graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
                            "minutes": round(a.seconds / 60.0, 2)})

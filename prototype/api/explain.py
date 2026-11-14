@@ -35,7 +35,7 @@ SYSTEM = (
 )
 
 TRIGGER_WORDS = {
-    "INIT": "your first plan",
+    "INIT": "this is your first plan",
     "T1_FAST_FORWARD_SKIP": "you showed you already know it",
     "T2_MICRO_STRUGGLE": "these answers were hard going",
     "T3_COMPLETED_UNVERIFIED": "a course is done but the skill isn't checked yet",

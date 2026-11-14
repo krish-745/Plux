@@ -64,7 +64,7 @@ function TopicCard({ t }: { t: TopicRow }) {
         {t.strength && (
           <CardAction>
             <Badge variant="outline" className="text-xs">
-              {t.strength} evidence
+              {t.state === "you_said_so" ? "not checked yet" : `${t.strength} evidence`}
             </Badge>
           </CardAction>
         )}

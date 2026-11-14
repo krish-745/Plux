@@ -20,6 +20,12 @@ MIGRATIONS = ROOT / "kb" / "migrations"
 SEED = ROOT / "kg" / "cs" / "seed" / "kg.seed.gz"
 
 P1_SCHEMA = """
+CREATE TABLE IF NOT EXISTS p1_shown (
+  student_id text NOT NULL,       -- "Just show me": the answer was revealed, so this question
+  question_id text NOT NULL,      -- can't count as evidence again until the next week
+  day double precision NOT NULL,
+  PRIMARY KEY (student_id, question_id, day)
+);
 CREATE TABLE IF NOT EXISTS p1_clock (
   student_id text PRIMARY KEY,
   now_days double precision NOT NULL DEFAULT 0
@@ -63,7 +69,7 @@ CREATE TABLE IF NOT EXISTS p1_flags (
 );
 """
 
-P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags")
+P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown")
 
 
 def connect(autocommit: bool = True) -> psycopg.Connection:

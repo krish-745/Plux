@@ -6,7 +6,7 @@ from experiments.prototype_1 import settings as engine_settings
 from experiments.prototype_1.kt_engine import GATE_N
 from experiments.prototype_1.stats import sigmoid
 
-from prototype.api import kg_read
+from prototype.api import db, kg_read
 from prototype.api.engine import World
 from prototype.api.explain import TRIGGER_WORDS, cached, goal_name, humanize, template_for, topic_name
 
@@ -265,7 +265,15 @@ def answered_this_week(w: World, sid: str) -> set[str]:
     """Item ids answered since this week began. The engine may ask the same item again in a later week."""
     start = week_start(w.clock(sid))
     ids = {e.item_id for e in w.store.events(sid) if e.timestamp_days >= start}
-    return ids | {"q:" + kg_read.question_id(i) for i in ids}
+    return ids | {"q:" + kg_read.question_id(i) for i in ids} | {"q:" + q for q in shown_this_week(w, sid)}
+
+
+def shown_this_week(w: World, sid: str) -> set[str]:
+    """Question ids whose answer was revealed this week. They count as done but never as evidence."""
+    with db.cursor() as cur:
+        cur.execute("SELECT question_id FROM p1_shown WHERE student_id=%s AND day >= %s",
+                    (sid, week_start(w.clock(sid))))
+        return {r["question_id"] for r in cur.fetchall()}
 
 
 def is_done(item_id: str, done: set[str]) -> bool:
