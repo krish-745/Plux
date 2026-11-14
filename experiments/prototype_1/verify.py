@@ -15,6 +15,16 @@ def _offered(offered: str, sem: int) -> bool:
     return offered == "Both" or (offered == "Odd") == (sem % 2 == 1)
 
 
+def _runs_in(course, sem: int, current: int) -> bool:
+    """Written on its own, not shared with the solver: a course runs in its programme semester only; a backlog
+    (programme semester already passed) can be retaken in a later semester of the same parity."""
+    if course.semester is None:
+        return _offered(course.semester_offered, sem)
+    if course.semester >= current:
+        return sem == course.semester
+    return sem >= current and (sem - course.semester) % 2 == 0
+
+
 def verify_plan(
     plan: dict, profile: StudentProfile, kg: KnowledgeGraph, states: dict[str, SkillKTState], rules: dict
 ) -> list[str]:
@@ -34,8 +44,8 @@ def verify_plan(
             placed[c] = s
             course = kg.courses[c]
             credits += course.credits
-            if not _offered(course.semester_offered, s):
-                v.append(f"{c} is not offered in semester {s} ({course.semester_offered})")
+            if not _runs_in(course, s, profile.current_semester):
+                v.append(f"{c} is not offered in semester {s} (programme semester {course.semester})")
             if profile.cgpa < course.min_cgpa:
                 v.append(f"{c} needs CGPA {course.min_cgpa}")
             if c in profile.completed_courses:

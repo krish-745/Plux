@@ -176,3 +176,30 @@ def test_full_run_writes_every_version_and_the_reports(tmp_path):
     assert "T5_STUDENT_OVERRIDE" in "".join(rows) and "T6_GOAL_SWITCH" in "".join(rows)
     # the two commands re-solve the semester plan, so the report lists them
     assert "T5_STUDENT_OVERRIDE" in (tmp_path / "N01_semester_plan.md").read_text()
+
+
+def test_courses_run_only_in_their_programme_semester():
+    """A semester 3 course cannot swap with a semester 5 one because both are odd. A backlog (programme semester
+    already passed) may be retaken in a later semester of the same parity."""
+    kg, c2l = _real_world()
+    profs = [R.profile_dict(R.read_student(s)[0], kg, c2l) for s in R.student_ids()]
+    st = Store(kg, Calibration())
+    st.reset_all(profs)
+    b = Buddy(st)
+    backlog = 0
+    for p in profs:
+        b.initial_plan(p["student_id"])
+        for s, cs in st.latest_plan(p["student_id"])[1]["semesters"].items():
+            for c in cs:
+                prog = kg.courses[c].semester
+                if prog >= p["current_semester"]:
+                    assert int(s) == prog, (p["student_id"], c, s, prog)
+                else:
+                    backlog += 1
+                    assert int(s) >= p["current_semester"] and (int(s) - prog) % 2 == 0, (p["student_id"], c, s)
+    from experiments.prototype_1.schemas import StudentProfile
+    from experiments.prototype_1.verify import verify_plan
+
+    prof = StudentProfile(**{**profs[0], "current_semester": 3, "last_semester": 8, "completed_courses": {}})
+    out = verify_plan({"semesters": {"5": ["CSX09"]}}, prof, kg, {}, {})  # CSX09 is a semester 3 course
+    assert any("CSX09 is not offered in semester 5" in x for x in out), out

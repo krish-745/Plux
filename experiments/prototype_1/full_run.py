@@ -23,6 +23,7 @@ from pathlib import Path
 
 from experiments.kg import kglib
 from experiments.prototype_1 import realdata as R
+from experiments.prototype_1 import kt_variants as V
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.orchestrator import Buddy
 from experiments.prototype_1.real_run import DAYS_PER_WEEK, make_world, run_student, score
@@ -172,6 +173,7 @@ def main(argv=None) -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--skip-p", type=float, default=0.1)
     ap.add_argument("--forget-h", type=float, default=60.0)
+    ap.add_argument("--engine", default="V7_floor_decay", help="a belief-update variant from kt_variants.VARIANTS")
     ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args(argv)
     out = Path(a.out)
@@ -180,33 +182,34 @@ def main(argv=None) -> None:
     leaves = sorted(kg.micro)
     rows, summary = [], []
     t0 = time.time()
-    for sid in a.students.split(","):
-        p, h = R.read_student(sid)
-        prof = R.profile_dict(p, kg, c2l)
-        truth = R.leaf_truth(h, c2l, leaves, a.seed)
-        db = out / f"{sid}_plans.sqlite"
-        db.unlink(missing_ok=True)
-        st = Store(kg, Calibration(), path=db)
-        buddy = Buddy(st, rules=dict(REAL_RULES))
-        st.reset_all([prof])
-        log = run_student(buddy, sid, truth, a.weeks, a.seed, a.skip_p, a.forget_h)
-        row = score(log)
-        row["id"] = sid
-        # commands: they are the only things that re-solve the semester plan
-        notes = []
-        plan = st.latest_plan(sid)[1]
-        planned = [c for cs in plan["semesters"].values() for c in cs]
-        pick = next((c for c in planned if kg.courses[c].elective_slot), planned[0] if planned else None)
-        if pick:
-            buddy.reject_course(sid, pick)
-            notes.append(f"- v{st.latest_plan(sid)[0]}: student rejected {pick} ({kg.courses[pick].title})")
-        other = next(g for g in sorted(kg.goals) if g != plan["goal_id"])
-        buddy.change_goal(sid, other)
-        notes.append(f"- v{st.latest_plan(sid)[0]}: goal changed {plan['goal_id']} -> {other}")
-        info = report_student(kg, st, sid, out, a.weeks, notes)
-        summary.append((sid, row, info))
-        print(sid, json.dumps(row), "versions", info["versions"])
-    S = [f"# Full run summary", "", f"{len(summary)} students, {a.weeks} weeks, seed {a.seed}, skip {a.skip_p}, forgetting half-life {a.forget_h} days, "
+    with V.installed(V.VARIANTS[a.engine]):
+        for sid in a.students.split(","):
+            p, h = R.read_student(sid)
+            prof = R.profile_dict(p, kg, c2l)
+            truth = R.leaf_truth(h, c2l, leaves, a.seed)
+            db = out / f"{sid}_plans.sqlite"
+            db.unlink(missing_ok=True)
+            st = Store(kg, Calibration(), path=db)
+            buddy = Buddy(st, rules=dict(REAL_RULES))
+            st.reset_all([prof])
+            log = run_student(buddy, sid, truth, a.weeks, a.seed, a.skip_p, a.forget_h)
+            row = score(log)
+            row["id"] = sid
+            # commands: they are the only things that re-solve the semester plan
+            notes = []
+            plan = st.latest_plan(sid)[1]
+            planned = [c for cs in plan["semesters"].values() for c in cs]
+            pick = next((c for c in planned if kg.courses[c].elective_slot), planned[0] if planned else None)
+            if pick:
+                buddy.reject_course(sid, pick)
+                notes.append(f"- v{st.latest_plan(sid)[0]}: student rejected {pick} ({kg.courses[pick].title})")
+            other = next(g for g in sorted(kg.goals) if g != plan["goal_id"])
+            buddy.change_goal(sid, other)
+            notes.append(f"- v{st.latest_plan(sid)[0]}: goal changed {plan['goal_id']} -> {other}")
+            info = report_student(kg, st, sid, out, a.weeks, notes)
+            summary.append((sid, row, info))
+            print(sid, json.dumps(row), "versions", info["versions"])
+    S = [f"# Full run summary", "", f"{len(summary)} students, {a.weeks} weeks, belief engine {a.engine}, seed {a.seed}, skip {a.skip_p}, forgetting half-life {a.forget_h} days, "
          f"graph `{kglib.base_source()['commit']}`, "
          f"{time.time() - t0:.0f}s.", "",
          "| Student | Versions | Semester-plan changes | Triggers | Courses (final) | MAE after | MAE prior | Proven | False proven <0.8 | Final-plan verifier flags | DE-slot violations | DEs not in their programme semester |",

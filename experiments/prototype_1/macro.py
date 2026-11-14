@@ -49,6 +49,17 @@ def offered_in(course_offered: str, sem: int) -> bool:
     return course_offered == "Both" or (course_offered == "Odd") == (sem % 2 == 1)
 
 
+def allowed_in(course, sem: int, current: int) -> bool:
+    """A course runs in its programme semester only: a semester 3 course is not interchangeable with a semester 5
+    one because both are odd. A course whose programme semester has passed (a backlog) can be retaken in a later
+    semester of the same parity. A course with no programme semester (the mock seed) follows its Odd/Even offer."""
+    if course.semester is None:
+        return offered_in(course.semester_offered, sem)
+    if course.semester >= current:
+        return sem == course.semester
+    return sem >= current and (sem - course.semester) % 2 == 0
+
+
 def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentProfile) -> list[str]:
     return sorted(
         t for t in goal.targets if not states[t].proficiency_demonstrated and t not in profile.locked_out_nodes
@@ -117,7 +128,7 @@ class _Model:
             course = kg.courses[c]
             g = group(f"OFFERED_{c}")
             for s in sems:
-                if not offered_in(course.semester_offered, s):
+                if not allowed_in(course, s, profile.current_semester):
                     m.Add(x[c, s] == 0).OnlyEnforceIf(g)
             for p in course.prereqs:
                 if p in profile.completed_courses:
