@@ -51,7 +51,7 @@ def verify_plan(
                 v.append(f"{c} needs CGPA {course.min_cgpa}")
             if c in profile.completed_courses:
                 v.append(f"{c} already completed")
-            if c in profile.locked_out_nodes:
+            if c in profile.locked_out_nodes and c not in _compulsory(profile, kg):
                 v.append(f"{c} was rejected by the student")
         cap = profile.next_sem_credit_headroom if s == profile.current_semester else rules.get("max_credits_per_sem", 8)
         if cap is not None and credits > cap:
@@ -160,6 +160,16 @@ def _own_courses(profile: StudentProfile, kg: KnowledgeGraph) -> set[str]:
     }
 
 
+def _compulsory(profile: StudentProfile, kg: KnowledgeGraph) -> set[str]:
+    """Every compulsory course of the student's own programme not yet completed, past semesters included."""
+    if not kg.follows_programme(profile.programme):
+        return set()
+    return {
+        c.code for c in kg.courses.values()
+        if c.course_type == "Core" and c.semester is not None and c.code not in profile.completed_courses
+    }
+
+
 def _programme_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, placed: dict[str, int]) -> list[str]:
     """Re-derived here, not taken from the solver: every compulsory course still ahead is planned in its semester, and
     every elective slot still ahead (and not used by a completed course) holds exactly one course. A gap is allowed
@@ -173,6 +183,8 @@ def _programme_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGrap
         if c.course_type == "Core" and c.semester is not None and cur <= c.semester <= last and c.code not in done:
             if c.code not in placed and c.code not in declared:
                 v.append(f"compulsory {c.code} (semester {c.semester}) is not planned")
+            elif c.code not in placed and declared.get(c.code) == "REJECTED_BY_STUDENT":
+                v.append(f"compulsory {c.code} cannot be dropped because the student rejected it")
     slots: dict[str, list[str]] = {}
     for c in kg.courses.values():
         if c.elective_slot:

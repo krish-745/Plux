@@ -279,9 +279,11 @@ class Buddy:
         return self._finish(sid, plan, trig, reason, event_id, {}, mres.mus)
 
     def reject_course(self, sid: str, code: str) -> dict:
-        if code in self._current(sid).get("programme", {}).get("required", []):
-            raise ValueError(f"{code} is compulsory in the student's programme and cannot be rejected")
         p = self.store.profile(sid)
+        req = macro.requirements(p, self.kg)
+        if code in req.cores or code in req.backlog_cores:
+            when = "a backlog from an earlier semester" if code in req.backlog_cores else "still ahead"
+            raise ValueError(f"{code} is compulsory in the student's programme ({when}) and cannot be rejected")
         p.locked_out_nodes = set(p.locked_out_nodes) | {code}
         self.store.update_profile(p)
         return self._replan_macro(sid, triggers.T5, f"student rejected {code}")
