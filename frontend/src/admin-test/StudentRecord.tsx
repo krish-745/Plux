@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, type StudentRecord as Record_, type TopicState } from './api'
 import { planChanges } from './compare'
+import MemoryList from './MemoryList'
 import s from './admin-test.module.css'
 
 const PROOF_LABEL: Record<TopicState['proof'], string> = {
@@ -27,6 +28,7 @@ export default function StudentRecord({ id, version }: { id: string; version: nu
   const [rec, setRec] = useState<Record_ | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [filter, setFilter] = useState<TopicState['proof'] | ''>('')
+  const [reload, setReload] = useState(0)
 
   useEffect(() => {
     api
@@ -36,7 +38,7 @@ export default function StudentRecord({ id, version }: { id: string; version: nu
         setError(null)
       })
       .catch((e: Error) => setError(e.message))
-  }, [id, version])
+  }, [id, version, reload])
 
   const counts = useMemo(() => {
     const c: Partial<Record<TopicState['proof'], number>> = {}
@@ -97,6 +99,11 @@ export default function StudentRecord({ id, version }: { id: string; version: nu
           <span className={s.nodeMeta}> · {rec.next_step.course}</span>
         </p>
       )}
+
+      <details open>
+        <summary>Memory ({rec.memories.length}): what the Professor remembers, which the student can edit or delete</summary>
+        <MemoryList sid={p.id} memories={rec.memories} onChange={() => setReload((r) => r + 1)} />
+      </details>
 
       <details>
         <summary>Courses done ({rec.courses_done.length})</summary>

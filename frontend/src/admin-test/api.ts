@@ -281,6 +281,8 @@ export interface ChatTurnMeta {
   verdict?: Verdict
   session?: { id: number; kind: 'placement' | 'test_out'; result?: Record<string, unknown> }
   plan_id?: number
+  agent?: boolean
+  tools_used?: string[]
   intent?: string
   slots?: ChatSlots
   asking_for?: string
@@ -305,6 +307,8 @@ export interface ChatTurn {
 export interface Conversation {
   id: number
   student_id: string
+  summary?: string
+  summary_upto?: number
   created_at: string
   updated_at: string
   state: {
@@ -384,6 +388,19 @@ export interface StudentPlan {
   made_at: string
 }
 
+export type MemoryType = 'about' | 'learning' | 'goals' | 'pointers'
+
+export interface StudentMemory {
+  id: number
+  type: MemoryType
+  name: string
+  description: string
+  body: string
+  source: 'professor' | 'student'
+  created_at: string
+  updated_at: string
+}
+
 export interface StudentRecord {
   profile: StudentProfile
   courses_done: { id: string; name: string; semester: number | null }[]
@@ -393,6 +410,7 @@ export interface StudentRecord {
   topics: TopicState[] | null
   readiness: number | null
   next_step: PlanStep | null
+  memories: StudentMemory[]
 }
 
 export const api = {
@@ -425,6 +443,18 @@ export const api = {
   chatGet: (id: number) => call<{ conversation: Conversation }>(`/api/lab/chats/${id}`),
   students: () => call<{ students: (StudentProfile & { evidence: number; plans: number; courses_done: number })[] }>('/api/lab/students'),
   student: (id: string) => call<StudentRecord>(`/api/lab/students/${encodeURIComponent(id)}`),
+  memoryAdd: (sid: string, body: { type: MemoryType; description: string; body?: string }) =>
+    call<{ memory: StudentMemory }>(`/api/lab/students/${encodeURIComponent(sid)}/memories`, {
+      method: 'POST',
+      body: JSON.stringify(body)
+    }),
+  memoryEdit: (sid: string, id: number, body: { description?: string; body?: string; type?: MemoryType }) =>
+    call<{ memory: StudentMemory }>(`/api/lab/students/${encodeURIComponent(sid)}/memories/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(body)
+    }),
+  memoryDelete: (sid: string, id: number) =>
+    call<{ deleted: number }>(`/api/lab/students/${encodeURIComponent(sid)}/memories/${id}`, { method: 'DELETE' }),
   planOptions: () => call<PlanOptions>('/api/lab/plan/options'),
   plan: (body: PlanRequest) => call<PlanResult>('/api/lab/plan', { method: 'POST', body: JSON.stringify(body) }),
   reset: (scope: 'students' | 'everything', clear_references: boolean) =>

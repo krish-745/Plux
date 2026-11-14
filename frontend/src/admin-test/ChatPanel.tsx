@@ -23,7 +23,8 @@ const KIND_LABEL: Record<string, string> = {
   error: 'Something failed',
   question: 'Asked a check question',
   checked: 'Checked the answer',
-  check_stopped: 'Stopped the check'
+  check_stopped: 'Stopped the check',
+  agent: 'Replied'
 }
 
 const SLOT_LABEL: Record<string, string> = { goal: 'Goal', programme: 'Programme', semesters_done: 'Semesters finished' }
@@ -148,6 +149,51 @@ function Step({ t }: { t: ChatTraceStep }) {
         </details>
       </>
     )
+  } else if (t.step === 'context') {
+    body = (
+      <>
+        <p className={s.muted}>
+          Sent about {String(d.total_tokens)} tokens: fixed instructions {String(d.system_tokens)} · student context{' '}
+          {String(d.context_tokens)} ({String(d.memories)} memories, summary {String(d.summary_chars)} chars) · last{' '}
+          {String(d.recent_turns)} turns word for word ({String(d.recent_tokens)} tokens) · {String(d.older_turns_in_summary)}{' '}
+          older turns in the summary
+        </p>
+        <details>
+          <summary>Memory index sent</summary>
+          <pre className={s.reply}>{String(d.memory_index)}</pre>
+        </details>
+      </>
+    )
+  } else if (t.step === 'model' && d.tool_calls !== undefined) {
+    const calls = (d.tool_calls ?? []) as { name: string; arguments: Record<string, unknown> }[]
+    body = (
+      <>
+        <p>{call(d)}</p>
+        <p className={s.muted}>
+          {calls.length
+            ? `Asked for: ${calls.map((c) => `${c.name}(${JSON.stringify(c.arguments)})`).join(', ')}`
+            : `Answered: ${String(d.said ?? '').slice(0, 200)}`}
+        </p>
+      </>
+    )
+  } else if (t.step === 'tool') {
+    body = (
+      <details>
+        <summary className={s.mono}>{JSON.stringify(d.arguments)}</summary>
+        <pre className={s.reply}>{JSON.stringify(d.result, null, 2)}</pre>
+      </details>
+    )
+  } else if (t.step === 'compact') {
+    body = (
+      <p className={s.muted}>
+        {String(d.folded_turns)} older turns ({String(d.tokens_before)} tokens unsummarized) folded into the summary by{' '}
+        {String(d.by)}; kept the last {String(d.kept_turns)} word for word.
+      </p>
+    )
+  } else if (t.step === 'check_reply') {
+    body = <pre className={s.reply}>{JSON.stringify(d, null, 2)}</pre>
+  } else if (t.step === 'fallback' || t.step === 'cap') {
+    body = <p className={s.worse}>{t.step === 'cap' ? `Stopped after ${String(d.max_rounds)} tool rounds.` : String(d.why)}</p>
   } else if (t.step === 'save_profile') {
     const saved = (d.saved ?? {}) as Record<string, unknown>
     body = (
@@ -224,7 +270,8 @@ function ProfessorTurn({ turn }: { turn: ChatTurn }) {
     <div className={s.bubbleProf}>
       <div className={s.bubbleHead}>
         <strong>Professor</strong>
-        {m.kind && <span className={m.kind === 'ask_back' ? s.chipWarn : m.kind === 'error' ? s.chipBad : s.chipOk}>{KIND_LABEL[m.kind]}</span>}
+        {m.kind && <span className={m.kind === 'ask_back' ? s.chipWarn : m.kind === 'error' ? s.chipBad : s.chipOk}>{KIND_LABEL[m.kind] ?? m.kind}</span>}
+        <span className={s.chip}>{m.agent ? `agent · tools: ${(m.tools_used ?? []).join(', ') || 'none'}` : 'code-led'}</span>
         <span className={s.nodeMeta}>{Math.round(total)} ms</span>
       </div>
       <p className={s.bubbleText}>{turn.text}</p>
@@ -378,6 +425,12 @@ export default function ChatPanel({ onCalled }: { onCalled?: () => void }) {
               <span className={s.chipWarn}>
                 In a {conv.state.mode === 'placement' ? 'placement check' : 'prove-it'}: messages are read as answers
               </span>
+            )}
+            {conv?.summary && (
+              <details>
+                <summary>Running summary (turns up to #{conv.summary_upto} are folded in)</summary>
+                <pre className={s.reply}>{conv.summary}</pre>
+              </details>
             )}
             {conv && (
               <details>

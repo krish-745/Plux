@@ -90,6 +90,25 @@ server. Questions written from notes are preferred, since past-paper text often 
 Lab endpoints: `POST /api/lab/chat`, `GET /api/lab/chats[/{id}]`, `GET /api/lab/students[/{id}]` (profile, courses
 done, proof per goal topic, checks with answers, plan history).
 
+## The Professor, Claude-style
+
+The chat runs the way Claude runs (agreed 2026-11-14), in `agent.py` and `context.py`:
+
+| Claude | The Professor |
+| --- | --- |
+| Fixed instructions at the top | `context.SYSTEM`: identical on every call, no student data, so the provider can cache it |
+| Memory index loaded every session | Every turn: the profile, the memory index (one line per memory), the running summary and the live state |
+| Memory files, one fact each | `student_memories`: four types (about, learning, goals, pointers), update by name, bodies read with `recall` |
+| Recent conversation | The newest turns that fit `CHAT_RECENT_TOKENS` (at least `CHAT_RECENT_MIN_TURNS`), word for word |
+| Auto-summary when long | Past `CHAT_SUMMARY_TRIGGER`, older turns fold into a running summary; every turn stays in the database |
+| Tools | `update_profile`, `make_plan`, `start_check`, `search_notes`, `remember`, `recall`, `forget`, at most 4 rounds |
+
+The model picks tools and words replies. Code runs and checks every tool: profile values, the engine's plan,
+placement before the first plan, answer checking, memory rules (`memory.py` refuses names, contact details, roll
+numbers, grades and profile facts), citations and numbers in the reply. A check question is shown as stored and never
+sent to the model. The student sees, adds, edits and deletes their memories; the Professor says when it saved one.
+With the fake model, `PROFESSOR_CHAT_MODE=code`, or a failed model call, the code-led flow in `chat.py` runs instead.
+
 ## Tests
 
 ```bash
