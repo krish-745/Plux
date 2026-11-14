@@ -1,0 +1,314 @@
+"""The Professor's FastAPI server. For now it serves the /admin-test lab API; the Professor turn joins it later.
+
+Run from the professor/ folder:  uvicorn professor.server:create_app --factory --port 8000 --reload
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from contextlib import asynccontextmanager
+from typing import Any
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from . import tracing
+from .config import Settings, has_provider_key, load_settings
+from .graph import Graph
+from .pg_graph import PgGraph
+from .ask import NoteIndex, ask
+from .chat import turn as chat_turn
+from .plan import Planner
+from .llm import ModelDoor
+from .reset import ResetStep, default_steps, run_reset
+from .store import Store
+
+
+class LlmRequest(BaseModel):
+    user: str = Field(min_length=1, max_length=20000)
+    system: str = Field(default="You are a helpful assistant.", max_length=20000)
+    model: str | None = None
+    use_cache: bool = True
+    fake: bool | None = None
+
+
+class ResetRequest(BaseModel):
+    scope: str = "students"
+    clear_references: bool = False
+    confirm: bool = False
+
+
+class PlanRequest(BaseModel):
+    programme: str = "cse"
+    goal: str = "goal_software_engineer"
+    done_courses: list[str] = Field(default_factory=list, max_length=100)
+    proven_topics: list[str] = Field(default_factory=list, max_length=500)
+    minutes: int = Field(default=30, ge=0, le=240)
+    steps: int = Field(default=10, ge=1, le=40)
+    with_materials: int = Field(default=3, ge=0, le=10)  # steps that get their notes and questions fetched
+    explain: bool = False  # one model call that tells the student the plan in plain words
+    model: str | None = None
+    fake: bool | None = None
+
+
+EXPLAIN_SYSTEM = (
+    "You are Funda's Professor. Tell a student their next study steps in plain, warm words, in under 150 words. "
+    "Use only the facts in the JSON you are given: the topic names, their order and the reason codes "
+    "(learn = new, test_out = they said they know it so prove it quickly, practise = not yet at the bar, "
+    "unblock = a prerequisite they are stuck on, review = due for review). Do not add topics, numbers or advice "
+    "that is not in the facts."
+)
+
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    k: int = Field(default=4, ge=1, le=8)
+    model: str | None = None
+    fake: bool | None = None
+    use_cache: bool = True
+
+
+class ChatRequest(BaseModel):
+    conversation_id: int | None = None
+    message: str = Field(min_length=1, max_length=2000)
+    model: str | None = None
+    fake: bool | None = None
+    use_cache: bool = True
+
+
+class ReferenceRequest(BaseModel):
+    kind: str = Field(min_length=1, max_length=40)
+    payload: dict[str, Any]
+
+
+UNTRACED = {"/api/health"}
+
+
+def _source(graph: Any) -> str:
+    return "postgres" if isinstance(graph, PgGraph) else "files"
+
+
+def create_app(settings: Settings | None = None, store: Store | None = None, door: ModelDoor | None = None,
+               reset_steps: list[ResetStep] | None = None, graph: Graph | PgGraph | None = None) -> FastAPI:
+    settings = settings or load_settings()
+    store = store or Store(settings.data_dir)
+    door = door or ModelDoor(settings, store)
+    if graph is None:
+        if settings.graph_source == "postgres":
+            graph = PgGraph(settings.database_url, reload_cmd=settings.kg_reload_cmd,
+                            reload_cwd=settings.kg_reload_cwd)
+        else:
+            graph = Graph(settings.kg_dir)
+        graph.load()
+    steps = reset_steps if reset_steps is not None else default_steps(store, graph)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):  # type: ignore[no-untyped-def]
+        yield
+        tracing.flush()  # send what is buffered before the process exits
+
+    app = FastAPI(title="Funda Professor", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins,
+                       allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["*"])
+
+    @app.middleware("http")
+    async def trace_requests(request: Request, call_next):  # type: ignore[no-untyped-def]
+        """One Langfuse trace per API request when tracing is on (D015): route template, method, status and
+        latency only, never bodies, query strings, headers or cookies. Model calls and lookups nest under it."""
+        if request.url.path in UNTRACED or request.method == "OPTIONS" or not tracing.status()[0]:
+            return await call_next(request)
+        start = time.perf_counter()
+        with tracing.observe(f"{request.method} request", as_type="span") as obs:
+            response = await call_next(request)
+            route = getattr(request.scope.get("route"), "path", None) or "unmatched"
+            tracing.update(obs, name=f"{request.method} {route}", output={"status": response.status_code},
+                           metadata={"route": route, "method": request.method, "status": response.status_code,
+                                     "latency_ms": round((time.perf_counter() - start) * 1000, 1)},
+                           level="ERROR" if response.status_code >= 500 else None)
+        return response
+
+
+    @app.get("/api/health")
+    def health() -> dict[str, Any]:
+        return {"ok": True}
+
+    # -- model door ----------------------------------------------------------------------------
+    @app.get("/api/lab/models")
+    def models() -> dict[str, Any]:
+        on, why = tracing.status()
+        return {
+            "tracing": {"on": on, "why": why},
+            "default": settings.llm_model or None,
+            "models": door.allowed_models(),
+            "fake_mode": settings.llm_fake,
+            "reasoning_effort": settings.llm_reasoning_effort or None,
+            "key_present": has_provider_key(),
+            "daily_cap": settings.llm_daily_cap,
+            "real_calls_today": store.real_calls_today(),
+        }
+
+    @app.post("/api/lab/llm")
+    def send(req: LlmRequest) -> dict[str, Any]:
+        result = door.complete_text(call_type="lab", system=req.system, user=req.user, model=req.model,
+                                    use_cache=req.use_cache, fake=req.fake)
+        return result.to_dict()
+
+    @app.get("/api/lab/calls")
+    def calls(limit: int = 50) -> dict[str, Any]:
+        return {"calls": store.recent_calls(max(1, min(limit, 500))), "today": store.summary_today()}
+
+    # -- graph lookups (read-only, stream 4's built files) ----------------------------------------
+    @app.get("/api/lab/graph")
+    def graph_info() -> dict[str, Any]:
+        return graph.info()
+
+    @app.post("/api/lab/graph/reload")
+    def graph_reload() -> dict[str, Any]:
+        return graph.load()  # re-read files or recount the tables; the seed reload is reset's job
+
+    @app.get("/api/lab/graph/{programme}/search")
+    def graph_search(programme: str, q: str = "", kind: str | None = None, limit: int = 20) -> dict[str, Any]:
+        with tracing.observe("graph.search", as_type="retriever",
+                             input={"programme": programme, "q": q, "kind": kind, "limit": limit}) as obs:
+            started = time.perf_counter()
+            try:
+                results = graph.search(programme, q, kind, max(1, min(limit, 100)))
+            except KeyError as e:
+                tracing.update(obs, level="WARNING", status_message=e.args[0])
+                raise HTTPException(404, e.args[0]) from e
+            tracing.update(obs, output={"results": len(results), "ids": [r["id"] for r in results[:10]]},
+                           metadata={"source": _source(graph), "ms": round((time.perf_counter() - started) * 1000, 2)})
+        return {"results": results}
+
+    @app.get("/api/lab/graph/{programme}/node/{node_id}")
+    def graph_node(programme: str, node_id: str) -> dict[str, Any]:
+        with tracing.observe("graph.lookup", as_type="retriever",
+                             input={"programme": programme, "node_id": node_id}) as obs:
+            try:
+                r = graph.lookup(programme, node_id)
+            except KeyError as e:
+                tracing.update(obs, level="WARNING", status_message=e.args[0])
+                raise HTTPException(404, e.args[0]) from e
+            tracing.update(obs, output={"kind": r["node"]["kind"],
+                                        "lists": {k: v["count"] for k, v in r["lists"].items()}},
+                           metadata={"source": _source(graph), "ms": r["lookup_ms"]})
+        return r
+
+    # -- make a plan: real graph -> engine -> retrieval -> model ----------------------------------
+    planner = Planner(graph, settings.engine_dir) if isinstance(graph, PgGraph) else None
+
+    def _need_planner() -> Planner:
+        if planner is None:
+            raise HTTPException(409, "Planning reads the graph database: set PROFESSOR_GRAPH_SOURCE=postgres.")
+        return planner
+
+    @app.get("/api/lab/plan/options")
+    def plan_options() -> dict[str, Any]:
+        return _need_planner().options()
+
+    @app.post("/api/lab/plan")
+    def make_plan(req: PlanRequest) -> dict[str, Any]:
+        p = _need_planner()
+        with tracing.observe("engine.plan", as_type="chain",
+                             input={"programme": req.programme, "goal": req.goal, "done_courses": len(req.done_courses),
+                                    "proven_topics": len(req.proven_topics), "minutes": req.minutes}) as obs:
+            result = p.plan(programme=req.programme, goal=req.goal, done_courses=req.done_courses,
+                            proven_topics=req.proven_topics, minutes=req.minutes, steps=req.steps)
+            if not result.get("ok"):
+                tracing.update(obs, level="WARNING", status_message=result.get("error"))
+                return result
+            tracing.update(obs, output={"steps": [(s["kind"], s.get("topic", {}).get("id")) for s in result["steps"]]},
+                           metadata=result["timing"])
+        started = time.perf_counter()
+        for s in result["steps"][: req.with_materials]:
+            ids = [k["id"] for k in s.get("skills", [])]
+            with tracing.observe("plan.materials", as_type="retriever", input={"skills": ids}) as obs:
+                s["materials"] = p.materials(ids)
+                tracing.update(obs, output={k: [i["id"] for i in v] for k, v in s["materials"].items()})
+        result["timing"]["materials_ms"] = round((time.perf_counter() - started) * 1000)
+        if req.explain:
+            facts = {"goal": result["goal"]["name"], "minutes_per_session": req.minutes,
+                     "steps": [{"n": s["n"], "do": s["kind"], "topic": s.get("topic", {}).get("name"),
+                                "course": s.get("course"), "why": s["reason"]} for s in result["steps"][:6]]}
+            call = door.complete_text(call_type="plan_explain", system=EXPLAIN_SYSTEM,
+                                      user=json.dumps(facts, ensure_ascii=False), model=req.model, fake=req.fake)
+            result["explanation"] = call.to_dict()
+        return result
+
+    # -- ask the Professor: our notes -> model -> citations, every step shown --------------------
+    notes_index = NoteIndex(graph) if isinstance(graph, PgGraph) else None
+
+    @app.post("/api/lab/ask")
+    def ask_professor(req: AskRequest) -> dict[str, Any]:
+        if notes_index is None:
+            raise HTTPException(409, "Asking reads the notes in the graph database: set PROFESSOR_GRAPH_SOURCE=postgres.")
+        with tracing.observe("professor.ask", as_type="chain", input={"question_chars": len(req.question), "k": req.k}) as obs:
+            result = ask(notes_index, door, req.question, k=req.k, model=req.model, fake=req.fake,
+                         use_cache=req.use_cache, tracing=tracing)
+            tracing.update(obs, output={"sources": [n["id"] for n in result["sources"]],
+                                        "citations": result["citations"]},
+                           level=None if result["ok"] else "ERROR")
+        return result
+
+    # -- chat with the Professor: multi-turn, asks back for what it needs, every turn saved ------
+    @app.post("/api/lab/chat")
+    def chat(req: ChatRequest) -> dict[str, Any]:
+        if planner is None or notes_index is None:
+            raise HTTPException(409, "The chat reads the graph database: set PROFESSOR_GRAPH_SOURCE=postgres.")
+        with tracing.observe("professor.turn", as_type="chain",
+                             input={"conversation_id": req.conversation_id, "message_chars": len(req.message)}) as obs:
+            try:
+                out = chat_turn(store=store, door=door, planner=planner, notes_index=notes_index,
+                                conversation_id=req.conversation_id, message=req.message, model=req.model,
+                                fake=req.fake, use_cache=req.use_cache)
+            except KeyError as e:
+                raise HTTPException(404, e.args[0]) from e
+            last = out["conversation"]["turns"][-1]["meta"]
+            tracing.update(obs, output={"kind": last.get("kind"), "steps": [t["step"] for t in last.get("trace", [])]})
+        return out
+
+    @app.get("/api/lab/chats")
+    def chats() -> dict[str, Any]:
+        return {"conversations": store.conversations()}
+
+    @app.get("/api/lab/chats/{cid}")
+    def chat_get(cid: int) -> dict[str, Any]:
+        conv = store.conversation(cid)
+        if conv is None:
+            raise HTTPException(404, "No conversation with that id.")
+        return {"conversation": conv}
+
+    # -- references: one saved result per test -------------------------------------------------
+    @app.get("/api/lab/references")
+    def references() -> dict[str, Any]:
+        return store.list_references()
+
+    @app.put("/api/lab/references/{test_key}")
+    def set_reference(test_key: str, req: ReferenceRequest) -> dict[str, Any]:
+        if not test_key.strip() or len(test_key) > 120:
+            raise HTTPException(400, "Give the test a short name.")
+        return store.set_reference(test_key, req.kind, req.payload)
+
+    @app.delete("/api/lab/references/{test_key}")
+    def delete_reference(test_key: str) -> dict[str, Any]:
+        if not store.delete_reference(test_key):
+            raise HTTPException(404, "No reference with that name.")
+        return {"deleted": test_key}
+
+    # -- reset ---------------------------------------------------------------------------------
+    @app.post("/api/lab/reset")
+    def reset(req: ResetRequest) -> dict[str, Any]:
+        if not req.confirm:
+            raise HTTPException(400, "Reset needs confirm=true.")
+        with tracing.observe("lab.reset", input={"scope": req.scope, "clear_references": req.clear_references}) as obs:
+            try:
+                result = run_reset(steps, store, req.scope, req.clear_references)
+            except ValueError as e:
+                tracing.update(obs, level="WARNING", status_message=str(e))
+                raise HTTPException(400, str(e)) from e
+            tracing.update(obs, output=result)
+        return result
+
+    return app
