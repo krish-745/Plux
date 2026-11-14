@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 
+from experiments.prototype_1 import settings
 from experiments.prototype_1.graph import Goal, KnowledgeGraph
 from experiments.prototype_1.kt_engine import GATE_N, MISS_RESET_AT
 from experiments.prototype_1.rules import DEFAULT_RULES, T3_UNLOCK_MODES
@@ -318,6 +319,7 @@ def build_week(
     t3_unlock: str = DEFAULT_RULES["t3_unlock"],
     current_courses: list[str] | None = None,
     academic_share: float = ACADEMIC_SHARE,
+    today: float | None = None,
 ) -> dict:
     """The week, computed from the current state alone.
 
@@ -381,6 +383,16 @@ def build_week(
             if used - start + mins > cap or not add(k, b):
                 deferred.append(k)
 
+    # 0. D017 review ladder: a proven topic whose review day has come gets one short check, ahead of everything
+    reviews = []
+    if today is not None and settings.ACTIVE["review_ladder"]:
+        due = sorted(
+            (st.next_review_day, k) for k, st in states.items()
+            if st.proficiency_demonstrated and st.next_review_day is not None and st.next_review_day <= today and k in kg.micro
+        )
+        for _, k in due[: settings.REVIEW_CAP_PER_WEEK]:
+            if add(k, bridge(k, kg, states[k])):
+                reviews.append(k)
     # 1. checks first: nothing may wait on a check that is not in the week. With current courses, each course's
     # checks come inside that course's own share (step 4), ahead of its lessons
     for k in [] if own else goal_needed:
@@ -432,10 +444,10 @@ def build_week(
     deferred = list(dict.fromkeys(k for k in deferred if k not in chosen))
 
     # order shown: paths first as given, then the rest foundations first
-    order = [k for _, path in paths for k in path if k in chosen]
+    order = list(reviews) + [k for _, path in paths for k in path if k in chosen]
     order += [k for k in needed if k in chosen and k not in order]
     order = list(dict.fromkeys(order))
-    return {
+    week = {
         "blocks": prereqs_first([chosen[k] for k in order], kg),
         "minutes": used,
         "budget_minutes": budget,
@@ -449,6 +461,9 @@ def build_week(
             k for k in needed if bridge_due(states[k]) and not any(not r.passive for r in kg.resources_for(k))
         ],
     }
+    if reviews:  # only under the D017 ladder, so baseline plans keep their shape
+        week["reviews_due"] = reviews
+    return week
 
 
 def prereqs_first(blocks: list[dict], kg: KnowledgeGraph) -> list[dict]:

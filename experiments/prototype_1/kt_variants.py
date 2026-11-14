@@ -154,7 +154,7 @@ def update_skill(
     s.assessments_taken += 1
     s.last_y_eff = y_eff
     s.last_timestamp_days = max(s.last_timestamp_days, t_days)
-    return kt._gates(s, calib)
+    return kt.finish(s, state, y_eff, item_id, t_days, calib)
 
 
 def project_state_at(cfg: Config, state: SkillKTState, current_days: float, calib: Calibration) -> SkillKTState:

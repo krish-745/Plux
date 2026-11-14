@@ -171,7 +171,7 @@ def test_full_run_writes_every_version_and_the_reports(tmp_path):
 
     from experiments.prototype_1 import full_run
 
-    full_run.main(["--students", "N01", "--weeks", "2", "--out", str(tmp_path)])
+    full_run.main(["--students", "N01", "--weeks", "2", "--all-branches", "--out", str(tmp_path)])
     for name in ("N01_semester_plan.md", "N01_weekly_plans.md", "N01_versions.md", "N01_plans.sqlite", "summary.md"):
         assert (tmp_path / name).exists(), name
     n = sqlite3.connect(tmp_path / "N01_plans.sqlite").execute("select count(*) from plan_versions").fetchone()[0]

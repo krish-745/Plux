@@ -22,8 +22,9 @@ SYSTEM = (
     "and topics by id exactly as given. Say what changed, why, and any trade-off, in at most 5 sentences. "
     "Never invent a course, topic, number or rule. Do not describe coverage, options or the student's CPI standing: those are added separately."
 )
-CODE = re.compile(r"\b[A-Z]{2}\d{3}\b")
-MICRO = re.compile(r"\bmicro_[a-z_]+\b")
+CODE = re.compile(r"\b[A-Z]{2,3}\d{2,3}\b")  # CSX06, HSX03, IKX01 on real data; the mock seed's CS101
+MICRO = re.compile(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b")  # a topic id with an underscore: a_star_search, micro_x
+NUMBER = re.compile(r"(?<![A-Za-z_\d.])\d+(?:\.\d+)?%?")
 CODE_ONLY = ("options", "coverage", "standing")  # never left to the model
 LEVEL_WORDS = {"unreviewed": "not reviewed"}
 
@@ -185,12 +186,50 @@ def template(delta: PlanDelta) -> str:
     return " ".join(x for x in (core(delta), required(delta)) if x)
 
 
+def _fact_numbers(f: dict) -> set[str]:
+    """Every number in the facts, written the ways an explanation may write it: 0.8123 as 0.81, 0.8 and 81%."""
+    out: set[str] = set()
+
+    def walk(x) -> None:
+        if isinstance(x, bool):
+            return
+        if isinstance(x, (int, float)):
+            out.update({str(x), f"{x:g}", f"{x:.1f}", f"{x:.2f}", f"{x:.0f}"})
+            out.add(f"{x:.3f}")
+            out.add(f"{x:.4f}")
+            if isinstance(x, float) and abs(x) <= 1.0:
+                out.update({f"{x:.0%}", f"{x * 100:.0f}%", f"{x * 100:.1f}%", f"{x * 100:.2f}%", f"{x * 100:.1f}", f"{x * 100:.2f}"})
+        elif isinstance(x, str):
+            out.update(re.findall(r"\d+(?:\.\d+)?", x))  # also inside keys such as ci_90
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                walk(k)
+                walk(v)
+        elif isinstance(x, (list, tuple)):
+            for v in x:
+                walk(v)
+
+    walk(f)
+    return out
+
+
 def check(text: str, f: dict) -> list[str]:
+    """Course codes, topic ids and numbers in the text that the facts do not contain. Whole numbers up to 10 are
+    allowed ("two weeks", "3 checks" in words), because a wording choice is not an invented fact."""
     blob = json.dumps(f)
     known_codes = set(CODE.findall(blob))
+    for c in set(CODE.findall(text)):
+        letters = c.rstrip("0123456789")
+        if re.search(rf"{letters}_?{c[len(letters):]}", blob, re.I):  # lcb_25 written as LCB25
+            known_codes.add(c)
     known_micro = set(MICRO.findall(blob))
     bad = [c for c in CODE.findall(text) if c not in known_codes]
     bad += [m for m in MICRO.findall(text) if m not in known_micro]
+    known_nums = _fact_numbers(f)
+    for n in NUMBER.findall(text):
+        if n in known_nums or n.rstrip("%") in known_nums or (n.isdigit() and int(n) <= 10):
+            continue
+        bad.append(f"number {n}")
     return sorted(set(bad))
 
 
@@ -205,5 +244,5 @@ def narrate(delta: PlanDelta, llm=None) -> dict:
         return {"text": template(delta), "source": "template", "llm_error": type(e).__name__}
     bad = check(text, f)
     if bad or not text.strip():
-        return {"text": template(delta), "source": "template", "rejected": bad}
+        return {"text": template(delta), "source": "template", "rejected": bad, "llm_text": text}
     return {"text": " ".join(x for x in (text.strip(), required(delta)) if x), "source": "llm"}

@@ -47,6 +47,13 @@ class SkillKTState(BaseModel):
     conformal_ci_90: tuple[float, float] = (0.0, 1.0)
     routine_unlocked: bool = False
     proficiency_demonstrated: bool = False
+    # used by the D017 rules (settings.py); the baseline rules ignore them
+    elo_theta: float = 0.0  # online Elo ability on the logit scale
+    passed_items: list[str] = []  # distinct items answered at or above the pass line
+    run: int = 0  # right answers in a row now
+    ever_run: bool = False  # has the student ever had three right in a row on this topic
+    review_k: int = 0  # steps up the review ladder
+    next_review_day: float | None = None  # when a proven topic is next due a check
 
 
 class StudentProfile(BaseModel):

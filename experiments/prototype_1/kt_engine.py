@@ -10,6 +10,7 @@ import math
 from collections import defaultdict
 from collections.abc import Iterable
 
+from experiments.prototype_1 import settings
 from experiments.prototype_1.schemas import Calibration, SkillKTState, StudentProfile
 from experiments.prototype_1.stats import beta_logpdf, beta_ppf, clip, logit, sigmoid
 
@@ -62,7 +63,41 @@ def _gates(s: SkillKTState, calib: Calibration) -> SkillKTState:
     q = calib.conformal_q.get(s.domain, 0.2)
     s.conformal_ci_90 = (max(0.0, s.predicted_mean - q), min(1.0, s.predicted_mean + q))
     s.routine_unlocked = s.p_mastery >= GATE_P and s.assessments_taken >= GATE_N
-    s.proficiency_demonstrated = s.routine_unlocked and s.lcb_25 >= GATE_LCB
+    if settings.ACTIVE["proof_rule"] == "bar_elo":
+        # D017 pick 1: two passes on different items, the latest not a miss, and the Elo estimate high enough
+        s.proficiency_demonstrated = (
+            s.assessments_taken >= GATE_N
+            and len(s.passed_items) >= 2
+            and s.consecutive_misses == 0
+            and sigmoid(s.elo_theta) >= settings.ELO_PROVEN
+        )
+    else:
+        s.proficiency_demonstrated = s.routine_unlocked and s.lcb_25 >= GATE_LCB
+    return s
+
+
+def finish(s: SkillKTState, prev: SkillKTState, y_eff: float, item_id: str | None, t_days: float, calib: Calibration) -> SkillKTState:
+    """The end of every update: the D017 trackers, the gates, then the review ladder. Shared by all belief variants.
+
+    The trackers always run (they cost nothing and the baseline rules ignore them), so a run can switch preset
+    on a stored log. The ladder runs only when the preset has one."""
+    d_i = calib.item_difficulty.get(item_id, 0.0) if item_id else 0.0
+    s.elo_theta = prev.elo_theta + settings.ELO_K * (y_eff - sigmoid(prev.elo_theta + d_i))  # d_i > 0 is an easy item (see update_skill)
+    right = y_eff >= settings.PASS_AT
+    if right and item_id and item_id not in s.passed_items:
+        s.passed_items = [*s.passed_items, item_id]
+    s.run = s.run + 1 if right else 0
+    s.ever_run = s.ever_run or s.run >= settings.WHEEL_SPIN_RUN
+    _gates(s, calib)
+    ladder = settings.ACTIVE["review_ladder"]
+    if ladder:
+        if not s.proficiency_demonstrated:
+            s.review_k, s.next_review_day = 0, None
+        elif not prev.proficiency_demonstrated or s.next_review_day is None:
+            s.review_k, s.next_review_day = 0, t_days + ladder[0]  # first review after one day
+        elif t_days >= s.next_review_day:  # a review was answered
+            s.review_k = s.review_k + 1 if right else 0
+            s.next_review_day = t_days + ladder[min(s.review_k, len(ladder) - 1)]
     return s
 
 
@@ -121,7 +156,7 @@ def update_skill(
     s.assessments_taken += 1
     s.last_y_eff = y_eff
     s.last_timestamp_days = max(s.last_timestamp_days, t_days)
-    return _gates(s, calib)
+    return finish(s, state, y_eff, item_id, t_days, calib)
 
 
 def combine_grades(pairs: list[tuple[float, float]]) -> float:

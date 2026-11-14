@@ -2,7 +2,7 @@
 
 Status on 2026-11-14, branch `wbs/5.1-research`, after commit `70d3b64`. Stream 5 (tech-2).
 
-This is the pipeline that takes one student, builds their semester plan and their weekly plan, and changes both as their results come in. Every number below is read from the code, and each section names the file it lives in. For the wider picture this sits in (the `app/` planner, the `engine/` contracts, the five-layer architecture of D009), see `full_pipeline_detailed.md` in this folder. That file was written before the changes listed in section 13 and is older than this one where the two differ.
+This is the pipeline that takes one student, builds their semester plan and their weekly plan, and changes both as their results come in. Every number below is read from the code, and each section names the file it lives in. For the wider picture this sits in (the `app/` planner, the `engine/` contracts, the five-layer architecture of D009), see `full_pipeline_detailed.md` in this folder.  That file was written before the changes listed in section 13 and is older than this one where the two differ.
 
 It is an **experiment**, not the product engine. T020 decides which parts of it move into `engine/`.
 
@@ -72,7 +72,7 @@ The same `compose` step builds every plan, whatever caused it, so a live answer,
 
 ### 2.1 The knowledge graph (stream 4)
 
-Pulled with `experiments/kg/pull.sh` into `experiments/kg/base/` (git-ignored). The run today uses commit `1d32a5d` of `origin/wbs/4.1-knowledge-graphs`, recorded in `experiments/kg/base/SOURCE.json`. `kglib.GRAPHS` points at `base/cs/`.
+Pulled with `experiments/kg/pull.sh` into `experiments/kg/base/` (git-ignored). The graph on disk when this was last checked is `4de3343` of `origin/wbs/4.1-knowledge-graphs` (the figures in this file were measured on `1d32a5d`), recorded in `experiments/kg/base/SOURCE.json`. The branch head is `4e1b405`, not tested here. `kglib.GRAPHS` points at `base/cs/`.
 
 The CSE graph (`base/cs/cse/out/graph.json`) holds:
 
@@ -547,7 +547,7 @@ Earlier comparison of the belief variants (12 students, 8 weeks, forgetting and 
 - Only 2 of 7 goals have topic maps. Students with the other five still get a week from their current courses, but no goal topics.
 - The rules apply to CSE only. Students of other branches are planned against the CSE catalogue.
 - S043 completed two DE-II courses in the student data (task T021, tech-pm).
-- `pull.sh` still defaults to `origin/wbs/4.2-me-graph`, while the tests need `1d32a5d`. Which graph is the reference is not yet settled.
+- `pull.sh` defaults to `origin/wbs/4.1-knowledge-graphs` (now `4e1b405`). The tested graph is `4de3343`: `experiments/kg/pull.sh 4de3343`.
 - Some proven topics are false (2 of 5 proven in the last run were truly under 0.8).
 - The closed loop re-plans after every answer, so an 8-week run of 5 students takes over 10 minutes.
 - None of this is in `app/` or `engine/` yet; T020 decides what moves.

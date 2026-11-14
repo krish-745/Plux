@@ -24,6 +24,7 @@ from pathlib import Path
 from experiments.kg import kglib
 from experiments.prototype_1 import realdata as R
 from experiments.prototype_1 import kt_variants as V
+from experiments.prototype_1 import settings
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.orchestrator import Buddy
 from experiments.prototype_1.real_run import DAYS_PER_WEEK, make_world, run_student, score
@@ -192,26 +193,50 @@ def main(argv=None) -> None:
     ap.add_argument("--forget-h", type=float, default=60.0)
     ap.add_argument("--engine", default="V7_floor_decay", help="a belief-update variant from kt_variants.VARIANTS")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--preset", default="baseline", help="settings.PRESETS: baseline (as before) or d017 (the D017 picks)")
+    ap.add_argument("--all-branches", action="store_true",
+                    help="also run students outside the catalogue's programme; their plans use CSE rules (wrong, a demo only)")
+    ap.add_argument("--llm", action="store_true", help="explain plan changes with OpenRouter (key in experiments/prototype_1/.env)")
+    ap.add_argument("--llm-max-calls", type=int, default=settings.LLM_MAX_CALLS)
+    ap.add_argument("--max-minutes", type=float, default=None, help="stop starting new weeks after this many minutes")
     a = ap.parse_args(argv)
+    settings.use(a.preset)
+    deadline = time.time() + a.max_minutes * 60 if a.max_minutes else None
+    llm = None
+    if a.llm:
+        from experiments.prototype_1.llm_openrouter import OpenRouterClient
+
+        llm = OpenRouterClient(max_calls=a.llm_max_calls)
+        status = llm.preflight()
+        print("LLM preflight:", status)
+        if status != "ok":
+            raise SystemExit("the LLM is not reachable; fix the key or OPENROUTER_MODEL in experiments/prototype_1/.env, or drop --llm")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     kg, c2l = make_world()
     leaves = sorted(kg.micro)
-    rows, summary = [], []
+    rows, summary, narration = [], [], Counter()
     t0 = time.time()
     with V.installed(V.VARIANTS[a.engine]):
         for sid in a.students.split(","):
             p, h = R.read_student(sid)
             prof = R.profile_dict(p, kg, c2l)
+            if not a.all_branches and not kg.follows_programme(prof["programme"]):
+                print(f"skip {sid}: programme {prof['programme']!r} is not the catalogue's ({kg.programme!r})")
+                continue
             truth = R.leaf_truth(h, c2l, leaves, a.seed)
             db = out / f"{sid}_plans.sqlite"
             db.unlink(missing_ok=True)
             st = Store(kg, Calibration(), path=db)
-            buddy = Buddy(st, rules=dict(REAL_RULES))
+            buddy = Buddy(st, rules=dict(REAL_RULES), llm=llm)
             st.reset_all([prof])
-            log = run_student(buddy, sid, truth, a.weeks, a.seed, a.skip_p, a.forget_h)
+            log = run_student(buddy, sid, truth, a.weeks, a.seed, a.skip_p, a.forget_h, deadline=deadline)
+            narration.update(buddy.narration)
+            (out / f"{sid}_explanations.jsonl").write_text("\n".join(json.dumps(e) for e in buddy.explanations) + "\n")
             row = score(log)
             row["id"] = sid
+            if "stopped_at_week" in log:
+                row["stopped_at_week"] = log["stopped_at_week"]
             # commands: they are the only things that re-solve the semester plan
             notes = []
             plan = st.latest_plan(sid)[1]
@@ -229,8 +254,8 @@ def main(argv=None) -> None:
             summary.append((sid, row, info))
             print(sid, json.dumps(row), "versions", info["versions"])
     S = [f"# Full run summary", "", f"{len(summary)} students, {a.weeks} weeks, belief engine {a.engine}, seed {a.seed}, skip {a.skip_p}, forgetting half-life {a.forget_h} days, "
-         f"graph `{kglib.base_source()['commit']}`, "
-         f"{time.time() - t0:.0f}s.", "",
+         f"preset {a.preset}, re-plan {settings.ACTIVE['replan']}, LLM {('on, ' + str(llm.calls) + ' calls, ' + str(llm.errors) + ' errors; explanations ' + str(dict(narration))) if llm else 'off'}, graph `{kglib.base_source()['commit']}`, "
+         f"{time.time() - t0:.0f}s." + "".join(f" {sid} stopped at week {r['stopped_at_week']} of {a.weeks} (--max-minutes)." for sid, r, _ in summary if "stopped_at_week" in r), "",
          "| Student | Versions | Semester-plan changes | Triggers | Courses (final) | MAE after | MAE prior | Proven | False proven <0.8 | Final-plan verifier flags | DE-slot violations | DEs not in their programme semester |",
          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for sid, r, i in summary:

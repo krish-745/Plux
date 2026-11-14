@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from experiments.prototype_1 import kt_engine as kt
+from experiments.prototype_1 import settings
 from experiments.prototype_1.graph import Goal
 from experiments.prototype_1.schemas import EvidenceEvent, SkillKTState
 
@@ -38,6 +39,8 @@ def struggling(state: SkillKTState, y_eff: float | None) -> bool:
     """The T2 predicate, shared by live events and admin replays."""
     if y_eff is None:
         return False
+    if settings.ACTIVE["struggle_rule"] == "wheel_spin":  # D017 pick 2
+        return state.assessments_taken >= settings.WHEEL_SPIN_TRIES and not state.ever_run
     return state.consecutive_misses >= STRUGGLE_STREAK or (y_eff < STRUGGLE_Y and state.p_mastery < STRUGGLE_P)
 
 
@@ -65,7 +68,11 @@ def detect_triggers(
             Trigger(
                 T2,
                 k,
-                "repeated miss" if new.consecutive_misses >= STRUGGLE_STREAK else "weak result",
+                "wheel-spin"
+                if settings.ACTIVE["struggle_rule"] == "wheel_spin"
+                else "repeated miss"
+                if new.consecutive_misses >= STRUGGLE_STREAK
+                else "weak result",
                 {"y_eff": y_eff, "p_mastery": new.p_mastery, "consecutive_misses": new.consecutive_misses},
             )
         )

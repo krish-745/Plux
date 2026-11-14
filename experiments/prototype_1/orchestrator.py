@@ -11,6 +11,8 @@ micro trigger leaves it alone), T2's remediation paths, and the student's decisi
 
 from __future__ import annotations
 
+from collections import Counter
+
 import copy
 
 from experiments.prototype_1 import coverage, divergence, macro, micro, ordinance, triggers
@@ -33,6 +35,8 @@ class Buddy:
         self.kg = store.kg
         self.method = method  # "ra4kt" or "baseline": the T010 comparison
         self.llm = llm
+        self.explanations: list[dict] = []  # one row per saved version, for the run's report
+        self.narration: Counter = Counter()  # explanations by source: template, llm, rejected, llm_error
         self.rules = {**DEFAULT_RULES, **(rules or {})}
         _check_rule("t3_unlock", self.rules["t3_unlock"])
         self._seed = copy.deepcopy(store.kg.seed)  # what reset restores, whatever admins add later
@@ -94,6 +98,7 @@ class Buddy:
                 self.rules["t3_unlock"],
                 current_courses=mres.semesters.get(p.current_semester, []),
                 academic_share=self.rules.get("academic_share", micro.ACADEMIC_SHARE),
+                today=self.store.now_days,
             ),
             "options": divergence.offers(goal, self.kg, states, decisions),
             "decisions": decisions,
@@ -138,12 +143,18 @@ class Buddy:
         delta = diff(old, plan, v_from, v_from + 1, trig, reason, kt_changes, mus, details)
         v = self.store.save_plan(student_id, plan, trig, event_id, delta.model_dump())
         assert v == v_from + 1
+        explanation = narrate(delta, self.llm)
+        self.explanations.append({"version": v, "trigger": trig, **explanation})
+        if self.llm is not None:
+            self.narration["llm" if explanation["source"] == "llm" else "template"] += 1
+            self.narration["rejected"] += bool(explanation.get("rejected"))
+            self.narration["llm_error"] += "llm_error" in explanation
         return {
             "version": v,
             "changed": True,
             "triggers": [trig],
             "delta": delta,
-            "explanation": narrate(delta, self.llm),
+            "explanation": explanation,
         }
 
     def initial_plan(self, student_id: str) -> dict:
@@ -184,6 +195,42 @@ class Buddy:
             [],
         )
         out["triggers"] = [t.code for t in found] or ["NO_TRIGGER"]
+        return out
+
+    def process_events(self, events: list[EvidenceEvent]) -> dict:
+        """Several answers from one sitting, one re-plan. Every answer is logged and updates its belief and fires
+        its triggers as in process_event; the week, the verifier and the saved version come once at the end."""
+        sid = events[0].student_id
+        old = self._current(sid)
+        goal = self.kg.goals[self.store.profile(sid).goal_id]
+        first_prev: dict[str, SkillKTState] = {}
+        last: dict[str, SkillKTState] = {}
+        found_all, last_id = [], None
+        for ev in events:
+            ev, prev, new = self.store.append_event(ev)
+            y_eff, _, _ = normalize_signal(ev)
+            first_prev.setdefault(ev.node_id, prev)
+            last[ev.node_id] = new
+            found_all += triggers.detect_triggers(prev, new, ev, y_eff, goal)
+            last_id = ev.event_id
+        states = self.store.planning_states(sid)
+        remediation = _prune_remediation(old.get("remediation", {}), states)
+        for t in found_all:
+            if t.code == triggers.T2 and not states[t.node].proficiency_demonstrated:
+                remediation[t.node] = micro.remediation_path(t.node, self.kg, states, self.method)["path"]
+        plan = self._compose(sid, self._kept_macro(old), remediation, old.get("decisions", {}))
+        codes = sorted({t.code for t in found_all}, key=triggers.PRIORITY.index)
+        top = next((t for c in codes for t in found_all if t.code == c), None)
+        out = self._finish(
+            sid,
+            plan,
+            top.code if top else "NO_TRIGGER",
+            top.reason if top else f"{len(events)} new results",
+            last_id,
+            {k: _kt_change(first_prev[k], last[k]) for k in first_prev},
+            [],
+        )
+        out["triggers"] = codes or ["NO_TRIGGER"]
         return out
 
     # ---- T4: the student picks an option ----

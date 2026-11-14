@@ -27,6 +27,7 @@ from collections import Counter
 
 from experiments.kg import kglib
 from experiments.prototype_1 import realdata as R
+from experiments.prototype_1 import settings
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.graph import KnowledgeGraph
 from experiments.prototype_1.rules import REAL_RULES
@@ -83,7 +84,10 @@ def run_student(
     seed: int,
     skip_p: float = 0.0,
     forget_h: float | None = None,
+    replan: str | None = None,
+    deadline: float | None = None,
 ) -> dict:
+    replan = replan or settings.ACTIVE["replan"]
     rng = random.Random(f"{sid}-{seed}-answers")
     skip_rng = random.Random(f"{sid}-{seed}-skips")
     truth = dict(truth)  # learning changes it
@@ -102,6 +106,23 @@ def run_student(
         if skip_rng.random() < skip_p or not items:
             log["weeks"].append(0)
             continue
+        if deadline is not None and time.time() > deadline:  # the wall-clock budget is spent: stop cleanly
+            log["stopped_at_week"] = w
+            break
+        pending: list[EvidenceEvent] = []
+
+        def submit(batch: list[EvidenceEvent]) -> None:
+            if not batch:
+                return
+            try:
+                out = buddy.process_events(batch) if replan == "block" else buddy.process_event(batch[0])
+            except PlanInvalid:
+                log["invalid"] += 1
+                return
+            log["events"] += len(batch)
+            log["versions_changed"] += bool(out["changed"])
+            log["triggers"].update(t for t in out["triggers"] if t != "NO_TRIGGER")
+
         for k, (micro, it) in enumerate(items):
             right = rng.random() < p_correct(truth[micro], difficulty_of(it["id"]))
             score = 100.0 if right else 0.0
@@ -117,14 +138,14 @@ def run_student(
                 expected_time_mins=float(it["minutes"]),
                 timestamp_days=w * DAYS_PER_WEEK + k * 0.01,
             )
-            try:
-                out = buddy.process_event(ev)
-            except PlanInvalid:
-                log["invalid"] += 1
-                continue
-            log["events"] += 1
-            log["versions_changed"] += bool(out["changed"])
-            log["triggers"].update(t for t in out["triggers"] if t != "NO_TRIGGER")
+            if replan == "block":  # one re-plan per run of answers on the same topic
+                if pending and pending[-1].node_id != micro:
+                    submit(pending)
+                    pending = []
+                pending.append(ev)
+            else:
+                submit([ev])
+        submit(pending)
         log["weeks"].append(len(items))
     st.now_days = weeks * DAYS_PER_WEEK
     if forget_h:
@@ -185,7 +206,9 @@ def main() -> None:
     ap.add_argument("--engine", default="V0_baseline", help="a variant from kt_variants.VARIANTS")
     ap.add_argument("--skip-p", type=float, default=0.0, help="chance a student skips a week")
     ap.add_argument("--forget-h", type=float, default=None, help="half-life in days of the hidden truth's forgetting")
+    ap.add_argument("--preset", default="baseline", help="rule preset from settings.PRESETS (d017 = the D017 picks)")
     a = ap.parse_args()
+    settings.use(a.preset)
     kg, c2l = make_world(goals_from=a.goals)
     ids = a.students.split(",") if a.students else R.student_ids()[: a.n]
     leaves = sorted(kg.micro)
