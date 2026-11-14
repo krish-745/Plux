@@ -23,3 +23,10 @@ docs/SETUP-windows.md
 pipeline/course_aliases.json
 # reading material: other people's papers, not ours to ship
 kg/*.pdf
+
+# prototype 1 (T022): local envs, builds and pulled data
+.venv/
+node_modules/
+.next/
+prototype/data/
+prototype/*.log
