@@ -5,6 +5,8 @@
 import { NAMES, PROOF_WORD, journey, type PersonaId, type Proof } from '@/base/journey'
 import ChalkArt from './ChalkArt'
 import CardFront from './CardFront'
+import CardBack from './CardBack'
+import ProvenReveal from './ProvenReveal'
 
 const STATES: Proof[] = ['new', 'claimed', 'practising', 'proven', 'fading']
 
@@ -46,6 +48,29 @@ export default function CardsReview() {
         </figure>
       </div>
 
+      <h2>Opened: the card's back, at the open card's size</h2>
+      <div className="mv-rv-row">
+        {[
+          { s: skills('sde').find((x) => x.id === 'recursion')!, p: 'fading' as Proof },
+          { s: tree, p: 'practising' as Proof },
+          { s: skills('sde').find((x) => x.id === 'arrays')!, p: 'proven' as Proof },
+          { s: skills('sde').find((x) => x.id === 'graphs')!, p: 'new' as Proof },
+          { s: locked, p: 'new' as Proof }
+        ].map(({ s, p }) => (
+          <figure key={s.id}>
+            <div className="mv-rv-open">
+              <CardBack skill={s} proof={p} />
+            </div>
+            <figcaption>{s.price ? 'Locked' : PROOF_WORD[p]}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <h2>The Proven reveal on the Board's end card</h2>
+      <div className="mv-rv-end endcard">
+        <ProvenReveal card="bst" title="Inserting into a search tree" line="Right on the first try, with no hints." />
+      </div>
+
       {(['sde', 'pm'] as PersonaId[]).map((id) => (
         <section key={id}>
           <h2>Every card: {NAMES[id]}</h2>
@@ -56,6 +81,7 @@ export default function CardsReview() {
                 {STATES.map((p) => (
                   <th key={p} scope="col">{PROOF_WORD[p]}</th>
                 ))}
+                <th scope="col">Locked</th>
               </tr>
             </thead>
             <tbody>
@@ -69,6 +95,11 @@ export default function CardsReview() {
                       </span>
                     </td>
                   ))}
+                  <td>
+                    <span className="mv-rv-sw new">
+                      <ChalkArt id={s.id} art={s.art} proof="new" locked size={48} />
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>

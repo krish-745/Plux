@@ -3,10 +3,10 @@
  * one item that matters, not a count: the change waiting on you (decided in place), the next dated thing, and your
  * cards with the journey ring. The rest of each is one tap away on its subpage.
  */
-import Dim from '@/base/Dim'
 import Icon from '@/base/Icon'
 import { PROOF_WORD, activeSkills, journey, persona, type Skill } from '@/base/journey'
 import { useTrack } from '@/base/store'
+import ChalkArt from './ChalkArt'
 import { ChangeCard } from './ChangeCards'
 import { STEPS } from './OutsideStep'
 import { dayLabel, log, openChanges } from './log'
@@ -81,7 +81,7 @@ export default function PeekTiles({ coming, next }: { coming: number; next?: { t
           <span className="mv-pile" aria-hidden="true">
             {deck.slice(0, 3).reverse().map((s, i, a) => (
               <i key={s.id} className={TONE[s.proof]} style={{ rotate: `${(a.length - 1 - i) * -7}deg`, translate: `${(a.length - 1 - i) * -3}px 0` }}>
-                {i === a.length - 1 && <Dim name={s.art} size={38} />}
+                {i === a.length - 1 && <ChalkArt id={s.id} art={s.art} proof={s.proof} locked={!!s.price && s.proof === 'new'} size={42} />}
               </i>
             ))}
           </span>
