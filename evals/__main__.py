@@ -16,7 +16,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import yaml  # noqa: E402
 
-from evals import measures, tracing  # noqa: E402
+from evals import kb_gold, measures, tracing  # noqa: E402
 from evals.sim import model  # noqa: E402
 from evals.sim.validity import load_hidden, run_all  # noqa: E402
 
@@ -123,6 +123,22 @@ def _sections(out):
         ok &= not fails
         tracing.score(obs, "pass", not fails)
         tracing.end(obs, output=out["events"], level="ERROR" if fails else None)
+
+    print("\n== 3b. KB retrieval gold set (evals/kb/gold, T012)")
+    with tracing.step("kb_gold", as_type="evaluator") as obs:
+        fails, summary = kb_gold.check()
+        if fails is None:
+            print(f"  SKIP  {summary}")
+            out["kb_gold"] = "SKIP"
+        else:
+            print(f"  {'PASS' if not fails else 'FAIL'}  {summary['rows']} rows, {summary['scored_by_retrieval_eval']}"
+                  f" scored by kb.eval.retrieval_eval, {summary['need_scorer']} need stream 4's scorer")
+            for f in fails:
+                print(f"  FAIL  {f}")
+            out["kb_gold"] = {"pass": not fails, "fails": fails, **summary}
+            ok &= not fails
+            tracing.score(obs, "pass", not fails)
+        tracing.end(obs, output=out["kb_gold"], level="ERROR" if fails else None)
 
     print("\n== 4. measures (docs/product/measures-risks-decisions.md 13)")
     with tracing.step("measures", as_type="evaluator") as parent:
