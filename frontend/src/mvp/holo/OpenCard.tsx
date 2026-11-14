@@ -204,6 +204,18 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
     if (landed && card.back && !reduce) setFlipped(true)
   }, [landed, card.back, reduce])
 
+  /* turned to its back, focus goes to the back's heading, so a screen reader starts at the card's name */
+  useEffect(() => {
+    if (!flipped || !landed) return
+    const f = requestAnimationFrame(() => {
+      const head = fly.current?.querySelector<HTMLElement>('.hc-back :is(h1, h2, h3, header)')
+      if (!head) return
+      if (!head.hasAttribute('tabindex')) head.tabIndex = -1
+      head.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(f)
+  }, [flipped, landed])
+
   /* Escape puts it back; Tab stays inside; a new screen takes it away at once */
   useEffect(() => {
     const key = (e: KeyboardEvent) => {

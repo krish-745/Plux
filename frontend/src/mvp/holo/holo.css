@@ -31,6 +31,13 @@
 .hc-face { --lx: var(--px); position: absolute; inset: 0; overflow: hidden; isolation: isolate; border-radius: inherit; container-type: inline-size; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(0); }
 /* the back is turned round and sits behind the slabs; its light runs the other way across it */
 .hc-back { --lx: calc(100 - var(--px)); transform: translateZ(-6px) rotateY(180deg); }
+/* the foil is the front's: the back is the card's reading side, plain under its clear coat */
+.hc-back :is(.hc-holo, .hc-glit) { display: none; }
+/* reduced motion: the card never turns; its sides cross-fade in 150ms, the back facing out like the front */
+.hc[data-still] .hc-back { transform: translateZ(1px); }
+.hc[data-still] .hc-face { transition: opacity 150ms ease; }
+.hc[data-still] .hc-back, .hc[data-still][data-flipped] .hc-front { opacity: 0; }
+.hc[data-still][data-flipped] .hc-back { opacity: 1; }
 .hc-fill { position: absolute; inset: 0; z-index: 0; border-radius: inherit; background-color: var(--hc-fill-c, transparent); background-image: var(--hc-fill-i, none); }
 .hc-body { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .hc-face[data-lifted] > .hc-body > :first-child { background: transparent !important; }
@@ -164,3 +171,4 @@ body:has(:is(.hc-layer, .pk-layer)) .hc-dev-free { visibility: hidden; }
   .hd-glow { display: block; grid-area: 1 / 1; background: radial-gradient(closest-side, rgb(255 255 255 / 0.22), transparent); opacity: 0; transition: opacity 150ms ease; }
   .hd .hd-glow { opacity: min(var(--l), 1); }
 }
+.hc-back :is(h1, h2, h3, header)[tabindex='-1']:focus { outline: none; }

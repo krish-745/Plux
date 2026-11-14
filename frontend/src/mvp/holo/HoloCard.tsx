@@ -72,9 +72,10 @@ export default function HoloCard({
     const tn = turn.current
     if (!el || !tl || !tn) return
     const reduce = still()
-    const p = pose({ rx: 0, ry: 0, y: 0, z: 0, turn: live.current.flipped ? 180 : 0 }, 0.5, 0.22)
-    /* the turn is the open card's own spring (the demo's 0.55, 0.22) */
-    p.turn.set(0.55, 0.22)
+    const p = pose({ rx: 0, ry: 0, y: 0, z: 0 }, 0.5, 0.22)
+    /* the turn is timed, not sprung: over in 400ms, back in 250ms, on one ease-out curve. Reduced motion never turns
+       (the sides cross-fade in CSS instead). */
+    const tw = { from: 0, to: live.current.flipped && !reduce ? 180 : 0, x: live.current.flipped && !reduce ? 180 : 0, t: 1, dur: 0.4 }
     /* where the pointer is, 0..1 each way, and whether it is lifting the card */
     const at = { hx: 0.5, hy: 0.5, on: false, until: 0 }
     let t = 0
@@ -150,14 +151,18 @@ export default function HoloCard({
         p.y.to = d.y
         p.z.to = 0
       }
-      p.turn.to = over ? 180 : 0
-      if (reduce) p.turn.snap(p.turn.to)
+      const goal = over && !reduce ? 180 : 0
+      if (goal !== tw.to) Object.assign(tw, { from: tw.x, to: goal, t: 0, dur: goal ? TURN_OVER : TURN_BACK })
+      if (tw.t < 1) {
+        tw.t = Math.min(1, tw.t + dt / tw.dur)
+        tw.x = tw.from + (tw.to - tw.from) * TURN_EASE(tw.t)
+      }
       stepAll(Object.values(p), dt)
       const lean = handle.current.lean
       const rx = p.rx.x + lean.rx
       const ry = p.ry.x + lean.ry
       tl.style.transform = `translate3d(0, ${p.y.x.toFixed(2)}px, ${p.z.x.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
-      const tk = p.turn.x.toFixed(2)
+      const tk = tw.x.toFixed(2)
       if (tk !== turned) {
         turned = tk
         /* turn about the middle of the card's thickness, so it spins in place */
@@ -187,7 +192,7 @@ export default function HoloCard({
   }, [])
 
   return (
-    <div ref={root} className={cx('hc', className)} data-foil={foil} data-flipped={flipped ? '' : undefined} style={{ ...style, ...(edge ? { '--hc-edge': edge } : null) } as CSSProperties}>
+    <div ref={root} className={cx('hc', className)} data-foil={foil} data-still={still() ? '' : undefined} data-flipped={flipped ? '' : undefined} style={{ ...style, ...(edge ? { '--hc-edge': edge } : null) } as CSSProperties}>
       <div ref={tilt} className="hc-tilt">
         <div ref={turn} className="hc-turn">
           <i className="hc-slab" aria-hidden="true" />
@@ -241,4 +246,29 @@ function lift(side: HTMLElement) {
   side.style.setProperty('--hc-fill-c', cs.backgroundColor)
   side.style.setProperty('--hc-fill-i', cs.backgroundImage)
   side.dataset.lifted = ''
+}
+
+/* ── the turn's timing ── */
+const TURN_OVER = 0.4
+const TURN_BACK = 0.25
+const TURN_EASE = bezier(0.22, 1, 0.36, 1)
+
+/** CSS's cubic-bezier(x1, y1, x2, y2) as a function of progress, solved for x by Newton's method then bisection */
+function bezier(x1: number, y1: number, x2: number, y2: number) {
+  const at = (a: number, b: number, s: number) => 3 * a * (1 - s) ** 2 * s + 3 * b * (1 - s) * s * s + s * s * s
+  const slope = (a: number, b: number, s: number) => 3 * a * (1 - s) ** 2 + 6 * (b - a) * (1 - s) * s + 3 * (1 - b) * s * s
+  return (x: number) => {
+    if (x <= 0 || x >= 1) return x <= 0 ? 0 : 1
+    let s = x
+    for (let i = 0; i < 6; i++) {
+      const d = slope(x1, x2, s)
+      if (Math.abs(d) < 1e-6) break
+      s -= (at(x1, x2, s) - x) / d
+    }
+    if (s < 0 || s > 1 || Math.abs(at(x1, x2, s) - x) > 1e-4) {
+      let [lo, hi] = [0, 1]
+      for (let i = 0; i < 30; i++) (at(x1, x2, (s = (lo + hi) / 2)) < x ? (lo = s) : (hi = s))
+    }
+    return at(y1, y2, s)
+  }
 }
