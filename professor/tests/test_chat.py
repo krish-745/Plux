@@ -1,7 +1,7 @@
-"""The Professor's chat: it asks back for what a plan needs, then plans; every turn is saved with its trace.
+"""The Professor's chat on a real student record: ask back, placement check, plan from saved evidence, prove-it.
 
-The keyword rules run anywhere. The conversation tests need the seed (PROFESSOR_TEST_DATABASE_URL) and the engine
-(PROFESSOR_ENGINE_DIR or a tree with engine/), and skip otherwise.
+The keyword rules run anywhere. The rest needs a database with the seed (PROFESSOR_TEST_DATABASE_URL; it WIPES the
+student_* tables there, so point it at a test database, not the lab's) and the engine (PROFESSOR_ENGINE_DIR).
 """
 import json
 import os
@@ -12,10 +12,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from professor.chat import rules
+from professor.checker import key_letter, key_letters
 from professor.llm import ModelDoor
 from professor.pg_graph import PgGraph
 from professor.plan import import_engine
 from professor.server import create_app
+from professor.students import Students
 
 from .conftest import Recorder, fake_response
 
@@ -24,8 +26,8 @@ ENGINE_DIR = Path(os.environ['PROFESSOR_ENGINE_DIR']) if os.environ.get('PROFESS
 
 
 def live(fn):
-    fn = pytest.mark.skipif(not URL, reason='set PROFESSOR_TEST_DATABASE_URL to a database with the seed loaded')(fn)
-    return pytest.mark.skipif(import_engine(ENGINE_DIR)[1] is not None, reason='engine/ (wbs/5.1) is not importable')(fn)
+    fn = pytest.mark.skipif(not URL, reason='set PROFESSOR_TEST_DATABASE_URL to a test database with the seed')(fn)
+    return pytest.mark.skipif(import_engine(ENGINE_DIR)[1] is not None, reason='engine/ is not importable')(fn)
 
 
 def test_rules_read_the_example_message():
@@ -46,68 +48,150 @@ def test_rules_read_short_answers(msg, asked, key, value):
     assert r[key] == value and r['intent'] == 'plan'
 
 
-def _app(settings, store, rec=None):
+@pytest.mark.parametrize('msg', ['test me', "I'm ready", 'start'])
+def test_rules_read_a_request_to_be_checked(msg):
+    assert rules(msg, None)['intent'] == 'check'
+
+
+@pytest.fixture
+def lab(settings, store):
+    st = Students(URL)
+    st.migrate()
+    st.wipe()
     g = PgGraph(URL)
     assert g.load()['loaded']
-    door = ModelDoor(replace(settings, llm_daily_cap=50), store, completion_fn=rec or Recorder(),
-                     sleep_fn=lambda s: None)
-    return TestClient(create_app(settings=replace(settings, engine_dir=ENGINE_DIR), store=store, door=door, graph=g))
+
+    def make(rec=None):
+        door = ModelDoor(replace(settings, llm_daily_cap=100), store, completion_fn=rec or Recorder(),
+                         sleep_fn=lambda s: None)
+        app = create_app(settings=replace(settings, engine_dir=ENGINE_DIR), store=store, door=door, graph=g, students=st)
+        return TestClient(app)
+    return make, st
+
+
+def say(client, cid, message, fake=True):
+    r = client.post('/api/lab/chat', json={'conversation_id': cid, 'message': message, 'fake': fake})
+    assert r.status_code == 200, r.text
+    conv = r.json()['conversation']
+    return conv, conv['turns'][-1]
+
+
+def right_answer(st: Students, attempt_id: int) -> str:
+    qid = st._one('SELECT question_id FROM student_attempts WHERE id = %s', (attempt_id,))['question_id']
+    row = st._one('SELECT q.format, a.answer FROM kg_questions q JOIN kg_answers a ON a.question_id = q.id '
+                  'WHERE q.id = %s', (qid,))
+    if row['format'] == 'mcq':
+        return key_letter(row['answer'])
+    if row['format'] == 'msq':
+        return ', '.join(sorted(key_letters(row['answer'])))
+    return row['answer'].strip()
+
+
+def wrong_answer(st: Students, attempt_id: int) -> str:
+    qid = st._one('SELECT question_id FROM student_attempts WHERE id = %s', (attempt_id,))['question_id']
+    row = st._one('SELECT q.format, a.answer FROM kg_questions q JOIN kg_answers a ON a.question_id = q.id '
+                  'WHERE q.id = %s', (qid,))
+    if row['format'] in ('mcq', 'msq'):
+        return 'H'
+    return '987654321'
 
 
 @live
-def test_missing_programme_is_asked_then_the_plan_is_made(settings, store):
-    client = _app(settings, store)
-    one = client.post('/api/lab/chat', json={
-        'message': 'I need a plan to prepare for software roles and I have already cleared 5 semesters',
-        'fake': True}).json()['conversation']
-    prof = one['turns'][-1]
-    assert prof['role'] == 'professor' and prof['meta']['kind'] == 'ask_back'
-    assert prof['meta']['asking_for'] == 'programme' and 'CSE or AI and data science' in prof['text']
-    assert one['state'] == {'slots': {'goal': 'software_engineer', 'semesters_done': 5}, 'pending': 'plan',
-                            'asked': 'programme'}
+def test_ask_back_then_placement_then_plan_from_evidence(lab):
+    make, st = lab
+    c = make()
+    conv, prof = say(c, None, 'I need a plan to prepare for software roles and I have already cleared 5 semesters')
+    assert prof['meta']['kind'] == 'ask_back' and prof['meta']['asking_for'] == 'programme'
+    sid = prof['meta']['student_id']
+    p = st.profile(sid)
+    assert p['goal_id'] == 'goal_software_engineer' and p['semesters_done'] == 5 and p['programme'] is None
 
-    two = client.post('/api/lab/chat', json={'conversation_id': one['id'], 'message': 'CSE', 'fake': True}).json()
-    conv = two['conversation']
-    assert [t['role'] for t in conv['turns']] == ['student', 'professor', 'student', 'professor']
-    last = conv['turns'][-1]['meta']
-    assert last['kind'] == 'plan'
-    assert [t['step'] for t in last['trace']] == ['understand', 'mark_done', 'engine', 'explain']
-    assert last['trace'][0]['detail']['changed'] == {'programme': 'cse'}
-    done = last['trace'][1]['detail']
-    assert done['semesters_done'] == 5 and done['courses'] > 20
-    assert all(int(n.split()[0][1:]) <= 5 for n in done['course_names'])
-    plan = last['plan']
-    assert plan['programme'] == 'cse' and plan['goal']['id'] == 'goal_software_engineer'
-    assert plan['steps'][0]['kind'] == 'test_out' and plan['claimed_topics'] > 0
+    conv, prof = say(c, conv['id'], 'CSE')
+    assert prof['meta']['kind'] == 'question' and prof['meta']['session']['kind'] == 'placement'
+    assert 'Question 1 of' in prof['text'] and 'skip' in prof['text']
+    assert len(st.courses_done(sid)) > 20
+    placement = st.sessions(sid)[0]
+    assert placement['kind'] == 'placement' and 1 <= len(placement['topic_ids']) <= 10
 
-    listed = client.get('/api/lab/chats').json()['conversations']
-    assert listed[0]['id'] == conv['id'] and listed[0]['turns'] == 4
-    assert client.get(f"/api/lab/chats/{conv['id']}").json()['conversation']['turns'][2]['text'] == 'CSE'
+    # Right on the first question, wrong on the second, then skip.
+    conv, prof = say(c, conv['id'], right_answer(st, conv['state']['attempt_id']))
+    assert prof['text'].startswith('Right.') and prof['meta']['verdict']['checked_by'] == 'code'
+    conv, prof = say(c, conv['id'], wrong_answer(st, conv['state']['attempt_id']))
+    assert prof['text'].startswith('Not quite')
+    conv, prof = say(c, conv['id'], 'skip')
+    assert prof['meta']['kind'] == 'plan' and 'Stopped the check after 2 answers' in prof['text']
+    assert [t['step'] for t in prof['meta']['trace']] == ['stop_check', 'engine', 'explain']
+    assert st.session(placement['id'])['status'] == 'stopped'
+
+    ev = st.evidence(sid)
+    assert {e['source'] for e in ev} == {'placement'} and {e['passed'] for e in ev} == {True, False}
+    plan = prof['meta']['plan']
+    assert plan['evidence_used'] == len(ev) and plan['steps'][1]['preview'] and not plan['steps'][0]['preview']
+    assert len(st.plans(sid)) == 1
+
+    detail = c.get(f'/api/lab/students/{sid}').json()
+    states = {t['id']: t['proof'] for t in detail['topics']}
+    first, second = st.attempts(sid=sid)[:2]
+    assert states[first['topic_id']] == 'proven'
+    assert states[second['topic_id']] == 'practising'
+    assert detail['sessions'][0]['attempts'][0]['correct'] is True and detail['plans']
 
 
 @live
-def test_model_fills_the_form_and_tells_the_plan(settings, store):
-    form1 = {'intent': 'plan', 'goal': 'ai_engineer', 'programme': None, 'semesters_done': 2}
+def test_all_right_in_a_course_proves_its_other_topics(lab):
+    make, st = lab
+    c = make()
+    conv, prof = say(c, None, 'plan for software roles, CSE, finished 2 semesters')
+    assert prof['meta']['kind'] == 'question'
+    sid = prof['meta']['student_id']
+    while conv['state'].get('mode') == 'placement':
+        conv, prof = say(c, conv['id'], right_answer(st, conv['state']['attempt_id']))
+    fin = prof['meta']['session']['result']
+    assert fin['wrong'] == [] and fin['courses_passed']
+    assert fin['topics_proven_by_course'] and 'more topics from them count as known' in prof['text']
+    assert any(e['source'] == 'placement_course' for e in st.evidence(sid))
+    assert prof['meta']['plan']['journey']['readiness_now'] > 0.05
+
+
+@live
+def test_no_semesters_means_no_placement_and_test_me_runs_a_prove_it(lab):
+    make, st = lab
+    c = make()
+    conv, prof = say(c, None, 'plan for software roles, CSE, 0 semesters done')
+    assert prof['meta']['kind'] == 'plan' and prof['meta']['plan']['steps'][0]['kind'] == 'learn'
+    assert 'test me' in prof['text']
+    conv, prof = say(c, conv['id'], 'test me')
+    assert prof['meta']['kind'] == 'question' and prof['meta']['session']['kind'] == 'test_out'
+    conv, prof = say(c, conv['id'], wrong_answer(st, conv['state']['attempt_id']))
+    assert prof['text'].startswith('Not quite') and 'not proven yet' in prof['text']
+    sid = prof['meta']['student_id']
+    assert {e['source'] for e in st.evidence(sid)} == {'test_out'}
+    assert st.sessions(sid)[-1]['status'] == 'done'
+
+
+@live
+def test_model_fills_the_form(lab):
+    make, st = lab
+    form1 = {'intent': 'plan', 'goal': 'ai_engineer', 'programme': None, 'semesters_done': 0}
     form2 = {'intent': 'plan', 'goal': None, 'programme': 'aids', 'semesters_done': None}
     rec = Recorder(fake_response(json.dumps(form1)), fake_response(json.dumps(form2)),
-                   fake_response('Start by proving what you know from your first year.'))
-    client = _app(settings, store, rec)
-    c = client.post('/api/lab/chat', json={'message': 'plan for AI jobs, done 2 sems'}).json()['conversation']
-    assert c['turns'][-1]['meta']['trace'][0]['detail']['by'] == 'model'
-    c = client.post('/api/lab/chat', json={'conversation_id': c['id'], 'message': 'AI and DS'}).json()['conversation']
-    last = c['turns'][-1]
-    assert last['text'] == 'Start by proving what you know from your first year.'
-    assert last['meta']['plan']['programme'] == 'aids'
+                   fake_response('Start with the basics.'))
+    c = make(rec)
+    conv, prof = say(c, None, 'plan for AI jobs, just starting', fake=False)
+    assert prof['meta']['trace'][0]['detail']['by'] == 'model' and prof['meta']['asking_for'] == 'programme'
+    conv, prof = say(c, conv['id'], 'AI and DS', fake=False)
+    assert prof['text'].startswith('Start with the basics.') and prof['meta']['plan']['programme'] == 'aids'
     sent = json.loads(rec.calls[1]['messages'][-1]['content'])
-    assert sent['professor_asked_for'] == 'programme' and sent['recent_turns'][0]['text'] == 'plan for AI jobs, done 2 sems'
-    told = json.loads(rec.calls[2]['messages'][-1]['content'])
-    assert told['student_said'] == {'goal': 'AI engineer', 'programme': 'AI and data science', 'semesters_finished': 2}
+    assert sent['professor_asked_for'] == 'programme'
 
 
 @live
-def test_a_subject_question_is_answered_from_notes(settings, store):
-    client = _app(settings, store)
-    c = client.post('/api/lab/chat', json={'message': 'How does Dijkstra find shortest paths?', 'fake': True}).json()
-    last = c['conversation']['turns'][-1]['meta']
-    assert last['kind'] == 'answer' and last['grounded'] and last['sources']
-    assert [t['step'] for t in last['trace']] == ['understand', 'search', 'prompt', 'model', 'check']
+def test_subject_question_and_reset(lab):
+    make, st = lab
+    c = make()
+    conv, prof = say(c, None, 'How does Dijkstra find shortest paths?')
+    assert prof['meta']['kind'] == 'answer' and prof['meta']['grounded']
+    out = c.post('/api/lab/reset', json={'scope': 'students', 'confirm': True}).json()
+    assert out['done'][0]['step'].startswith('students') and out['done'][0]['count'] == 1
+    assert c.get('/api/lab/chats').json()['conversations'] == []
+    assert st._one('SELECT count(*) AS n FROM kg_nodes')['n'] > 7000  # the graph is untouched

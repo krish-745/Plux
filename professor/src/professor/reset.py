@@ -25,12 +25,13 @@ class ResetStep:
     run: Callable[[], int]  # returns how many rows or items it removed or reloaded
 
 
-def default_steps(store: Store, graph=None) -> list[ResetStep]:
+def default_steps(store: Store, graph=None, students=None) -> list[ResetStep]:
     steps = [
-        ResetStep("conversations", "students", store.wipe_conversations),
         ResetStep("model call log", "everything", store.wipe_calls),
         ResetStep("model answer cache", "everything", store.wipe_cache),
     ]
+    if students is not None:
+        steps.insert(0, ResetStep("students (profiles, evidence, checks, plans, conversations)", "students", students.wipe))
     if graph is not None:
         name = "graph reloaded from seed (nodes)" if hasattr(graph, "reload_from_seed") else "graph reloaded from files (nodes)"
         steps.append(ResetStep(name, "everything", lambda: _reload(graph)))

@@ -77,10 +77,10 @@ def test_reset_can_also_clear_references(client):
     assert out["references_kept"] is False and client.get("/api/lab/references").json() == {}
 
 
-def test_reset_students_wipes_conversations_and_keeps_the_call_log(client):
+def test_reset_students_says_there_is_nothing_yet(client):
     client.post("/api/lab/llm", json={"user": "q"})
     out = client.post("/api/lab/reset", json={"scope": "students", "confirm": True}).json()
-    assert out["done"] == [{"step": "conversations", "count": 0}] and out["note"] is None
+    assert out["done"] == [] and "No student data" in out["note"]
     assert len(client.get("/api/lab/calls").json()["calls"]) == 1
 
 

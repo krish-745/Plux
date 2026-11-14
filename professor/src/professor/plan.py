@@ -21,7 +21,7 @@ import sys
 import threading
 import time
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -159,6 +159,19 @@ class Planner:
         self._cmaps[key] = cmap
         return cmap
 
+    def context(self, programme: str, goal: str):
+        """(engine modules, planning data, card map) for one programme and goal; raises ValueError if unusable."""
+        mods, err = import_engine(self.engine_dir)
+        if err:
+            raise ValueError(err)
+        if programme not in PROGRAMMES:
+            raise ValueError(f'programme must be one of {", ".join(PROGRAMMES)}')
+        with self._lock:
+            data = self._load(mods[0])
+            if goal not in data.needs:
+                raise ValueError(f'unknown goal {goal}')
+            return mods, data, self._card_map(mods, data, programme, goal)
+
     # ---- API -----------------------------------------------------------------------------------------------------
 
     def options(self) -> dict:
@@ -171,7 +184,9 @@ class Planner:
                 'courses': sorted(data.course_info.values(), key=lambda c: (c['semester'] or 99, c['name']))}
 
     def plan(self, *, programme: str, goal: str, done_courses: list[str] = (), proven_topics: list[str] = (),
-             minutes: int = 30, steps: int = 12) -> dict:
+             minutes: int = 30, steps: int = 12, evidence_rows: list[dict] = (), with_states: bool = False) -> dict:
+        """Step 1 comes from what the student has really shown (finished courses, `evidence_rows` from
+        student_evidence, `proven_topics` for lab what-ifs). Later steps preview the order if each step is passed."""
         t0 = time.perf_counter()
         mods, err = import_engine(self.engine_dir)
         if err:
@@ -189,13 +204,17 @@ class Planner:
         now = datetime(2026, 11, 14)
         evidence: list = []
         n = 0
+        # Times only order the evidence: course grades first, then what the student did, then the preview.
+        clock = {'t': datetime(2000, 1, 1)}
 
-        def add(leaf: str, kind: str, strength: str, unseen=False, alone=False):
+        def add(leaf: str, kind: str, strength: str, unseen=False, alone=False, at=None, passed=True, item=None):
             nonlocal n
             n += 1
-            evidence.append(types.Evidence(id=f'e{n}', leaf=leaf, passed=True, strength=strength,
-                                           at=now + timedelta(seconds=n), item_id=f'i{n}', unseen=unseen,
-                                           alone=alone, kind=kind))
+            if at is None:
+                clock['t'] += timedelta(seconds=1)
+                at = clock['t']
+            evidence.append(types.Evidence(id=f'e{n}', leaf=leaf, passed=passed, strength=strength, at=at,
+                                           item_id=item or f'i{n}', unseen=unseen, alone=alone, kind=kind))
 
         def prove(card_id: str):
             leaves = sorted(cmap.cards[card_id].leaves)
@@ -210,16 +229,36 @@ class Planner:
         for t in proven_topics:
             if t in cmap.cards:
                 prove(t)
+        used = 0
+        for r in evidence_rows:
+            if r['skill_id'] not in cmap.leaf_to_cards:
+                continue  # a skill outside this programme's topics
+            at = datetime.fromisoformat(str(r['at'])).astimezone(timezone.utc).replace(tzinfo=None)
+            clock['t'] = max(clock['t'], at)
+            item = r.get('item_id') or f"row{r['id']}"
+            add(r['skill_id'], r['kind'], r['strength'], r.get('unseen', False), r.get('alone', False), at,
+                r['passed'], item)
+            used += 1
+            if r['passed'] and r['source'] in ('placement', 'placement_course'):
+                # Lenient on purpose (agreed 2026-11-14): one right placement answer proves the topic, so the
+                # pass also stands in for the bar's second item. The engine's bar itself is unchanged.
+                add(r['skill_id'], r['kind'], 'strong', True, True, at, True, f'{item}:placement')
+        clock['t'] = max(clock['t'], datetime(2100, 1, 1))  # the preview comes after everything real
 
         journey = cmap.journey(goal)
         student = types.StudentSnapshot(student_id='lab', journeys=(types.Journey(goal, lead=True),),
                                         evidence=tuple(evidence), now=now)
-        start_ready = cards_mod.readiness(cmap, goal, {c.id: cards_mod.card_state(c, student.evidence)
-                                                       for c, _ in journey})
+        now_states = {c.id: cards_mod.card_state(c, student.evidence) for c, _ in journey}
+        start_ready = cards_mod.readiness(cmap, goal, now_states)
+        states = [{'id': c.id, 'name': c.name, 'course': data.course_info.get(data.topic_course.get(c.id), {}).get('name'),
+                   'semester': data.course_info.get(data.topic_course.get(c.id), {}).get('semester'),
+                   'weight': m.weight, 'order': m.order, 'proof': now_states[c.id].proof,
+                   'leaves_seen': now_states[c.id].leaves_seen, 'leaves_total': now_states[c.id].leaves_total,
+                   'failing': list(now_states[c.id].failing_leaves)} for c, m in journey] if with_states else None
         out_steps = []
         for i in range(max(1, min(steps, MAX_STEPS))):
             st = next_step(student, minutes, cmap)
-            out_steps.append(self._describe(i + 1, st, cmap, data, goal))
+            out_steps.append(self._describe(i + 1, st, cmap, data, goal) | {'preview': i > 0})
             if st.kind == 'none' or st.card_id is None:
                 break
             prove(st.card_id)  # assume the student clears it, then ask again
@@ -233,7 +272,8 @@ class Planner:
             'minutes': minutes,
             'journey': {'topics': len(journey), 'by_weight': weights, 'cards_in_programme': len(cmap.cards),
                         'readiness_now': start_ready},
-            'claimed_topics': len(claimed), 'steps': out_steps,
+            'claimed_topics': len(claimed), 'evidence_used': used, 'steps': out_steps,
+            'graph_loaded_at': data.loaded_at, 'states': states,
             'timing': {'data_ms': data.build_ms, 'plan_ms': round((time.perf_counter() - t0) * 1000) - built_ms,
                        'map_ms': built_ms},
         }

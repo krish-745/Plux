@@ -41,20 +41,6 @@ CREATE TABLE IF NOT EXISTS llm_cache (
     cost_usd REAL,
     created_at TEXT NOT NULL
 );
-CREATE TABLE IF NOT EXISTS conversations (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    created_at TEXT NOT NULL,
-    updated_at TEXT NOT NULL,
-    state TEXT NOT NULL DEFAULT '{}'
-);
-CREATE TABLE IF NOT EXISTS turns (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    conversation_id INTEGER NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
-    created_at TEXT NOT NULL,
-    role TEXT NOT NULL,
-    text TEXT NOT NULL,
-    meta TEXT NOT NULL DEFAULT '{}'
-);
 """
 
 
@@ -137,56 +123,6 @@ class Store:
         with self._lock:
             (n,) = self._db.execute("SELECT COUNT(*) FROM llm_cache").fetchone()
             self._db.execute("DELETE FROM llm_cache")
-            self._db.commit()
-        return int(n)
-
-    # -- conversations: a test student's chat with the Professor, every turn kept -----------------
-    def new_conversation(self) -> int:
-        t = now_iso()
-        with self._lock:
-            cur = self._db.execute("INSERT INTO conversations (created_at, updated_at, state) VALUES (?,?,'{}')", (t, t))
-            self._db.commit()
-            return int(cur.lastrowid)
-
-    def conversation(self, cid: int) -> dict[str, Any] | None:
-        with self._lock:
-            row = self._db.execute("SELECT * FROM conversations WHERE id=?", (cid,)).fetchone()
-            if row is None:
-                return None
-            turns = self._db.execute("SELECT * FROM turns WHERE conversation_id=? ORDER BY id", (cid,)).fetchall()
-        return {"id": row["id"], "created_at": row["created_at"], "updated_at": row["updated_at"],
-                "state": json.loads(row["state"]),
-                "turns": [{"id": t["id"], "created_at": t["created_at"], "role": t["role"], "text": t["text"],
-                           "meta": json.loads(t["meta"])} for t in turns]}
-
-    def conversations(self, limit: int = 30) -> list[dict[str, Any]]:
-        with self._lock:
-            rows = self._db.execute(
-                """SELECT c.id, c.created_at, c.updated_at, COUNT(t.id) AS turns,
-                          (SELECT text FROM turns WHERE conversation_id=c.id AND role='student' ORDER BY id LIMIT 1) AS first
-                   FROM conversations c LEFT JOIN turns t ON t.conversation_id=c.id
-                   GROUP BY c.id ORDER BY c.updated_at DESC, c.id DESC LIMIT ?""", (limit,)).fetchall()
-        return [dict(r) for r in rows]
-
-    def add_turn(self, cid: int, role: str, text: str, meta: dict[str, Any] | None = None) -> int:
-        t = now_iso()
-        with self._lock:
-            cur = self._db.execute("INSERT INTO turns (conversation_id, created_at, role, text, meta) VALUES (?,?,?,?,?)",
-                                   (cid, t, role, text, json.dumps(meta or {}, ensure_ascii=False)))
-            self._db.execute("UPDATE conversations SET updated_at=? WHERE id=?", (t, cid))
-            self._db.commit()
-            return int(cur.lastrowid)
-
-    def set_state(self, cid: int, state: dict[str, Any]) -> None:
-        with self._lock:
-            self._db.execute("UPDATE conversations SET state=? WHERE id=?", (json.dumps(state, ensure_ascii=False), cid))
-            self._db.commit()
-
-    def wipe_conversations(self) -> int:
-        with self._lock:
-            (n,) = self._db.execute("SELECT COUNT(*) FROM conversations").fetchone()
-            self._db.execute("DELETE FROM turns")
-            self._db.execute("DELETE FROM conversations")
             self._db.commit()
         return int(n)
 

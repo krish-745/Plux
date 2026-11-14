@@ -20,6 +20,8 @@ from .graph import Graph
 from .pg_graph import PgGraph
 from .ask import NoteIndex, ask
 from .chat import turn as chat_turn
+from .guidance import Guide
+from .students import Students
 from .plan import Planner
 from .llm import ModelDoor
 from .reset import ResetStep, default_steps, run_reset
@@ -91,7 +93,8 @@ def _source(graph: Any) -> str:
 
 
 def create_app(settings: Settings | None = None, store: Store | None = None, door: ModelDoor | None = None,
-               reset_steps: list[ResetStep] | None = None, graph: Graph | PgGraph | None = None) -> FastAPI:
+               reset_steps: list[ResetStep] | None = None, graph: Graph | PgGraph | None = None,
+               students: Students | None = None) -> FastAPI:
     settings = settings or load_settings()
     store = store or Store(settings.data_dir)
     door = door or ModelDoor(settings, store)
@@ -102,7 +105,16 @@ def create_app(settings: Settings | None = None, store: Store | None = None, doo
         else:
             graph = Graph(settings.kg_dir)
         graph.load()
-    steps = reset_steps if reset_steps is not None else default_steps(store, graph)
+    students_error = None
+    if students is None and isinstance(graph, PgGraph):
+        students = Students(graph.database_url)
+    if students is not None:
+        try:
+            students.migrate()  # the student_* tables next to the graph (professor/migrations)
+        except Exception as exc:  # noqa: BLE001 - shown on the lab page
+            students_error = f"Student tables unavailable: {type(exc).__name__}: {str(exc)[:200]}"
+            students = None
+    steps = reset_steps if reset_steps is not None else default_steps(store, graph, students)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):  # type: ignore[no-untyped-def]
@@ -252,15 +264,23 @@ def create_app(settings: Settings | None = None, store: Store | None = None, doo
                            level=None if result["ok"] else "ERROR")
         return result
 
-    # -- chat with the Professor: multi-turn, asks back for what it needs, every turn saved ------
+    # -- chat with the Professor: guidance, multi-turn, one test student per conversation --------
+    guide = Guide(graph, planner, students, door) if planner is not None and students is not None else None
+
+    def _need_students() -> Students:
+        if students is None:
+            raise HTTPException(409, students_error or "Student data needs PROFESSOR_GRAPH_SOURCE=postgres.")
+        return students
+
     @app.post("/api/lab/chat")
     def chat(req: ChatRequest) -> dict[str, Any]:
-        if planner is None or notes_index is None:
-            raise HTTPException(409, "The chat reads the graph database: set PROFESSOR_GRAPH_SOURCE=postgres.")
+        st = _need_students()
+        if guide is None or notes_index is None:
+            raise HTTPException(409, "The chat needs the graph database and the engine.")
         with tracing.observe("professor.turn", as_type="chain",
                              input={"conversation_id": req.conversation_id, "message_chars": len(req.message)}) as obs:
             try:
-                out = chat_turn(store=store, door=door, planner=planner, notes_index=notes_index,
+                out = chat_turn(students=st, door=door, planner=planner, notes_index=notes_index, guide=guide,
                                 conversation_id=req.conversation_id, message=req.message, model=req.model,
                                 fake=req.fake, use_cache=req.use_cache)
             except KeyError as e:
@@ -271,14 +291,58 @@ def create_app(settings: Settings | None = None, store: Store | None = None, doo
 
     @app.get("/api/lab/chats")
     def chats() -> dict[str, Any]:
-        return {"conversations": store.conversations()}
+        return {"conversations": _need_students().conversations()}
 
     @app.get("/api/lab/chats/{cid}")
     def chat_get(cid: int) -> dict[str, Any]:
-        conv = store.conversation(cid)
+        conv = _need_students().conversation(cid)
         if conv is None:
             raise HTTPException(404, "No conversation with that id.")
         return {"conversation": conv}
+
+    # -- students: what is saved about each test student -----------------------------------------
+    @app.get("/api/lab/students")
+    def students_list() -> dict[str, Any]:
+        return {"students": _need_students().profiles(), "error": students_error}
+
+    @app.get("/api/lab/students/{sid}")
+    def student_get(sid: str) -> dict[str, Any]:
+        st = _need_students()
+        prof = st.profile(sid)
+        if prof is None:
+            raise HTTPException(404, "No student with that id.")
+        courses = st.courses_done(sid)
+        evidence = st.evidence(sid)
+        names = {c["id"]: c for c in (planner.options().get("courses", []) if planner else [])}
+        out: dict[str, Any] = {
+            "profile": prof,
+            "courses_done": [{"id": c, "name": names.get(c, {}).get("name", c),
+                              "semester": names.get(c, {}).get("semester")} for c in courses],
+            "evidence": {"rows": len(evidence), "by_source": {}},
+            "sessions": [], "plans": st.plans(sid), "topics": None, "readiness": None, "next_step": None,
+        }
+        for e in evidence:
+            key = f"{e['source']} {'pass' if e['passed'] else 'fail'}"
+            out["evidence"]["by_source"][key] = out["evidence"]["by_source"].get(key, 0) + 1
+        attempts = st.attempts(sid=sid)
+        texts: dict[str, str] = {}
+        for qid in {a["question_id"] for a in attempts}:
+            try:
+                texts[qid] = (guide.question(qid)["text"] or "")[:160] if guide else qid
+            except KeyError:
+                texts[qid] = qid
+        for sess in st.sessions(sid):
+            sess["attempts"] = [{**a, "question": texts.get(a["question_id"], a["question_id"])}
+                                for a in attempts if a["session_id"] == sess["id"]]
+            out["sessions"].append(sess)
+        if prof["programme"] and prof["goal_id"] and planner is not None:
+            plan = planner.plan(programme=prof["programme"], goal=prof["goal_id"], done_courses=courses,
+                                evidence_rows=evidence, steps=1, with_states=True)
+            if plan.get("ok"):
+                out["topics"] = plan["states"]
+                out["readiness"] = plan["journey"]["readiness_now"]
+                out["next_step"] = plan["steps"][0]
+        return out
 
     # -- references: one saved result per test -------------------------------------------------
     @app.get("/api/lab/references")

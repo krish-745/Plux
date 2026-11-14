@@ -1,18 +1,19 @@
-"""The Professor's chat turn (lab version): understand the message, ask back for what is missing, then plan or answer.
+"""The Professor's chat turn (lab version): guidance only. Every conversation is one test student.
 
-One turn:
+During a check (placement or prove-it) each message is an answer, checked by code and saved as evidence; "skip"
+stops the check. Otherwise:
 1. Understand. The model fills a small form (intent, goal, programme, semesters finished) from the latest message
-   and the conversation so far. Only what the student said; nothing guessed. If the model is faked or its reply
-   does not fit the form, keyword rules fill it instead, and the trace says which one did.
-2. Merge with what the conversation already knows (a later answer replaces an earlier one).
+   and the conversation so far; only what the student said. If the model is faked or its reply doesn't fit,
+   keyword rules fill it, and the trace says which.
+2. Save what changed to the student's profile (finished semesters become finished courses).
 3. Decide:
-   - a plan with something missing: ask for the first missing thing. The question is written by code, not the
-     model, so it is always the same and always asks for exactly one thing;
-   - a plan with everything known: courses of the finished semesters count as done, the engine plans, the
-     notes and questions are fetched, and the model tells the plan in plain words;
-   - a question about a subject: answered from the notes (ask.py);
-   - anything else: a short fixed reply saying what the Professor can do.
-Every turn is saved with its trace, so the lab can show the whole conversation and what happened at each step.
+   - plan, something missing  -> ask for the first missing thing (a fixed question, written by code);
+   - plan, complete           -> placement check first if they finished a semester and haven't had one;
+                                 otherwise plan from saved evidence, save the plan, the model tells it;
+   - check ("test me")        -> a prove-it on the plan's first step (the engine's test_out);
+   - question                 -> answered from the notes (ask.py);
+   - anything else            -> a short fixed reply.
+Every turn is saved with its trace.
 """
 from __future__ import annotations
 
@@ -24,8 +25,10 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 from .ask import ask
+from .guidance import render_question
 
 GOALS = {'software_engineer': 'goal_software_engineer', 'ai_engineer': 'goal_ai_engineer'}
+GOAL_SLOT = {v: k for k, v in GOALS.items()}
 PROGRAMME_NAMES = {'cse': 'CSE', 'aids': 'AI and data science'}
 REQUIRED = ('goal', 'programme', 'semesters_done')
 ASK_FOR = {
@@ -33,14 +36,15 @@ ASK_FOR = {
     'programme': 'Which programme are you in: CSE or AI and data science?',
     'semesters_done': 'How many semesters have you finished so far (0 to 8)?',
 }
-OTHER_REPLY = ('I can make you a study plan for a role (software or AI engineering), or answer a question from '
-               'your course notes. What would you like?')
+OTHER_REPLY = ('I can make you a study plan for a role (software or AI engineering), check what you already know, '
+               'or answer a question from your course notes. What would you like?')
 PLAN_STEPS = 8
-RECENT = 8  # turns of history the model sees when understanding a message
+RECENT = 8
+SKIP = re.compile(r'^\s*(skip|stop|later|quit|exit|cancel|no more|enough)\b', re.I)
 
 
 class Understanding(BaseModel):
-    intent: Literal['plan', 'question', 'other']
+    intent: Literal['plan', 'check', 'question', 'other']
     goal: Literal['software_engineer', 'ai_engineer'] | None = None
     programme: Literal['cse', 'aids'] | None = None
     semesters_done: int | None = Field(default=None, ge=0, le=8)
@@ -49,8 +53,9 @@ class Understanding(BaseModel):
 UNDERSTAND_SYSTEM = (
     "You read a college student's latest chat message to Funda's Professor and fill a small form. Fill a field "
     "only from what the student actually said in this conversation; otherwise null. Never guess.\n"
-    "- intent: 'plan' if they want a study or preparation plan, or are answering a question the Professor asked "
-    "about their plan; 'question' if they ask about a subject or concept; 'other' otherwise.\n"
+    "- intent: 'plan' if they want a study or preparation plan or their next step, or are answering a question the "
+    "Professor asked about their plan; 'check' if they want to be tested now ('test me', 'start', 'I'm ready'); "
+    "'question' if they ask about a subject or concept; 'other' otherwise.\n"
     "- goal: 'software_engineer' for software, SDE, developer or backend roles; 'ai_engineer' for AI, ML or data "
     "science roles.\n"
     "- programme: 'cse' for computer science (and engineering); 'aids' for AI and data science.\n"
@@ -59,9 +64,10 @@ UNDERSTAND_SYSTEM = (
 
 EXPLAIN_SYSTEM = (
     "You are Funda's Professor. Tell the student their plan in plain, warm words, in under 160 words. Use only the "
-    "facts in the JSON: what they told you, how many courses were counted as done, and the steps in order "
-    "(test_out = they finished the course, so a quick check proves it; learn = new; practise = not at the bar yet; "
-    "unblock = a prerequisite they are stuck on). Do not add topics, numbers or advice that are not in the facts."
+    "facts in the JSON: what they told you, what the checks showed, and the steps in order (test_out = they "
+    "finished the course, so a quick check proves it; learn = new; practise = not at the bar yet; unblock = a "
+    "prerequisite they are stuck on). Step 1 is what to do now; later steps are the order if each goes well. Do not "
+    "add topics, numbers or advice that are not in the facts."
 )
 
 _WORD_NUM = {'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8,
@@ -87,8 +93,11 @@ def rules(message: str, asked: str | None) -> dict[str, Any]:
         out['semesters_done'] = int(v) if v.isdigit() else _WORD_NUM[v]
     elif asked == 'semesters_done' and re.fullmatch(r'\s*(\d)\s*', t):
         out['semesters_done'] = int(t.strip())
-    if re.search(r'\b(plan|prepare|preparation|roadmap|placement|interview)\b', t) or any(
-            out[k] is not None for k in REQUIRED):
+    if re.search(r'\b(test me|quiz me|check me|i\'?m ready|ready|start|begin|let\'?s go)\b', t) and not re.search(
+            r'\bplan\b', t):
+        out['intent'] = 'check'
+    elif re.search(r'\b(plan|prepare|preparation|roadmap|placement|interview|next step|what next|what\'?s next)\b', t) \
+            or any(out[k] is not None for k in REQUIRED):
         out['intent'] = 'plan'
     elif '?' in t or re.match(r'\s*(what|how|why|explain|define|when)\b', t):
         out['intent'] = 'question'
@@ -105,11 +114,11 @@ def understand(door, message: str, history: list[dict], state: dict, *, model: s
     call, parsed = door.complete_json(call_type='chat_understand', system=UNDERSTAND_SYSTEM,
                                       user=json.dumps(facts, ensure_ascii=False), schema=Understanding,
                                       model=model, fake=fake, use_cache=use_cache)
-    by = 'model'
     if call.fake or parsed is None:
-        result, by = rules(message, state.get('asked')), 'rules (model faked)' if call.fake else 'rules (model reply did not fit)'
+        result = rules(message, state.get('asked'))
+        by = 'rules (model faked)' if call.fake else 'rules (model reply did not fit)'
     else:
-        result = parsed.model_dump()
+        result, by = parsed.model_dump(), 'model'
     return result, {'by': by, 'model_reply': call.text[:800], 'call': _call(call), 'sent': facts}
 
 
@@ -119,105 +128,256 @@ def _call(c) -> dict[str, Any]:
             'call_id': c.call_id, 'error': c.error}
 
 
-def _step(trace: list, step: str, label: str, t0: float, detail: dict[str, Any]) -> None:
-    trace.append({'step': step, 'label': label, 'ms': round((time.perf_counter() - t0) * 1000, 1), 'detail': detail})
+class Turn:
+    """One student message in, one Professor reply out. Holds the services and the trace for this turn."""
 
+    def __init__(self, *, students, door, planner, notes_index, guide, model=None, fake=None, use_cache=True):
+        self.students, self.door, self.planner = students, door, planner
+        self.notes_index, self.guide = notes_index, guide
+        self.model, self.fake, self.use_cache = model, fake, use_cache
+        self.trace: list[dict[str, Any]] = []
+        self.meta: dict[str, Any] = {}
 
-def turn(*, store, door, planner, notes_index, conversation_id: int | None, message: str,
-         model: str | None = None, fake: bool | None = None, use_cache: bool = True) -> dict[str, Any]:
-    cid = conversation_id or store.new_conversation()
-    conv = store.conversation(cid)
-    if conv is None:
-        raise KeyError(f'No conversation {cid}')
-    state: dict[str, Any] = conv['state'] or {}
-    history = conv['turns']
-    store.add_turn(cid, 'student', message)
-    trace: list[dict[str, Any]] = []
+    def step(self, step: str, label: str, t0: float, detail: dict[str, Any]) -> None:
+        self.trace.append({'step': step, 'label': label, 'ms': round((time.perf_counter() - t0) * 1000, 1),
+                           'detail': detail})
 
-    t0 = time.perf_counter()
-    got, how = understand(door, message, history, state, model=model, fake=fake, use_cache=use_cache)
-    before = dict(state.get('slots', {}))
-    slots = dict(before)
-    for k in REQUIRED:
-        if got.get(k) is not None:
-            slots[k] = got[k]
-    filled_asked = state.get('asked') is not None and got.get(state['asked']) is not None
-    intent = 'plan' if filled_asked or (got['intent'] != 'question' and state.get('pending') == 'plan'
-                                        and any(got.get(k) is not None for k in REQUIRED)) else got['intent']
-    _step(trace, 'understand', 'Understand the message', t0, {
-        **how, 'read': got, 'intent': intent, 'known_before': before, 'known_after': slots,
-        'changed': {k: slots[k] for k in REQUIRED if slots.get(k) != before.get(k)}})
-
-    meta: dict[str, Any] = {'intent': intent, 'slots': slots}
-    if intent == 'plan':
-        missing = [k for k in REQUIRED if slots.get(k) is None]
-        if missing:
-            t0 = time.perf_counter()
-            reply = ASK_FOR[missing[0]]
-            state = {'slots': slots, 'pending': 'plan', 'asked': missing[0]}
-            _step(trace, 'ask_back', 'Ask for what is missing', t0, {
-                'missing': missing, 'asking_for': missing[0], 'written_by': 'code (fixed question)'})
-            meta.update({'kind': 'ask_back', 'asking_for': missing[0], 'missing': missing})
+    # -- entry -----------------------------------------------------------------------------------------------------
+    def run(self, conversation_id: int | None, message: str) -> dict[str, Any]:
+        if conversation_id is None:
+            profile = self.students.create_profile()
+            cid = self.students.new_conversation(profile['id'])
+            state: dict[str, Any] = {'student_id': profile['id']}
+            history: list[dict] = []
         else:
-            reply, extra = _plan(planner, door, slots, trace, model=model, fake=fake, use_cache=use_cache)
-            meta.update(extra)
-            state = {'slots': slots, 'pending': None, 'asked': None}
-    elif intent == 'question':
-        r = ask(notes_index, door, message, model=model, fake=fake, use_cache=use_cache)
-        for t in r['trace']:
-            trace.append(t)
-        reply = r['answer'] if r['ok'] else f"Sorry, I couldn't answer that just now ({r['error']})."
-        meta.update({'kind': 'answer', 'sources': [{k: v for k, v in n.items() if k != 'text'} | {'text': n['text'][:1500]}
-                                                    for n in r['sources']],
-                     'citations': r['citations'], 'grounded': r['grounded'], 'prompt': r['prompt']})
-        state = {**state, 'slots': slots}
-    else:
+            conv = self.students.conversation(conversation_id)
+            if conv is None:
+                raise KeyError(f'No conversation {conversation_id}')
+            cid, state, history = conv['id'], conv['state'] or {}, conv['turns']
+            profile = self.students.profile(state['student_id'])
+        self.students.add_turn(cid, 'student', message)
+
+        if state.get('mode') in ('placement', 'test_out') and state.get('attempt_id'):
+            reply, state = self.answer(profile, state, message)
+        else:
+            reply, state = self.converse(profile, state, history, message)
+
+        self.meta['trace'] = self.trace
+        self.meta['student_id'] = profile['id']
+        self.students.set_state(cid, state)
+        self.students.add_turn(cid, 'professor', reply, self.meta)
+        return {'conversation': self.students.conversation(cid)}
+
+    # -- a message that is an answer -------------------------------------------------------------------------------
+    def answer(self, profile: dict, state: dict, message: str) -> tuple[str, dict]:
+        session = self.students.session(state['session_id'])
+        if SKIP.match(message):
+            t0 = time.perf_counter()
+            result = self.guide.finish(profile, session, status='stopped')
+            self.step('stop_check', 'Stop the check', t0, {'session_id': session['id'], 'result': result})
+            state = {**state, 'mode': None, 'session_id': None, 'attempt_id': None}
+            self.meta.update({'kind': 'check_stopped', 'session': {'id': session['id'], 'kind': session['kind'],
+                                                                   'result': result}})
+            text, state = self.plan(profile, state, lead=f'Stopped the check after {result["asked"]} answers.')
+            return text, state
         t0 = time.perf_counter()
-        reply = OTHER_REPLY
-        _step(trace, 'reply', 'Say what I can do', t0, {'written_by': 'code (fixed reply)'})
-        meta['kind'] = 'other'
+        res = self.guide.answer(profile, session, state['attempt_id'], message)
+        v = res['verdict']
+        self.step('check_answer', 'Check the answer', t0, {
+            'question_id': res['question']['id'], 'format': res['question']['format'],
+            'source': res['question']['source'], **v, 'key': res['key_text']})
+        feedback = ('Right.' if v['correct'] else f"Not quite: the answer is {res['key_text']}." if v['correct'] is False
+                    else 'Noted (this one could not be checked).')
+        self.meta.update({'kind': 'checked', 'verdict': v, 'session': {'id': session['id'], 'kind': session['kind']}})
+        if res['next']:
+            q = res['next']
+            self.meta['question'] = q
+            return f'{feedback}\n\n{render_question(q)}', {**state, 'attempt_id': q['attempt_id']}
+        fin = res['finished']
+        self.step('finish_check', 'Finish the check', time.perf_counter(), fin)
+        self.meta['session']['result'] = fin
+        state = {**state, 'mode': None, 'session_id': None, 'attempt_id': None}
+        lead = self._summary(profile, session['kind'], fin)
+        return self.plan(profile, state, lead=f'{feedback}\n\n{lead}')
+
+    def _summary(self, profile: dict, kind: str, fin: dict) -> str:
+        _, data, cmap = self.planner.context(profile['programme'], profile['goal_id'])
+        name = lambda t: cmap.cards[t].name if t in cmap.cards else t  # noqa: E731
+        if kind == 'placement':
+            s = f"Placement done: {len(fin['right'])} of {fin['asked']} right."
+            if fin.get('topics_proven_by_course'):
+                s += (f" You got everything right in {len(fin['courses_passed'])} course(s), so "
+                      f"{len(fin['topics_proven_by_course'])} more topics from them count as known.")
+            if fin['wrong']:
+                s += ' To work on: ' + ', '.join(name(t) for t in fin['wrong']) + '.'
+            return s
+        topic = name(fin['right'][0] if fin['right'] else fin['wrong'][0]) if fin['asked'] else 'this topic'
+        return (f'Proven: {topic}.' if fin.get('proven') else
+                f'{topic} is not proven yet, so it stays in your plan.' if fin['asked'] else 'No questions left for this topic.')
+
+    # -- any other message -----------------------------------------------------------------------------------------
+    def converse(self, profile: dict, state: dict, history: list[dict], message: str) -> tuple[str, dict]:
+        t0 = time.perf_counter()
+        got, how = understand(self.door, message, history, state, model=self.model, fake=self.fake,
+                              use_cache=self.use_cache)
+        before = dict(state.get('slots', {}))
+        slots = dict(before)
+        for k in REQUIRED:
+            if got.get(k) is not None:
+                slots[k] = got[k]
+        filled_asked = state.get('asked') is not None and got.get(state['asked']) is not None
+        intent = got['intent']
+        if filled_asked or (intent not in ('question', 'check') and state.get('pending') == 'plan'
+                            and any(got.get(k) is not None for k in REQUIRED)):
+            intent = 'plan'
+        changed = {k: slots[k] for k in REQUIRED if slots.get(k) != before.get(k)}
+        self.step('understand', 'Understand the message', t0, {
+            **how, 'read': got, 'intent': intent, 'known_before': before, 'known_after': slots, 'changed': changed})
+        self.meta.update({'intent': intent, 'slots': slots})
         state = {**state, 'slots': slots}
+        if changed:
+            profile = self.save_profile(profile, slots, changed)
 
-    meta['trace'] = trace
-    store.set_state(cid, state)
-    store.add_turn(cid, 'professor', reply, meta)
-    return {'conversation': store.conversation(cid)}
+        if intent == 'plan':
+            missing = [k for k in REQUIRED if slots.get(k) is None]
+            if missing:
+                t0 = time.perf_counter()
+                self.step('ask_back', 'Ask for what is missing', t0, {
+                    'missing': missing, 'asking_for': missing[0], 'written_by': 'code (fixed question)'})
+                self.meta.update({'kind': 'ask_back', 'asking_for': missing[0], 'missing': missing})
+                return ASK_FOR[missing[0]], {**state, 'pending': 'plan', 'asked': missing[0]}
+            state = {**state, 'pending': None, 'asked': None}
+            if profile['semesters_done'] and not any(s['kind'] == 'placement' for s in
+                                                     self.students.sessions(profile['id'])):
+                started = self.start_placement(profile, state)
+                if started:
+                    return started
+            return self.plan(profile, state)
+        if intent == 'check':
+            return self.start_check(profile, state)
+        if intent == 'question':
+            r = ask(self.notes_index, self.door, message, model=self.model, fake=self.fake, use_cache=self.use_cache)
+            self.trace.extend(r['trace'])
+            self.meta.update({'kind': 'answer', 'citations': r['citations'], 'grounded': r['grounded'],
+                              'sources': [{**n, 'text': n['text'][:1500]} for n in r['sources']]})
+            return (r['answer'] if r['ok'] else f"Sorry, I couldn't answer that just now ({r['error']})."), state
+        t0 = time.perf_counter()
+        self.step('reply', 'Say what I can do', t0, {'written_by': 'code (fixed reply)'})
+        self.meta['kind'] = 'other'
+        return OTHER_REPLY, state
+
+    def save_profile(self, profile: dict, slots: dict, changed: dict) -> dict:
+        t0 = time.perf_counter()
+        fields = {}
+        if 'programme' in changed:
+            fields['programme'] = slots['programme']
+        if 'goal' in changed:
+            fields['goal_id'] = GOALS[slots['goal']]
+        if 'semesters_done' in changed:
+            fields['semesters_done'] = slots['semesters_done']
+        profile = self.students.update_profile(profile['id'], **fields)
+        courses: list[str] = []
+        if profile['programme'] and profile['semesters_done'] is not None and (
+                'semesters_done' in changed or 'programme' in changed):
+            opts = self.planner.options()
+            courses = [c['id'] for c in opts.get('courses', []) if profile['programme'] in c['programmes']
+                       and c['semester'] is not None and c['semester'] <= profile['semesters_done']]
+            self.students.set_courses_done(profile['id'], courses, 'from_semesters')
+        self.step('save_profile', 'Save the student', t0, {
+            'student_id': profile['id'], 'saved': fields, 'courses_done_from_semesters': len(courses)})
+        return profile
+
+    # -- checks ----------------------------------------------------------------------------------------------------
+    def start_placement(self, profile: dict, state: dict) -> tuple[str, dict] | None:
+        t0 = time.perf_counter()
+        courses = self.students.courses_done(profile['id'])
+        topics = self.guide.placement_topics(profile, courses)
+        if not topics:
+            self.step('placement', 'Placement check', t0, {'skipped': 'no checkable questions for the finished courses'})
+            return None
+        session, q = self.guide.start(profile, 'placement', topics)
+        _, _, cmap = self.planner.context(profile['programme'], profile['goal_id'])
+        self.step('placement', 'Start the placement check', t0, {
+            'session_id': session['id'], 'topics': [cmap.cards[t].name for t in topics],
+            'rule': 'goal topics from finished courses, core first, at most 2 per course and 10 in all'})
+        self.meta.update({'kind': 'question', 'question': q, 'session': {'id': session['id'], 'kind': 'placement'}})
+        intro = (f"Before your plan: {len(topics)} quick questions from courses you've finished, so I know what you "
+                 'already know. A right answer counts that topic as known.')
+        return f'{intro}\n\n{render_question(q)}', {**state, 'mode': 'placement', 'session_id': session['id'],
+                                                    'attempt_id': q['attempt_id']}
+
+    def start_check(self, profile: dict, state: dict) -> tuple[str, dict]:
+        missing = [k for k in REQUIRED if state.get('slots', {}).get(k) is None]
+        if missing:
+            self.meta.update({'kind': 'ask_back', 'asking_for': missing[0], 'missing': missing})
+            self.step('ask_back', 'Ask for what is missing', time.perf_counter(), {'missing': missing})
+            return ('First I need to know you. ' + ASK_FOR[missing[0]],
+                    {**state, 'pending': 'plan', 'asked': missing[0]})
+        t0 = time.perf_counter()
+        plan = self.planner.plan(programme=profile['programme'], goal=profile['goal_id'],
+                                 done_courses=self.students.courses_done(profile['id']),
+                                 evidence_rows=self.students.evidence(profile['id']), steps=1)
+        st = plan['steps'][0] if plan.get('ok') and plan['steps'] else None
+        if st is None or st['kind'] == 'none' or not st.get('topic'):
+            self.step('prove_it', 'Prove it', t0, {'nothing_to_check': True})
+            self.meta['kind'] = 'other'
+            return 'Nothing to check right now: everything your goal needs is proven.', state
+        session, q = self.guide.start(profile, 'test_out', [st['topic']['id']])
+        if q is None:
+            self.guide.finish(profile, session, status='stopped')
+            self.step('prove_it', 'Prove it', t0, {'topic': st['topic']['name'], 'no_questions': True})
+            self.meta['kind'] = 'other'
+            return f"I have no checkable questions for {st['topic']['name']} yet. Say \"plan\" to see what's next.", state
+        self.step('prove_it', 'Start a prove-it check', t0, {
+            'session_id': session['id'], 'topic': st['topic']['name'], 'step_kind': st['kind'],
+            'rule': "the engine's test_out: up to 3 questions of rising difficulty, stops at the first miss"})
+        self.meta.update({'kind': 'question', 'question': q, 'session': {'id': session['id'], 'kind': 'test_out'}})
+        return (f"Let's check {st['topic']['name']}: up to 3 questions, each a little harder.\n\n{render_question(q)}",
+                {**state, 'mode': 'test_out', 'session_id': session['id'], 'attempt_id': q['attempt_id']})
+
+    # -- the plan --------------------------------------------------------------------------------------------------
+    def plan(self, profile: dict, state: dict, lead: str = '') -> tuple[str, dict]:
+        t0 = time.perf_counter()
+        courses = self.students.courses_done(profile['id'])
+        evidence = self.students.evidence(profile['id'])
+        plan = self.planner.plan(programme=profile['programme'], goal=profile['goal_id'], done_courses=courses,
+                                 evidence_rows=evidence, steps=PLAN_STEPS, minutes=profile['minutes_per_session'])
+        if not plan.get('ok'):
+            self.step('engine', 'Engine plans', t0, {'error': plan.get('error')})
+            self.meta['kind'] = 'error'
+            return f"{lead}\n\nI couldn't make the plan: {plan.get('error')}".strip(), state
+        for st in plan['steps'][:3]:
+            st['materials'] = self.planner.materials([k['id'] for k in st.get('skills', [])])
+        saved = self.students.save_plan(profile['id'], profile['goal_id'], plan['journey']['readiness_now'],
+                                        [{k: s.get(k) for k in ('n', 'kind', 'reason', 'topic', 'course', 'semester',
+                                                                'weight', 'preview')} for s in plan['steps']],
+                                        plan['graph_loaded_at'])
+        self.step('engine', 'Engine plans from saved evidence', t0, {
+            'goal': plan['goal']['name'], 'journey': plan['journey'], 'courses_done': len(courses),
+            'evidence_rows': len(evidence), 'evidence_used': plan['evidence_used'], 'plan_id': saved['id'],
+            'steps': [f"{s['kind']}: {s.get('topic', {}).get('name')}" for s in plan['steps']], 'timing': plan['timing']})
+
+        t0 = time.perf_counter()
+        facts = {'student_said': {'goal': plan['goal']['name'], 'programme': PROGRAMME_NAMES[profile['programme']],
+                                  'semesters_finished': profile['semesters_done']},
+                 'checks_so_far': lead or None,
+                 'readiness_now_percent': round(plan['journey']['readiness_now'] * 100),
+                 'steps': [{'n': s['n'], 'do': s['kind'], 'topic': s.get('topic', {}).get('name'),
+                            'course': s.get('course'), 'semester': s.get('semester')} for s in plan['steps']]}
+        call = self.door.complete_text(call_type='chat_plan', system=EXPLAIN_SYSTEM,
+                                       user=json.dumps(facts, ensure_ascii=False), model=self.model, fake=self.fake,
+                                       use_cache=self.use_cache)
+        self.step('explain', 'Model tells the plan', t0, {**_call(call), 'sent': facts})
+        body = call.text if call.ok else 'Here is your plan:\n' + '\n'.join(
+            f"{s['n']}. {s['kind']}: {s.get('topic', {}).get('name')}" for s in plan['steps'])
+        first = plan['steps'][0]
+        tail = ('\n\nSay "test me" to check step 1 now.' if first['kind'] in ('test_out', 'practise', 'unblock', 'review')
+                else '\n\nWhen you have studied step 1, say "test me".' if first['kind'] == 'learn' else '')
+        self.meta.update({'kind': 'plan', 'plan': plan, 'plan_id': saved['id']})
+        return (f'{lead}\n\n{body}' if lead else body) + tail, state
 
 
-def _plan(planner, door, slots: dict, trace: list, *, model, fake, use_cache) -> tuple[str, dict[str, Any]]:
-    t0 = time.perf_counter()
-    opts = planner.options()
-    programme, n = slots['programme'], int(slots['semesters_done'])
-    done = [c for c in opts.get('courses', []) if programme in c['programmes'] and c['semester'] is not None
-            and c['semester'] <= n]
-    _step(trace, 'mark_done', f'Count semesters 1–{n} as done' if n else 'No semesters done yet', t0, {
-        'programme': programme, 'semesters_done': n, 'courses': len(done),
-        'course_names': [f"S{c['semester']} {c['name']}" for c in done]})
-
-    t0 = time.perf_counter()
-    goal = GOALS[slots['goal']]
-    plan = planner.plan(programme=programme, goal=goal, done_courses=[c['id'] for c in done], steps=PLAN_STEPS)
-    if not plan.get('ok'):
-        _step(trace, 'engine', 'Engine plans', t0, {'error': plan.get('error')})
-        return f"I couldn't make the plan: {plan.get('error')}", {'kind': 'error'}
-    for st in plan['steps'][:3]:
-        st['materials'] = planner.materials([k['id'] for k in st.get('skills', [])])
-    _step(trace, 'engine', 'Engine plans', t0, {
-        'goal': plan['goal']['name'], 'journey': plan['journey'], 'claimed_topics': plan['claimed_topics'],
-        'steps': [f"{s['kind']}: {s.get('topic', {}).get('name')}" for s in plan['steps']], 'timing': plan['timing']})
-
-    t0 = time.perf_counter()
-    facts = {'student_said': {'goal': plan['goal']['name'], 'programme': PROGRAMME_NAMES[programme],
-                              'semesters_finished': n},
-             'courses_counted_done': len(done), 'readiness_now_percent': round(plan['journey']['readiness_now'] * 100),
-             'steps': [{'n': s['n'], 'do': s['kind'], 'topic': s.get('topic', {}).get('name'), 'course': s.get('course'),
-                        'semester': s.get('semester')} for s in plan['steps']]}
-    call = door.complete_text(call_type='chat_plan', system=EXPLAIN_SYSTEM, user=json.dumps(facts, ensure_ascii=False),
-                              model=model, fake=fake, use_cache=use_cache)
-    _step(trace, 'explain', 'Model tells the plan', t0, {**_call(call), 'sent': facts})
-    if call.ok:
-        reply = call.text
-    else:
-        reply = 'Here is your plan:\n' + '\n'.join(f"{s['n']}. {s['kind']}: {s.get('topic', {}).get('name')}"
-                                                   for s in plan['steps'])
-    return reply, {'kind': 'plan', 'plan': plan, 'done_courses': [c['name'] for c in done]}
+def turn(*, students, door, planner, notes_index, guide, conversation_id: int | None, message: str,
+         model: str | None = None, fake: bool | None = None, use_cache: bool = True) -> dict[str, Any]:
+    return Turn(students=students, door=door, planner=planner, notes_index=notes_index, guide=guide, model=model,
+                fake=fake, use_cache=use_cache).run(conversation_id, message)
