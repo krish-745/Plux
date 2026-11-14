@@ -285,7 +285,7 @@ export default function ChatPanel({ onCalled }: { onCalled?: () => void }) {
   const end = useRef<HTMLDivElement>(null)
   const lastQuestion = conv?.state.mode ? [...(conv.turns ?? [])].reverse().find((t) => t.meta?.question)?.meta.question : undefined
   const letters = lastQuestion && (lastQuestion.format === 'mcq' || lastQuestion.format === 'msq')
-    ? 'ABCDEFGH'.slice(0, lastQuestion.options?.length ?? 4).split('')
+    ? 'ABCDEFGH'.slice(0, lastQuestion.options?.length ?? (/\([eE]\)|(^|\s)[eE]\)/m.test(lastQuestion.text) ? 5 : 4)).split('')
     : []
 
   const refresh = () =>

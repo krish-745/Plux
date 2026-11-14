@@ -52,13 +52,19 @@ class Guide:
                 self._bank_key = key
             return self._bank
 
-    def items_for(self, card, types, exclude: set[str]) -> dict[str, Any]:
+    def items_for(self, card, types, exclude: set[str], keep: set[str] = frozenset()) -> dict[str, Any]:
+        """The card's checkable questions as engine Items. Questions written from our notes ('derived') come first:
+        their text and options are clean, while past-paper text often carries scan noise. Past papers are used only
+        when a topic has no note-based question left. `keep` are ids that must stay (already asked this session)."""
+        mine = [q for q in self.bank().values() if set(q['tests']) & card.leaves]
+        fresh = [q for q in mine if q['id'] not in exclude]
+        derived = [q for q in fresh if q['source'] == 'derived']
+        pick = {q['id'] for q in (derived or fresh)} | {q['id'] for q in mine if q['id'] in keep}
         out = {}
-        for q in self.bank().values():
-            if q['id'] in exclude or not (set(q['tests']) & card.leaves):
-                continue
-            d = q['difficulty'] if q['difficulty'] is not None else 5
-            out[q['id']] = types.Item(id=q['id'], tests=q['tests'], difficulty=(d - 5.5) / 2)
+        for q in mine:
+            if q['id'] in pick:
+                d = q['difficulty'] if q['difficulty'] is not None else 5
+                out[q['id']] = types.Item(id=q['id'], tests=q['tests'], difficulty=(d - 5.5) / 2)
         return out
 
     def question(self, qid: str) -> dict[str, Any]:
@@ -109,7 +115,7 @@ class Guide:
         mine = {a['question_id'] for a in attempts}
         answers = [types.Answer(item_id=a['question_id'], correct=bool(a['correct'])) for a in attempts
                    if a['answered_at'] is not None]
-        bank = self.items_for(card, types, seen - mine)
+        bank = self.items_for(card, types, seen, keep=mine)
         d = diagnose(card, answers, bank, 'test_out')
         return (tid, d.next_item, d) if d.next_item else (None, None, d)
 
