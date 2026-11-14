@@ -1,4 +1,4 @@
--- Documents, pages and provenance. Evidence only: nothing here is an official fact or an inferred relation.
+-- Documents: one row per source file. Evidence only: nothing here is an official fact or an inferred relation.
 CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE IF NOT EXISTS documents (
@@ -21,24 +21,3 @@ CREATE TABLE IF NOT EXISTS documents (
 );
 CREATE INDEX IF NOT EXISTS documents_course_idx ON documents (course_code);
 CREATE INDEX IF NOT EXISTS documents_type_idx ON documents (doc_type);
-
-CREATE TABLE IF NOT EXISTS document_pages (
-    id            bigserial PRIMARY KEY,
-    document_id   uuid NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
-    page          int  NOT NULL,
-    text          text NOT NULL,
-    extractor     text NOT NULL,         -- textlayer | chandra-fast | rapidocr
-    quality_flag  text NOT NULL DEFAULT 'ok',
-    UNIQUE (document_id, page)
-);
-
-CREATE TABLE IF NOT EXISTS reviews (
-    id          bigserial PRIMARY KEY,
-    table_name  text NOT NULL,
-    row_id      text NOT NULL,
-    reviewer    text NOT NULL,           -- team handle, never a name
-    decision    text NOT NULL,           -- verified | rejected | edited
-    before      jsonb,
-    after       jsonb,
-    at          timestamptz NOT NULL DEFAULT now()
-);

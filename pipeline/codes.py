@@ -51,15 +51,20 @@ def to_real(s):
 
 def extend():
     """Append an alias for any code seen in kg/, pipeline/ or kb/ that has none yet; old aliases never move."""
-    tab = dict(table())
-    depts = {k[:2] for k in tab}
+    depts = {k[:2] for k in table()}
     seen = set()
     for d in SCAN:
         for p in text_files(REPO / d):
             if p != ALIASES:
                 seen |= {a + b for a, b in CODE.findall(p.read_text(encoding="utf-8", errors="ignore")) if a in depts}
+    return append(seen)
+
+
+def append(codes):
+    """Append an alias for each code that has none yet (next free <dept>X<nn>); old aliases never move."""
+    tab = dict(table())
     used = set(tab.values())
-    for code in sorted(seen - set(tab)):
+    for code in sorted(set(codes) - set(tab)):
         n = 1
         while f"{code[:2]}X{n:02}" in used:
             n += 1

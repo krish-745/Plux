@@ -23,7 +23,7 @@ REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "Internal Scrapped Data"
 OCR = WORK / "02_ocr"
 OUT = WORK / "inventory.csv"
-ME_SYLLABUS = RAW / "course-curriculum/ME_mechanical-engineering/ME_B.Tech in Mechanical Engineering.pdf"
+ME_SYLLABUS = RAW / "curriculum/ME/b-tech-in-mechanical-engineering.pdf"
 CODE = re.compile(r"\b([A-Z]{2})\s?[-–]?\s?(\d{3,4})\b")
 SKIP = {".DS_Store"}
 
@@ -100,6 +100,11 @@ def text_of(path, sha):
             pr = Presentation(path)
             t = "\n".join(sh.text_frame.text for s in list(pr.slides)[:8] for sh in s.shapes if sh.has_text_frame)
             return t, "pptx", len(pr.slides)
+        elif ext == ".md":  # OCR text already in the raw folder (catalog type ocr)
+            return path.read_text(encoding="utf-8", errors="ignore")[:20000], "md", 1
+        elif ext == ".docx":
+            from inventory_prep import zip_text
+            return zip_text(path, r"word/document\.xml"), "docx", 1
         else:
             pages = 1
     except Exception:
@@ -108,6 +113,19 @@ def text_of(path, sha):
     if md.exists():
         return md.read_text(encoding="utf-8", errors="ignore")[:20000], "ocr", pages
     return "", ("no_text" if pages else "unreadable"), pages
+
+
+def agrees(row):
+    """The file's own text names its folder's course, counting old codes (confirmed map) and first-year pairs
+    as the same course. Option 2 of T015 part 7: these keep the catalogue's course and kind without a model check."""
+    if row["status"] == "agree":
+        return True
+    if row["status"] != "mismatch":
+        return False
+    from ocr_datalab import PAIRED, old_code_map
+    old = {k.removeprefix("old:"): v for k, v in old_code_map().items()}
+    same = lambda c: PAIRED.get(old.get(c, c), old.get(c, c))
+    return same(row["course"]) in {same(c) for c in row["path_codes"].split()}
 
 
 def codes_in(s):
@@ -120,7 +138,13 @@ def main():
     # the catalogue's own hash: for repaired files it differs from a fresh one, and plan() joins on it (never recompute it)
     cat_sha = {r["path"]: r["sha256_12"] for r in csv.DictReader((RAW / "catalog.csv").open(encoding="utf-8"))}
     rows = []
-    files = sorted(p for p in RAW.rglob("*") if p.is_file() and p.name not in SKIP)
+    from paths import GRAPH
+    if GRAPH == "cs":  # the CSE inventory was made from every raw file
+        files = sorted(p for p in RAW.rglob("*") if p.is_file() and p.name not in SKIP)
+    else:  # other graphs: only the catalogue rows the graph needs (ocr_datalab.in_scope), from the cleaned catalogue
+        from ocr_datalab import GRAPHS, in_scope
+        cat_rows = csv.DictReader((RAW / "catalog.csv").open(encoding="utf-8"))
+        files = sorted(RAW / r["path"] for r in cat_rows if in_scope(r, GRAPHS[GRAPH]["dept"]) and (RAW / r["path"]).exists())
     for i, p in enumerate(files):
         rel = p.relative_to(RAW).as_posix()
         sha = hashlib.sha256(p.read_bytes()).hexdigest()

@@ -94,6 +94,14 @@
       "credits": 2.5
     },
     {
+      "course_id": "IKX01",
+      "course_name": "Indian Knowledge System (IKS)",
+      "course_type": "Core",
+      "semester": 2,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
       "course_id": "MAX01",
       "course_name": "Calculus and Linear Algebra",
       "course_type": "Core",
@@ -466,6 +474,542 @@
       "course_name": "Computer Forensics",
       "course_type": "DE",
       "semester": 8,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CSX64",
+      "course_name": "Capstone Project",
+      "course_type": "Core",
+      "semester": 6,
+      "ltpc": "0-0-6-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CSX65",
+      "course_name": "Summer Internship / Summer Project",
+      "course_type": "Core",
+      "semester": 7,
+      "ltpc": "0-0-12-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CSX66",
+      "course_name": "Project - I",
+      "course_type": "Core",
+      "semester": 7,
+      "ltpc": "0-0-12-6",
+      "credits": 6
+    },
+    {
+      "course_id": "CSX67",
+      "course_name": "Project - II",
+      "course_type": "Core",
+      "semester": 8,
+      "ltpc": "0-0-16-8",
+      "credits": 8
+    },
+    {
+      "course_id": "CBX01",
+      "course_name": "Environmental Science and Engineering",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CBX02",
+      "course_name": "Introduction to Sustainable Engineering",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CBX03",
+      "course_name": "Bioprocess Engineering",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CEX04",
+      "course_name": "Construction Technology and Management",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CEX05",
+      "course_name": "Green Building",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CEX06",
+      "course_name": "Smart Transportation",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CEX07",
+      "course_name": "Industrial Pollution and Control",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CHX03",
+      "course_name": "Green Science and Technology",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CHX04",
+      "course_name": "Synthesis of Industrially Important Inorganic Molecules",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "CHX05",
+      "course_name": "Analytical Chemistry",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "ECX01",
+      "course_name": "Introduction to Communication System",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "ECX02",
+      "course_name": "Quantum Computing Fundamentals",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "EEX04",
+      "course_name": "Introduction to Electric Vehicle Technology",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX03",
+      "course_name": "Literature: Voices and Culture",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX04",
+      "course_name": "Diasporic Literature from South Asia",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX05",
+      "course_name": "Soft Skills",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX06",
+      "course_name": "Feminist Writing in India",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX07",
+      "course_name": "Language Human Mind and Indian Society",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX08",
+      "course_name": "Introductory Sociology",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX09",
+      "course_name": "Introduction to Demography",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX10",
+      "course_name": "Fundamentals of Management",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX11",
+      "course_name": "Data Science",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX12",
+      "course_name": "Introductory Microeconomics",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX13",
+      "course_name": "International Economics",
+      "course_type": "IDE",
+      "semester": 3,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX14",
+      "course_name": "Science, Technology and Society",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX15",
+      "course_name": "Healthcare Management",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX16",
+      "course_name": "Entrepreneurship",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX17",
+      "course_name": "Operations Management",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX18",
+      "course_name": "People Management",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX19",
+      "course_name": "Gender and Women's Studies: An Introduction",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX20",
+      "course_name": "Fundamentals of Speech Acoustics",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX21",
+      "course_name": "Globalization and Social Change",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX22",
+      "course_name": "Innovation and Entrepreneurship",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX23",
+      "course_name": "Financial Economics",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX24",
+      "course_name": "Development Economics",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX25",
+      "course_name": "IPR: Introduction, Application and Protection",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "2-0-2-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX26",
+      "course_name": "3Ls: Leadership, Literature and Life",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX27",
+      "course_name": "Gender in Indian Cinema",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX28",
+      "course_name": "Media and Linguistics",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX29",
+      "course_name": "Sociology of Development",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX30",
+      "course_name": "Industrial Psychology",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX31",
+      "course_name": "Business Ethics",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX32",
+      "course_name": "Critical and Creative Writing",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX33",
+      "course_name": "Forensic Linguistics",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "HSX34",
+      "course_name": "Supply Chain Management",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MAX04",
+      "course_name": "Introduction to Numerical Methods",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MAX05",
+      "course_name": "Complex Analysis",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MAX06",
+      "course_name": "An Introduction to Computational Commutative Algebra",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MAX07",
+      "course_name": "Partial Differential Equations",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MAX08",
+      "course_name": "Number Theory and Algebra",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MAX09",
+      "course_name": "Theory of Relativity",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MEX41",
+      "course_name": "Nonlinear Dynamics and Chaos",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MEX57",
+      "course_name": "Manufacturing Processes for Metallic Materials",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MEX58",
+      "course_name": "Automotive Technology",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MMX01",
+      "course_name": "Structure and Properties of Materials",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MMX02",
+      "course_name": "Microscopy and X-ray Diffraction",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "MMX03",
+      "course_name": "Nanomaterials",
+      "course_type": "IDE",
+      "semester": 7,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "PHX03",
+      "course_name": "Fundamentals of Electromagnetism",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "PHX04",
+      "course_name": "Waves and Particles",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "PHX05",
+      "course_name": "Fuel Cell Fundamentals",
+      "course_type": "IDE",
+      "semester": 4,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "PHX06",
+      "course_name": "Energy Materials Processing",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "PHX07",
+      "course_name": "Mechanics in Physics",
+      "course_type": "IDE",
+      "semester": 5,
+      "ltpc": "3-0-0-3",
+      "credits": 3
+    },
+    {
+      "course_id": "PHX08",
+      "course_name": "Photovoltaics and Fuel Cell Technology",
+      "course_type": "IDE",
+      "semester": 7,
       "ltpc": "3-0-0-3",
       "credits": 3
     }

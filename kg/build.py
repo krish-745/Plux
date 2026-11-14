@@ -22,6 +22,9 @@ def build(courses):
     """Return (graph, ontology, modules, errors) for a list of course dicts."""
     errors, nodes, part_of = [], {}, []
     course_by_id = {c["course_id"]: c for c in courses}
+    # a common stub and a programme's own file with one id would silently shadow each other
+    errors += [f"{i}: course defined twice" for i in sorted(course_by_id)
+               if sum(c["course_id"] == i for c in courses) > 1]
 
     def define(n, parent, course_id):
         if "ref" in n:  # reuse a node defined elsewhere instead of copying it
