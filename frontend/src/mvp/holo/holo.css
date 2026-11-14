@@ -121,7 +121,7 @@ body:has(:is(.hc-layer, .pk-layer)) .hc-dev-free { visibility: hidden; }
 .hd { --l: 0; position: relative; display: grid; perspective: 360px; }
 .hd-stage { grid-area: 1 / 1; display: grid; transform-style: preserve-3d; }
 .hd-stage > * { grid-area: 1 / 1; }
-.hd-l { display: block; width: 100%; height: 100%; }
+.hd-l { display: block; width: 100%; height: 100%; outline: 1px solid transparent; backface-visibility: hidden; }
 .hd-l > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .hd-shadow { display: block; color: rgb(0 0 0 / 0.5); filter: blur(1.6px); }
 .hd-shadow > svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: 1; }
@@ -129,8 +129,10 @@ body:has(:is(.hc-layer, .pk-layer)) .hc-dev-free { visibility: hidden; }
 .hd-shadow.solid { align-self: center; justify-self: center; width: 84%; height: 52%; border-radius: 50%; filter: none;
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0.14) 60%, transparent); }
 .mv-cf.new .hd-shadow { color: rgb(0 0 0 / 0.75); }
-/* a faded drawing is see-through: a lighter shadow, so its strokes do not read doubled */
-.mv-cf.fading .hd-shadow { color: rgb(0 0 0 / 0.26); }
+/* a faded drawing is see-through, so a shadow under it reads as a doubled, blurred stroke: it only lifts */
+.mv-cf.fading .hd-shadow { display: none; }
+/* group opacity on a turned layer is drawn offscreen and comes back stepped: fade the ink instead (same look at rest) */
+.hd-l > .ca.fading { opacity: 1; color: color-mix(in srgb, currentColor 50%, transparent); }
 /* a claimed or locked card is only an outline on the page: nothing for a shadow to fall on */
 :is(.mv-cf.claimed, .mv-cf.locked) .hd-shadow { display: none; }
 .hd-glow { display: none; }
