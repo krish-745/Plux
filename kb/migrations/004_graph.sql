@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS kg_nodes (
 );
 
 CREATE TABLE IF NOT EXISTS kg_edges (
-    id    bigserial PRIMARY KEY,                 -- so a reviews row can name one edge
+    id    bigserial PRIMARY KEY,                 -- so a later review log can name one edge
     src   text NOT NULL REFERENCES kg_nodes(id) ON DELETE CASCADE,
     dst   text NOT NULL REFERENCES kg_nodes(id) ON DELETE CASCADE,
     type  text NOT NULL CHECK (type IN ('part_of', 'requires', 'tests', 'covers', 'derived_from', 'needs')),

@@ -120,7 +120,7 @@ Status: approved by tech-pm, 2026-11-13. This section is the one schema doc T006
 ### Where edits live
 
 - The JSON files in `kg/` are the **seed**: reviewed in git, and the only input `build.py --load` reads.
-- The database is the **runtime copy**. Admin edits (PS §6) change the database and take effect at once; each one is logged in the `reviews` table from migration 001.
+- The database is the **runtime copy**. Admin edits (PS §6) change the database and take effect at once; where each one is logged is open (the `reviews` table was dropped with migrations 002 and 003, 2026-11-14).
 - `build.py --load` fills the `kg_*` tables only when they are empty, so a container restart keeps admin edits. `build.py --load --reset` empties and reloads them in one transaction, and throws away admin edits. A later command will write reviewed edits back to the JSON so they survive a reset.
 
 ### Tables
@@ -186,19 +186,19 @@ Each question gets a difficulty from 1 (easiest in the database) to 10 (hardest 
 D004 puts `layer` (academic, curated, inferred) and `status` (proposed, reviewed, verified, contested, rejected) on every node and edge. This schema leaves them out (tech-1, 2026-11-13). **Drift from D004, for its owner to settle.** What this costs:
 - a link a model guessed and a link a person checked look the same;
 - D004 lets planning trust only `reviewed` or `verified` prerequisites, so stream 5 has no way to tell them apart;
-- an admin approval (PS §6) is recorded only as a row in the `reviews` table (`table_name` + `row_id`; an edge's `row_id` is its `id`), not on the item itself.
+- an admin approval (PS §6) is recorded outside the item itself, as a row naming the table and row id (an edge's row id is its `id`). The table for that is not built yet: the old `reviews` table was dropped (2026-11-14).
 
-Today nothing is reviewed anyway: every tag and every `requires` link in the JSON is `proposed`. `review.by` holds team handles and goes only into `reviews.reviewer`, never into anything that ships. D004's `edge_evidence` table is deferred.
+Today nothing is reviewed anyway: every tag and every `requires` link in the JSON is `proposed`. `review.by` holds team handles and goes only into that log, never into anything that ships. D004's `edge_evidence` table is deferred.
 
 ### Shared tables (one owner each)
 
 - **`documents`** (001, stream 3) is the one home for source files. `build.py --load` inserts a row only for a `sources.json` sha256 that is missing, never updates one, and fills only `sha256`, `title` (the neutral `label`), `doc_type` (`kind`), `course_code` (the alias), `page_count` and `bucket = 'kg_seed'`. It never fills `dev_path`. `dev_only` stays at its default (`true`) until the product lead clears a document to ship. A note or question finds its document by `from_source` → `sources.json` sha256 → `documents.sha256`.
-- **Course codes in the database are aliases everywhere** (tech-1, 2026-11-13): `kg_courses.course_code`, and also stream 3's `documents.course_code` and 002 `courses.code`, so the two sides join on the same code and the shipped database is anonymous. `kb/src/kb/load.py` (taken over from stream 3 under T006) converts with `pipeline/codes.py` `to_alias()` when it fills `documents` and `courses`; still to write.
-- **Courses and programmes** are modelled twice: migration 002 (stream 3: `courses`, `programmes`, `programme_courses`) and `program.json` plus the course files here. **Open question for the tech lead and tech-3:** which is the one home? This is the core of T006. Default unless they object: official facts (code, title, credits, course prerequisites) live in 002; the skill tree lives in `kg_nodes`, `kg_topics` and `kg_skills`; `kg_courses` exists only until 002's `courses` and `programme_courses` are filled, then becomes a view over them. Two mismatches to settle first: 002's `course_type` values (`core | elective | open | lab | other`) differ from the JSON's (`Core`, `DE`, `IDE`), and `CSX39_AIDS` is a node id, not a course code.
+- **Course codes in the database are aliases everywhere** (tech-1, 2026-11-13): `kg_courses.course_code`, and also `documents.course_code`, so the two sides join on the same code and the shipped database is anonymous. `kb/src/kb/load.py` (taken over from stream 3 under T006) converts with `pipeline/codes.py` `to_alias()` when it fills `documents`.
+- **Courses and programmes** live only in `kg_courses` and the `program.json` files. Migration 002 (`courses`, `programmes`, `programme_courses`, `course_prerequisites`, `academic_rules`, `course_code_aliases`) was deleted on 2026-11-14, so there is no second home to reconcile. Official facts such as course prerequisites have no table yet.
 
 ### Notes and chunks: open question for the tech lead
 
-Migration 003 (`chunks`) cut document pages into pieces for free-text search; the table is not in the current database. Notes are cut differently (by topic, across pages), so a note does not map onto chunks. There is no vector table and no full-text column for notes since `kg_note_windows` and `kg_notes.tsv` were removed (2026-11-13). Open: whether notes get text search or vectors at all, and if so where.
+Migrations 002 and 003 (page-anchored `chunks`, `document_pages`) were deleted on 2026-11-14. Notes are cut differently (by topic, across pages), so a note does not map onto chunks. There is no vector table and no full-text column for notes since `kg_note_windows` and `kg_notes.tsv` were removed (2026-11-13). Open: whether notes get text search or vectors at all, and if so where.
 
 ### Gaps against D004
 
