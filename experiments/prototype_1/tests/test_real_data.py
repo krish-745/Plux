@@ -159,3 +159,20 @@ def test_verifier_rejects_two_courses_from_one_de_slot_and_planner_never_makes_o
     plan = {"semesters": {"6": ["CSX29", "CSX30"]}}
     out = verify_plan(plan, prof, kg, {}, {})
     assert any("DE-I allows one course" in x for x in out), out
+
+
+def test_full_run_writes_every_version_and_the_reports(tmp_path):
+    _real_world()  # skips when the graph or students are not pulled
+    import sqlite3
+
+    from experiments.prototype_1 import full_run
+
+    full_run.main(["--students", "N01", "--weeks", "1", "--out", str(tmp_path)])
+    for name in ("N01_semester_plan.md", "N01_weekly_plans.md", "N01_versions.md", "N01_plans.sqlite", "summary.md"):
+        assert (tmp_path / name).exists(), name
+    n = sqlite3.connect(tmp_path / "N01_plans.sqlite").execute("select count(*) from plan_versions").fetchone()[0]
+    rows = [x for x in (tmp_path / "N01_versions.md").read_text().splitlines() if x.startswith("| ") and x[2].isdigit()]
+    assert len(rows) == n > 2  # one row per saved version, including the two commands
+    assert "T5_STUDENT_OVERRIDE" in "".join(rows) and "T6_GOAL_SWITCH" in "".join(rows)
+    # the two commands re-solve the semester plan, so the report lists them
+    assert "T5_STUDENT_OVERRIDE" in (tmp_path / "N01_semester_plan.md").read_text()
