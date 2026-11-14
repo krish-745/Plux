@@ -29,3 +29,6 @@ kg/*.pdf
 data/cache/
 evals/out/
 *.egg-info/
+# scraped open courseware corpus and its source archives (13.5 GB + 8.5 GB): never commit
+External Scrapped Data/
+External Scrapped Data (source archives)/
