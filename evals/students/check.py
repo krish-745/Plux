@@ -120,6 +120,11 @@ def main():
         extra = set(p) - VISIBLE_KEYS
         ok(not extra, f"{sid}: visible file carries fields a student wouldn't give the app: {extra}")
         meta = h.get("meta", {})
+        # one DE per slot (tech-2's rule)
+        from generate import DE_SLOT
+        for c_list in (p["courses_completed"], (h.get("withheld") or {}).get("courses_completed", [])):
+            used = [DE_SLOT[c["code"]] for c in c_list if c["code"] in DE_SLOT]
+            ok(len(used) == len(set(used)), f"{sid}: two completed courses in one DE slot: {used}")
         # a transcript CGPA must equal the credit-weighted mean of the grades shown
         graded = [c for c in p["courses_completed"] if c["grade_point"] is not None]
         if p["cgpa"]["source"] == "transcript" and graded:

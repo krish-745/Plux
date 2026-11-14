@@ -61,6 +61,8 @@ CSE_CORE = {
         ("CSX27", "Internet of Things", 4.5), ("CSX31", "Software Engineering", 3)],
     7: [("CSX35", "Pattern Recognition", 3), ("CSX46", "Graph Theory", 3), ("CSX36", "Principles of Programming Languages", 3)],
 }
+# One DE per slot, slots by semester (tech-2). Only slots we've been told; a later course in a used slot is skipped.
+DE_SLOT = {"CSX35": "DE-II", "CSX36": "DE-II"}
 # Which cards a course grade tells us about (grade is derived from the hidden mastery of these).
 COURSE_CARDS = {
     "CSX02": ["arrays"], "CSX03": ["arrays", "search_trees"], "CSX06": ["recursion", "graphs"],
@@ -307,12 +309,17 @@ def build_visible(rng, sid, spec, h):
     pname, in_mvp = PROGRAMMES[prog]
 
     # courses completed, from the real catalogue
-    courses, done_sems = [], range(1, sem)
+    courses, done_sems, slots_used = [], range(1, sem), set()
     cgpa_target = 5 + 4.6 * h["general_ability"]
     for s in done_sems:
         table = COMMON_Y1.get(s) or (CSE_CORE.get(s, []) if prog == "cse" else [])
         for code, title, cr in table:
-            gp = grade_point(rng, h, code, cgpa_target)
+            gp = grade_point(rng, h, code, cgpa_target)  # drawn even when skipped, so the RNG stream doesn't move
+            slot = DE_SLOT.get(code)
+            if slot in slots_used:
+                continue
+            if slot:
+                slots_used.add(slot)
             courses.append({"code": code, "title": title, "credits": cr, "semester": s,
                             "grade_point": gp, "source": "transcript", "strength": "strong",
                             "as_of": semester_end(sem, s)})
