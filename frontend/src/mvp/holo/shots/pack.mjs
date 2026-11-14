@@ -57,8 +57,17 @@ await c.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, d
 await c.send('Page.navigate', { url: BASE }); await c.once('Page.loadEventFired'); await sleep(3000)
 const t0 = Date.now()
 await ev(`window.__done = 0; document.querySelector('.hc-dev-pack').click(); true`)
+// the pack never tears itself: wait, check it is still whole, then drag across its top
+await sleep(1800)
+console.log('whole after 1.8s:', await ev(`!document.querySelector('.pk-layer[data-torn]') && !document.querySelector('.pk-flap.on')`))
+const r = await ev(`(() => { const b=document.querySelector('.pk-hit').getBoundingClientRect(); return [b.x,b.y,b.width,b.height] })()`)
+const [hx, hy, hw, hh] = r, ty = hy + hh * 0.14
+await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: hx + hw * 0.12, y: ty })
+await c.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: hx + hw * 0.12, y: ty, button: 'left', buttons: 1, clickCount: 1 })
+for (let i = 1; i <= 40; i++) { await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: hx + hw * (0.12 + 0.8 * i / 40), y: ty, button: 'left', buttons: 1 }); await sleep(16); if (i === 16) await shot('h5-tear-mid@2x.png') }
+await c.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: hx + hw * 0.92, y: ty, button: 'left', buttons: 0, clickCount: 1 })
 const freeze = (v) => ev(`window.__holoClock && (window.__holoClock.scale = ${v}); true`)
-let tearShot = false, bitsShot = false, settledAt = 0
+let tearShot = true, bitsShot = false, settledAt = 0
 for (let i = 0; i < 400; i++) {
   const s = await ev(`(() => { const f=document.querySelector('.pk-flap'); const bits=document.querySelectorAll('.pk-bit').length; const turn=document.querySelector('.hc-layer .hc-turn'); const m=turn&&/rotateY\\(([-\\d.]+)deg/.exec(turn.style.transform); return { on: !!(f && f.classList.contains('on')), torn: !!document.querySelector('.pk-layer[data-torn]'), bits, ang: m ? +m[1] : -1 } })()`)
   if (!tearShot && s.on && !s.torn) { await sleep(120); await freeze(0); await sleep(200); await shot('h5-tear-mid@2x.png'); await freeze(1); tearShot = true; continue }

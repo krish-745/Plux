@@ -4,12 +4,13 @@
  * team's own card-pack demo (pouch.ts, NOTICE.md); once it is torn the card is fired up out of the pack and becomes an
  * ordinary open card (OpenCard.tsx), which turns over to its back.
  *
- * The sequence, about 1.7 s: the pack flies in; nobody touching it, it tears itself across the top after 0.25 s (or the
- * pointer drags the tear); the torn strip slides off; the card rises out in its foil with a short burst of confetti in
- * its own colours (36 pieces, gone in 0.9 s); the card settles into the open view. A click off the pack or Escape skips
- * to the end, the card's last flight cut to about 150ms. Sound is off until someone turns it on with the button in the corner (the sfx hooks are in pouch.ts).
+ * The pack flies in and waits, swaying a little, until the student tears it: a drag across the top (past 60% it rips the
+ * rest of the way), or Enter or Space on the focused pack. It never tears itself. Then: the torn strip slides off; the card rises out in its foil with a short burst of confetti in
+ * its own colours (36 pieces, gone in 0.9 s); the card settles into the open view. Escape skips to the end, the card's
+ * last flight cut to about 150ms. Sound is off until someone turns it on with the button in the corner (the sfx hooks are in pouch.ts).
  *
- * Reduced motion: no flight in, no tear to watch, no confetti; the card fades in under a "Proven" stamp.
+ * Reduced motion: no flight in, no tear to watch, no confetti; a press or Enter opens it and the card fades in under a
+ * "Proven" stamp. Nothing happens without input.
  */
 import { useEffect, useRef, useState } from 'react'
 import { proxy, ref } from 'valtio'
@@ -69,7 +70,6 @@ function Show({ p }: { p: Packed }) {
   const [torn, setTorn] = useState(false)
   const [loud, setLoud] = useState(sound.on)
   const [said, say] = useState('')
-  const skip = useRef<() => void>(() => {})
 
   function close() {
     setState('out')
@@ -101,7 +101,6 @@ function Show({ p }: { p: Packed }) {
       rushCard()
     }
     const key = (e: KeyboardEvent) => e.key === 'Escape' && jump()
-    skip.current = jump
     const gone = () => clear()
     addEventListener('keydown', key)
     addEventListener('hashchange', gone)
@@ -125,7 +124,7 @@ function Show({ p }: { p: Packed }) {
   return (
     <>
       <div className="pk-layer" data-state={state} data-torn={torn ? '' : undefined} data-still={reduce ? '' : undefined} role="dialog" aria-modal="true" aria-label={`A new card: ${p.skill.t}`}>
-        <div className="pk-backdrop" aria-hidden="true" onClick={() => skip.current()} />
+        <div className="pk-backdrop" aria-hidden="true" />
         <div ref={stage} className="pk-stage" />
         <button className="pk-sound" type="button" aria-pressed={loud} aria-label="Sound" onClick={toggleSound}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -142,7 +141,7 @@ function Show({ p }: { p: Packed }) {
             </g>
           </svg>
         </button>
-        {!torn && <p className="pk-hint">{reduce ? 'Press the pack to open it' : 'Drag across the top to tear it open, or wait'}</p>}
+        {!torn && <p className="pk-hint">{reduce ? 'Press the pack to open it' : 'Drag across the top to tear it open'}</p>}
         {reduce && torn && (
           <p className="pk-stamp" aria-hidden="true">
             Proven

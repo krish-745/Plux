@@ -48,10 +48,11 @@ const SKINS: [string, string][] = [
 /** the ribbons and the confetti, in the foil's warm colours instead of a rainbow */
 const BANDS = ['#f2a65a', '#e9a8a0', '#f9e27a', '#b9d68a', '#e89a3c', '#d98b6a', '#f6d2a2']
 const NR = 35
-/** 36 bits of confetti, each gone 0.9 s after it leaves the pack; the pack tears itself 0.25 s after it appears */
+/** 36 bits of confetti, each gone 0.9 s after it leaves the pack. The pack never tears itself: the student tears it. */
 const BITS = 36
 const LIFE = 0.9
-const AUTO = 250
+/** dragged past this share of the way across, the tear finishes on its own */
+const DONE_AT = 0.6
 const CY = 107.5
 const SPAN = 1500
 const TIP = 36
@@ -119,7 +120,7 @@ export function mountPack(o: PackOpts) {
   const slot = el('i', 'pk-slot')
   const hit = el('button', 'pk-hit')
   hit.type = 'button'
-  hit.setAttribute('aria-label', 'A card pack. Drag across the top to tear it open, or press to open it.')
+  hit.setAttribute('aria-label', reduce ? 'A card pack. Press to open it.' : 'A card pack. Drag across the top to tear it open, or press Enter.')
   pack.append(front, back, flap, slot, hit)
   scene.append(flow, pack)
   root.append(ground, scene)
@@ -434,13 +435,20 @@ export function mountPack(o: PackOpts) {
     tear.ph.to = -(8 + tear.p.to * 22) - clamp(-dy * 0.2, 0, 24)
     drag.k = (drag.k || 0) + ((clamp(dy / Math.max(60, Math.abs(dx)), -0.7, 0.7) * PW) / PH - (drag.k || 0)) * 0.3
     steer(jag, tear.p.x, tear.dir, drag.k)
+    /* past 60% the rest rips on its own */
+    if (tear.p.to >= DONE_AT) {
+      if (hit.hasPointerCapture(drag.id)) hit.releasePointerCapture(drag.id)
+      wasDrag = true
+      drag = null
+      finishTear(0.18)
+    }
   }
   const letGo = (e: PointerEvent | Event) => {
     if (!drag || ('pointerId' in e && e.pointerId !== undefined && e.pointerId !== drag.id)) return
     wasDrag = drag.moved
     drag = null
     if (!wasDrag || state !== 'idle') return
-    if (tear.p.to > 0.55) return finishTear(0.18)
+    if (tear.p.to >= DONE_AT) return finishTear(0.18)
     sfx()?.boing()
     /* the flap relaxes and stays half torn */
     pack.classList.remove('held', 'tug')
@@ -451,7 +459,14 @@ export function mountPack(o: PackOpts) {
     if (wasDrag && e.detail) return (wasDrag = false)
     if (state === 'enter') state = 'idle'
     if (state !== 'idle') return
-    /* a press tears it for you, from either side; press one already half torn and it rips the rest of the way, fast */
+    /* A pointer tears it only by dragging across the top: a plain press just jiggles it. Enter or Space (a click with
+       no detail) plays the tear, the keyboard's way to do it. With reduced motion a press or a key opens it. */
+    if (e.detail && !reduce) {
+      sfx()?.boing()
+      P.rz.v += (Math.random() < 0.5 ? -1 : 1) * 90
+      squeeze.v -= 4
+      return
+    }
     if (!tear.p.to) tear.dir = Math.random() < 0.5 ? -1 : 1
     start()
     finishTear(tear.p.to ? 0.18 : 0.55)
@@ -697,15 +712,6 @@ export function mountPack(o: PackOpts) {
     sfx()?.arrive()
   }
   const settle = setTimeout(() => state === 'enter' && (state = 'idle'), reduce ? 0 : 950)
-  /* nobody has taken hold of it: it tears itself open */
-  const auto = setTimeout(() => {
-    if (drag || tear.p.to || (state !== 'enter' && state !== 'idle')) return
-    state = 'idle'
-    tear.dir = Math.random() < 0.5 ? -1 : 1
-    start()
-    finishTear(0.3)
-    if (reduce) open()
-  }, AUTO)
   frame(0)
   const off = onTick(frame)
 
@@ -715,7 +721,6 @@ export function mountPack(o: PackOpts) {
     /** straight to the end: it is open, the card is out, no confetti */
     skip() {
       if (state === 'open') return
-      clearTimeout(auto)
       state = 'idle'
       if (!tear.dir) tear.dir = 1
       start()
@@ -728,7 +733,6 @@ export function mountPack(o: PackOpts) {
       gone = true
       off()
       clearTimeout(settle)
-      clearTimeout(auto)
       removeEventListener('pointermove', track)
       removeEventListener('resize', resize)
       sfx()?.rip(0)
