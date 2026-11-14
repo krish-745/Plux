@@ -4,10 +4,10 @@
  * team's own card-pack demo (pouch.ts, NOTICE.md); once it is torn the card is fired up out of the pack and becomes an
  * ordinary open card (OpenCard.tsx), which turns over to its back.
  *
- * The sequence, about 1.6 s: the pack flies in; nobody touching it, it tears itself across the top after 0.6 s (or the
+ * The sequence, about 1.7 s: the pack flies in; nobody touching it, it tears itself across the top after 0.25 s (or the
  * pointer drags the tear); the torn strip slides off; the card rises out in its foil with a short burst of confetti in
  * its own colours (36 pieces, gone in 0.9 s); the card settles into the open view. A click off the pack or Escape skips
- * to the end. Sound is off until someone turns it on with the button in the corner (the sfx hooks are in pouch.ts).
+ * to the end, the card's last flight cut to about 150ms. Sound is off until someone turns it on with the button in the corner (the sfx hooks are in pouch.ts).
  *
  * Reduced motion: no flight in, no tear to watch, no confetti; the card fades in under a "Proven" stamp.
  */
@@ -15,7 +15,8 @@ import { useEffect, useRef, useState } from 'react'
 import { proxy, ref } from 'valtio'
 import { useTrack } from '@/base/store'
 import { PROOF_WORD, type Skill } from '@/base/journey'
-import { openCard, opened } from './OpenCard'
+import { openCard, opened, rushCard } from './OpenCard'
+import { ART, artFor } from '../ChalkArt'
 import { mountPack } from './pouch'
 import { holoOf, sidesOf } from './skill'
 import { sound, startSound } from './sfx'
@@ -86,6 +87,7 @@ function Show({ p }: { p: Packed }) {
       reduce,
       say,
       colors: colorsOf(s),
+      emboss: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ART[artFor(s.id, s.art)]!.map((k) => `<path d="${k.d}"/>`).join('')}</svg>`,
       onOpen: (slot, out) => {
         setTorn(true)
         openCard(slot, { ...sidesOf(s), ...holoOf(s), bare: true, home: p.home, kick: out.kick, mouth: out.mouth, onClose: close })
@@ -93,8 +95,13 @@ function Show({ p }: { p: Packed }) {
     })
     m.hit.focus({ preventScroll: true })
     /* before it is torn, Escape skips to the end; after, the open card has it. A new screen takes the pack away. */
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && !opened.card && m.skip()
-    skip.current = () => !opened.card && m.skip()
+    const jump = () => {
+      if (opened.card) return
+      m.skip()
+      rushCard()
+    }
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && jump()
+    skip.current = jump
     const gone = () => clear()
     addEventListener('keydown', key)
     addEventListener('hashchange', gone)

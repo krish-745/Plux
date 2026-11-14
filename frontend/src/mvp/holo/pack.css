@@ -79,6 +79,9 @@
 .pk-foot.pk-l { left: 9%; }
 .pk-foot.pk-r { right: 9%; }
 .pk-fin { position: absolute; left: 45%; width: 10%; top: 0; bottom: 0; background: repeating-linear-gradient(rgb(0 0 0 / 0.14) 0 1px, transparent 1px 4px), linear-gradient(90deg, rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.18) 45%, rgb(0 0 0 / 0.22)); }
+/* the card's drawing pressed into the front: a darker orange, lit along its lower edge */
+.pk-emboss { position: absolute; left: 27%; top: 47%; width: 46%; aspect-ratio: 1; color: rgb(60 22 0 / 0.25); filter: drop-shadow(0 1px 0 rgb(255 236 210 / 0.35)); pointer-events: none; }
+.pk-emboss svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .pk-mark.pk-sm { left: 0; right: 0; top: 22%; text-align: center; font-size: calc(var(--pw) * 0.11); }
 .pk-blurb { position: absolute; left: 10%; right: 10%; top: 42%; margin: 0; text-align: center; font: 500 calc(var(--pw) * 0.05) / 1.5 var(--ui); color: rgb(255 248 236 / 0.86); }
 

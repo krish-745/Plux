@@ -43,14 +43,19 @@ export interface OpenSpec {
 }
 type Opened = OpenSpec & { from: Element; n: number }
 
-export const opened = proxy({ card: null as Opened | null, closing: false })
+export const opened = proxy({ card: null as Opened | null, closing: false, rush: false })
 let count = 0
 
 /** opens a card from the element it sits in. Does nothing while another card is open. */
 export function openCard(from: Element, spec: OpenSpec) {
   if (opened.card) return
   opened.closing = false
+  opened.rush = false
   opened.card = ref({ ...spec, from, n: ++count })
+}
+/** the card on its way out lands now: its flight is cut to about 150ms (a skipped pack) */
+export function rushCard() {
+  if (opened.card) opened.rush = true
 }
 /** puts the open card back */
 export function closeCard() {
@@ -181,8 +186,13 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
         p.rz.to = card.rot ?? 0
       }
     }
+    let rushed = false
     const off = onTick((dt) => {
       t += dt
+      if (!closing && !rushed && opened.rush) {
+        rushed = true
+        for (const s of Object.values(p)) s.set(0.15, 0)
+      }
       stepAll(Object.values(p), dt)
       draw()
       const settled = p.x.still(1) && p.y.still(1) && p.s.still(0.004)

@@ -28,6 +28,8 @@ export interface PackOpts {
   mark: string
   /** printed small, top right */
   series: string
+  /** the card's drawing, as SVG markup, pressed into the middle of the front */
+  emboss?: string
   reduce: boolean
   /** torn open: the card leaves from `slot`, fired up at `kick` px/s, and is inside the pack below `mouth()` */
   onOpen: (slot: HTMLElement, out: { kick: number; mouth: () => number }) => void
@@ -46,10 +48,10 @@ const SKINS: [string, string][] = [
 /** the ribbons and the confetti, in the foil's warm colours instead of a rainbow */
 const BANDS = ['#f2a65a', '#e9a8a0', '#f9e27a', '#b9d68a', '#e89a3c', '#d98b6a', '#f6d2a2']
 const NR = 35
-/** 36 bits of confetti, each gone 0.9 s after it leaves the pack; the pack tears itself 0.6 s after it appears */
+/** 36 bits of confetti, each gone 0.9 s after it leaves the pack; the pack tears itself 0.25 s after it appears */
 const BITS = 36
 const LIFE = 0.9
-const AUTO = 600
+const AUTO = 250
 const CY = 107.5
 const SPAN = 1500
 const TIP = 36
@@ -107,7 +109,7 @@ export function mountPack(o: PackOpts) {
   flow.append(rays)
   if (!o.fan) flow.style.display = 'none'
   const pack = el('div', 'pk-pack')
-  const front = el('div', 'pk-skin pk-front', `<span class="pk-tag">Tear here ⟶</span><span class="pk-lips"><i class="pk-lip"></i></span><span class="pk-series">${esc(o.series)}</span><b class="pk-mark">${esc(o.mark)}</b><span class="pk-foot pk-l">Funda</span><span class="pk-foot pk-r">1 card</span>`)
+  const front = el('div', 'pk-skin pk-front', `<span class="pk-tag">Tear here ⟶</span><span class="pk-lips"><i class="pk-lip"></i></span><span class="pk-series">${esc(o.series)}</span><b class="pk-mark">${esc(o.mark)}</b>${o.emboss ? `<span class="pk-emboss" aria-hidden="true">${o.emboss}</span>` : ''}<span class="pk-foot pk-l">Funda</span><span class="pk-foot pk-r">1 card</span>`)
   const back = el('div', 'pk-skin pk-back', '<i class="pk-fin"></i><b class="pk-mark pk-sm">Funda</b><p class="pk-blurb">One card, earned</p>')
   front.setAttribute('aria-hidden', 'true')
   back.setAttribute('aria-hidden', 'true')
