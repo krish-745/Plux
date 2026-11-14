@@ -30,6 +30,8 @@ def harness():
         pkg.__path__ = [str(REPO / "engine")]
         sys.modules["engine"] = pkg
     from evals.sim import model
+    if os.environ.get("T020_GUESS"):  # side run only: change sim-1's guessing floor
+        model.GUESS = float(os.environ["T020_GUESS"])
     from evals.sim.items import bank
     from evals.sim.validity import load_hidden
     return types.SimpleNamespace(

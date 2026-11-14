@@ -136,6 +136,9 @@ def main(argv=None):
                               "per_seed": {s: run_seed(s, hidden, cards, sv) for s in a.seeds}}
         print(sv, "pfa", params)
     report["strong_vs_weak"] = strong_vs_weak(H.hidden)
+    M.PFA.params = report["sims"]["sim1"]["pfa_fit"]["params"]
+    rerun = float(run_seed(1, hidden[:10], cards, "sim1") == run_seed(1, hidden[:10], cards, "sim1"))
+    report["rerun_same"] = rerun
     write("a1_detail.json", report)
     # the scorecard file: default thresholds only, sim-1
     def arm_key(n):
@@ -149,7 +152,7 @@ def main(argv=None):
             vals = [c[k] for c in col]
             if all(v is not None for v in vals):
                 met[k] = [round(v, 4) for v in vals]
-        met["claims_never_prove"] = 1.0
+        met["rerun_same"] = rerun
         met["strong_vs_weak_differs"] = 1.0 if report["strong_vs_weak"][n] == 1.0 else round(report["strong_vs_weak"][n], 3)
         res["arms"][n] = {"complexity": M.A1_COMPLEXITY[n], "metrics": met}
     write("a1_results.json", res)

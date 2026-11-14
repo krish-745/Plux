@@ -27,6 +27,7 @@ SESSION_DAYS = [w * 7 + d for w in range(6) for d in (1, 3, 5)]
 HORIZON = 42.0
 PER_SESSION = 4
 CHECK_READY = 0.6
+SPACING = float(__import__("os").environ.get("T020_SPACING", "1.8"))  # stand-in spacing effect per passed review
 
 
 # ---------------------------------------------------------------- simulators
@@ -88,7 +89,7 @@ def _mk_variants():
         def answer(self, item, day, allow_hint=True):
             a = super().answer(item, day, allow_hint)
             if a.correct and not a.hinted:
-                self.half_life_days = min(365.0, self.half_life_days * 1.8)
+                self.half_life_days = min(365.0, self.half_life_days * SPACING)
             return a
 
     class Sim1Spacing(_Spacing, base):
@@ -129,6 +130,7 @@ class Run:
     flags: int = 0
     answers: int = 0
     checks: int = 0
+    demoted: int = 0
     pred: list = field(default_factory=list)  # (predicted P(correct), outcome) before each answer
     belief_err: list = field(default_factory=list)  # (belief - truth) after each answer
 
@@ -197,21 +199,47 @@ def run_card(h, card, seed, mastery_arm, *, diag=None, struggle=None, review=Non
             tutor.theta = math.log(max(belief, 0.01) / max(1 - belief, 0.01))
 
     step_down = 0.0
-    proven = False
+    state = "learning"
     fails_in_review = 0
     next_review = None
     last_use: dict[str, int] = {}
-    for day in SESSION_DAYS:
-        if quiz and day >= 21 and not getattr(run, "_quizzed", False):
-            run._quizzed = True
+    session_days = set(SESSION_DAYS)
+
+    def prove(day):
+        nonlocal state, next_review, fails_in_review
+        state, fails_in_review = "proven", 0
+        if review is not None:
+            review.start(day)
+            next_review = review.next_day()
+
+    for d in range(1, int(HORIZON) + 1):
+        day = float(d)
+        if quiz and d == 21:
             qi = max(checks, key=lambda i: i.difficulty)
-            o = Obs(f"quiz:{card}", H.to_elo(qi.difficulty), quiz == "strong", False, True, "quiz", 21.0, 0.5)
+            o = Obs(f"quiz:{card}", H.to_elo(qi.difficulty), quiz == "strong", False, True, "quiz", day, 0.5)
             for m in models:
                 m.observe(o)
-            run.after_quiz = [(m.proven, None if m.belief() is None else round(m.belief(), 4)) for m in models]
-            proven = mastery_arm.proven
-        if proven and stop_on_proven:
-            continue  # practice stops once Proven; reviews are handled below
+            run.after_quiz = [m.state() for m in models]
+            if stop_on_proven and state == "learning" and mastery_arm.proven:
+                prove(day)
+        if state == "proven":
+            if review is not None and next_review is not None and d >= next_review:
+                it = checks[run.reviews % len(checks)]
+                o = feed(it, day, "review", False)
+                run.reviews += 1
+                review.record(day, o.correct)
+                fails_in_review = 0 if o.correct else fails_in_review + 1
+                if fails_in_review >= 2:  # CARD-11: two failed reviews return the card to Practising
+                    state, run.demoted = "learning", run.demoted + 1
+                else:
+                    next_review = review.next_day()
+            if state == "proven":
+                run.proven_days += 1
+                if sim.effective(card, day) < GOAL_LEVEL:
+                    run.lapsed_days += 1
+                continue
+        if d not in session_days:
+            continue
         for _ in range(PER_SESSION):
             target = sig(tutor.theta) - step_down
             it = min(practice, key=lambda i: (abs(i.difficulty - target), last_use.get(i.id, -1), i.id))
@@ -224,41 +252,22 @@ def run_card(h, card, seed, mastery_arm, *, diag=None, struggle=None, review=Non
                     sim.correct_misconception(card)
                     step_down = 0.2
                     struggle.hist.clear()
+            if stop_on_proven and mastery_arm.proven:
+                prove(day)
+                break
         step_down = max(0.0, step_down - 0.1)
-        if sig(tutor.theta) >= CHECK_READY:
-            fresh = [i for i in checks if i.id not in seen]
+        if state == "learning" and sig(tutor.theta) >= CHECK_READY:
+            # the hardest unseen check first: a goal-level unseen variant (CARD-09), then the next hardest
+            fresh = sorted((i for i in checks if i.id not in seen), key=lambda i: (-i.difficulty, i.id))
             it = fresh[0] if fresh else checks[run.answers % len(checks)]
             feed(it, day, "check", False)
-        if not proven and mastery_arm.proven:
-            proven = True
-            if review is not None:
-                review.start(day)
-                next_review = review.next_day()
+            if stop_on_proven and mastery_arm.proven:
+                prove(day)
 
     first = track[id(mastery_arm)]
     if first:
         run.proven_at, run.proven_day, run.truth_at_proven = first[:3]
         run.checks_at_proven = first[3]
-    # after Proven: daily walk to the horizon, reviews on the A2 schedule
-    if first and stop_on_proven:
-        day = first[1]
-        d = math.floor(day) + 1
-        state_proven = True
-        while d <= HORIZON:
-            if review is not None and next_review is not None and d >= next_review:
-                it = checks[run.reviews % len(checks)]
-                a = sim.answer(it, float(d), allow_hint=False)
-                run.reviews += 1
-                review.record(float(d), a.correct)
-                fails_in_review = 0 if a.correct else fails_in_review + 1
-                if fails_in_review >= 2:
-                    state_proven = False
-                next_review = review.next_day()
-            if state_proven:
-                run.proven_days += 1
-                if sim.effective(card, float(d)) < GOAL_LEVEL:
-                    run.lapsed_days += 1
-            d += 1
     run.truth_end = sim.effective(card, HORIZON)
     run.track = track
     return run

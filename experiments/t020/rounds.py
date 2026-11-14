@@ -159,6 +159,30 @@ def run_path(path, hidden, cards, sim_variant, seeds=SEEDS):
     return per_seed
 
 
+def personas_and_worst(path, hidden, cards, sim_variant):
+    """Seed 1: per persona (N01-N03) false-Proven, proven share and reached goal; the 3 worst Proven calls."""
+    H = harness()
+    d, m, r, s = path
+    calls, per = [], {}
+    for h in hidden:
+        for c in cards:
+            arm = mastery(m)(H, c)
+            run = run_card(h, c, 1, arm, diag=DIAG[d], review=REVIEW[r](),
+                           struggle=STRUGGLE[s]() if STRUGGLE[s] else None, sim_variant=sim_variant)
+            if run.proven_at:
+                calls.append((run.truth_at_proven, h["id"], c, run.checks_at_proven, round(run.truth_end, 3)))
+            if h["id"].startswith("N"):
+                per.setdefault(h["id"], []).append(run)
+    out = {"worst": [{"truth_at_proven": round(t, 3), "student": sid, "card": c, "checks": k, "truth_end": e}
+                     for t, sid, c, k, e in sorted(calls)[:3]]}
+    for sid, runs in per.items():
+        pr = [x for x in runs if x.proven_at]
+        out[sid] = {"proven_share": round(len(pr) / len(runs), 3),
+                    "false_proven": round(statistics.mean(x.truth_at_proven < GOAL_LEVEL for x in pr), 3) if pr else None,
+                    "reached_goal": round(statistics.mean(x.truth_end >= GOAL_LEVEL for x in runs), 3)}
+    return out
+
+
 def strong_vs_weak(path, hidden):
     """Gate: same persona, strong vs weak day-21 quiz, does the mastery arm's state right after differ?"""
     H = harness()
@@ -183,7 +207,7 @@ COMPLEX = {"fixed": 1, "engine": 1, "none": 0, "irt": 2, "elo_sd": 2, "prd_bar":
            "wheel_spin": 1, "engine_2of3": 1, "str03": 1, "str03_plus": 2}
 
 
-def results_file(name, paths, rows, svw, sim_variant, baseline):
+def results_file(name, paths, rows, svw, sim_variant, baseline, rerun):
     res = {"experiment": name, "stage": "all", "baseline": baseline,
            "harness": f"{provenance()['harness']} ({sim_variant})", "arms": {}}
     for label, path in paths.items():
@@ -193,9 +217,8 @@ def results_file(name, paths, rows, svw, sim_variant, baseline):
             vals = [p[k] for p in per]
             if all(v is not None for v in vals):
                 met[k] = [round(v, 4) for v in vals]
-        met["claims_never_prove"] = 1.0
         met["strong_vs_weak_differs"] = round(svw[label], 3)
-        met["rerun_same"] = 1.0
+        met["rerun_same"] = rerun[label]
         res["arms"][label] = {"complexity": sum(COMPLEX.get(x, 2) for x in path), "metrics": met}
     return res
 
@@ -233,17 +256,15 @@ def main(argv=None):
               f"checks {r0['checks_to_proven'] and round(r0['checks_to_proven'], 2)} diagOK {r0['diagnosis_usable'] and round(r0['diagnosis_usable'], 3)} "
               f"reviews {round(r0['reviews_per_card'], 1)} lapsed {round(r0['lapsed_share'], 3)} goal {round(r0['reached_goal'], 3)} "
               f"end {round(r0['truth_end'], 3)} flags {round(r0['flags_per_run'], 2)} svw {round(svw[label], 3)}", flush=True)
-    # rerun check on the first path, seed 1
-    first = next(iter(paths.values()))
-    again = run_path(first, hidden[:10], cards, a.sim, seeds=(1,))
-    once = run_path(first, hidden[:10], cards, a.sim, seeds=(1,))
-    rerun = float(again == once)
-    res = results_file(a.round.upper(), paths, rows, svw, a.sim, baseline)
-    for arm in res["arms"].values():
-        arm["metrics"]["rerun_same"] = rerun
+    # rerun check per path: 10 students, seed 1, run twice in this process
+    rerun = {label: float(run_path(p, hidden[:10], cards, a.sim, seeds=(1,)) ==
+                          run_path(p, hidden[:10], cards, a.sim, seeds=(1,))) for label, p in paths.items()}
+    extra = {label: personas_and_worst(p, hidden, cards, a.sim) for label, p in paths.items()}
+    res = results_file(a.round.upper(), paths, rows, svw, a.sim, baseline, rerun)
     write(f"{a.round}_{a.sim}_results.json", res)
     write(f"{a.round}_{a.sim}_detail.json", {"provenance": provenance(), "paths": {k: list(v) for k, v in paths.items()},
-                                            "per_seed": rows, "strong_vs_weak": svw, "rerun_same": rerun})
+                                            "per_seed": rows, "strong_vs_weak": svw, "rerun_same": rerun,
+                                            "personas_and_worst": extra})
 
 
 if __name__ == "__main__":

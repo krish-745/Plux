@@ -22,6 +22,13 @@ def sig(x):
     return 1 / (1 + math.exp(-x))
 
 
+class _State:
+    def state(self):
+        b = self.belief()
+        inner = self.bar.state() if hasattr(self, "bar") else None
+        return (self.proven, None if b is None else round(b, 4), inner)
+
+
 @dataclass(frozen=True)
 class Obs:
     item_id: str
@@ -130,8 +137,14 @@ class PrdBar:
     def predict(self, b):
         return None
 
+    def state(self):
+        """Everything the app would act on: proof state, failing leaves, struggling flag."""
+        from engine.cards import card_state
+        cs = card_state(self.cdef, self.ev)
+        return (cs.proof, cs.failing_leaves, cs.struggling)
 
-class EloModel:
+
+class EloModel(_State):
     """A1-c. Online Elo (the engine's K=0.4), Proven when ability maps to >= threshold after >= 3 answers."""
     name, complexity = "elo", 2
 
@@ -153,7 +166,7 @@ class EloModel:
         return sig(self.theta - b)
 
 
-class BKT:
+class BKT(_State):
     """A1-b. Two-state BKT with fixed textbook priors (no fit: we have no data to fit on). Difficulty-blind.
     Proven at P(L) >= 0.95 (Corbett & Anderson's mastery criterion)."""
     name, complexity = "bkt", 2
@@ -181,7 +194,7 @@ class BKT:
         return self.pl * (1 - self.s) + (1 - self.pl) * self.g
 
 
-class BarPlusP:
+class BarPlusP(_State):
     """A1-d (T010 default). PRD bar, gated by a probability: BKT P(L) >= threshold."""
     name, complexity = "bar_plus_p", 3
 
@@ -203,7 +216,7 @@ class BarPlusP:
         return self.p.predict(b)
 
 
-class BarPlusElo:
+class BarPlusElo(_State):
     """A1-d variant (tech-2, 2026-11-14): the PRD bar gated by the Elo probability instead of BKT, because fixed
     BKT proves on practice alone. Proven = bar met AND Elo ability maps to >= threshold."""
     name, complexity = "bar_plus_elo", 3
@@ -226,7 +239,7 @@ class BarPlusElo:
         return self.p.predict(b)
 
 
-class BetaLcb:
+class BetaLcb(_State):
     """A1-e. Posterior over ability with item difficulty (Rasch, plus the 4-option format guess floor), forgetting
     as posterior widening; Proven needs the PRD bar AND the 25% lower bound of mastery >= goal - margin.
     The plan calls it Beta-Bernoulli + Rasch; a grid posterior is the exact version of the same idea."""
@@ -250,7 +263,7 @@ class BetaLcb:
         return self.post.predict(b)
 
 
-class KtVariant:
+class KtVariant(_State):
     """A1-f. The prototype's KT engine (experiments/prototype_1/kt_variants.py) with its own gate:
     p_mastery >= 0.85, >= 3 assessments, lcb_25 >= 0.70. Instrument weights: check/quiz 1.2, practice 1.8 (FP §6.3)."""
     complexity = 3
@@ -261,7 +274,7 @@ class KtVariant:
         from experiments.prototype_1.schemas import Calibration
         self.kv, self.cfg = kv, kv.VARIANTS[variant]
         self.name = f"kt_{variant.split('_')[0].lower()}"
-        self.calib = Calibration(cohort_mean=0.5)
+        self.calib = Calibration()  # the prototype's defaults (cohort mean 0.75)
         self.w = weights or self.WEIGHTS
         self.s = kv.init_skill(self.cfg, card, self.calib)
 
@@ -283,7 +296,7 @@ class KtVariant:
         return sig(logit(self.s.predicted_mean) - b)
 
 
-class PFA:
+class PFA(_State):
     """A1-g. Performance factors analysis: logit P = beta + gamma * successes + rho * failures - b.
     Parameters are fitted on a held-out seed (see fit_pfa); Proven when P(correct on a goal-level item) >= 0.75."""
     name, complexity = "pfa", 3
