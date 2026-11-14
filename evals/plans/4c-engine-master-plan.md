@@ -39,6 +39,8 @@ Labels follow FP: `BUILT`, `PROTOTYPE`, `AGREED`, `PROPOSED`, `NOT BUILT`. A num
 
 4. **What I trust least.** That sim-1 can rank A1 and A3 strategies honestly. sim-1 has no prerequisite links and no leaf-level truth (`evals/README.md`, "Known limits"), and any strategy whose model resembles the simulator's gets an unfair edge. Section 3.3 proposes sim-2 and a cross-simulator check for this reason.
 
+> **In plain words:** This is the whole plan in a few lines. The four parts (engine, plan, adapt, mastery) are really one loop, and each feeds the next. The biggest problem today is that the system sometimes says a student has proven a skill when they haven't, so that gets fixed first. We stand out by showing that every answer the buddy gives has been checked, not by having a nicer chatbot. The table is our best guess for each choice, and the experiments will confirm or overturn it. The part we trust least is our simulated students.
+
 ---
 
 ## 1. Product thinking: why this chain, in this order
@@ -101,6 +103,8 @@ The PS asks to "show the same persona's plan after a strong versus a weak mid-se
 4. She asks for something impossible: the buddy names the exact rule and offers the nearest valid plan (QuickXPlain, FP §4.6).
 5. **The scoreboard:** one screen showing the T010 results, the strategies that lost, and the false-Proven rate. This is the slide that separates us from teams with a chatbot.
 
+> **In plain words:** Why are we building this, and in this order? Students can't tell what they really know: an old grade, a claim and a practice score all look the same to them. So we build the 'did they really learn it' part first, even though students meet it last. Six rules apply to every option, such as "the AI suggests, the code checks". We measure success with the team's numbered measures, and we added three new ones. The demo idea is to show the same student's plan change after a good quiz and after a bad one, and then show the scoreboard of options we tried and rejected.
+
 ---
 
 ## 2. Rubric phrase to experiment: coverage
@@ -125,6 +129,8 @@ Every phrase the rubric uses for our three lines, and what settles it. A phrase 
 | "mastery based on tested evidence" | A1 | "claims never prove" property test | Test exists for the card roll-up (FP §6.6); add it to the harness |
 
 Three rubric phrases have no experiment today: evidence weights, generated-question reliability, and the plan-diff metric. Sections 5.1, 7.1 and 7.4 add them.
+
+> **In plain words:** We went through every sentence the judges use to score our three areas and asked which experiment answers it. Three sentences had no experiment: how we weigh evidence, whether AI-written questions are reliable, and whether different students really get different plans. We added an experiment for each.
 
 ---
 
@@ -180,6 +186,8 @@ The column that decides the schedule.
 
 **What simulation can't claim.** Simulated students test the machinery, never learning (engineering skill, "Evals"). LLM-played students are worse than they look: they drop planted misconceptions after one correction (arXiv 2605.12748) and show "competency bias" towards correct answers (BEAGLE, arXiv 2602.13280). We use them for conversation tests only, as T010 says.
 
+> **In plain words:** This is what the engine already has and what is missing. There is a list of things the engine must never get wrong, and each one should be an automatic test. Then a table of which experiments can run on our fake students today, which need a better simulator (sim-2), which need an AI key, and which need real students. And a warning: fake students can test our machinery, but they can never prove that anyone learned.
+
 ---
 
 ## 4. The four end-to-end pipelines to compare
@@ -199,6 +207,8 @@ Individual T010 slots pick winners one at a time. Judges see the whole chain. So
 **Score each on:** M-03 to M-07, M-09, M-14 to M-16, tokens, p50 latency, and rerun stability. P-D exists only to measure the gap; it never ships, because it breaks principle 1. A measured "an LLM-led plan was valid X% of the time; ours, 100%" is the strongest single slide we can make.
 
 **What it costs.** Not nothing. P-A runs with no key once `plan()` and `check()` reach main. P-B and P-C need `update_mastery` and `adapt` (not built), and their LLM stages need a key. P-D needs a key and a call budget. So the full four-way run is a slice-2 job (by 23 Nov). P-D's planning stage is the same as R1-a, so R1 pays for that part.
+
+> **In plain words:** Instead of only comparing single parts, we also run the whole system four ways: rules only, our recommended classic setup, a cutting-edge setup, and an "AI does everything" setup. The last one is what most teams will build. We run it only to measure how often it breaks the rules, and it never ships. This needs more code first, so it is a job for the 23 Nov round.
 
 ---
 
@@ -246,6 +256,8 @@ These are the tech lead's (T010). Summary of arms and the one thing to add:
 ### 5.3 D1 and D2: tags and item difficulty
 
 D1 (tagging) and D2 (difficulty of new items) feed every mastery number: a wrong tag puts evidence on the wrong leaf. They are stream 4's. Only one addition: run A1 on the `noisy_tags` graph variant at 5%, 10% and 20% (`experiments/kg/`, FP §9), so we know how fast M-14 degrades when tags are wrong. That sets D1's precision bar from a consequence, not a guess.
+
+> **In plain words:** This is how the first plan gets made. There are five ways to build it. We keep the solver we already have, and we test two upgrades: offering a couple of alternative plans, and letting the AI turn soft wishes ("I like hands-on courses") into preferences that the solver respects. We also fix the step that reads the student's goal, which today gets only about half the messages exactly right. What the AI sees, what it remembers and how it explains belong to the tech lead; we only added a few checks there. Wrong topic tags quietly poison the mastery numbers, so we measure how much.
 
 ---
 
@@ -305,6 +317,8 @@ D1 (tagging) and D2 (difficulty of new items) feed every mastery number: a wrong
 ### 6.4 `next_step` (fixed in D009; comparison PROPOSED)
 
 D009 fixes the order (review due > struggling prerequisite > lead journey's next core card). HOME-09 in the PRD puts a sprint deadline first and adds "the card that unblocks the most" (OQ-14). This is open between both PS leads. Offer them data instead of a debate: run both orders on sim-2 for 6 simulated weeks and report M-01 (readiness per week), reviews missed and deadlines missed. A 30-minute spike once sim-2 exists.
+
+> **In plain words:** This is what happens when something changes. There are five ways to re-plan. The default is small rule-based fixes, plus a solver that avoids moving things that didn't need to move. The prototype's fancier remediation method must beat the simple one, or we drop it. There are five ways to spot that a student is stuck. Choosing a teaching style can't be tested on today's simulator. The order of "what to do next" differs between two documents, so we suggest settling it with data instead of an argument.
 
 ---
 
@@ -380,6 +394,8 @@ M1 (open-answer grading, tech lead): code where a key exists · one call · rubr
 
 Built on samples (FP §6.6). Two open product calls the A1 numbers should inform, not settle: the failing-leaf rule (a leaf whose latest result failed blocks Proven; costs one more check, catches false-Proven) and medium evidence earning half points. Report M-14 with and without the failing-leaf rule, so the product lead decides with a number.
 
+> **In plain words:** This is how we decide whether a student really knows something. There are seven ways to track knowledge. Deep-learning models are out, because we don't have nearly enough data. Our pick is a simple probability model that also tells us how sure it is. Research says the pass bar matters more than the model, so we test many bar levels and let the leads pick the trade-off between "wrongly proven" and "too many checks". Two known bugs must be fixed first. The section also covers the short diagnostic quiz, when to schedule reviews, grading open answers, and checking AI-written questions before students see them.
+
 ---
 
 ## 8. Eval cases: what to test with which
@@ -400,6 +416,8 @@ Code checks first, LLM judges only after human agreement (engineering skill, "Ev
 | Robustness | `no_prereqs`, `noisy_tags` graph variants | Seeded variants | `experiments/kg/` | Yes |
 | Prompt injection | Strings in notes, uploads, messages | Growing set | NEW | No |
 | Learning | Within-subject: 8 students, two topics, buddy vs none, pre/post/1-week retention, Hake gain | Real students | product research | No |
+
+> **In plain words:** One table: which test set checks which part, and whether it can run today.
 
 ---
 
@@ -434,6 +452,8 @@ Priority: **1** moves a 15% rubric line and runs on what exists; **2** needs one
 
 **Realistic read of the dates.** FP §11 says none of the T010 reports had started as of 14 Nov, and they are due on the night of 15 Nov. Not all of this fits. Suggested cut for 15 Nov, for the tech lead to accept or change: **A3** (b, c, e) and **A1** (a, e, f, with the threshold sweep) on sim-1 one-leaf cards, and **A2**. R1 for 15 Nov is R1-c's validity and rerun numbers from `app/`'s own tests; the LLM arms wait for a key. Everything else moves to a second round before slice 2 (23 Nov), with sim-2. Nothing is dropped, only ordered.
 
+> **In plain words:** All the experiments in one ranked table. They can't all be done by tomorrow night's deadline, so the plan says what to run now (diagnosis, mastery and review timing on the current simulator) and what moves to the 23 Nov round. Nothing is dropped, only reordered.
+
 ---
 
 ## 10. Drift found while writing this (report, not fixed)
@@ -449,6 +469,8 @@ Priority: **1** moves a 15% rubric line and runs on what exists; **2** needs one
 | Engine purity | `engine` imports `app` and SQLAlchemy via `check` (FP §10) | Import test; move the validator behind an interface | tech-2 |
 | Two `plan()` models | `app/planner` vs `prototype_1/macro.py` | R1 names one (section 5.1) | tech-2 |
 
+> **In plain words:** These are places where two of our documents say different things, for example two different rules for "the student is struggling". We listed each one with who should fix it. We didn't change anything ourselves.
+
 ---
 
 ## 11. Pre-mortem: it's demo day and this failed. Why?
@@ -462,6 +484,8 @@ Priority: **1** moves a 15% rubric line and runs on what exists; **2** needs one
 | An explanation states a wrong number | Use `check_text` for numbers as well as codes everywhere (section 5.2) |
 | The scoreboard slide looks like self-grading | Numbers come from the harness at a commit hash; a `fresh-eyes` reviewer reads the slide blind |
 | Too many experiments, none finished | The cut in section 9 |
+
+> **In plain words:** Imagine demo day went badly. Why? Each likely cause is listed with the cheapest way to prevent it, for example rehearsing the demo once with the AI switched off.
 
 ---
 
@@ -512,6 +536,8 @@ Verification status: **checked** means a research agent found the paper in a web
 
 Each source we rely on in a report should be added to `docs/reading/learning-science.md` with its date and one line on why (frontier check, step 5).
 
+> **In plain words:** The research papers we drew on. "Checked" only means we confirmed the paper exists. Nobody has read the full papers yet, so check one before quoting it to judges.
+
 ---
 
 ## 13. What happens next
@@ -521,6 +547,8 @@ Each source we rely on in a report should be added to `docs/reading/learning-sci
 3. tech-pm (stream 2) builds sim-2 and the pipeline scoreboard, fixes the credit-scale drift in `evals/cohort/DESIGN.md`, and wires M-14 to M-16 into `evals/measures.py` as "not wired" until an engine arm exists.
 4. The product lead decides the failing-leaf rule and the bar's strictness from A1's threshold sweep, and the `next_step` order with the tech lead.
 5. Every T010 report also runs `python -m evals.scorecard <results.json>` (section 14) and pastes its output into the report.
+
+> **In plain words:** Who does what next: the tech lead approves the cut and the new measures, tech-2 answers the simulator question, we build sim-2 and the scoreboard, and the product lead picks how strict the pass bar is.
 
 ---
 
@@ -593,6 +621,8 @@ Decided 2026-11-14 (tech-pm): **the three stages count equally**, as in the PS.
 
 **What I trust least here:** the `scale` values. They set how much a gap is worth, and I chose them by judgement (for example, 2 points of false-Proven is a full point). Section 14.5's sensitivity check catches weight choices but not scale choices. Fix: set each scale from the first real run's seed-to-seed spread.
 
+> **In plain words:** This is how we pick a winner fairly. First come pass/fail rules taken straight from the PS: an option that breaks one is out, however good it looks. The remaining options get a score from weighted measures, and the three areas count equally, as in the PS. Differences smaller than the random noise between runs count as a tie. Near-ties go to the simpler option. If moving one weight a little changes the winner, the leads decide instead of the numbers. A script does all of this, so picking a winner is a command we run, not a debate.
+
 ---
 
 ## 15. What PS sections 5 and 6 add to this plan
@@ -607,3 +637,5 @@ Re-reading the PS showed four asks that the earlier sections didn't cover.
 | 6.4: "how the student profile is represented and updated from evidence (learning), how plans are generated and validated (planning), and how each request … is handled (solving)" | The technical write-up's three parts map onto this plan's three stages. Each T010 winner's report becomes a paragraph of it | Report template: add "how this reads in the technical write-up" |
 
 Also from section 5: the README must state the LLM the solution was tuned and tested on. So every LLM-arm report must name the model it ran on, and the R1, P and M1 winners are only winners **for that model**.
+
+> **In plain words:** These are four things the PS asks for that the plan didn't cover yet. The biggest: the PS wants the full journey working for at least two or three very different goals, and only two goals (software and AI) have the content map they need today. Until two non-computing goals are mapped, we can't score any pipeline the way the PS asks. We also have to state how much information each AI call is given, and nothing measures that yet.
