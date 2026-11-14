@@ -130,7 +130,7 @@ Each graph course becomes a `Course` (`graph.py`):
 | `course_type` | Core stays Core; DE, IDE and HSS become `Open_Elective` (so a non-CSE student's elective cap applies to them) |
 | `elective_slot` | DE-I to DE-VI, HSS-I/II, IDE-I to III, from `program.json` (`elective_slots`) |
 | `weekly_workload_hrs` | L + T + P from the L-T-P-C string; 0 for CSX65 (summer) |
-| `prereqs` | (a) a course whose leaves the course's own leaves `require`, when at least `MIN_PREREQ_LINKS` links exist; (b) ordinance 8.4(a): every first-year compulsory course before any course of semester 5 or later (IKX01 excepted, section 14) |
+| `prereqs` | only ordinance 8.4(a): every first-year compulsory course before any course of semester 5 or later (IKX01 excepted, section 14). Course-to-course prerequisites from leaf links are switched off (`MIN_PREREQ_LINKS = None`): none are invented. Leaf-level `requires` still order the weekly plan |
 | `teaches` | leaf -> depth: 1.0 when the leaf came from the syllabus, 0.8 otherwise |
 
 The seed also carries `programme` (the graph's programme name), which is how the pipeline knows a student is in the programme the catalogue holds (`KnowledgeGraph.follows_programme`).
