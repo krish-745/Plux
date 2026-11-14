@@ -194,13 +194,17 @@ def check(text: str, f: dict) -> list[str]:
     return sorted(set(bad))
 
 
-def narrate(delta: PlanDelta, llm=None) -> dict:
+def narrate(delta: PlanDelta, llm=None, timeout_s: float | None = None) -> dict:
     if llm is None:
         return {"text": template(delta), "source": "template"}
     f = facts(delta)
     for_model = {k: v for k, v in f.items() if k not in CODE_ONLY}
+    from app.llm.deadline import call_with_deadline, explain_timeout
+
+    timeout_s = explain_timeout() if timeout_s is None else timeout_s  # flag: None = no cap, as before
     try:
-        text = llm.complete_text(system=SYSTEM, user=json.dumps(for_model, sort_keys=True))
+        ask = lambda: llm.complete_text(system=SYSTEM, user=json.dumps(for_model, sort_keys=True))  # noqa: E731
+        text = ask() if timeout_s is None else call_with_deadline(ask, timeout_s)
     except Exception as e:  # timeout, rate limit, provider down: the plan is already saved
         return {"text": template(delta), "source": "template", "llm_error": type(e).__name__}
     bad = check(text, f)

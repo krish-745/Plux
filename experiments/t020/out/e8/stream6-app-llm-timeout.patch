@@ -1,0 +1,94 @@
+diff --git a/app/llm/explain.py b/app/llm/explain.py
+index 0a5118e..ab00d26 100644
+--- a/app/llm/explain.py
++++ b/app/llm/explain.py
+@@ -7,6 +7,7 @@ from __future__ import annotations
+ 
+ import json
+ import re
++import time
+ from typing import Any
+ 
+ from pydantic import BaseModel
+@@ -14,6 +15,7 @@ from pydantic import BaseModel
+ from app.domain import Infeasibility, PlanContent, PlanItem
+ from app.graph.store import GraphStore
+ from app.llm.client import LLMClient
++from app.llm.deadline import call_with_deadline, explain_timeout
+ 
+ CODE_RE = re.compile(r"\b([A-Za-z]{2,4})[\s-]?(\d{3})\b")
+ NUM_RE = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?![\w])")
+@@ -156,9 +158,12 @@ Use only the facts in the JSON. Name the clashing requirements and the fixes tha
+ Mention course codes and numbers only if they appear in the JSON, exactly as written there."""
+ 
+ 
+-def _narrate(facts: dict[str, Any], system: str, template: str, llm: LLMClient | None) -> Explanation:
++def _narrate(facts: dict[str, Any], system: str, template: str, llm: LLMClient | None,
++             timeout_s: float | None = None) -> Explanation:
+     if llm is None:
+         return Explanation(text=template, source="template")
++    timeout_s = explain_timeout() if timeout_s is None else timeout_s  # flag: None = today's behaviour
++    deadline = None if timeout_s is None else time.monotonic() + timeout_s  # one budget for both attempts
+     rejected: list[CheckResult] = []
+     user = json.dumps(facts, sort_keys=True, indent=1)
+     for _ in range(2):
+@@ -167,7 +172,14 @@ def _narrate(facts: dict[str, Any], system: str, template: str, llm: LLMClient |
+             last = rejected[-1]
+             prompt += (f"\n\nYour last answer mentioned things not in the facts: codes {last.unknown_codes}, "
+                        f"numbers {last.unknown_numbers}. Remove them.")
+-        text = llm.complete_text(system=system, user=prompt).strip()
++        if deadline is None:
++            text = llm.complete_text(system=system, user=prompt).strip()
++        else:
++            try:  # the plan is already saved: a slow or failing provider must never block or break the explanation
++                text = call_with_deadline(lambda: llm.complete_text(system=system, user=prompt),
++                                          deadline - time.monotonic()).strip()
++            except Exception:
++                return Explanation(text=template, source="template", rejected_attempts=len(rejected))
+         result = check_text(text, facts)
+         if result.ok and text:
+             return Explanation(text=text, source="llm", rejected_attempts=len(rejected))
+diff --git a/app/llm/deadline.py b/app/llm/deadline.py
+new file mode 100644
+index 0000000..e0d8551
+--- /dev/null
++++ b/app/llm/deadline.py
+@@ -0,0 +1,38 @@
++"""A wall-clock cap for one LLM call, behind a flag (env LLM_EXPLAIN_TIMEOUT_S, unset = off).
++
++The call runs in a daemon thread; if it is not back in time we stop waiting and the caller shows its template.
++The abandoned call is not cancelled (LiteLLM has no cancel), so it may finish in the background and is ignored.
++"""
++
++from __future__ import annotations
++
++import os
++import threading
++from collections.abc import Callable
++from typing import TypeVar
++
++T = TypeVar("T")
++
++
++def explain_timeout() -> float | None:
++    v = os.environ.get("LLM_EXPLAIN_TIMEOUT_S", "").strip()
++    return float(v) if v else None
++
++
++def call_with_deadline(fn: Callable[[], T], seconds: float) -> T:
++    box: dict[str, object] = {}
++
++    def run() -> None:
++        try:
++            box["v"] = fn()
++        except BaseException as e:  # re-raised in the caller
++            box["e"] = e
++
++    t = threading.Thread(target=run, daemon=True)
++    t.start()
++    t.join(max(seconds, 0.0))
++    if t.is_alive():
++        raise TimeoutError(f"LLM call took longer than {seconds}s")
++    if "e" in box:
++        raise box["e"]  # type: ignore[misc]
++    return box["v"]  # type: ignore[return-value]

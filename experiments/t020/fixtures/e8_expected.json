@@ -1,0 +1,90 @@
+{
+ "app": {
+  "caught": {
+   "wrong_number": 10,
+   "wrong_real_code": 8,
+   "nonexistent_code": 10,
+   "false_claim": 9
+  },
+  "false_positives": 37,
+  "fp_ids": [
+   "false_claim-00",
+   "false_claim-01",
+   "false_claim-02",
+   "false_claim-03",
+   "false_claim-05",
+   "false_claim-06",
+   "false_claim-07",
+   "false_claim-08",
+   "false_claim-09",
+   "wrong_real_code-10",
+   "wrong_real_code-11",
+   "wrong_real_code-13",
+   "wrong_real_code-14",
+   "wrong_real_code-15",
+   "wrong_real_code-16",
+   "wrong_real_code-18",
+   "wrong_number-19",
+   "wrong_number-20",
+   "wrong_number-21",
+   "wrong_number-22",
+   "wrong_number-23",
+   "wrong_number-24",
+   "wrong_number-25",
+   "wrong_number-26",
+   "wrong_number-27",
+   "wrong_number-28",
+   "nonexistent_code-29",
+   "nonexistent_code-30",
+   "nonexistent_code-31",
+   "nonexistent_code-32",
+   "nonexistent_code-33",
+   "nonexistent_code-34",
+   "nonexistent_code-35",
+   "nonexistent_code-36",
+   "nonexistent_code-37",
+   "nonexistent_code-38",
+   "wrong_real_code-39"
+  ]
+ },
+ "proto": {
+  "caught": {
+   "wrong_number": 0,
+   "wrong_real_code": 0,
+   "nonexistent_code": 5,
+   "false_claim": 0
+  },
+  "false_positives": 0,
+  "fp_ids": []
+ },
+ "wide_codes": {
+  "caught": {
+   "wrong_number": 0,
+   "wrong_real_code": 10,
+   "nonexistent_code": 10,
+   "false_claim": 0
+  },
+  "false_positives": 0,
+  "fp_ids": []
+ },
+ "app_fair_numbers": {
+  "caught": {
+   "wrong_number": 10,
+   "wrong_real_code": 0,
+   "nonexistent_code": 5,
+   "false_claim": 0
+  },
+  "false_positives": 0,
+  "fp_ids": []
+ },
+ "app_fair_plus_wide_codes": {
+  "caught": {
+   "wrong_number": 10,
+   "wrong_real_code": 10,
+   "nonexistent_code": 10,
+   "false_claim": 0
+  },
+  "false_positives": 0,
+  "fp_ids": []
+ }
+}
