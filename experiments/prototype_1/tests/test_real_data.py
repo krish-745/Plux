@@ -324,3 +324,35 @@ def test_repairs_do_not_crowd_the_current_courses_out_after_week_one():
     assert any(b["reason"].startswith("REMEDIATE") for b in wk["blocks"])  # repairs exist by now ...
     assert course / wk["minutes"] >= 0.5  # ... and the current courses still get their share
     assert len({b["course"] for b in wk["blocks"] if b.get("course")}) >= 3
+
+
+def test_question_minutes_come_from_marks_or_the_format_median():
+    assert R.question_minutes({"marks": 10, "format": "long"}, {"long": 6}) == (18, "marks")  # 10 x 1.8
+    assert R.question_minutes({"marks": None, "format": "mcq"}, {"mcq": 2}) == (4, "format median")  # 2 x 1.8
+    assert R.question_minutes({"marks": 0.5, "format": "mcq"}, {}) == (R.MIN_QUESTION_MINUTES, "marks")
+
+
+def test_a_check_asks_separate_quick_questions_answered_in_one_week():
+    from experiments.prototype_1.real_run import run_student
+
+    kg, c2l = _real_world()
+    p, h = R.read_student("S028")
+    prof = R.profile_dict(p, kg, c2l)
+    st = Store(kg, Calibration())
+    st.reset_all([prof])
+    b = Buddy(st)
+    b.initial_plan("S028")
+    checks = [x for x in st.latest_plan("S028")[1]["week"]["blocks"] if x["reason"] == "BRIDGE_VERIFY"]
+    assert checks
+    for c in checks:
+        ids = [i["id"] for i in c["items"]]
+        assert len(ids) == len(set(ids)) <= c["checks_left"]  # separate questions, no more than the checks left
+        quick = [r for r in kg.resources_for(c["micro"]) if r.activity == "quiz_item" and r.format in ("mcq", "msq", "short")]
+        if quick:
+            assert all(i["format"] in ("mcq", "msq", "short") for i in c["items"]), c["micro"]
+        assert all(i["time_basis"] in ("marks", "format median") for i in c["items"])
+    three = next(c for c in checks if len(c["items"]) == 3)
+    truth = R.leaf_truth(h, c2l, sorted(kg.micro), 0)
+    st.reset_all([prof])
+    run_student(Buddy(st), "S028", truth, weeks=1, seed=0)
+    assert st.states("S028")[three["micro"]].assessments_taken >= 3  # all three checks in the first week

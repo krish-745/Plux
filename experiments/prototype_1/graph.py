@@ -41,6 +41,8 @@ class Resource:
     minutes: int
     source: str
     passive: bool
+    format: str | None = None  # the question's format (mcq, short, ...); None for notes and the mock seed
+    time_basis: str = "default"  # where `minutes` came from: marks | format median | default
 
 
 @dataclass

@@ -118,19 +118,39 @@ def remediation_path(target: str, kg: KnowledgeGraph, states: dict[str, SkillKTS
 # ---- weekly plan ----
 
 
+CHECK_FORMATS = ("mcq", "msq", "short")  # what a check asks (real data)
+LESSON_ACTIVE = 0.65  # a real-data lesson's active share: above the week's 60% (verify.ACTIVE_SHARE), with room
+
+
+def _active_share(items) -> float:
+    total = sum(r.minutes for r in items)
+    return sum(r.minutes for r in items if not r.passive) / total if total else 1.0
+
+
 def bundle(micro: str, kg: KnowledgeGraph, profile: StudentProfile, reason: str) -> dict:
     res = kg.resources_for(micro)
     passive = [r for r in res if r.passive]
     preferred = [r for r in passive if r.activity in profile.preferred_modalities] or passive
-    pick = (
-        preferred[:1]
-        + [r for r in res if r.activity == "active_exercise"][:1]
-        + [r for r in res if r.activity == "quiz_item"][:1]
-    )
+    ex = [r for r in res if r.activity == "active_exercise"][:1]
+    quiz = [r for r in res if r.activity == "quiz_item"]
+    pick = preferred[:1] + ex + quiz[:1]
+    if any(r.format for r in quiz + ex):
+        # real questions are short, so a lesson adds the topic's questions until it is at least LESSON_ACTIVE active;
+        # without enough of them the lesson is practice only (the week's own rule is checked by the verifier)
+        active = ex + quiz[:1]
+        for r in quiz[1:]:
+            if _active_share(preferred[:1] + active) >= LESSON_ACTIVE:
+                break
+            active.append(r)
+        pick = (preferred[:1] if _active_share(preferred[:1] + active) >= LESSON_ACTIVE else []) + active
     return {
         "micro": micro,
         "reason": reason,
-        "items": [{"id": r.id, "activity": r.activity, "minutes": r.minutes, "passive": r.passive} for r in pick],
+        "items": [
+            {"id": r.id, "activity": r.activity, "minutes": r.minutes, "passive": r.passive}
+            | ({"format": r.format, "time_basis": r.time_basis} if r.format else {})
+            for r in pick
+        ],
     }
 
 
@@ -183,12 +203,24 @@ def t3_holds(kg: KnowledgeGraph, states: dict[str, SkillKTState], needed: list[s
 
 
 def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState) -> dict:
-    """T3: a 15-minute check of up to three quick items (5 minutes each); fewer once some are done."""
+    """T3: a check of as many separate questions as checks are left (up to three), answered in one sitting.
+
+    Questions come in the catalogue's order (quick formats first on real data) and rotate by the checks already
+    taken, so a new check asks questions not asked before while there are any. A topic with fewer questions gets what
+    it has. The mock seed (questions without a format) keeps one item sized at 5 minutes per check left."""
     res = kg.resources_for(micro)
-    check = [r for r in res if r.activity == "quiz_item"][:1] or [r for r in res if not r.passive][:1]
+    quiz = [r for r in res if r.activity == "quiz_item"] or [r for r in res if not r.passive]
     left = min(GATE_N, max(1, GATE_N - s.assessments_taken))
+    if quiz and quiz[0].format is None:  # mock seed: the original sizing
+        items = [{"id": quiz[0].id, "activity": quiz[0].activity, "minutes": BRIDGE_CHECK_MINUTES * left, "passive": False}]
+        return {"micro": micro, "reason": "BRIDGE_VERIFY", "checks_left": left, "items": items}
+    # checks ask quick formats only (MCQ, short; product call 2026-11-14); a topic with none falls back to the rest
+    quiz = [r for r in quiz if r.format in CHECK_FORMATS] or quiz
+    start = s.assessments_taken % len(quiz) if quiz else 0
+    pick = (quiz[start:] + quiz[:start])[:left]
     items = [
-        {"id": r.id, "activity": r.activity, "minutes": BRIDGE_CHECK_MINUTES * left, "passive": False} for r in check
+        {"id": r.id, "activity": r.activity, "minutes": r.minutes, "passive": False, "format": r.format, "time_basis": r.time_basis}
+        for r in pick
     ]
     return {"micro": micro, "reason": "BRIDGE_VERIFY", "checks_left": left, "items": items}
 
@@ -364,6 +396,10 @@ def build_week(
         "held": held,
         "unverified": [k for k in needed if flagged(states[k])],
         "no_material": no_material,
+        # due a check, but the catalogue has no question for it: it cannot be confirmed until one is written
+        "no_check_material": [
+            k for k in needed if bridge_due(states[k]) and not any(not r.passive for r in kg.resources_for(k))
+        ],
     }
 
 
