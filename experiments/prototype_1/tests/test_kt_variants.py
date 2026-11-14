@@ -163,3 +163,34 @@ def test_store_priors_use_the_installed_prior_rule():
         weighted = prior_mean()
     assert weighted < base  # the weak grade in the second course now counts
     assert prior_mean() == pytest.approx(base)  # and the baseline is back afterwards
+
+
+def test_floor_decay_lowers_the_mean_toward_the_floor_and_never_below_it():
+    cfg = V.VARIANTS["V7_floor_decay"]
+    base, t = feed(cfg, [1.0] * 6)
+    m0 = base.predicted_mean
+    assert m0 > 0.7
+    means = [V.project_state_at(cfg, base, t + d, CAL).predicted_mean for d in (0, 60, 200, 5000)]
+    assert means[0] == pytest.approx(m0) and means[0] > means[1] > means[2] > means[3]
+    assert means[3] >= cfg.floor - 1e-9
+    # one half-life halves the distance to the floor
+    assert means[1] == pytest.approx(cfg.floor + (m0 - cfg.floor) * 0.5, abs=0.02)
+    # the baseline cannot do this: idle time leaves the mean alone
+    assert V.project_state_at(BASE, base, t + 200, CAL).predicted_mean == pytest.approx(m0)
+
+
+def test_floor_decay_projection_is_pure_and_an_event_after_a_gap_starts_lower():
+    cfg = V.VARIANTS["V7_floor_decay"]
+    base, t = feed(cfg, [1.0] * 6)
+    before = base.model_dump()
+    V.project_state_at(cfg, base, t + 90, CAL)
+    assert base.model_dump() == before
+    after = [V.update_skill(cfg, base, 0.7, W, None, t + d, CAL).predicted_mean for d in (1, 60, 400)]
+    assert after[0] > after[1] > after[2]
+
+
+def test_floor_decay_does_not_touch_a_skill_that_is_below_the_floor():
+    cfg = V.VARIANTS["V7_floor_decay"]
+    low, t = feed(cfg, [0.0] * 6)
+    assert low.predicted_mean < cfg.floor
+    assert V.project_state_at(cfg, low, t + 120, CAL).predicted_mean == pytest.approx(low.predicted_mean, abs=0.03)

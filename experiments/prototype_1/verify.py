@@ -15,6 +15,16 @@ def _offered(offered: str, sem: int) -> bool:
     return offered == "Both" or (offered == "Odd") == (sem % 2 == 1)
 
 
+def _runs_in(course, sem: int, current: int) -> bool:
+    """Written on its own, not shared with the solver: a course runs in its programme semester only; a backlog
+    (programme semester already passed) can be retaken in a later semester of the same parity."""
+    if course.semester is None:
+        return _offered(course.semester_offered, sem)
+    if course.semester >= current:
+        return sem == course.semester
+    return sem >= current and (sem - course.semester) % 2 == 0
+
+
 def verify_plan(
     plan: dict, profile: StudentProfile, kg: KnowledgeGraph, states: dict[str, SkillKTState], rules: dict
 ) -> list[str]:
@@ -25,6 +35,7 @@ def verify_plan(
         if not profile.current_semester <= s <= profile.last_semester:
             v.append(f"semester {s} is outside the student's remaining semesters")
         credits = 0
+        own = _own_courses(profile, kg)
         for c in cs:
             if c not in kg.courses:
                 v.append(f"unknown course {c}")
@@ -33,9 +44,9 @@ def verify_plan(
                 v.append(f"{c} planned twice")
             placed[c] = s
             course = kg.courses[c]
-            credits += course.credits
-            if not _offered(course.semester_offered, s):
-                v.append(f"{c} is not offered in semester {s} ({course.semester_offered})")
+            credits += 0 if c in own else course.credits  # the programme's own courses do not use the extra headroom
+            if not _runs_in(course, s, profile.current_semester):
+                v.append(f"{c} is not offered in semester {s} (programme semester {course.semester})")
             if profile.cgpa < course.min_cgpa:
                 v.append(f"{c} needs CGPA {course.min_cgpa}")
             if c in profile.completed_courses:
@@ -46,8 +57,9 @@ def verify_plan(
         if cap is not None and credits > cap:
             v.append(f"semester {s}: {credits} credits over the cap of {cap}")
     tot_cap, hrs_cap = rules.get("max_total_credits_per_sem"), rules.get("max_contact_hours_per_sem")
+    planned_anywhere = {c for cs in sems.values() for c in cs}  # a course moved to another term is not fixed load here
     for s, cs in sorted(sems.items()):
-        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, set(cs))
+        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, planned_anywhere)
         known = [kg.courses[c] for c in cs if c in kg.courses]
         load_cr, load_hr = fx_cr + sum(c.credits for c in known), fx_hr + sum(c.weekly_workload_hrs for c in known)
         if tot_cap is not None and load_cr > tot_cap + 1e-9:
@@ -62,9 +74,22 @@ def verify_plan(
                 continue
             if p not in placed or placed[p] >= s:
                 v.append(f"{c} in semester {s} needs {p} first")
-    electives = sum(1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective")
+    v += _programme_violations(plan, profile, kg, placed)
+    own = _own_courses(profile, kg)
+    electives = sum(
+        1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective" and c not in own
+    )
     if electives > profile.remaining_open_electives:
         v.append(f"{electives} open electives, only {profile.remaining_open_electives} slots")
+    by_slot: dict[str, list[str]] = {}
+    for c in sorted(placed):
+        if c in kg.courses and kg.courses[c].elective_slot:
+            by_slot.setdefault(kg.courses[c].elective_slot, []).append(c)
+    for slot, cs in sorted(by_slot.items()):
+        # a DE the student already completed uses the slot; their past is not the plan's fault, so only new courses count
+        done = sorted(k for k in profile.completed_courses if k in kg.courses and kg.courses[k].elective_slot == slot)
+        if len(cs) + len(done) > 1:
+            v.append(f"{slot} allows one course, but {', '.join(done + cs)} are taken or planned")
     pairs = {tuple(sorted(p)) for p in list(profile.mutex_course_pairs) + kg.mutex}
     for a, b in pairs:
         if a in placed and b in placed and placed[a] == placed[b]:
@@ -96,6 +121,7 @@ def verify_plan(
             if p in pos and pos[p] > pos[m]:
                 v.append(f"{m} is planned before its prerequisite {p}")
     v += _coverage_violations(plan, profile, kg, set(placed))
+    v += _standing_violations(plan, profile)
     v += _t3_violations(plan, kg, states, rules)
     for topic, offer in sorted(plan.get("options", {}).items()):
         if topic not in kg.micro:
@@ -107,6 +133,47 @@ def verify_plan(
         if b and b.get("goal") not in kg.goals:
             v.append(f"option B for {topic} names unknown goal {b.get('goal')}")
     return sorted(set(v))
+
+
+def _own_courses(profile: StudentProfile, kg: KnowledgeGraph) -> set[str]:
+    """The programme's compulsory courses and slot options from the current semester on (empty for another programme)."""
+    if not kg.follows_programme(profile.programme):
+        return set()
+    cur, last = profile.current_semester, profile.last_semester
+    return {
+        c.code
+        for c in kg.courses.values()
+        if c.semester is not None and cur <= c.semester <= last and (c.course_type == "Core" or c.elective_slot)
+    }
+
+
+def _programme_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, placed: dict[str, int]) -> list[str]:
+    """Re-derived here, not taken from the solver: every compulsory course still ahead is planned in its semester, and
+    every elective slot still ahead (and not used by a completed course) holds exactly one course. A gap is allowed
+    only when the plan names it with a reason, and a rejected-options reason is checked."""
+    if not kg.follows_programme(profile.programme):
+        return []
+    cur, last, done = profile.current_semester, profile.last_semester, profile.completed_courses
+    declared = plan.get("programme", {}).get("not_placed", {})
+    v = []
+    for c in sorted(kg.courses.values(), key=lambda c: c.code):
+        if c.course_type == "Core" and c.semester is not None and cur <= c.semester <= last and c.code not in done:
+            if c.code not in placed and c.code not in declared:
+                v.append(f"compulsory {c.code} (semester {c.semester}) is not planned")
+    slots: dict[str, list[str]] = {}
+    for c in kg.courses.values():
+        if c.elective_slot:
+            slots.setdefault(c.elective_slot, []).append(c.code)
+    for slot, opts in sorted(slots.items()):
+        sem = kg.courses[opts[0]].semester
+        if sem is None or not cur <= sem <= last or any(o in done for o in opts):
+            continue
+        n = sum(1 for o in opts if o in placed)
+        if n == 0 and slot not in declared:
+            v.append(f"elective slot {slot} (semester {sem}) has no course")
+        if n == 0 and declared.get(slot) == "ALL_OPTIONS_REJECTED" and not all(o in profile.locked_out_nodes for o in opts):
+            v.append(f"elective slot {slot} is said to have every option rejected, but it does not")
+    return v
 
 
 def _t3_violations(plan: dict, kg: KnowledgeGraph, states: dict[str, SkillKTState], rules: dict) -> list[str]:
@@ -155,6 +222,20 @@ def _t3_violations(plan: dict, kg: KnowledgeGraph, states: dict[str, SkillKTStat
         elif sorted(waits(h["micro"])) != sorted(h["waiting_on"]):
             v.append(f"{h['micro']} is held on {h['waiting_on']}, but it waits on {sorted(waits(h['micro']))}")
     return v
+
+
+def _standing_violations(plan: dict, profile: StudentProfile) -> list[str]:
+    """Re-derive the CPI standing and reject a plan whose standing is wrong. Like the coverage check, a partial plan
+    with no standing field is left alone; the orchestrator always composes one."""
+    from experiments.prototype_1 import ordinance
+
+    want = ordinance.standing(profile.cgpa if profile.cgpa_known else None, profile.consecutive_low_cpi_semesters)
+    if "standing" not in plan:
+        return []
+    got = plan["standing"]
+    if got != want:
+        return [f"standing says {got and got.get('level')}, but the CPI gives {want['level']}"]
+    return []
 
 
 def _coverage_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, planned: set[str]) -> list[str]:

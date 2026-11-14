@@ -28,6 +28,7 @@ class Course:
     min_cgpa: float = 0.0
     semester: int | None = None  # the semester the programme puts a course in; None = not part of one (mock seed)
     weekly_workload_hrs: float = 6.0
+    elective_slot: str | None = None  # DE-I..DE-VI: a student takes at most one course per slot; None = no slot
     prereqs: list[str] = field(default_factory=list)
     teaches: dict[str, float] = field(default_factory=dict)  # micro -> coverage depth
 
@@ -74,12 +75,26 @@ class KnowledgeGraph:
         self.resources: dict[str, Resource] = {r["id"]: Resource(**r) for r in seed["resources"]}
         self.goals: dict[str, Goal] = {g["id"]: Goal(**g) for g in seed["goals"]}
         self.milestones: dict[str, dict] = {m["id"]: m for m in seed["milestones"]}
+        self.programme: str | None = seed.get("programme")  # the programme whose semesters and slots the catalogue holds
         self.mutex: list[tuple[str, str]] = [tuple(p) for p in seed.get("mutex", [])]
         self.substitutes: dict[str, list[str]] = {}
         for a, b in seed.get("substitutes", []):
             self.substitutes.setdefault(a, []).append(b)
             self.substitutes.setdefault(b, []).append(a)
         self.rebuild()
+
+    def follows_programme(self, name: str | None) -> bool:
+        """True when a student's programme is the one this catalogue's semesters and slots belong to."""
+        norm = lambda x: " ".join(w for w in (x or "").lower().split() if w != "in")  # noqa: E731
+        return self.programme is not None and norm(name) == norm(self.programme)
+
+    def slots(self) -> dict[str, list[str]]:
+        """Elective slot -> its options in the catalogue (a student takes exactly one per slot)."""
+        out: dict[str, list[str]] = {}
+        for c in sorted(self.courses.values(), key=lambda c: c.code):
+            if c.elective_slot:
+                out.setdefault(c.elective_slot, []).append(c.code)
+        return out
 
     def rebuild(self) -> None:
         """Recompute derived structure; call after an admin edit to the catalogue."""

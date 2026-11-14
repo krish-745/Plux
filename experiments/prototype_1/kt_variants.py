@@ -11,6 +11,9 @@ One generic update, switched by a `Config`, so each approach is a named variant 
 - V4 weighted_prior: coverage-weighted mean of course grades, not the best grade. Fixes: a weak grade is masked.
 - V5 symmetric: no +0.05 added to alpha on every event. Fixes: an upward drift even on a miss.
 - V6 all: V1 + V2 + V3 + V4 + V5.
+- V7 floor_decay: forgetting that lowers the mean toward a retained floor (exponential, with a half-life), applied at
+  every update and at read time. V0 never lowers the mean (it scales alpha and beta together), V1/V2/V6 pull toward the
+  starting prior at a 30-day stability, so none of them follows a student who forgets toward a floor.
 
 Not a variant: `app/student_state.py` (the `max` ratchet) stays untouched as the baseline for T010. `appmax_estimate`
 below reimplements its rule only so the benchmark can show it beside the others.
@@ -38,11 +41,13 @@ PASS_Y, FAIL_Y = 0.70, 0.50
 @dataclass(frozen=True)
 class Config:
     name: str
-    forgetting: str = "baseline"  # baseline | powerlaw
+    forgetting: str = "baseline"  # baseline | powerlaw | floor
     project: bool = False  # read-time projection of idle state (needs powerlaw)
     transit: str = "constant"  # constant | scaled
     prior: str = "max"  # max | weighted
     alpha_floor: bool = True  # baseline adds ALPHA_FLOOR to alpha on every event
+    floor: float = 0.30  # forgetting "floor": the mean an idle skill decays toward ...
+    half_life_days: float = 60.0  # ... and how fast. Calibrated to sim-1 (real_run.TRUTH_FLOOR, --forget-h 60); refit with A1
 
 
 VARIANTS: dict[str, Config] = {
@@ -55,6 +60,7 @@ VARIANTS: dict[str, Config] = {
         Config("V4_weighted_prior", prior="weighted"),
         Config("V5_symmetric", alpha_floor=False),
         Config("V6_all", forgetting="powerlaw", project=True, transit="scaled", prior="weighted", alpha_floor=False),
+        Config("V7_floor_decay", forgetting="floor", project=True),
     )
 }
 
@@ -74,6 +80,16 @@ def _pull(s: SkillKTState, r: float) -> tuple[float, float, float]:
         r * s.beta + (1.0 - r) * b0,
         r * s.p_mastery + (1.0 - r) * UNLEARNED_P,
     )
+
+
+def _decay_to_floor(cfg: Config, s: SkillKTState, dt: float) -> tuple[float, float, float]:
+    """(alpha, beta, P(L)) after dt idle days: the mean falls toward cfg.floor, the strength toward the weak prior."""
+    r = 0.5 ** (max(0.0, dt) / cfg.half_life_days)
+    n = s.alpha + s.beta
+    m = s.alpha / n
+    m2 = cfg.floor + (m - cfg.floor) * r if m > cfg.floor else m
+    n2 = r * n + (1.0 - r) * PRIOR_TAU
+    return m2 * n2, (1.0 - m2) * n2, r * s.p_mastery + (1.0 - r) * UNLEARNED_P
 
 
 def init_skill(
@@ -103,6 +119,8 @@ def update_skill(
         p_f = 1.0 - math.exp(-kt.FORGET_RATE * dt)
         g = max(kt.MIN_RETAIN, 1.0 - p_f)
         a_dec, b_dec, l_prior = g * s.alpha, g * s.beta, s.p_mastery * (1.0 - p_f)
+    elif cfg.forgetting == "floor":
+        a_dec, b_dec, l_prior = _decay_to_floor(cfg, s, dt)
     else:
         a_dec, b_dec, l_prior = _pull(s, retrievability(dt, s.stability_days))
     # C: grade buckets
@@ -141,12 +159,15 @@ def update_skill(
 
 def project_state_at(cfg: Config, state: SkillKTState, current_days: float, calib: Calibration) -> SkillKTState:
     """What the planner should believe on `current_days`, without a new event. Pure: the stored state is not changed.
-    Without projection (every variant but V2 and V6) the stored belief is returned as it is."""
-    if not cfg.project or cfg.forgetting != "powerlaw":
+    Without projection (every variant but V2, V6 and V7) the stored belief is returned as it is."""
+    if not cfg.project or cfg.forgetting == "baseline":
         return state
     dt = max(0.0, current_days - state.last_timestamp_days)
     s = state.model_copy(deep=True)
-    s.alpha, s.beta, s.p_mastery = _pull(s, retrievability(dt, s.stability_days))
+    if cfg.forgetting == "floor":
+        s.alpha, s.beta, s.p_mastery = _decay_to_floor(cfg, s, dt)
+    else:
+        s.alpha, s.beta, s.p_mastery = _pull(s, retrievability(dt, s.stability_days))
     return kt._gates(s, calib)
 
 

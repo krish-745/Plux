@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import copy
 
-from experiments.prototype_1 import coverage, divergence, macro, micro, triggers
+from experiments.prototype_1 import coverage, divergence, macro, micro, ordinance, triggers
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.graph import Course, KnowledgeGraph
 from experiments.prototype_1.narrate import narrate
@@ -62,7 +62,11 @@ class Buddy:
     def _kept_macro(old: dict) -> macro.MacroResult:
         """The semester plan as it stands: micro triggers do not re-solve it."""
         return macro.MacroResult(
-            "OK", {int(s): cs for s, cs in old["semesters"].items()}, old["excluded"], old["self_paced"]
+            "OK",
+            {int(s): cs for s, cs in old["semesters"].items()},
+            old["excluded"],
+            old["self_paced"],
+            programme=old.get("programme", {}),
         )
 
     def _compose(self, student_id: str, mres: macro.MacroResult, remediation: dict, decisions: dict) -> dict:
@@ -74,7 +78,9 @@ class Buddy:
         return {
             "goal_id": p.goal_id,
             "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded),
+            "standing": ordinance.standing(p.cgpa if p.cgpa_known else None, p.consecutive_low_cpi_semesters),
             "semesters": {str(s): cs for s, cs in mres.semesters.items()},
+            "programme": mres.programme,
             "excluded": mres.excluded,
             "self_paced": mres.self_paced,
             "remediation": remediation,
@@ -216,6 +222,8 @@ class Buddy:
         return self._finish(sid, plan, trig, reason, event_id, {}, mres.mus)
 
     def reject_course(self, sid: str, code: str) -> dict:
+        if code in self._current(sid).get("programme", {}).get("required", []):
+            raise ValueError(f"{code} is compulsory in the student's programme and cannot be rejected")
         p = self.store.profile(sid)
         p.locked_out_nodes = set(p.locked_out_nodes) | {code}
         self.store.update_profile(p)
@@ -297,7 +305,7 @@ def _kt_change(prev: SkillKTState, new: SkillKTState) -> dict:
 
 
 # plan fields that the delta shows through a field of its own; any other change goes to other_changes
-_SHOWN = {"semesters", "week", "options", "decisions", "coverage"}
+_SHOWN = {"semesters", "week", "options", "decisions", "coverage", "standing"}
 _WEEK_SHOWN = {"blocks", "held", "unverified", "minutes"}
 
 
@@ -370,6 +378,7 @@ def diff(
         options_withdrawn=sorted(set(oo) - set(no)),
         decisions={k: v for k, v in sorted(new.get("decisions", {}).items()) if old.get("decisions", {}).get(k) != v},
         coverage=copy.deepcopy(new.get("coverage")) if new.get("coverage") != old.get("coverage") else None,
+        standing=copy.deepcopy(new["standing"]) if new.get("standing") and new.get("standing") != old.get("standing") else None,
         other_changes=other,
     )
     if v_from and not delta.shows_a_plan_change():

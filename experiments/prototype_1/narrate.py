@@ -14,16 +14,17 @@ import json
 import re
 
 from experiments.prototype_1.coverage import statement as coverage_statement
+from experiments.prototype_1.ordinance import standing_sentence
 from experiments.prototype_1.schemas import PlanDelta
 
 SYSTEM = (
     "You explain a student's study-plan change. Use only the facts in the JSON. Name courses by code "
     "and topics by id exactly as given. Say what changed, why, and any trade-off, in at most 5 sentences. "
-    "Never invent a course, topic, number or rule. Do not describe coverage or options: those are added separately."
+    "Never invent a course, topic, number or rule. Do not describe coverage, options or the student's CPI standing: those are added separately."
 )
 CODE = re.compile(r"\b[A-Z]{2}\d{3}\b")
 MICRO = re.compile(r"\bmicro_[a-z_]+\b")
-CODE_ONLY = ("options", "coverage")  # never left to the model
+CODE_ONLY = ("options", "coverage", "standing")  # never left to the model
 LEVEL_WORDS = {"unreviewed": "not reviewed"}
 
 
@@ -163,6 +164,7 @@ def core(delta: PlanDelta) -> str:
         or delta.options_withdrawn
         or delta.decisions
         or delta.coverage
+        or delta.standing
     )
     if delta.other_changes and not shown:
         lines.append("Updated: " + ", ".join(delta.other_changes) + ".")
@@ -174,7 +176,9 @@ def required(delta: PlanDelta) -> str:
     parts = [option_sentences(k, o) for k, o in sorted(delta.options.items())]
     if delta.coverage:
         parts.append(coverage_statement(delta.coverage))
-    return " ".join(parts)
+    if delta.standing:
+        parts.append(standing_sentence(delta.standing))
+    return " ".join(x for x in parts if x)
 
 
 def template(delta: PlanDelta) -> str:
