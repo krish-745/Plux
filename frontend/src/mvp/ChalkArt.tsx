@@ -119,7 +119,7 @@ const BY_ART: Record<string, string> = { tree: 'tree', stack: 'cells', loop: 'fr
 
 export const artFor = (id: string, art?: string) => BY_ID[id] ?? BY_ART[art ?? ''] ?? 'cells'
 
-export default function ChalkArt({ id, art, proof, locked, size = 48, draw, className }: {
+export default function ChalkArt({ id, art, proof, locked, size = 48, draw, layer, className }: {
   /** The card's id; picks the drawing. */
   id: string
   art?: string
@@ -130,6 +130,9 @@ export default function ChalkArt({ id, art, proof, locked, size = 48, draw, clas
   size?: number
   /** Draw it in with the pencil, once: only for a change the student is watching (a card turning Proven). */
   draw?: boolean
+  /** Only the base of the drawing ('back') or only the piece it picks out ('front'), for the holo card's 3D lift
+   * (src/mvp/holo/HoloDepth.tsx). Each keeps its place in the stroke order, so dashes and the draw-in still line up. */
+  layer?: 'back' | 'front'
   className?: string
 }) {
   const strokes = ART[artFor(id, art)]!
@@ -137,7 +140,7 @@ export default function ChalkArt({ id, art, proof, locked, size = 48, draw, clas
   const dashed = (i: number) => !strokes[i]!.glyph && ((proof === 'new' && !locked) || (proof === 'practising' && i >= half))
   return (
     <svg className={cx('ca', locked ? 'locked' : proof, className, { draw })} width={size} height={size} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {strokes.map((st, i) => (
+      {strokes.map((st, i) => layer && !st.hi === (layer === 'front') ? null : (
         <path
           key={i}
           d={st.d}

@@ -112,3 +112,44 @@
 .hc-dev-row .sc-slot { width: 124px; }
 body:has(:is(.hc-layer, .pk-layer)) .hc-dev-free { visibility: hidden; }
 .hc-dev-free { width: min(240px, 60vw); aspect-ratio: 3 / 4; border-radius: 18px; }
+
+/* ── H6: the drawing lifts off the card face (HoloDepth.tsx) ──
+   .hd keeps the art's box (it carries .mv-cf-art). The stage turns with the pointer, the layers sit at their depths
+   and the shadow stays on the face. Only transform and opacity move. --hx/--hy (-1 to 1) come from the pointer;
+   --l is how far it is lifted (0 at rest). */
+.hd { --l: 0; position: relative; display: grid; perspective: 360px; }
+.hd-stage { grid-area: 1 / 1; display: grid; transform-style: preserve-3d; }
+.hd-stage > * { grid-area: 1 / 1; }
+.hd-l { display: block; width: 100%; height: 100%; }
+.hd-l > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hd-shadow { align-self: center; justify-self: center; width: 84%; height: 52%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.08) 60%, transparent); }
+.mv-cf:not(.proven, .practising, .fading) .hd-shadow { background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent); }
+.hd-glow { display: none; }
+
+.hd-stage { transform: rotateX(calc(var(--hy, 0) * var(--l) * -14deg)) rotateY(calc(var(--hx, 0) * var(--l) * 16deg)); }
+.hd-back { transform: translate3d(calc(var(--hx, 0) * var(--l) * 1.5%), calc(var(--hy, 0) * var(--l) * 1.5%), calc(var(--l) * 14px)); }
+.hd-front { transform: translate3d(calc(var(--hx, 0) * var(--l) * 3.5%), calc(var(--hy, 0) * var(--l) * 3.5%), calc(var(--l) * 30px)); }
+.hd-shadow { opacity: min(var(--l), 1); transform: translate(calc(var(--hx, 0) * var(--l) * -6%), calc(var(--l) * 10%)) scale(calc(0.75 + min(var(--l), 1) * 0.3)); }
+/* the return is quicker and eases in */
+.hd :is(.hd-stage, .hd-l, .hd-shadow) { transition: transform 140ms cubic-bezier(.4, 0, 1, 1), opacity 140ms ease-in; }
+
+/* lifted: hover (pointer devices only), keyboard focus, the review page's pinned states, and always on the open card */
+@media (hover: hover) {
+  :is(.mv-cf, [data-edition='mvp'] :is(.sc-slot, .stk-face)):hover .hd { --l: 1; }
+}
+:is(.mv-cf:focus-visible, .mv-cf.is-hover, .mv-cf.is-focus, [data-edition='mvp'] :is(.sc-slot, .stk-face):focus-visible) .hd { --l: 1; }
+:is(.mv-cf:hover, .mv-cf:focus-visible, .mv-cf.is-hover, .mv-cf.is-focus, .sc-slot:hover, .sc-slot:focus-visible, .stk-face:hover, .stk-face:focus-visible) .hd :is(.hd-stage, .hd-l, .hd-shadow) {
+  transition: transform 200ms cubic-bezier(.23, 1, .32, 1), opacity 200ms cubic-bezier(.23, 1, .32, 1);
+}
+/* the open card already moves on its own spring: follow its tilt, stronger, with no lag */
+.hc-layer .hd { --l: 1.5; --hx: calc(var(--px, 50) / 50 - 1); --hy: calc(var(--py, 50) / 50 - 1); }
+.hc-layer .hd :is(.hd-stage, .hd-l, .hd-shadow) { transition: none; }
+
+/* reduced motion: nothing lifts or turns; the drawing only brightens a little */
+@media (prefers-reduced-motion: reduce) {
+  .hd :is(.hd-stage, .hd-l, .hd-shadow) { transform: none !important; transition: opacity 150ms ease !important; }
+  .hd .hd-shadow { opacity: 0 !important; }
+  .hd-glow { display: block; grid-area: 1 / 1; background: radial-gradient(closest-side, rgb(255 255 255 / 0.22), transparent); opacity: 0; transition: opacity 150ms ease; }
+  .hd .hd-glow { opacity: min(var(--l), 1); }
+}

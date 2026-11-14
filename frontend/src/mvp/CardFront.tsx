@@ -7,7 +7,7 @@ import { PROOF_WORD, WEIGHT_WORD, type Proof, type Skill } from '@/base/journey'
 import { ProofGlyph } from '@/base/SkillCard'
 import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
-import ChalkArt from './ChalkArt'
+import { ChalkDepth } from './holo/HoloDepth'
 import { cardAction } from './cardAction'
 
 export default function CardFront({ skill, proof = skill.proof, onOpen, force, className, as = 'button', note, draw }: {
@@ -39,7 +39,7 @@ export default function CardFront({ skill, proof = skill.proof, onOpen, force, c
         {act.verb} ·&nbsp;{act.cost.startsWith('⚡') ? <><Icon name="bolt" bold size={11} />{act.cost.slice(1)}</> : act.cost}
       </span>
       <span className="mv-cf-weight">{WEIGHT_WORD[skill.weight]}</span>
-      <ChalkArt id={skill.id} art={skill.art} proof={proof} locked={locked} className="mv-cf-art" draw={draw} />
+      <ChalkDepth id={skill.id} art={skill.art} proof={proof} locked={locked} className="mv-cf-art" draw={draw} />
       <span className="mv-cf-foot">
         <b>{skill.t}</b>
         <small>
