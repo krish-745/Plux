@@ -189,7 +189,26 @@ def history(w: World, sid: str) -> list[dict]:
             "explanation": c["text"] if c else None,
             "explanation_source": c["source"] if c else None,
         })
+        r = out[-1]
+        r["named"] = {  # the same diff, readable, for the change card
+            "added": [_course(x) for x in r["added"]],
+            "removed": [_course(x) for x in r["removed"]],
+            "inserted": [{"id": t, "name": topic_name(t)} for t in r["inserted"] if t],
+            "pruned": [{"id": t, "name": topic_name(t)} for t in (_tid(x) for x in r["pruned"]) if t],
+        }
     return list(reversed(out))
+
+
+def _course(code) -> dict:
+    code = code if isinstance(code, str) else (code or {}).get("code", str(code))
+    c = kg_read.course_names().get(code) or {}
+    return {"id": code, "name": c.get("name") or code}
+
+
+def _tid(x):
+    """Pruned bundles come as 'topic_id (REASON)' strings or dicts."""
+    t = x if isinstance(x, str) else (x or {}).get("micro")
+    return t.split(" (")[0] if t else t
 
 
 def change_card(w: World, sid: str, version: int) -> dict | None:
@@ -245,7 +264,14 @@ def week_start(day: float) -> float:
 def answered_this_week(w: World, sid: str) -> set[str]:
     """Item ids answered since this week began. The engine may ask the same item again in a later week."""
     start = week_start(w.clock(sid))
-    return {e.item_id for e in w.store.events(sid) if e.timestamp_days >= start}
+    ids = {e.item_id for e in w.store.events(sid) if e.timestamp_days >= start}
+    return ids | {"q:" + kg_read.question_id(i) for i in ids}
+
+
+def is_done(item_id: str, done: set[str]) -> bool:
+    """An exercise and a quiz can wrap the same question. Answering it once counts for both, so the student never
+    sees the same question twice in a block; the engine still gets one event, not two."""
+    return item_id in done or "q:" + kg_read.question_id(item_id) in done
 
 
 def today(w: World, sid: str, minutes: int = 30) -> dict:
@@ -253,7 +279,7 @@ def today(w: World, sid: str, minutes: int = 30) -> dict:
     wk = week(w, sid)
     done = answered_this_week(w, sid)
     blocks = [b for b in wk["blocks"] if b["assessed"]]
-    open_blocks = [b for b in blocks if any(i["id"] not in done for i in b["items"] if i["activity"] in ASSESSED)]
+    open_blocks = [b for b in blocks if any(not is_done(i["id"], done) for i in b["items"] if i["activity"] in ASSESSED)]
     fit = [b for b in open_blocks if b["minutes"] <= minutes] or open_blocks
     step = fit[0] if fit else None
     alts = [b for b in fit[1:3]]

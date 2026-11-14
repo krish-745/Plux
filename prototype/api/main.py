@@ -67,14 +67,16 @@ def plan_week(sid: str) -> dict:
     done = views.answered_this_week(w, sid)
     for b in out["blocks"]:
         for it in b["items"]:
-            it["done"] = it["id"] in done
+            it["done"] = views.is_done(it["id"], done)
         b["done"] = all(i["done"] for i in b["items"] if i["activity"] in views.ASSESSED) and b["assessed"] > 0
     return out
 
 
 @app.get("/api/students/{sid}/history")
 def plan_history(sid: str) -> list[dict]:
-    return views.history(world(), _sid(sid))
+    """Every version, newest first, each as a change card. Only the newest few get the model's words on demand."""
+    w = world()
+    return [views.change_card(w, _sid(sid), h["version"]) for h in views.history(w, sid)]
 
 
 @app.get("/api/students/{sid}/model")
@@ -107,13 +109,14 @@ def block(sid: str, topic: str) -> dict:
     if b is None:
         raise HTTPException(404, "that topic isn't in this week's plan")
     done = views.answered_this_week(w, sid)
-    qs = []
+    qs, seen = [], set()
     for it in b["items"]:
         if it["activity"] not in views.ASSESSED:
             continue
         pub = kg_read.item_public(it["id"])
-        if pub:
-            qs.append({**pub, "minutes": it["minutes"], "done": it["id"] in done})
+        if pub and pub["question_id"] not in seen:  # one question once, even when two items wrap it
+            seen.add(pub["question_id"])
+            qs.append({**pub, "minutes": it["minutes"], "done": views.is_done(it["id"], done)})
     return {**{k: b[k] for k in ("topic", "topic_name", "reason_words", "minutes", "recommended")}, "questions": qs}
 
 
@@ -238,7 +241,8 @@ def change_goal(sid: str, body: GoalReq) -> dict:
 
 @app.get("/api/students/{sid}/options")
 def options(sid: str) -> dict:
-    return world().options(_sid(sid))
+    out = world().options(_sid(sid))
+    return {t: {**o, "name": explain.topic_name(t)} for t, o in out.items()}
 
 
 class Choice(BaseModel):

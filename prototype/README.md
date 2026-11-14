@@ -1,0 +1,51 @@
+# Prototype 1
+
+A study plan that re-plans on what a student has shown, and says why. It joins three parts that were built apart:
+
+| Part | What it does here | Where it lives |
+| --- | --- | --- |
+| The graph (4A) | Courses, topics, questions with answer keys, worked solutions | `kg/` seed, loaded into Postgres |
+| The engine (4C) | Belief per topic, proof rule, semester and week plans, one re-plan per block | `experiments/prototype_1`, used unchanged |
+| The Professor (4B) | Answers questions about the plan, words each change, proposes changes for the student to approve | `prototype/api/professor.py`, `explain.py` |
+
+The model only words things. Plans, grades and proof come from code, and every number the model writes is checked against the plan before it shows. Without a model the app still runs, with template wording.
+
+The plan is `docs/architecture/PrototypePlan_v1.md`.
+
+## Run it
+
+You need Docker, and `prototype/.env` with `LLM_MODEL` and `LLM_API_KEY` (the block is in the plan, section 1).
+
+```sh
+sh prototype/up.sh          # build and start everything
+sh prototype/up.sh down     # stop, keep data
+sh prototype/up.sh reset    # stop and wipe; the next start re-seeds
+```
+
+Then open:
+
+- the app: http://localhost:3000
+- the API docs: http://localhost:8000/docs
+- the database viewer: http://localhost:8080 (server `db`, user and password `funda`)
+
+For development without Docker for the app: `docker compose -f prototype/compose.yaml up -d db`, then
+`uvicorn prototype.api.main:app --port 8000` from the repo root, and `npm run dev` in `prototype/web`.
+
+Tests: `pytest prototype/api/tests` (needs the `db` service up). They include an egress test: a full run connects to nothing but the database and the model provider.
+
+## A 3-minute walk-through
+
+1. **Pick S028** (software engineer). Today shows one next step sized to the time you pick, the latest plan changes, and how much of the goal is proven.
+2. **Start** the step. Answer, ask for a hint (the first one comes from the model and is checked so it doesn't give the answer away), or press "Just show me" (shown answers don't count as evidence). Submit. The server grades, the engine re-plans once, and you see what changed and why, or that the plan held.
+3. **What you know** shows each topic's progress toward proof, part by part: checks taken, different questions right, and the ability estimate against the bar.
+4. **Ask the Professor** "Why did my plan change?" or "I want to switch my goal to AI engineer". It proposes; only your tap on Approve changes the plan.
+5. **Admin**: simulate a strong week, reset, simulate a weak week. The plans come out different, with the triggers that caused it.
+6. **Pick S013** (designer). That goal has no topic map yet, and the app tells the student so.
+
+## Known gaps (each one is stated in the app)
+
+- Proof is slow to reach on purpose: it needs several checks, two different questions right and a high ability estimate.
+- Many topics have no questions yet; the week says how many and leaves them out.
+- Answer keys aren't all reviewed. Any question can be reported from the practice screen; reports show on Admin.
+- Written and multi-part answers aren't graded, so they record no evidence.
+- CSE only; two goals (software engineer, AI engineer) have topic maps.

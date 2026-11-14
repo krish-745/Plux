@@ -21,20 +21,23 @@ from prototype.api import db, kg_read
 from prototype.api.engine import world
 from prototype.api.llm import get_llm
 
-PROMPT_VERSION = "explain-v1"
+PROMPT_VERSION = "explain-v2"
 SYSTEM = (
     "You explain to a university student, in plain friendly words, how their study plan just changed. "
     "Write to the student as 'you'. Use only the facts in the JSON. At most 3 short sentences: what changed, why "
     "(the evidence behind it), and what it costs or buys. Name a course by its code and a topic by its id, exactly "
     "as given in the JSON, wrapped in backticks; never invent a course, topic, number or rule. Don't name trigger "
     "codes or internal field names (no 'mean', 'p', 'lcb', 'alpha'); say 'your recent answers' instead. "
-    "Don't describe options, coverage or the student's CPI standing: those are added separately."
+    "Don't describe options, coverage or the student's CPI standing: those are added separately. "
+    "Copy any number exactly as it appears in the JSON; never add, total, average or round numbers. "
+    "For why it changed, use the meaning in 'why_in_words' (for example, a goal the student chose is not a "
+    "result of their answers)."
 )
 
 TRIGGER_WORDS = {
     "INIT": "your first plan",
-    "T1_SKIP_AHEAD": "you showed you already know it",
-    "T2_STRUGGLE": "these answers were hard going",
+    "T1_FAST_FORWARD_SKIP": "you showed you already know it",
+    "T2_MICRO_STRUGGLE": "these answers were hard going",
     "T3_COMPLETED_UNVERIFIED": "a course is done but the skill isn't checked yet",
     "T4_INTEREST_EVIDENCE_DIVERGENCE": "your answers and your goal point different ways",
     "T5_STUDENT_OVERRIDE": "you changed something",
@@ -70,9 +73,16 @@ def goal_name(gid: str) -> str:
     return g.name if g else gid
 
 
+_REASON_TAG = re.compile(r" \((?:COURSE_PATH|GOAL_PATH|GOAL_GAP|REMEDIATION|BRIDGE_VERIFY|REVIEW|OPTION_A|REMEDIATE:[a-z0-9_]+)\)")
+
+
 def humanize(text: str) -> str:
     """Swap ids for names on already-checked text."""
     kg = world().kg
+    text = _REASON_TAG.sub("", text)  # the planner's reason tags; the week view says them in words
+    text = re.sub(r"\bPlan v(\d+) -> v(\d+)", r"Your plan went from version \1 to \2", text)
+    text = re.sub(r"\bPROGRAMME_CORE_([A-Z]{2,3}\d{2,3})\b", r"compulsory course \1", text)
+    text = re.sub(r"\bPROGRAMME_SLOT_([A-Z0-9-]+)", r"the programme's \1 slot", text)
     for code in sorted(TRIGGER_WORDS, key=len, reverse=True):
         text = text.replace(code, TRIGGER_WORDS[code])
     text = re.sub(r"\bGOAL_[A-Z_]+\b", lambda m: goal_name(m.group(0)), text)
@@ -100,6 +110,7 @@ def _narrate(d: PlanDelta) -> dict:
         return {"text": N.template(d), "source": "template"}
     f = N.facts(d)
     for_model = {k: v for k, v in f.items() if k not in N.CODE_ONLY}
+    for_model["why_in_words"] = TRIGGER_WORDS.get(getattr(d, "trigger_code", ""), "")
     try:
         text = llm.text("explain", system=SYSTEM, user=json.dumps(for_model, sort_keys=True))
     except Exception as e:  # noqa: BLE001 - timeout, rate limit, provider down: the plan is already saved
