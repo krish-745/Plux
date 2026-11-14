@@ -1,0 +1,192 @@
+"""Plan verifier (Module 10's verify_plan), kept independent: it imports neither the solver nor OR-Tools.
+
+It re-checks every rule from the catalogue and the profile alone. An empty list means the plan is valid.
+"""
+
+from __future__ import annotations
+
+from experiments.prototype_1.graph import KnowledgeGraph, fixed_load
+from experiments.prototype_1.schemas import SkillKTState, StudentProfile
+
+ACTIVE_SHARE = 0.60
+
+
+def _offered(offered: str, sem: int) -> bool:
+    return offered == "Both" or (offered == "Odd") == (sem % 2 == 1)
+
+
+def verify_plan(
+    plan: dict, profile: StudentProfile, kg: KnowledgeGraph, states: dict[str, SkillKTState], rules: dict
+) -> list[str]:
+    v: list[str] = []
+    sems = {int(s): cs for s, cs in plan.get("semesters", {}).items()}
+    placed: dict[str, int] = {}
+    for s, cs in sorted(sems.items()):
+        if not profile.current_semester <= s <= profile.last_semester:
+            v.append(f"semester {s} is outside the student's remaining semesters")
+        credits = 0
+        for c in cs:
+            if c not in kg.courses:
+                v.append(f"unknown course {c}")
+                continue
+            if c in placed:
+                v.append(f"{c} planned twice")
+            placed[c] = s
+            course = kg.courses[c]
+            credits += course.credits
+            if not _offered(course.semester_offered, s):
+                v.append(f"{c} is not offered in semester {s} ({course.semester_offered})")
+            if profile.cgpa < course.min_cgpa:
+                v.append(f"{c} needs CGPA {course.min_cgpa}")
+            if c in profile.completed_courses:
+                v.append(f"{c} already completed")
+            if c in profile.locked_out_nodes:
+                v.append(f"{c} was rejected by the student")
+        cap = profile.next_sem_credit_headroom if s == profile.current_semester else rules.get("max_credits_per_sem", 8)
+        if cap is not None and credits > cap:
+            v.append(f"semester {s}: {credits} credits over the cap of {cap}")
+    tot_cap, hrs_cap = rules.get("max_total_credits_per_sem"), rules.get("max_contact_hours_per_sem")
+    for s, cs in sorted(sems.items()):
+        fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, set(cs))
+        known = [kg.courses[c] for c in cs if c in kg.courses]
+        load_cr, load_hr = fx_cr + sum(c.credits for c in known), fx_hr + sum(c.weekly_workload_hrs for c in known)
+        if tot_cap is not None and load_cr > tot_cap + 1e-9:
+            v.append(f"semester {s}: {load_cr} credits in total over the cap of {tot_cap}")
+        if hrs_cap is not None and load_hr > hrs_cap + 1e-9:
+            v.append(f"semester {s}: {load_hr} contact hours a week over the cap of {hrs_cap}")
+    for c, s in placed.items():
+        if c not in kg.courses:
+            continue
+        for p in kg.courses[c].prereqs:
+            if p in profile.completed_courses:
+                continue
+            if p not in placed or placed[p] >= s:
+                v.append(f"{c} in semester {s} needs {p} first")
+    electives = sum(1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective")
+    if electives > profile.remaining_open_electives:
+        v.append(f"{electives} open electives, only {profile.remaining_open_electives} slots")
+    pairs = {tuple(sorted(p)) for p in list(profile.mutex_course_pairs) + kg.mutex}
+    for a, b in pairs:
+        if a in placed and b in placed and placed[a] == placed[b]:
+            v.append(f"{a} and {b} cannot be taken in the same semester")
+
+    week = plan.get("week", {})
+    total = active = 0
+    order = []
+    for b in week.get("blocks", []):
+        m = b["micro"]
+        if m not in kg.micro:
+            v.append(f"unknown micro-topic {m}")
+            continue
+        if states[m].proficiency_demonstrated and b["reason"] != "BRIDGE_VERIFY":
+            v.append(f"{m} is already proven but planned again")
+        order.append(m)
+        for i in b["items"]:
+            if i["id"] not in kg.resources:
+                v.append(f"unknown resource {i['id']}")
+            total += i["minutes"]
+            active += 0 if i["passive"] else i["minutes"]
+    if total > profile.weekly_hours_available * 60:
+        v.append(f"week uses {total} minutes, budget {profile.weekly_hours_available * 60:.0f}")
+    if total and active / total < ACTIVE_SHARE:
+        v.append(f"active practice is {active / total:.0%} of the week, under {ACTIVE_SHARE:.0%}")
+    pos = {m: i for i, m in enumerate(order)}
+    for m in order:
+        for p in kg.direct_prereqs(m):
+            if p in pos and pos[p] > pos[m]:
+                v.append(f"{m} is planned before its prerequisite {p}")
+    v += _coverage_violations(plan, profile, kg, set(placed))
+    v += _t3_violations(plan, kg, states, rules)
+    for topic, offer in sorted(plan.get("options", {}).items()):
+        if topic not in kg.micro:
+            v.append(f"an option is offered for unknown topic {topic}")
+        v += [
+            f"option A for {topic} names unknown topic {k}" for k in offer["A_close_gap"]["path"] if k not in kg.micro
+        ]
+        b = offer.get("B_pivot")
+        if b and b.get("goal") not in kg.goals:
+            v.append(f"option B for {topic} names unknown goal {b.get('goal')}")
+    return sorted(set(v))
+
+
+def _t3_violations(plan: dict, kg: KnowledgeGraph, states: dict[str, SkillKTState], rules: dict) -> list[str]:
+    """Re-derive the T3 hold: no lesson may be planned while it waits on a completed-but-unproven topic.
+
+    Written on its own (recursive, from the states) and not shared with the planner's version.
+    Remediation and gap-closing paths are prescribed sequences and are exempt, as are the checks themselves.
+    """
+    mode = rules.get("t3_unlock", "routine")
+
+    def closed_gate(s: SkillKTState) -> bool:
+        if not (s.module_completed and not s.proficiency_demonstrated):
+            return False
+        if mode == "proven":
+            return True
+        if mode == "bridge_pass":
+            return not (s.last_y_eff is not None and s.last_y_eff >= 0.70)
+        return not (s.routine_unlocked and s.consecutive_misses == 0)
+
+    memo: dict[str, set[str]] = {}
+
+    def waits(k: str) -> set[str]:
+        if k not in memo:
+            w: set[str] = set()
+            for p in kg.direct_prereqs(k):
+                sp = states[p]
+                if sp.proficiency_demonstrated:
+                    continue
+                if sp.module_completed:
+                    if closed_gate(sp):
+                        w.add(p)
+                else:
+                    w |= waits(p)
+            memo[k] = w
+        return memo[k]
+
+    v = []
+    week = plan.get("week", {})
+    for b in week.get("blocks", []):
+        m = b["micro"]
+        if m in kg.micro and b["reason"] == "GOAL_PATH" and waits(m):
+            v.append(f"{m} is planned while it waits on the check for {', '.join(sorted(waits(m)))}")
+    for h in week.get("held", []):
+        if h["micro"] not in kg.micro:
+            v.append(f"held list names unknown topic {h['micro']}")
+        elif sorted(waits(h["micro"])) != sorted(h["waiting_on"]):
+            v.append(f"{h['micro']} is held on {h['waiting_on']}, but it waits on {sorted(waits(h['micro']))}")
+    return v
+
+
+def _coverage_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, planned: set[str]) -> list[str]:
+    """Re-derive the coverage boundary from the catalogue and reject a plan that overstates it.
+
+    This catches a wrong level or a dropped boundary item. It cannot catch a goal whose curator forgot
+    to declare a gap: an undeclared goal is "unreviewed", and only a person can review it.
+    """
+    cov = plan.get("coverage")
+    goal = kg.goals.get(plan.get("goal_id", ""))
+    if not cov or goal is None:
+        return []
+    v = []
+    done = set(profile.completed_courses)
+    no_material = [
+        t
+        for t in sorted(goal.targets)
+        if not any(c in done or c in planned for c in kg.courses_teaching(t)) and not kg.resources_for(t)
+    ]
+    missing_courses = [c for c in goal.courses if c not in kg.courses]
+    gaps = bool(goal.outside_catalogue) or bool(no_material) or bool(missing_courses) or not goal.targets
+    level = cov.get("level")
+    if level == "full" and goal.outside_catalogue is None:
+        v.append("coverage says full, but nobody has reviewed this goal")
+    if level in ("full", "unreviewed") and gaps:
+        v.append(f"coverage says {level}, but the catalogue has gaps for {goal.id}")
+    for t in no_material:
+        if t not in cov.get("topics", {}).get("no_material", []):
+            v.append(f"coverage leaves out {t}, which has no course and no material")
+    for area in goal.outside_catalogue or []:
+        if area not in cov.get("outside_catalogue", []):
+            v.append(f"coverage leaves out a declared gap: {area}")
+    for group in cov.get("topics", {}).values():
+        v += [f"coverage names unknown topic {t}" for t in group if t not in kg.micro]
+    return v

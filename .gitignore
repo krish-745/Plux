@@ -20,3 +20,12 @@ docs/SETUP-windows.md
 pipeline/course_aliases.json
 # reading material: other people's papers, not ours to ship
 kg/*.pdf
+# local python
+.venv/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.db
+data/cache/
+evals/out/
+*.egg-info/

@@ -1,0 +1,120 @@
+"""Module 1: data contracts shared by every stage (docs/reading/adaptation_implementation.md).
+
+Change 3: onboarding claims (self-declared skills, earlier course grades) live on
+StudentProfile and seed priors once. EvidenceEvent only carries what happens after onboarding.
+"""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final_exam", "module_completion"]
+Domain = Literal["STEM", "Humanities"]
+
+
+class EvidenceEvent(BaseModel):
+    event_id: int
+    student_id: str
+    node_id: str  # micro-topic (or course) the evidence is about
+    item_id: str | None = None  # the question or exercise, for item difficulty
+    signal_type: SignalType
+    raw_score: float = Field(0.0, ge=0, le=100)
+    attempts: int = Field(1, ge=1)
+    time_spent_mins: float = Field(0.0, ge=0)
+    expected_time_mins: float = Field(10.0, gt=0)
+    assessment_weight: float = Field(0.0, ge=0, le=100)
+    timestamp_days: float = Field(0.0, ge=0)
+
+
+class SkillKTState(BaseModel):
+    skill_id: str
+    domain: Domain = "STEM"
+    alpha: float
+    beta: float
+    p_mastery: float = Field(ge=0, le=1)
+    assessments_taken: int = 0
+    consecutive_misses: int = 0
+    module_completed: bool = False
+    last_y_eff: float | None = None  # the latest assessed result, after the attempt and time penalties
+    last_timestamp_days: float = 0.0
+    # used only by the power-law forgetting variants (kt_variants.py); the baseline engine ignores them
+    stability_days: float = 30.0
+    prior_mean: float = 0.5
+    predicted_mean: float = 0.5
+    lcb_25: float = 0.0
+    conformal_ci_90: tuple[float, float] = (0.0, 1.0)
+    routine_unlocked: bool = False
+    proficiency_demonstrated: bool = False
+
+
+class StudentProfile(BaseModel):
+    student_id: str
+    programme: str
+    year: int
+    cgpa: float
+    goal_id: str
+    completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
+    self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
+    remaining_open_electives: int = 2
+    next_sem_credit_headroom: int = 20
+    weekly_hours_available: float = 8.0
+    mutex_course_pairs: list[tuple[str, str]] = []
+    preferred_modalities: list[str] = ["short_video"]
+    locked_out_nodes: set[str] = set()
+    current_semester: int = 1
+    last_semester: int = 8
+
+
+class Calibration(BaseModel):
+    """Change 1: global numbers fixed at seed time; student updates and replays never move them."""
+
+    cohort_mean: float = 0.75
+    item_difficulty: dict[str, float] = {}
+    conformal_q: dict[str, float] = {"STEM": 0.18, "Humanities": 0.22}
+
+
+class PlanDelta(BaseModel):
+    version_from: int
+    version_to: int
+    trigger_code: str
+    trigger_reason: str
+    kt_changes: dict[str, dict] = {}
+    added_courses: list[str] = []
+    removed_courses: list[str] = []
+    moved_courses: list[dict] = []  # same course, different semester: {course, from, to}
+    inserted_micro_bundles: list[dict] = []
+    pruned_micro_bundles: list[str] = []
+    updated_micro_bundles: list[dict] = []  # same block, different size (a check done, fewer left)
+    mus_conflicts: list[str] = []
+    # T3: completed-but-unproven topics, and the topics waiting on their checks
+    unverified: list[str] = []  # newly flagged
+    held: list[dict] = []  # newly held: {micro, waiting_on}
+    released: list[str] = []  # were held, now open
+    # T4: offers that are new or changed, with the evidence behind them; and offers withdrawn
+    options: dict[str, dict] = {}
+    options_withdrawn: list[str] = []
+    decisions: dict[str, str] = {}  # the student's choices, new or changed: "GOAL:topic" -> A | A_DONE | B
+    # the coverage boundary, when it is new or has changed
+    coverage: dict | None = None
+    # any other plan field that changed, so no version is ever saved with nothing to show
+    other_changes: list[str] = []
+
+    def shows_a_plan_change(self) -> bool:
+        return bool(
+            self.added_courses
+            or self.removed_courses
+            or self.moved_courses
+            or self.inserted_micro_bundles
+            or self.pruned_micro_bundles
+            or self.updated_micro_bundles
+            or self.unverified
+            or self.held
+            or self.released
+            or self.options
+            or self.options_withdrawn
+            or self.decisions
+            or self.coverage
+            or self.other_changes
+        )

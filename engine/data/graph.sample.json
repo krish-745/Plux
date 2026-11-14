@@ -1,0 +1,865 @@
+{
+ "_note": "SAMPLE. Ids only, cut from stream 4's kg/cse/out/graph.json (wbs/4.1-skill-graph d279766) to the topics the sample cards use. Regenerate, never hand-edit.",
+ "edges": [
+  {
+   "from": "adjacency_list",
+   "type": "part_of",
+   "to": "graph_representation"
+  },
+  {
+   "from": "adjacency_matrix",
+   "type": "part_of",
+   "to": "graph_representation"
+  },
+  {
+   "from": "array_vs_linked_list",
+   "type": "part_of",
+   "to": "linked_lists"
+  },
+  {
+   "from": "avl_insert_delete",
+   "type": "part_of",
+   "to": "balanced_trees"
+  },
+  {
+   "from": "avl_rotations",
+   "type": "part_of",
+   "to": "balanced_trees"
+  },
+  {
+   "from": "b_trees",
+   "type": "part_of",
+   "to": "balanced_trees"
+  },
+  {
+   "from": "bellman_ford",
+   "type": "part_of",
+   "to": "shortest_paths"
+  },
+  {
+   "from": "bfs",
+   "type": "part_of",
+   "to": "graph_traversal"
+  },
+  {
+   "from": "bfs_unweighted_shortest_path",
+   "type": "part_of",
+   "to": "shortest_paths"
+  },
+  {
+   "from": "binary_heap",
+   "type": "part_of",
+   "to": "trees"
+  },
+  {
+   "from": "binary_search_tree",
+   "type": "part_of",
+   "to": "trees"
+  },
+  {
+   "from": "binary_tree_representation",
+   "type": "part_of",
+   "to": "trees"
+  },
+  {
+   "from": "bst_delete",
+   "type": "part_of",
+   "to": "binary_search_tree"
+  },
+  {
+   "from": "bst_search_insert",
+   "type": "part_of",
+   "to": "binary_search_tree"
+  },
+  {
+   "from": "c_1d_arrays",
+   "type": "part_of",
+   "to": "c_arrays"
+  },
+  {
+   "from": "c_2d_array_pointer_indexing",
+   "type": "part_of",
+   "to": "c_2d_arrays_pointers"
+  },
+  {
+   "from": "c_2d_arrays",
+   "type": "part_of",
+   "to": "c_2d_arrays_pointers"
+  },
+  {
+   "from": "c_array_of_pointers",
+   "type": "part_of",
+   "to": "c_2d_arrays_pointers"
+  },
+  {
+   "from": "c_arrays_in_functions",
+   "type": "part_of",
+   "to": "c_arrays"
+  },
+  {
+   "from": "circular_linked_list",
+   "type": "part_of",
+   "to": "linked_lists"
+  },
+  {
+   "from": "circular_queue",
+   "type": "part_of",
+   "to": "queues"
+  },
+  {
+   "from": "context_switching",
+   "type": "part_of",
+   "to": "processes"
+  },
+  {
+   "from": "cpu_scheduling",
+   "type": "part_of",
+   "to": "processes"
+  },
+  {
+   "from": "database_models",
+   "type": "part_of",
+   "to": "db_introduction"
+  },
+  {
+   "from": "db_architecture",
+   "type": "part_of",
+   "to": "db_introduction"
+  },
+  {
+   "from": "dbms_vs_files",
+   "type": "part_of",
+   "to": "db_introduction"
+  },
+  {
+   "from": "delay_throughput",
+   "type": "part_of",
+   "to": "network_intro"
+  },
+  {
+   "from": "deque",
+   "type": "part_of",
+   "to": "queues"
+  },
+  {
+   "from": "dfs",
+   "type": "part_of",
+   "to": "graph_traversal"
+  },
+  {
+   "from": "dijkstra",
+   "type": "part_of",
+   "to": "shortest_paths"
+  },
+  {
+   "from": "disjoint_set_union",
+   "type": "part_of",
+   "to": "minimum_spanning_tree"
+  },
+  {
+   "from": "doubly_linked_list",
+   "type": "part_of",
+   "to": "linked_lists"
+  },
+  {
+   "from": "er_to_relational",
+   "type": "part_of",
+   "to": "relational_model"
+  },
+  {
+   "from": "fcfs_sjf_srtf",
+   "type": "part_of",
+   "to": "cpu_scheduling"
+  },
+  {
+   "from": "graph_representation",
+   "type": "part_of",
+   "to": "graphs"
+  },
+  {
+   "from": "graph_terminology",
+   "type": "part_of",
+   "to": "graphs"
+  },
+  {
+   "from": "graph_traversal",
+   "type": "part_of",
+   "to": "graphs"
+  },
+  {
+   "from": "inorder_traversal",
+   "type": "part_of",
+   "to": "tree_traversals"
+  },
+  {
+   "from": "ipc",
+   "type": "part_of",
+   "to": "processes"
+  },
+  {
+   "from": "kruskal_mst",
+   "type": "part_of",
+   "to": "minimum_spanning_tree"
+  },
+  {
+   "from": "level_order_traversal",
+   "type": "part_of",
+   "to": "tree_traversals"
+  },
+  {
+   "from": "linked_lists",
+   "type": "part_of",
+   "to": "linear_ds"
+  },
+  {
+   "from": "linked_queue",
+   "type": "part_of",
+   "to": "queues"
+  },
+  {
+   "from": "minimum_spanning_tree",
+   "type": "part_of",
+   "to": "graphs"
+  },
+  {
+   "from": "multilevel_queue_scheduling",
+   "type": "part_of",
+   "to": "cpu_scheduling"
+  },
+  {
+   "from": "multiplexing_ports",
+   "type": "part_of",
+   "to": "transport_layer"
+  },
+  {
+   "from": "network_edge_core",
+   "type": "part_of",
+   "to": "network_intro"
+  },
+  {
+   "from": "osi_tcpip_layers",
+   "type": "part_of",
+   "to": "network_intro"
+  },
+  {
+   "from": "postorder_traversal",
+   "type": "part_of",
+   "to": "tree_traversals"
+  },
+  {
+   "from": "preorder_traversal",
+   "type": "part_of",
+   "to": "tree_traversals"
+  },
+  {
+   "from": "prim_mst",
+   "type": "part_of",
+   "to": "minimum_spanning_tree"
+  },
+  {
+   "from": "priority_queue_adt",
+   "type": "part_of",
+   "to": "trees"
+  },
+  {
+   "from": "priority_round_robin",
+   "type": "part_of",
+   "to": "cpu_scheduling"
+  },
+  {
+   "from": "process_concept",
+   "type": "part_of",
+   "to": "processes"
+  },
+  {
+   "from": "process_creation",
+   "type": "part_of",
+   "to": "processes"
+  },
+  {
+   "from": "queue_operations",
+   "type": "part_of",
+   "to": "queues"
+  },
+  {
+   "from": "queues",
+   "type": "part_of",
+   "to": "linear_ds"
+  },
+  {
+   "from": "recursion_base_and_recursive_case",
+   "type": "part_of",
+   "to": "c_recursion"
+  },
+  {
+   "from": "recursion_call_stack",
+   "type": "part_of",
+   "to": "c_recursion"
+  },
+  {
+   "from": "recursion_tracing",
+   "type": "part_of",
+   "to": "recursion_unfolding"
+  },
+  {
+   "from": "recursion_vs_iteration",
+   "type": "part_of",
+   "to": "c_recursion"
+  },
+  {
+   "from": "recursion_with_explicit_stack",
+   "type": "part_of",
+   "to": "recursion_unfolding"
+  },
+  {
+   "from": "red_black_trees",
+   "type": "part_of",
+   "to": "balanced_trees"
+  },
+  {
+   "from": "relational_algebra",
+   "type": "part_of",
+   "to": "relational_model"
+  },
+  {
+   "from": "relational_calculus",
+   "type": "part_of",
+   "to": "relational_model"
+  },
+  {
+   "from": "relations_keys",
+   "type": "part_of",
+   "to": "relational_model"
+  },
+  {
+   "from": "reliable_data_transfer",
+   "type": "part_of",
+   "to": "transport_layer"
+  },
+  {
+   "from": "scheduling_criteria",
+   "type": "part_of",
+   "to": "cpu_scheduling"
+  },
+  {
+   "from": "sctp",
+   "type": "part_of",
+   "to": "transport_layer"
+  },
+  {
+   "from": "shortest_paths",
+   "type": "part_of",
+   "to": "graphs"
+  },
+  {
+   "from": "singly_linked_list",
+   "type": "part_of",
+   "to": "linked_lists"
+  },
+  {
+   "from": "splay_trees",
+   "type": "part_of",
+   "to": "balanced_trees"
+  },
+  {
+   "from": "sql_aggregation",
+   "type": "part_of",
+   "to": "sql_basic"
+  },
+  {
+   "from": "sql_ddl",
+   "type": "part_of",
+   "to": "sql_basic"
+  },
+  {
+   "from": "sql_dml",
+   "type": "part_of",
+   "to": "sql_basic"
+  },
+  {
+   "from": "sql_select_where",
+   "type": "part_of",
+   "to": "sql_basic"
+  },
+  {
+   "from": "stack_applications",
+   "type": "part_of",
+   "to": "stacks"
+  },
+  {
+   "from": "stack_implementations",
+   "type": "part_of",
+   "to": "stacks"
+  },
+  {
+   "from": "stack_operations",
+   "type": "part_of",
+   "to": "stacks"
+  },
+  {
+   "from": "stacks",
+   "type": "part_of",
+   "to": "linear_ds"
+  },
+  {
+   "from": "tcp",
+   "type": "part_of",
+   "to": "transport_layer"
+  },
+  {
+   "from": "tcp_congestion_control",
+   "type": "part_of",
+   "to": "tcp"
+  },
+  {
+   "from": "tcp_connection_management",
+   "type": "part_of",
+   "to": "tcp"
+  },
+  {
+   "from": "tcp_flow_control",
+   "type": "part_of",
+   "to": "tcp"
+  },
+  {
+   "from": "topological_sort",
+   "type": "part_of",
+   "to": "graph_traversal"
+  },
+  {
+   "from": "tree_from_traversals",
+   "type": "part_of",
+   "to": "tree_traversals"
+  },
+  {
+   "from": "tree_terminology",
+   "type": "part_of",
+   "to": "trees"
+  },
+  {
+   "from": "tree_traversals",
+   "type": "part_of",
+   "to": "trees"
+  },
+  {
+   "from": "udp",
+   "type": "part_of",
+   "to": "transport_layer"
+  },
+  {
+   "from": "web_architecture",
+   "type": "part_of",
+   "to": "network_intro"
+  },
+  {
+   "from": "adjacency_list",
+   "type": "requires",
+   "to": "graph_terminology"
+  },
+  {
+   "from": "adjacency_list",
+   "type": "requires",
+   "to": "singly_linked_list"
+  },
+  {
+   "from": "adjacency_matrix",
+   "type": "requires",
+   "to": "c_2d_arrays"
+  },
+  {
+   "from": "adjacency_matrix",
+   "type": "requires",
+   "to": "graph_terminology"
+  },
+  {
+   "from": "array_vs_linked_list",
+   "type": "requires",
+   "to": "singly_linked_list"
+  },
+  {
+   "from": "avl_insert_delete",
+   "type": "requires",
+   "to": "avl_rotations"
+  },
+  {
+   "from": "avl_insert_delete",
+   "type": "requires",
+   "to": "bst_delete"
+  },
+  {
+   "from": "avl_rotations",
+   "type": "requires",
+   "to": "bst_search_insert"
+  },
+  {
+   "from": "b_trees",
+   "type": "requires",
+   "to": "bst_search_insert"
+  },
+  {
+   "from": "bellman_ford",
+   "type": "requires",
+   "to": "dijkstra"
+  },
+  {
+   "from": "bfs",
+   "type": "requires",
+   "to": "adjacency_list"
+  },
+  {
+   "from": "bfs",
+   "type": "requires",
+   "to": "queue_operations"
+  },
+  {
+   "from": "bfs_unweighted_shortest_path",
+   "type": "requires",
+   "to": "bfs"
+  },
+  {
+   "from": "binary_heap",
+   "type": "requires",
+   "to": "binary_tree_representation"
+  },
+  {
+   "from": "binary_heap",
+   "type": "requires",
+   "to": "c_1d_arrays"
+  },
+  {
+   "from": "binary_tree_representation",
+   "type": "requires",
+   "to": "tree_terminology"
+  },
+  {
+   "from": "bst_delete",
+   "type": "requires",
+   "to": "bst_search_insert"
+  },
+  {
+   "from": "bst_delete",
+   "type": "requires",
+   "to": "inorder_traversal"
+  },
+  {
+   "from": "bst_search_insert",
+   "type": "requires",
+   "to": "binary_tree_representation"
+  },
+  {
+   "from": "c_2d_array_pointer_indexing",
+   "type": "requires",
+   "to": "c_2d_arrays"
+  },
+  {
+   "from": "c_2d_arrays",
+   "type": "requires",
+   "to": "c_1d_arrays"
+  },
+  {
+   "from": "c_arrays_in_functions",
+   "type": "requires",
+   "to": "c_1d_arrays"
+  },
+  {
+   "from": "circular_linked_list",
+   "type": "requires",
+   "to": "singly_linked_list"
+  },
+  {
+   "from": "circular_queue",
+   "type": "requires",
+   "to": "c_1d_arrays"
+  },
+  {
+   "from": "circular_queue",
+   "type": "requires",
+   "to": "queue_operations"
+  },
+  {
+   "from": "context_switching",
+   "type": "requires",
+   "to": "process_concept"
+  },
+  {
+   "from": "db_architecture",
+   "type": "requires",
+   "to": "dbms_vs_files"
+  },
+  {
+   "from": "delay_throughput",
+   "type": "requires",
+   "to": "network_edge_core"
+  },
+  {
+   "from": "deque",
+   "type": "requires",
+   "to": "queue_operations"
+  },
+  {
+   "from": "dfs",
+   "type": "requires",
+   "to": "adjacency_list"
+  },
+  {
+   "from": "dfs",
+   "type": "requires",
+   "to": "stack_operations"
+  },
+  {
+   "from": "dijkstra",
+   "type": "requires",
+   "to": "adjacency_list"
+  },
+  {
+   "from": "dijkstra",
+   "type": "requires",
+   "to": "binary_heap"
+  },
+  {
+   "from": "disjoint_set_union",
+   "type": "requires",
+   "to": "tree_terminology"
+  },
+  {
+   "from": "doubly_linked_list",
+   "type": "requires",
+   "to": "singly_linked_list"
+  },
+  {
+   "from": "er_to_relational",
+   "type": "requires",
+   "to": "relations_keys"
+  },
+  {
+   "from": "fcfs_sjf_srtf",
+   "type": "requires",
+   "to": "scheduling_criteria"
+  },
+  {
+   "from": "inorder_traversal",
+   "type": "requires",
+   "to": "binary_tree_representation"
+  },
+  {
+   "from": "inorder_traversal",
+   "type": "requires",
+   "to": "recursion_tracing"
+  },
+  {
+   "from": "ipc",
+   "type": "requires",
+   "to": "process_creation"
+  },
+  {
+   "from": "kruskal_mst",
+   "type": "requires",
+   "to": "disjoint_set_union"
+  },
+  {
+   "from": "level_order_traversal",
+   "type": "requires",
+   "to": "binary_tree_representation"
+  },
+  {
+   "from": "level_order_traversal",
+   "type": "requires",
+   "to": "queue_operations"
+  },
+  {
+   "from": "linked_queue",
+   "type": "requires",
+   "to": "queue_operations"
+  },
+  {
+   "from": "linked_queue",
+   "type": "requires",
+   "to": "singly_linked_list"
+  },
+  {
+   "from": "multilevel_queue_scheduling",
+   "type": "requires",
+   "to": "priority_round_robin"
+  },
+  {
+   "from": "multiplexing_ports",
+   "type": "requires",
+   "to": "osi_tcpip_layers"
+  },
+  {
+   "from": "osi_tcpip_layers",
+   "type": "requires",
+   "to": "network_edge_core"
+  },
+  {
+   "from": "postorder_traversal",
+   "type": "requires",
+   "to": "binary_tree_representation"
+  },
+  {
+   "from": "postorder_traversal",
+   "type": "requires",
+   "to": "recursion_tracing"
+  },
+  {
+   "from": "preorder_traversal",
+   "type": "requires",
+   "to": "binary_tree_representation"
+  },
+  {
+   "from": "preorder_traversal",
+   "type": "requires",
+   "to": "recursion_tracing"
+  },
+  {
+   "from": "prim_mst",
+   "type": "requires",
+   "to": "adjacency_list"
+  },
+  {
+   "from": "prim_mst",
+   "type": "requires",
+   "to": "binary_heap"
+  },
+  {
+   "from": "priority_round_robin",
+   "type": "requires",
+   "to": "scheduling_criteria"
+  },
+  {
+   "from": "process_creation",
+   "type": "requires",
+   "to": "process_concept"
+  },
+  {
+   "from": "recursion_call_stack",
+   "type": "requires",
+   "to": "recursion_base_and_recursive_case"
+  },
+  {
+   "from": "recursion_tracing",
+   "type": "requires",
+   "to": "recursion_call_stack"
+  },
+  {
+   "from": "recursion_vs_iteration",
+   "type": "requires",
+   "to": "recursion_call_stack"
+  },
+  {
+   "from": "recursion_with_explicit_stack",
+   "type": "requires",
+   "to": "recursion_tracing"
+  },
+  {
+   "from": "recursion_with_explicit_stack",
+   "type": "requires",
+   "to": "stack_operations"
+  },
+  {
+   "from": "red_black_trees",
+   "type": "requires",
+   "to": "bst_search_insert"
+  },
+  {
+   "from": "relational_algebra",
+   "type": "requires",
+   "to": "relations_keys"
+  },
+  {
+   "from": "reliable_data_transfer",
+   "type": "requires",
+   "to": "multiplexing_ports"
+  },
+  {
+   "from": "scheduling_criteria",
+   "type": "requires",
+   "to": "process_concept"
+  },
+  {
+   "from": "sctp",
+   "type": "requires",
+   "to": "tcp_connection_management"
+  },
+  {
+   "from": "splay_trees",
+   "type": "requires",
+   "to": "avl_rotations"
+  },
+  {
+   "from": "sql_aggregation",
+   "type": "requires",
+   "to": "sql_select_where"
+  },
+  {
+   "from": "sql_ddl",
+   "type": "requires",
+   "to": "relations_keys"
+  },
+  {
+   "from": "sql_dml",
+   "type": "requires",
+   "to": "sql_ddl"
+  },
+  {
+   "from": "sql_select_where",
+   "type": "requires",
+   "to": "relational_algebra"
+  },
+  {
+   "from": "stack_applications",
+   "type": "requires",
+   "to": "stack_operations"
+  },
+  {
+   "from": "stack_implementations",
+   "type": "requires",
+   "to": "singly_linked_list"
+  },
+  {
+   "from": "stack_implementations",
+   "type": "requires",
+   "to": "stack_operations"
+  },
+  {
+   "from": "tcp_congestion_control",
+   "type": "requires",
+   "to": "tcp_flow_control"
+  },
+  {
+   "from": "tcp_connection_management",
+   "type": "requires",
+   "to": "reliable_data_transfer"
+  },
+  {
+   "from": "tcp_flow_control",
+   "type": "requires",
+   "to": "tcp_connection_management"
+  },
+  {
+   "from": "topological_sort",
+   "type": "requires",
+   "to": "dfs"
+  },
+  {
+   "from": "tree_from_traversals",
+   "type": "requires",
+   "to": "inorder_traversal"
+  },
+  {
+   "from": "tree_from_traversals",
+   "type": "requires",
+   "to": "preorder_traversal"
+  },
+  {
+   "from": "udp",
+   "type": "requires",
+   "to": "multiplexing_ports"
+  },
+  {
+   "from": "web_architecture",
+   "type": "requires",
+   "to": "osi_tcpip_layers"
+  }
+ ]
+}
