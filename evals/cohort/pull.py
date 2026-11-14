@@ -23,9 +23,9 @@ ROOT = HERE.parents[1]
 OUT = HERE / "catalogue"
 
 PINS = {
-    "cs_graph": "3e7320e78829a6ee9333fd724e6c24c2fc946549",   # origin/wbs/4.1-skill-graph
+    "cs_graph": "1d32a5de1bfd94aab9d77d4f07a981a04a7d3a18",   # origin/wbs/4.1-knowledge-graphs
     "me_graph": "60472606246494c596d408b391b6405f1c86da06",   # origin/wbs/4.2-me-graph
-    "engine": "a880c0b7cc7dc0b424095e8760a478cc142eeba0",     # origin/wbs/5.1-research
+    "engine": "1c37449d675eb1b0647b8c6ae218de1b41628ff2",     # origin/wbs/5.1-research
     "frontend": "fd765507ad0513ac1394ac1c4e496d115768fecd",   # origin/wbs/1.2-plan-you-screens
 }
 REAL_CODE = re.compile(r"\b[A-Z]{2,4}\d{3,4}\b")  # 4.1 kg/SCHEMA.md: build.py fails on this shape in kg/

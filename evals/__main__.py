@@ -102,7 +102,7 @@ def _sections(out):
         tracing.score(obs, "pass", r.returncode == 0)
         tracing.end(obs, output=out["semester"], level=None if r.returncode == 0 else "ERROR")
 
-    print("\n== 1c. transcript cohort: ordinance cases R001-R028 (records.py)")
+    print("\n== 1c. transcript cohort: ordinance cases R001-R031 (records.py)")
     with tracing.step("records", as_type="evaluator") as obs:
         r = subprocess.run([sys.executable, "-B", str(HERE / "students" / "check_records.py")], capture_output=True, text=True)
         print(r.stdout.rstrip() if r.stdout.strip() else r.stderr)

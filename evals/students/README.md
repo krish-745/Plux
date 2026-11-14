@@ -83,7 +83,7 @@ python -m evals.adapters.app_rows --target app_harness   # the app's student/evi
 
 **Known limits.** 15 students have no supported goal or fallback, so the naive app gives them no practice; their logs hold only checks and skipped steps. 9 of the other 48 clear their queue early and have no practice in the last 4 weeks, which replay could misread as dropping out. ADP-09 is read as the share of checks passed per journey (N03 passes more software checks than design checks). The accuracy bar (0.52 against 0.5) is fragile, because practice items follow a staircase that holds accuracy near 50%. The `confidence` column holds sim-1's 0..1 number on every attempt, but the UI asks confidence only in the onboarding check, as Sure, Think so or Guessing. The fix is stashed on the laptop that wrote this, and the regeneration waits on a file lock. Until it lands, ignore `confidence` outside `onboarding_check` rows.
 
-## Transcript cohort: R001-R028 (ordinance cases)
+## Transcript cohort: R001-R031 (ordinance cases)
 
 ```
 python evals/cohort/pull.py              # the graph extract (git-ignored), once
@@ -96,7 +96,7 @@ The 63 students above are frozen for T010 (17 Nov), so the rule cases live in a 
 | Cases | Students |
 | --- | --- |
 | CPI watch (5.0 to under 5.5), below 5.0, under 5.0 twice running, recovered | R001-R008, R020-R022 |
-| F in a core course repeated, F open, F in a DE replaced in its group, DD repeated, repeat worse than the first try, I, X | R009-R015, R022 |
+| F in a core course repeated, F open, F in a DE replaced in its group, DD repeated, repeat worse than the first try, I, X, an I not converted in time (now F) | R009-R015, R022, R029-R031 |
 | Overload allowed (CPI 8 or more from semester 5), too early, CPI just short | R016-R019, R025 |
 | Over six lecture courses, over four lab courses | R020, R021 |
 | Delayed past semester 8 | R011, R020, R022, R028 |
@@ -106,7 +106,26 @@ The 63 students above are frozen for T010 (17 Nov), so the rule cases live in a 
 
 The check recomputes SPI, CPI, standing and every registration count from the rows and the catalogue itself, and tests each case on the data, not the tag.
 
-**Who reads them.** Nothing yet: `semester.py`, `app_rows` and stream 5's pull read `profiles/` and `named/` only. The R files keep v1's field names where the meaning is the same (`cgpa`, `courses_completed`, `backlogs`, `goal`, `skill_claims`, `diagnostic`, `constraints.hours_per_week`). They add `semester_record`, `entry_year`, `semesters_left`, `registered_this_semester` and `evidence_log`, and a repeated course has one row per attempt. Two limits: they have no layer-4 events, and hidden `mastery` covers only the 7 graph cards, drawn from the student's grade level, not tied course by course as in v1. Rules come from 5.1's `ordinance.py`. What it doesn't say is marked `assumed` in every hidden file, owner tech-3: the letter map, how an uncleared F counts in CPI, I and X left out of CPI, how a course with both lectures and labs counts toward 7.3, which semester each DE group runs in, and semester end dates.
+**Who reads them.** Nothing yet: `semester.py`, `app_rows` and stream 5's pull read `profiles/` and `named/` only. The R files keep v1's field names where the meaning is the same (`cgpa`, `courses_completed`, `backlogs`, `goal`, `skill_claims`, `diagnostic`, `constraints.hours_per_week`). They add `semester_record`, `entry_year`, `semesters_left`, `registered_this_semester` and `evidence_log`, and a repeated course has one row per attempt. Two limits: they have no layer-4 events, and hidden `mastery` covers only the 7 graph cards, drawn from the student's grade level, not tied course by course as in v1. Rules come from the ordinance, by clause, and are listed under `sourced` in every hidden file: the letter map (13.1), F counting in SPI and CPI (13.7), repeats (8.7, 13.5), and I and X becoming F if not converted (13.3(c), 13.8). The "watch" band, 5.0 to under 5.5, matches 5.1's prototype. Still `assumed`: how a course with both lectures and labs counts toward 7.3, which semester each elective group runs in, semester end dates (tech-3), and the evidence weights (tech-pm).
+
+**Format** (one YAML file per student in `records/`; the expected outcomes are in `hidden/records/<id>.yaml` under `expect`):
+
+| Field | What |
+| --- | --- |
+| `semester`, `year`, `entry_year` | This semester (always odd: it is November), its year, and the July the student started |
+| `semesters_left` | `normal` to semester 8 and `max` to semester 12 (10.1) |
+| `courses_completed[]` | One row per attempt: `code`, `title`, `type` (Core, DE, IDE), `credits`, `ltpc`, `semester`, `attempt`, `grade` (AA to F, I, X), `grade_point` (null for I and X), `de_group` (any elective slot: DE, HSS, IDE), `note` (repeat, replaces, not converted), `was` (an I or X that became F), `as_of` |
+| `semester_record[]` | Per semester: `credits_registered`, `credits_earned`, `spi`, `cpi`, `as_of` |
+| `cgpa` | The last `cpi` |
+| `backlogs` | Codes with an F not yet cleared |
+| `registered_this_semester[]` | `code` and `why`: `plan`, `backlog` or `extra` (the overload ask) |
+| `evidence_log[]` | In date order: `date`, `card`, `items`, `score_pct`, `attempts`, `time_spent_mins`, `expected_time_mins`, `signal` (quiz, check, exercise, exam), `weight`, `source`, `strength`; exams also name the `course` |
+| `constraints` | `hours_per_week`, `de_groups_left` (every elective slot not yet passed), `credit_headroom_this_sem` (28 minus this registration), `eligibility` (cut-offs: none in any source, owner tech-3) |
+| hidden `expect` | `standing_now`, `standing_by_semester`, `overload_allowed`, `lecture_courses`, `lab_courses`, `credits_registered`, `contact_hours`, `over_*_limit`, `open_backlogs`, `transitional`, `semesters_left_max` |
+
+**Graph findings at the pin (1d32a5d), for tech-1 and tech-3.** CSX65 (summer internship) is L-T-P 0-0-12 with 3 credits; the lab rule (7.1) gives 6. The transcripts use the graph's 3. Its 12 lab hours also put the graph's own semester-7 plan at 37 contact hours, over 8.4(b)'s 32, which is why 10 records show `over_contact_limit`. If summer hours don't count toward term-time contact hours, the graph should mark CSX65 that way.
+
+**The frozen students' CPI.** `python evals/students/v1_cpi.py` writes `derived/v1_semester_cpi.yaml`: SPI and CPI per semester for the 23 frozen students whose transcript is complete and graded, and the reason for each of the other 40. Their own files stay untouched.
 
 ## Assumptions to replace
 
@@ -121,7 +140,7 @@ The check recomputes SPI, CPI, standing and every registration count from the ro
 
 ## Open
 
-- **Transcripts, CPI per semester, branches and goals in S001-S060** (decided 2026-11-14, tech-pm): left as they are while T010 freezes them (17 Nov). Cohort v2 fixes them (`evals/cohort/DESIGN.md`, build order 3). Until then, use R001-R028 to test the ordinance rules.
+- **Transcripts, CPI per semester, branches and goals in S001-S060** (decided 2026-11-14, tech-pm): left as they are while T010 freezes them (17 Nov). Cohort v2 fixes them (`evals/cohort/DESIGN.md`, build order 3). Until then, use R001-R031 to test the ordinance rules.
 - **Count.** This follows the PRD (`scope.md:27`: "60, plus the 3"). I001 put the 3 inside the 60. The product lead decides; changing it is one line in `generate.py`.
 - **Anchors.** tech-pm checks S001–S009 against the persona file outside the repo and corrects them in `anchor_specs()`, never with interview text in the repo.
 - **I001 edge cases** are tagged `source: I001` and can be dropped if the product lead says no.

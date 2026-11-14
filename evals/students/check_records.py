@@ -21,7 +21,7 @@ LOAD: dict[str, dict] = {}  # per student, the registration measured here from t
 POINTS = {"AA": 10, "AB": 9, "BB": 8, "BC": 7, "CC": 6, "CD": 5, "DD": 4, "F": 0, "I": None, "X": None}
 NEED = {  # case -> at least this many students where it holds on the data
     "watch": 3, "below": 2, "may_not_continue": 2, "recovered": 1, "f_core_repeated": 1, "f_core_open": 1,
-    "f_elective_replaced": 2, "dd_repeated": 1, "repeat_worse_grade": 1, "transitional_I": 1, "transitional_X": 1,
+    "f_elective_replaced": 2, "dd_repeated": 1, "repeat_worse_grade": 1, "transitional_I": 2, "transitional_X": 2, "transitional_lapsed": 1,
     "overload_allowed": 2, "overload_too_early": 1, "overload_cpi_short": 1, "over_lecture_limit": 1,
     "over_lab_limit": 1, "delayed": 2, "quiz_conflict": 1, "overclaim": 1, "underclaim": 1, "rapid_guesser": 1,
     "fails_check_twice": 1, "full_degree_des": 1, "over_credit_limit": 1, "over_contact_limit": 1,
@@ -98,6 +98,8 @@ def holds(case, v, h):
             return any(POINTS[r["grade"]] < POINTS[first(r)["grade"]] for r in repeats)
         case "better_grade_counts":
             return bool(repeats)
+        case "transitional_lapsed":  # 13.3(c), 13.8: an I or X not converted in time is an F
+            return any(r.get("was") in ("I", "X") and r["grade"] == "F" and r["code"] in v["backlogs"] for r in rows)
         case "transitional_I" | "transitional_X":
             return any(r["grade"] == case[-1] for r in rows)
         case "overload_allowed":
@@ -125,7 +127,7 @@ def holds(case, v, h):
         case "fails_check_twice":
             return sum(1 for x in log if x["signal"] == "check" and x["score_pct"] < 50) >= 2
         case "full_degree_des":
-            groups = {r["de_group"] for r in rows if r.get("de_group") and POINTS[r["grade"]]}
+            groups = {r["de_group"] for r in rows if str(r.get("de_group")).startswith("DE-") and POINTS[r["grade"]]}
             return len(groups) == 6
     return False
 
@@ -159,8 +161,12 @@ def main():
                 ok(c is not None and c["credits"] == r["credits"] and c["ltpc"] == r["ltpc"]
                    and v["programme"]["branch"] in c["programmes"], f"{sid} {r['code']}: not in the graph as given")
         # 10: one DE per group (passing), six in all
-        passed_de = [r for r in rows if r.get("de_group") and POINTS[r["grade"]]]
-        ok(len(passed_de) == len({r["de_group"] for r in passed_de}) <= 6, f"{sid}: two passing DEs in one group")
+        # 10: one course per elective slot (DE, HSS, IDE), and at most six DEs
+        passed_el = [r for r in rows if r.get("de_group") and POINTS[r["grade"]]]
+        ok(len(passed_el) == len({r["de_group"] for r in passed_el}), f"{sid}: two passing courses in one elective slot")
+        ok(sum(1 for r in passed_el if r["de_group"].startswith("DE-")) <= 6, f"{sid}: more than six DEs")
+        for e in v["evidence_log"]:
+            ok(e.get("weight") in (1.0, 0.5, 0.4, 0.2), f"{sid}: evidence_log entry without an assessment weight")
         # 3, 4: SPI and CPI per semester, worked out here
         for x in v["semester_record"]:
             s = x["semester"]

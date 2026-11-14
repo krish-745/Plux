@@ -44,15 +44,19 @@ OVERLOAD_FROM_SEM, OVERLOAD_MIN_CPI = 5, 8.0  # 8.4(c)
 MAX_CREDITS = 28.0  # 8.4(b), graph scale (7.1)
 MAX_CONTACT = 32  # 8.4(b): L + T + P per week
 MAX_LECTURE, MAX_LAB = 6, 4  # 7.3
+MIN_CREDITS = 16.0  # 8.4(b), "normally"; one scale: 1 per lecture, 1 per tutorial, 0.5 per lab hour (7.1)
 NORMAL_SEMS, MAX_SEMS = 8, 12  # 10.1
 
+# ---- from the ordinance (clauses as stream 5 read them, 2026-11-14 version)
+SOURCED = {
+    "grade_letters": "AA 10, AB 9, BB 8, BC 7, CC 6, CD 5, DD 4, F 0 (13.1)",
+    "f_counts": "F credits count at 0 in both SPI and CPI (13.7)",
+    "repeat": "A repeated course: the new grade for SPI, the better grade for CPI (8.7, 13.5)",
+    "transitional": "I and X are left out of SPI and CPI for now, and become F if not converted in time (13.3(c), 13.8)",
+}
 # ---- assumptions, each with an owner (none of these is in git as a source)
 ASSUMED = {
-    "grade_letters": "AA 10, AB 9, BB 8, BC 7, CC 6, CD 5, DD 4, F 0; I and X carry no points (13.1-13.3 name DD, F, "
-                     "I, X; the full letter map is not in git). Owner: tech-3",
-    "f_in_cpi": "An uncleared F counts its credits at 0 in CPI; once cleared, only the better grade counts (13.5). "
-                "Owner: tech-3",
-    "transitional": "I and X are left out of SPI and CPI until replaced. Owner: tech-3",
+    "evidence_weight": "Assessment weight per signal: exam 1.0, check 0.5, quiz 0.4, exercise 0.2. Owner: tech-pm",
     "lecture_or_lab": "A course with L > 0 is a lecture course; a course with P > 0 also counts once as a lab. "
                       "7.3 doesn't say how L-T-P-mixed courses count. Owner: tech-3",
     "de_semester": "DE groups run in the semester the graph gives (DE-I 6, DE-II and DE-III 7, DE-IV to DE-VI 8). "
@@ -60,6 +64,7 @@ ASSUMED = {
     "dates": "Odd semesters end 30 Nov, even semesters end 31 May; semester 1 starts in July of the entry year. "
              "Owner: tech-3",
 }
+WEIGHT = {"exam": 1.0, "check": 0.5, "quiz": 0.4, "exercise": 0.2}  # ASSUMED["evidence_weight"]
 LETTER = {10: "AA", 9: "AB", 8: "BB", 7: "BC", 6: "CC", 5: "CD", 4: "DD", 0: "F"}
 
 # Cards with graph topics (evals/cohort/crosswalk.yaml graph_leaves > 0) and the courses that teach them.
@@ -136,6 +141,10 @@ SPECS = [
     {"id": "R027", "case": ["fails_check_twice"], "prog": "cse", "sem": 3, "base": 6.2},
     {"id": "R028", "case": ["full_degree_des", "delayed", "backlog"], "prog": "cse", "sem": 9, "base": 7.6,
      "acts": {6: [("CSX27", "F")]}, "register_backlogs": True},
+    {"id": "R029", "case": ["transitional_I"], "prog": "cse", "sem": 7, "base": 7.0, "acts": {6: [("CSX25", "I")]}},
+    {"id": "R030", "case": ["transitional_lapsed", "backlog"], "prog": "cse", "sem": 5, "base": 6.8,
+     "acts": {3: [("CSX09", "I>F")]}},
+    {"id": "R031", "case": ["transitional_X"], "prog": "aids", "sem": 5, "base": 6.4, "acts": {4: [("CSX12", "X")]}},
 ]
 
 
@@ -186,7 +195,10 @@ class Student:
         for s in range(1, done + 1):
             for code in self.planned(s) if s <= NORMAL_SEMS else []:
                 forced = acts.get(s, {}).get(code)
-                if forced:
+                if forced and forced.endswith(">F"):  # transitional grade not converted in time (13.3(c), 13.8)
+                    r = self.row(code, s, 0, note=f"{forced[0]} not converted in time")
+                    r["was"] = forced[0]
+                elif forced:
                     gp = 0 if forced == "F" else forced if forced in ("I", "X") else \
                         {v: k for k, v in LETTER.items()}[forced]
                     r = self.row(code, s, gp)
@@ -303,7 +315,8 @@ class Student:
             e = {"date": f"2026-{8 + day // 30:02d}-{1 + day % 30:02d}", "card": card, "items": n,
                  "score_pct": score, "attempts": attempts, "time_spent_mins": spent if spent is not None else
                  round(exp * r.uniform(0.8, 1.3), 1), "expected_time_mins": exp, "signal": kind,
-                 "source": "diagnostic" if kind == "quiz" else kind, "strength": "strong" if kind != "exercise" else "medium"}
+                 "source": "diagnostic" if kind == "quiz" else kind, "strength": "strong" if kind != "exercise" else "medium",
+                 "weight": WEIGHT[kind]}
             log.append(e)
             return e
 
@@ -329,7 +342,8 @@ class Student:
                 log.append({"date": last["as_of"], "card": COURSE_CARDS[code][0], "items": None,
                             "score_pct": None if last["grade_point"] is None else last["grade_point"] * 10,
                             "attempts": last["attempt"], "time_spent_mins": None, "expected_time_mins": None,
-                            "signal": "exam", "course": code, "source": "transcript", "strength": "strong"})
+                            "signal": "exam", "course": code, "source": "transcript", "strength": "strong",
+                            "weight": WEIGHT["exam"]})
         log.sort(key=lambda e: e["date"])
         return claims, diag, log
 
@@ -366,6 +380,7 @@ class Student:
                 "semesters_left_max": vis["semesters_left"]["max"],
             },
             "mastery": self.truth,
+            "sourced": SOURCED,
             "assumed": ASSUMED,
         }
 

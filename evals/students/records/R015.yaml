@@ -15,7 +15,7 @@ semesters_left:
   rule: '10.1'
 transcript_shared: true
 cgpa:
-  value: 7.04
+  value: 6.88
   source: transcript
   strength: strong
   as_of: '2026-05-31'
@@ -28,34 +28,34 @@ semester_record:
   cpi: 7.04
   as_of: '2023-11-30'
 - semester: 2
-  credits_registered: 19.5
-  credits_earned: 19.5
-  spi: 6.56
-  cpi: 6.83
+  credits_registered: 22.5
+  credits_earned: 22.5
+  spi: 6.62
+  cpi: 6.84
   as_of: '2024-05-31'
 - semester: 3
-  credits_registered: 18.0
-  credits_earned: 18.0
-  spi: 7.17
-  cpi: 6.93
+  credits_registered: 21.0
+  credits_earned: 21.0
+  spi: 7.21
+  cpi: 6.96
   as_of: '2024-11-30'
 - semester: 4
-  credits_registered: 19.0
-  credits_earned: 19.0
-  spi: 7.29
-  cpi: 7.01
+  credits_registered: 22.0
+  credits_earned: 22.0
+  spi: 6.3
+  cpi: 6.79
   as_of: '2025-05-31'
 - semester: 5
-  credits_registered: 18.0
-  credits_earned: 18.0
-  spi: 7.0
-  cpi: 7.01
+  credits_registered: 21.0
+  credits_earned: 21.0
+  spi: 7.21
+  cpi: 6.87
   as_of: '2025-11-30'
 - semester: 6
-  credits_registered: 16.0
-  credits_earned: 11.5
-  spi: 7.26
-  cpi: 7.04
+  credits_registered: 19.0
+  credits_earned: 14.5
+  spi: 6.9
+  cpi: 6.88
   as_of: '2026-05-31'
 courses_completed:
 - code: MAX01
@@ -190,6 +190,18 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-05-31'
+- code: IKX01
+  title: Indian Knowledge System (IKS)
+  type: Core
+  credits: 3
+  ltpc: 3-0-0-3
+  semester: 2
+  attempt: 1
+  grade: BC
+  grade_point: 7
+  source: transcript
+  strength: strong
+  as_of: '2024-05-31'
 - code: CSX06
   title: Algorithm
   type: Core
@@ -197,8 +209,8 @@ courses_completed:
   ltpc: 3-0-3-4.5
   semester: 3
   attempt: 1
-  grade: BC
-  grade_point: 7
+  grade: BB
+  grade_point: 8
   source: transcript
   strength: strong
   as_of: '2024-11-30'
@@ -250,6 +262,19 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2024-11-30'
+- code: HSX12
+  title: Introductory Microeconomics
+  type: IDE
+  credits: 3
+  ltpc: 3-0-0-3
+  semester: 3
+  attempt: 1
+  grade: CC
+  grade_point: 6
+  source: transcript
+  strength: strong
+  as_of: '2024-11-30'
+  de_group: HSS-I
 - code: CSX11
   title: Formal Language and Automata Theory
   type: Core
@@ -257,8 +282,8 @@ courses_completed:
   ltpc: 3-0-0-3
   semester: 4
   attempt: 1
-  grade: AB
-  grade_point: 9
+  grade: CC
+  grade_point: 6
   source: transcript
   strength: strong
   as_of: '2025-05-31'
@@ -269,8 +294,8 @@ courses_completed:
   ltpc: 3-0-2-4
   semester: 4
   attempt: 1
-  grade: BB
-  grade_point: 8
+  grade: CD
+  grade_point: 5
   source: transcript
   strength: strong
   as_of: '2025-05-31'
@@ -293,8 +318,8 @@ courses_completed:
   ltpc: 0-2-2-3
   semester: 4
   attempt: 1
-  grade: BC
-  grade_point: 7
+  grade: CC
+  grade_point: 6
   source: transcript
   strength: strong
   as_of: '2025-05-31'
@@ -310,6 +335,19 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-05-31'
+- code: PHX03
+  title: Fundamentals of Electromagnetism
+  type: IDE
+  credits: 3
+  ltpc: 3-0-0-3
+  semester: 4
+  attempt: 1
+  grade: BB
+  grade_point: 8
+  source: transcript
+  strength: strong
+  as_of: '2025-05-31'
+  de_group: IDE-I
 - code: CSX19
   title: Operating System
   type: Core
@@ -329,8 +367,8 @@ courses_completed:
   ltpc: 3-0-3-4.5
   semester: 5
   attempt: 1
-  grade: BC
-  grade_point: 7
+  grade: BB
+  grade_point: 8
   source: transcript
   strength: strong
   as_of: '2025-11-30'
@@ -341,8 +379,8 @@ courses_completed:
   ltpc: 3-0-3-4.5
   semester: 5
   attempt: 1
-  grade: CC
-  grade_point: 6
+  grade: BC
+  grade_point: 7
   source: transcript
   strength: strong
   as_of: '2025-11-30'
@@ -353,11 +391,24 @@ courses_completed:
   ltpc: 3-0-3-4.5
   semester: 5
   attempt: 1
-  grade: BB
-  grade_point: 8
+  grade: BC
+  grade_point: 7
   source: transcript
   strength: strong
   as_of: '2025-11-30'
+- code: MAX06
+  title: An Introduction to Computational Commutative Algebra
+  type: IDE
+  credits: 3
+  ltpc: 3-0-0-3
+  semester: 5
+  attempt: 1
+  grade: BC
+  grade_point: 7
+  source: transcript
+  strength: strong
+  as_of: '2025-11-30'
+  de_group: IDE-II
 - code: CSX25
   title: Cyber Security
   type: Core
@@ -389,6 +440,18 @@ courses_completed:
   ltpc: 3-0-3-4.5
   semester: 6
   attempt: 1
+  grade: BB
+  grade_point: 8
+  source: transcript
+  strength: strong
+  as_of: '2026-05-31'
+- code: CSX64
+  title: Capstone Project
+  type: Core
+  credits: 3
+  ltpc: 0-0-6-3
+  semester: 6
+  attempt: 1
   grade: BC
   grade_point: 7
   source: transcript
@@ -401,17 +464,25 @@ courses_completed:
   ltpc: 3-0-0-3
   semester: 6
   attempt: 1
-  grade: BB
-  grade_point: 8
+  grade: CD
+  grade_point: 5
   source: transcript
   strength: strong
   as_of: '2026-05-31'
   de_group: DE-I
 backlogs: []
 registered_this_semester:
-- code: CSX35
+- code: CSX65
   why: plan
-- code: CSX43
+- code: CSX66
+  why: plan
+- code: CSX36
+  why: plan
+- code: CSX42
+  why: plan
+- code: HSX25
+  why: plan
+- code: HSX33
   why: plan
 goal:
   type: sde
@@ -422,33 +493,33 @@ goal:
   as_of: '2026-11-14'
 skill_claims:
 - card: arrays
+  level: beginner
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-14'
+- card: databases
   level: intermediate
   source: self_declared
   strength: weak
   as_of: '2026-11-14'
-- card: graphs
-  level: intermediate
-  source: self_declared
-  strength: weak
-  as_of: '2026-11-14'
-- card: recursion
+- card: networks
   level: intermediate
   source: self_declared
   strength: weak
   as_of: '2026-11-14'
 diagnostic:
 - card: arrays
-  score_pct: 54
+  score_pct: 22
   source: diagnostic
   strength: strong
   as_of: '2026-08-06'
-- card: graphs
-  score_pct: 62
+- card: databases
+  score_pct: 61
   source: diagnostic
   strength: strong
   as_of: '2026-08-16'
-- card: recursion
-  score_pct: 61
+- card: networks
+  score_pct: 34
   source: diagnostic
   strength: strong
   as_of: '2026-08-26'
@@ -464,46 +535,51 @@ evidence_log:
   course: CSX02
   source: transcript
   strength: strong
+  weight: 1.0
 - date: '2026-08-06'
   card: arrays
   items: 10
-  score_pct: 54
+  score_pct: 22
   attempts: 1
-  time_spent_mins: 17.0
+  time_spent_mins: 14.9
   expected_time_mins: 15.0
   signal: quiz
   source: diagnostic
   strength: strong
+  weight: 0.4
 - date: '2026-08-16'
-  card: graphs
-  items: 10
-  score_pct: 62
-  attempts: 1
-  time_spent_mins: 18.9
-  expected_time_mins: 15.0
-  signal: quiz
-  source: diagnostic
-  strength: strong
-- date: '2026-08-26'
-  card: recursion
+  card: databases
   items: 10
   score_pct: 61
   attempts: 1
-  time_spent_mins: 14.8
+  time_spent_mins: 19.1
   expected_time_mins: 15.0
   signal: quiz
   source: diagnostic
   strength: strong
-- date: '2026-10-01'
-  card: graphs
-  items: 4
-  score_pct: 48
+  weight: 0.4
+- date: '2026-08-26'
+  card: networks
+  items: 10
+  score_pct: 34
   attempts: 1
-  time_spent_mins: 7.6
+  time_spent_mins: 18.0
+  expected_time_mins: 15.0
+  signal: quiz
+  source: diagnostic
+  strength: strong
+  weight: 0.4
+- date: '2026-10-01'
+  card: databases
+  items: 4
+  score_pct: 61
+  attempts: 1
+  time_spent_mins: 5.8
   expected_time_mins: 6.0
   signal: exercise
   source: exercise
   strength: medium
+  weight: 0.2
 constraints:
   de_groups_left:
     value:
@@ -512,15 +588,17 @@ constraints:
     - DE-IV
     - DE-V
     - DE-VI
+    - HSS-II
+    - IDE-III
     source: derived
     rule: six DE groups, one course each (curriculum, graph extract)
   hours_per_week:
-    value: 4
+    value: 6
     source: self_declared
     strength: weak
     as_of: '2026-11-14'
   credit_headroom_this_sem:
-    value: 22.0
+    value: 7.0
     source: derived
     rule: '8.4(b): 28 credits a semester'
   eligibility:
@@ -529,4 +607,4 @@ constraints:
     source: none
     reason: not in the ordinance or the graph; the curriculum document has them
     owner: tech-3
-catalogue_ref: origin/wbs/4.1-skill-graph@3e7320e via evals/cohort/pull.py
+catalogue_ref: origin/wbs/4.1-skill-graph@1d32a5d via evals/cohort/pull.py

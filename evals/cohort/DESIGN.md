@@ -36,8 +36,8 @@ From 4.1 `kg/cs/{cse,aids}/out/` (there is no `common/out`; common courses appea
 ### B. Programmes and the institute (derived)
 - **In the graph:** CSE and AI&DS (full plans), ME (first year real; semesters 3 to 8 known only as plan codes, so later ME courses are `outside_kb`, which is itself a case the core must handle).
 - **Outside MVP:** EE, Civil, Chemical and Engineering Physics students share the first year and nothing else, because the frontend offers those chips (1.2 `OnboardingScreen.tsx` branch list) and scope says CS and ME only (scope.md:17).
-- **Rules from the ordinance (5.1 `ordinance.py`):** credit load 15 to 25 graph credits (30 to 50 ordinance), at most 32 contact hours, first year passed before third-year courses (8.4a), overload from semester 5 at CPI 8.0 (8.4c), DD = 4 lowest pass, F = 0, CPI under 5 at risk.
-- **Assumed, with owners:** the letter-to-point map (tech-3), the minor cut-off 7.5 (product-lead: the PRD implies it), DE slots per group (tech-3), the calendar dates (tech-3; the frontend's demo calendar starts 12 Nov 2026).
+- **Rules from the ordinance (5.1 `ordinance.py`):** credit load 16 to 28 credits on one scale, 1 per lecture, 1 per tutorial and 0.5 per lab hour (7.1, 8.4(b); the 16 is "normally"), at most 32 contact hours, first year passed before third-year courses (8.4a), overload from semester 5 at CPI 8.0 (8.4c), letters AA 10, AB 9, BB 8, BC 7, CC 6, CD 5, DD 4, F 0 (13.1), F counts in SPI and CPI (13.7), a repeat uses the new grade for SPI and the better for CPI (8.7, 13.5), I and X become F if not converted (13.3(c), 13.8), CPI under 5 at risk (12.1(a)); the "watch" band is 5.0 to under 5.5, the same as 5.1's prototype (its margin of 0.5 is a choice, not a clause).
+- **Assumed, with owners:** the minor cut-off 7.5 (no minor cut-off in the ordinance) (product-lead: the PRD implies it), DE slots per group (tech-3), the calendar dates (tech-3; the frontend's demo calendar starts 12 Nov 2026).
 
 ### C. Hidden truth (per student)
 - Ability: a general factor plus domain factors (programming, maths, systems, theory, product, design), drawn jointly so they correlate as real students do.
@@ -104,14 +104,14 @@ Two semesters, so adaptation across a semester boundary (results, registration, 
 Determinism; no real-shaped course code anywhere; every visible option is one the UI offers; every constant registered; leaf truth consistent with grades; behaviour signatures recoverable from the logs (a hint racer's logs show it); every ADP case fires; every schema validates; held-out and dev differ only by seed; sim-2 validity.
 
 ## Open questions for the leads
-1. Letter-to-point grade map (tech-3): none in git.
+1. ~~Letter-to-point grade map~~ Closed 2026-11-14: ordinance 13.1.
 2. Minor cut-off (product-lead): keep 7.5 as the PRD implies, or drop the minor case.
 3. Calendar dates (tech-3): the frontend's demo calendar or the institute's.
 4. Hours a week at onboarding (product-lead): ONB-08 asks for it, the UI doesn't yet.
 5. Session length: onboarding offers 10/20/45/60+, Home offers 5/10/30 (product-lead).
 6. D016 and D018 are cited in 1.2 `mvp/evidence.ts` but exist on no branch.
 
-Assumed answers until a lead says otherwise (the user asked to proceed on the recommended option): 1 a placeholder map, marked `assumed`, owner tech-3; 2 keep 7.5, marked `derived` from students.md:27; 3 the frontend's demo calendar (day 0 = 12 Nov 2026); 4 generate hours, flagged as not yet collected by the UI; 5 both, per surface; 6 bar vectors test both rules side by side and report where they disagree.
+Assumed answers until a lead says otherwise (the user asked to proceed on the recommended option): 2 keep 7.5, marked `derived` from students.md:27; 3 the frontend's demo calendar (day 0 = 12 Nov 2026); 4 generate hours, flagged as not yet collected by the UI; 5 both, per surface; 6 bar vectors test both rules side by side and report where they disagree.
 
 ## Review outcome (2026-11-14)
 
@@ -124,7 +124,15 @@ An outside review (Fable, as critic) checked this draft against the sources. Wha
 2. *By 23 Nov:* the event envelope and its JSON Schemas; twins (pairs of students identical but for one trait).
 3. *By 29 Nov:* two-semester calendar, ordinance rules, the Fork.
    *Decided 2026-11-14 (tech-pm): v1's 63 students stay frozen until T010 ends; v2 fixes them.* The prototype run found: transcripts missing for 33 of 63 past semester one, 228 of 837 courses ungraded, no CPI per semester, 14 of 21 plannable students on non-CS branches against a CSE-only catalogue, and 19 of 63 with no supported goal and no supported fallback (42 of 63 got empty plans in the run). v2 builds every transcript and CPI the way `evals/students/records.py` does (R001-R028), keeps most students on CSE and AI&DS, and gives unsupported goals a supported fallback or a topic map.
-4. *By 4 Dec:* Professor (dock) gold, safety gold, and the PS seed export split from the eval bundle.
+4. *By 4 Dec:* Professor (dock) gold, safety gold.
+5. *Brought forward to 23 Nov:* the visible-only export split from the eval bundle, so a pull of `evals/students/` can't reach `hidden/`.
+6. *Calibration cohort by 29 Nov, held-out cohort by 4 Dec:* the calibration cohort has known outcomes to fit the mastery constants, forgetting rate and confidence widths; the held-out one is a second seed with opaque ids, never tuned on. If sim-2-lite misses 17 Nov, every T010 result on sim-1 is reported as provisional.
+
+**Targets for v2's students (asked by stream 5, 2026-11-14).**
+- At least 80% plannable: a goal (or fallback) with a topic map in the graph. The rest are deliberate out-of-scope cases whose gold is a clear refusal. v1 had 42 of 63 empty plans in the prototype run.
+- Branches match the catalogue: most students CSE or AI&DS; ME only in semesters the ME graph has; other branches few and labelled out of MVP.
+- Every course on a shared transcript has a grade, every earlier semester is listed, and CPI per semester is worked out (as in `evals/students/records.py`). v1 has 228 of 837 courses ungraded.
+- The check prints each share, so it can only go up.
 
 **Design changes.**
 - *Raw signals, not strength,* in every event (above).

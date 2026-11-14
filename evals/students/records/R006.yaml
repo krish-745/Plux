@@ -28,21 +28,21 @@ semester_record:
   cpi: 5.79
   as_of: '2024-11-30'
 - semester: 2
-  credits_registered: 19.5
-  credits_earned: 19.5
-  spi: 4.41
-  cpi: 5.16
+  credits_registered: 22.5
+  credits_earned: 22.5
+  spi: 4.44
+  cpi: 5.13
   as_of: '2025-05-31'
 - semester: 3
-  credits_registered: 18.0
-  credits_earned: 18.0
+  credits_registered: 21.0
+  credits_earned: 21.0
   spi: 4.0
-  cpi: 4.82
+  cpi: 4.78
   as_of: '2025-11-30'
 - semester: 4
-  credits_registered: 19.0
-  credits_earned: 19.0
-  spi: 4.39
+  credits_registered: 22.0
+  credits_earned: 22.0
+  spi: 4.55
   cpi: 4.72
   as_of: '2026-05-31'
 courses_completed:
@@ -173,8 +173,20 @@ courses_completed:
   ltpc: 3-1-0-4
   semester: 2
   attempt: 1
-  grade: CD
-  grade_point: 5
+  grade: DD
+  grade_point: 4
+  source: transcript
+  strength: strong
+  as_of: '2025-05-31'
+- code: IKX01
+  title: Indian Knowledge System (IKS)
+  type: Core
+  credits: 3
+  ltpc: 3-0-0-3
+  semester: 2
+  attempt: 1
+  grade: CC
+  grade_point: 6
   source: transcript
   strength: strong
   as_of: '2025-05-31'
@@ -238,6 +250,19 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-11-30'
+- code: HSX04
+  title: Diasporic Literature from South Asia
+  type: IDE
+  credits: 3
+  ltpc: 3-0-0-3
+  semester: 3
+  attempt: 1
+  grade: DD
+  grade_point: 4
+  source: transcript
+  strength: strong
+  as_of: '2025-11-30'
+  de_group: HSS-I
 - code: CSX11
   title: Formal Language and Automata Theory
   type: Core
@@ -281,8 +306,8 @@ courses_completed:
   ltpc: 0-2-2-3
   semester: 4
   attempt: 1
-  grade: CD
-  grade_point: 5
+  grade: BC
+  grade_point: 7
   source: transcript
   strength: strong
   as_of: '2026-05-31'
@@ -293,11 +318,24 @@ courses_completed:
   ltpc: 3-0-3-4.5
   semester: 4
   attempt: 1
+  grade: DD
+  grade_point: 4
+  source: transcript
+  strength: strong
+  as_of: '2026-05-31'
+- code: MAX04
+  title: Introduction to Numerical Methods
+  type: IDE
+  credits: 3
+  ltpc: 3-0-0-3
+  semester: 4
+  attempt: 1
   grade: CD
   grade_point: 5
   source: transcript
   strength: strong
   as_of: '2026-05-31'
+  de_group: IDE-I
 backlogs: []
 registered_this_semester:
 - code: CSX19
@@ -308,6 +346,8 @@ registered_this_semester:
   why: plan
 - code: CSX22
   why: plan
+- code: HSX22
+  why: plan
 goal:
   type: sde
   journey: sde
@@ -316,34 +356,34 @@ goal:
   strength: weak
   as_of: '2026-11-14'
 skill_claims:
-- card: arrays
-  level: intermediate
-  source: self_declared
-  strength: weak
-  as_of: '2026-11-14'
-- card: search_trees
-  level: intermediate
-  source: self_declared
-  strength: weak
-  as_of: '2026-11-14'
 - card: networks
   level: beginner
   source: self_declared
   strength: weak
   as_of: '2026-11-14'
-diagnostic:
 - card: arrays
-  score_pct: 57
+  level: beginner
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-14'
+- card: graphs
+  level: beginner
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-14'
+diagnostic:
+- card: networks
+  score_pct: 23
   source: diagnostic
   strength: strong
   as_of: '2026-08-06'
-- card: search_trees
-  score_pct: 48
+- card: arrays
+  score_pct: 4
   source: diagnostic
   strength: strong
   as_of: '2026-08-16'
-- card: networks
-  score_pct: 30
+- card: graphs
+  score_pct: 25
   source: diagnostic
   strength: strong
   as_of: '2026-08-26'
@@ -359,46 +399,51 @@ evidence_log:
   course: CSX02
   source: transcript
   strength: strong
+  weight: 1.0
 - date: '2026-08-06'
-  card: arrays
-  items: 10
-  score_pct: 57
-  attempts: 1
-  time_spent_mins: 13.0
-  expected_time_mins: 15.0
-  signal: quiz
-  source: diagnostic
-  strength: strong
-- date: '2026-08-16'
-  card: search_trees
-  items: 10
-  score_pct: 48
-  attempts: 1
-  time_spent_mins: 19.0
-  expected_time_mins: 15.0
-  signal: quiz
-  source: diagnostic
-  strength: strong
-- date: '2026-08-26'
   card: networks
   items: 10
-  score_pct: 30
+  score_pct: 23
   attempts: 1
-  time_spent_mins: 13.9
+  time_spent_mins: 14.7
   expected_time_mins: 15.0
   signal: quiz
   source: diagnostic
   strength: strong
-- date: '2026-10-01'
-  card: search_trees
-  items: 4
-  score_pct: 53
+  weight: 0.4
+- date: '2026-08-16'
+  card: arrays
+  items: 10
+  score_pct: 4
   attempts: 1
-  time_spent_mins: 7.3
+  time_spent_mins: 18.7
+  expected_time_mins: 15.0
+  signal: quiz
+  source: diagnostic
+  strength: strong
+  weight: 0.4
+- date: '2026-08-26'
+  card: graphs
+  items: 10
+  score_pct: 25
+  attempts: 1
+  time_spent_mins: 18.5
+  expected_time_mins: 15.0
+  signal: quiz
+  source: diagnostic
+  strength: strong
+  weight: 0.4
+- date: '2026-10-01'
+  card: arrays
+  items: 4
+  score_pct: 5
+  attempts: 1
+  time_spent_mins: 6.0
   expected_time_mins: 6.0
   signal: exercise
   source: exercise
   strength: medium
+  weight: 0.2
 constraints:
   de_groups_left:
     value:
@@ -408,15 +453,18 @@ constraints:
     - DE-IV
     - DE-V
     - DE-VI
+    - HSS-II
+    - IDE-II
+    - IDE-III
     source: derived
     rule: six DE groups, one course each (curriculum, graph extract)
   hours_per_week:
-    value: 4
+    value: 6
     source: self_declared
     strength: weak
     as_of: '2026-11-14'
   credit_headroom_this_sem:
-    value: 10.0
+    value: 7.0
     source: derived
     rule: '8.4(b): 28 credits a semester'
   eligibility:
@@ -425,4 +473,4 @@ constraints:
     source: none
     reason: not in the ordinance or the graph; the curriculum document has them
     owner: tech-3
-catalogue_ref: origin/wbs/4.1-skill-graph@3e7320e via evals/cohort/pull.py
+catalogue_ref: origin/wbs/4.1-skill-graph@1d32a5d via evals/cohort/pull.py
