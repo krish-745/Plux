@@ -32,8 +32,15 @@ SUPPORT_WEIGHT = 0.5  # a support card counts half of a core card; stretch cards
 MIN_PREREQ_LINKS = None  # None: no course-to-course prerequisites are invented (leaf `requires` still apply). An int N: a course needs another when N of its leaves require that course's leaves
 UNKNOWN_GRADE = 0.5  # a course the student says they finished, with no grade shown: a bare pass
 READING_MINUTES = 20  # one note
-EXERCISE_MINUTES = 30  # one past question worked through
-QUIZ_MINUTES = 10
+EXERCISE_MINUTES = 30  # one past question worked through (unused since question_minutes; kept for reference)
+EXERCISE_FLOOR_MINUTES = 10  # a worked exercise with its solution read takes at least this
+QUIZ_MINUTES = 10  # mock-style fallback only; real questions take their minutes from question_minutes()
+# Question time. The graph has no time per question, so it is estimated: marks x MINUTES_PER_MARK where the question
+# has marks (past papers), else the median marks of its format x MINUTES_PER_MARK. 1.8 is a 100-mark end-semester
+# paper over 3 hours: an assumption until the real exam durations are known (the graph does not hold them).
+MINUTES_PER_MARK = 1.8
+MIN_QUESTION_MINUTES = 2
+QUICK_FORMATS = ("mcq", "msq", "short")  # what a check asks first (product call, 2026-11-14)
 CLAIM_LEVEL = {
     "beginner": 0.25,
     "intermediate": 0.55,
@@ -182,6 +189,28 @@ def elective_slots(program_id: str) -> dict[str, str]:
     return {code: slot for slot, codes in electives.items() for code in codes}
 
 
+def format_median_marks(graph: dict) -> dict[str, float]:
+    """Median marks per question format, over the questions that have marks."""
+    import statistics
+
+    by: dict[str, list[float]] = defaultdict(list)
+    for n in graph["nodes"]:
+        if n.get("type") == "question" and n.get("marks") is not None:
+            by[n.get("format") or "?"].append(float(n["marks"]))
+    return {f: statistics.median(v) for f, v in by.items()}
+
+
+def question_minutes(node: dict, medians: dict[str, float]) -> tuple[int, str]:
+    """(minutes, basis) for one question node: from its marks, else from its format's median marks."""
+    if node.get("marks") is not None:
+        marks, basis = float(node["marks"]), "marks"
+    elif node.get("format") in medians:
+        marks, basis = medians[node["format"]], "format median"
+    else:
+        return QUIZ_MINUTES, "default"
+    return max(MIN_QUESTION_MINUTES, round(marks * MINUTES_PER_MARK)), basis
+
+
 def build_seed(
     graph: dict, cards: list[dict] | None = None, goals_from: str = "kg", slots: dict[str, str] | None = None
 ) -> dict:
@@ -251,6 +280,8 @@ def build_seed(
             notes_for[e["to"]].append((-e.get("w", 0.0), e["from"]))
         elif e["type"] == "tests" and e["to"] in leafset:
             qs_for[e["to"]].append((-e.get("w", 0.0), e["from"]))
+    qnode = {n["id"]: n for n in graph["nodes"] if n.get("type") == "question"}
+    medians = format_median_marks(graph)
     resources = []
     for lf in leaves:
         if notes_for[lf]:
@@ -263,31 +294,43 @@ def build_seed(
                     minutes=READING_MINUTES,
                     source=f"kg:{n}",
                     passive=True,
+                    time_basis="default",
                 )
             )
         qs = [q for _, q in sorted(qs_for[lf])]
         if qs:
+            # the exercise: a worked question, a longer format where there is one
+            ex = next((q for q in qs if qnode.get(q, {}).get("format") not in QUICK_FORMATS), qs[0])
+            mins, basis = question_minutes(qnode.get(ex, {}), medians)
             resources.append(
                 dict(
-                    id=f"ex_{qs[0]}__{lf}",
+                    id=f"ex_{ex}__{lf}",
                     micro=lf,
                     activity="active_exercise",
-                    minutes=EXERCISE_MINUTES,
-                    source=f"kg:{qs[0]}",
+                    minutes=max(mins, EXERCISE_FLOOR_MINUTES),
+                    source=f"kg:{ex}",
                     passive=False,
+                    format=qnode.get(ex, {}).get("format"),
+                    time_basis=basis,
                 )
             )
-            q2 = qs[1] if len(qs) > 1 else qs[0]
-            resources.append(
-                dict(
-                    id=f"quiz_{q2}__{lf}",
-                    micro=lf,
-                    activity="quiz_item",
-                    minutes=QUIZ_MINUTES,
-                    source=f"kg:{q2}",
-                    passive=False,
+            # every question that tests the leaf is a quiz item, quick formats first; checks draw on these
+            quiz = [q for q in qs if q != ex] or [ex]
+            quiz.sort(key=lambda q: qnode.get(q, {}).get("format") not in QUICK_FORMATS)
+            for q in quiz:
+                mins, basis = question_minutes(qnode.get(q, {}), medians)
+                resources.append(
+                    dict(
+                        id=f"quiz_{q}__{lf}",
+                        micro=lf,
+                        activity="quiz_item",
+                        minutes=mins,
+                        source=f"kg:{q}",
+                        passive=False,
+                        format=qnode.get(q, {}).get("format"),
+                        time_basis=basis,
+                    )
                 )
-            )
 
     # goals from journeys; a journey the card map doesn't cover gets a goal with no topic map
     jw = _journey_weights(cards, card_leaves(cards, idx), harness_journeys())

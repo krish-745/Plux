@@ -118,19 +118,39 @@ def remediation_path(target: str, kg: KnowledgeGraph, states: dict[str, SkillKTS
 # ---- weekly plan ----
 
 
+CHECK_FORMATS = ("mcq", "msq", "short")  # what a check asks (real data)
+LESSON_ACTIVE = 0.65  # a real-data lesson's active share: above the week's 60% (verify.ACTIVE_SHARE), with room
+
+
+def _active_share(items) -> float:
+    total = sum(r.minutes for r in items)
+    return sum(r.minutes for r in items if not r.passive) / total if total else 1.0
+
+
 def bundle(micro: str, kg: KnowledgeGraph, profile: StudentProfile, reason: str) -> dict:
     res = kg.resources_for(micro)
     passive = [r for r in res if r.passive]
     preferred = [r for r in passive if r.activity in profile.preferred_modalities] or passive
-    pick = (
-        preferred[:1]
-        + [r for r in res if r.activity == "active_exercise"][:1]
-        + [r for r in res if r.activity == "quiz_item"][:1]
-    )
+    ex = [r for r in res if r.activity == "active_exercise"][:1]
+    quiz = [r for r in res if r.activity == "quiz_item"]
+    pick = preferred[:1] + ex + quiz[:1]
+    if any(r.format for r in quiz + ex):
+        # real questions are short, so a lesson adds the topic's questions until it is at least LESSON_ACTIVE active;
+        # without enough of them the lesson is practice only (the week's own rule is checked by the verifier)
+        active = ex + quiz[:1]
+        for r in quiz[1:]:
+            if _active_share(preferred[:1] + active) >= LESSON_ACTIVE:
+                break
+            active.append(r)
+        pick = (preferred[:1] if _active_share(preferred[:1] + active) >= LESSON_ACTIVE else []) + active
     return {
         "micro": micro,
         "reason": reason,
-        "items": [{"id": r.id, "activity": r.activity, "minutes": r.minutes, "passive": r.passive} for r in pick],
+        "items": [
+            {"id": r.id, "activity": r.activity, "minutes": r.minutes, "passive": r.passive}
+            | ({"format": r.format, "time_basis": r.time_basis} if r.format else {})
+            for r in pick
+        ],
     }
 
 
@@ -183,12 +203,24 @@ def t3_holds(kg: KnowledgeGraph, states: dict[str, SkillKTState], needed: list[s
 
 
 def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState) -> dict:
-    """T3: a 15-minute check of up to three quick items (5 minutes each); fewer once some are done."""
+    """T3: a check of as many separate questions as checks are left (up to three), answered in one sitting.
+
+    Questions come in the catalogue's order (quick formats first on real data) and rotate by the checks already
+    taken, so a new check asks questions not asked before while there are any. A topic with fewer questions gets what
+    it has. The mock seed (questions without a format) keeps one item sized at 5 minutes per check left."""
     res = kg.resources_for(micro)
-    check = [r for r in res if r.activity == "quiz_item"][:1] or [r for r in res if not r.passive][:1]
+    quiz = [r for r in res if r.activity == "quiz_item"] or [r for r in res if not r.passive]
     left = min(GATE_N, max(1, GATE_N - s.assessments_taken))
+    if quiz and quiz[0].format is None:  # mock seed: the original sizing
+        items = [{"id": quiz[0].id, "activity": quiz[0].activity, "minutes": BRIDGE_CHECK_MINUTES * left, "passive": False}]
+        return {"micro": micro, "reason": "BRIDGE_VERIFY", "checks_left": left, "items": items}
+    # checks ask quick formats only (MCQ, short; product call 2026-11-14); a topic with none falls back to the rest
+    quiz = [r for r in quiz if r.format in CHECK_FORMATS] or quiz
+    start = s.assessments_taken % len(quiz) if quiz else 0
+    pick = (quiz[start:] + quiz[:start])[:left]
     items = [
-        {"id": r.id, "activity": r.activity, "minutes": BRIDGE_CHECK_MINUTES * left, "passive": False} for r in check
+        {"id": r.id, "activity": r.activity, "minutes": r.minutes, "passive": False, "format": r.format, "time_basis": r.time_basis}
+        for r in pick
     ]
     return {"micro": micro, "reason": "BRIDGE_VERIFY", "checks_left": left, "items": items}
 
@@ -204,6 +236,31 @@ def needed_micro(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState]
     return [k for k in kg.topo_micro() if k in need]
 
 
+ACADEMIC_SHARE = 0.60  # default share of the week for the current semester's courses (rules: academic_share)
+REPAIR_SHARE = 0.50  # with current courses: repairs (T2, T4) take at most this part of their side's time
+
+
+def course_topics(
+    courses: list[str], kg: KnowledgeGraph, states: dict[str, SkillKTState], profile: StudentProfile
+) -> dict[str, list[str]]:
+    """Each current course's topics in study order: the course's own order, each topic after its unproven
+    prerequisites. An earlier topic comes in only as such a prerequisite; a topic from a course already completed is
+    then a check, not a lesson (bridge_due). A topic shared by two courses goes to the first."""
+    out: dict[str, list[str]] = {}
+    seen: set[str] = set()
+    for c in courses:
+        q: list[str] = []
+        for t in kg.courses[c].teaches:
+            if t not in kg.micro or t in profile.locked_out_nodes or states[t].proficiency_demonstrated:
+                continue
+            for a in kg.prereqs(t) + [t]:  # foundations first
+                if a not in seen and not states[a].proficiency_demonstrated and a not in profile.locked_out_nodes:
+                    seen.add(a)
+                    q.append(a)
+        out[c] = q
+    return out
+
+
 def build_week(
     profile: StudentProfile,
     goal: Goal,
@@ -212,18 +269,30 @@ def build_week(
     remediation: dict[str, list[str]],
     gap_paths: dict[str, list[str]] | None = None,
     t3_unlock: str = DEFAULT_RULES["t3_unlock"],
+    current_courses: list[str] | None = None,
+    academic_share: float = ACADEMIC_SHARE,
 ) -> dict:
     """The week, computed from the current state alone.
 
     Time goes first to checks (they are short and other topics wait on them), then to remediation
-    paths (T2), then to gap-closing paths (T4, option A), then to the goal's topics in order.
+    paths (T2), then to gap-closing paths (T4, option A), then to lessons. With current_courses (courses of the
+    programme's own semesters planned this semester), lessons go first to those courses (COURSE_PATH, up to
+    academic_share of the week) and then to the goal (GOAL_PATH); time one side leaves unused goes to the other.
+    Without them (the mock seed), lessons are the goal's topics in order, as before.
     A topic is left out with a stated reason: `held` (waits on a check, T3), `deferred` (waits on a
     struggling topic, or no time left this week) or `no_material` (nothing in the catalogue to schedule).
     """
     gap_paths = gap_paths or {}
     budget = int(profile.weekly_hours_available * 60)
-    needed = needed_micro(goal, kg, states, profile)
-    waiting = t3_holds(kg, states, needed, t3_unlock)
+    goal_needed = needed_micro(goal, kg, states, profile)
+    own = [c for c in (current_courses or []) if c in kg.courses and kg.courses[c].semester is not None]
+    per_course = course_topics(own, kg, states, profile) if own else {}
+    serves = {t: c for c, ts in per_course.items() for t in ts}
+    # interleaved across courses, for the leftover pass and the order shown
+    academic = [q[i] for i in range(max((len(q) for q in per_course.values()), default=0)) for q in per_course.values() if i < len(q)]
+    needed = list(dict.fromkeys(academic + goal_needed))
+    need_set = set(needed)
+    waiting = t3_holds(kg, states, [k for k in kg.topo_micro() if k in need_set], t3_unlock)  # needs foundations first
     fixing = sorted(set(remediation) | set(gap_paths))  # topics being repaired: their dependents wait
     paths = [(f"REMEDIATE:{t}", remediation[t]) for t in sorted(remediation)]
     paths += [(f"CLOSE_GAP:{t}", gap_paths[t]) for t in sorted(gap_paths)]
@@ -243,28 +312,77 @@ def build_week(
         used += mins
         return True
 
-    # 1. checks first: nothing may wait on a check that is not in the week
-    for k in needed:
+    held, deferred = [], []
+
+    def lessons(keys: list[str], reason: str, cap: int) -> None:
+        """Lessons (and checks that come due) for keys, in order, while this side's minutes stay under cap."""
+        nonlocal used
+        start = used
+        for k in keys:
+            if k in chosen or k in no_material or k in {h["micro"] for h in held}:
+                continue
+            if k in behind_a_fix:
+                deferred.append(k)
+                continue
+            if k in waiting and not bridge_due(states[k]):
+                held.append({"micro": k, "waiting_on": waiting[k]})
+                continue
+            b = bridge(k, kg, states[k]) if bridge_due(states[k]) else bundle(k, kg, profile, reason)
+            if reason == "COURSE_PATH":
+                b["course"] = serves[k]
+            mins = sum(i["minutes"] for i in b["items"])
+            if used - start + mins > cap or not add(k, b):
+                deferred.append(k)
+
+    # 1. checks first: nothing may wait on a check that is not in the week. With current courses, each course's
+    # checks come inside that course's own share (step 4), ahead of its lessons
+    for k in [] if own else goal_needed:
         if bridge_due(states[k]) and k not in on_a_path and k not in behind_a_fix:
             add(k, bridge(k, kg, states[k]))
     # 2. and 3. prescribed paths are sequences of their own, so their blocks are not held by T3
-    for reason, path in paths:
-        for k in path:
-            if not states[k].proficiency_demonstrated:
-                add(k, bundle(k, kg, profile, reason))
-    # 4. the goal's remaining topics, foundations first
-    held, deferred = [], []
-    for k in needed:
-        if k in chosen or k in no_material:
-            continue
-        if k in behind_a_fix:
-            deferred.append(k)
-        elif bridge_due(states[k]):
-            deferred.append(k)  # its check did not fit this week
-        elif k in waiting:
-            held.append({"micro": k, "waiting_on": waiting[k]})
-        elif not add(k, bundle(k, kg, profile, "GOAL_PATH")):
-            deferred.append(k)
+    def repair(side_paths: list[tuple[str, list[str]]], cap: int, course_of=None) -> None:
+        """Repair paths in order while they stay under cap; a path cut short continues next week."""
+        start = used
+        for reason, path in side_paths:
+            for k in path:
+                if states[k].proficiency_demonstrated or k in chosen:
+                    continue
+                b = bundle(k, kg, profile, reason)
+                if course_of:
+                    b["course"] = course_of(reason)
+                if used - start + sum(i["minutes"] for i in b["items"]) > cap:
+                    return
+                add(k, b)
+
+    if not own:
+        repair(paths, budget)
+    # 4. lessons: the current semester's courses up to their share, then the goal, then whatever time is left over
+    if own:
+        # a repair counts on the side it serves: a current course's topic (or one it leads to) or the goal
+        def target_course(reason: str) -> str | None:
+            t = reason.split(":", 1)[1]
+            return serves.get(t) or next((serves[d] for d in sorted(kg.descendants(t)) if d in serves), None)
+
+        acad_paths = [(r, p) for r, p in paths if target_course(r)]
+        goal_paths = [(r, p) for r, p in paths if not target_course(r)]
+        share = int(budget * academic_share)
+        repair(acad_paths, int(share * REPAIR_SHARE), target_course)
+        # every current course gets an equal slice of what is left of the academic share, so each one moves every week
+        slice_ = max(0, share - used) // len(own)
+        for c in own:
+            lessons(per_course[c], "COURSE_PATH", slice_)
+        deferred[:] = [k for k in deferred if k not in chosen]
+        lessons(academic, "COURSE_PATH", max(0, share - used))  # the share's remainder
+        deferred[:] = [k for k in deferred if k not in chosen]
+        goal_start = used
+        repair(goal_paths, int((budget - goal_start) * REPAIR_SHARE))
+        lessons(goal_needed, "GOAL_PATH", budget - used)
+        repair(acad_paths + goal_paths, budget - used, lambda r: target_course(r))  # repairs left over, if time
+        deferred[:] = [k for k in deferred if k not in chosen]
+        lessons(academic, "COURSE_PATH", budget - used)
+    else:
+        lessons(goal_needed, "GOAL_PATH", budget - used)
+    deferred = list(dict.fromkeys(k for k in deferred if k not in chosen))
 
     # order shown: paths first as given, then the rest foundations first
     order = [k for _, path in paths for k in path if k in chosen]
@@ -278,6 +396,10 @@ def build_week(
         "held": held,
         "unverified": [k for k in needed if flagged(states[k])],
         "no_material": no_material,
+        # due a check, but the catalogue has no question for it: it cannot be confirmed until one is written
+        "no_check_material": [
+            k for k in needed if bridge_due(states[k]) and not any(not r.passive for r in kg.resources_for(k))
+        ],
     }
 
 

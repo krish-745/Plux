@@ -270,3 +270,89 @@ def test_verifier_requires_compulsory_courses_and_filled_slots_and_compulsory_ca
     b.reject_course("S028", pick)
     new = st.latest_plan("S028")[1]["programme"]["slots"]["DE-I"]["course"]
     assert new != pick and kg.courses[new].elective_slot == "DE-I"
+
+
+def _first_week(sid):
+    kg, c2l = _real_world()
+    p = R.profile_dict(R.read_student(sid)[0], kg, c2l)
+    st = Store(kg, Calibration())
+    st.reset_all([p])
+    Buddy(st).initial_plan(sid)
+    plan = st.latest_plan(sid)[1]
+    return kg, p, plan, plan["week"]
+
+
+def test_the_week_puts_the_current_semesters_courses_first_and_keeps_time_for_the_goal():
+    kg, p, plan, wk = _first_week("S028")  # CSE, semester 3, software engineer
+    current = set(plan["semesters"][str(p["current_semester"])])
+    mins = lambda b: sum(i["minutes"] for i in b["items"])  # noqa: E731
+    course = [b for b in wk["blocks"] if b.get("course")]
+    goal = [b for b in wk["blocks"] if not b.get("course")]
+    assert all(b["course"] in current for b in course)
+    academic, total = sum(mins(b) for b in course), wk["minutes"]
+    assert 0.5 <= academic / total <= 0.7, (academic, total)  # about the 60% share, the goal gets the rest
+    assert goal and any(b["reason"] == "GOAL_PATH" for b in goal)
+    # every current course that has material gets time this week
+    with_material = {c for c in current if any(kg.resources_for(t) for t in kg.courses[c].teaches)}
+    assert {b["course"] for b in course} >= with_material - {"CSX14"}  # CSX14's topics are behind checks this week
+    # an earlier topic is there only as a prerequisite of a current course's topic
+    for b in course:
+        t = b["micro"]
+        assert t in kg.courses[b["course"]].teaches or any(
+            t in kg.prereqs(x) for x in kg.courses[b["course"]].teaches if x in kg.micro
+        ), t
+
+
+def test_a_goal_with_no_topic_map_still_gets_a_week_of_its_courses():
+    kg, p, plan, wk = _first_week("S013")  # designer: no skills mapped to the goal
+    assert wk["blocks"] and all(b.get("course") for b in wk["blocks"])
+
+
+def test_repairs_do_not_crowd_the_current_courses_out_after_week_one():
+    from experiments.prototype_1.real_run import run_student
+
+    kg, c2l = _real_world()
+    p, h = R.read_student("S028")
+    prof = R.profile_dict(p, kg, c2l)
+    truth = R.leaf_truth(h, c2l, sorted(kg.micro), 0)
+    st = Store(kg, Calibration())
+    st.reset_all([prof])
+    run_student(Buddy(st), "S028", truth, weeks=1, seed=0)
+    wk = st.latest_plan("S028")[1]["week"]
+    mins = lambda b: sum(i["minutes"] for i in b["items"])  # noqa: E731
+    course = sum(mins(b) for b in wk["blocks"] if b.get("course"))
+    assert any(b["reason"].startswith("REMEDIATE") for b in wk["blocks"])  # repairs exist by now ...
+    assert course / wk["minutes"] >= 0.5  # ... and the current courses still get their share
+    assert len({b["course"] for b in wk["blocks"] if b.get("course")}) >= 3
+
+
+def test_question_minutes_come_from_marks_or_the_format_median():
+    assert R.question_minutes({"marks": 10, "format": "long"}, {"long": 6}) == (18, "marks")  # 10 x 1.8
+    assert R.question_minutes({"marks": None, "format": "mcq"}, {"mcq": 2}) == (4, "format median")  # 2 x 1.8
+    assert R.question_minutes({"marks": 0.5, "format": "mcq"}, {}) == (R.MIN_QUESTION_MINUTES, "marks")
+
+
+def test_a_check_asks_separate_quick_questions_answered_in_one_week():
+    from experiments.prototype_1.real_run import run_student
+
+    kg, c2l = _real_world()
+    p, h = R.read_student("S028")
+    prof = R.profile_dict(p, kg, c2l)
+    st = Store(kg, Calibration())
+    st.reset_all([prof])
+    b = Buddy(st)
+    b.initial_plan("S028")
+    checks = [x for x in st.latest_plan("S028")[1]["week"]["blocks"] if x["reason"] == "BRIDGE_VERIFY"]
+    assert checks
+    for c in checks:
+        ids = [i["id"] for i in c["items"]]
+        assert len(ids) == len(set(ids)) <= c["checks_left"]  # separate questions, no more than the checks left
+        quick = [r for r in kg.resources_for(c["micro"]) if r.activity == "quiz_item" and r.format in ("mcq", "msq", "short")]
+        if quick:
+            assert all(i["format"] in ("mcq", "msq", "short") for i in c["items"]), c["micro"]
+        assert all(i["time_basis"] in ("marks", "format median") for i in c["items"])
+    three = next(c for c in checks if len(c["items"]) == 3)
+    truth = R.leaf_truth(h, c2l, sorted(kg.micro), 0)
+    st.reset_all([prof])
+    run_student(Buddy(st), "S028", truth, weeks=1, seed=0)
+    assert st.states("S028")[three["micro"]].assessments_taken >= 3  # all three checks in the first week
