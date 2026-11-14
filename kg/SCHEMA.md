@@ -18,7 +18,7 @@ Skill ─requires─ Skill        (prerequisite; may cross courses)
 
 ## Source files: `kg/<folder>/courses/<COURSE_ID>.json`
 
-One file per course, nested so it reads like the syllabus. `<folder>` is `common` (first-year courses), `cse` or `aids`:
+One file per course, nested so it reads like the syllabus. `<folder>` is `common` (the first year and IKS, which every B.Tech takes), `ide` (the HSS electives and every department's IDEs, which any B.Tech may pick), `cse` or `aids`. Both graphs hold byte-identical copies of `common` and `ide`. HSS electives and IDEs are stubs (`"topics": []`) until someone writes their syllabus; `program.json` lists them under `electives` as `HSS-I`, `HSS-II`, `IDE-I`, `IDE-II` and `IDE-III`, leaving out the programme's own department's IDEs. Example:
 
 ```json
 {
@@ -40,7 +40,7 @@ One file per course, nested so it reads like the syllabus. `<folder>` is `common
 | `children` | Present means topic; absent means leaf skill. |
 | `ref` | Reuses a node defined anywhere, with its whole subtree. It must not point to its own ancestor. |
 | `requires` | Leaf skills only. It may name a leaf or a topic; a topic means all of its leaves. The target must be taught in the same or an earlier semester. A skill from an elective counts only if it is in the same course or brought in with a `ref`, because a student may skip any elective. |
-| `course_type` | `Core`, `DE` (department elective) or `IDE` (interdisciplinary elective). |
+| `course_type` | `Core`, `DE` (department elective) or `IDE` (interdisciplinary elective; HSS electives too, told apart only by their `program.json` group). |
 
 ## Generated files: `python kg/build.py --graph cs` → `kg/cs/<programme>/out/` (for example `kg/cs/cse/out/`)
 
@@ -140,7 +140,7 @@ One table per kind of item, plus one table of all nodes and one of all edges. Ev
 | `kg_answers` | question with an answer key; a question with none has no row | `question_id` (primary key, references `kg_questions.id`), `options` (text array, `mcq` and `msq` only), `answer` (not null), `solution` |
 | `kg_notes` | note | `id`, `name`, `document_id` (the file, references `documents.id`; not null), `pages` (int array), `note_text` |
 
-- **Courses.** Each course is one file, even when both programmes teach it (53 of the 66 courses in the two `program.json` files), so one row per course is enough; `programmes` lists where it is taught. `elective` is not a separate column: a course is an elective when `course_type` is `DE` or `IDE`. `has_lab` is true when the P in the course's L-T-P-C is above 0.
+- **Courses.** Each course is one file, even when both programmes teach it (103 of the 116 courses in the two `program.json` files), so one row per course is enough; `programmes` lists where it is taught. `elective` is not a separate column: a course is an elective when `course_type` is `DE` or `IDE`. `has_lab` is true when the P in the course's L-T-P-C is above 0.
 - **A topic or skill can belong to several courses.** No table names "the" course of a topic or skill. Each course that covers it links to it with its own `part_of` edge (the JSON's `ref`), and the courses an item belongs to are found by walking `part_of` up (a view, `kg_node_courses`). In CSE today 73 topics and skills have more than one parent.
 - **Each item sits in the table for its kind, enforced by the database.** `kg_nodes` is unique on (`id`, `kind`). Each item table has a `kind` column fixed by a CHECK (`kg_courses.kind = 'course'`, `kg_questions.kind IN ('question', 'stem')`, and so on) and a foreign key on (`id`, `kind`) to `kg_nodes`. A skill row that points at a note node is rejected on insert.
 - **Goals** (tech-1, 2026-11-13) are the two career goals in `docs/product/journeys.md`, Software engineer and AI engineer. Each links straight to leaf skills with a `needs` edge whose weight is the skill's relevance to that goal. The links come from `kg/goals.json`, written by `pipeline/apply_goals.py` from a model's ratings (`pipeline/GOALS.md`: every leaf skill rated for both goals, checked by `pipeline/check_goal_links.py`), and are `proposed` until a person checks them. The product's cards are not nodes: tech-2's T007 groups skills into cards separately. Cards with no course skill (mock rounds, timed sets, code review, a deployed project) are not in the graph.

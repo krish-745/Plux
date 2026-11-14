@@ -4,13 +4,13 @@
   "department": "Computer Science and Engineering",
   "semesters": {
     "1": ["MAX01", "CSX02", "PHX01", "CEX01", "EEX02", "HSX01"],
-    "2": ["MAX02", "CSX03", "CHX02", "MEX03", "MEX04"],
+    "2": ["MAX02", "CSX03", "CHX02", "MEX03", "MEX04", "IKX01"],
     "3": ["CSX06", "CSX07", "CSX08", "CSX09", "CSX10"],
     "4": ["CSX11", "CSX12", "CSX13", "CSX14", "CSX15"],
     "5": ["CSX19", "CSX20", "CSX21", "CSX23"],
-    "6": ["CSX25", "CSX26", "CSX28"],
-    "7": [],
-    "8": []
+    "6": ["CSX25", "CSX26", "CSX28", "CSX64"],
+    "7": ["CSX65", "CSX66"],
+    "8": ["CSX67"]
   },
   "electives": {
     "DE-I": ["CSX29", "CSX30", "CSX31", "CSX32", "CSX33", "CSX34"],
@@ -18,6 +18,11 @@
     "DE-III": ["CSX40", "CSX41", "CSX42", "CSX43", "CSX44", "CSX45"],
     "DE-IV": ["CSX48", "CSX49", "CSX50", "CSX51"],
     "DE-V": ["CSX52", "CSX53", "CSX54", "CSX55", "CSX56"],
-    "DE-VI": ["CSX57", "CSX58", "CSX59", "CSX60"]
+    "DE-VI": ["CSX57", "CSX58", "CSX59", "CSX60"],
+    "HSS-I": ["HSX03", "HSX04", "HSX05", "HSX06", "HSX07", "HSX08", "HSX09", "HSX10", "HSX11", "HSX12", "HSX13"],
+    "HSS-II": ["HSX25", "HSX26", "HSX27", "HSX28", "HSX29", "HSX30", "HSX31"],
+    "IDE-I": ["CEX04", "EEX04", "MEX57", "MMX01", "HSX14", "HSX15", "HSX16", "HSX17", "HSX18", "MAX04", "MAX05", "PHX03", "PHX04", "PHX05", "CBX01", "CHX03"],
+    "IDE-II": ["CEX05", "ECX01", "MEX58", "MMX02", "HSX19", "HSX20", "HSX21", "HSX22", "HSX23", "HSX24", "MAX06", "MAX07", "PHX06", "PHX07", "CBX02", "CHX04"],
+    "IDE-III": ["CEX06", "CEX07", "ECX02", "MEX41", "MMX03", "HSX32", "HSX33", "HSX34", "MAX08", "MAX09", "PHX08", "CBX03", "CHX05"]
   }
 }

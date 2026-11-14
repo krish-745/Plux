@@ -37,10 +37,11 @@ class TwoGraphs(unittest.TestCase):
     ME = Path(__file__).parent / "me"
 
     def test_me_first_year_is_an_exact_copy(self):
-        cs, me = HERE / "common" / "courses", self.ME / "common" / "courses"
-        self.assertEqual(sorted(p.name for p in me.glob("*.json")), sorted(p.name for p in cs.glob("*.json")))
-        for p in me.glob("*.json"):
-            self.assertEqual(p.read_bytes(), (cs / p.name).read_bytes(), f"{p.name} differs from kg/cs/common")
+        for folder in ("common", "ide"):  # ide/: HSS electives and every department's IDEs
+            cs, me = HERE / folder / "courses", self.ME / folder / "courses"
+            self.assertEqual(sorted(p.name for p in me.glob("*.json")), sorted(p.name for p in cs.glob("*.json")))
+            for p in me.glob("*.json"):
+                self.assertEqual(p.read_bytes(), (cs / p.name).read_bytes(), f"{p.name} differs from kg/cs/{folder}")
 
     def test_me_ids_do_not_reuse_cs_ids(self):
         common = sorted(self.ME.glob("common/courses/*.json"))
@@ -50,6 +51,9 @@ class TwoGraphs(unittest.TestCase):
 
 
 class Rules(unittest.TestCase):
+    def test_two_files_with_one_course_id_fail(self):
+        self.assertIn("A1: course defined twice", build([course("A1", 1, []), course("A1", 6, [])])[3])
+
     def test_shared_node_rolls_up_into_both_courses(self):
         a = course("A1", 1, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X"}]}])
         b = course("B1", 2, [{"id": "t2", "name": "T2", "children": [{"ref": "x"}, {"id": "y", "name": "Y", "requires": ["x"]}]}])
