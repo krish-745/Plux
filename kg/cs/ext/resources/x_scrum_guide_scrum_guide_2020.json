@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_scrum_guide_scrum_guide_2020",
+  "name": "The 2020 Scrum Guide",
+  "url": null,
+  "licence": null,
+  "item": "scrum_guide:scrum-guide-2020"
+ },
+ "resources": [
+  {
+   "id": "r_f59216bf2b05",
+   "title": "The 2020 Scrum GuideTM",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f59216bf2b05",
+   "covers": [
+    {
+     "skill": "scrum_roles",
+     "w": 0.3
+    },
+    {
+     "skill": "scrum_events",
+     "w": 0.3
+    },
+    {
+     "skill": "scrum_artifacts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

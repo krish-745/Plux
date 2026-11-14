@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "x_links_cloud",
+  "name": "cloud (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:cloud"
+ },
+ "resources": [
+  {
+   "id": "r_50eb75e61847",
+   "title": "AWS Skill Builder",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://skillbuilder.aws/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "public_cloud_services",
+     "w": 0.6
+    },
+    {
+     "skill": "cloud_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1dd4f9a2946",
+   "title": "Google Cloud Skills Boost",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.cloudskillsboost.google/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "public_cloud_services",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

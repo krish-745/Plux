@@ -14,6 +14,8 @@ __pycache__/
 
 # raw source files (exam papers, notes, rules) and local setup notes: never commit
 Internal Scrapped Data/
+External Scrapped Data/
+External Scrapped Data (source archives)/
 docs/SETUP-windows.md
 
 # real course code -> alias table: internal, never committed (share it privately; pipeline/codes.py)

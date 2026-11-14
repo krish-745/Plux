@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_distill_post_memorization_in_rnns",
+  "name": "Distill: memorization in rnns",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--memorization-in-rnns"
+ },
+ "resources": [
+  {
+   "id": "r_d0fc1937915c",
+   "title": "index",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/distillpub/post--memorization-in-rnns/blob/2d3ca6cecaef3f5e2509e67e52c8a240d18aae2a/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d0fc1937915c",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.5
+    },
+    {
+     "skill": "gru",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

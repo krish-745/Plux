@@ -1,0 +1,423 @@
+{
+ "course": {
+  "id": "x_quantecon_lecture_python_intro",
+  "name": "QuantEcon: A First Course in Quantitative Economics with Python",
+  "url": null,
+  "licence": null,
+  "item": "quantecon:lecture-python-intro"
+ },
+ "resources": [
+  {
+   "id": "r_7bb34978d8dc",
+   "title": "ar1 processes",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/ar1_processes.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7bb34978d8dc",
+   "covers": [
+    {
+     "skill": "ar_ma_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad348e4c2614",
+   "title": "bayes intro",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/bayes_intro.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ad348e4c2614",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_031fe469537c",
+   "title": "bivariate dist",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/bivariate_dist.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_031fe469537c",
+   "covers": [
+    {
+     "skill": "random_vectors_covariance",
+     "w": 0.5
+    },
+    {
+     "skill": "simple_partial_multiple_correlation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e86ac3414071",
+   "title": "eigen I",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/eigen_I.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e86ac3414071",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fefb9b19a94d",
+   "title": "eigen II",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/eigen_II.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fefb9b19a94d",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44d67ef69eb4",
+   "title": "fitting distributions",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/fitting_distributions.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_44d67ef69eb4",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9301953d639a",
+   "title": "input output",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/input_output.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9301953d639a",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e253e7da948",
+   "title": "linear equations",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/linear_equations.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2e253e7da948",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.7
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba5a58611818",
+   "title": "lln clt intro",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/lln_clt_intro.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ba5a58611818",
+   "covers": [
+    {
+     "skill": "sampling_distributions",
+     "w": 0.6
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3557ede481af",
+   "title": "long run growth",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/long_run_growth.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3557ede481af",
+   "covers": [
+    {
+     "skill": "da_numpy_pandas",
+     "w": 0.5
+    },
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a186df43096",
+   "title": "markov chains I",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/markov_chains_I.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6a186df43096",
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ecb1edaabd1",
+   "title": "markov chains II",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/markov_chains_II.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6ecb1edaabd1",
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cce2cb65bb7d",
+   "title": "mle intro",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/mle_intro.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cce2cb65bb7d",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de9a31259eaf",
+   "title": "mobility",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/mobility.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_de9a31259eaf",
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2206dfe073f0",
+   "title": "monte carlo",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/monte_carlo.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2206dfe073f0",
+   "covers": [
+    {
+     "skill": "x_monte_carlo",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05915db6ac2d",
+   "title": "observed distributions",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/observed_distributions.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_05915db6ac2d",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7cf2adfb0838",
+   "title": "prob dist",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/prob_dist.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7cf2adfb0838",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d477c465767",
+   "title": "simple linear regression",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/simple_linear_regression.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1d477c465767",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b4989b5af92",
+   "title": "time series with matrices",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/time_series_with_matrices.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4b4989b5af92",
+   "covers": [
+    {
+     "skill": "ar_ma_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32e116ec7f38",
+   "title": "wealth tax",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/wealth_tax.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_32e116ec7f38",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

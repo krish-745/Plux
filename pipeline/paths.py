@@ -8,8 +8,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 GRAPH = os.environ.get("FUNDA_GRAPH", "cs")
-if GRAPH not in ("cs", "me"):
-    raise SystemExit(f"FUNDA_GRAPH must be cs or me, not {GRAPH!r}")
+if GRAPH not in ("cs", "me", "founder", "design"):  # founder, design: standalone goal graphs (D016)
+    raise SystemExit(f"FUNDA_GRAPH must be cs, me, founder or design, not {GRAPH!r}")
 KG_CODE = REPO / "kg"
 KG = KG_CODE / GRAPH
 WORK = REPO / "work" / GRAPH

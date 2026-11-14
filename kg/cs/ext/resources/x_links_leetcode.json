@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_leetcode",
+  "name": "leetcode (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:leetcode"
+ },
+ "resources": [
+  {
+   "id": "r_72967211c590",
+   "title": "LeetCode SQL 50",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://leetcode.com/studyplan/top-sql-50/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

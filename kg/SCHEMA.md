@@ -129,15 +129,16 @@ One table per kind of item, plus one table of all nodes and one of all edges. Ev
 
 | Table | One row per | Columns |
 | --- | --- | --- |
-| `kg_nodes` | every item | `id` (the JSON id, text, primary key), `kind` (`course`, `topic`, `skill`, `question`, `stem`, `note`, `goal`) |
+| `kg_nodes` | every item | `id` (the JSON id, text, primary key), `kind` (`course`, `topic`, `area`, `skill`, `question`, `stem`, `note`, `resource`, `goal`), `origin` (`internal` or `external`; null for skills and goals) |
 | `kg_edges` | every link | `id` (bigserial, so a `reviews` row can name one edge), `src`, `dst` (both reference `kg_nodes.id`), `type` (`part_of`, `requires`, `tests`, `covers`, `derived_from`, `needs`), `w` (weight, 0 to 1, may be null); unique (`src`, `dst`, `type`) |
-| `kg_courses` | course | `id`, `name`, `course_code`, `programmes` (text array: `cse`, `aids`), `semester` (not null), `course_type` (`Core`, `DE`, `IDE`), `credits` (not null), `has_lab` |
-| `kg_topics` | topic | `id`, `name` |
+| `kg_courses` | course | `id`, `name`, `course_code`, `programmes` (text array: `cse`, `aids`), `semester` (not null), `course_type` (`Core`, `DE`, `IDE`, `External`), `credits` (not null for internal courses), `has_lab`, `url`, `licence` (external courses) |
+| `kg_topics` | topic or area | `id`, `name`, `kind` (`topic` or `area`) |
 | `kg_goals` | career goal (`goal_software_engineer`, `goal_ai_engineer`) | `id`, `name` |
 | `kg_skills` | skill | `id`, `name`, `aliases` (text array) |
 | `kg_questions` | question or stem | `id`, `source` (`pyq`, `tutorial`, `assignment`, `derived`: the JSON's `source_kind`, same values), `format`, `question_text`, `difficulty` (1 to 10), `stem_id` (references `kg_questions.id`) |
 | `kg_question_sources` | question from a past paper, tutorial or assignment (`source` is `pyq`, `tutorial` or `assignment`) | `question_id` (primary key, references `kg_questions.id`), `document_id` (the file, references `documents.id`), `exam` (MSE, ESE, quiz; empty for tutorials and assignments), `year`, `number`, `marks`, `paper_marks` (empty when the file gives none) |
 | `kg_answers` | question with an answer key; a question with none has no row | `question_id` (primary key, references `kg_questions.id`), `options` (text array, `mcq` and `msq` only), `answer` (not null), `solution` |
+| `kg_resources` | external file or link | `id`, `kind` (`resource`), `name`, `role` (`teach`, `practice`, `video`, `discussion`, `platform`), `ord` (position in its course), `url`, `licence`, `document_id` (nullable: a link has no file), `solution_sha256` (a paired solution), `summary` (a video's transcript summary) |
 | `kg_notes` | note | `id`, `name`, `document_id` (the file, references `documents.id`; not null), `pages` (int array), `note_text` |
 
 - **Courses.** Each course is one file, even when both programmes teach it (103 of the 116 courses in the two `program.json` files), so one row per course is enough; `programmes` lists where it is taught. `elective` is not a separate column: a course is an elective when `course_type` is `DE` or `IDE`. `has_lab` is true when the P in the course's L-T-P-C is above 0.
@@ -219,13 +220,26 @@ Decided 2026-11-12: the graph is not loaded into Apache AGE. Multi-hop queries (
 
 ### Load the graph (the seed)
 
-`kg/cs/seed/kg.seed.gz` (2.4 MB) is the whole CSE graph in one file: every `kg_*` table with all text, answers, difficulty, goals and aliases, plus the `documents` rows it points at (without `dev_path` or `course_raw`). Anyone can fill a database from it, without the JSON, `work/` or the pipeline:
+`kg/cs/seed/kg.seed.gz` (3.3 MB) is the whole CSE graph, with its external material, in one file: every `kg_*` table with all text, answers, difficulty, goals and aliases, plus the `documents` rows it points at (without `dev_path` or `course_raw`). Anyone can fill a database from it, without the JSON, `work/` or the pipeline:
 
     docker compose -f kb/compose.kb.yaml up -d
     uv sync --project kb
     uv run --project kb python kg/build.py --graph cs --load-seed          # add --reset to replace a graph already loaded
 
 To change the graph: edit `kg/*.json` (or re-run the pipeline), then `uv run --project kb python kg/build.py --graph cs --load --reset --export-seed`, which checks the JSON, loads it and rewrites the seed. The same graph gives the same file. `kb/tests/test_seed.py` fails if the seed is stale (its counts differ from what the JSON loads), if it holds a private term, a real course code or an email, or if it does not load into an empty database. The text in it comes from `work/06_text`, scrubbed by `pipeline/scrub_text.py` (course codes to aliases, unknown codes to `[course]`, emails, roll numbers, private terms, and three hand edits); `link.py` runs that scrub on every write. Text in git: the team has consent for the notes and papers (tech-1, 2026-11-13).
+
+### External material (T019, D016)
+
+SDE and AI share the CSE skill pool. External courses, books and web pages sit beside the CSE courses in `kg/cs/ext/`, which the existing `cse/`, `aids/` and `common/` course files never see. Founder and Design are separate graphs (`kg/founder`, `kg/design`) built the same way; only the SDE part of `kg/cs/ext/` is complete (2026-11-14).
+
+- **Files:** `kg/cs/ext/courses/area_*.json` holds new skills, one file per area (`course_type: "External"`, `semester: 99`, `origin: "external"`, `areas` lists the manifest areas it serves). `kg/cs/ext/resources/<course>.json` holds one file per external course: its resources, each with a `role`, an `ord`, and `covers` (up to 4 skills, weights summing to at most 1). The resources folder is kept apart from `*/notes` and `*/questions` because `link.py` deletes files there that it did not write. `kg/cs/ext/sources.json` records where each held file came from (`xsrc_<sha12>`). Code: `kg/ext.py`; migration: `kb/migrations/005_external.sql`.
+- **One pool of skills.** A file is matched against the CSE skills first. A new skill is made only when none fits, under an external area then a topic (`part_of`). New skills have ids with the prefix `x_`; their courses `x_`, resources `r_`.
+- **Origin.** Every node except skills and goals has `origin` = `internal` or `external`, so the planner can filter. Skills and goals are shared.
+- **Edges.** A resource `part_of` its course, and `covers` a skill with a weight. `goal_software_engineer` and `goal_ai_engineer` have `needs` edges to every relevant skill, old or new.
+- **Solutions and transcripts.** A solution attaches to its pset or exam (`solution_sha256`). A transcript becomes its video's `summary`. StackExchange posts are `discussion` resources: a model maps each tag to skills once, and the top 10 answered posts per skill are kept (title, url and licence only; no post body).
+- **Review.** Everything is `proposed` until a person checks it. Non-commercial licences are included, with the licence stored on the node.
+- **SDE state (2026-11-14):** 482 new skills in 12 areas (nine "economic models" skills were removed as off-goal), 126 external courses, about 6,500 resources, and 1,546 `needs` edges from `goal_software_engineer`. Resources that need a skill nobody has defined are listed in `work/cs/ext/missing.jsonl` (not committed).
+- **Rebuild:** `FUNDA_GRAPH=cs uv run pipeline/ext_prep.py`, then `ext_batches.py`, the tagging model pass (`pipeline/EXT_TAG.md`), `ext_check.py`, `ext_apply.py`; new skills through `ext_draft.py` (`pipeline/EXT_SKILLS.md`); StackExchange through `ext_se.py` (`pipeline/EXT_SE.md`). `--goal sde` limits a pass to the SDE areas listed in `pipeline/ext_areas.json`.
 
 ### Size budget (planning for the strictest reading: data counts toward 5 GB)
 

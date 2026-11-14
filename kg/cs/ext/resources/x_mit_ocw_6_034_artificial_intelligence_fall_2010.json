@@ -1,0 +1,894 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_034_artificial_intelligence_fall_2010",
+  "name": "Artificial Intelligence",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-034-artificial-intelligence-fall-2010"
+ },
+ "resources": [
+  {
+   "id": "r_62675317fbb3",
+   "title": "Artificial Intelligence: Lecture 16: Learning: Support Vector Machines",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=_PwhiWxHK8o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.5
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c27fa360aa30",
+   "title": "Artificial Intelligence: Lecture 1: Introduction and Scope",
+   "role": "video",
+   "ord": 3,
+   "url": "https://www.youtube.com/watch?v=TjZBTDzGeGg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ai_definitions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a07f8ae34c4",
+   "title": "Artificial Intelligence: Mega-Recitation 1: Rule-Based Systems",
+   "role": "video",
+   "ord": 4,
+   "url": "https://www.youtube.com/watch?v=iusTmgQyZ44",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "forward_backward_chaining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e817501adbd5",
+   "title": "Artificial Intelligence: Mega-Recitation 2: Basic Search, Optimal Search",
+   "role": "video",
+   "ord": 6,
+   "url": "https://www.youtube.com/watch?v=Tl_p5pgBsyM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "uniform_cost_search",
+     "w": 0.5
+    },
+    {
+     "skill": "a_star_search",
+     "w": 0.2
+    },
+    {
+     "skill": "bfs_search_ai",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f55911557552",
+   "title": "Artificial Intelligence: Lecture 3: Reasoning: Goal Trees and Rule-Based Expert Systems",
+   "role": "video",
+   "ord": 7,
+   "url": "https://www.youtube.com/watch?v=leXa7EKUPFk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "forward_backward_chaining",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ef089e680a3",
+   "title": "Artificial Intelligence: Mega-Recitation 3: Games, Minimax, Alpha-Beta",
+   "role": "video",
+   "ord": 8,
+   "url": "https://www.youtube.com/watch?v=hM2EAvMkhtk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 0.5
+    },
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6b4dd604ad0",
+   "title": "Artificial Intelligence: Lecture 4: Search: Depth-First, Hill Climbing, Beam",
+   "role": "video",
+   "ord": 9,
+   "url": "https://www.youtube.com/watch?v=j1H3jAAGlEA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 0.5
+    },
+    {
+     "skill": "dfs_iterative_deepening",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83d5bf2ec6d1",
+   "title": "Artificial Intelligence: Lecture 5: Search: Optimal, Branch and Bound, A*",
+   "role": "video",
+   "ord": 11,
+   "url": "https://www.youtube.com/watch?v=gGQ-vAmdAOI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "a_star_search",
+     "w": 0.5
+    },
+    {
+     "skill": "uniform_cost_search",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13dc0544dfaf",
+   "title": "Artificial Intelligence: Mega-Recitation 5: Support Vector Machines",
+   "role": "video",
+   "ord": 12,
+   "url": "https://www.youtube.com/watch?v=6nDqY8MPLDM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.5
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af32991bae99",
+   "title": "Artificial Intelligence: Lecture 6: Search: Games, Minimax, and Alpha-Beta",
+   "role": "video",
+   "ord": 13,
+   "url": "https://www.youtube.com/watch?v=STjW3eH0Cik",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 0.5
+    },
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b0e13ad0783",
+   "title": "Artificial Intelligence: Mega-Recitation 6: Boosting",
+   "role": "video",
+   "ord": 14,
+   "url": "https://www.youtube.com/watch?v=ZZmzMJB-tow",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51c5d138372c",
+   "title": "Artificial Intelligence: Lecture 7: Constraints: Interpreting Line Drawings",
+   "role": "video",
+   "ord": 15,
+   "url": "https://www.youtube.com/watch?v=l-tzjenXrvI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "constraint_propagation",
+     "w": 0.5
+    },
+    {
+     "skill": "csp_formulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ccb8c29f831",
+   "title": "Artificial Intelligence: Lecture 8: Constraints: Search, Domain Reduction",
+   "role": "video",
+   "ord": 17,
+   "url": "https://www.youtube.com/watch?v=dARl_gGrS4o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "constraint_propagation",
+     "w": 0.5
+    },
+    {
+     "skill": "csp_backtracking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc43e84aba14",
+   "title": "Artificial Intelligence: Lecture 10: Introduction to Learning, Nearest Neighbors",
+   "role": "video",
+   "ord": 19,
+   "url": "https://www.youtube.com/watch?v=09mb78oiPkA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "knn",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a1a7e80ea41",
+   "title": "Artificial Intelligence: Lecture 11: Learning: Identification Trees, Disorder",
+   "role": "video",
+   "ord": 20,
+   "url": "https://www.youtube.com/watch?v=SXBG3RGr_Rc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.5
+    },
+    {
+     "skill": "split_criteria",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd8ba99a2b6f",
+   "title": "Artificial Intelligence: Lecture 13: Learning: Genetic Algorithms",
+   "role": "video",
+   "ord": 23,
+   "url": "https://www.youtube.com/watch?v=kHyNqSnzP8Y",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee23b034874e",
+   "title": "Artificial Intelligence: Lecture 17: Learning: Boosting",
+   "role": "video",
+   "ord": 26,
+   "url": "https://www.youtube.com/watch?v=UHBmv7qCey4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b01bd8ad79ff",
+   "title": "Artificial Intelligence: Lecture 21: Probabilistic Inference I",
+   "role": "video",
+   "ord": 29,
+   "url": "https://www.youtube.com/watch?v=A6Ud6oUCRak",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probabilistic_graphical_models",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc0442e04c72",
+   "title": "Artificial Intelligence: Lecture 22: Probabilistic Inference II",
+   "role": "video",
+   "ord": 30,
+   "url": "https://www.youtube.com/watch?v=EC6bf8JCpDQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probabilistic_graphical_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_911ef62fc70f",
+   "title": "Boosting Notes",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_boosting/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_911ef62fc70f",
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_267608997a98",
+   "title": "Probabilistic Inference Notes",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_bayes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_267608997a98",
+   "covers": [
+    {
+     "skill": "probabilistic_graphical_models",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f97e472f12c",
+   "title": "Tutorial 1: Rule-based systems, search",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_tutor01/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1f97e472f12c",
+   "covers": [
+    {
+     "skill": "forward_backward_chaining",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_106b0fb8f24d",
+   "title": "Tutorial 3: K-nearest neighbors, decision trees, neural nets",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_tutor03/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_106b0fb8f24d",
+   "covers": [
+    {
+     "skill": "knn",
+     "w": 0.4
+    },
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba3ee55f9d6b",
+   "title": "Tutorial 5: Probability, Bayes nets, naïve Bayes, model selection",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_tutor06/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ba3ee55f9d6b",
+   "covers": [
+    {
+     "skill": "probabilistic_graphical_models",
+     "w": 0.5
+    },
+    {
+     "skill": "naive_bayes_ai",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_082c1b5ca56d",
+   "title": "Tutorial 5: Support vector machines, boosting",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_tutor05/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_082c1b5ca56d",
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.5
+    },
+    {
+     "skill": "boosting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3116844f916e",
+   "title": "Support Vector Machine Slides",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_svm/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3116844f916e",
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.6
+    },
+    {
+     "skill": "kernel_trick",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_109d5e07561e",
+   "title": "PwhiWxHK8o (transcript)",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/pwhiwxhk8o-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_109d5e07561e",
+   "covers": [
+    {
+     "skill": "decision_boundaries",
+     "w": 0.6
+    },
+    {
+     "skill": "knn",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc5cb255d6f2",
+   "title": "Lab 1",
+   "role": "practice",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_lab1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fc5cb255d6f2",
+   "covers": [
+    {
+     "skill": "forward_backward_chaining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d99fc6682a4d",
+   "title": "Lab 2",
+   "role": "practice",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_lab2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d99fc6682a4d",
+   "covers": [
+    {
+     "skill": "a_star_search",
+     "w": 0.3
+    },
+    {
+     "skill": "greedy_best_first",
+     "w": 0.3
+    },
+    {
+     "skill": "bfs_search_ai",
+     "w": 0.2
+    },
+    {
+     "skill": "dfs_iterative_deepening",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c69358e5acd",
+   "title": "Lab 3",
+   "role": "practice",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_lab3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c69358e5acd",
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 0.6
+    },
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fe2b97310d2",
+   "title": "Lab 4",
+   "role": "practice",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_lab4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4fe2b97310d2",
+   "covers": [
+    {
+     "skill": "csp_backtracking",
+     "w": 0.4
+    },
+    {
+     "skill": "knn",
+     "w": 0.3
+    },
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcad5f7b47f7",
+   "title": "Lab 5",
+   "role": "practice",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_lab5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fcad5f7b47f7",
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee830e3faaad",
+   "title": "Tutorial 2: Games, constraint satisfaction problems",
+   "role": "practice",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_tutor02/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee830e3faaad",
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 0.5
+    },
+    {
+     "skill": "csp_backtracking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57d9a4d9faca",
+   "title": "Final, Fall 2007",
+   "role": "practice",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_final_2007/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_57d9a4d9faca",
+   "covers": [
+    {
+     "skill": "forward_backward_chaining",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89d861e08147",
+   "title": "Final, Fall 2008",
+   "role": "practice",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_final_2008/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_89d861e08147",
+   "covers": [
+    {
+     "skill": "forward_backward_chaining",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d242f4291d3b",
+   "title": "Quiz 1, Fall 2007",
+   "role": "practice",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_quiz1_2007/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d242f4291d3b",
+   "covers": [
+    {
+     "skill": "forward_backward_chaining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_242665a86c3f",
+   "title": "Quiz 1, Fall 2008",
+   "role": "practice",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_quiz1_2008/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_242665a86c3f",
+   "covers": [
+    {
+     "skill": "forward_backward_chaining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87a0eaa70039",
+   "title": "Quiz 2, Fall 2007",
+   "role": "practice",
+   "ord": 64,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_quiz2_2007/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87a0eaa70039",
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 0.4
+    },
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb89eab4ac3f",
+   "title": "Quiz 2, Fall 2008",
+   "role": "practice",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_quiz2_2008/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eb89eab4ac3f",
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 0.4
+    },
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b040c30202cb",
+   "title": "Quiz 3, Fall 2007",
+   "role": "practice",
+   "ord": 68,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_quiz3_2007/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b040c30202cb",
+   "covers": [
+    {
+     "skill": "knn",
+     "w": 0.4
+    },
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f11ffa6bc00",
+   "title": "Quiz 4, Fall 2008",
+   "role": "practice",
+   "ord": 73,
+   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_quiz4_2008/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f11ffa6bc00",
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "course": {
+  "id": "x_stackexchange_stats",
+  "name": "stats.stackexchange.com",
+  "url": "https://stats.stackexchange.com",
+  "licence": "CC-BY-SA",
+  "item": "stackexchange:stats"
+ },
+ "resources": []
+}

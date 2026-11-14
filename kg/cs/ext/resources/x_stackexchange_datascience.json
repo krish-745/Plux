@@ -1,0 +1,10 @@
+{
+ "course": {
+  "id": "x_stackexchange_datascience",
+  "name": "datascience.stackexchange.com",
+  "url": "https://datascience.stackexchange.com",
+  "licence": "CC-BY-SA",
+  "item": "stackexchange:datascience"
+ },
+ "resources": []
+}

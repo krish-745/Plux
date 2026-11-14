@@ -111,28 +111,35 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
     apath = ROOT / "skill_aliases.json"
     aliases = json.loads(apath.read_text(encoding="utf-8")) if apath.exists() else {}
 
+    # origin (D016): internal or external on every node except skills and goals (None)
+    ext_course = {c["course_id"] for c in courses if c.get("origin") == "external"}
     nodes, courses_r, topics_r, skills_r, goals_r = [], [], [], [], []
     for c in courses:
-        nodes.append((c["course_id"], "course"))
+        if c["course_id"] in ext_course:  # an area of new skills: a grouping, not a course anyone takes
+            nodes.append((c["course_id"], "area", "external"))
+            topics_r.append((c["course_id"], "area", c["course_name"]))
+            continue
+        nodes.append((c["course_id"], "course", "internal"))
         courses_r.append((c["course_id"], c["course_name"], c["course_id"], sorted(progs[c["course_id"]]),
-                          c["semester"], c["course_type"], c["credits"], has_lab(c.get("ltpc"))))
+                          c["semester"], c["course_type"], c["credits"], has_lab(c.get("ltpc")), None, None))
     for n in graph["nodes"]:
-        nodes.append((n["id"], "skill" if n["is_leaf"] else "topic"))
         if n["is_leaf"]:
+            nodes.append((n["id"], "skill", None))
             skills_r.append((n["id"], n["name"], aliases.get(n["id"]) or []))
         else:
-            topics_r.append((n["id"], n["name"]))
+            nodes.append((n["id"], "topic", "external" if n["course_id"] in ext_course else "internal"))
+            topics_r.append((n["id"], "topic", n["name"]))
     for g in goals:
-        nodes.append((g["id"], "goal"))
+        nodes.append((g["id"], "goal", None))
         goals_r.append((g["id"], g["name"]))
 
     questions_r, qsources_r, answers_r, notes_r = [], [], [], []
     for f in qfiles.values():
         for s in f.get("stems", []):
-            nodes.append((s["id"], "stem"))
+            nodes.append((s["id"], "stem", "internal"))
             questions_r.append((s["id"], "stem", None, None, qtext.get(s["id"]), None, None))
         for q in f.get("questions", []):
-            nodes.append((q["id"], "question"))
+            nodes.append((q["id"], "question", "internal"))
             questions_r.append((q["id"], "question", q["source_kind"], q["format"], qtext.get(q["id"]), diff.get(q["id"]), q.get("stem")))
             if q["source_kind"] != "derived":
                 qsources_r.append((q["id"], q["from_source"], q.get("exam"), q.get("year"), q.get("number"),
@@ -142,7 +149,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 answers_r.append((q["id"], a.get("options"), a["answer"], a.get("solution")))
     for notes in nfiles.values():
         for n in notes:
-            nodes.append((n["id"], "note"))
+            nodes.append((n["id"], "note", "internal"))
             notes_r.append((n["id"], n.get("title") or n["id"], n["from_source"], n.get("pages") or [], ntext.get(n["id"])))
 
     edges = {}
@@ -164,12 +171,31 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
     for g in goals:
         for l in g["skills"]:
             edges[(g["id"], l["skill"], "needs")] = l["w"]
+
+    # External courses and files (kg/ext.py): a course node each, a resource node per file
+    from ext import ext_sources, load_resources
+    xsources = ext_sources(ROOT)
+    sha_of = {s["id"]: s["sha256"] for s in xsources}
+    rp = WORK / "ext" / "06_text" / "resources.json"  # outside 06_text: link.py rewrites that folder
+    rtext = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}
+    resources_r = []
+    for f in load_resources(ROOT).values():
+        c = f["course"]
+        nodes.append((c["id"], "course", "external"))
+        courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence")))
+        for r in f["resources"]:
+            nodes.append((r["id"], "resource", "external"))
+            resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
+                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"])))
+            edges[(r["id"], c["id"], "part_of")] = None
+            for cv in r["covers"]:
+                edges[(r["id"], cv["skill"], "covers")] = cv["w"]
     edges_r = [(s, d, t, w) for (s, d, t), w in edges.items()]
 
-    docs_r = [(s["sha256"], s.get("label"), s.get("kind"), s.get("course_id"), s.get("pages")) for s in sources]
+    docs_r = [(s["sha256"], s.get("label"), s.get("kind"), s.get("course_id"), s.get("pages")) for s in sources + xsources]
     return {"nodes": nodes, "courses": courses_r, "topics": topics_r, "skills": skills_r, "goals": goals_r,
             "questions": questions_r, "qsources": qsources_r, "answers": answers_r, "notes": notes_r,
-            "edges": edges_r, "documents": docs_r}
+            "resources": resources_r, "edges": edges_r, "documents": docs_r}
 
 
 def load(conn, data, sources, reset=False):
@@ -191,9 +217,10 @@ def load(conn, data, sources, reset=False):
             for r in rws:
                 cp.write_row(r)
 
-    copy("kg_nodes", ("id", "kind"), data["nodes"])
-    copy("kg_courses", ("id", "name", "course_code", "programmes", "semester", "course_type", "credits", "has_lab"), data["courses"])
-    copy("kg_topics", ("id", "name"), data["topics"])
+    copy("kg_nodes", ("id", "kind", "origin"), data["nodes"])
+    copy("kg_courses", ("id", "name", "course_code", "programmes", "semester", "course_type", "credits", "has_lab",
+                        "url", "licence"), data["courses"])
+    copy("kg_topics", ("id", "kind", "name"), data["topics"])
     copy("kg_skills", ("id", "name", "aliases"), data["skills"])
     copy("kg_goals", ("id", "name"), data["goals"])
     stems = [r for r in data["questions"] if r[1] == "stem"]
@@ -203,6 +230,9 @@ def load(conn, data, sources, reset=False):
          [(r[0], doc_of[r[1]], *r[2:]) for r in data["qsources"]])
     copy("kg_answers", ("question_id", "options", "answer", "solution"), data["answers"])
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
+    by_sha = {s["sha256"]: doc[s["sha256"]] for s in sources}
+    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary"),
+         [(*r[:6], by_sha.get(r[6]), *r[7:]) for r in data.get("resources", [])])
     copy("kg_edges", ("src", "dst", "type", "w"), data["edges"])
     conn.commit()
     return {k: len(v) for k, v in data.items()}
@@ -215,13 +245,15 @@ def load(conn, data, sources, reset=False):
 SEED = ROOT / "seed" / "kg.seed.gz"
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
-                  " FROM documents WHERE id IN (SELECT document_id FROM kg_notes UNION SELECT document_id FROM kg_question_sources)"
+                  " FROM documents WHERE id IN (SELECT document_id FROM kg_notes UNION SELECT document_id FROM kg_question_sources"
+                  " UNION SELECT document_id FROM kg_resources)"
                   " ORDER BY sha256",
      "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
-    ("kg_nodes", "SELECT id, kind FROM kg_nodes ORDER BY id", "id, kind"),
-    ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab FROM kg_courses ORDER BY id",
-     "id, name, course_code, programmes, semester, course_type, credits, has_lab"),
-    ("kg_topics", "SELECT id, name FROM kg_topics ORDER BY id", "id, name"),
+    ("kg_nodes", "SELECT id, kind, origin FROM kg_nodes ORDER BY id", "id, kind, origin"),
+    ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence"
+                   " FROM kg_courses ORDER BY id",
+     "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence"),
+    ("kg_topics", "SELECT id, kind, name FROM kg_topics ORDER BY id", "id, kind, name"),
     ("kg_skills", "SELECT id, name, aliases FROM kg_skills ORDER BY id", "id, name, aliases"),
     ("kg_goals", "SELECT id, name FROM kg_goals ORDER BY id", "id, name"),
     ("kg_questions", "SELECT id, kind, source, format, question_text, difficulty, stem_id FROM kg_questions"
@@ -234,9 +266,12 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
      "question_id, options, answer, solution"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
                  " JOIN documents d ON d.id = n.document_id ORDER BY 1", "id, name, sha256, pages, note_text"),
+    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary"
+                     " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id ORDER BY 1",
+     "id, name, sha256, role, ord, url, licence, solution_sha256, summary"),
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges ORDER BY type, src, dst", "src, dst, type, w"),
 ]
-BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id"}  # sha256 column -> uuid on import
+BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
 MARK = "\\. "  # starts a section; a COPY data line can never start with backslash-dot (COPY escapes a backslash)
 
 
@@ -293,7 +328,7 @@ def load_seed(conn, path=SEED, reset=False):
             rest = [c for c in cols if c != "sha256"]
             sel = ", ".join(f"t.{c}" for c in rest)
             casts = {"kg_question_sources": {"year": "int", "marks": "numeric", "paper_marks": "numeric"},
-                     "kg_notes": {"pages": "int[]"}}[table]
+                     "kg_notes": {"pages": "int[]"}, "kg_resources": {"ord": "int"}}[table]
             sel = ", ".join(f"t.{c}::{casts[c]}" if c in casts else f"t.{c}" for c in rest)
             ins = ", ".join(rest[:1] + ["document_id"] + rest[1:])
             first, others = sel.split(", ", 1)
