@@ -15,7 +15,7 @@ semesters_left:
   rule: '10.1'
 transcript_shared: true
 cgpa:
-  value: 7.81
+  value: 7.51
   source: transcript
   strength: strong
   as_of: '2026-05-31'
@@ -53,21 +53,21 @@ semester_record:
   as_of: '2024-11-30'
 - semester: 6
   credits_registered: 16.0
-  credits_earned: 16.0
-  spi: 8.0
-  cpi: 7.84
+  credits_earned: 11.5
+  spi: 5.75
+  cpi: 7.52
   as_of: '2025-05-31'
 - semester: 7
   credits_registered: 6
   credits_earned: 6
-  spi: 7.5
-  cpi: 7.82
+  spi: 8.5
+  cpi: 7.57
   as_of: '2025-11-30'
 - semester: 8
   credits_registered: 9
   credits_earned: 9
-  spi: 7.67
-  cpi: 7.81
+  spi: 6.67
+  cpi: 7.51
   as_of: '2026-05-31'
 courses_completed:
 - code: MAX01
@@ -401,8 +401,8 @@ courses_completed:
   ltpc: 3-0-3-4.5
   semester: 6
   attempt: 1
-  grade: BB
-  grade_point: 8
+  grade: F
+  grade_point: 0
   source: transcript
   strength: strong
   as_of: '2025-05-31'
@@ -419,8 +419,21 @@ courses_completed:
   strength: strong
   as_of: '2025-05-31'
   de_group: DE-I
-- code: CSX39
-  title: Program Analysis and Verification
+- code: CSX36
+  title: Principles of Programming Languages
+  type: DE
+  credits: 3
+  ltpc: 3-0-0-3
+  semester: 7
+  attempt: 1
+  grade: AA
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2025-11-30'
+  de_group: DE-II
+- code: CSX43
+  title: Computational Data Analysis
   type: DE
   credits: 3
   ltpc: 3-0-0-3
@@ -431,22 +444,9 @@ courses_completed:
   source: transcript
   strength: strong
   as_of: '2025-11-30'
-  de_group: DE-II
-- code: CSX42
-  title: Time Series Analysis
-  type: DE
-  credits: 3
-  ltpc: 3-0-0-3
-  semester: 7
-  attempt: 1
-  grade: BB
-  grade_point: 8
-  source: transcript
-  strength: strong
-  as_of: '2025-11-30'
   de_group: DE-III
-- code: CSX61
-  title: Combinatorial Optimization
+- code: CSX48
+  title: Multivariate Analysis
   type: DE
   credits: 3
   ltpc: 3-0-0-3
@@ -458,15 +458,15 @@ courses_completed:
   strength: strong
   as_of: '2026-05-31'
   de_group: DE-IV
-- code: CSX55
-  title: Edge Computing
+- code: CSX62
+  title: Distributed Computing
   type: DE
   credits: 3
   ltpc: 3-0-0-3
   semester: 8
   attempt: 1
-  grade: BB
-  grade_point: 8
+  grade: BC
+  grade_point: 7
   source: transcript
   strength: strong
   as_of: '2026-05-31'
@@ -478,14 +478,17 @@ courses_completed:
   ltpc: 3-0-0-3
   semester: 8
   attempt: 1
-  grade: BC
-  grade_point: 7
+  grade: CD
+  grade_point: 5
   source: transcript
   strength: strong
   as_of: '2026-05-31'
   de_group: DE-VI
-backlogs: []
-registered_this_semester: []
+backlogs:
+- CSX27
+registered_this_semester:
+- code: CSX27
+  why: backlog
 goal:
   type: sde
   journey: sde
@@ -494,34 +497,34 @@ goal:
   strength: weak
   as_of: '2026-11-14'
 skill_claims:
-- card: scheduling
-  level: intermediate
+- card: recursion
+  level: advanced
   source: self_declared
   strength: weak
   as_of: '2026-11-14'
-- card: recursion
+- card: arrays
   level: intermediate
   source: self_declared
   strength: weak
   as_of: '2026-11-14'
 - card: networks
-  level: intermediate
+  level: beginner
   source: self_declared
   strength: weak
   as_of: '2026-11-14'
 diagnostic:
-- card: scheduling
-  score_pct: 59
+- card: recursion
+  score_pct: 76
   source: diagnostic
   strength: strong
   as_of: '2026-08-06'
-- card: recursion
-  score_pct: 57
+- card: arrays
+  score_pct: 52
   source: diagnostic
   strength: strong
   as_of: '2026-08-16'
 - card: networks
-  score_pct: 60
+  score_pct: 26
   source: diagnostic
   strength: strong
   as_of: '2026-08-26'
@@ -538,21 +541,21 @@ evidence_log:
   source: transcript
   strength: strong
 - date: '2026-08-06'
-  card: scheduling
+  card: recursion
   items: 10
-  score_pct: 59
+  score_pct: 76
   attempts: 1
-  time_spent_mins: 17.2
+  time_spent_mins: 15.8
   expected_time_mins: 15.0
   signal: quiz
   source: diagnostic
   strength: strong
 - date: '2026-08-16'
-  card: recursion
+  card: arrays
   items: 10
-  score_pct: 57
+  score_pct: 52
   attempts: 1
-  time_spent_mins: 13.4
+  time_spent_mins: 18.5
   expected_time_mins: 15.0
   signal: quiz
   source: diagnostic
@@ -560,19 +563,19 @@ evidence_log:
 - date: '2026-08-26'
   card: networks
   items: 10
-  score_pct: 60
+  score_pct: 26
   attempts: 1
-  time_spent_mins: 14.6
+  time_spent_mins: 12.5
   expected_time_mins: 15.0
   signal: quiz
   source: diagnostic
   strength: strong
 - date: '2026-10-01'
-  card: recursion
+  card: arrays
   items: 4
-  score_pct: 57
+  score_pct: 54
   attempts: 1
-  time_spent_mins: 6.4
+  time_spent_mins: 5.3
   expected_time_mins: 6.0
   signal: exercise
   source: exercise
@@ -582,8 +585,13 @@ constraints:
     value: []
     source: derived
     rule: six DE groups, one course each (curriculum, graph extract)
+  hours_per_week:
+    value: 10
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-14'
   credit_headroom_this_sem:
-    value: 28.0
+    value: 23.5
     source: derived
     rule: '8.4(b): 28 credits a semester'
   eligibility:

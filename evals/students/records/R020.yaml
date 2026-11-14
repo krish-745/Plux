@@ -493,13 +493,20 @@ backlogs:
 - CSX52
 - CSX57
 registered_this_semester:
-- CSX19
-- CSX22
-- CSX25
-- CSX40
-- CSX48
-- CSX52
-- CSX57
+- code: CSX19
+  why: backlog
+- code: CSX22
+  why: backlog
+- code: CSX25
+  why: backlog
+- code: CSX40
+  why: backlog
+- code: CSX48
+  why: backlog
+- code: CSX52
+  why: backlog
+- code: CSX57
+  why: backlog
 goal:
   type: sde
   journey: sde
@@ -600,6 +607,11 @@ constraints:
     - DE-VI
     source: derived
     rule: six DE groups, one course each (curriculum, graph extract)
+  hours_per_week:
+    value: 10
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-14'
   credit_headroom_this_sem:
     value: 3.0
     source: derived

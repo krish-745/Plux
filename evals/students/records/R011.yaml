@@ -15,7 +15,7 @@ semesters_left:
   rule: '10.1'
 transcript_shared: true
 cgpa:
-  value: 6.99
+  value: 6.74
   source: transcript
   strength: strong
   as_of: '2026-05-31'
@@ -47,27 +47,27 @@ semester_record:
   as_of: '2024-05-31'
 - semester: 5
   credits_registered: 18.0
-  credits_earned: 18.0
-  spi: 7.25
-  cpi: 6.89
+  credits_earned: 13.5
+  spi: 5.5
+  cpi: 6.57
   as_of: '2024-11-30'
 - semester: 6
   credits_registered: 16.0
   credits_earned: 13.0
-  spi: 6.5
-  cpi: 6.83
+  spi: 6.25
+  cpi: 6.52
   as_of: '2025-05-31'
 - semester: 7
   credits_registered: 6
   credits_earned: 6
-  spi: 6.5
-  cpi: 6.82
+  spi: 7.0
+  cpi: 6.55
   as_of: '2025-11-30'
 - semester: 8
   credits_registered: 12
   credits_earned: 12
   spi: 7.0
-  cpi: 6.99
+  cpi: 6.74
   as_of: '2026-05-31'
 courses_completed:
 - code: MAX01
@@ -341,8 +341,8 @@ courses_completed:
   ltpc: 3-0-3-4.5
   semester: 5
   attempt: 1
-  grade: BC
-  grade_point: 7
+  grade: F
+  grade_point: 0
   source: transcript
   strength: strong
   as_of: '2024-11-30'
@@ -377,8 +377,8 @@ courses_completed:
   ltpc: 3-0-2-4
   semester: 6
   attempt: 1
-  grade: BB
-  grade_point: 8
+  grade: BC
+  grade_point: 7
   source: transcript
   strength: strong
   as_of: '2025-05-31'
@@ -426,8 +426,8 @@ courses_completed:
   ltpc: 3-0-0-3
   semester: 7
   attempt: 1
-  grade: CC
-  grade_point: 6
+  grade: BB
+  grade_point: 8
   source: transcript
   strength: strong
   as_of: '2025-11-30'
@@ -439,8 +439,8 @@ courses_completed:
   ltpc: 3-0-0-3
   semester: 7
   attempt: 1
-  grade: BC
-  grade_point: 7
+  grade: CC
+  grade_point: 6
   source: transcript
   strength: strong
   as_of: '2025-11-30'
@@ -452,8 +452,8 @@ courses_completed:
   ltpc: 3-0-0-3
   semester: 8
   attempt: 1
-  grade: CC
-  grade_point: 6
+  grade: BC
+  grade_point: 7
   source: transcript
   strength: strong
   as_of: '2026-05-31'
@@ -465,8 +465,8 @@ courses_completed:
   ltpc: 3-0-0-3
   semester: 8
   attempt: 1
-  grade: BC
-  grade_point: 7
+  grade: CC
+  grade_point: 6
   source: transcript
   strength: strong
   as_of: '2026-05-31'
@@ -498,8 +498,11 @@ courses_completed:
   as_of: '2026-05-31'
   note: replaces CSX29
   de_group: DE-I
-backlogs: []
-registered_this_semester: []
+backlogs:
+- CSX20
+registered_this_semester:
+- code: CSX20
+  why: backlog
 goal:
   type: sde
   journey: sde
@@ -514,28 +517,28 @@ skill_claims:
   strength: weak
   as_of: '2026-11-14'
 - card: arrays
-  level: beginner
+  level: intermediate
   source: self_declared
   strength: weak
   as_of: '2026-11-14'
 - card: scheduling
-  level: intermediate
+  level: beginner
   source: self_declared
   strength: weak
   as_of: '2026-11-14'
 diagnostic:
 - card: search_trees
-  score_pct: 59
+  score_pct: 72
   source: diagnostic
   strength: strong
   as_of: '2026-08-06'
 - card: arrays
-  score_pct: 33
+  score_pct: 52
   source: diagnostic
   strength: strong
   as_of: '2026-08-16'
 - card: scheduling
-  score_pct: 51
+  score_pct: 17
   source: diagnostic
   strength: strong
   as_of: '2026-08-26'
@@ -554,9 +557,9 @@ evidence_log:
 - date: '2026-08-06'
   card: search_trees
   items: 10
-  score_pct: 59
+  score_pct: 72
   attempts: 1
-  time_spent_mins: 17.2
+  time_spent_mins: 12.1
   expected_time_mins: 15.0
   signal: quiz
   source: diagnostic
@@ -564,7 +567,7 @@ evidence_log:
 - date: '2026-08-16'
   card: arrays
   items: 10
-  score_pct: 33
+  score_pct: 52
   attempts: 1
   time_spent_mins: 18.9
   expected_time_mins: 15.0
@@ -574,9 +577,9 @@ evidence_log:
 - date: '2026-08-26'
   card: scheduling
   items: 10
-  score_pct: 51
+  score_pct: 17
   attempts: 1
-  time_spent_mins: 15.9
+  time_spent_mins: 18.0
   expected_time_mins: 15.0
   signal: quiz
   source: diagnostic
@@ -584,7 +587,7 @@ evidence_log:
 - date: '2026-10-01'
   card: arrays
   items: 4
-  score_pct: 33
+  score_pct: 55
   attempts: 1
   time_spent_mins: 7.0
   expected_time_mins: 6.0
@@ -596,8 +599,13 @@ constraints:
     value: []
     source: derived
     rule: six DE groups, one course each (curriculum, graph extract)
+  hours_per_week:
+    value: 6
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-14'
   credit_headroom_this_sem:
-    value: 28.0
+    value: 23.5
     source: derived
     rule: '8.4(b): 28 credits a semester'
   eligibility:

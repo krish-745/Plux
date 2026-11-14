@@ -39,6 +39,10 @@ expect:
   lab_courses: 3
   over_lecture_limit: true
   over_lab_limit: false
+  credits_registered: 25.0
+  contact_hours: 29.0
+  over_credit_limit: false
+  over_contact_limit: false
   open_backlogs:
   - CSX19
   - CSX22

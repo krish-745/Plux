@@ -102,7 +102,11 @@ The 63 students above are frozen for T010 (17 Nov), so the rule cases live in a 
 | Delayed past semester 8 | R011, R020, R022, R028 |
 | Strong vs weak quiz, overclaim, underclaim, rapid guessing, fails a check twice | R023-R027 |
 
-The check recomputes SPI, CPI and standing from the rows itself, and tests each case on the data, not the tag. Rules come from 5.1's `ordinance.py`. What it doesn't say is marked `assumed` in every hidden file, owner tech-3: the letter map, how an uncleared F counts in CPI, I and X left out of CPI, how a course with both lectures and labs counts toward 7.3, which semester each DE group runs in, and semester end dates.
+`registered_this_semester` marks each course `plan`, `backlog` or `extra` (the overload ask), never two courses from one DE group and never a group already passed. The hidden file also has the credits and contact hours this registration comes to, so R021 tests 8.4(b)'s 28 credits and 32 hours as well as the lab limit.
+
+The check recomputes SPI, CPI, standing and every registration count from the rows and the catalogue itself, and tests each case on the data, not the tag.
+
+**Who reads them.** Nothing yet: `semester.py`, `app_rows` and stream 5's pull read `profiles/` and `named/` only. The R files keep v1's field names where the meaning is the same (`cgpa`, `courses_completed`, `backlogs`, `goal`, `skill_claims`, `diagnostic`, `constraints.hours_per_week`). They add `semester_record`, `entry_year`, `semesters_left`, `registered_this_semester` and `evidence_log`, and a repeated course has one row per attempt. Two limits: they have no layer-4 events, and hidden `mastery` covers only the 7 graph cards, drawn from the student's grade level, not tied course by course as in v1. Rules come from 5.1's `ordinance.py`. What it doesn't say is marked `assumed` in every hidden file, owner tech-3: the letter map, how an uncleared F counts in CPI, I and X left out of CPI, how a course with both lectures and labs counts toward 7.3, which semester each DE group runs in, and semester end dates.
 
 ## Assumptions to replace
 

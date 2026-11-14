@@ -4,6 +4,8 @@ synthetic: true
 read_by: eval harness only; the app under test must never read this file
 cases:
 - delayed
+- f_elective_replaced
+- backlog
 expect:
   standing_now: watch
   standing_by_semester:
@@ -29,28 +31,33 @@ expect:
     cpi: 5.33
     level: watch
   - after_semester: 8
-    cpi: 5.35
+    cpi: 5.26
     level: watch
   - after_semester: 9
-    cpi: 5.49
+    cpi: 5.4
     level: watch
   overload_allowed: false
   asks_overload: false
-  lecture_courses: 0
+  lecture_courses: 1
   lab_courses: 0
   over_lecture_limit: false
   over_lab_limit: false
-  open_backlogs: []
+  credits_registered: 3
+  contact_hours: 3.0
+  over_credit_limit: false
+  over_contact_limit: false
+  open_backlogs:
+  - CSX50
   transitional: []
   semesters_left_max: 2
 mastery:
-  arrays: 0.21
-  recursion: 0.06
-  search_trees: 0.43
-  graphs: 0.31
-  scheduling: 0.44
-  databases: 0.49
-  networks: 0.39
+  arrays: 0.39
+  recursion: 0.35
+  search_trees: 0.11
+  graphs: 0.21
+  scheduling: 0.06
+  databases: 0.43
+  networks: 0.31
 assumed:
   grade_letters: 'AA 10, AB 9, BB 8, BC 7, CC 6, CD 5, DD 4, F 0; I and X carry no points (13.1-13.3 name DD, F, I, X; the
     full letter map is not in git). Owner: tech-3'

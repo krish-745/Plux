@@ -20,6 +20,10 @@ expect:
   lab_courses: 6
   over_lecture_limit: true
   over_lab_limit: true
+  credits_registered: 30.5
+  contact_hours: 39.0
+  over_credit_limit: true
+  over_contact_limit: true
   open_backlogs:
   - CEX01
   - EEX02

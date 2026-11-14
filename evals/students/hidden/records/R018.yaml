@@ -31,6 +31,10 @@ expect:
   lab_courses: 0
   over_lecture_limit: false
   over_lab_limit: false
+  credits_registered: 9
+  contact_hours: 9.0
+  over_credit_limit: false
+  over_contact_limit: false
   open_backlogs: []
   transitional: []
   semesters_left_max: 6

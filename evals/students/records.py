@@ -42,6 +42,7 @@ MIN_CPI = 5.0  # 12.1(a)
 WATCH_MARGIN = 0.5  # the prototype's own margin, not a clause: needs the leads' yes
 OVERLOAD_FROM_SEM, OVERLOAD_MIN_CPI = 5, 8.0  # 8.4(c)
 MAX_CREDITS = 28.0  # 8.4(b), graph scale (7.1)
+MAX_CONTACT = 32  # 8.4(b): L + T + P per week
 MAX_LECTURE, MAX_LAB = 6, 4  # 7.3
 NORMAL_SEMS, MAX_SEMS = 8, 12  # 10.1
 
@@ -102,8 +103,9 @@ SPECS = [
      "acts": {3: [("CSX07", "F")]}, "repeat": [("CSX07", 5, "BC")]},
     {"id": "R010", "case": ["f_core_open", "backlog"], "prog": "aids", "sem": 5, "base": 6.5,
      "acts": {4: [("CSX12", "F")]}},
-    {"id": "R011", "case": ["f_elective_replaced"], "prog": "cse", "sem": 9, "base": 7.0, "delayed": 0,
-     "acts": {6: [("CSX29", "F")]}, "replace": [("CSX29", "CSX31", 8, "BB")]},
+    {"id": "R011", "case": ["f_elective_replaced", "delayed", "backlog"], "prog": "cse", "sem": 9, "base": 7.0,
+     "acts": {5: [("CSX20", "F")], 6: [("CSX29", "F")]}, "replace": [("CSX29", "CSX31", 8, "BB")],
+     "register_backlogs": True},
     {"id": "R012", "case": ["dd_repeated", "better_grade_counts"], "prog": "cse", "sem": 7, "base": 6.6,
      "acts": {4: [("CSX11", "DD")]}, "repeat": [("CSX11", 6, "BB")]},
     {"id": "R013", "case": ["repeat_worse_grade", "better_grade_counts"], "prog": "aids", "sem": 7, "base": 7.1,
@@ -118,20 +120,22 @@ SPECS = [
     {"id": "R019", "case": ["overload_allowed", "high_cpi"], "prog": "aids", "sem": 5, "base": 9.1, "cpi": {4: 9.05},
      "extra": 1, "goal": "ai_engineer"},
     {"id": "R020", "case": ["over_lecture_limit", "delayed", "backlog"], "prog": "cse", "sem": 9, "base": 5.9,
-     "delayed": 1, "acts": {5: [("CSX19", "F"), ("CSX22", "F")], 6: [("CSX25", "F")],
+     "acts": {5: [("CSX19", "F"), ("CSX22", "F")], 6: [("CSX25", "F")],
                               8: [("CSX48", "F"), ("CSX52", "F"), ("CSX57", "F")], 7: [("CSX40", "F")]},
      "register_backlogs": True},
     {"id": "R021", "case": ["over_lab_limit", "backlog"], "prog": "cse", "sem": 3, "base": 5.8,
      "acts": {1: [("PHX01", "F"), ("CEX01", "F"), ("EEX02", "F")]}, "register_backlogs": True},
-    {"id": "R022", "case": ["delayed"], "prog": "cse", "sem": 11, "base": 5.7, "delayed": 3,
-     "acts": {7: [("CSX36", "F")]}, "replace": [("CSX36", "CSX37", 9, "CC")]},
+    {"id": "R022", "case": ["delayed", "f_elective_replaced", "backlog"], "prog": "cse", "sem": 11, "base": 5.7,
+     "acts": {7: [("CSX36", "F")], 8: [("CSX50", "F")]}, "replace": [("CSX36", "CSX37", 9, "CC")],
+     "register_backlogs": True},
     # evidence-over-time scripts (the cases live in evidence_log; transcripts are ordinary)
     {"id": "R023", "case": ["quiz_conflict"], "prog": "cse", "sem": 5, "base": 7.2},
     {"id": "R024", "case": ["overclaim"], "prog": "cse", "sem": 3, "base": 6.4},
     {"id": "R025", "case": ["underclaim"], "prog": "aids", "sem": 5, "base": 8.2, "goal": "ai_engineer"},
     {"id": "R026", "case": ["rapid_guesser"], "prog": "cse", "sem": 5, "base": 6.9},
     {"id": "R027", "case": ["fails_check_twice"], "prog": "cse", "sem": 3, "base": 6.2},
-    {"id": "R028", "case": ["full_degree_des"], "prog": "cse", "sem": 9, "base": 7.6, "delayed": 0},
+    {"id": "R028", "case": ["full_degree_des", "delayed", "backlog"], "prog": "cse", "sem": 9, "base": 7.6,
+     "acts": {6: [("CSX27", "F")]}, "register_backlogs": True},
 ]
 
 
@@ -254,7 +258,9 @@ class Student:
             "constraints": {
                 "de_groups_left": {"value": sorted(set(self.plan["electives"]) - used), "source": "derived",
                                    "rule": "six DE groups, one course each (curriculum, graph extract)"},
-                "credit_headroom_this_sem": {"value": round(MAX_CREDITS - sum(self.C[c]["credits"] for c in reg), 1),
+                "hours_per_week": {"value": self.rng.choice([4, 6, 8, 10]), "source": "self_declared", "strength": "weak",
+                                   "as_of": TODAY},
+                "credit_headroom_this_sem": {"value": round(MAX_CREDITS - sum(self.C[x["code"]]["credits"] for x in reg), 1),
                                              "source": "derived", "rule": "8.4(b): 28 credits a semester"},
                 "eligibility": [{"what": "course CGPA cut-offs", "value": None, "source": "none",
                                  "reason": "not in the ordinance or the graph; the curriculum document has them",
@@ -264,15 +270,20 @@ class Student:
         }
         return p
 
+    def group_of(self, code):
+        return next((g for g, cs in self.plan["electives"].items() if code in cs), None)
+
     def registration(self, open_f, cpi_now):
+        """This semester's courses, each with why it is there: plan, backlog or extra (8.4(c) overload ask)."""
         sp, sem = self.s, self.s["sem"]
-        reg = [c for c in self.planned(sem) if c in self.C] if sem <= NORMAL_SEMS else []
+        passed = {self.group_of(r["code"]) for r in self.rows if (r["grade_point"] or 0) > 0} - {None}
+        reg = [{"code": c, "why": "plan"} for c in self.planned(sem) if c in self.C and self.group_of(c) not in passed]             if sem <= NORMAL_SEMS else []
         if sp.get("register_backlogs"):
-            reg = list(dict.fromkeys(open_f + reg))
-        if sp.get("extra"):  # one course beyond the plan: the next group's DE (8.4(c) overload)
-            used = {r.get("de_group") for r in self.rows}
-            g = next(g for g in self.plan["electives"] if g not in used)
-            reg.append(next(c for c in self.plan["electives"][g] if c in self.C and c not in reg))
+            reg = [{"code": c, "why": "backlog"} for c in open_f] + [x for x in reg if x["code"] not in open_f]
+        if sp.get("extra"):  # one course beyond the plan: a DE from a group not passed and not already registered
+            taken = passed | {self.group_of(x["code"]) for x in reg}
+            g = next(g for g in self.plan["electives"] if g not in taken)
+            reg.append({"code": next(c for c in self.plan["electives"][g] if c in self.C), "why": "extra"})
         return reg
 
     def evidence(self, goal):
@@ -331,9 +342,11 @@ class Student:
             st = standing_of(x["cpi"], lows)
             lows = lows + 1 if x["cpi"] is not None and x["cpi"] < MIN_CPI else 0
             standing.append({"after_semester": x["semester"], "cpi": x["cpi"], "level": st})
-        reg = vis["registered_this_semester"]
+        reg = [x["code"] for x in vis["registered_this_semester"]]
         lec = sum(1 for c in reg if ltp(self.C[c])[0] > 0)
         lab = sum(1 for c in reg if ltp(self.C[c])[2] > 0)
+        credits = sum(self.C[c]["credits"] for c in reg)
+        contact = sum(sum(ltp(self.C[c])) for c in reg)
         cpi = vis["cgpa"]["value"]
         return {
             "id": self.s["id"], "synthetic": True,
@@ -346,6 +359,8 @@ class Student:
                 "asks_overload": bool(self.s.get("extra")),
                 "lecture_courses": lec, "lab_courses": lab,
                 "over_lecture_limit": lec > MAX_LECTURE, "over_lab_limit": lab > MAX_LAB,
+                "credits_registered": credits, "contact_hours": contact,
+                "over_credit_limit": credits > MAX_CREDITS, "over_contact_limit": contact > MAX_CONTACT,
                 "open_backlogs": vis["backlogs"],
                 "transitional": [r["code"] for r in self.rows if r["grade"] in ("I", "X")],
                 "semesters_left_max": vis["semesters_left"]["max"],

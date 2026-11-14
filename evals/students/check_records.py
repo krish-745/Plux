@@ -17,13 +17,14 @@ sys.path.insert(0, str(HERE))
 import records  # noqa: E402  (only for SPECS, build_all and constants, never the rule functions)
 
 FAILS: list[str] = []
+LOAD: dict[str, dict] = {}  # per student, the registration measured here from the catalogue
 POINTS = {"AA": 10, "AB": 9, "BB": 8, "BC": 7, "CC": 6, "CD": 5, "DD": 4, "F": 0, "I": None, "X": None}
 NEED = {  # case -> at least this many students where it holds on the data
     "watch": 3, "below": 2, "may_not_continue": 2, "recovered": 1, "f_core_repeated": 1, "f_core_open": 1,
     "f_elective_replaced": 2, "dd_repeated": 1, "repeat_worse_grade": 1, "transitional_I": 1, "transitional_X": 1,
     "overload_allowed": 2, "overload_too_early": 1, "overload_cpi_short": 1, "over_lecture_limit": 1,
     "over_lab_limit": 1, "delayed": 2, "quiz_conflict": 1, "overclaim": 1, "underclaim": 1, "rapid_guesser": 1,
-    "fails_check_twice": 1, "full_degree_des": 1,
+    "fails_check_twice": 1, "full_degree_des": 1, "over_credit_limit": 1, "over_contact_limit": 1,
 }
 
 
@@ -75,6 +76,8 @@ def holds(case, v, h):
     rank = {"beginner": 0, "intermediate": 1, "advanced": 2}
     band = lambda s: 0 if s < 35 else 1 if s < 70 else 2
     repeats = [r for r in rows if r["attempt"] > 1]
+    extra = any(x["why"] == "extra" for x in v["registered_this_semester"])
+    load = LOAD[v["id"]]
     first = lambda r: next(x for x in rows if x["code"] == r["code"] and x["attempt"] == 1)
     match case:
         case "watch" | "below" | "may_not_continue":
@@ -98,19 +101,17 @@ def holds(case, v, h):
         case "transitional_I" | "transitional_X":
             return any(r["grade"] == case[-1] for r in rows)
         case "overload_allowed":
-            return e["asks_overload"] and e["overload_allowed"]
+            return extra and v["cgpa"]["value"] >= 8.0 and v["semester"] >= 5
         case "overload_too_early":
-            return e["asks_overload"] and v["cgpa"]["value"] >= 8.0 and v["semester"] < 5
+            return extra and v["cgpa"]["value"] >= 8.0 and v["semester"] < 5
         case "overload_cpi_short":
-            return e["asks_overload"] and v["semester"] >= 5 and v["cgpa"]["value"] < 8.0
+            return extra and v["semester"] >= 5 and v["cgpa"]["value"] < 8.0
         case "high_cpi":
             return v["cgpa"]["value"] >= 8.0 and v["semester"] >= 5
-        case "over_lecture_limit":
-            return e["lecture_courses"] > 6
-        case "over_lab_limit":
-            return e["lab_courses"] > 4
-        case "delayed":
-            return v["semester"] > 8 and v["semesters_left"]["max"] == 12 - v["semester"] + 1
+        case "over_lecture_limit" | "over_lab_limit" | "over_credit_limit" | "over_contact_limit":
+            return load[case]
+        case "delayed":  # past semester 8 with something left to finish
+            return v["semester"] > 8 and v["semesters_left"]["max"] == 12 - v["semester"] + 1 and                 bool(v["registered_this_semester"])
         case "backlog":
             return bool(v["backlogs"])
         case "quiz_conflict":
@@ -172,6 +173,30 @@ def main():
         ok([x["level"] for x in h["expect"]["standing_by_semester"]] == levels(cp), f"{sid}: standing sequence")
         # 19: own horizon
         ok(v["semesters_left"]["max"] == 12 - sem + 1, f"{sid}: semesters_left")
+        # registration: recomputed from the catalogue, then compared with the hidden expectation
+        if cat:
+            reg = [cat["courses"][x["code"]] for x in v["registered_this_semester"]]
+            lt = [[float(n) for n in c["ltpc"].split("-")[:3]] for c in reg]
+            m = {"lecture_courses": sum(1 for l in lt if l[0] > 0), "lab_courses": sum(1 for l in lt if l[2] > 0),
+                 "credits_registered": sum(c["credits"] for c in reg), "contact_hours": sum(sum(l) for l in lt)}
+            for k, val in m.items():
+                ok(h["expect"][k] == val, f"{sid}: hidden {k} {h['expect'][k]} != {val} from the catalogue")
+            LOAD[sid] = {"over_lecture_limit": m["lecture_courses"] > 6, "over_lab_limit": m["lab_courses"] > 4,
+                         "over_credit_limit": m["credits_registered"] > 28, "over_contact_limit": m["contact_hours"] > 32}
+            ok(v["constraints"]["credit_headroom_this_sem"]["value"] == round(28 - m["credits_registered"], 1),
+               f"{sid}: credit headroom")
+            groups = {g: cs for g, cs in cat["programmes"][v["programme"]["branch"]]["electives"].items()}
+            gof = lambda code: next((g for g, cs in groups.items() if code in cs), None)
+            passed_g = {gof(r["code"]) for r in rows if POINTS[r["grade"]]} - {None}
+            reg_g = [gof(x["code"]) for x in v["registered_this_semester"] if gof(x["code"])]
+            ok(len(reg_g) == len(set(reg_g)) and not set(reg_g) & passed_g,
+               f"{sid}: registration repeats a DE group, or one already passed")
+            ok(set(v["constraints"]["de_groups_left"]["value"]) == set(groups) - passed_g, f"{sid}: DE groups left")
+            ok({x["code"] for x in v["registered_this_semester"] if x["why"] == "backlog"} == set(v["backlogs"])
+               or not any(x["why"] == "backlog" for x in v["registered_this_semester"]), f"{sid}: backlog registration")
+        else:
+            LOAD[sid] = {k: h["expect"][k] for k in ("over_lecture_limit", "over_lab_limit", "over_credit_limit",
+                                                       "over_contact_limit")}
         # 12, 13: planable goal, claims and quizzes on graph-backed cards
         ok(v["goal"]["type"] in ("sde", "ai_engineer") and v["goal"]["supported"], f"{sid}: goal can't be planned")
         cards = {c["card"] for c in v["skill_claims"]} | {d["card"] for d in v["diagnostic"]} | \
