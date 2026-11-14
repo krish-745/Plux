@@ -300,6 +300,11 @@ def card_queue(journeys: list[str]) -> list[str]:
     return out
 
 
+def ui_confidence(c: float) -> str:
+    """The UI asks confidence only in the onboarding check, as one of three chips (1.2 OnboardingScreen.tsx)."""
+    return "Sure" if c >= 0.7 else "Think so" if c >= 0.4 else "Guessing"
+
+
 class Semester:
     def __init__(self, p: dict, h: dict):
         self.p, self.h = p, h
@@ -326,7 +331,7 @@ class Semester:
         row = self.emit(day, "evidence_recorded", "attempt", context=context, check_id=check_id,
                         signal_type="active_exercise" if context == "practice" else "diagnostic_quiz",
                         card=item.card, item_id=item.id, difficulty=item.difficulty, correct=int(a.correct),
-                        raw_score=100 if a.correct else 0, hinted=int(a.hinted), confidence=a.confidence,
+                        raw_score=100 if a.correct else 0, hinted=int(a.hinted), confidence=ui_confidence(a.confidence) if context == "onboarding_check" else "",
                         time_spent_mins=round(spent, 1), expected_time_mins=expected)
         if a.misconception:
             self.trace["misconception_events"].append(row["event_id"])
