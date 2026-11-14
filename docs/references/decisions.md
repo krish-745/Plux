@@ -17,3 +17,4 @@ The decision file is the truth; read it before acting on a line here.
 | [D013: The skill graph lives in plain Postgres tables, queried with recursive SQL, without Apache AGE](../../ops/decisions/D013-graph-recursive-sql-no-age.md) | agreed |  |
 | [D014: The ME graph is a second root next to CSE, with a shared first year and one Postgres schema](../../ops/decisions/D014-me-graph-roots.md) | agreed |  |
 | [D015: Langfuse traces LiteLLM calls, evals and backend surfaces, off unless keys are set](../../ops/decisions/D015-langfuse-tracing.md) | agreed |  |
+| [D016: SDE and AI share the CSE skill pool with external resources; Founder and Design get their own graphs](../../ops/decisions/D016-goal-graphs.md) | proposed |  |
