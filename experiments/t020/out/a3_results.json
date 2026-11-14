@@ -1,0 +1,103 @@
+{
+ "experiment": "A3",
+ "stage": "mastery",
+ "baseline": "fixed10",
+ "harness": "sim-1@47df556",
+ "engine": "52beb12",
+ "scope": "sim-1 only; 15 engine one-leaf cards; 63 students; seeds [1, 2, 3]",
+ "params": {
+  "usable": 0.15,
+  "max_q": 12,
+  "fixed_n": 10,
+  "hint_credit": 0.5,
+  "prior_sd": 1.5,
+  "sd_stop": 0.6,
+  "truth": "mastery before the diagnostic"
+ },
+ "arms": {
+  "fixed10": {
+   "complexity": 1,
+   "metrics": {
+    "diagnosis_usable": [
+     0.4328,
+     0.4116,
+     0.3958
+    ],
+    "diagnosis_questions": [
+     10,
+     10,
+     10
+    ],
+    "belief_rmse": [
+     0.2037,
+     0.2049,
+     0.2074
+    ],
+    "rerun_same": 1.0
+   }
+  },
+  "elo": {
+   "complexity": 2,
+   "metrics": {
+    "diagnosis_usable": [
+     0.3905,
+     0.4095,
+     0.381
+    ],
+    "diagnosis_questions": [
+     4,
+     4,
+     4
+    ],
+    "belief_rmse": [
+     0.214,
+     0.2131,
+     0.2166
+    ],
+    "rerun_same": 1.0
+   }
+  },
+  "irt": {
+   "complexity": 3,
+   "metrics": {
+    "diagnosis_usable": [
+     0.5513,
+     0.5492,
+     0.5598
+    ],
+    "diagnosis_questions": [
+     12,
+     12,
+     12
+    ],
+    "belief_rmse": [
+     0.1964,
+     0.1911,
+     0.1904
+    ],
+    "rerun_same": 1.0
+   }
+  },
+  "elo_sd": {
+   "complexity": 3,
+   "metrics": {
+    "diagnosis_usable": [
+     0.563,
+     0.5524,
+     0.546
+    ],
+    "diagnosis_questions": [
+     12,
+     12,
+     12
+    ],
+    "belief_rmse": [
+     0.1878,
+     0.1934,
+     0.189
+    ],
+    "rerun_same": 1.0
+   }
+  }
+ }
+}
