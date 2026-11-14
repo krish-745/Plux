@@ -348,6 +348,25 @@ def check_aliases(aliases, leaf_ids):
     return errors
 
 
+def check_same(same, leaf_ids):
+    """kg/skill_same.json: {"_review": {...}, canonical skill: [duplicate, ...]}. Groups are flat and disjoint."""
+    errors, seen = [], {}
+    for canon, dups in same.items():
+        if canon == "_review":
+            continue
+        where = f"skill_same.json: {canon}"
+        if not isinstance(dups, list) or not dups:
+            errors.append(f"{where}: must be a non-empty list of skill ids")
+            continue
+        for sid in [canon] + dups:
+            if sid not in leaf_ids:
+                errors.append(f"{where}: {sid} is not a leaf skill")
+            if sid in seen:
+                errors.append(f"{where}: {sid} is already in the group of {seen[sid]}")
+            seen[sid] = canon
+    return errors
+
+
 def module_for(skills, course_id, modules):
     """§3 parent_node_id: the module of the item's course teaching most of its skills, else the first skill's module."""
     own = [m for m in modules if m["course_id"] == course_id]
@@ -462,6 +481,8 @@ def main(argv):
         errors += check_goals(goals, leaf_ids, handles)
         apath = ROOT / "skill_aliases.json"
         errors += check_aliases(json.loads(apath.read_text(encoding="utf-8")) if apath.exists() else {}, leaf_ids)
+        spath = ROOT / "skill_same.json"
+        errors += check_same(json.loads(spath.read_text(encoding="utf-8")) if spath.exists() else {}, leaf_ids)
         for folder, prog in programs:
             view, errs = program_view(prog, graph, ontology, modules)
             errors += errs

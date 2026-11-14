@@ -100,6 +100,25 @@
    }
   },
   {
+   "id": "r_fc8d96bc7cb6",
+   "title": "saveloadrun tutorial",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/basics/saveloadrun_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_fc8d96bc7cb6",
+   "covers": [
+    {
+     "skill": "x_checkpoint_saving_loading",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_a15124c490a9",
    "title": "tensorqs tutorial",
    "role": "teach",
@@ -180,6 +199,25 @@
     {
      "skill": "convolution_operation",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a75fa1bcbf7",
+   "title": "data parallel tutorial",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/blitz/data_parallel_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3a75fa1bcbf7",
+   "covers": [
+    {
+     "skill": "x_data_parallel_gpus",
+     "w": 0.8
     }
    ],
    "review": {
@@ -272,6 +310,63 @@
     {
      "skill": "dcgan",
      "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d52db8fab62e",
+   "title": "ddp series intro",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/ddp_series_intro.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d52db8fab62e",
+   "covers": [
+    {
+     "skill": "x_distributed_data_parallel",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e31219dde81",
+   "title": "ddp series multigpu",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/ddp_series_multigpu.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1e31219dde81",
+   "covers": [
+    {
+     "skill": "x_distributed_data_parallel",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87623755e484",
+   "title": "ddp series theory",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/ddp_series_theory.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_87623755e484",
+   "covers": [
+    {
+     "skill": "x_distributed_data_parallel",
+     "w": 0.8
     }
    ],
    "review": {
@@ -487,6 +582,86 @@
    }
   },
   {
+   "id": "r_5d12d5bbb6be",
+   "title": "fgsm tutorial",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/fgsm_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_5d12d5bbb6be",
+   "covers": [
+    {
+     "skill": "x_adversarial_examples",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0277712ac78",
+   "title": "hta intro tutorial",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/hta_intro_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f0277712ac78",
+   "covers": [
+    {
+     "skill": "x_profiling_time_memory",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_209665091539",
+   "title": "hta trace diff tutorial",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/hta_trace_diff_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_209665091539",
+   "covers": [
+    {
+     "skill": "x_profiling_time_memory",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87ec736fd79a",
+   "title": "hyperparameter tuning tutorial",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/hyperparameter_tuning_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_87ec736fd79a",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_search",
+     "w": 0.5
+    },
+    {
+     "skill": "x_successive_halving",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_92b84310ec65",
    "title": "autogradyt tutorial",
    "role": "teach",
@@ -501,6 +676,29 @@
     },
     {
      "skill": "computational_graphs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcc07e817868",
+   "title": "captumyt",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/introyt/captumyt.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_dcc07e817868",
+   "covers": [
+    {
+     "skill": "x_model_interpretability",
+     "w": 0.6
+    },
+    {
+     "skill": "x_saliency_attribution",
      "w": 0.3
     }
    ],
@@ -552,6 +750,25 @@
    }
   },
   {
+   "id": "r_1fdc353be7a4",
+   "title": "tensorboardyt tutorial",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/introyt/tensorboardyt_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1fdc353be7a4",
+   "covers": [
+    {
+     "skill": "x_tensorboard_training",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_484f287309e0",
    "title": "tensors deeper tutorial",
    "role": "teach",
@@ -586,6 +803,25 @@
     {
      "skill": "loss_functions",
      "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c41bd581e64",
+   "title": "mosaic memory profiling tutorial",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/mosaic_memory_profiling_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3c41bd581e64",
+   "covers": [
+    {
+     "skill": "x_profiling_time_memory",
+     "w": 0.8
     }
    ],
    "review": {
@@ -740,6 +976,82 @@
    }
   },
   {
+   "id": "r_2b49b3636727",
+   "title": "export control flow model to onnx tutorial",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/onnx/export_control_flow_model_to_onnx_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2b49b3636727",
+   "covers": [
+    {
+     "skill": "x_onnx_export_web",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16b58bfed98e",
+   "title": "export simple model to onnx tutorial",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/onnx/export_simple_model_to_onnx_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_16b58bfed98e",
+   "covers": [
+    {
+     "skill": "x_onnx_export_web",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32384dfbb230",
+   "title": "intro onnx",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/onnx/intro_onnx.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_32384dfbb230",
+   "covers": [
+    {
+     "skill": "x_onnx_export_web",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11988edc4478",
+   "title": "profiler",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/profiler.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_11988edc4478",
+   "covers": [
+    {
+     "skill": "x_profiling_time_memory",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_1fbe150e01a3",
    "title": "pytorch with examples",
    "role": "teach",
@@ -763,6 +1075,25 @@
    }
   },
   {
+   "id": "r_bfd1ba0da517",
+   "title": "saving loading models",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/saving_loading_models.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_bfd1ba0da517",
+   "covers": [
+    {
+     "skill": "x_checkpoint_saving_loading",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_b42a2f077430",
    "title": "transfer learning tutorial",
    "role": "teach",
@@ -773,6 +1104,101 @@
    "covers": [
     {
      "skill": "transfer_learning_vision",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96ffdbe67188",
+   "title": "understanding leaf vs nonleaf tutorial",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/understanding_leaf_vs_nonleaf_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_96ffdbe67188",
+   "covers": [
+    {
+     "skill": "x_autograd_leaf_tensors",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a666097ba78",
+   "title": "FSDP1 tutorial",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/FSDP1_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1a666097ba78",
+   "covers": [
+    {
+     "skill": "x_fully_sharded_training",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35608c1ef404",
+   "title": "FSDP advanced tutorial",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/FSDP_advanced_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_35608c1ef404",
+   "covers": [
+    {
+     "skill": "x_fully_sharded_training",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8338c0a5b6d",
+   "title": "FSDP tutorial",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/FSDP_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_a8338c0a5b6d",
+   "covers": [
+    {
+     "skill": "x_fully_sharded_training",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0cae640912a9",
+   "title": "TP tutorial",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/TP_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_0cae640912a9",
+   "covers": [
+    {
+     "skill": "x_tensor_pipeline_parallelism",
      "w": 0.8
     }
    ],
@@ -828,6 +1254,158 @@
    }
   },
   {
+   "id": "r_50b98407aacc",
+   "title": "compiled autograd tutorial",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/compiled_autograd_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_50b98407aacc",
+   "covers": [
+    {
+     "skill": "x_torch_compile",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_707907895d79",
+   "title": "custom function conv bn tutorial",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/custom_function_conv_bn_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_707907895d79",
+   "covers": [
+    {
+     "skill": "x_custom_autograd_functions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_375fc7d98e40",
+   "title": "custom function double backward tutorial",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/custom_function_double_backward_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_375fc7d98e40",
+   "covers": [
+    {
+     "skill": "x_custom_autograd_functions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb8f145d55dd",
+   "title": "ddp series minGPT",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/ddp_series_minGPT.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_bb8f145d55dd",
+   "covers": [
+    {
+     "skill": "x_distributed_data_parallel",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_776f91213993",
+   "title": "ddp series multinode",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/ddp_series_multinode.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_776f91213993",
+   "covers": [
+    {
+     "skill": "x_distributed_data_parallel",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_573819e41f43",
+   "title": "ddp tutorial",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/ddp_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_573819e41f43",
+   "covers": [
+    {
+     "skill": "x_distributed_data_parallel",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8712a899952d",
+   "title": "debug hangs with flight recorder",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/debug_hangs_with_flight_recorder.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_8712a899952d",
+   "covers": [
+    {
+     "skill": "x_collective_communication",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67a81fefa390",
+   "title": "dist tuto",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/dist_tuto.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_67a81fefa390",
+   "covers": [
+    {
+     "skill": "x_collective_communication",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_d55a636ee56a",
    "title": "dqn with rnn tutorial",
    "role": "teach",
@@ -843,6 +1421,44 @@
     {
      "skill": "rnn_bptt",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ab0426938d4",
+   "title": "fx profiling tutorial",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/fx_profiling_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2ab0426938d4",
+   "covers": [
+    {
+     "skill": "x_profiling_time_memory",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e349b24d853",
+   "title": "inductor debug cpu",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/inductor_debug_cpu.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_5e349b24d853",
+   "covers": [
+    {
+     "skill": "x_torch_compile",
+     "w": 0.8
     }
    ],
    "review": {
@@ -889,6 +1505,63 @@
     {
      "skill": "q_learning",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c19188e197f5",
+   "title": "pinmem nonblock",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/pinmem_nonblock.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c19188e197f5",
+   "covers": [
+    {
+     "skill": "x_gpu_computation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e1f40c658bb",
+   "title": "pipelining tutorial",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/pipelining_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_7e1f40c658bb",
+   "covers": [
+    {
+     "skill": "x_tensor_pipeline_parallelism",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74c4d66841e7",
+   "title": "reinforcement ppo",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/reinforcement_ppo.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_74c4d66841e7",
+   "covers": [
+    {
+     "skill": "x_policy_gradient_reinforce",
+     "w": 0.7
     }
    ],
    "review": {
@@ -973,6 +1646,82 @@
     {
      "skill": "geometric_image_transforms",
      "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f446665bb94",
+   "title": "tensorboard tutorial",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/tensorboard_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_6f446665bb94",
+   "covers": [
+    {
+     "skill": "x_tensorboard_training",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd2ec3181823",
+   "title": "torch compile conv bn fuser",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/torch_compile_conv_bn_fuser.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_cd2ec3181823",
+   "covers": [
+    {
+     "skill": "x_torch_compile",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0380e4d9c2b",
+   "title": "torch compile full example",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/torch_compile_full_example.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c0380e4d9c2b",
+   "covers": [
+    {
+     "skill": "x_torch_compile",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6cbbf9de72b1",
+   "title": "torch compile tutorial",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/torch_compile_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_6cbbf9de72b1",
+   "covers": [
+    {
+     "skill": "x_torch_compile",
+     "w": 0.8
     }
    ],
    "review": {

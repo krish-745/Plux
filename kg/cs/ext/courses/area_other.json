@@ -70,13 +70,6 @@
       "x_rest_api_json",
       "x_atomic_transactions"
      ]
-    },
-    {
-     "id": "x_retry_backoff",
-     "name": "Retries with exponential backoff and jitter",
-     "requires": [
-      "x_idempotent_api_design"
-     ]
     }
    ]
   },
@@ -85,17 +78,9 @@
    "name": "Designing large systems",
    "children": [
     {
-     "id": "x_capacity_estimates",
-     "name": "Back-of-envelope capacity estimates",
-     "requires": [
-      "x_growth_rates"
-     ]
-    },
-    {
      "id": "x_large_system_design",
      "name": "Designing a large system from requirements to components",
      "requires": [
-      "x_capacity_estimates",
       "scalability_patterns",
       "x_design_trade_offs"
      ]
@@ -152,13 +137,6 @@
      "name": "Approaching an unfamiliar algorithm problem",
      "requires": [
       "brute_force"
-     ]
-    },
-    {
-     "id": "x_edge_case_testing",
-     "name": "Testing algorithms on edge-case inputs",
-     "requires": [
-      "x_unit_tests"
      ]
     }
    ]

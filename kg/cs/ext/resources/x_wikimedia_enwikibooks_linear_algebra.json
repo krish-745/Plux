@@ -786,6 +786,44 @@
    }
   },
   {
+   "id": "r_6960bdad7460",
+   "title": "Linear Algebra/Direct Sum",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Direct_Sum",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6960bdad7460",
+   "covers": [
+    {
+     "skill": "x_direct_sums",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a5a3cff95a4",
+   "title": "Linear Algebra/Quotient Space",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Quotient_Space",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0a5a3cff95a4",
+   "covers": [
+    {
+     "skill": "x_quotient_spaces",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_78055a2a45d2",
    "title": "Linear Algebra/Hyperplanes",
    "role": "teach",
@@ -1300,6 +1338,25 @@
     {
      "skill": "basis_dimension",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c8d4a18a09d",
+   "title": "Linear Algebra/Combining Subspaces",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Combining_Subspaces",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1c8d4a18a09d",
+   "covers": [
+    {
+     "skill": "x_direct_sums",
+     "w": 0.9
     }
    ],
    "review": {
@@ -2085,6 +2142,25 @@
    }
   },
   {
+   "id": "r_5f90b6b0abdd",
+   "title": "Linear Algebra/Factoring and Complex Numbers: A Review",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Factoring_and_Complex_Numbers:_A_Review",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5f90b6b0abdd",
+   "covers": [
+    {
+     "skill": "x_polynomial_division_complex_roots",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_ca3b4194ac7a",
    "title": "Linear Algebra/Complex Representations",
    "role": "teach",
@@ -2100,6 +2176,48 @@
     {
      "skill": "vector_space_axioms",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c45053574a2b",
+   "title": "Linear Algebra/Introduction to Similarity",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Introduction_to_Similarity",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c45053574a2b",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.6
+    },
+    {
+     "skill": "x_change_of_basis_vectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_837c0254473c",
+   "title": "Linear Algebra/Definition and Examples of Similarity",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Definition_and_Examples_of_Similarity",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_837c0254473c",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.9
     }
    ],
    "review": {
@@ -2146,6 +2264,82 @@
    }
   },
   {
+   "id": "r_56d5853c6eee",
+   "title": "Linear Algebra/Nilpotence",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Nilpotence",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_56d5853c6eee",
+   "covers": [
+    {
+     "skill": "x_nilpotent_matrices",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccbbabbe0214",
+   "title": "Linear Algebra/Self-Composition",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Self-Composition",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ccbbabbe0214",
+   "covers": [
+    {
+     "skill": "x_iterated_maps_powers",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79d9cb91e322",
+   "title": "Linear Algebra/Strings",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Strings",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_79d9cb91e322",
+   "covers": [
+    {
+     "skill": "x_generalised_eigenspaces",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_658c0526138a",
+   "title": "Linear Algebra/Jordan Form",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Jordan_Form",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_658c0526138a",
+   "covers": [
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_d67567ace2be",
    "title": "Linear Algebra/Polynomials of Maps and Matrices",
    "role": "teach",
@@ -2157,6 +2351,25 @@
     {
      "skill": "cayley_hamilton",
      "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f863b9314561",
+   "title": "Linear Algebra/Jordan Canonical Form",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Jordan_Canonical_Form",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f863b9314561",
+   "covers": [
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.9
     }
    ],
    "review": {
@@ -2241,6 +2454,44 @@
     {
      "skill": "eigenvalues_eigenvectors",
      "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3352d3eb714",
+   "title": "Linear Algebra/Appendix",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Appendix",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b3352d3eb714",
+   "covers": [
+    {
+     "skill": "x_proof_techniques",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9127f7caff4c",
+   "title": "Linear Algebra/Fields",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Fields",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9127f7caff4c",
+   "covers": [
+    {
+     "skill": "x_field_axioms",
+     "w": 0.9
     }
    ],
    "review": {
@@ -2352,6 +2603,82 @@
    }
   },
   {
+   "id": "r_a61faa3a1b7f",
+   "title": "Linear Algebra/Propositions",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Propositions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a61faa3a1b7f",
+   "covers": [
+    {
+     "skill": "x_propositions_theorems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b38e7eaa6e7",
+   "title": "Linear Algebra/Quantifiers",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Quantifiers",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2b38e7eaa6e7",
+   "covers": [
+    {
+     "skill": "x_quantifiers",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e34e7aa90e5b",
+   "title": "Linear Algebra/Techniques of Proof",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Techniques_of_Proof",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e34e7aa90e5b",
+   "covers": [
+    {
+     "skill": "x_proof_techniques",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_249e4eb667ef",
+   "title": "Linear Algebra/Sets, Functions, Relations",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Sets,_Functions,_Relations",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_249e4eb667ef",
+   "covers": [
+    {
+     "skill": "x_sets_functions_relations",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_5f1808113c76",
    "title": "Linear Algebra/Definition and Examples of Isomorphisms",
    "role": "teach",
@@ -2451,6 +2778,25 @@
    }
   },
   {
+   "id": "r_38bebbd6e6b3",
+   "title": "Linear Algebra/Length and Angle Measures/Solutions",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Length_and_Angle_Measures/Solutions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_38bebbd6e6b3",
+   "covers": [
+    {
+     "skill": "x_matrix_norms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_07686f9f6bd6",
    "title": "Linear Algebra/Gauss-Jordan Reduction/Solutions",
    "role": "teach",
@@ -2531,6 +2877,25 @@
     {
      "skill": "matrix_operations",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90f4dfddf759",
+   "title": "Linear Algebra/Topic: Accuracy of Computations/Solutions",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Topic:_Accuracy_of_Computations/Solutions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_90f4dfddf759",
+   "covers": [
+    {
+     "skill": "x_numerical_accuracy",
+     "w": 0.9
     }
    ],
    "review": {
@@ -2691,6 +3056,25 @@
     {
      "skill": "span_linear_independence",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_347180406c61",
+   "title": "Linear Algebra/Topic: Fields/Solutions",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Topic:_Fields/Solutions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_347180406c61",
+   "covers": [
+    {
+     "skill": "x_field_axioms",
+     "w": 0.9
     }
    ],
    "review": {
@@ -2882,6 +3266,25 @@
    }
   },
   {
+   "id": "r_3a8596eaf795",
+   "title": "Linear Algebra/Changing Representations of Vectors/Solutions",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Changing_Representations_of_Vectors/Solutions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3a8596eaf795",
+   "covers": [
+    {
+     "skill": "x_change_of_basis_vectors",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_29f7c141d6a1",
    "title": "Linear Algebra/Changing Map Representations/Solutions",
    "role": "teach",
@@ -2973,6 +3376,44 @@
     {
      "skill": "least_squares",
      "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbfcdef8aa13",
+   "title": "Linear Algebra/Topic: Geometry of Linear Maps/Solutions",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Topic:_Geometry_of_Linear_Maps/Solutions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bbfcdef8aa13",
+   "covers": [
+    {
+     "skill": "x_geometry_2d_linear_maps",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be22c827b1e8",
+   "title": "Linear Algebra/Topic: Markov Chains/Solutions",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Topic:_Markov_Chains/Solutions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_be22c827b1e8",
+   "covers": [
+    {
+     "skill": "x_iterated_maps_powers",
+     "w": 0.7
     }
    ],
    "review": {
@@ -3141,6 +3582,25 @@
    }
   },
   {
+   "id": "r_7ccf3859a087",
+   "title": "Linear Algebra/Definition and Examples of Similarity/Solutions",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Definition_and_Examples_of_Similarity/Solutions",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7ccf3859a087",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_86a1af6d3762",
    "title": "Linear Algebra/Diagonalizability/Solutions",
    "role": "teach",
@@ -3217,6 +3677,25 @@
     {
      "skill": "eigenvalues_eigenvectors",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d843c50775e0",
+   "title": "Linear Algebra/Jordan Canonical Form/Solutions",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Jordan_Canonical_Form/Solutions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d843c50775e0",
+   "covers": [
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.9
     }
    ],
    "review": {
@@ -3319,6 +3798,25 @@
    "covers": [
     {
      "skill": "special_matrices",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d048ed7c14b",
+   "title": "Linear Algebra/Singular Value Decomposition",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Singular_Value_Decomposition",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6d048ed7c14b",
+   "covers": [
+    {
+     "skill": "x_svd",
      "w": 0.9
     }
    ],

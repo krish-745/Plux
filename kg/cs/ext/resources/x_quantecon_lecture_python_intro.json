@@ -69,6 +69,63 @@
    }
   },
   {
+   "id": "r_22af2dec63bc",
+   "title": "business cycle",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/business_cycle.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_22af2dec63bc",
+   "covers": [
+    {
+     "skill": "x_business_cycle_indicators",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aae4845b62e5",
+   "title": "cagan ree",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/cagan_ree.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_aae4845b62e5",
+   "covers": [
+    {
+     "skill": "x_rational_expectations_equilibrium",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c32c99eb8802",
+   "title": "cons smooth",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/cons_smooth.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c32c99eb8802",
+   "covers": [
+    {
+     "skill": "x_consumption_smoothing",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_e86ac3414071",
    "title": "eigen I",
    "role": "teach",
@@ -107,6 +164,25 @@
    }
   },
   {
+   "id": "r_6d0e8141390b",
+   "title": "equalizing difference",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/equalizing_difference.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6d0e8141390b",
+   "covers": [
+    {
+     "skill": "x_equalizing_difference_wages",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_44d67ef69eb4",
    "title": "fitting distributions",
    "role": "teach",
@@ -122,6 +198,82 @@
     {
      "skill": "normal_distribution",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9100a3305c1a",
+   "title": "french rev",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/french_rev.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9100a3305c1a",
+   "covers": [
+    {
+     "skill": "x_fiscal_monetary_transitions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7c6a0538011",
+   "title": "heavy tails",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/heavy_tails.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f7c6a0538011",
+   "covers": [
+    {
+     "skill": "x_heavy_tailed_distributions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c0f5201a216",
+   "title": "inequality",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/inequality.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9c0f5201a216",
+   "covers": [
+    {
+     "skill": "x_lorenz_inequality",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b865d22a9563",
+   "title": "inflation history",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/inflation_history.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b865d22a9563",
+   "covers": [
+    {
+     "skill": "x_inflation_history",
+     "w": 1
     }
    ],
    "review": {
@@ -222,6 +374,29 @@
    }
   },
   {
+   "id": "r_d3196d5f45d5",
+   "title": "lp intro",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/lp_intro.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d3196d5f45d5",
+   "covers": [
+    {
+     "skill": "x_linear_programming",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sensitivity_shadow_prices",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_6a186df43096",
    "title": "markov chains I",
    "role": "teach",
@@ -298,6 +473,44 @@
    }
   },
   {
+   "id": "r_090cb1840d4e",
+   "title": "money inflation",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/money_inflation.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_090cb1840d4e",
+   "covers": [
+    {
+     "skill": "x_money_demand_inflation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ac2afb466b4",
+   "title": "money inflation nonlinear",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/money_inflation_nonlinear.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9ac2afb466b4",
+   "covers": [
+    {
+     "skill": "x_money_demand_inflation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_2206dfe073f0",
    "title": "monte carlo",
    "role": "teach",
@@ -336,6 +549,25 @@
    }
   },
   {
+   "id": "r_bda023d2d97d",
+   "title": "olg",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/olg.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bda023d2d97d",
+   "covers": [
+    {
+     "skill": "x_overlapping_generations",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_7cf2adfb0838",
    "title": "prob dist",
    "role": "teach",
@@ -363,6 +595,63 @@
    }
   },
   {
+   "id": "r_1851682e34eb",
+   "title": "pv",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/pv.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1851682e34eb",
+   "covers": [
+    {
+     "skill": "x_present_value_asset_prices",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e66ab73e625",
+   "title": "schelling",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/schelling.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7e66ab73e625",
+   "covers": [
+    {
+     "skill": "x_agent_based_simulation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f128140aa71",
+   "title": "short path",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/short_path.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1f128140aa71",
+   "covers": [
+    {
+     "skill": "x_shortest_paths_dp",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_1d477c465767",
    "title": "simple linear regression",
    "role": "teach",
@@ -382,6 +671,44 @@
    }
   },
   {
+   "id": "r_f3e6707a2431",
+   "title": "supply demand heterogeneity",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/supply_demand_heterogeneity.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f3e6707a2431",
+   "covers": [
+    {
+     "skill": "x_competitive_equilibrium",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bdc255a81c0",
+   "title": "supply demand multiple goods",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/supply_demand_multiple_goods.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7bdc255a81c0",
+   "covers": [
+    {
+     "skill": "x_competitive_equilibrium",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_4b4989b5af92",
    "title": "time series with matrices",
    "role": "teach",
@@ -393,6 +720,25 @@
     {
      "skill": "ar_ma_models",
      "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd95f9948bb2",
+   "title": "unpleasant",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/unpleasant.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cd95f9948bb2",
+   "covers": [
+    {
+     "skill": "x_fiscal_monetary_transitions",
+     "w": 1
     }
    ],
    "review": {

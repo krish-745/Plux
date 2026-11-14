@@ -16,6 +16,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_0027bbf858e6",
+  "sha256": "0027bbf858e6b352721c82120cc0f057ede467df91f35377ff1c68653c25833e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "MSConceptGraph",
+  "pages": null
+ },
+ {
   "id": "xsrc_002cd49d587a",
   "sha256": "002cd49d587a13c7c2c7028cd08f9f3a35c113677b8aab9d7b945082d0b4cd74",
   "kind": "chapter",
@@ -360,6 +368,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_0283f4cd4183",
+  "sha256": "0283f4cd4183252a3dedc7d5e76c28df7338e2ae4eac3e1b2146ba95bb808e8e",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_028c923c3b7e",
   "sha256": "028c923c3b7e8b057f8efebb5116c1c38cc026db9c867b7f35932f2ac3fbaba5",
   "kind": "exercise",
@@ -384,6 +400,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_02b53107f1f7",
+  "sha256": "02b53107f1f791f9c100059aeed86d8f4e8cc6023a27ddce0152595a60e0809b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+  "pages": null
+ },
+ {
   "id": "xsrc_02b6f1e49282",
   "sha256": "02b6f1e492827d88b70cf69053d9913e87b4b39386266d694fb10e7b931303e6",
   "kind": "guide",
@@ -397,6 +421,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "canonical data",
+  "pages": null
+ },
+ {
+  "id": "xsrc_02d1c98d06ca",
+  "sha256": "02d1c98d06ca80cd9f35d84c36e478f11e3e6666f779efdad19d58b40c8c2c37",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
   "pages": null
  },
  {
@@ -533,6 +565,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Lecture 14 Outline",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0375b07999c7",
+  "sha256": "0375b07999c7c872e84aba0e9e43654f2b317c49589ffd529674fce70482be28",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "use gpu",
   "pages": null
  },
  {
@@ -704,6 +744,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_049b221b60c6",
+  "sha256": "049b221b60c65ea1ad47ce26582c31d65f7653e09d7c1fd509b526166b3220f8",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_04e3735a23af",
   "sha256": "04e3735a23af43060bc47adee1368e6212e272ff637f54bc92d95b69a724c470",
   "kind": "chapter",
@@ -717,6 +765,14 @@
   "kind": "pset",
   "course_id": null,
   "label": "2.087 Engineering Math, Homework 1",
+  "pages": null
+ },
+ {
+  "id": "xsrc_051669bab342",
+  "sha256": "051669bab342abbb2f83dbdae03f2cf332f3f63a795881387d438254a5e443ab",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -872,6 +928,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_063cde3085bc",
+  "sha256": "063cde3085bcd79926336cf016e53ace7d80eff0ff4c1ca9cc28dc6a33b47511",
+  "kind": "guide",
+  "course_id": null,
+  "label": "neural networks supervised",
+  "pages": null
+ },
+ {
   "id": "xsrc_063e18971693",
   "sha256": "063e18971693fa07411e5037e7b12701fa1df1e6139ef00181dcd3798e0318cf",
   "kind": "exercise",
@@ -885,6 +949,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 18",
+  "pages": null
+ },
+ {
+  "id": "xsrc_066c856e5860",
+  "sha256": "066c856e5860ea00a7cd49542250e4c97dc810c0a9bfbe3c1e4bf2e66d7c356e",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "geometry linear algebraic ops",
   "pages": null
  },
  {
@@ -1053,6 +1125,14 @@
   "kind": "transcript",
   "course_id": null,
   "label": "Y8dMlEv-epg (transcript)",
+  "pages": null
+ },
+ {
+  "id": "xsrc_07585c349cc8",
+  "sha256": "07585c349cc800996d6f8f55ede81000b346cccffe3fdc4c06d79fcc6e35ba6d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.3 Radiation Therapy: An Application of Linear Optimization",
   "pages": null
  },
  {
@@ -1264,6 +1344,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_08a89cb5b696",
+  "sha256": "08a89cb5b696b35b3799f8bf1b5b6ea3209bb534d72c5198380951e341ec82ac",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_08b016c8b7a0",
   "sha256": "08b016c8b7a094cbaed17e2f4f0305e9523e00026ee34c847b858b73ee01ca65",
   "kind": "exam",
@@ -1304,11 +1392,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_0903a8fae2c5",
+  "sha256": "0903a8fae2c52dc62dc190a8fc9cd8d7113846d7dca47066c73a287a78d6b80e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_090450f06e57",
   "sha256": "090450f06e572417f70d5500dfd7712615179bbbec7e59cdab0a28b58523f88e",
   "kind": "guide",
   "course_id": null,
   "label": "io",
+  "pages": null
+ },
+ {
+  "id": "xsrc_090cb1840d4e",
+  "sha256": "090cb1840d4e829a03bf887269720875b937d000faf4d62e35c22680e99a3a8e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "money inflation",
   "pages": null
  },
  {
@@ -1373,6 +1477,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "asset pipeline",
+  "pages": null
+ },
+ {
+  "id": "xsrc_09dfdb1b8378",
+  "sha256": "09dfdb1b837856943103ecf1f367e8b15bc082c65fda46d1631158d8a10cac9f",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "lucas prescott investment",
   "pages": null
  },
  {
@@ -1477,6 +1589,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "numerical stability and init",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0a5a3cff95a4",
+  "sha256": "0a5a3cff95a4249b478d9d478da6187dc03f0ec1172e58f2c9cc0d3437728366",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Quotient Space",
   "pages": null
  },
  {
@@ -1672,11 +1792,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_0bb3bb35d053",
+  "sha256": "0bb3bb35d053e98e40440aa4c2af135c6815a2da2cfeb3a27d7817a5ed7a07b6",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "semantic segmentation and dataset",
+  "pages": null
+ },
+ {
   "id": "xsrc_0bcfb154632e",
   "sha256": "0bcfb154632e144530dffeeb4a8f4e0db4fffd5ff40cb304e75b710558d7f077",
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0bd6057f68d1",
+  "sha256": "0bd6057f68d139b4595f822ab6a3399467df96947b014b7b087e0db6df3c0bed",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "seqrec",
   "pages": null
  },
  {
@@ -1693,6 +1829,14 @@
   "kind": "pset",
   "course_id": null,
   "label": "Problem set 18",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0bda9edc8e4c",
+  "sha256": "0bda9edc8e4c7df0cbe326c3ad9a9b1668f51ea3eb26e49f69ef73b369a7b797",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Class 07: Problems",
   "pages": null
  },
  {
@@ -1832,6 +1976,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_0cae640912a9",
+  "sha256": "0cae640912a960768c52b1ee92f35b7ec9b10ad02c2e91ba90c26779457ce36b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "TP tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_0cae6e06b19d",
   "sha256": "0cae6e06b19d047e4914605bbc6fd140139faaa8ce7361b9782a0c352b3f97ef",
   "kind": "transcript",
@@ -1928,11 +2080,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_0d16947cb757",
+  "sha256": "0d16947cb757923aef81ad7e73e31db9d1e87d71c4b0a6a514fc07c75add493d",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chap14",
+  "pages": null
+ },
+ {
   "id": "xsrc_0d180d943a53",
   "sha256": "0d180d943a53ffe76a82ed100d1a1ae79e60a329b606305db29ab5c2cacaa9b9",
   "kind": "guide",
   "course_id": null,
   "label": "Projection Matrices and Least Squares",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0d26ed098df0",
+  "sha256": "0d26ed098df099b320eb3f8e2645b91b2ff2a23b471f40dcacf739a89ab3f1ea",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chap20",
   "pages": null
  },
  {
@@ -2240,6 +2408,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_0f1addd3217c",
+  "sha256": "0f1addd3217cea387dd6078ae8ab5776b5452494f345248e2d5dacd9e61beee8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4.4 Location, Location, Location: Regression Trees for Housing Data  (Recitation)",
+  "pages": null
+ },
+ {
   "id": "xsrc_0f2732be032c",
   "sha256": "0f2732be032c40ced8639da05e2c7f906b3b2639d3964430260248b831b5649b",
   "kind": "guide",
@@ -2261,6 +2437,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "Prime - CS50x 2026",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0f3413a557df",
+  "sha256": "0f3413a557dff5c455064ae79e4cb0c95d93e0f0d7e75c6e0703be6e389cd94f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
   "pages": null
  },
  {
@@ -2365,6 +2549,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0fbf8a5a77df",
+  "sha256": "0fbf8a5a77dfdad693c243e88e5255a7b96b00857318e50806c0f3464a8273d4",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 8 Radiation Therapy Video 1 - 15.071 Spring 2017",
   "pages": null
  },
  {
@@ -2520,6 +2712,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_10d45920c053",
+  "sha256": "10d45920c053cf89ad531b2098e9f28f185709d89d9571f4b64660d09f0c05e0",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "lq robust smoothing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_10e7ca6036ba",
+  "sha256": "10e7ca6036ba2f73ef8e3a718f5a3bad73f5afa87cc799e5c67dcf61c71c2f4a",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "5",
+  "pages": null
+ },
+ {
   "id": "xsrc_10ef838f3be6",
   "sha256": "10ef838f3be6b27674aa6575e67209347f484b7a1a342bf9ac2e7812642b2097",
   "kind": "lecture_notes",
@@ -2616,6 +2824,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_11988edc4478",
+  "sha256": "11988edc4478763e4f45843ce4d60de90cab5675d70fa95ad22d837fff5fc4c8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "profiler",
+  "pages": null
+ },
+ {
   "id": "xsrc_119fa8074e3e",
   "sha256": "119fa8074e3e2241a4342b3cb2b95b3d7d584ffc73f73a41062c78d7b1330a84",
   "kind": "lesson",
@@ -2645,6 +2861,14 @@
   "kind": "transcript",
   "course_id": null,
   "label": "Lecture 12: List Comprehension, Functions as Objects, Testing, and Debugging transcript",
+  "pages": null
+ },
+ {
+  "id": "xsrc_11bdb827080e",
+  "sha256": "11bdb827080e8986fd1424191a332d661462877d09704ec973ce95ff3335b841",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 12: Similarity-Based Representation Learning",
   "pages": null
  },
  {
@@ -2685,6 +2909,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Writing user stories",
+  "pages": null
+ },
+ {
+  "id": "xsrc_11f3d2a35112",
+  "sha256": "11f3d2a351127761553c5d75cb75ae1791af0637d62bf27f4079831f0290cf63",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "cass koopmans 2",
   "pages": null
  },
  {
@@ -2768,6 +3000,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_12b5d5838898",
+  "sha256": "12b5d5838898d543b5adcb88c26376836c5cb7d0eae0574ebf70454be1ef4b06",
+  "kind": "guide",
+  "course_id": null,
+  "label": "compose",
+  "pages": null
+ },
+ {
   "id": "xsrc_12b81a45715d",
   "sha256": "12b81a45715d451dc7c6db6737e10f27a8dc54e2ca4f99a530eb451f00a3239c",
   "kind": "guide",
@@ -2776,11 +3016,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_12cf136bbcbe",
+  "sha256": "12cf136bbcbef819e1a2530cbfcf15ea06ae83ec4f9ce6c0f6186c87b01d09f4",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Reading 7a: Joint Distributions, Independence",
+  "pages": null
+ },
+ {
   "id": "xsrc_12e81f8396b9",
   "sha256": "12e81f8396b9646d90958bf7bb148a563cb7ceee2b22d3fb6ca9d6f5ecb54b37",
   "kind": "lesson",
   "course_id": null,
   "label": "DESE - CS50's Introduction to Databases with SQL",
+  "pages": null
+ },
+ {
+  "id": "xsrc_12fda56f869f",
+  "sha256": "12fda56f869fa8befc32b5dd7bc2621d15b45ef05667e81923231cbd046cf78e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure3",
   "pages": null
  },
  {
@@ -2952,6 +3208,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_141fbb7b161e",
+  "sha256": "141fbb7b161ef8d4d711c5e055609726dae27c3b64ae83ba34ee6143acefe353",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "hansen singleton 1982",
+  "pages": null
+ },
+ {
   "id": "xsrc_14205e710648",
   "sha256": "14205e7106480c5bd4eb398e9feef6a68e76a9bcb31c3665e5b9dcfb5c8b5e35",
   "kind": "lesson",
@@ -2973,6 +3237,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Zero Matrices and Zero Vectors/",
+  "pages": null
+ },
+ {
+  "id": "xsrc_144af54a2d46",
+  "sha256": "144af54a2d46794e072462b431eb82b66ee4d5755298067532a827a0fae103a1",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "selecting servers gpus",
   "pages": null
  },
  {
@@ -3040,6 +3312,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_1501bd882209",
+  "sha256": "1501bd88220936e78b0de920da0f2cecebd463e6a896edf32e724240b2ca6772",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chap07",
+  "pages": null
+ },
+ {
   "id": "xsrc_1503f3218252",
   "sha256": "1503f3218252ff4daebe7f98548c26f87a6d758dae5f307f65d4af1ec0da6c4f",
   "kind": "guide",
@@ -3064,11 +3344,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_153477b63990",
+  "sha256": "153477b6399065648b48da16118f4cc8dc7490430105072aabca0bcb51b5c7d5",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 3 Recitation Video 1 - 15.071 Spring 2017",
+  "pages": null
+ },
+ {
   "id": "xsrc_15414d987c2c",
   "sha256": "15414d987c2c1e81a73fed3f775fcb7f815e6b9394ae97ca35ca93732716afdb",
   "kind": "chapter",
   "course_id": null,
   "label": "replace",
+  "pages": null
+ },
+ {
+  "id": "xsrc_155f4c940c7b",
+  "sha256": "155f4c940c7b2674dd5e8beae1067a9b9a67c46f6fc7fa6a0b3eb8e5d3dd06e7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mixed4c",
   "pages": null
  },
  {
@@ -3216,6 +3512,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_1648bc094289",
+  "sha256": "1648bc094289e58c12b8bcfc0e92a63d03599e98635c2cc87ffc7a120f8e943b",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "recsys intro",
+  "pages": null
+ },
+ {
   "id": "xsrc_165303a3c291",
   "sha256": "165303a3c2914081164f75680ee31c62f6fc1ba2ae0a30b26fb2bf61b62110ec",
   "kind": "guide",
@@ -3253,6 +3557,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "4.2 Topic Videos",
+  "pages": null
+ },
+ {
+  "id": "xsrc_16b58bfed98e",
+  "sha256": "16b58bfed98ec248e7050031d7dc9fe2e5c89662df400a77629f7c52d4bcde23",
+  "kind": "guide",
+  "course_id": null,
+  "label": "export simple model to onnx tutorial",
   "pages": null
  },
  {
@@ -3309,6 +3621,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 13 Notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1760241b7718",
+  "sha256": "1760241b7718dd112058287447cf2a25515c464bd6e1436ce00f422630f8db3f",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "5",
   "pages": null
  },
  {
@@ -3432,6 +3752,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_1851682e34eb",
+  "sha256": "1851682e34ebd45ed2ee14f3df09e09e90472024c18e6b288303c1012873952b",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "pv",
+  "pages": null
+ },
+ {
   "id": "xsrc_18567d55993d",
   "sha256": "18567d55993d42603e9d108590936b4faca22b32265d2e85aa5a796408945efe",
   "kind": "wiki_page",
@@ -3549,6 +3877,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 9 Notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1934083472ba",
+  "sha256": "1934083472ba4ddb33369143f5a8006d577649626eac4a28474945bc4848cb52",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Tutorial 4: Top-down approach to neural nets",
   "pages": null
  },
  {
@@ -3712,6 +4048,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_1a666097ba78",
+  "sha256": "1a666097ba78cf58e8ad626453d451aae31c3c2ab9aa4d7c0479f32151a33da8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "FSDP1 tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_1a71a31dc842",
   "sha256": "1a71a31dc842e8e6a1bb53ea28e9cae47df302d547067ad34d67904ac8bc5691",
   "kind": "guide",
@@ -3829,6 +4173,22 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Statistics/Summary, Study Guide and Formulas",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1b37f9b74f81",
+  "sha256": "1b37f9b74f81805eb7c127ee3a6bf1a175e55faaa6662cd2c2454cbb2cbef720",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 9 Sports Scheduling Video 1 - 15.071 Spring 2017",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1b4275891605",
+  "sha256": "1b4275891605ce6f6d7d17ebf86afd150ea917c1d8df68cc8958a1edaee8d7f1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
   "pages": null
  },
  {
@@ -4032,6 +4392,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_1c8d4a18a09d",
+  "sha256": "1c8d4a18a09daf242200da9ddbdee17edec5a4cca52239a181b58a78508bb782",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Combining Subspaces",
+  "pages": null
+ },
+ {
   "id": "xsrc_1c9b9d077ea8",
   "sha256": "1c9b9d077ea891c94d69b1ff27b38b4194ac0517b67359eb6aaccba292147187",
   "kind": "exercise",
@@ -4069,6 +4437,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Diagonalizability",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1cf449969961",
+  "sha256": "1cf449969961290d6d3b2d4f5d66e2ed87de6431f44a9e960abd3a5bd19391a2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
   "pages": null
  },
  {
@@ -4160,6 +4536,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_1d651d50afb8",
+  "sha256": "1d651d50afb8296c1accd886ca545675a2b7e01682bedb5b18acfc08dfa3151c",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Probability/Joint Distributions and Independence",
+  "pages": null
+ },
+ {
   "id": "xsrc_1d67c7ee5472",
   "sha256": "1d67c7ee547296707f3ff5e82670af55640ff08190f9529038cec9232c921ee0",
   "kind": "wiki_page",
@@ -4189,6 +4573,14 @@
   "kind": "pset",
   "course_id": null,
   "label": "Problem Set 4",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1d83bec9b490",
+  "sha256": "1d83bec9b49066086c2ff3072b9d49c5d2289eb91084157b2fa629b99ac8cb81",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -4285,6 +4677,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 541",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1e31219dde81",
+  "sha256": "1e31219dde81b4a16a5a1ab99aa11b9669142e26d6a124c964b4f531ecaf8ae4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ddp series multigpu",
   "pages": null
  },
  {
@@ -4392,6 +4792,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_1f128140aa71",
+  "sha256": "1f128140aa71e0d62a9a9556ebe5db39bde1583b2bed5e6a1879f4018cc31671",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "short path",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1f1c929b3afd",
+  "sha256": "1f1c929b3afd90caca742a5ceea23788014ee195fbb2ac32deaa76b6720d87fc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "AttributionSpatial",
+  "pages": null
+ },
+ {
   "id": "xsrc_1f35d29ccdac",
   "sha256": "1f35d29ccdac9846ab73f25d0fd7532036a9206935fcf3d14bca9cdcc0e348e5",
   "kind": "wiki_page",
@@ -4432,6 +4848,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_1f906531a91d",
+  "sha256": "1f906531a91d3e15049cd4c9a3d6739f735f47d8700a44073ca4f5efdcfb0b6f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure5",
+  "pages": null
+ },
+ {
   "id": "xsrc_1f97e472f12c",
   "sha256": "1f97e472f12c408048d1097b58a50cc4e3704a03727dbc5a5c37141e0aa493a1",
   "kind": "lecture_notes",
@@ -4464,11 +4888,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_1fdc353be7a4",
+  "sha256": "1fdc353be7a4e6ae53e512ac081261dc510b7dfa2ff4fb9f3b629879f749a83b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "tensorboardyt tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_1fe2326dbb5a",
   "sha256": "1fe2326dbb5a6e997f92048caa227be78619e12f567b6392a2b109a91e40e6a8",
   "kind": "lesson",
   "course_id": null,
   "label": "2",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1fe59f1040c8",
+  "sha256": "1fe59f1040c8dd15a8578e55cb749baccc9ebfd88de379c296e446432d40b6e6",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -4608,6 +5048,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_208837df3e3b",
+  "sha256": "208837df3e3b6b37bcc15262d321f29bba8c894600a53b84ac287145f7fa7071",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mixed4a",
+  "pages": null
+ },
+ {
   "id": "xsrc_2090b8a2dc6a",
   "sha256": "2090b8a2dc6a7b9d8d6f42f0aeaaad9ba76c59680ada6fb6ecef8160ac5122d6",
   "kind": "chapter",
@@ -4621,6 +5069,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Definition and Examples of Linear Independence",
+  "pages": null
+ },
+ {
+  "id": "xsrc_209665091539",
+  "sha256": "2096650915398e0fe185ac73105f083428b717bed3b8b80eebdedc8d8fd7f3c1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "hta trace diff tutorial",
   "pages": null
  },
  {
@@ -4712,6 +5168,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_214d7c79250d",
+  "sha256": "214d7c79250d78b436b2a35fb183e3176531966ff94fcf762b88583b5f932197",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem set 18",
+  "pages": null
+ },
+ {
   "id": "xsrc_215d592a2a5b",
   "sha256": "215d592a2a5bb66bf521678d712e71e395e9f3375219bf59d69dfe0ba524698a",
   "kind": "exercise",
@@ -4797,6 +5261,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "09 errors",
+  "pages": null
+ },
+ {
+  "id": "xsrc_21e134a6fd69",
+  "sha256": "21e134a6fd69eb9422540e3de14f7b621e9fd2e51a3b41256d75764d47efbce7",
+  "kind": "slides",
+  "course_id": null,
+  "label": "Old Lecture 6 (To Be Deleted)",
   "pages": null
  },
  {
@@ -4888,6 +5360,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_226bab82cd6a",
+  "sha256": "226bab82cd6ab9bac8881d773127b7e729eaf181588b877a0b5ac2a7bef7ae31",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "CartPole RL TF",
+  "pages": null
+ },
+ {
   "id": "xsrc_22808310ff8a",
   "sha256": "22808310ff8a64e3abbc47081b263ebdd9ffcf98c86277cd17d67922cf7c86c5",
   "kind": "pset",
@@ -4933,6 +5413,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "Week 13: Security Part III",
+  "pages": null
+ },
+ {
+  "id": "xsrc_22aed0bd54e5",
+  "sha256": "22aed0bd54e550c88789110c723e8eb0fcc1a4d813526847bfdada13ccbdc842",
+  "kind": "guide",
+  "course_id": null,
+  "label": "partial dependence",
+  "pages": null
+ },
+ {
+  "id": "xsrc_22af2dec63bc",
+  "sha256": "22af2dec63bc2683ee19748c64ea87931599c660ad942dfa8eea41fb82e055f0",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "business cycle",
   "pages": null
  },
  {
@@ -5032,6 +5528,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_236108afaacc",
+  "sha256": "236108afaacc71f4d25bc059867ee02eb3fb2dcb40d2ca9eb329c440a910eeeb",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "kesten processes",
+  "pages": null
+ },
+ {
   "id": "xsrc_23853e649b19",
   "sha256": "23853e649b19e152cb94051af899a13c344f728090d34186cf7d9364c531e932",
   "kind": "lesson",
@@ -5056,6 +5560,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_238ce1c8b88e",
+  "sha256": "238ce1c8b88e340f775846d5e16d7f45971c785e4ab3f90408032050952be225",
+  "kind": "exam",
+  "course_id": null,
+  "label": "R Studio 1",
+  "pages": null
+ },
+ {
   "id": "xsrc_239c20d1f2a9",
   "sha256": "239c20d1f2a9a697a8d53231ff1137646a69e74864bac432ba70a05dbea1c535",
   "kind": "chapter",
@@ -5069,6 +5581,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "canonical data",
+  "pages": null
+ },
+ {
+  "id": "xsrc_23b82990c338",
+  "sha256": "23b82990c3381beb245f0537f65c2b154b0d3395ebcd7f38f8e483ce9f772b85",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -5141,6 +5661,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 157",
+  "pages": null
+ },
+ {
+  "id": "xsrc_249e4eb667ef",
+  "sha256": "249e4eb667efbeaead7e84c9b87b25d84f07187989ebc0522d57f1854fb8722a",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Sets, Functions, Relations",
   "pages": null
  },
  {
@@ -5232,6 +5760,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_2500e8a958d0",
+  "sha256": "2500e8a958d0d915ee5f5c5c5c7041169e6777e863a5696eb6049563aaca94fd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+  "pages": null
+ },
+ {
   "id": "xsrc_250a80c691d6",
   "sha256": "250a80c691d6ca6d8440b303e3cb862b66fa04d7132d195d3fd1a3f340a797b2",
   "kind": "guide",
@@ -5317,6 +5853,14 @@
   "kind": "pset",
   "course_id": null,
   "label": "Problem set 18",
+  "pages": null
+ },
+ {
+  "id": "xsrc_25669f79d32a",
+  "sha256": "25669f79d32abda1fa60a999040f5de4bc1151c11b85f7e6bbe8f21274040eed",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
   "pages": null
  },
  {
@@ -5408,6 +5952,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_26198954db82",
+  "sha256": "26198954db8296f65dbc6a07a8009a983055c5904efdad02e69eca72bde24ddb",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "lln clt",
+  "pages": null
+ },
+ {
   "id": "xsrc_261c38888c42",
   "sha256": "261c38888c427abda7c226b74f31199a17595de4e07cd049d58ac7d9f2918a0a",
   "kind": "guide",
@@ -5472,6 +6024,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_2671f1671bff",
+  "sha256": "2671f1671bffbc2b481d1a703c82d95f7eb3db102633377c520eaae23e971d46",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_267608997a98",
   "sha256": "267608997a98d418aba1ded511abcf767b72899e2be0926899bd7516e25c9e3a",
   "kind": "lecture_notes",
@@ -5528,6 +6088,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_2715dd26ba9f",
+  "sha256": "2715dd26ba9f603a6daf4f6bff9ca07dab397c368bf466af637606b3955adb20",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index template",
+  "pages": null
+ },
+ {
   "id": "xsrc_271dc42f2063",
   "sha256": "271dc42f2063914a5ad959c5022090a80fe408fc1624d9b2ae2766a25cd1224b",
   "kind": "chapter",
@@ -5560,11 +6128,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_27407ce11e40",
+  "sha256": "27407ce11e40471750c93b9057ad3a53b81818ce47186e3cc6bcff6591517e5f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_274d986e540b",
   "sha256": "274d986e540bfbb617a07c41a0980d27821038207dd8077c708a16241ffe7ced",
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 142",
+  "pages": null
+ },
+ {
+  "id": "xsrc_275314d7a6a1",
+  "sha256": "275314d7a6a1e3b666f1e6814fce40f56bd5867ec67fcba59dcdd33769fb05f6",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chao2015",
   "pages": null
  },
  {
@@ -5605,6 +6189,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "3",
+  "pages": null
+ },
+ {
+  "id": "xsrc_27b6fcea0e42",
+  "sha256": "27b6fcea0e4258e5a709e6486acb87f09adaba7f82c6e8ef9d4e620d53e1e62e",
+  "kind": "transcript",
+  "course_id": null,
+  "label": "LU Decomposition (transcript)",
   "pages": null
  },
  {
@@ -5661,6 +6253,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "description",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2838562ae325",
+  "sha256": "2838562ae3257bb04820d47093cc161d38fd0f8a271ae4d505d43e315b8d8163",
+  "kind": "guide",
+  "course_id": null,
+  "label": "5.4 Predictive Coding: Bringing Text Analytics to the Courtroom  (Recitation)",
   "pages": null
  },
  {
@@ -5781,6 +6381,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "vision transformer",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2929cde2ffb9",
+  "sha256": "2929cde2ffb9441555d97e232bec9e82fcfc6158c398a27ef79eb64d4aa84897",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "hyperopt api",
   "pages": null
  },
  {
@@ -5952,6 +6560,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_2a45bf445891",
+  "sha256": "2a45bf4458918950996302795c7bd2ecb2a754921171d0c2abb60c3c877d6b1e",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Distributions/F",
+  "pages": null
+ },
+ {
   "id": "xsrc_2a493571b8e4",
   "sha256": "2a493571b8e45c4d016738feb7440d9e57187fdeaaf86cf6d59b8c0aa225e440",
   "kind": "guide",
@@ -5965,6 +6581,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "Problem Set 5 - CS50x 2026",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2a66510de335",
+  "sha256": "2a66510de3356545da80a3ce2d64def2e2b23cac3daa37753eae3c027c8ea481",
+  "kind": "guide",
+  "course_id": null,
+  "label": "slides",
   "pages": null
  },
  {
@@ -6016,6 +6640,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_2ab0426938d4",
+  "sha256": "2ab0426938d4502769cadfc2945cadff6e3a491787951f1ac11705df383a5afc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "fx profiling tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_2abf9bb6d80f",
   "sha256": "2abf9bb6d80f315a59935447bb28c1f8d507c5a28cda7836c37d1fdfa3c25429",
   "kind": "lecture_notes",
@@ -6029,6 +6661,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2ae50efbd892",
+  "sha256": "2ae50efbd892fb329dbc4848592d9321994129c891f6dc1e550048b213cbded9",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 2 Moneyball Video 1 - 15.071 Spring 2017",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2ae9f2e557e0",
+  "sha256": "2ae9f2e557e0568c1143a7b4426711d098ae48e9f2c69176b593191b73de3ccf",
+  "kind": "guide",
+  "course_id": null,
+  "label": "9.3 eHarmony: Maximizing the Probability of Love",
   "pages": null
  },
  {
@@ -6080,11 +6728,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_2b38e7eaa6e7",
+  "sha256": "2b38e7eaa6e7849fb5b387219d9cfd4f7e745a7ace5d7296e683557850b7a274",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Quantifiers",
+  "pages": null
+ },
+ {
   "id": "xsrc_2b3e40ff21b5",
   "sha256": "2b3e40ff21b5c45f005300593a3937d218f4682e1c09ab0e3bf8a9397eed4da5",
   "kind": "lesson",
   "course_id": null,
   "label": "api basics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2b49b3636727",
+  "sha256": "2b49b36367272160299c5d05f1dd67814a41e6a04eca1c80d0051861da74d3b5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "export control flow model to onnx tutorial",
   "pages": null
  },
  {
@@ -6208,6 +6872,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_2bc2695b3169",
+  "sha256": "2bc2695b316979758c04c4d363e895519dd5d3713e699b0da66de9caff7f869a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2bdaff7a4539",
+  "sha256": "2bdaff7a4539c445247a3dd9b1e8a3905cd50d13b9a5cb1d588a13c423d3c1c4",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "gallant tauchen",
+  "pages": null
+ },
+ {
   "id": "xsrc_2be81d3aaa74",
   "sha256": "2be81d3aaa74f4ee22835765fcafa73375abf5c2dbd951867900d793d7a0af0d",
   "kind": "lesson",
@@ -6229,6 +6909,22 @@
   "kind": "lesson",
   "course_id": null,
   "label": "using postgresql",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2bfc32da24c3",
+  "sha256": "2bfc32da24c3165a91c1a308e4d7be8472e1bf8512695f5e517c99eda94a7100",
+  "kind": "guide",
+  "course_id": null,
+  "label": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2c01f97c79d5",
+  "sha256": "2c01f97c79d55386da1d51ba15524e6272e9d35e11dcae1f11528654e74890f2",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "cass fiscal",
   "pages": null
  },
  {
@@ -6269,6 +6965,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2c46a3bcb921",
+  "sha256": "2c46a3bcb921d732f4a6e54df2f334d89a623b742fe8f61b8fc7845abec853ef",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "cancer",
   "pages": null
  },
  {
@@ -6768,6 +7472,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_2f9df1613f33",
+  "sha256": "2f9df1613f334c02a6107be25d45312000dd5f1fb91972a50c9080858294d84c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_2f9e3ed82470",
   "sha256": "2f9e3ed82470bd9e9cf73d0cb99328d7b154f14dfd26ca212d3841949b757d01",
   "kind": "exercise",
@@ -6781,6 +7493,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 51",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2fb4d9ddc6ec",
+  "sha256": "2fb4d9ddc6ecf0f91bd20b25b1b6c4ce2b3ac53e359d5eec2c3ccdd7503ad811",
+  "kind": "guide",
+  "course_id": null,
+  "label": "falsePositives",
   "pages": null
  },
  {
@@ -7008,6 +7728,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_31a2b8c1eb82",
+  "sha256": "31a2b8c1eb82cb5f6a40572b3df6dfd5021583ed65eb7416c1843ec832503db5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "window",
+  "pages": null
+ },
+ {
   "id": "xsrc_31bdc30018ab",
   "sha256": "31bdc30018ab6c78cb883a809788ebb73c23d98935f16defc99c35ca5f1454ba",
   "kind": "guide",
@@ -7077,6 +7805,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "7.3 The Analytical Policeman: Visualization for Law and Order",
+  "pages": null
+ },
+ {
+  "id": "xsrc_32384dfbb230",
+  "sha256": "32384dfbb230947401b89125be8ec989dc0ff920f113cefef56786c3bc337fc2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "intro onnx",
   "pages": null
  },
  {
@@ -7184,6 +7920,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_32ea94e33d88",
+  "sha256": "32ea94e33d8847ca6ea680157d4bef86317e2c06e51e6f2844596635825ed64c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "toCurves",
+  "pages": null
+ },
+ {
   "id": "xsrc_32fedb2f48f7",
   "sha256": "32fedb2f48f71f5c7c38ad0e2bf083f140aa4a1fbd577610263eae12b6880857",
   "kind": "wiki_page",
@@ -7232,6 +7976,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_33495691f55e",
+  "sha256": "33495691f55ed1303ea470f437786d97b2e10bdef2e0b4cdf6655f7282b13d87",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Probability/Transformation of Probability Densities",
+  "pages": null
+ },
+ {
   "id": "xsrc_3374814258d8",
   "sha256": "3374814258d87afbaea6a4de498fdedd0caec83fcb0740e0a2a09b258e12eddf",
   "kind": "exercise",
@@ -7261,6 +8013,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "semi supervised",
+  "pages": null
+ },
+ {
+  "id": "xsrc_33aad5fd41b4",
+  "sha256": "33aad5fd41b44ce455d35ebe68eaae0cd859232c7b7803a4c67d93be6052b256",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "likelihood ratio process 2",
   "pages": null
  },
  {
@@ -7352,6 +8112,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_3457c47e0fc6",
+  "sha256": "3457c47e0fc634f1504d501c320ad9900406700aac88321cfc119f43b40e1865",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "rational learning re",
+  "pages": null
+ },
+ {
   "id": "xsrc_345b997dfe45",
   "sha256": "345b997dfe45c1a3ea5a596da59308b65821ea59e32231c430b557af23337b1e",
   "kind": "guide",
@@ -7400,6 +8168,30 @@
   "pages": null
  },
  {
+  "id": "xsrc_347180406c61",
+  "sha256": "347180406c610487974caf5165a1cc6787eee92e856c8f8c783818a716bae81e",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Topic: Fields/Solutions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_34796f8712dd",
+  "sha256": "34796f8712ddd1bff8e3abc0d37a8ea0b7dda12d1cf563dc2f7bf4362ad02331",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_347ef33f04ae",
+  "sha256": "347ef33f04ae8f4aaed4ea9cd7316b6416aaf9b5ede14d7fa03ce155b6317b98",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_348de224df4b",
   "sha256": "348de224df4b86be0c412b81c60fa6c2242e2ed6046460b359a36208dbcee514",
   "kind": "slides",
@@ -7421,6 +8213,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Introduction to Software Engineering/Testing/Unit Tests",
+  "pages": null
+ },
+ {
+  "id": "xsrc_34d5a3670407",
+  "sha256": "34d5a36704076028fd9330d40dd13cb7be6881e762caf315fdaf7129df6338ed",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "phillips credible policies",
   "pages": null
  },
  {
@@ -7536,6 +8336,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_3559db4bbd56",
+  "sha256": "3559db4bbd5608751398fd01bd94890c36c0ea987e41cd55bbdb0a83196fca1b",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "2",
+  "pages": null
+ },
+ {
+  "id": "xsrc_35608c1ef404",
+  "sha256": "35608c1ef404356da7ab3cbeac68988306673d99538bc4671db8222eafcca94e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "FSDP advanced tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_3560f658785d",
   "sha256": "3560f658785d13c5345e94b9498147d60e2d4ce7a077ca6bed2779b59c9900fa",
   "kind": "lecture_notes",
@@ -7576,6 +8392,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_357027a04860",
+  "sha256": "357027a048609c826145c9f67fbb6aba45e302ba87ca3e505d789b39ac9ba9aa",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "1",
+  "pages": null
+ },
+ {
   "id": "xsrc_3589ea9c6a72",
   "sha256": "3589ea9c6a726f14ab58158a43a18a1f49627843006efe714abfb433135fc8a4",
   "kind": "guide",
@@ -7600,6 +8424,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_35a8f1489348",
+  "sha256": "35a8f14893480a13763fa0d9d20cb80ad3226e380728c8dae52c2f2b1b81bc6a",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "5",
+  "pages": null
+ },
+ {
   "id": "xsrc_35dbd8239d76",
   "sha256": "35dbd8239d761e75b53637cf7a60512824b9fa6cc4d570675d42f14f131a8a28",
   "kind": "exercise",
@@ -7621,6 +8453,22 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 340",
+  "pages": null
+ },
+ {
+  "id": "xsrc_36089364fe1e",
+  "sha256": "36089364fe1e1358003ad0e52af4ba6921ecbeaf8e2c5c10248e0e4d582a2507",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "fcn",
+  "pages": null
+ },
+ {
+  "id": "xsrc_361491a4506c",
+  "sha256": "361491a4506c193d4da2f38a2e3a250c7bcb207140a108caf0f3470e6dc37c13",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "statistics",
   "pages": null
  },
  {
@@ -7677,6 +8525,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "text",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3664268fcba9",
+  "sha256": "3664268fcba97acd51c0c24cd58d798e4097134eb815b57102fd63403cea8d03",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
   "pages": null
  },
  {
@@ -7813,6 +8669,30 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Introduction to Software Engineering/Planning/Requirements Management",
+  "pages": null
+ },
+ {
+  "id": "xsrc_374ea61c4242",
+  "sha256": "374ea61c424251265508826e5e521db7569c1044f3eacfe8329b81d332ff7f15",
+  "kind": "guide",
+  "course_id": null,
+  "label": "sparse",
+  "pages": null
+ },
+ {
+  "id": "xsrc_375fc7d98e40",
+  "sha256": "375fc7d98e405c1c9993b52883925517fde05c25c5074866f82bb16fb8d95eb8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "custom function double backward tutorial",
+  "pages": null
+ },
+ {
+  "id": "xsrc_37656fef8a26",
+  "sha256": "37656fef8a2664ca20e1fd9f868a7e2f955721beac8c4f2a7322857c4ed18490",
+  "kind": "guide",
+  "course_id": null,
+  "label": "neural networks unsupervised",
   "pages": null
  },
  {
@@ -8032,6 +8912,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_38bebbd6e6b3",
+  "sha256": "38bebbd6e6b3f2b003f904835f6fc9d2b73f436a09d4ffab35442a0ebcb348ac",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Length and Angle Measures/Solutions",
+  "pages": null
+ },
+ {
   "id": "xsrc_38c330c51b31",
   "sha256": "38c330c51b316ffb021e61f35e5cd5d973b302c4902101b01fce052dc5c45970",
   "kind": "wiki_page",
@@ -8101,6 +8989,14 @@
   "kind": "slides",
   "course_id": null,
   "label": "Lecture 11: Understanding Program Efficiency: 2",
+  "pages": null
+ },
+ {
+  "id": "xsrc_395ade492874",
+  "sha256": "395ade4928746c776fe2a32e7bd47c9585d407b7655011a2e13dac50f9678b3a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -8224,6 +9120,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_3a75fa1bcbf7",
+  "sha256": "3a75fa1bcbf778434e67a3057176b1114035fb319e4607331f80911b1919ad6c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "data parallel tutorial",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3a8596eaf795",
+  "sha256": "3a8596eaf795cd1a394d1633481be193ba6f0828bc9f81fc4930d88ccfe4687b",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Changing Representations of Vectors/Solutions",
+  "pages": null
+ },
+ {
   "id": "xsrc_3a8ea328d083",
   "sha256": "3a8ea328d0838cb2bf6b04a7eb4012ee34302ded11f9f951ef73b573a67878e0",
   "kind": "exercise",
@@ -8285,6 +9197,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 519",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3ad3bf191e18",
+  "sha256": "3ad3bf191e18c1d4541ca64b6de5dddf1b06a4181393a50946dc10957f1aa70d",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem set 18",
   "pages": null
  },
  {
@@ -8384,6 +9304,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_3b5ab40fdbd4",
+  "sha256": "3b5ab40fdbd43e7167bf5cf22797fb4aee944082ef6a3be8bf69865e8b45e1d1",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 5: Graph Neural Networks",
+  "pages": null
+ },
+ {
   "id": "xsrc_3b5b5a437f18",
   "sha256": "3b5b5a437f18de8bb07baf90916e74d6189a058e15e7e6363c60f48b0180697d",
   "kind": "transcript",
@@ -8421,6 +9349,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "glove pretraining",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3ba404760925",
+  "sha256": "3ba4047609257e2fdc4117800c7b1aa04da54b75bba3ac5b4c1ca7c018c3f32a",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "phillips escaping nash",
   "pages": null
  },
  {
@@ -8509,6 +9445,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Augmented Matrices",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3c41bd581e64",
+  "sha256": "3c41bd581e641d83b1a89b6e20a62109521f1478d86a2fa980aeba43ca86db15",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mosaic memory profiling tutorial",
   "pages": null
  },
  {
@@ -8648,6 +9592,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_3d1d5fa7306e",
+  "sha256": "3d1d5fa7306e865b58565b3cda03b99d1ce45db4a595ac2c4f38368aa632743f",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "3",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3d5cf69257a6",
+  "sha256": "3d5cf69257a6d6423c05ed95edf3565628cb83d76bd418b482ba0d28be465f3b",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "von neumann model",
+  "pages": null
+ },
+ {
   "id": "xsrc_3d6833a0a6cc",
   "sha256": "3d6833a0a6cc630bb60b2c0ed90d970fa6bbba907e8f02f6bd87eacb21100d77",
   "kind": "guide",
@@ -8720,11 +9680,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_3dd4e7d3646c",
+  "sha256": "3dd4e7d3646cd918efe30c1d2381b49b5e630d284126caf0a308076a6446df23",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_3df1c88af6a0",
   "sha256": "3df1c88af6a029312451edd9c3688df4e864929091bd56e25133d69b50947840",
   "kind": "lesson",
   "course_id": null,
   "label": "project recipes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3df1fa8d0753",
+  "sha256": "3df1fa8d07533bbeaa3d850a50fd0c6798cc7a975d9eb010af42c0faa6f2bc40",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Numerical Methods/Numerical Comparison of Statistical Software",
   "pages": null
  },
  {
@@ -8880,6 +9856,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_3f0e8a4bfb9e",
+  "sha256": "3f0e8a4bfb9e8148f9c265ffb695d17fb2e3f3d36ee8cd1977026b84c371ab92",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Focus3TableStatic",
+  "pages": null
+ },
+ {
   "id": "xsrc_3f5692887de6",
   "sha256": "3f5692887de6a36ce889d958b93990f2ce21859333e376421fa0c16bc41ca235",
   "kind": "lesson",
@@ -8968,6 +9952,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_3ff81376da42",
+  "sha256": "3ff81376da42d4d9c15a8ba706e5faf041822b23fe0c4762a1099cda98f8328f",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "3",
+  "pages": null
+ },
+ {
   "id": "xsrc_4001aa38d5dc",
   "sha256": "4001aa38d5dc0a0708d41f1e4483bebeeede27b0b07465dd6590a6efd35fc4c1",
   "kind": "guide",
@@ -9000,6 +9992,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_40606401e1ca",
+  "sha256": "40606401e1ca0c003ad193c4520fa95a1b248fa9975808f2968a8adb32c05e0e",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "survival soln",
+  "pages": null
+ },
+ {
   "id": "xsrc_406a2d5c298d",
   "sha256": "406a2d5c298d9c5fa2db9c0de7015858d2b6f0ec5959108722e46224e9ccc2c1",
   "kind": "lesson",
@@ -9013,6 +10013,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_40907ba5ba50",
+  "sha256": "40907ba5ba5096e1d192299e3e57229dd8b73ec0ad63d06238515867314a5661",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Lab 0",
   "pages": null
  },
  {
@@ -9048,6 +10056,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_40d9cc17db37",
+  "sha256": "40d9cc17db371e661d0fe8546a6e19f81a092ada2c5b51312afd1644453a092e",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "regress soln",
+  "pages": null
+ },
+ {
   "id": "xsrc_40eb41c4ec9d",
   "sha256": "40eb41c4ec9dca5586ba0d2479cc3025c5bf675e14b4aeb2d01145ba1e64d914",
   "kind": "lesson",
@@ -9069,6 +10085,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "description",
+  "pages": null
+ },
+ {
+  "id": "xsrc_410a4749431f",
+  "sha256": "410a4749431f1154bcf58a646fc07f8ac8654fd4aa18c45398db92b77ddbd00f",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
   "pages": null
  },
  {
@@ -9184,6 +10208,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_4226f7954337",
+  "sha256": "4226f79543370aa9ea5c2ddea95e14723ff9335e358627a2c6dfca7d1f970386",
+  "kind": "guide",
+  "course_id": null,
+  "label": "article",
+  "pages": null
+ },
+ {
   "id": "xsrc_42340b35c7c6",
   "sha256": "42340b35c7c650f17c046f747054c067ba9d75c11c1989976639f652c237df02",
   "kind": "exercise",
@@ -9205,6 +10237,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Comparing Set Descriptions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_424ca9518c75",
+  "sha256": "424ca9518c75c11471a81930b60aa544a4d4b7b87ea5b35696a449dd04369c72",
+  "kind": "guide",
+  "course_id": null,
+  "label": "demo",
   "pages": null
  },
  {
@@ -9288,6 +10328,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_42ab3b9dec5b",
+  "sha256": "42ab3b9dec5b2026015c8742801e7bcfd59c72e8baefa4dfd4082c1fea1f7912",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_42ab48ad507b",
   "sha256": "42ab48ad507b8a598905b81d20f5686f4da2b5729ef465206f6cb5b11eafcae6",
   "kind": "guide",
@@ -9325,6 +10373,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Map and understand a user's whole problem",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4301ba7093c1",
+  "sha256": "4301ba7093c185cf58df5bdd21f7e138f70cdf27590dafcce5e73708cddaced1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "model evaluation",
   "pages": null
  },
  {
@@ -9456,6 +10512,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_43b0310edc54",
+  "sha256": "43b0310edc5455d17862719988a16f845867261dd2950e40892ae109005c7fe2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.3 Radiation Therapy: An Application of Linear Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_43b0f96538bc",
   "sha256": "43b0f96538bc34ca41ec5dfcd8f30707afca6089ba83112d46c5e00ea00203cd",
   "kind": "slides",
@@ -9525,6 +10589,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "5.5 Assignment 5",
+  "pages": null
+ },
+ {
+  "id": "xsrc_442203780472",
+  "sha256": "4422037804728bd32aa18329db5700ef6c3149f8ac9915527c97f3197085c8ae",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "chow business cycles",
   "pages": null
  },
  {
@@ -9624,6 +10696,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_44d46a8cc80b",
+  "sha256": "44d46a8cc80baa225ac8133ba0556b8fec33194fa81c1a95c8395f63742f304f",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 17: Out-of-Distribution Generalization",
+  "pages": null
+ },
+ {
   "id": "xsrc_44d67ef69eb4",
   "sha256": "44d67ef69eb4687e6e0f6012b806a06c365260c9cd0f95380aaeaf6dc453ebae",
   "kind": "lesson",
@@ -9645,6 +10725,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "instructions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_44ebdf94f5d4",
+  "sha256": "44ebdf94f5d4260da014296bc45c0f85789955ff392a2dc6feddc8c0c8df4161",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "os time iter",
   "pages": null
  },
  {
@@ -9792,6 +10880,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_4643a7d2fe93",
+  "sha256": "4643a7d2fe9391cc3bc68dcca8c7ff9b54aac90c4e58d96096c0f5c344a712b9",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "neumf",
+  "pages": null
+ },
+ {
   "id": "xsrc_46451df26879",
   "sha256": "46451df2687942cb937a9e88b68b222d52239e32baea43de3a6983eb0b760d93",
   "kind": "exercise",
@@ -9813,6 +10909,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_466f8c01b585",
+  "sha256": "466f8c01b5859145a9a6ba84394947fc4339b96809d96641d4d092c22a575b54",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "CartPole RL PyTorch",
   "pages": null
  },
  {
@@ -9845,6 +10949,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_46d19a683556",
+  "sha256": "46d19a6835560348b762c7bdcfe23afe2b9297bdb9279566d89a83e1363f8101",
+  "kind": "guide",
+  "course_id": null,
+  "label": "9.3 eHarmony: Maximizing the Probability of Love",
   "pages": null
  },
  {
@@ -10064,6 +11176,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_486e92440c8f",
+  "sha256": "486e92440c8ffbc509130929f33c57f2dba05cfebdfab90082ede587cc2924a0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "calibration",
+  "pages": null
+ },
+ {
   "id": "xsrc_486f17a14274",
   "sha256": "486f17a142745e113fdfe662f211293958e29714afafcca120c9803f9df15795",
   "kind": "chapter",
@@ -10128,6 +11248,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_48ff5cb8f653",
+  "sha256": "48ff5cb8f653cad47eb7d38a38ddc1a80c5f174fb98dcc10f6afe10c5e80c2cf",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "PyTorch Fundamentals",
+  "pages": null
+ },
+ {
   "id": "xsrc_490787c70ec6",
   "sha256": "490787c70ec6a83264a623db556411e9cff6e374732fcfd1ac6c958a3b2426a8",
   "kind": "exercise",
@@ -10152,6 +11280,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_492307482e33",
+  "sha256": "492307482e3358402d659838582432800ab12ea25c921fecba77312b82d53e3b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_492a3ec43663",
   "sha256": "492a3ec43663f9ad876502ce4eef4efe63aec82247ed0dd4109992f374f78abc",
   "kind": "lesson",
@@ -10173,6 +11309,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Linear Independence",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4952e4a689b6",
+  "sha256": "4952e4a689b6b72ae4facdd7b87ec863335592571eea420aab8f81f95069e536",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "Quiz 6 - CS50's Introduction to Artificial Intelligence with Python",
   "pages": null
  },
  {
@@ -10213,6 +11357,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "online chat",
+  "pages": null
+ },
+ {
+  "id": "xsrc_49abec6cbb20",
+  "sha256": "49abec6cbb206c2ccda2b7a0a2042fa29e2ca30f97dc6980e33c31ae20998abf",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure7",
   "pages": null
  },
  {
@@ -10304,6 +11456,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_4a28e31d54be",
+  "sha256": "4a28e31d54be809b2e52f018a514b597c00e390e3e36727afed9fe9091139431",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
+  "pages": null
+ },
+ {
   "id": "xsrc_4a3560b54403",
   "sha256": "4a3560b5440319a06c0e9db34c61bb4522518cbf0e57333df10c3afe275743c2",
   "kind": "guide",
@@ -10312,11 +11472,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_4a46afea3ffb",
+  "sha256": "4a46afea3ffb5d0366069c291499ff61adc7354c302cee8fce700ddd91a697ce",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure multi ref",
+  "pages": null
+ },
+ {
   "id": "xsrc_4a4903527f20",
   "sha256": "4a4903527f20463b5569d9e3449a3ca0621b83d5e23b227e754fecfd1fe3768d",
   "kind": "lesson",
   "course_id": null,
   "label": "Don\u00e2t Panic! - CS50's Introduction to Databases with SQL",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4a4fa7388979",
+  "sha256": "4a4fa7388979e29af2a0bdc9db1c0703befaa3b77baf3857b4fd282c0841ecd2",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "summary",
   "pages": null
  },
  {
@@ -10456,6 +11632,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_4b5bfdd0b6a9",
+  "sha256": "4b5bfdd0b6a9e58f2941eea99625954963ecd3ed42fa2f6c0e00e7344c5a0376",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_4b6f9adc6e31",
   "sha256": "4b6f9adc6e31c0be68b75f3e720ad6e7005efa940ed4c529d89972cbc7233161",
   "kind": "wiki_page",
@@ -10536,6 +11720,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_4c5e0746ae40",
+  "sha256": "4c5e0746ae400a68a247d478249d7578cff06bf34ab96a561553deb3c8effc8b",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "lq bewley complete markets",
+  "pages": null
+ },
+ {
   "id": "xsrc_4c7952d35775",
   "sha256": "4c7952d35775cac7a763fb86a2a581d323dd9d635b8d52490eca756813a39461",
   "kind": "lecture_notes",
@@ -10584,6 +11776,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_4ca163945a65",
+  "sha256": "4ca163945a6547024c1c3cac0c441e65fe2b7e4834a77a60f3cd278ad6342c4c",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "6",
+  "pages": null
+ },
+ {
   "id": "xsrc_4ca4d835f1a6",
   "sha256": "4ca4d835f1a676f17e608abd03e33608903698644c7b2028ebf0f994e9a725e6",
   "kind": "guide",
@@ -10616,6 +11816,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_4ccde95d6def",
+  "sha256": "4ccde95d6def9b56e59aafada12222c88e53e2ba3396386da2503e3405b33ccb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ClassGrids",
+  "pages": null
+ },
+ {
   "id": "xsrc_4cd270ad221d",
   "sha256": "4cd270ad221d2155641644ef6a591f757c9bb5a6f031025901127dc8b9c05985",
   "kind": "lesson",
@@ -10637,6 +11845,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4cf0db7c0ec0",
+  "sha256": "4cf0db7c0ec00ddda8ed98e8c4704d416320857dd08199405c8101a0c58f17a6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4cf71ffb244f",
+  "sha256": "4cf71ffb244f93fb5da39aa9954f6035f3fac0cac2b137abfff8c1a8c4feb742",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
   "pages": null
  },
  {
@@ -10880,6 +12104,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_4e35ee75d025",
+  "sha256": "4e35ee75d0253e50d7378aa7b4e99e8772d17d6a0576683d888b4adf58e52d69",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4e49e693d1a3",
+  "sha256": "4e49e693d1a3c5befbdb2b1a3324d23c636dbab64d0f9770daa47558fa2a6dc3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ActivationVecVis",
+  "pages": null
+ },
+ {
   "id": "xsrc_4e4d47c648e2",
   "sha256": "4e4d47c648e2873c98e5ad1a3811d6bf793d2cdacf2f688a3ab046f90cc765dd",
   "kind": "exercise",
@@ -10917,6 +12157,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Structured Query Language/DELETE 1",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4eb5a10299e0",
+  "sha256": "4eb5a10299e0e4509d5b6e651484b0bb257b318c3d59d2b7aac443adcff71d45",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Testing Data/t-tests2",
   "pages": null
  },
  {
@@ -11013,6 +12261,14 @@
   "kind": "transcript",
   "course_id": null,
   "label": "Lecture 24: Markov Matrices; Fourier Series (transcript)",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4f409975d83a",
+  "sha256": "4f409975d83af0c56c1fd37ccdc1a0f1e2823b8bb7cca5f6408c60e3066dd82e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Focus1Static",
   "pages": null
  },
  {
@@ -11240,6 +12496,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_5058a04e7401",
+  "sha256": "5058a04e740105034f9b2d217f3783bf92b0ee1cfa71c858c54b63b99f4b593b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure decoy mnist",
+  "pages": null
+ },
+ {
   "id": "xsrc_505930f73427",
   "sha256": "505930f734274988d802652eb90f5126da1d7052f1a49b6fa2aa48e59c0810d7",
   "kind": "wiki_page",
@@ -11253,6 +12517,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "6. Have a multidisciplinary team",
+  "pages": null
+ },
+ {
+  "id": "xsrc_50997e9e02a0",
+  "sha256": "50997e9e02a0c6d25c6c4183d23c30c92e1729323dc44c6cfb1703a12803a3da",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
   "pages": null
  },
  {
@@ -11293,6 +12565,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "blaster",
+  "pages": null
+ },
+ {
+  "id": "xsrc_50b98407aacc",
+  "sha256": "50b98407aaccd99aa7147560d51175c5b3d11d81e8d2223d33cd2cf81aaddf70",
+  "kind": "guide",
+  "course_id": null,
+  "label": "compiled autograd tutorial",
   "pages": null
  },
  {
@@ -11485,6 +12765,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "Birthdays - CS50x 2026",
+  "pages": null
+ },
+ {
+  "id": "xsrc_524c1ae014be",
+  "sha256": "524c1ae014be3b2ba046eea1dd22cc180120dafed13285f0f5dd6f6223cb4e57",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "environment and distribution shift",
   "pages": null
  },
  {
@@ -11760,6 +13048,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_54a13bf73e33",
+  "sha256": "54a13bf73e33abb0df24010cf6b4abdf12046aca18527e984cfce18bd0dcfe56",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "movielens",
+  "pages": null
+ },
+ {
   "id": "xsrc_54ab91b42a84",
   "sha256": "54ab91b42a847218ee361ef5da31910624e01d581dfbde7027beba12c80ccfd7",
   "kind": "exam",
@@ -11800,11 +13096,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_55242e42ff80",
+  "sha256": "55242e42ff80ee0307b3845d8032ad5eac31f7da17120f680716364eff57282f",
+  "kind": "slides",
+  "course_id": null,
+  "label": "Lecture 13: Classification",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5525e879fcd7",
+  "sha256": "5525e879fcd7c32b5311010541e56632b907d436dd1021e3556eb59a09e17f7a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_55511a5d6cbf",
   "sha256": "55511a5d6cbfee26f17143410bef512bcf67f7c4df81afb121990f68872fac89",
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Topic: Linear Recurrences/Solutions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_55513aa469f9",
+  "sha256": "55513aa469f92e2882088e6f985986b07005972d32108063ef9875e3c1bdc5ac",
+  "kind": "slides",
+  "course_id": null,
+  "label": "Lecture 15",
   "pages": null
  },
  {
@@ -11901,6 +13221,14 @@
   "kind": "exam_solution",
   "course_id": null,
   "label": "Finger Exercises Lecture 17 Solutions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_55fdc4e02d4a",
+  "sha256": "55fdc4e02d4a7e6e01979869a8564ae86eccc70c610b21a4fdd8f8f10bfcd133",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Probability/Set Theory",
   "pages": null
  },
  {
@@ -12048,6 +13376,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_56d5853c6eee",
+  "sha256": "56d5853c6eee637c01e3c8d41955361cfe48f1bee5fc459f375d301103923031",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Nilpotence",
+  "pages": null
+ },
+ {
+  "id": "xsrc_56fa6817795f",
+  "sha256": "56fa6817795fbe67a7ebaf187bf9f2c94980b1f5027526fd59336424b7fb3126",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_570b284b4ce6",
   "sha256": "570b284b4ce6563aaa19725705f2454f17edc6dae7aeabf1b3f3c8001a986be0",
   "kind": "lesson",
@@ -12112,6 +13456,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_573819e41f43",
+  "sha256": "573819e41f4312c4d5089d61ce666d376fd17d7ae49ac3f1df7ba0aaaae78f9f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ddp tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_574333e4960d",
   "sha256": "574333e4960dfde535bda48e7ccc14a91364eb19716427d5fb065e16d96bad7d",
   "kind": "exercise",
@@ -12125,6 +13477,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "TrainingTricks",
+  "pages": null
+ },
+ {
+  "id": "xsrc_574a6f9d8b8f",
+  "sha256": "574a6f9d8b8f65b92604c705ead96f5585deeb73fdc3b82eb79bf60412bacb48",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
   "pages": null
  },
  {
@@ -12165,6 +13525,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "pooling",
+  "pages": null
+ },
+ {
+  "id": "xsrc_57d5ee258fbd",
+  "sha256": "57d5ee258fbd3e044a8d8ed5718f471d037d55f16e3b5ea4311c16a7d3049137",
+  "kind": "guide",
+  "course_id": null,
+  "label": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
   "pages": null
  },
  {
@@ -12245,6 +13613,22 @@
   "kind": "exercise",
   "course_id": null,
   "label": "canonical data",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5866b3d89927",
+  "sha256": "5866b3d89927a6ce450e53424c7e01ad9e4441e2565ebea18886db5d3d857d90",
+  "kind": "guide",
+  "course_id": null,
+  "label": "article",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5870112481c8",
+  "sha256": "5870112481c875fa888588e6a89d68f11377e93878f2922f0c44ae9e4d1dfcfd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index template",
   "pages": null
  },
  {
@@ -12408,6 +13792,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_59bff69d859f",
+  "sha256": "59bff69d859fb6cc13dc35451f97e077a68a2b34272cf6ae8844884f17c24c71",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "harrison kreps",
+  "pages": null
+ },
+ {
   "id": "xsrc_59c35957efd7",
   "sha256": "59c35957efd73e3681ef30d73392e74b4ba025bcf40505b40b2218e54ae1274a",
   "kind": "chapter",
@@ -12477,6 +13869,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5a3e3acec374",
+  "sha256": "5a3e3acec374be7240df5b77eed3936fb253a00f1d84d998e99b2ec3b7b75c49",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem set 18",
   "pages": null
  },
  {
@@ -12664,6 +14064,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_5bc30fc81304",
+  "sha256": "5bc30fc813049895470682a74e7685025526dc6f2298d583eb6db8354b83118d",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 6 Watson Video 1 - 15.071 SPring 2017",
+  "pages": null
+ },
+ {
   "id": "xsrc_5bcf30aa01b0",
   "sha256": "5bcf30aa01b0f1ed137f777168ce3af760000c399f513276d0b8427aea0fe083",
   "kind": "exercise",
@@ -12749,6 +14157,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 76",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5c35f9f5159f",
+  "sha256": "5c35f9f5159fe238db30bdb81c536825208f36c4c65047c4ae79b5072cc2b17e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.3 Radiation Therapy: An Application of Linear Optimization",
   "pages": null
  },
  {
@@ -12888,6 +14304,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_5cf26565e348",
+  "sha256": "5cf26565e3487bcdc39e9ec481798a2f0f14aa32add3597c335cf0c73c87738e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "tuning",
+  "pages": null
+ },
+ {
   "id": "xsrc_5cf78eb97e58",
   "sha256": "5cf78eb97e58e9e3ee9b412f5d3fb166286ae389eef4db25737542f15559b113",
   "kind": "exercise",
@@ -12912,6 +14336,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_5d12d5bbb6be",
+  "sha256": "5d12d5bbb6beada431b0c8bf3e27db2311f0d738ba602b08353ec1282d551cb8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "fgsm tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_5d133f47660a",
   "sha256": "5d133f47660a50a8ddf16788409a22452e3c28ce2e46c14269d9b50b27fcd237",
   "kind": "chapter",
@@ -12933,6 +14365,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "height",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5d2ddbd64a29",
+  "sha256": "5d2ddbd64a297e1f55488fee93e8d7498bbc43290dd8d62e2e487dfcb5afa1e9",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 18 notes",
   "pages": null
  },
  {
@@ -12965,6 +14405,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 330",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5d463a6827ea",
+  "sha256": "5d463a6827ea4765e947082d8a1aa07e285da35b872226b3b77d41416659d0f5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -13080,11 +14528,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_5e349b24d853",
+  "sha256": "5e349b24d8534864f595f9e16d35843887e0226b0c25435b51eeaa55dfe75d64",
+  "kind": "guide",
+  "course_id": null,
+  "label": "inductor debug cpu",
+  "pages": null
+ },
+ {
   "id": "xsrc_5e48a1e0d8d5",
   "sha256": "5e48a1e0d8d56c53fffdf3478e3704571892974ae58e331a471f3cd984f4c424",
   "kind": "slides",
   "course_id": null,
   "label": "Class 10 Slides: Introduction to Statistics; Maximum Likelihood Estimates",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5e562cc514f4",
+  "sha256": "5e562cc514f43d54c38c13cc4f1d08679bdb90604ce57c93ea187099b9cf3092",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "IntroKeras",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5e592092ef5b",
+  "sha256": "5e592092ef5b47c3a32c7386f2a9dedc26dc424e5c4f6f9207bfd58a4fc36e4d",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "sh intro",
   "pages": null
  },
  {
@@ -13256,6 +14728,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_5f3da22fab89",
+  "sha256": "5f3da22fab89a867d9f11d96171c35429b78f9f4af25ff8864e71d03a6a10f50",
+  "kind": "guide",
+  "course_id": null,
+  "label": "biclustering",
+  "pages": null
+ },
+ {
   "id": "xsrc_5f41b0ebf684",
   "sha256": "5f41b0ebf6844a96372e103e3dd0efe0341ea959532896a340be13d0c8c23275",
   "kind": "chapter",
@@ -13328,11 +14808,43 @@
   "pages": null
  },
  {
+  "id": "xsrc_5f90b6b0abdd",
+  "sha256": "5f90b6b0abdd8fc285f163551e3f637b116d86d5dabc06bc458295d741eb491b",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Factoring and Complex Numbers: A Review",
+  "pages": null
+ },
+ {
   "id": "xsrc_5f919e78f294",
   "sha256": "5f919e78f2941daa4761fcf5bad7135af7f7b3edafbd4279dde1987fb70ef568",
   "kind": "lesson",
   "course_id": null,
   "label": "prob matrix",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5f932cc85a62",
+  "sha256": "5f932cc85a629fbeb527667c818020b9ab0d15de6e8e8e265b2b6a69e0348530",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5f9b99a7c1cb",
+  "sha256": "5f9b99a7c1cb8d5ebee6dd81e1b5b6ed3a6fb042f481b56c55dc63ad90a00212",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "read write",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5f9de74a5bd7",
+  "sha256": "5f9de74a5bd79f979d3cc6952d47dbda186277d6a158fdfe429fda026b2731aa",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure6",
   "pages": null
  },
  {
@@ -13464,6 +14976,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_60931e8df98a",
+  "sha256": "60931e8df98a4138b9f1b5544ef81fcb1ba6438a616e4cc6ff0c0f91f474366f",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "bert pretraining",
+  "pages": null
+ },
+ {
   "id": "xsrc_60bdd40d41f1",
   "sha256": "60bdd40d41f1df8c560c5225790e78e696efe5127025b30e1671ca37afe1eaba",
   "kind": "exercise",
@@ -13477,6 +14997,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_60d76ec776c8",
+  "sha256": "60d76ec776c803cbb7ae764a3a5a4e9b9309450448ab65c9ad73dc21ce202f11",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "AdversarialCat TF",
   "pages": null
  },
  {
@@ -13736,6 +15264,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_62ca052a4ea9",
+  "sha256": "62ca052a4ea9d785b32fa4b91c06d69f9b4ad9134bddd731191b168cd60f372e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "article",
+  "pages": null
+ },
+ {
   "id": "xsrc_62d23d5220e1",
   "sha256": "62d23d5220e1e3ba9a7b042ffdece3069eb5d3b9e81dda810f364ab5b926a6b9",
   "kind": "guide",
@@ -13797,6 +15333,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Recitation 13",
+  "pages": null
+ },
+ {
+  "id": "xsrc_63516bdf9482",
+  "sha256": "63516bdf9482eeb8be538e3308999f6f824096f560e3f93e3b6057a939a8a761",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -14008,6 +15552,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_64cb81754528",
+  "sha256": "64cb81754528aa46387beb8411db8debf840a72fb1550efedb44f549c9819adf",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 24: Inference Methods for Deep Learning",
+  "pages": null
+ },
+ {
   "id": "xsrc_64cb83d00ece",
   "sha256": "64cb83d00ece53baeff65c7874acf1174fd4058d1a0ebb95276b6cac2641a645",
   "kind": "lecture_notes",
@@ -14136,6 +15688,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_658c0526138a",
+  "sha256": "658c0526138a5294a1e5613a59125bb0163c36aaa5ce675565431e47246d4e45",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Jordan Form",
+  "pages": null
+ },
+ {
   "id": "xsrc_658dea75f3f9",
   "sha256": "658dea75f3f9373ac737c3b603a3d88486943c2c196f68c48f059c51ec8d275a",
   "kind": "lecture_notes",
@@ -14165,6 +15725,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "dirichlet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_65d2cc7edb19",
+  "sha256": "65d2cc7edb1948fae4cf7489a6dd8f7cc645d104c9ae2e7b72d5b2aba088f4ee",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.5 Assignment 8",
   "pages": null
  },
  {
@@ -14368,6 +15936,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_6772184985ad",
+  "sha256": "6772184985ada4f4045f62a124811d5a3a6ff4c392eb4b8264297fdf94d18d1d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.3 Radiation Therapy: An Application of Linear Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_67797555feb6",
   "sha256": "67797555feb6960ec1b05c5ed1b5d44f573d8c2b6898e4a86897cef01c42aca2",
   "kind": "wiki_page",
@@ -14392,6 +15968,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_67a81fefa390",
+  "sha256": "67a81fefa390ddb25d151095ecab656f22361a7e2d3aa7e0352ef69f94bfc9ad",
+  "kind": "guide",
+  "course_id": null,
+  "label": "dist tuto",
+  "pages": null
+ },
+ {
   "id": "xsrc_67a96e6c656c",
   "sha256": "67a96e6c656c9388f475c77667ee0e9a4977d149ed358aa8d42487a34c558751",
   "kind": "chapter",
@@ -14405,6 +15989,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "canonical data",
+  "pages": null
+ },
+ {
+  "id": "xsrc_67c25adc5f3d",
+  "sha256": "67c25adc5f3d858caa8dae38921948094be9b632264e7b751582598905f209b7",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "multiple gpus concise",
   "pages": null
  },
  {
@@ -14464,6 +16056,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_67ff3cad542f",
+  "sha256": "67ff3cad542f2da230915a15fdb25556172b160b5d98a2937c76e6865cfee2c4",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
   "id": "xsrc_680bfaf765d4",
   "sha256": "680bfaf765d441fbf2a3f25b81fb57ae64d1dbb36dd58b244bf4bf958b734d0c",
   "kind": "lecture_notes",
@@ -14501,6 +16101,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 18 notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_68473afdc78c",
+  "sha256": "68473afdc78c38b6ae746d1d164f16bcc5b88915a04c7edaa57cb2b363d79607",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 9 eHarmony Video 1 - 15.071 Spring 2017",
   "pages": null
  },
  {
@@ -14552,6 +16160,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_68b1b2c42cc2",
+  "sha256": "68b1b2c42cc2c0114f2b75af6a3b3c5bac0a067c39ee15223ea2790e6a958e73",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_68bf41f66ae9",
   "sha256": "68bf41f66ae958ffb77cc7d7651fe492b561b22b4e89955efb5a5dfc8b460d09",
   "kind": "lesson",
@@ -14581,6 +16197,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "social",
+  "pages": null
+ },
+ {
+  "id": "xsrc_68e48a842410",
+  "sha256": "68e48a842410169d167992c56fecd1c92d5b83cafeb6a87c1925126a371e75ae",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
   "pages": null
  },
  {
@@ -14637,6 +16261,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "description",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6960bdad7460",
+  "sha256": "6960bdad7460d459b16ef8505322d0cef3a29307717b18b5a728a3e42146ca8e",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Direct Sum",
   "pages": null
  },
  {
@@ -14888,6 +16520,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_6b7af74b4fdb",
+  "sha256": "6b7af74b4fdbe7891f9697abdd9bd3618ef9450b9670068f6826783f4e42e02f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+  "pages": null
+ },
+ {
   "id": "xsrc_6b9f1713cc73",
   "sha256": "6b9f1713cc73a40aa3a651ac7281cd6aa1020e3181c756b430e38360a8a4d7f6",
   "kind": "guide",
@@ -15016,6 +16656,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_6c476c057711",
+  "sha256": "6c476c057711239e2ed09f6781f70f8db4889781995a6d18d0aa5351bdd78a08",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "mix model",
+  "pages": null
+ },
+ {
   "id": "xsrc_6c5e48f0ce17",
   "sha256": "6c5e48f0ce1765e0f7f37bc935eb17d705511775fc11f757a0588efe745a1fa3",
   "kind": "lesson",
@@ -15064,6 +16712,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_6cbbf9de72b1",
+  "sha256": "6cbbf9de72b1acca550416f3f5d86d689cac97c6e67b0a09b04f2393ac9a7f54",
+  "kind": "guide",
+  "course_id": null,
+  "label": "torch compile tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_6ce08a4eb722",
   "sha256": "6ce08a4eb722b26d21d98f073f24ab869dab4f3d536f58c5dfe90f7a6a31c0da",
   "kind": "pset",
@@ -15077,6 +16733,30 @@
   "kind": "guide",
   "course_id": null,
   "label": "kj method",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6d048ed7c14b",
+  "sha256": "6d048ed7c14b8c5bd1d590e40c6007c2d3c4506c442e2ed79928ec313ed8f6fa",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Singular Value Decomposition",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6d065237901c",
+  "sha256": "6d065237901c8cc4b37e13396d66467c5f76a576a17e20b3a4e281d133e18925",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "ifp opi",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6d0e8141390b",
+  "sha256": "6d0e8141390b2053cbd78f70208c5d005b5333385a9ab31252eac0372cb4f49f",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "equalizing difference",
   "pages": null
  },
  {
@@ -15173,6 +16853,14 @@
   "kind": "exam",
   "course_id": null,
   "label": "Computer System Engineering, Design Project Final Rubric",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6da359e71864",
+  "sha256": "6da359e7186418cf93e09d7dbc11ced33fa60e8ed66bc3d293a83f5bb63db9e5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
   "pages": null
  },
  {
@@ -15320,6 +17008,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_6e5a437f7adf",
+  "sha256": "6e5a437f7adffa83680f17416ca4fbbdf1574e1622b0c9b2bccb73536a271cf4",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 6: The Method of Moments",
+  "pages": null
+ },
+ {
   "id": "xsrc_6e75e9728332",
   "sha256": "6e75e9728332b2272a423260497ece1294dd1dd5943bc1fb5cce7c6a407468bb",
   "kind": "lesson",
@@ -15373,6 +17069,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "3.2 Modeling the Expert: An Introduction to Logistic Regression",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6ec0ec7d27be",
+  "sha256": "6ec0ec7d27be0610345ff62e447b73dcd138bb29a276c57d2c1e4990176d8088",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.3 Radiation Therapy: An Application of Linear Optimization",
   "pages": null
  },
  {
@@ -15469,6 +17173,14 @@
   "kind": "transcript",
   "course_id": null,
   "label": "Lecture 23: Expectation and Variance (transcript)",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6f446665bb94",
+  "sha256": "6f446665bb947fcd36caf2642183d53ae52a7a2abdaff02953fe9c3dcea13d90",
+  "kind": "guide",
+  "course_id": null,
+  "label": "tensorboard tutorial",
   "pages": null
  },
  {
@@ -15656,6 +17368,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_702d3b26cb58",
+  "sha256": "702d3b26cb5818bb187a26223acf882a295dd068f76fb10ccd440238838d8b1e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
   "id": "xsrc_702dc9f19988",
   "sha256": "702dc9f19988e1b3a17b6f1e9bc4815a6c10bbd1af3fa42f217fbd5eaef47624",
   "kind": "wiki_page",
@@ -15717,6 +17437,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_707907895d79",
+  "sha256": "707907895d79e0c585da8e2f9148c4a2c29accb1d036567baf5bea7fd03c43f1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "custom function conv bn tutorial",
   "pages": null
  },
  {
@@ -15800,6 +17528,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_7121ed59d600",
+  "sha256": "7121ed59d6008b7184ca0cab4a3ef913597fb61863fc9795c767533df837af98",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "rational expectations",
+  "pages": null
+ },
+ {
   "id": "xsrc_7127d2b0ba43",
   "sha256": "7127d2b0ba43fb375b4e840e7d564ba3fec36ba67f0a07709e580f1510fcbba0",
   "kind": "exercise",
@@ -15818,6 +17554,14 @@
  {
   "id": "xsrc_712fc089a32c",
   "sha256": "712fc089a32c65641e29defbc5474d2800ded8cb59483122573a4c51cb0f3df6",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem set 18",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7131b6b1104b",
+  "sha256": "7131b6b1104b7c21cbbd3733871da0176decdf817f616e8c5c9bd0cb5ff8bba8",
   "kind": "pset",
   "course_id": null,
   "label": "Problem set 18",
@@ -16072,6 +17816,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_72b3fb212367",
+  "sha256": "72b3fb212367d6460967570f9872dbd39e8b6fbc7cec91b7f8d3b45dc435a493",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 18 notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_72b86407c7d4",
+  "sha256": "72b86407c7d4a31ecbac7eda0dbfeecc4ce523c728eb5ea7a144503895f43d89",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
   "id": "xsrc_72c3b470c316",
   "sha256": "72c3b470c316259cdc30f2005df06ca3dd1d38b657320bc1dce60994a888711a",
   "kind": "guide",
@@ -16085,6 +17845,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 483",
+  "pages": null
+ },
+ {
+  "id": "xsrc_72de9a6d7bd8",
+  "sha256": "72de9a6d7bd810dc12669c20e8d028a58ee9bc43a68134031fd76d92628ec85b",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem set 18",
   "pages": null
  },
  {
@@ -16312,6 +18080,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_74c4d66841e7",
+  "sha256": "74c4d66841e7c113c8b3422c6d296fe77007be4ae0cf1cd565a4316e119238e5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "reinforcement ppo",
+  "pages": null
+ },
+ {
   "id": "xsrc_74c794fc0212",
   "sha256": "74c794fc021226a89ad5297a4e10a8297f44d476b2c952d366bc73779777295d",
   "kind": "guide",
@@ -16472,6 +18248,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_7592c411c612",
+  "sha256": "7592c411c6122720dae5962677f7e29c2713b940ce6a10bb8a5a88f62d488204",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_75abef12b031",
   "sha256": "75abef12b031d234393e7844fc7370f43e39ba2f898b98820e42ea60a6c60740",
   "kind": "chapter",
@@ -16493,6 +18277,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Log-Structured File System (LFS) Assignment",
+  "pages": null
+ },
+ {
+  "id": "xsrc_75c6e128da39",
+  "sha256": "75c6e128da39b273653dcd45b02256954924203a337afc19f5c9125599aba02d",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "two computation",
   "pages": null
  },
  {
@@ -16664,11 +18456,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_76c6bd16791b",
+  "sha256": "76c6bd16791bc94175250a6b870763c108f9064e22b8b88a768c65862d539065",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_76d26eb5d3c9",
   "sha256": "76d26eb5d3c9b86a7c42b87fbb1d10deab9d7f0037a899ffc480d08849bd6dd7",
   "kind": "wiki_page",
   "course_id": null,
   "label": "Structured Query Language/Like Predicate",
+  "pages": null
+ },
+ {
+  "id": "xsrc_76d931b23828",
+  "sha256": "76d931b2382868d848fa753067f7aef83314fa6aa4c6f70609be1f22998f6883",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -16712,6 +18520,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_776f91213993",
+  "sha256": "776f9121399375fe61db946bdb3557fd9d99f1daa713e2311284be5bb639c731",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ddp series multinode",
+  "pages": null
+ },
+ {
+  "id": "xsrc_777f39e363e4",
+  "sha256": "777f39e363e4df1e942604829fd0696225440b0c58f65da6157ec13b48166d01",
+  "kind": "guide",
+  "course_id": null,
+  "label": "dataset",
+  "pages": null
+ },
+ {
   "id": "xsrc_7780006746ba",
   "sha256": "7780006746baf62ce81f18e8de6928537a5af19f21d3a92a9f14d9b663fbb4d1",
   "kind": "lesson",
@@ -16749,6 +18573,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 362",
+  "pages": null
+ },
+ {
+  "id": "xsrc_779a4adf6581",
+  "sha256": "779a4adf6581669d0c971ca73b05b7070c223f9d570717d0b29073d8f4136003",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "phillips self confirming",
   "pages": null
  },
  {
@@ -16880,6 +18712,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_786082c050d4",
+  "sha256": "786082c050d472221442db39d316e5ecf2e003b79f553b86c2c5603af79821ba",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "ranking",
+  "pages": null
+ },
+ {
   "id": "xsrc_7867d7315c6b",
   "sha256": "7867d7315c6b26094e83b37da840b17acc624a15078611c7ca79087a764eb6a5",
   "kind": "guide",
@@ -16965,6 +18805,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "10 open",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7931cf1f3a60",
+  "sha256": "7931cf1f3a60c2cb4e590a550d10a3fc9d51dcabe27c87e917e5d4ab43d1529e",
+  "kind": "transcript",
+  "course_id": null,
+  "label": "Lecture 28: Similar Matrices and Jordan Form (transcript)",
   "pages": null
  },
  {
@@ -17064,6 +18912,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_79d9cb91e322",
+  "sha256": "79d9cb91e3229f2022a569631a8122e97d5b6c23eddde1abf6a7c607f803cd88",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Strings",
+  "pages": null
+ },
+ {
   "id": "xsrc_79f1a128665a",
   "sha256": "79f1a128665a484e32965ebd85054c0bac7c222939e1d8adde6fcc0e8ed1107a",
   "kind": "transcript",
@@ -17141,6 +18997,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "Chapter 4",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7a8c782d4f32",
+  "sha256": "7a8c782d4f32df30170bfaf89428418915b24018dbbcbccfbeb455fe66c156a7",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "tmp",
   "pages": null
  },
  {
@@ -17256,6 +19120,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_7b8ed77817f0",
+  "sha256": "7b8ed77817f053248dc4e51cc5277b911e7aaf3adefd2b123840577e05595392",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_7b95ef273065",
   "sha256": "7b95ef27306574562d8d96f83bfe21c884d2cdd99ea185c930700704763ecbf7",
   "kind": "exercise",
@@ -17293,6 +19165,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "JavaScript: Functionals",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7bdc255a81c0",
+  "sha256": "7bdc255a81c0bdac00fdb5632b42952495239032c4248490cbf9bcb65ccea095",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "supply demand multiple goods",
   "pages": null
  },
  {
@@ -17432,6 +19312,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_7c5a2043946b",
+  "sha256": "7c5a2043946b5ea40575f164247f110049069f41625d15d4220986b3fd2e65a7",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "fm",
+  "pages": null
+ },
+ {
   "id": "xsrc_7c65f7a30b15",
   "sha256": "7c65f7a30b158363dead0536974f7f6a180d05f0c911874182047c0357ea306b",
   "kind": "lesson",
@@ -17461,6 +19349,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "Testing for accessibility",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7cb615ca897d",
+  "sha256": "7cb615ca897d4fb9aaf08fd1a52d462efc94b2f2db7e55976a55ba9e83261f22",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "StyleTransfer Keras",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7ccf3859a087",
+  "sha256": "7ccf3859a08701efe53df9e3064bb759d9a3b30388683dfcf34e6e591a5c6da6",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Definition and Examples of Similarity/Solutions",
   "pages": null
  },
  {
@@ -17608,6 +19512,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_7da1e95f630c",
+  "sha256": "7da1e95f630c85a18c564fa646873b9cf750409114bb331f84d70cd574039dc9",
+  "kind": "guide",
+  "course_id": null,
+  "label": "PatchExamples",
+  "pages": null
+ },
+ {
   "id": "xsrc_7da59b14e091",
   "sha256": "7da59b14e0917cfbc273c6a7c6f8a5962db744394c00c94653c1fc193bba7d5d",
   "kind": "lesson",
@@ -17629,6 +19541,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "Assignment problem min flow",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7dc3c73464ac",
+  "sha256": "7dc3c73464ac20cb7deb82648b7db1d77dc308a3eefa90bd7e6a10bac21d5d14",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "bounded rationality",
   "pages": null
  },
  {
@@ -17688,6 +19608,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_7e1f40c658bb",
+  "sha256": "7e1f40c658bbccedb67ca107e1311ed5e4539da6162d1bc7ae57a0a2244d11d3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "pipelining tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_7e216f4d86aa",
   "sha256": "7e216f4d86aab44ea59a52add766c3fcc705eb9ca6c3045e523c95468faf9525",
   "kind": "chapter",
@@ -17709,6 +19637,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "06 script",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7e66ab73e625",
+  "sha256": "7e66ab73e6253cf9b1d30c528b0b6a96d220be5f4bedcd4e48870f41df918f84",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "schelling",
   "pages": null
  },
  {
@@ -17741,6 +19677,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "\u7ebf\u6027\u4ee3\u6570\u7684\u51e0\u4f55\u8868\u793a_MIT_18.06SC_\u7ebf\u6027\u4ee3\u6570,_\u79cb_2011.pdf",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7ea98f092ce7",
+  "sha256": "7ea98f092ce7f37f77593376dc58422805947d069747818762cd7b1f269416fc",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "cass koopmans 1",
   "pages": null
  },
  {
@@ -17829,6 +19773,22 @@
   "kind": "chapter",
   "course_id": null,
   "label": "installing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7f04542f52c2",
+  "sha256": "7f04542f52c2e622865255fac31c48d361b22ee351d5c250c36505ab91f337c3",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 3 Framingham Video 1 - 15.071 Spring 2017",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7f099ea29877",
+  "sha256": "7f099ea29877eacb99b071c50025ec487ec127c2a427d452110a300c6184652b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
   "pages": null
  },
  {
@@ -17928,6 +19888,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_7fb7aa38ecaa",
+  "sha256": "7fb7aa38ecaaa797d6037a91bcb279a51102209d969eb0826873023b0fc711a3",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "StyleTransfer",
+  "pages": null
+ },
+ {
   "id": "xsrc_7fc473141f57",
   "sha256": "7fc473141f577d6a87e945b7dbf9906564322731af025ece774e991e84466782",
   "kind": "guide",
@@ -17949,6 +19917,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_80335ce25243",
+  "sha256": "80335ce25243180091a39a64db0335d5d59715062987dd1f628716de34108edd",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "abundance",
   "pages": null
  },
  {
@@ -18005,6 +19981,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "urns",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8089512f0aac",
+  "sha256": "8089512f0aacfd5b84511440e006256fac3224b10751b9ff78426699ef9b150d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
   "pages": null
  },
  {
@@ -18144,6 +20128,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_814e0187a10e",
+  "sha256": "814e0187a10e790822da4783a6d68efdaf58943f4f352788a2a410748347d419",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "large pretraining transformers",
+  "pages": null
+ },
+ {
   "id": "xsrc_815d4114fb3b",
   "sha256": "815d4114fb3b247024c0202a8eafe408d8955a0189b8eff4f71799def618d2d4",
   "kind": "chapter",
@@ -18176,6 +20168,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_818d96a55870",
+  "sha256": "818d96a55870bc127b40061dcc78aa37b603f2ee88f00413ac89be132e4a28d6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+  "pages": null
+ },
+ {
   "id": "xsrc_8196fdc3ea5b",
   "sha256": "8196fdc3ea5bdf6b3fb9c1c11476817c275d3c8c916ba2e8f02828141052ab8a",
   "kind": "chapter",
@@ -18197,6 +20197,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Topic: Line of Best Fit/Solutions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_81ccc1e77b37",
+  "sha256": "81ccc1e77b37b77b6746a306731433a7aa489b818255da35532caa7e36977a2f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "9.5 Assignment 9",
   "pages": null
  },
  {
@@ -18237,6 +20245,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8282a016bec2",
+  "sha256": "8282a016bec2463c45a24583f95e6f8d0bd487222cbb97396a2c7c288c657dce",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Singular Value Decomposition",
   "pages": null
  },
  {
@@ -18301,6 +20317,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "softmax regression",
+  "pages": null
+ },
+ {
+  "id": "xsrc_82d555884d0b",
+  "sha256": "82d555884d0b7b3c0c6dcd47419d0fa88c0fa0a97be37ef94c817aa066bacbf6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "impute",
   "pages": null
  },
  {
@@ -18389,6 +20413,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+  "pages": null
+ },
+ {
+  "id": "xsrc_837c0254473c",
+  "sha256": "837c0254473c231fb8993d16a115e4f7f1ae99d79f2cdbc6011e720951594087",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Definition and Examples of Similarity",
   "pages": null
  },
  {
@@ -18488,6 +20520,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_84030e6ea589",
+  "sha256": "84030e6ea5894fb2b492b3844363223630c4c7580824626df834c026ad27c054",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_84052605ab00",
   "sha256": "84052605ab0068db0a973ee8cf9eeff0d27ccc448ad927456256f550c76134ef",
   "kind": "wiki_page",
@@ -18533,6 +20573,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "linked list",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8437eba3bf83",
+  "sha256": "8437eba3bf830a170838a528d1a39e38475b1f2cffe09cf1d6fc94ae858095a2",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "organization capital",
   "pages": null
  },
  {
@@ -18584,6 +20632,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_84a614b3c1ac",
+  "sha256": "84a614b3c1acc438bc62fdd5f15aff28da75461ea9b5eeddeafdce87fbf18b12",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem set 18",
+  "pages": null
+ },
+ {
+  "id": "xsrc_84b215266c0d",
+  "sha256": "84b215266c0d8aac8485719c3f022fcbb17d969e1c8f5cb81aa2a89ef7e103b7",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Testing Data/z-testsprop",
+  "pages": null
+ },
+ {
   "id": "xsrc_84bb03930298",
   "sha256": "84bb039302982af3255bd975383efffddb4ad8c17f2f987d20323fb26ed63740",
   "kind": "chapter",
@@ -18621,6 +20685,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "12.2 Topic Videos",
+  "pages": null
+ },
+ {
+  "id": "xsrc_84c81e0f1051",
+  "sha256": "84c81e0f105160c6c5830784333d16976114d7ae42b6fb0125fb8af912094e96",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "diabetes",
   "pages": null
  },
  {
@@ -18677,6 +20749,22 @@
   "kind": "pset",
   "course_id": null,
   "label": "Problem Set 11",
+  "pages": null
+ },
+ {
+  "id": "xsrc_851cb367b977",
+  "sha256": "851cb367b9775852a7c9dc529501987cae9ee025a8ed59fc28ca9e3e4de41379",
+  "kind": "guide",
+  "course_id": null,
+  "label": "2.3 Moneyball: The Power of Sports Analytics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_852f8844657f",
+  "sha256": "852f8844657ff0eeff101d190a3ba6743889f0358b572431bfede22642492313",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "ak2",
   "pages": null
  },
  {
@@ -18797,6 +20885,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Gauss' Method/Solutions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_85f9c6aa6088",
+  "sha256": "85f9c6aa608840939f71fb1789e31017f59a82ffea450adf3842580880d0ae22",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Complex Matrices; Fast Fourier Transform (FFT)",
   "pages": null
  },
  {
@@ -18952,6 +21048,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_8712a899952d",
+  "sha256": "8712a899952d04c5a0267682d8c2399f0202238c7facec454a6a74f1efccb1a4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "debug hangs with flight recorder",
+  "pages": null
+ },
+ {
   "id": "xsrc_87316fe45d55",
   "sha256": "87316fe45d5593a56ef36e61d3447ad470b1e695e34947424dc748c958a73e58",
   "kind": "lesson",
@@ -18973,6 +21077,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "bayes table",
+  "pages": null
+ },
+ {
+  "id": "xsrc_87623755e484",
+  "sha256": "87623755e48446b5061d4741c6f819ca130dc20af993c6c2fd4b14d4330547dd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ddp series theory",
   "pages": null
  },
  {
@@ -19013,6 +21125,14 @@
   "kind": "exam",
   "course_id": null,
   "label": "Quiz 2, Fall 2007",
+  "pages": null
+ },
+ {
+  "id": "xsrc_87a4e8770d70",
+  "sha256": "87a4e8770d7049832ddb2b564e432c07140639e402c187efeb45acfcfe73a6ed",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Reading 6b: Central Limit Theorem and the Law of Large Numbers",
   "pages": null
  },
  {
@@ -19085,6 +21205,22 @@
   "kind": "slides",
   "course_id": null,
   "label": "Old Lectures 17-18 (To Be Deleted)",
+  "pages": null
+ },
+ {
+  "id": "xsrc_87e705982d36",
+  "sha256": "87e705982d369db2c779920bb86141e9082a5d38224961c870c2c49458c9b3e8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_87ec736fd79a",
+  "sha256": "87ec736fd79afc05bdb251f865c4ea65acbb41038bc390b899fb5947ee4b494a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "hyperparameter tuning tutorial",
   "pages": null
  },
  {
@@ -19496,6 +21632,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_8ae9d25dbf65",
+  "sha256": "8ae9d25dbf6586636dc62973ad5022ef143817c86842f7ad124decefe0230769",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "7",
+  "pages": null
+ },
+ {
   "id": "xsrc_8b01e38248b5",
   "sha256": "8b01e38248b5505c012da8bfcb84cecb479c2ba387148986c2558c510157c78f",
   "kind": "lesson",
@@ -19608,6 +21752,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_8baadce6a571",
+  "sha256": "8baadce6a571b5b80626ab776dffc95d3910882c7e85cba0c18cdf2a6b3d00f7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "9.2 Sports Scheduling: An Introduction to Integer Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_8badc4701ebe",
   "sha256": "8badc4701ebea5643c31bd3e44a49e53813630388cfd576e50f4d497075589ba",
   "kind": "chapter",
@@ -19712,6 +21864,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_8c62c68a4461",
+  "sha256": "8c62c68a4461bb705c1241aefcd26ff76a6d959972800285645003e1336be8f3",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "3",
+  "pages": null
+ },
+ {
   "id": "xsrc_8c6427d35f1c",
   "sha256": "8c6427d35f1cfb0a5a4e9159c65a725d6a0e6ef9c0517bb6ff3d90658acb0480",
   "kind": "exercise",
@@ -19797,6 +21957,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "async and await",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8d027d178a00",
+  "sha256": "8d027d178a00153ce84672fad62a4af8acb160c475c5a85b761c790cb2e84c8e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "SemanticSegmentationTF",
   "pages": null
  },
  {
@@ -19976,6 +22144,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_8d802ba170cf",
+  "sha256": "8d802ba170cf5d2e7a795736adaf4567800f221ed6440e2447df5e88e0cf6b3e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "notebook",
+  "pages": null
+ },
+ {
   "id": "xsrc_8d9d2de79403",
   "sha256": "8d9d2de79403006f601bd4561f286223d59677af91e9e713aecaf68277242c52",
   "kind": "lecture_notes",
@@ -20072,6 +22248,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_8e2d10ef998b",
+  "sha256": "8e2d10ef998b88b5f7dd303ea1e2e1c6dfea6381b2b74ed81819240818d2f435",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "merging of opinions",
+  "pages": null
+ },
+ {
   "id": "xsrc_8e339d04f595",
   "sha256": "8e339d04f5958176fc491a797ebce8e674ff1cc0108dab884bdbe49df4683422",
   "kind": "pset_solution",
@@ -20093,6 +22277,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 09: Modular Arithmetic, Lecture Notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8e4b6cf3eb03",
+  "sha256": "8e4b6cf3eb031cbeeb77b2aa6c27e5089423d904d683a27ca761d14b36b601fc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
   "pages": null
  },
  {
@@ -20269,6 +22461,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "svgs",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8f2c9f576976",
+  "sha256": "8f2c9f57697677b8d8e2e3ba7e00a0e21fe2169e8afe58bf991b47b622440167",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.3 Radiation Therapy: An Application of Linear Optimization",
   "pages": null
  },
  {
@@ -20616,11 +22816,43 @@
   "pages": null
  },
  {
+  "id": "xsrc_90dc0153da3f",
+  "sha256": "90dc0153da3f2d3b2b397b41aa7e252a63d2181a01901bdc307cce9bcef890af",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "ge arrow",
+  "pages": null
+ },
+ {
+  "id": "xsrc_90f4dfddf759",
+  "sha256": "90f4dfddf759b910edf33494424bda604e077013a466c9f77e00104eaa701242",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Topic: Accuracy of Computations/Solutions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9100a3305c1a",
+  "sha256": "9100a3305c1ae173643f91e16447b883be0af04da93443779e220c8e79c8c7e5",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "french rev",
+  "pages": null
+ },
+ {
   "id": "xsrc_91045d0dbc25",
   "sha256": "91045d0dbc258e25faed007c0f7cba94862bfe1d557c89a8f9e1e526bf80fafa",
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 91",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9108352a0582",
+  "sha256": "9108352a0582d5be03966b4d2a17d9040c8ce3c56e6a7087a84811940dda62ba",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "hybridize",
   "pages": null
  },
  {
@@ -20637,6 +22869,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Boosting Notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9127f7caff4c",
+  "sha256": "9127f7caff4ce68e42b4e21b01a931d6bcf75307495bb0b15f1699a9ae757275",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Fields",
   "pages": null
  },
  {
@@ -20701,6 +22941,22 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 34",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9158acad8fcb",
+  "sha256": "9158acad8fcb958ddfe60df843eea3d93c4333fd5fcf1ad3f914f105e9011efb",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "ross recovery",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9160318aa8fd",
+  "sha256": "9160318aa8fd9b71e9da0d57b991d8b6ae372af768d8869150ea6f353064bfd3",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "survival",
   "pages": null
  },
  {
@@ -20776,6 +23032,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_91ca94ac894b",
+  "sha256": "91ca94ac894bcba09896bc54eba4fb6be922e64a0b6fb6927bf60f0797fd5a5e",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Testing Data/compare-prop2",
+  "pages": null
+ },
+ {
   "id": "xsrc_91cf2b83e0ba",
   "sha256": "91cf2b83e0bab337f35d2ff241bcfcda7047d0985dc5f2bd2bdfa879483cd42b",
   "kind": "chapter",
@@ -20829,6 +23093,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "coding interview techniques",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9237aab13454",
+  "sha256": "9237aab1345443d24708f85b368ea6ed3f1b81033e3e28c233e92b9496832c69",
+  "kind": "guide",
+  "course_id": null,
+  "label": "cross decomposition",
+  "pages": null
+ },
+ {
+  "id": "xsrc_923d92925920",
+  "sha256": "923d92925920ec3bd721edd517b55aec800cf7ef5e739af90d99f8e19ba2592d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ClassFilterComparison",
   "pages": null
  },
  {
@@ -21026,6 +23306,14 @@
  {
   "id": "xsrc_938f6d471f6f",
   "sha256": "938f6d471f6fd3a32ba128e1610d93d684f934102fcb9b865422e517c0e60b25",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_93a1bf1d2f93",
+  "sha256": "93a1bf1d2f9341a750c7b092aebe3cb11333047604e4b24a18dc123bd2af8361",
   "kind": "guide",
   "course_id": null,
   "label": "index",
@@ -21253,6 +23541,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README zh Hans",
+  "pages": null
+ },
+ {
+  "id": "xsrc_950e648a762b",
+  "sha256": "950e648a762b0acfc5a23a478dd0de1334b2ed5e3eaabc0763b4859f464b29f0",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 18 notes",
   "pages": null
  },
  {
@@ -21488,6 +23784,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_960e2d7a52dd",
+  "sha256": "960e2d7a52ddc779b7fbc2e776b3f620230022dfc5333988ad4c7affcf3b1945",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+  "pages": null
+ },
+ {
   "id": "xsrc_960f03d29034",
   "sha256": "960f03d2903428d58e065ef1525f29a756abbd0d413179248001109ecb4e7c25",
   "kind": "chapter",
@@ -21501,6 +23805,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_96230ec75957",
+  "sha256": "96230ec759571f2bc9970be946241971a80c90f7abcba628f691538d6f2721cd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Teaser",
   "pages": null
  },
  {
@@ -21600,6 +23912,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_96e470b45416",
+  "sha256": "96e470b454165bc44f0b8205cb851b3530eb6ccee531a516cbd365639966855a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ExamplesOptComparison",
+  "pages": null
+ },
+ {
   "id": "xsrc_96f26c250ad0",
   "sha256": "96f26c250ad0c5348fdbd80f9234dad0cf1b600c4042364c7018163c1c3994e6",
   "kind": "pset_solution",
@@ -21637,6 +23957,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "montgomery multiplication",
+  "pages": null
+ },
+ {
+  "id": "xsrc_96ffdbe67188",
+  "sha256": "96ffdbe67188eb69954be37f6452b0dd215c1d5c58eaa209ee77d4bcea09600b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "understanding leaf vs nonleaf tutorial",
   "pages": null
  },
  {
@@ -21680,11 +24008,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_9772a9a9554c",
+  "sha256": "9772a9a9554c951923e5acb8d08c156ca09c9cf050063d92165c52e59b16a6fd",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "phillips policy evaluation",
+  "pages": null
+ },
+ {
   "id": "xsrc_977316be91db",
   "sha256": "977316be91db7b87f413d583b26b828bfd2c3fb46828be5c365f7f35e79efafc",
   "kind": "exercise",
   "course_id": null,
   "label": "description",
+  "pages": null
+ },
+ {
+  "id": "xsrc_978a104b15b8",
+  "sha256": "978a104b15b8e0ed1bc29bc1be94121824c2f825f6324bd013183685bcfd702e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "prospects bounded rationality",
   "pages": null
  },
  {
@@ -21749,6 +24093,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "temperature",
+  "pages": null
+ },
+ {
+  "id": "xsrc_98255cc720eb",
+  "sha256": "98255cc720ebf104da930abe4a8e258b70c0ac2dbe0c057b0b80c49b784d879f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
   "pages": null
  },
  {
@@ -21880,11 +24232,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_994b2c83c2d9",
+  "sha256": "994b2c83c2d92edb9a37db6f3a8f0165b5358610b32076f75ac4bd28fe193a07",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
   "id": "xsrc_994f98ae6c43",
   "sha256": "994f98ae6c43f7ae70a4df61d9e1e4be9ab55944b73f7daaace55fbb2b7bc0a5",
   "kind": "lesson",
   "course_id": null,
   "label": "ObjectDetection",
+  "pages": null
+ },
+ {
+  "id": "xsrc_995198b08621",
+  "sha256": "995198b08621546aa89418b777bdf9e4708970e1d235e794b16918e97c40d000",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "information transfer",
   "pages": null
  },
  {
@@ -21909,6 +24277,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 571",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9991d822714b",
+  "sha256": "9991d822714b3f6b25cc52e988e624a6a65a74f55c3eb7618f9253b65e702e2c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
   "pages": null
  },
  {
@@ -21952,6 +24328,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_99da12637572",
+  "sha256": "99da12637572735806c45842fa1190a0eedbdea78211a1abc542effe61000efb",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "mccall persist trans",
+  "pages": null
+ },
+ {
   "id": "xsrc_99dbe0815462",
   "sha256": "99dbe0815462a8be3ae4c555febcbc2b63a686eec46d993739b3eaa60bc40f6c",
   "kind": "lesson",
@@ -21965,6 +24349,22 @@
   "kind": "pset",
   "course_id": null,
   "label": "Warm Up 04 Problems",
+  "pages": null
+ },
+ {
+  "id": "xsrc_99f56da5555e",
+  "sha256": "99f56da5555e94ecd35dc942dfccca13f552a393d19a4f8b34bc020ead84332e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Cover",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9a074fff26af",
+  "sha256": "9a074fff26af04ea3ec77642a670eb142e63b762a5d11613b42f391dd9842acc",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 6 Image Segmentation Video 1 - 15.071 Spring 2017",
   "pages": null
  },
  {
@@ -21984,11 +24384,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_9a24c84a2a32",
+  "sha256": "9a24c84a2a3261a2b20f189271d0ac89fa54921e647108f63c308b333dc3eab2",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "custom layer",
+  "pages": null
+ },
+ {
   "id": "xsrc_9a3474a94732",
   "sha256": "9a3474a94732ac939416309f4bab54093be3eee20f368d46a0118a76692d299f",
   "kind": "guide",
   "course_id": null,
   "label": "Lecture 6: Bisection Search",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9a3a0706dacf",
+  "sha256": "9a3a0706dacf44616ee4e3ed3ed8a90ef139d5f7b3648ce729524083b4c45338",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ActivationGrid",
   "pages": null
  },
  {
@@ -22037,6 +24453,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "7.3 The Analytical Policeman: Visualization for Law and Order",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9ac2afb466b4",
+  "sha256": "9ac2afb466b497698bc268e78a9d2dc95f8ef654163d5fd3c4195bd038ad8e85",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "money inflation nonlinear",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9ad108e4e061",
+  "sha256": "9ad108e4e061c7e23f4056cec150eca503ca3d07973683a839740bf17502623e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "house auction",
   "pages": null
  },
  {
@@ -22184,6 +24616,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_9bbc2d3ee2a2",
+  "sha256": "9bbc2d3ee2a2516882284d6eff051fa3da64fd269a57989057f54f1324ab52d3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "conv2d2",
+  "pages": null
+ },
+ {
   "id": "xsrc_9bd911281a23",
   "sha256": "9bd911281a236a229440eb551f22ffbd6fb332c90ab6509a997ca2056d4f7781",
   "kind": "exercise",
@@ -22205,6 +24645,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9c0f5201a216",
+  "sha256": "9c0f5201a2168b6a652f44de56737bf9e4881b6a2025c77277d105289dc8a53b",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "inequality",
   "pages": null
  },
  {
@@ -22336,6 +24784,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_9d157d0af37c",
+  "sha256": "9d157d0af37c5b856d7333be2b3861041bed782af3c39893f9695611a1efdbbb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure4",
+  "pages": null
+ },
+ {
   "id": "xsrc_9d1dcaac6d53",
   "sha256": "9d1dcaac6d53df92d86aa2598ab27d126185fe8434a43df00f2c7b1c1a8d2b1f",
   "kind": "exercise",
@@ -22376,11 +24832,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_9d57690ba19d",
+  "sha256": "9d57690ba19da70837de618a9e9f524ced4e50e8fb32bbfbc01d4f77ed59068f",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "pricing information",
+  "pages": null
+ },
+ {
   "id": "xsrc_9d599bf05866",
   "sha256": "9d599bf0586616be1fa175bec753b1b7522a673cfdc1152e01f05ec500591bc6",
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 233",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9d662177fc52",
+  "sha256": "9d662177fc52bd08896ea763696e8f6df1beef015b2384f1120a34fa3841edec",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Posterior",
   "pages": null
  },
  {
@@ -22704,6 +25176,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_9f20e19fe31c",
+  "sha256": "9f20e19fe31c1abd022f6b4945ee3d3ee7a33bce1e1ff9b8fe5be1eb130c1f38",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "1",
+  "pages": null
+ },
+ {
   "id": "xsrc_9f21ef1d4d37",
   "sha256": "9f21ef1d4d37af6c5f91c9442859b7568b30aff5e7278a1cf615d80c35513916",
   "kind": "lesson",
@@ -22717,6 +25197,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9f6063994d27",
+  "sha256": "9f6063994d27a9c72121b0bac8067cc7ad74483651def4c11ab1cf3abb1dcd49",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "4",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9f6265f22b0d",
+  "sha256": "9f6265f22b0d8cb8a3353538e69a0365814f33edb2a3b1165dc1a805ded1c09e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
   "pages": null
  },
  {
@@ -22808,11 +25304,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_a03edf80e21d",
+  "sha256": "a03edf80e21d94235be061949b14d4a44d6b1f3d010ab7b7c9bc85b7e3536421",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_a04dcfc8a443",
   "sha256": "a04dcfc8a443a2c75da137b6ff7b6f10efd8d6504e2ba1ff89385ffc95b67d2f",
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a0561572bab8",
+  "sha256": "a0561572bab88935d6578a0acd51f5b6d74749235da0882a722ce91c33a01b9d",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chap15",
   "pages": null
  },
  {
@@ -22928,6 +25440,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_a1c7551c9c80",
+  "sha256": "a1c7551c9c8090ee4b0df89df00bfadcae76056a9f0036f0840acd8beadc63de",
+  "kind": "guide",
+  "course_id": null,
+  "label": "covariance",
+  "pages": null
+ },
+ {
   "id": "xsrc_a1db12c9c36e",
   "sha256": "a1db12c9c36e91c9ba2c68df3953c53de9daf6cb24a34b63afbf6130feb0a8a9",
   "kind": "guide",
@@ -22989,6 +25509,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "milestones widget momentum",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a23f85cd12b6",
+  "sha256": "a23f85cd12b69a15a342b38abcbc8e9528015828a9c972e924cfb47e89dafcaf",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Testing Data/z-tests2",
   "pages": null
  },
  {
@@ -23168,6 +25696,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_a3d9a36dbfa1",
+  "sha256": "a3d9a36dbfa1239142655f096ab882ce17a24d556380e4de0609cd218ee39c87",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_a3f1e1fd33dc",
   "sha256": "a3f1e1fd33dc688571652cd36d5b9dbc86c82a88161ecf9e861799b5050c64c3",
   "kind": "pset",
@@ -23317,6 +25853,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README zh Hans",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a4f65fc75be1",
+  "sha256": "a4f65fc75be1341382e77ad32fd2565c2897f86cb63f94d7ad9680c8f0991248",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "samuelson",
   "pages": null
  },
  {
@@ -23477,6 +26021,14 @@
   "kind": "exam",
   "course_id": null,
   "label": "Exam 1",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a61faa3a1b7f",
+  "sha256": "a61faa3a1b7f048fa7214d39c62cadde733edcd1f3635b0ea4631cc18cdf6276",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Propositions",
   "pages": null
  },
  {
@@ -23704,6 +26256,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_a78357937ea3",
+  "sha256": "a78357937ea356f57cc07051d3ba4eff10d85d83a5649acf901f56929d4d80b5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "9.5 Assignment 9",
+  "pages": null
+ },
+ {
   "id": "xsrc_a784c8cbce28",
   "sha256": "a784c8cbce28736024941e6d3f0bdfc29d9330e06c6615f4113c9a15ee1c6231",
   "kind": "guide",
@@ -23813,6 +26373,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a8338c0a5b6d",
+  "sha256": "a8338c0a5b6d5d60b05b2b778582fde06ad171e35944ce2c63298cdc8ec3d9bc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "FSDP tutorial",
   "pages": null
  },
  {
@@ -23936,6 +26504,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_a8f6be42e4b1",
+  "sha256": "a8f6be42e4b11577e5c6359cd3164057357b89fac8a891dcb5619b51a0e8337e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "information market equilibrium",
+  "pages": null
+ },
+ {
   "id": "xsrc_a90c4f23af60",
   "sha256": "a90c4f23af60efe7ac2617f1777c084b3309a4e229b79c6acc85e027f88f2fa2",
   "kind": "lesson",
@@ -24013,6 +26589,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "chap01",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a989c99661fb",
+  "sha256": "a989c99661fb41a5331f4a25229d6bbf6449c7d94c44693f8664628d671a5bf9",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "BodySegmentation",
   "pages": null
  },
  {
@@ -24261,6 +26845,22 @@
   "kind": "exercise",
   "course_id": null,
   "label": "instructions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_aae4845b62e5",
+  "sha256": "aae4845b62e598564e9c646f1d9c8d0939617cd412ea59908babac3b43c23d3b",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "cagan ree",
+  "pages": null
+ },
+ {
+  "id": "xsrc_aae508407ab8",
+  "sha256": "aae508407ab89e55d095f3f7d3519394390c5ead3a953da47a31dbb370d47a5e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mixed4b",
   "pages": null
  },
  {
@@ -24872,6 +27472,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_af29aab325cc",
+  "sha256": "af29aab325cc427ac4eb141ade64f07f0c6c206fff5666f2694117fe8ad4bd01",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+  "pages": null
+ },
+ {
   "id": "xsrc_af2b8a0121fb",
   "sha256": "af2b8a0121fb38b1e3f26f8f41af6118e024d3f1b27912670efbc2cda7558aa0",
   "kind": "wiki_page",
@@ -24928,11 +27536,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_afa9f47962a9",
+  "sha256": "afa9f47962a95df0b65f158f81836066aca1dad33454a57b3758f213dd1e4cf9",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "phillips two stories",
+  "pages": null
+ },
+ {
   "id": "xsrc_afb1835f85e9",
   "sha256": "afb1835f85e9bdd443958342b4587d21852c3617735c72c5872a96e6bc79e524",
   "kind": "exam_solution",
   "course_id": null,
   "label": "Finger Exercises Lecture 09 Solutions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_afdac2ac876e",
+  "sha256": "afdac2ac876e7c2b30638c194ca5ff38ef22063f45d292c245bacab0dfedc263",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -25141,6 +27765,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b14627a3f7a4",
+  "sha256": "b14627a3f7a4ce7b033eb86806f62dc7258ece4c64a4e9fe1a613e64756ac9d8",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
   "pages": null
  },
  {
@@ -25464,6 +28096,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_b2f56e689c3d",
+  "sha256": "b2f56e689c3d441ad266b333d5d1ef80e9e2c7b0bf537f6b84fbc3122e1f0578",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+  "pages": null
+ },
+ {
   "id": "xsrc_b308685f5245",
   "sha256": "b308685f524522ee6ccfc135fce2dc1a742f5c2d7305220409f6b90df3344b8c",
   "kind": "lesson",
@@ -25501,6 +28141,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Recitation 2: Rails Basics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b3352d3eb714",
+  "sha256": "b3352d3eb714ae8cc9a4a193d6c89f1c0321dda3172f12cf9ffea8b142214f74",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Appendix",
   "pages": null
  },
  {
@@ -25592,11 +28240,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_b394961f6540",
+  "sha256": "b394961f65407b52cda2e14ab208bfcf990d8d16baf42de8c0144b63cae1bc9e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_b397dc97588c",
   "sha256": "b397dc97588ca380e3db2fbdf94a59e024549a3c1729c791744deeb0e3434a7a",
   "kind": "lesson",
   "course_id": null,
   "label": "notebook",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b3993cfc0760",
+  "sha256": "b3993cfc07604ac09ed185cc6b48ba15514701a4d458da392eb1894444766c00",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "deepfm",
   "pages": null
  },
  {
@@ -25768,6 +28432,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_b4c8c653ff5b",
+  "sha256": "b4c8c653ff5bb30e18a5f6af96295f5b18d745231f25d30683fbde2aa2515b70",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem Set 1",
+  "pages": null
+ },
+ {
   "id": "xsrc_b4d926ad2dd7",
   "sha256": "b4d926ad2dd78997b1d47939c81ef2a5f1c8f347a2d2188af1f7e09e795625c4",
   "kind": "lesson",
@@ -25845,6 +28517,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Topic: Input-Output Analysis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b558152cfa49",
+  "sha256": "b558152cfa497e6185f15c53e19ba354091461b6524e1fd9f8707024ec1f2ea7",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 18 notes",
   "pages": null
  },
  {
@@ -25992,6 +28672,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_b64409944a14",
+  "sha256": "b64409944a145fb67948288660bd11325862383e0b3d68682d54c3f505a0bd1a",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "multi hyper",
+  "pages": null
+ },
+ {
   "id": "xsrc_b64cbba3d152",
   "sha256": "b64cbba3d1529f74094e0fcb3aff8cea59c68e4956b7d2b508cef33c00d3c200",
   "kind": "wiki_page",
@@ -26117,6 +28805,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Introduction to Software Engineering/Planning/Requirements",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b6f7ed02f382",
+  "sha256": "b6f7ed02f38202840fa3491c312d5fd8dca1f263977b797648a997db2c02d870",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "8",
   "pages": null
  },
  {
@@ -26296,6 +28992,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_b865d22a9563",
+  "sha256": "b865d22a9563b62db4387c391e5f19ede96cd8fe0385b070518b7bfc4ffa3b0c",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "inflation history",
+  "pages": null
+ },
+ {
   "id": "xsrc_b867395dcd16",
   "sha256": "b867395dcd1628ccaaffa7582bbc1ed163589dcd33d51b05beb55ca11f774d8f",
   "kind": "exercise",
@@ -26317,6 +29021,22 @@
   "kind": "exam",
   "course_id": null,
   "label": "Reading 2: Probability: Terminology and Examples",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b87da52217cf",
+  "sha256": "b87da52217cf0a405e470c16e7fe03d5459338774876aa0fd4b121de056dbf56",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "learning approximation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b88272acf9bd",
+  "sha256": "b88272acf9bdb02602f293c7f265876e39ad43e5e156eb667a33719e33655ec6",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "sargent surico",
   "pages": null
  },
  {
@@ -26400,6 +29120,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_b94aab0eb147",
+  "sha256": "b94aab0eb147f2190eb4cde34009fa80d0139ce967d8c8955d5aca8f9b2cc0dd",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "phillips credibility",
+  "pages": null
+ },
+ {
   "id": "xsrc_b95192604e2d",
   "sha256": "b95192604e2d697207b5723a318a7b53604886ebab72fb2489e73ebd317a99f5",
   "kind": "lesson",
@@ -26421,6 +29149,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 454",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b9713c62fe5d",
+  "sha256": "b9713c62fe5d7c6db60e1304e7c3e76e669bc2ed13ee15d170a55550b0601179",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "gp priors",
   "pages": null
  },
  {
@@ -26461,6 +29197,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Systems of Linear Equations",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b9c20eb95670",
+  "sha256": "b9c20eb9567036335f513c257bfb507b47e054949d3c3cfe9720db7739891f40",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
   "pages": null
  },
  {
@@ -26517,6 +29261,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Reading 4b: Discrete Random Variables: Expected Value",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b9eef3fccfb5",
+  "sha256": "b9eef3fccfb5613494477913c8ab5cf46728ecfe25d903b067b65e219f42f2bb",
+  "kind": "transcript",
+  "course_id": null,
+  "label": "Lecture 29: Singular Value Decomposition (transcript)",
   "pages": null
  },
  {
@@ -26605,6 +29357,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "ch09 git and other systems",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ba5bade31d06",
+  "sha256": "ba5bade31d06c95f3db01aaf5b7a094e721ade4a83e8ba3ca7215910acb7134d",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chap20",
   "pages": null
  },
  {
@@ -26720,6 +29480,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_bb638a5bde33",
+  "sha256": "bb638a5bde338c539eede0a8d7fb1879df7afee192b0e4946b695f6cdf400b3d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3.4 Election Forecasting: Predicting the Winner Before any Votes are Cast  (Recitation)",
+  "pages": null
+ },
+ {
   "id": "xsrc_bb64ff64bff6",
   "sha256": "bb64ff64bff6fa978de90dd8b326ae439ad6e2e62abf762e70b696ad94f1f90e",
   "kind": "exercise",
@@ -26744,6 +29512,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_bb8631367fdb",
+  "sha256": "bb8631367fdb4367f9b9ce4353fbac3a5b3afca17f2bb7bbe946c4bbb52094cf",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "FamilyOntology",
+  "pages": null
+ },
+ {
   "id": "xsrc_bb88b70bea87",
   "sha256": "bb88b70bea87ff6e0bb4b014c7d33ef34bcb3894dc68a04ce13761cd5b4fdde3",
   "kind": "exercise",
@@ -26760,6 +29536,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_bb8f145d55dd",
+  "sha256": "bb8f145d55dd95f92fc0f1f3f7539b8d25e579ee4c6470e3009c2cbc52427195",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ddp series minGPT",
+  "pages": null
+ },
+ {
   "id": "xsrc_bb913a10521c",
   "sha256": "bb913a10521c9b24aa63c988a8a7befa43fe5faed0608a01fc42d90da2469251",
   "kind": "guide",
@@ -26773,6 +29557,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bb9ea314be4f",
+  "sha256": "bb9ea314be4fb4ec84990b6c3cd57dc2e4e7f5f62cf13f8cf40f90d841a86ef9",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bbba81851b44",
+  "sha256": "bbba81851b447be414814d3834249c4f4314c6037dba26bba8b37a73dfdf0e6f",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem Set 05",
   "pages": null
  },
  {
@@ -26797,6 +29597,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bbf0f02007a6",
+  "sha256": "bbf0f02007a6efb2d34fcb3552b6a29226f40b79ac17023cadee0569cea96496",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bbfcdef8aa13",
+  "sha256": "bbfcdef8aa13d3dd132dc884a65d5940a8778320b1c2354077fbf5e72859aad7",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Topic: Geometry of Linear Maps/Solutions",
   "pages": null
  },
  {
@@ -27024,6 +29840,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_bda023d2d97d",
+  "sha256": "bda023d2d97d5107a594dc4e1c23315560eefe32e1f2838ff95b921fa8557a0c",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "olg",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bdbdedfb26b0",
+  "sha256": "bdbdedfb26b02f0c8fc2e9def2da8e36540c3fb903e84c0655860ad8b749da40",
+  "kind": "guide",
+  "course_id": null,
+  "label": "article",
+  "pages": null
+ },
+ {
   "id": "xsrc_bdc8e5f4e587",
   "sha256": "bdc8e5f4e587cc2f3eb8b5b491f541cff48388c5f6cc32497bb5f6d8186aea28",
   "kind": "guide",
@@ -27085,6 +29917,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_be22c827b1e8",
+  "sha256": "be22c827b1e85f9d95a0cb112a3349985b6be30b2f19cbb5b0fa135977e987e6",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Topic: Markov Chains/Solutions",
   "pages": null
  },
  {
@@ -27288,6 +30128,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_bf430c8d50d7",
+  "sha256": "bf430c8d50d7bbb4e9c34e1fcb570636004b4e9696eff758f03c7e475e999e5d",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
   "id": "xsrc_bf4537d30a06",
   "sha256": "bf4537d30a06d72c03e25ef54d627b96ef24c7f4f69cd0639b857f888cf9e689",
   "kind": "chapter",
@@ -27333,6 +30181,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "code review",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bfd1ba0da517",
+  "sha256": "bfd1ba0da51721720104207389bf01b1a9b30545f564b9a5660bbd2494d62d18",
+  "kind": "guide",
+  "course_id": null,
+  "label": "saving loading models",
   "pages": null
  },
  {
@@ -27413,6 +30269,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "TextRepresentationTF",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c0380e4d9c2b",
+  "sha256": "c0380e4d9c2b841d20014116aa234a26977c0645478790c0d0983189353b9617",
+  "kind": "guide",
+  "course_id": null,
+  "label": "torch compile full example",
   "pages": null
  },
  {
@@ -27528,6 +30392,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_c0c361e2bb87",
+  "sha256": "c0c361e2bb87eb734424cc859eabe68baf278593e4c546fea000cb6e1f41c8a0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_c0d4a202e39d",
   "sha256": "c0d4a202e39ddfa990dbd727cf8fd7f9513ab6bb70719a8a6eb64ad619128f36",
   "kind": "chapter",
@@ -27565,6 +30437,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "12 citation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c10eb2d5afd7",
+  "sha256": "c10eb2d5afd7ebc20ce8f940aad7871544a030e65eca2393ce7fb9414c8a68cb",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
   "pages": null
  },
  {
@@ -27629,6 +30509,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "introduction",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c19188e197f5",
+  "sha256": "c19188e197f5bccb7c26be751ce894c71091c02470164a5431f3829bad604c33",
+  "kind": "guide",
+  "course_id": null,
+  "label": "pinmem nonblock",
   "pages": null
  },
  {
@@ -27824,6 +30712,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_c32c99eb8802",
+  "sha256": "c32c99eb8802885dde216785cab4a68d36e2cd9e579da7067c3ec79184877b31",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "cons smooth",
+  "pages": null
+ },
+ {
   "id": "xsrc_c336bfba5095",
   "sha256": "c336bfba50951a6176d6f7d3af0f541a962e9c5849bcf43d84060a4015df27f3",
   "kind": "lesson",
@@ -27976,6 +30872,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_c45053574a2b",
+  "sha256": "c45053574a2bc2fee81b3ded68716ba4be28f7b08271c5e7840accc11b8097a9",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Introduction to Similarity",
+  "pages": null
+ },
+ {
   "id": "xsrc_c459a96bfdf0",
   "sha256": "c459a96bfdf02485d21537d076a47db634d4a3c2bb95c6fbcfdc12ce69f7d848",
   "kind": "guide",
@@ -28013,6 +30917,22 @@
   "kind": "exercise",
   "course_id": null,
   "label": "description",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c48d729f7138",
+  "sha256": "c48d729f7138fbfcf5b7042488ce8cc286f35d8728b9a147822423b9868abe4e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "MovementDetection",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c49b07550183",
+  "sha256": "c49b0755018328476a80d7875fa1d82f54e4a2d8dafc81b663207f266c2696e6",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "6",
   "pages": null
  },
  {
@@ -28152,6 +31072,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_c57bc76bdf16",
+  "sha256": "c57bc76bdf169e07d0d0faf2df8f73dbfa38c3dcbdc1f6d5578aacf8384404af",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure baseline comp",
+  "pages": null
+ },
+ {
   "id": "xsrc_c57c988a4c69",
   "sha256": "c57c988a4c69fbca1c1ee3a2c3c0987594db93577180dc16678f85ec4384d099",
   "kind": "lesson",
@@ -28173,6 +31101,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 490",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c59bc277330c",
+  "sha256": "c59bc277330c1a1677e85b900127cb090b95a7bdbca8f862419aa318a5b2a7ce",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "wealth dynamics",
   "pages": null
  },
  {
@@ -28232,6 +31168,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_c61491221121",
+  "sha256": "c614912211219b60e4cc91b1385b92ac5eb7cac77ca26b4e8c52fa02db810f76",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "gd",
+  "pages": null
+ },
+ {
   "id": "xsrc_c6354ca0d70b",
   "sha256": "c6354ca0d70bbe084838735138fa9d33016c5b1300107d551b3b8da5867c8ede",
   "kind": "guide",
@@ -28245,6 +31189,14 @@
   "kind": "pset",
   "course_id": null,
   "label": "Class 05b: Problems",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c6423cb6a1d8",
+  "sha256": "c6423cb6a1d80947a004eb787e269c3c130a04f0b1ce266c960e6cf473eb7205",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Probability/The Counting Principle",
   "pages": null
  },
  {
@@ -28269,6 +31221,14 @@
   "kind": "slides",
   "course_id": null,
   "label": "Lecture 2: Branching, Iteration",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c674bdf06552",
+  "sha256": "c674bdf065520dd074ff0a13f4211c601099cd6256739a530c36d80010f31329",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
   "pages": null
  },
  {
@@ -28325,6 +31285,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "7.2 Visualizing the World: An Introduction to Visualization",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c6b9b965208b",
+  "sha256": "c6b9b965208b64026cd538d961329ac61280b23a0b40a20b0370488447dd287b",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "ctr",
   "pages": null
  },
  {
@@ -28536,11 +31504,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_c80ca11d0f96",
+  "sha256": "c80ca11d0f965927555e56750ab636c2e9d58502e9fbda1977c18ff89fbd56c1",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "rs async",
+  "pages": null
+ },
+ {
   "id": "xsrc_c80daaaa58a4",
   "sha256": "c80daaaa58a485f3fa491f245baa4011669bdb12376e481764ed1fba548ec6cd",
   "kind": "chapter",
   "course_id": null,
   "label": "check segments intersection",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c812d1f67344",
+  "sha256": "c812d1f6734435afad729e44d67f5523d54983a61707c873418fb2ce26d82698",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -28573,6 +31557,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "torchvision tutorial",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c8443035675c",
+  "sha256": "c8443035675c131f51f233a5e12407ed99336664fe9778939b11747246dd80ec",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mixed4d",
   "pages": null
  },
  {
@@ -28629,6 +31621,22 @@
   "kind": "lesson",
   "course_id": null,
   "label": "ConvNetsPyTorch",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c8a3c2c30707",
+  "sha256": "c8a3c2c30707ba97aa63ef49bed73be88a684b651ac0f788e990834c4174e4ed",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "model construction",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c8b1940ebe18",
+  "sha256": "c8b1940ebe18554605c4f2105a0d836bef2df317d0cd8ad1d703a80eb2d48e30",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "SemanticSegmentationPytorch",
   "pages": null
  },
  {
@@ -28712,6 +31720,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_c945da3dc025",
+  "sha256": "c945da3dc02590f568f1744d1ccbe97fb18d6f9ea8168de9c6b7398151a9b5d7",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Distributions/Hypergeometric",
+  "pages": null
+ },
+ {
   "id": "xsrc_c94b943711a2",
   "sha256": "c94b943711a2a510954dd1327fc544cfa75b4921db6132735bc0b82ad06d1fa9",
   "kind": "lecture_notes",
@@ -28741,6 +31757,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 363",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c96649b528b1",
+  "sha256": "c96649b528b17b5e7c5626faf72b4ebcf164404f9ea20f24aa70de5873d06119",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chap15",
   "pages": null
  },
  {
@@ -28880,6 +31904,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_ca410c91ae9d",
+  "sha256": "ca410c91ae9d62a2b83f0a0a45a889a36512b838f2d565032cc3f2bc4d3d04c0",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "robust permanent income",
+  "pages": null
+ },
+ {
   "id": "xsrc_ca4709d8b1e8",
   "sha256": "ca4709d8b1e885c71fa5b8bdd5b711100015f72fdc64ad90832d68ab69fbce41",
   "kind": "guide",
@@ -28901,6 +31933,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 580",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ca774d707c17",
+  "sha256": "ca774d707c171a8026940dd90078e130dd0f7e79ce40ca7911c7202162840b1d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
   "pages": null
  },
  {
@@ -28949,6 +31989,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "stimulus js",
+  "pages": null
+ },
+ {
+  "id": "xsrc_cb4839975961",
+  "sha256": "cb483997596164e0f98300bf4b8fea59c09a75d4d933465d83d0a67495b24aa7",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "diabetes",
   "pages": null
  },
  {
@@ -29021,6 +32069,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 4: Hashing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_cbcb872d6d8c",
+  "sha256": "cbcb872d6d8c0ddd76f58df55fa9ee8435cf6255495117932d11bf3e72ede736",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -29128,6 +32184,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_cc399a05a92b",
+  "sha256": "cc399a05a92b0d67cd05175e1a36d35aebf3cf1388ea5f2af44c3a6c67571fb6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "demo",
+  "pages": null
+ },
+ {
   "id": "xsrc_cc39b81449ac",
   "sha256": "cc39b81449ac78e84e4c07f3b1a74f101a25dfcb5db215169e4fcbfecbf63751",
   "kind": "guide",
@@ -29165,6 +32229,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "guis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_cc6d89d8e015",
+  "sha256": "cc6d89d8e015ea3a6a6d573f827206a69f5623b47d571ae8101c85c96e9ae769",
+  "kind": "guide",
+  "course_id": null,
+  "label": "isotonic",
   "pages": null
  },
  {
@@ -29229,6 +32301,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "mccall model with sep markov",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ccbbabbe0214",
+  "sha256": "ccbbabbe0214fea82c93e4618241d09553c81701928c19a1b0cfe0a1fd83e855",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Self-Composition",
   "pages": null
  },
  {
@@ -29301,6 +32381,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 345",
+  "pages": null
+ },
+ {
+  "id": "xsrc_cd2ec3181823",
+  "sha256": "cd2ec318182304e12813468f84ebb4a5296c5cacb0212bfb7a0dfa4c944414c6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "torch compile conv bn fuser",
   "pages": null
  },
  {
@@ -29400,6 +32488,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_cd95f9948bb2",
+  "sha256": "cd95f9948bb26911dc5f2f7f6872154648e70b349a0ba326e946c3d3f2e11a20",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "unpleasant",
+  "pages": null
+ },
+ {
   "id": "xsrc_cd9ac0cba4f7",
   "sha256": "cd9ac0cba4f781bfaac6cb13d036d29cad221e029cf4dffef4ee5554ed3bfe22",
   "kind": "lecture_notes",
@@ -29432,6 +32528,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_cdba11b41e9a",
+  "sha256": "cdba11b41e9a9e38915bce1dfe1a5fda27de3849045a7c8e4a56473ea164b168",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_cdbc3c01be70",
   "sha256": "cdbc3c01be7027cac705ce6da3a232757de399d8d5126cfc7be457670480f96e",
   "kind": "guide",
@@ -29461,6 +32565,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Lecture 3: Iteration",
+  "pages": null
+ },
+ {
+  "id": "xsrc_cde01940647e",
+  "sha256": "cde01940647e133c4bb640927533ac3cda3a0b4b898656c058b7e00ca4c566cc",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Numerical Methods/Numerics in Excel",
   "pages": null
  },
  {
@@ -29525,6 +32637,22 @@
   "kind": "pset",
   "course_id": null,
   "label": "Problem Set 09",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ce70fd50b539",
+  "sha256": "ce70fd50b5399d2d321885a6e604aa803286500bac747e7160e02a4a4bedf827",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "two auctions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ce746eab4f15",
+  "sha256": "ce746eab4f159b348d7640ec3b171de952b7c411e8e4c0381413f5cba45e2cc4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "scale",
   "pages": null
  },
  {
@@ -29720,6 +32848,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_cfdc12b70ace",
+  "sha256": "cfdc12b70ace0153caaf95647ac4c70a7d761de2c4ada10c1929fbb3348b5626",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
   "id": "xsrc_cfe2d367ef5d",
   "sha256": "cfe2d367ef5d17caf5f83d7e4ade5f5798bd342241e71166122e3df8405266f4",
   "kind": "guide",
@@ -29741,6 +32877,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 487",
+  "pages": null
+ },
+ {
+  "id": "xsrc_cfecc5258aed",
+  "sha256": "cfecc5258aed25e697b31b4282dd61f16098ad7895d8e7304c692355eca86438",
+  "kind": "guide",
+  "course_id": null,
+  "label": "permutation importance",
   "pages": null
  },
  {
@@ -29792,6 +32936,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_d015676eeac2",
+  "sha256": "d015676eeac2bebd0da48eca517a48a0c3a6ac6379f238ab48938612f3930dda",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_d016edf0bd96",
   "sha256": "d016edf0bd966cd5d3dabaa8ae707bf4a599f28052e19cc58070b24e64936f5a",
   "kind": "lesson",
@@ -29816,6 +32968,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_d03c264893b9",
+  "sha256": "d03c264893b99bdde7e62b8a45654d63670b156f555b9bd5e9c1e68d8f21303e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
   "id": "xsrc_d040b73d7708",
   "sha256": "d040b73d7708599e6d1d787ba251c8d3a8b2139a216cf345a7cde0721f3f9cda",
   "kind": "transcript",
@@ -29837,6 +32997,14 @@
   "kind": "pset",
   "course_id": null,
   "label": "sequential_worksheet.pdf",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d06535e096dd",
+  "sha256": "d06535e096dd78071c8b883f6a28e25c5b098a6887cde8ce03919fe21d7c3cc1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "migration",
   "pages": null
  },
  {
@@ -29941,6 +33109,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "form validation with javascript",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d1042c28f954",
+  "sha256": "d1042c28f9542228e7d1f051e01419b41857f93f67b267d50d7077cf3b30ef53",
+  "kind": "transcript",
+  "course_id": null,
+  "label": "L315IjxyUM (transcript)",
   "pages": null
  },
  {
@@ -30096,6 +33272,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_d1eb408f8757",
+  "sha256": "d1eb408f8757829f71d94ae914dcbef762c74f1f0fa05241bd19aee3ae3a9d3a",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 1 Recitation Video 1 - 15.071 Spring 2017",
+  "pages": null
+ },
+ {
   "id": "xsrc_d1f8eee5a92a",
   "sha256": "d1f8eee5a92a44ab3bb79d6aaa05cbafe8737f1628f2aa5197c49e2b88a15bda",
   "kind": "exercise",
@@ -30184,6 +33368,30 @@
   "pages": null
  },
  {
+  "id": "xsrc_d2a134d5a421",
+  "sha256": "d2a134d5a421f51b3f8e45c31a7ea20ba0d14aa46a61984f64025067dac7d1b3",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "affine risk prices",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d2b59934e49e",
+  "sha256": "d2b59934e49e0e0ea45600f7dfc4778da12dfa247a80c57e4cf4c9aab3a1b324",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d2b960cdf393",
+  "sha256": "d2b960cdf3936df6fe3a153a1b5acc64cf789c4790a937d3968a06e0f6077f84",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "notebook",
+  "pages": null
+ },
+ {
   "id": "xsrc_d2d1d3c90512",
   "sha256": "d2d1d3c905121fda83615b4f3493571b7014dd1e43890bb99133d563b135750d",
   "kind": "lesson",
@@ -30232,6 +33440,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_d2eb9e47fdcf",
+  "sha256": "d2eb9e47fdcf95b17a7d6455a123f09f5e5a536dfaa16d68c31ea2b9cedfa00d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "9.2 Sports Scheduling: An Introduction to Integer Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_d2f4c9262065",
   "sha256": "d2f4c92620659948613a848d6e9363df014b86973b9c00d2f83c058cfe762ff7",
   "kind": "pset_solution",
@@ -30253,6 +33469,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 304",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d3196d5f45d5",
+  "sha256": "d3196d5f45d589d561e3fc09019a93ad8ce3b436591a015af639011c151e4963",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "lp intro",
   "pages": null
  },
  {
@@ -30301,6 +33525,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "hash table",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d36b8a49fda3",
+  "sha256": "d36b8a49fda3bc02be155ef38d0af3abbadb181e96232fb911a389529383fdd5",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "lazy init",
   "pages": null
  },
  {
@@ -30368,6 +33600,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_d3b4c18d2c29",
+  "sha256": "d3b4c18d2c2935aee639633f2d08248f88a9fefad953b2e039e1127d5f617c27",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "hyperopt intro",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d3b6d62678a7",
+  "sha256": "d3b6d62678a78e43f001717d2f1306d44d43f1afd0f36109013ea338b7021563",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "4",
+  "pages": null
+ },
+ {
   "id": "xsrc_d3b7a8169c41",
   "sha256": "d3b7a8169c418fb6a5d61bbe87dcb23cac4547be776281b4ea96bba6f4bdc77a",
   "kind": "chapter",
@@ -30405,6 +33653,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Git/Giving Back/Code guidelines",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d3d42fe7848d",
+  "sha256": "d3d42fe7848da2179290b7157d92414e1e74c130b1b8b1a184e315a71066623a",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 18 notes",
   "pages": null
  },
  {
@@ -30472,6 +33728,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_d46bc272c870",
+  "sha256": "d46bc272c870753c6a22c4fda9e1ee66f5f34d6df5d6cf90581886682485a5aa",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "3",
+  "pages": null
+ },
+ {
   "id": "xsrc_d47409d3b958",
   "sha256": "d47409d3b958a4372daa73517554a450ab581a67dc3f7a3c34aa54a3911f5a28",
   "kind": "lesson",
@@ -30512,11 +33776,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_d4a998aba1f3",
+  "sha256": "d4a998aba1f34316a648a1c6ad68fd6dde158cbaa1f4c5a1198e288d568159a3",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "2",
+  "pages": null
+ },
+ {
   "id": "xsrc_d4ab9ae6f321",
   "sha256": "d4ab9ae6f321a86d02fe67854af91cfc5f00796b28ea526db256acb66db276a0",
   "kind": "pset",
   "course_id": null,
   "label": "Class 04: Problems",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d4b45471613f",
+  "sha256": "d4b45471613f51fee2f763626e1ab21e6e210719a1f77a474b4f3c4a881d6f0a",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "regress",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d4df61b865c4",
+  "sha256": "d4df61b865c4e4ab92c1e873e8ad5b2559032fb6365a7ad68095df056cef71e6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "grid search",
   "pages": null
  },
  {
@@ -30549,6 +33837,22 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Determinants",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d5296a464e63",
+  "sha256": "d5296a464e6322ca449ae5c4389062402c69d913ab30ba61a79f0ac18b22504c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d52db8fab62e",
+  "sha256": "d52db8fab62ef42cd03600f63e897483d794512534e0a5a18bf45d637d3e2d06",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ddp series intro",
   "pages": null
  },
  {
@@ -30613,6 +33917,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 18 notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d58f44287705",
+  "sha256": "d58f44287705a00836afc31648c369ce4f510ebb512380632064146df2990433",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
   "pages": null
  },
  {
@@ -30693,6 +34005,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d60544e7a885",
+  "sha256": "d60544e7a88558166f29a61d2ba72c0978e4e7fa3776c2bdd6c937d450b9871f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mixed3b",
   "pages": null
  },
  {
@@ -30872,6 +34192,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_d7374e15d756",
+  "sha256": "d7374e15d756c3d4913adb4e84ac792db049b227c64a04629c96ffd380bb1ffb",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "re with feedback",
+  "pages": null
+ },
+ {
   "id": "xsrc_d762753e0432",
   "sha256": "d762753e04326684e12ccb8a6da3ae18d322f5fa3bd0409e7a0633ac9545d62b",
   "kind": "guide",
@@ -31021,6 +34349,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 387",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d843c50775e0",
+  "sha256": "d843c50775e0a9f03d4a4ba50c16921f6c31fef5e0a2531a4d62acb9604d5e1e",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Jordan Canonical Form/Solutions",
   "pages": null
  },
  {
@@ -31328,6 +34664,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_daa36eaf01e7",
+  "sha256": "daa36eaf01e7055405eebed5b95dc89888dd12d043c3a4afe4998667095ae244",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "5",
+  "pages": null
+ },
+ {
+  "id": "xsrc_daa572a2158a",
+  "sha256": "daa572a2158a5729343afcec7774cf30078319eb5def39692fb77b472f667811",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "osogbo",
+  "pages": null
+ },
+ {
   "id": "xsrc_daa5d0ab20f6",
   "sha256": "daa5d0ab20f6cd23a330cd9108f57fe37a034a1ef15416b5f5b22d468427ab39",
   "kind": "wiki_page",
@@ -31408,6 +34760,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_db15e9a10712",
+  "sha256": "db15e9a1071240671fd638d67e04909299687631df83d54a9f5409bdf3d1c800",
+  "kind": "guide",
+  "course_id": null,
+  "label": "article",
+  "pages": null
+ },
+ {
   "id": "xsrc_db2f93fe1897",
   "sha256": "db2f93fe1897615c2047f7b14b0b9b07c70bfc347ebde9ee5ecdb50ff3386904",
   "kind": "wiki_page",
@@ -31480,6 +34840,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_dbb6fb47ae29",
+  "sha256": "dbb6fb47ae29af90f710545ff63d0edcf722572e2908aee4ea5e3125ddf2343f",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "mccall risk",
+  "pages": null
+ },
+ {
   "id": "xsrc_dbbd0e9f01a2",
   "sha256": "dbbd0e9f01a2791846a4ca864d510f0cc6e283d56a469e1103857dc7d42a9c6e",
   "kind": "guide",
@@ -31541,6 +34909,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Recitation 6: jQuery",
+  "pages": null
+ },
+ {
+  "id": "xsrc_dc1852d30564",
+  "sha256": "dc1852d305642a0ad471f0819ad235152da16b3f3c6d5f1c6217daf9258858c3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Graphs, Networks, Incidence Matrices",
   "pages": null
  },
  {
@@ -31613,6 +34989,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_dcc07e817868",
+  "sha256": "dcc07e817868ff85c69ce06c4140d1c75c565544cedcebd881c36131cd0f52ab",
+  "kind": "guide",
+  "course_id": null,
+  "label": "captumyt",
   "pages": null
  },
  {
@@ -31712,6 +35096,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_dda1917be5be",
+  "sha256": "dda1917be5beec6c65ae43eb61fe25b7e7ab6bd4e9af9d59f3eb83c99f6cd918",
+  "kind": "guide",
+  "course_id": null,
+  "label": "classification threshold",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ddca72a9f474",
+  "sha256": "ddca72a9f4744289da465e449e80c05cb690c53b3603210f01d20094a715e493",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "parameters",
+  "pages": null
+ },
+ {
   "id": "xsrc_ddcd1b9e28b2",
   "sha256": "ddcd1b9e28b27c561dcd7c1c604bc7976a67d952e388cc4e1906f742a4244c69",
   "kind": "lesson",
@@ -31733,6 +35133,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "nodejs",
+  "pages": null
+ },
+ {
+  "id": "xsrc_dde17f135b3b",
+  "sha256": "dde17f135b3b9c47908b5c0dc6fa0407f1b576d0373bd6165082696347fe8d67",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "4",
   "pages": null
  },
  {
@@ -31864,6 +35272,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_dead9815ac73",
+  "sha256": "dead9815ac73d6350b779cc4e55f8da27ea1f1ad1b3c0e33e58d304531b31099",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_deae06f1c202",
   "sha256": "deae06f1c202044524f27a6fca833e9b00adeb46af40caab8a4b5351beee510c",
   "kind": "exercise",
@@ -31984,6 +35400,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_df52530aaf2b",
+  "sha256": "df52530aaf2b6dc31379b80c07ef6dc2074a9961074ce5335188862fd4781b4f",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Numerical Methods/Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_df78fc229c72",
   "sha256": "df78fc229c72335b2fee1fba616a4254162a3e70fdb8ecdb06951403290de4ef",
   "kind": "lesson",
@@ -32096,11 +35520,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_e04ca186d658",
+  "sha256": "e04ca186d658ad7888c5a26430e7568603aaa7ba31e584cf03cb7d791e5255f4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "multiclass",
+  "pages": null
+ },
+ {
   "id": "xsrc_e06aad19f138",
   "sha256": "e06aad19f1384dbdc6f2c10809631dd908217cc675e62972090fd75c3cd680e3",
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 271",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e06d56ea1336",
+  "sha256": "e06d56ea1336c5a1b4e436c4a8abaf8c9413f6d8471a05cd7beaed32f0a5fb0c",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chap15",
   "pages": null
  },
  {
@@ -32120,6 +35560,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_e08871528ec9",
+  "sha256": "e08871528ec9cf39d801aca814597181ce703285940e9108a8e2d148a0fab0fd",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "svd intro",
+  "pages": null
+ },
+ {
   "id": "xsrc_e089b5cbcec9",
   "sha256": "e089b5cbcec9b195e0ebbd59612e964a210ea85a35b8cf42e222c1cb68e68ee5",
   "kind": "guide",
@@ -32133,6 +35581,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "README",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e092c8202e60",
+  "sha256": "e092c8202e60c1c098b377163bb44acda0b14679f9b83e809f94330b53fae4ef",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Neural Net Notes",
   "pages": null
  },
  {
@@ -32197,6 +35653,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "interval",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e0e7e3b53abc",
+  "sha256": "e0e7e3b53abc58f25a860290b4cd164dd29628a707a6b5e0bdb17aa00b3cfc25",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "neural style",
   "pages": null
  },
  {
@@ -32400,6 +35864,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_e20ddb725fb0",
+  "sha256": "e20ddb725fb0ba4b32099c7db2064308b4a170859f130e2ba1b3330271820d69",
+  "kind": "guide",
+  "course_id": null,
+  "label": "PriorFigure",
+  "pages": null
+ },
+ {
   "id": "xsrc_e2250b1b7e24",
   "sha256": "e2250b1b7e24f24517be37ab009396997c9317c501fc97f22f3078e6536b2c67",
   "kind": "wiki_page",
@@ -32429,6 +35901,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "13.2 Topic Videos",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e278d047b3aa",
+  "sha256": "e278d047b3aa90d23784a9c05616306279c602a7f590a413af00585898c8ff84",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Probability/Combinatorics",
   "pages": null
  },
  {
@@ -32576,6 +36056,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_e3344a245724",
+  "sha256": "e3344a245724e864d3ceab109372ebb6cad0250970b525342c896bf43cc7a36a",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem set 18",
+  "pages": null
+ },
+ {
   "id": "xsrc_e33a0b846dff",
   "sha256": "e33a0b846dff07ec80b32eaa1ff9e1cb52e39ebcc57a95b2ee86446c29bcfbb2",
   "kind": "transcript",
@@ -32605,6 +36093,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Computer System Engineering, Lecture 19 Availability via Replication",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e34e7aa90e5b",
+  "sha256": "e34e7aa90e5b31f820aa39c8b646604837706aa41a740278d4fa352383048bfc",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Techniques of Proof",
   "pages": null
  },
  {
@@ -32856,6 +36352,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_e54a1f28f765",
+  "sha256": "e54a1f28f7650b8ff64023c1486ab9a03071411a62dca809a548d15b126c42a2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_e54f0d2db277",
   "sha256": "e54f0d2db27706a17092bb5469721f222269428855c30826a6d97fdcd08b7272",
   "kind": "lesson",
@@ -33024,6 +36528,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_e67cfac5fe81",
+  "sha256": "e67cfac5fe81f09c562e1795d8ad8ce381d6c33fb1a857fd89427d0cf31be0e8",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "bert dataset",
+  "pages": null
+ },
+ {
   "id": "xsrc_e69bef47cd45",
   "sha256": "e69bef47cd45a9146ac176ce541cc3fee4e7fd8e776099a679b27b3e426f0908",
   "kind": "exercise",
@@ -33061,6 +36573,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "forms and data handling",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e6c2836499c4",
+  "sha256": "e6c2836499c4da0213b492bab0de269bf21238b9aef61849ac66bd3035019517",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 8 Recitation Video 1 - 15.071 Spring 2017",
   "pages": null
  },
  {
@@ -33136,6 +36656,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_e731d6d5f611",
+  "sha256": "e731d6d5f6112182fc3f466bc7c557c9bc2cf42d2e5a31e81c9d8a105badd795",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "3b",
+  "pages": null
+ },
+ {
   "id": "xsrc_e736f55e8773",
   "sha256": "e736f55e8773637d4673641d1dc5547df689e36beee9073cd2474da5d803359a",
   "kind": "lesson",
@@ -33181,6 +36709,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Ruby on Rails: Hints and Gotcha's",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e7df76e119b6",
+  "sha256": "e7df76e119b6c0786767de578fefb009c7284cc802dbdb73a5cd1a825f29a4d9",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "gp intro",
   "pages": null
  },
  {
@@ -33256,11 +36792,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_e84954fda5a2",
+  "sha256": "e84954fda5a24722593873c61f69c3debf519dd8d18a2e36a9333232d4f76921",
+  "kind": "guide",
+  "course_id": null,
+  "label": "demo",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e8544d69d1fd",
+  "sha256": "e8544d69d1fd9206f0b3a1fd4867ab1b7b9cb88053c484417322c8b864d4efdf",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "phillips learning",
+  "pages": null
+ },
+ {
   "id": "xsrc_e8567a19cfaa",
   "sha256": "e8567a19cfaa0cf711fa2a1b2d4ec92b9fcdfddf42d89b969ce32f99fcc7a1fe",
   "kind": "exercise",
   "course_id": null,
   "label": "canonical data",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e86418ceb927",
+  "sha256": "e86418ceb9273d07d4cda0d9f546a3d64da6a462d8d76c00eeabb7bf4bc11d78",
+  "kind": "guide",
+  "course_id": null,
+  "label": "mixed3a",
   "pages": null
  },
  {
@@ -33317,6 +36877,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 149",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e8ca4da25cfb",
+  "sha256": "e8ca4da25cfb70587ee68f25623764ca301a3ef353cd444ee32c4ae24781f397",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "mf",
   "pages": null
  },
  {
@@ -33453,6 +37021,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "Meteorite Cleaning - CS50's Introduction to Databases with SQL",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e9a284fb4a76",
+  "sha256": "e9a284fb4a76dcbbc9a4c4af84485f367c8937a6409030014173212e3709d32c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "article",
   "pages": null
  },
  {
@@ -33640,6 +37216,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_ea8a53225581",
+  "sha256": "ea8a532255818b4b5e1ad32f3d3d3334b3afcc4f6f2b25597e42433f00dc52c2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_ea9b9a2b0a82",
   "sha256": "ea9b9a2b0a8203f5a9f4a294ddaa48a9a75c44447409c822e0187f7fb30f7003",
   "kind": "exercise",
@@ -33736,6 +37320,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_eb4bab86decf",
+  "sha256": "eb4bab86decf45724ef2aeb7c8ef3b4a7169d4925ffed760c0cd304a10ed674a",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chap07",
+  "pages": null
+ },
+ {
   "id": "xsrc_eb4e9702da76",
   "sha256": "eb4e9702da764d62ad567a5a86b6ce03b91ec76cc33111bb5bcb64ec9e7c49c7",
   "kind": "lesson",
@@ -33749,6 +37341,22 @@
   "kind": "exam",
   "course_id": null,
   "label": "Summary of NHST",
+  "pages": null
+ },
+ {
+  "id": "xsrc_eb68e8601cdb",
+  "sha256": "eb68e8601cdb0e672a3b4e22e8921b6b7e13a8597b27bf0b91578beaf59e58ed",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
+  "id": "xsrc_eb87e4c53aa7",
+  "sha256": "eb87e4c53aa725f1df0b8f59d05fe27649a71033529cc7b85066db75263fa98c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "pyarrow",
   "pages": null
  },
  {
@@ -33792,11 +37400,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_ebc3c177dbdd",
+  "sha256": "ebc3c177dbdd87eb4699d92b56268fb3cf554eb099b8f87038ca0d64924231f8",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 9 Revenue Management Video 1 - 15.071 Spring 2017",
+  "pages": null
+ },
+ {
   "id": "xsrc_ebcf331bf2e4",
   "sha256": "ebcf331bf2e433b76d4b9e76a032937b761a0d94a9550cf15885668f5795f304",
   "kind": "guide",
   "course_id": null,
   "label": "7.4 The Good, the Bad, and the Ugly: Visualization Recitation  (Recitation)",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ebd6e8b74c99",
+  "sha256": "ebd6e8b74c9904e465fbd999653b9897543d57036f3a4212d0595ae4ca545223",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "cancer",
   "pages": null
  },
  {
@@ -33821,6 +37445,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ebfefa0db182",
+  "sha256": "ebfefa0db1828e000fb0a8e6f4cdb896c969e32d1ab59c9e54d88967885c9dfc",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
   "pages": null
  },
  {
@@ -34040,6 +37672,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_eda76639c048",
+  "sha256": "eda76639c048ba10be4cd6d35bc344a9b39ab31852f080ca37bf671e9f0ed643",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "sh async",
+  "pages": null
+ },
+ {
   "id": "xsrc_edbd4dad3b50",
   "sha256": "edbd4dad3b50cd5bb54cd2f9eb6301c15e746f495b129766e756ee2c2d1c46ce",
   "kind": "exercise",
@@ -34088,6 +37728,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_ee0511afc48c",
+  "sha256": "ee0511afc48c512526ac8457f6d8a70a5fab5a148c73bee50112c2850c222a9e",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Problem set 18",
+  "pages": null
+ },
+ {
   "id": "xsrc_ee0947459682",
   "sha256": "ee094745968263cbb1274bd7defb0c6e58a0ed3f81aef7751a592d088f001cf1",
   "kind": "pset",
@@ -34125,6 +37773,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Lecture 12: Matching, Lecture Notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ee62506e24d9",
+  "sha256": "ee62506e24d99ce6a9c4868811e4ceb63de48f517d11c477812186ea16bf1da2",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 18 notes",
   "pages": null
  },
  {
@@ -34392,6 +38048,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_f025e970d572",
+  "sha256": "f025e970d5724f1b38d38ba0fa1540628d57687f53a611f9dff43600d050c226",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 20: Scaling Laws",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f0277712ac78",
+  "sha256": "f0277712ac78e4b41a5e81879fe5486e92cff17701ca4e29604b8dc245586ea0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "hta intro tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_f034b37f0e1e",
   "sha256": "f034b37f0e1efa4ef3eb8bcb8538e134ecdd406c5160ff41299e52d6efd4d5bd",
   "kind": "exercise",
@@ -34504,6 +38176,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f0c8f329b6f5",
+  "sha256": "f0c8f329b6f50587aa42e99d22b96543b212ec8425d70e0166cfbb60640ba816",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_f0ccb8d2cb5b",
   "sha256": "f0ccb8d2cb5b6ba7439de5b822689762f88999968ddc8e2d8ad9c92ea23ce860",
   "kind": "guide",
@@ -34581,6 +38261,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Structured Query Language/Data Definition Language",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f160f763045e",
+  "sha256": "f160f763045e81b5dae576e7fc87279a535f51cb4dfe79e7e479ab3f241cef29",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "autorec",
   "pages": null
  },
  {
@@ -34664,6 +38352,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f204970ee0ec",
+  "sha256": "f204970ee0ec0be49272a9ad5251ddf5147acddaed45e4aa3be596445a0650a4",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Probability/Transformation of Random Variables",
+  "pages": null
+ },
+ {
   "id": "xsrc_f206ad901adb",
   "sha256": "f206ad901adbb34608300107150d03344b6c09074698d97c74781b5f43456cb4",
   "kind": "guide",
@@ -34672,11 +38368,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_f20877222f03",
+  "sha256": "f20877222f03330e9f3c2afb11115d7c52552454dfbdc11bf18580a079f3d01f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "PosteriorFigure",
+  "pages": null
+ },
+ {
   "id": "xsrc_f2150d2cc54e",
   "sha256": "f2150d2cc54e8032118f87db78564f723e856c1f0c1f1a4501a14bbf1dbe15e5",
   "kind": "lesson",
   "course_id": null,
   "label": "project store app",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f233d0a11b20",
+  "sha256": "f233d0a11b20263e0caf532021e565bbd8cecdefd303368e34bc0593d733d68d",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "mccall fitted vfi",
   "pages": null
  },
  {
@@ -34720,6 +38432,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f262ed95b1cf",
+  "sha256": "f262ed95b1cf1405a1bbe2b86a4feec0a6c99269ffbb475934aa5c66c7f2c3ea",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_f27bac311068",
   "sha256": "f27bac3110686f0eb5b423d9b94a6e7d44fa211f082b1595ee70c26e50ffb60c",
   "kind": "guide",
@@ -34741,6 +38461,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Data Structures/Singly Linked Lists",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f298aedeeedd",
+  "sha256": "f298aedeeedd9fc4e13fb87d58ed06c8cc5eca1cdf584a2150980ac1a90a57a1",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "7",
   "pages": null
  },
  {
@@ -34832,6 +38560,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f32f81bb7da2",
+  "sha256": "f32f81bb7da29d10247003cc8d1f0c9d8f309f2ebf3ba414b0e0ab375c88c21e",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "notebook",
+  "pages": null
+ },
+ {
   "id": "xsrc_f33834e9e715",
   "sha256": "f33834e9e715c2dbd78754d957b1cd44b79ba8b9b1dcd622f4d7780f81009418",
   "kind": "guide",
@@ -34888,11 +38624,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_f3774a08d2b8",
+  "sha256": "f3774a08d2b85f4c10b8f34320a03774b517ce4ea638a74349a9b4eb13b9f991",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_f37c2c71e461",
   "sha256": "f37c2c71e46140a042bb5dd40793da67ed87f080575d20cc7d57c7cdb605b4dd",
   "kind": "guide",
   "course_id": null,
   "label": "17.1 Annotated Slides",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f3833a63f1b2",
+  "sha256": "f3833a63f1b2228cc93ad43ca002a229db6f648274cb6a9bf753280e4d15bbe5",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "combinatorics",
   "pages": null
  },
  {
@@ -34928,6 +38680,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f3d103c35280",
+  "sha256": "f3d103c352803d552997d9e2376db8bc9fc116ac362efc544c3be609f690642d",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "perm income",
+  "pages": null
+ },
+ {
   "id": "xsrc_f3da47fd9c53",
   "sha256": "f3da47fd9c53b628e644776f29ff9b9e63ed1fc113f94ec8d5084baddb4854b8",
   "kind": "lesson",
@@ -34941,6 +38701,14 @@
   "kind": "lecture_notes",
   "course_id": null,
   "label": "Object Models: Relationships",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f3e6707a2431",
+  "sha256": "f3e6707a2431eac18b018ac30876d65a8190efa2fb224a5ab44820d4635f20ba",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "supply demand heterogeneity",
   "pages": null
  },
  {
@@ -35029,6 +38797,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Factorization into A = LU",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f46ca12d55a1",
+  "sha256": "f46ca12d55a1bafbf68589ad27a35d550b07fd7ab52ff5c9ed2a07c28dcfcf17",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure random mnist",
   "pages": null
  },
  {
@@ -35152,6 +38928,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f57ecb444a1c",
+  "sha256": "f57ecb444a1c6bbeb1d36fed058e7368a03390cd771077c4c67f86af0e49dadf",
+  "kind": "guide",
+  "course_id": null,
+  "label": "cosmetic",
+  "pages": null
+ },
+ {
   "id": "xsrc_f59216bf2b05",
   "sha256": "f59216bf2b05f15feb4b91d24076782201626955c468fa92e8ab2af8084afb28",
   "kind": "guide",
@@ -35205,6 +38989,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Making your service accessible: an introduction",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f5d78b067ca1",
+  "sha256": "f5d78b067ca1387c4087b666de2217d359a20ade86380345478acb56c9c5f1d3",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "chap14",
   "pages": null
  },
  {
@@ -35368,6 +39160,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f6c2bcde939a",
+  "sha256": "f6c2bcde939abddfb3c6de65225bcc7caa831026a6b46b629cc56748f661e251",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8.3 Radiation Therapy: An Application of Linear Optimization",
+  "pages": null
+ },
+ {
   "id": "xsrc_f6c41ceb2cd0",
   "sha256": "f6c41ceb2cd0d99d33956bdd6e8b94491958b42e776bd215a61e12c8295e12dc",
   "kind": "wiki_page",
@@ -35397,6 +39197,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "4.2 Topic Videos",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f6fbeb14e966",
+  "sha256": "f6fbeb14e966afdf7601f6b275aa84caa1ae511711e98a749c435d35331a51f6",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "5",
   "pages": null
  },
  {
@@ -35445,6 +39253,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 263",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f72e8f998fc8",
+  "sha256": "f72e8f998fc8f1b9f24446430c3094e45a2c8a3890d11c0c2052ebf136ed8b73",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "aiyagari",
   "pages": null
  },
  {
@@ -35560,6 +39376,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_f7b0efc657dc",
+  "sha256": "f7b0efc657dc905b3d8175e7d3120ffe5698ce96d4fc25b1495dc0ddfbdcefe1",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "multiple gpus",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f7c6a0538011",
+  "sha256": "f7c6a053801180858a91c8abe5b15418ff87671f964a082222d167ae35ba9409",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "heavy tails",
+  "pages": null
+ },
+ {
   "id": "xsrc_f7d1e5a77342",
   "sha256": "f7d1e5a77342dda94c503724f8d1b390375f55b17f51b25a7ba5813c914c2c1b",
   "kind": "lesson",
@@ -35616,6 +39448,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f8395262d25c",
+  "sha256": "f8395262d25c9f781bfdcefed99ff6cc6c806b79919496aa2d772c98a35a9558",
+  "kind": "guide",
+  "course_id": null,
+  "label": "README",
+  "pages": null
+ },
+ {
   "id": "xsrc_f84221056467",
   "sha256": "f8422105646778ce4e8843b56e52fce32a8015750cfa8758be8fd040e4b68c4b",
   "kind": "chapter",
@@ -35645,6 +39485,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f8529b2f5733",
+  "sha256": "f8529b2f5733861df0d0491598588ea345d017f12bcc1a3ae1f50f4f3d363403",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index template",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f863b9314561",
+  "sha256": "f863b9314561c8e0235c087a6609df1a68fb65eae2902c2c0782b290e6d437b5",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Linear Algebra/Jordan Canonical Form",
   "pages": null
  },
  {
@@ -35693,6 +39549,14 @@
   "kind": "chapter",
   "course_id": null,
   "label": "flea beetle soln",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f89a7ebc10a3",
+  "sha256": "f89a7ebc10a399b6467a31b740b34b5b94b33400bd7bd966e5ed08a216af87ca",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "Parser - CS50's Introduction to Artificial Intelligence with Python",
   "pages": null
  },
  {
@@ -35784,6 +39648,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f8f0daa3a842",
+  "sha256": "f8f0daa3a842489f3af89c7c4bff847b1f19f3da6840753b72b07fa006b6549c",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Week 9 Recitation Video 1 - 15.071 Spring 2017",
+  "pages": null
+ },
+ {
   "id": "xsrc_f8f79bccc797",
   "sha256": "f8f79bccc797efc4f36b5a10dc34caa6eed76245c58d9d8a5fcde4983caf1cbf",
   "kind": "exam",
@@ -35829,6 +39701,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "introduction",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f9398b166214",
+  "sha256": "f9398b166214b4625c16b03f18b9b39115c200aa59d27362b7fa29f85ba10749",
+  "kind": "chapter",
+  "course_id": null,
+  "label": "gp inference",
   "pages": null
  },
  {
@@ -35904,6 +39784,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f998150b0a8b",
+  "sha256": "f998150b0a8b00f16cd959125ab5c9db58bf2355ff38ac062a423154b9a3ed2f",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "assignment",
+  "pages": null
+ },
+ {
   "id": "xsrc_f9c0a1963aae",
   "sha256": "f9c0a1963aae5778077b890c1a359be57bf558b3880823ce2a96212ebf24ca87",
   "kind": "lesson",
@@ -35941,6 +39829,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Data Structures/LinkedLists",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f9f891e7efaf",
+  "sha256": "f9f891e7efaf3915066f1b26b9819e0940906fda85b451a3411d3c71ce80ad19",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Focus2Static",
   "pages": null
  },
  {
@@ -36032,6 +39928,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_fa7c57212a4d",
+  "sha256": "fa7c57212a4d439ea1b58c1868a9ae1d3f9b484e884ec8edd508e56ff445c7b5",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "5",
+  "pages": null
+ },
+ {
   "id": "xsrc_fa82599ce9f4",
   "sha256": "fa82599ce9f4dafbc0fe935ede4f0835c3d2d59a774fb691963de468eaa68edb",
   "kind": "guide",
@@ -36088,11 +39992,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_fae089f6e71d",
+  "sha256": "fae089f6e71d98d0f00df5d123c7b751f00297dd25cebe4f6f6607e97bb7ce60",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+  "pages": null
+ },
+ {
   "id": "xsrc_fae944666329",
   "sha256": "fae944666329cf2c0fdb95e98d4083bd70c2f2de07e39cbebadf545f02a0bd22",
   "kind": "lesson",
   "course_id": null,
   "label": "Lecture 6 - CS50's Introduction to Artificial Intelligence with Python",
+  "pages": null
+ },
+ {
+  "id": "xsrc_faf123f7948c",
+  "sha256": "faf123f7948cf1db2b0b41de96afa162a70193a160bc90578bcc59447aca4912",
+  "kind": "guide",
+  "course_id": null,
+  "label": "figure ablation",
   "pages": null
  },
  {
@@ -36344,6 +40264,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_fc8d96bc7cb6",
+  "sha256": "fc8d96bc7cb6936f9a4849fd9adf3bed1bd34c5b737117d9897a6510b5cc165c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "saveloadrun tutorial",
+  "pages": null
+ },
+ {
   "id": "xsrc_fc98d1653276",
   "sha256": "fc98d16532767be06a46074566d629889b59b85303d7b68f4c22443388ee16d4",
   "kind": "lesson",
@@ -36488,6 +40416,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_fda84032a15f",
+  "sha256": "fda84032a15fc4bdc0f4be822d39cfe43169a0de4d059f0f8f696bec87b2dfc9",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "ls learning",
+  "pages": null
+ },
+ {
   "id": "xsrc_fdb76915f08e",
   "sha256": "fdb76915f08e03eaa659a35e0c0d15e66926acc833af0c3536a1a4d3f9425aa1",
   "kind": "exercise",
@@ -36517,6 +40453,14 @@
   "kind": "exercise",
   "course_id": null,
   "label": "Project Euler Problem 450",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fdbf3c89ed62",
+  "sha256": "fdbf3c89ed62c2c75fc84b4fa1fe639d4d7cef31af12122d890a52ea658f83fe",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Statistics/Distributions/Student-t",
   "pages": null
  },
  {
@@ -36557,6 +40501,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Statistics/Distributions/Normal",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fdece387ebb2",
+  "sha256": "fdece387ebb2bf84a6286d9c0d62546b242ebeacd2fd885f841cd8b2001c9618",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Reading 12b: Bayesian Updating: Odds",
   "pages": null
  },
  {
@@ -36712,6 +40664,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_ff10a997503a",
+  "sha256": "ff10a997503a6b814b60a7d5d8955f6e0242effc54693e323c7fe19f04be54ba",
+  "kind": "guide",
+  "course_id": null,
+  "label": "curvesFeatureVis",
+  "pages": null
+ },
+ {
   "id": "xsrc_ff173e031bc5",
   "sha256": "ff173e031bc518ec40f480238f6bc8bd5ab722ec580e8ac3680118aa5b227529",
   "kind": "exercise",
@@ -36765,6 +40725,14 @@
   "kind": "lesson",
   "course_id": null,
   "label": "Hello, Again - CS50x 2026",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ff69670a86db",
+  "sha256": "ff69670a86dbcb2a4a5d9dbd3eb80fca65a09fac5e7224e239a69de7c08d6505",
+  "kind": "lesson",
+  "course_id": null,
+  "label": "ak aiyagari",
   "pages": null
  },
  {
@@ -36909,6 +40877,14 @@
   "kind": "wiki_page",
   "course_id": null,
   "label": "Linear Algebra/Complex Vector Spaces",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ffeaa4c6718c",
+  "sha256": "ffeaa4c6718ca33f82e22e440e33a04b80eaa6dd33f79eb6270316d0249aa32d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3.4 Election Forecasting: Predicting the Winner Before any Votes are Cast  (Recitation)",
   "pages": null
  },
  {

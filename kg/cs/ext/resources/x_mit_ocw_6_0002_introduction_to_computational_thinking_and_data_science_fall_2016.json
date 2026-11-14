@@ -46,6 +46,29 @@
    }
   },
   {
+   "id": "r_aa5edbc4dacf",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 2: Optimization Problems",
+   "role": "video",
+   "ord": 4,
+   "url": "https://www.youtube.com/watch?v=uK5yvoXnkSk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_optimization_problems",
+     "w": 0.6
+    },
+    {
+     "skill": "x_greedy_algorithms_limits",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_f8c2909733d2",
    "title": "Lecture 2: Optimization Problems",
    "role": "practice",
@@ -454,6 +477,44 @@
    }
   },
   {
+   "id": "r_55242e42ff80",
+   "title": "Lecture 13: Classification",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_55242e42ff80",
+   "covers": [
+    {
+     "skill": "x_labelled_feature_vectors",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5805e056535",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 13: Classification",
+   "role": "video",
+   "ord": 27,
+   "url": "https://www.youtube.com/watch?v=eg8DJYwdMyg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_labelled_feature_vectors",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_467652eee4e3",
    "title": "Lecture 14: Classification and Statistical Sins",
    "role": "teach",
@@ -492,6 +553,44 @@
     {
      "skill": "ds_model_evaluation",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55513aa469f9",
+   "title": "Lecture 15",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec15/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_55513aa469f9",
+   "covers": [
+    {
+     "skill": "x_misleading_statistical_graphs",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a596a4a431da",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 15: Statistical Sins and Wrap Up",
+   "role": "video",
+   "ord": 31,
+   "url": "https://www.youtube.com/watch?v=iOZVbILaIZc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_misleading_statistical_graphs",
+     "w": 1
     }
    ],
    "review": {

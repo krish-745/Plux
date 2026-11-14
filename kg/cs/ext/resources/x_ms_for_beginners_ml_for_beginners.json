@@ -27,6 +27,44 @@
    }
   },
   {
+   "id": "r_f262ed95b1cf",
+   "title": "README",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/1-Introduction/3-fairness/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f262ed95b1cf",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d03c264893b9",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/1-Introduction/3-fairness/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d03c264893b9",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_cd768575ee3e",
    "title": "README",
    "role": "teach",
@@ -432,6 +470,44 @@
    }
   },
   {
+   "id": "r_0f3413a557df",
+   "title": "README",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/3-Web-App/1-Web-App/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0f3413a557df",
+   "covers": [
+    {
+     "skill": "x_flask_model_serving",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_410a4749431f",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/3-Web-App/1-Web-App/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_410a4749431f",
+   "covers": [
+    {
+     "skill": "x_flask_model_serving",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_880d0e512e38",
    "title": "notebook",
    "role": "teach",
@@ -455,6 +531,25 @@
    }
   },
   {
+   "id": "r_02d1c98d06ca",
+   "title": "README",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/3-Web-App/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_02d1c98d06ca",
+   "covers": [
+    {
+     "skill": "x_flask_model_serving",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_d234c5bdb8ed",
    "title": "README",
    "role": "teach",
@@ -470,6 +565,25 @@
     {
      "skill": "supervised_vs_unsupervised",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9c20eb95670",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/4-Classification/1-Introduction/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b9c20eb95670",
+   "covers": [
+    {
+     "skill": "x_learning_algorithm_choice",
+     "w": 1
     }
    ],
    "review": {
@@ -635,6 +749,25 @@
    }
   },
   {
+   "id": "r_ebfefa0db182",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/4-Classification/3-Classifiers-2/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ebfefa0db182",
+   "covers": [
+    {
+     "skill": "x_grid_search_tuning",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_36f5fcf61da3",
    "title": "lesson 12 R",
    "role": "teach",
@@ -681,6 +814,44 @@
     {
      "skill": "soft_margin_svm",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2671f1671bff",
+   "title": "README",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/4-Classification/4-Applied/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2671f1671bff",
+   "covers": [
+    {
+     "skill": "x_onnx_export_web",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb68e8601cdb",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/4-Classification/4-Applied/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_eb68e8601cdb",
+   "covers": [
+    {
+     "skill": "x_onnx_export_web",
+     "w": 1
     }
    ],
    "review": {
@@ -969,6 +1140,44 @@
    }
   },
   {
+   "id": "r_f3774a08d2b8",
+   "title": "README",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/6-NLP/1-Introduction-to-NLP/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f3774a08d2b8",
+   "covers": [
+    {
+     "skill": "x_nlp_basics",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b14627a3f7a4",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/6-NLP/1-Introduction-to-NLP/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b14627a3f7a4",
+   "covers": [
+    {
+     "skill": "x_chatbot_design",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_465a52569bc8",
    "title": "README",
    "role": "teach",
@@ -980,6 +1189,25 @@
     {
      "skill": "da_text_mining",
      "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72b86407c7d4",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/6-NLP/2-Tasks/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_72b86407c7d4",
+   "covers": [
+    {
+     "skill": "x_keyword_chatbot",
+     "w": 1
     }
    ],
    "review": {
@@ -1072,6 +1300,25 @@
     {
      "skill": "da_sentiment_analysis",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67ff3cad542f",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/6-NLP/4-Hotel-Reviews-1/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_67ff3cad542f",
+   "covers": [
+    {
+     "skill": "x_nltk_pipelines",
+     "w": 1
     }
    ],
    "review": {
@@ -1409,6 +1656,44 @@
    }
   },
   {
+   "id": "r_68b1b2c42cc2",
+   "title": "README",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/7-TimeSeries/3-SVR/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_68b1b2c42cc2",
+   "covers": [
+    {
+     "skill": "x_svr_time_series",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c10eb2d5afd7",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/7-TimeSeries/3-SVR/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c10eb2d5afd7",
+   "covers": [
+    {
+     "skill": "x_svr_time_series",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_745b40f51bc4",
    "title": "notebook",
    "role": "teach",
@@ -1581,6 +1866,82 @@
    }
   },
   {
+   "id": "r_a3d9a36dbfa1",
+   "title": "README",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/8-Reinforcement/2-Gym/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a3d9a36dbfa1",
+   "covers": [
+    {
+     "skill": "x_q_learning_continuous_states",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb9ea314be4f",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/8-Reinforcement/2-Gym/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bb9ea314be4f",
+   "covers": [
+    {
+     "skill": "x_q_learning_continuous_states",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2b960cdf393",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/8-Reinforcement/2-Gym/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d2b960cdf393",
+   "covers": [
+    {
+     "skill": "x_q_learning_continuous_states",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d802ba170cf",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/8-Reinforcement/2-Gym/solution/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_8d802ba170cf",
+   "covers": [
+    {
+     "skill": "x_q_learning_continuous_states",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_fdfde7ed5f19",
    "title": "README",
    "role": "teach",
@@ -1592,6 +1953,63 @@
     {
      "skill": "rl_foundations_sml",
      "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e4b6cf3eb03",
+   "title": "README",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/9-Real-World/2-Debugging-ML-Models/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8e4b6cf3eb03",
+   "covers": [
+    {
+     "skill": "x_responsible_model_debugging",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f998150b0a8b",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/9-Real-World/2-Debugging-ML-Models/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f998150b0a8b",
+   "covers": [
+    {
+     "skill": "x_responsible_model_debugging",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48ff5cb8f653",
+   "title": "PyTorch Fundamentals",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/microsoft/ML-For-Beginners/blob/8e5c0dfffdb56181450363f9ccd880bc69737ae8/PyTorch_Fundamentals.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_48ff5cb8f653",
+   "covers": [
+    {
+     "skill": "x_pytorch_tensors",
+     "w": 1
     }
    ],
    "review": {

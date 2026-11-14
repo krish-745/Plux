@@ -31,6 +31,25 @@
    }
   },
   {
+   "id": "r_52da68b1f49a",
+   "title": "Eugene Yan's writing",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://eugeneyan.com/writing/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_llm_benchmark_evaluation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_62212858f02e",
    "title": "Lil'Log (Lilian Weng)",
    "role": "teach",

@@ -119,6 +119,25 @@
    }
   },
   {
+   "id": "r_b04000cf442a",
+   "title": "Linear Algebra: 微分方程指数矩阵(At)",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=fiSp3Ss-Yo8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_linear_odes_matrices",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_f18cc095487e",
    "title": "Linear Algebra: 三维空间的子空间",
    "role": "video",
@@ -184,6 +203,25 @@
     {
      "skill": "matrix_rank",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d2ddbd64a29",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-12sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d2ddbd64a29",
+   "covers": [
+    {
+     "skill": "x_incidence_matrices",
+     "w": 0.8
     }
    ],
    "review": {
@@ -1041,6 +1079,25 @@
    }
   },
   {
+   "id": "r_72b3fb212367",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-10sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_72b3fb212367",
+   "covers": [
+    {
+     "skill": "x_linear_odes_matrices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_d693aa5e28bc",
    "title": "Lecture 18 notes",
    "role": "teach",
@@ -1779,6 +1836,90 @@
    }
   },
   {
+   "id": "r_950e648a762b",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-2sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_950e648a762b",
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b558152cfa49",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-3sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b558152cfa49",
+   "covers": [
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.5
+    },
+    {
+     "skill": "x_quadratic_forms",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee62506e24d9",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-4sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee62506e24d9",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3d42fe7848d",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-5sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d3d42fe7848d",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_060ec6c4f529",
    "title": "Lecture 18 notes",
    "role": "teach",
@@ -1882,6 +2023,174 @@
     {
      "skill": "special_matrices",
      "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee0511afc48c",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 85,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-2prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee0511afc48c",
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7131b6b1104b",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 86,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-2sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7131b6b1104b",
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_214d7c79250d",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 87,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-3prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_214d7c79250d",
+   "covers": [
+    {
+     "skill": "x_quadratic_forms",
+     "w": 0.5
+    },
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a3e3acec374",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 88,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-3sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5a3e3acec374",
+   "covers": [
+    {
+     "skill": "x_quadratic_forms",
+     "w": 0.5
+    },
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84a614b3c1ac",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 89,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-4prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84a614b3c1ac",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ad3bf191e18",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 90,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-4sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3ad3bf191e18",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72de9a6d7bd8",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 91,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-5prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_72de9a6d7bd8",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3344a245724",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 92,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-5sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e3344a245724",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
     }
    ],
    "review": {
@@ -2356,6 +2665,128 @@
    }
   },
   {
+   "id": "r_9ff2d756997d",
+   "title": "Linear Algebra: Lecture 26: Complex Matrices; Fast Fourier Transform (FFT)",
+   "role": "video",
+   "ord": 115,
+   "url": "https://www.youtube.com/watch?v=M0Sa8fLOajA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5754c5343d20",
+   "title": "Linear Algebra: Lecture 27: Positive Definite Matrices and Minima",
+   "role": "video",
+   "ord": 116,
+   "url": "https://www.youtube.com/watch?v=vF7eyJ2g3kU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_positive_definite_minima",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e272369c6d5",
+   "title": "Linear Algebra: Lecture 28: Similar Matrices and Jordan Form",
+   "role": "video",
+   "ord": 117,
+   "url": "https://www.youtube.com/watch?v=TSdXJw83kyA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7931cf1f3a60",
+   "title": "Lecture 28: Similar Matrices and Jordan Form (transcript)",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/tsdxjw83kya-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7931cf1f3a60",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ef92f64f53a",
+   "title": "Linear Algebra: Lecture 29: Singular Value Decomposition",
+   "role": "video",
+   "ord": 119,
+   "url": "https://www.youtube.com/watch?v=TX_vooSnhm8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9eef3fccfb5",
+   "title": "Lecture 29: Singular Value Decomposition (transcript)",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/tx_voosnhm8-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9eef3fccfb5",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_d0b5d9fff12f",
    "title": "Linear Algebra: Lecture 30: Linear Transformations and their Matrices",
    "role": "video",
@@ -2474,6 +2905,25 @@
     {
      "skill": "linear_systems",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85f9c6aa6088",
+   "title": "Complex Matrices; Fast Fourier Transform (FFT)",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/complex-matrices-fast-fourier-transform-fft/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_85f9c6aa6088",
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
     }
    ],
    "review": {
@@ -2827,6 +3277,25 @@
    }
   },
   {
+   "id": "r_dc1852d30564",
+   "title": "Graphs, Networks, Incidence Matrices",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/graphs-networks-incidence-matrices/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dc1852d30564",
+   "covers": [
+    {
+     "skill": "x_incidence_matrices",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_31d6e3767f22",
    "title": "Independence, Basis and Dimension",
    "role": "teach",
@@ -3110,6 +3579,25 @@
     {
      "skill": "eigenvalues_eigenvectors",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8282a016bec2",
+   "title": "Singular Value Decomposition",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/singular-value-decomposition/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8282a016bec2",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
     }
    ],
    "review": {
@@ -3870,6 +4358,25 @@
    }
   },
   {
+   "id": "r_fb81a6745998",
+   "title": "Linear Algebra: Factorization into A = LU",
+   "role": "video",
+   "ord": 197,
+   "url": "https://www.youtube.com/watch?v=MsIvs_6vC38",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_lu_factorisation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_ee764af5a00b",
    "title": "Linear Algebra: Final Course Review",
    "role": "video",
@@ -4123,6 +4630,44 @@
    }
   },
   {
+   "id": "r_69131e99ebf4",
+   "title": "Linear Algebra: LU Decomposition",
+   "role": "video",
+   "ord": 210,
+   "url": "https://www.youtube.com/watch?v=-eA2D_rIcNA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_lu_factorisation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27b6fcea0e42",
+   "title": "LU Decomposition (transcript)",
+   "role": "teach",
+   "ord": 211,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/-ea2d_ricna-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_27b6fcea0e42",
+   "covers": [
+    {
+     "skill": "x_lu_factorisation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_702582b10211",
    "title": "Linear Algebra: Matrix Spaces",
    "role": "video",
@@ -4345,6 +4890,25 @@
    }
   },
   {
+   "id": "r_b3f6892ad586",
+   "title": "Linear Algebra: Problem Solving: Computing the Singular Value Decomposition",
+   "role": "video",
+   "ord": 222,
+   "url": "https://www.youtube.com/watch?v=pSbafxDHdgE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_185468cb9ef7",
    "title": "Linear Algebra: Problem Solving: Differential Equations and exp(At)",
    "role": "video",
@@ -4536,6 +5100,29 @@
    }
   },
   {
+   "id": "r_a683e84998e0",
+   "title": "Linear Algebra: Problem Solving: Positive Definite Matrices and Minima",
+   "role": "video",
+   "ord": 232,
+   "url": "https://www.youtube.com/watch?v=cfn2ZUuWPd0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_positive_definite_minima",
+     "w": 0.5
+    },
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_8e0b46ec6f24",
    "title": "Linear Algebra: Problem Solving: Powers of a Matrix",
    "role": "video",
@@ -4616,6 +5203,63 @@
     {
      "skill": "elementary_row_operations",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ba4fda5ad60",
+   "title": "Linear Algebra: Problem Solving: Pseudoinverses",
+   "role": "video",
+   "ord": 237,
+   "url": "https://www.youtube.com/watch?v=hSRcHTafkjE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_pseudoinverse",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_084491eddc14",
+   "title": "Linear Algebra: Problem Solving: Similar Matrices",
+   "role": "video",
+   "ord": 238,
+   "url": "https://www.youtube.com/watch?v=KUuxdk_V7To",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e76a0462e4c",
+   "title": "Linear Algebra: Problem Solving: Symmetric Matrices and Positive Definiteness",
+   "role": "video",
+   "ord": 239,
+   "url": "https://www.youtube.com/watch?v=lpnY5QVjU5w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.8
     }
    ],
    "review": {

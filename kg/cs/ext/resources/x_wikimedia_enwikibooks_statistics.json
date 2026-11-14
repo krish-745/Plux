@@ -362,6 +362,25 @@
    }
   },
   {
+   "id": "r_91ca94ac894b",
+   "title": "Statistics/Testing Data/compare-prop2",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/compare-prop2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_91ca94ac894b",
+   "covers": [
+    {
+     "skill": "x_z_test_proportions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_e9920f072ac8",
    "title": "Statistics/Probability",
    "role": "teach",
@@ -373,6 +392,25 @@
     {
      "skill": "probability_axioms",
      "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a23f85cd12b6",
+   "title": "Statistics/Testing Data/z-tests2",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/z-tests2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a23f85cd12b6",
+   "covers": [
+    {
+     "skill": "x_two_sample_z_test_means",
+     "w": 0.9
     }
    ],
    "review": {
@@ -682,6 +720,63 @@
    }
   },
   {
+   "id": "r_df52530aaf2b",
+   "title": "Statistics/Numerical Methods/Optimization",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Numerical_Methods/Optimization",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_df52530aaf2b",
+   "covers": [
+    {
+     "skill": "x_gradient_descent_condition",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3df1fa8d0753",
+   "title": "Statistics/Numerical Methods/Numerical Comparison of Statistical Software",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Numerical_Methods/Numerical_Comparison_of_Statistical_Software",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3df1fa8d0753",
+   "covers": [
+    {
+     "skill": "x_numerical_accuracy",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cde01940647e",
+   "title": "Statistics/Numerical Methods/Numerics in Excel",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Numerical_Methods/Numerics_in_Excel",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_cde01940647e",
+   "covers": [
+    {
+     "skill": "x_numerical_accuracy",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_6917b7a68cc3",
    "title": "Statistics/Methods of Data Collection/Sample Surveys",
    "role": "teach",
@@ -880,6 +975,44 @@
    }
   },
   {
+   "id": "r_4eb5a10299e0",
+   "title": "Statistics/Testing Data/t-tests2",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/t-tests2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4eb5a10299e0",
+   "covers": [
+    {
+     "skill": "x_student_t_f_distributions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a45bf445891",
+   "title": "Statistics/Distributions/F",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/F",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2a45bf445891",
+   "covers": [
+    {
+     "skill": "x_student_t_f_distributions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_e131430c7295",
    "title": "Statistics/Distributions/Uniform",
    "role": "teach",
@@ -1017,6 +1150,25 @@
    }
   },
   {
+   "id": "r_fdbf3c89ed62",
+   "title": "Statistics/Distributions/Student-t",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Student-t",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_fdbf3c89ed62",
+   "covers": [
+    {
+     "skill": "x_student_t_f_distributions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_79323561581d",
    "title": "Statistics/Point Estimation",
    "role": "teach",
@@ -1055,6 +1207,25 @@
    }
   },
   {
+   "id": "r_84b215266c0d",
+   "title": "Statistics/Testing Data/z-testsprop",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/z-testsprop",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_84b215266c0d",
+   "covers": [
+    {
+     "skill": "x_z_test_proportions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_4b6f9adc6e31",
    "title": "Statistics/Distributions/Discrete Uniform",
    "role": "teach",
@@ -1066,6 +1237,25 @@
     {
      "skill": "uniform_exponential",
      "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c945da3dc025",
+   "title": "Statistics/Distributions/Hypergeometric",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Hypergeometric",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c945da3dc025",
+   "covers": [
+    {
+     "skill": "x_hypergeometric_distributions",
+     "w": 0.9
     }
    ],
    "review": {

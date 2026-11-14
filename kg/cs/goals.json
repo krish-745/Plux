@@ -964,10 +964,6 @@
     "w": 0.7
    },
    {
-    "skill": "x_capacity_estimates",
-    "w": 0.7
-   },
-   {
     "skill": "x_case_expressions",
     "w": 0.7
    },
@@ -1044,10 +1040,6 @@
     "w": 0.7
    },
    {
-    "skill": "x_edge_case_testing",
-    "w": 0.7
-   },
-   {
     "skill": "x_encapsulation",
     "w": 0.7
    },
@@ -1065,6 +1057,10 @@
    },
    {
     "skill": "x_fetch_api",
+    "w": 0.7
+   },
+   {
+    "skill": "x_greedy_algorithms_limits",
     "w": 0.7
    },
    {
@@ -1188,15 +1184,15 @@
     "w": 0.7
    },
    {
-    "skill": "x_retry_backoff",
-    "w": 0.7
-   },
-   {
     "skill": "x_safe_deployment_rollback",
     "w": 0.7
    },
    {
     "skill": "x_service_monitoring",
+    "w": 0.7
+   },
+   {
+    "skill": "x_shortest_paths_dp",
     "w": 0.7
    },
    {
@@ -2596,11 +2592,19 @@
     "w": 0.4
    },
    {
+    "skill": "x_chatbot_design",
+    "w": 0.4
+   },
+   {
     "skill": "x_cli_system_utilities",
     "w": 0.4
    },
    {
     "skill": "x_client_storage",
+    "w": 0.4
+   },
+   {
+    "skill": "x_collective_communication",
     "w": 0.4
    },
    {
@@ -2704,6 +2708,10 @@
     "w": 0.4
    },
    {
+    "skill": "x_distributed_data_parallel",
+    "w": 0.4
+   },
+   {
     "skill": "x_divide_conquer_dp",
     "w": 0.4
    },
@@ -2744,6 +2752,10 @@
     "w": 0.4
    },
    {
+    "skill": "x_flask_model_serving",
+    "w": 0.4
+   },
+   {
     "skill": "x_flask_requests_sessions",
     "w": 0.4
    },
@@ -2776,6 +2788,10 @@
     "w": 0.4
    },
    {
+    "skill": "x_greedy_budget_allocation",
+    "w": 0.4
+   },
+   {
     "skill": "x_hosted_git_services",
     "w": 0.4
    },
@@ -2800,7 +2816,15 @@
     "w": 0.4
    },
    {
+    "skill": "x_incidence_matrices",
+    "w": 0.4
+   },
+   {
     "skill": "x_incident_reports",
+    "w": 0.4
+   },
+   {
+    "skill": "x_interactive_web_visualisation",
     "w": 0.4
    },
    {
@@ -2852,6 +2876,10 @@
     "w": 0.4
    },
    {
+    "skill": "x_llm_inference_serving",
+    "w": 0.4
+   },
+   {
     "skill": "x_load_performance_testing",
     "w": 0.4
    },
@@ -2872,7 +2900,15 @@
     "w": 0.4
    },
    {
+    "skill": "x_network_flow_revenue",
+    "w": 0.4
+   },
+   {
     "skill": "x_node_postgres_queries",
+    "w": 0.4
+   },
+   {
+    "skill": "x_numerical_accuracy",
     "w": 0.4
    },
    {
@@ -2916,6 +2952,10 @@
     "w": 0.4
    },
    {
+    "skill": "x_pipelines_composite_estimators",
+    "w": 0.4
+   },
+   {
     "skill": "x_polynomial_string_hashing",
     "w": 0.4
    },
@@ -2937,6 +2977,14 @@
    },
    {
     "skill": "x_profiling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_profiling_time_memory",
+    "w": 0.4
+   },
+   {
+    "skill": "x_proof_techniques",
     "w": 0.4
    },
    {
@@ -5364,7 +5412,15 @@
     "w": 0.2
    },
    {
+    "skill": "x_ad_auctions",
+    "w": 0.2
+   },
+   {
     "skill": "x_affinity_mapping",
+    "w": 0.2
+   },
+   {
+    "skill": "x_agent_based_simulation",
     "w": 0.2
    },
    {
@@ -5376,7 +5432,15 @@
     "w": 0.2
    },
    {
+    "skill": "x_answer_confidence_scoring",
+    "w": 0.2
+   },
+   {
     "skill": "x_asset_pipeline",
+    "w": 0.2
+   },
+   {
+    "skill": "x_assignment_problems_ip",
     "w": 0.2
    },
    {
@@ -5384,11 +5448,23 @@
     "w": 0.2
    },
    {
+    "skill": "x_azure_ml_training",
+    "w": 0.2
+   },
+   {
     "skill": "x_base_conversion",
     "w": 0.2
    },
    {
+    "skill": "x_baseline_prediction_model",
+    "w": 0.2
+   },
+   {
     "skill": "x_big_integer_arithmetic",
+    "w": 0.2
+   },
+   {
+    "skill": "x_binary_integer_variables",
     "w": 0.2
    },
    {
@@ -5420,7 +5496,27 @@
     "w": 0.2
    },
    {
+    "skill": "x_chat_template_formatting",
+    "w": 0.2
+   },
+   {
+    "skill": "x_checkpoint_saving_loading",
+    "w": 0.2
+   },
+   {
     "skill": "x_citing_software",
+    "w": 0.2
+   },
+   {
+    "skill": "x_claims_feature_engineering",
+    "w": 0.2
+   },
+   {
+    "skill": "x_classification_trees_cases",
+    "w": 0.2
+   },
+   {
+    "skill": "x_click_through_slates",
     "w": 0.2
    },
    {
@@ -5429,6 +5525,10 @@
    },
    {
     "skill": "x_code_review_gerrit",
+    "w": 0.2
+   },
+   {
+    "skill": "x_collaborative_filtering",
     "w": 0.2
    },
    {
@@ -5449,6 +5549,14 @@
    },
    {
     "skill": "x_computability",
+    "w": 0.2
+   },
+   {
+    "skill": "x_content_based_filtering",
+    "w": 0.2
+   },
+   {
+    "skill": "x_context_free_grammars",
     "w": 0.2
    },
    {
@@ -5512,7 +5620,15 @@
     "w": 0.2
    },
    {
+    "skill": "x_data_parallel_gpus",
+    "w": 0.2
+   },
+   {
     "skill": "x_datapath_control_fsm",
+    "w": 0.2
+   },
+   {
+    "skill": "x_dataset_annotation_curation",
     "w": 0.2
    },
    {
@@ -5572,6 +5688,14 @@
     "w": 0.2
    },
    {
+    "skill": "x_factorization_machines",
+    "w": 0.2
+   },
+   {
+    "skill": "x_fare_pricing_revenue_management",
+    "w": 0.2
+   },
+   {
     "skill": "x_fft_polynomial_multiplication",
     "w": 0.2
    },
@@ -5580,11 +5704,31 @@
     "w": 0.2
    },
    {
+    "skill": "x_fixed_cost_ip",
+    "w": 0.2
+   },
+   {
     "skill": "x_fixed_variable_encodings",
     "w": 0.2
    },
    {
     "skill": "x_formal_power_series",
+    "w": 0.2
+   },
+   {
+    "skill": "x_formulate_linear_models",
+    "w": 0.2
+   },
+   {
+    "skill": "x_fourier_matrix_circulant",
+    "w": 0.2
+   },
+   {
+    "skill": "x_frames_knowledge_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_fully_sharded_training",
     "w": 0.2
    },
    {
@@ -5597,6 +5741,10 @@
    },
    {
     "skill": "x_gaussian_elimination",
+    "w": 0.2
+   },
+   {
+    "skill": "x_geometry_2d_linear_maps",
     "w": 0.2
    },
    {
@@ -5636,11 +5784,31 @@
     "w": 0.2
    },
    {
+    "skill": "x_gnn_graph_convolutions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_gnn_message_passing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_gpu_computation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_gradient_descent_condition",
+    "w": 0.2
+   },
+   {
     "skill": "x_grading_design_reports",
     "w": 0.2
    },
    {
     "skill": "x_graph_models",
+    "w": 0.2
+   },
+   {
+    "skill": "x_grid_search_tuning",
     "w": 0.2
    },
    {
@@ -5672,11 +5840,23 @@
     "w": 0.2
    },
    {
+    "skill": "x_image_segmentation_clustering",
+    "w": 0.2
+   },
+   {
     "skill": "x_immediate_constant_operands",
     "w": 0.2
    },
    {
     "skill": "x_impartial_games",
+    "w": 0.2
+   },
+   {
+    "skill": "x_implicit_feedback_ranking",
+    "w": 0.2
+   },
+   {
+    "skill": "x_imputation_missing_values",
     "w": 0.2
    },
    {
@@ -5693,6 +5873,10 @@
    },
    {
     "skill": "x_integer_partitions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_integer_scheduling_districting",
     "w": 0.2
    },
    {
@@ -5744,6 +5928,10 @@
     "w": 0.2
    },
    {
+    "skill": "x_keras_neural_networks",
+    "w": 0.2
+   },
+   {
     "skill": "x_keyboard_accessibility",
     "w": 0.2
    },
@@ -5752,7 +5940,19 @@
     "w": 0.2
    },
    {
+    "skill": "x_keyword_chatbot",
+    "w": 0.2
+   },
+   {
     "skill": "x_kirchhoff_spanning_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "x_knowledge_graph_queries",
+    "w": 0.2
+   },
+   {
+    "skill": "x_labelled_feature_vectors",
     "w": 0.2
    },
    {
@@ -5760,7 +5960,19 @@
     "w": 0.2
    },
    {
+    "skill": "x_lexical_answer_types",
+    "w": 0.2
+   },
+   {
+    "skill": "x_linear_ad_allocation",
+    "w": 0.2
+   },
+   {
     "skill": "x_linear_diophantine",
+    "w": 0.2
+   },
+   {
+    "skill": "x_linear_programming",
     "w": 0.2
    },
    {
@@ -5772,7 +5984,23 @@
     "w": 0.2
    },
    {
+    "skill": "x_llm_benchmark_evaluation",
+    "w": 0.2
+   },
+   {
     "skill": "x_log_structured_file_system",
+    "w": 0.2
+   },
+   {
+    "skill": "x_logical_constraints_ip",
+    "w": 0.2
+   },
+   {
+    "skill": "x_low_code_automl",
+    "w": 0.2
+   },
+   {
+    "skill": "x_lu_factorisation",
     "w": 0.2
    },
    {
@@ -5788,6 +6016,14 @@
     "w": 0.2
    },
    {
+    "skill": "x_matrix_factorisation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_matrix_norms",
+    "w": 0.2
+   },
+   {
     "skill": "x_memory_corruption_defences",
     "w": 0.2
    },
@@ -5797,6 +6033,10 @@
    },
    {
     "skill": "x_min_cost_flow",
+    "w": 0.2
+   },
+   {
+    "skill": "x_model_hub_sharing",
     "w": 0.2
    },
    {
@@ -5832,7 +6072,15 @@
     "w": 0.2
    },
    {
+    "skill": "x_multi_agent_systems",
+    "w": 0.2
+   },
+   {
     "skill": "x_multi_step_forms",
+    "w": 0.2
+   },
+   {
+    "skill": "x_neural_collaborative_filtering",
     "w": 0.2
    },
    {
@@ -5856,6 +6104,22 @@
     "w": 0.2
    },
    {
+    "skill": "x_onnx_export_web",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ontology_building",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ontology_relationship_inference",
+    "w": 0.2
+   },
+   {
+    "skill": "x_optimisation_matchmaking",
+    "w": 0.2
+   },
+   {
     "skill": "x_optimization_problems",
     "w": 0.2
    },
@@ -5872,11 +6136,27 @@
     "w": 0.2
    },
    {
+    "skill": "x_pandas_arrow_dtypes",
+    "w": 0.2
+   },
+   {
     "skill": "x_pandas_categorical_nullable",
     "w": 0.2
    },
    {
+    "skill": "x_pandas_copy_on_write",
+    "w": 0.2
+   },
+   {
+    "skill": "x_pandas_larger_than_memory",
+    "w": 0.2
+   },
+   {
     "skill": "x_pandas_multiindex",
+    "w": 0.2
+   },
+   {
+    "skill": "x_pandas_rolling_windows",
     "w": 0.2
    },
    {
@@ -5912,6 +6192,18 @@
     "w": 0.2
    },
    {
+    "skill": "x_positive_definite_tests",
+    "w": 0.2
+   },
+   {
+    "skill": "x_precision_coverage_tradeoff",
+    "w": 0.2
+   },
+   {
+    "skill": "x_predictive_coding_legal",
+    "w": 0.2
+   },
+   {
     "skill": "x_primes_and_divisibility",
     "w": 0.2
    },
@@ -5932,6 +6224,18 @@
     "w": 0.2
    },
    {
+    "skill": "x_pytorch_tensors",
+    "w": 0.2
+   },
+   {
+    "skill": "x_qa_challenges",
+    "w": 0.2
+   },
+   {
+    "skill": "x_question_analysis_candidates",
+    "w": 0.2
+   },
+   {
     "skill": "x_rails_controllers",
     "w": 0.2
    },
@@ -5945,6 +6249,10 @@
    },
    {
     "skill": "x_random_dice",
+    "w": 0.2
+   },
+   {
+    "skill": "x_randomized_matrix_multiplication",
     "w": 0.2
    },
    {
@@ -5964,7 +6272,23 @@
     "w": 0.2
    },
    {
+    "skill": "x_recommender_tradeoffs",
+    "w": 0.2
+   },
+   {
+    "skill": "x_recsys_overview",
+    "w": 0.2
+   },
+   {
     "skill": "x_rectangle_collision",
+    "w": 0.2
+   },
+   {
+    "skill": "x_regression_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "x_relevant_training_data",
     "w": 0.2
    },
    {
@@ -5996,6 +6320,10 @@
     "w": 0.2
    },
    {
+    "skill": "x_scoring_metrics",
+    "w": 0.2
+   },
+   {
     "skill": "x_security_engineering_failures",
     "w": 0.2
    },
@@ -6020,7 +6348,19 @@
     "w": 0.2
    },
    {
+    "skill": "x_sequence_aware_recommendation",
+    "w": 0.2
+   },
+   {
     "skill": "x_serving_git_access_control",
+    "w": 0.2
+   },
+   {
+    "skill": "x_set_operations",
+    "w": 0.2
+   },
+   {
+    "skill": "x_sets_functions_relations",
     "w": 0.2
    },
    {
@@ -6048,7 +6388,15 @@
     "w": 0.2
    },
    {
+    "skill": "x_solver_heuristics_integer",
+    "w": 0.2
+   },
+   {
     "skill": "x_sparse_table",
+    "w": 0.2
+   },
+   {
+    "skill": "x_spectral_graph_clustering",
     "w": 0.2
    },
    {
@@ -6068,6 +6416,10 @@
     "w": 0.2
    },
    {
+    "skill": "x_statistical_significance",
+    "w": 0.2
+   },
+   {
     "skill": "x_stimulus_controllers",
     "w": 0.2
    },
@@ -6084,6 +6436,10 @@
     "w": 0.2
    },
    {
+    "skill": "x_svd",
+    "w": 0.2
+   },
+   {
     "skill": "x_svg_on_web",
     "w": 0.2
    },
@@ -6096,11 +6452,23 @@
     "w": 0.2
    },
    {
+    "skill": "x_tensor_pipeline_parallelism",
+    "w": 0.2
+   },
+   {
     "skill": "x_ternary_search",
     "w": 0.2
    },
    {
+    "skill": "x_text_dataset_building",
+    "w": 0.2
+   },
+   {
     "skill": "x_tor_anonymity",
+    "w": 0.2
+   },
+   {
+    "skill": "x_torch_compile",
     "w": 0.2
    },
    {
@@ -6386,11 +6754,23 @@
     "w": 1.0
    },
    {
+    "skill": "x_labelled_feature_vectors",
+    "w": 1.0
+   },
+   {
     "skill": "x_neural_networks_backprop",
     "w": 1.0
    },
    {
     "skill": "x_probability_bayes",
+    "w": 1.0
+   },
+   {
+    "skill": "x_regression_trees",
+    "w": 1.0
+   },
+   {
+    "skill": "x_scoring_metrics",
     "w": 1.0
    },
    {
@@ -7086,7 +7466,55 @@
     "w": 0.7
    },
    {
+    "skill": "x_answer_confidence_scoring",
+    "w": 0.7
+   },
+   {
     "skill": "x_approaching_unfamiliar_problems",
+    "w": 0.7
+   },
+   {
+    "skill": "x_asymmetric_error_costs",
+    "w": 0.7
+   },
+   {
+    "skill": "x_autograd_leaf_tensors",
+    "w": 0.7
+   },
+   {
+    "skill": "x_baseline_prediction_model",
+    "w": 0.7
+   },
+   {
+    "skill": "x_chat_template_formatting",
+    "w": 0.7
+   },
+   {
+    "skill": "x_chatbot_design",
+    "w": 0.7
+   },
+   {
+    "skill": "x_checkpoint_saving_loading",
+    "w": 0.7
+   },
+   {
+    "skill": "x_claims_feature_engineering",
+    "w": 0.7
+   },
+   {
+    "skill": "x_classification_trees_cases",
+    "w": 0.7
+   },
+   {
+    "skill": "x_click_through_slates",
+    "w": 0.7
+   },
+   {
+    "skill": "x_collaborative_filtering",
+    "w": 0.7
+   },
+   {
+    "skill": "x_content_based_filtering",
     "w": 0.7
    },
    {
@@ -7098,7 +7526,35 @@
     "w": 0.7
    },
    {
+    "skill": "x_custom_layers_modules",
+    "w": 0.7
+   },
+   {
+    "skill": "x_cv_tasks_overview",
+    "w": 0.7
+   },
+   {
+    "skill": "x_data_parallel_gpus",
+    "w": 0.7
+   },
+   {
+    "skill": "x_dataset_annotation_curation",
+    "w": 0.7
+   },
+   {
     "skill": "x_db_access_python",
+    "w": 0.7
+   },
+   {
+    "skill": "x_distributed_data_parallel",
+    "w": 0.7
+   },
+   {
+    "skill": "x_external_validation_populations",
+    "w": 0.7
+   },
+   {
+    "skill": "x_flask_model_serving",
     "w": 0.7
    },
    {
@@ -7110,6 +7566,42 @@
     "w": 0.7
    },
    {
+    "skill": "x_gpu_computation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_gradient_descent_condition",
+    "w": 0.7
+   },
+   {
+    "skill": "x_grid_search_tuning",
+    "w": 0.7
+   },
+   {
+    "skill": "x_hyperparameter_search",
+    "w": 0.7
+   },
+   {
+    "skill": "x_implicit_feedback_ranking",
+    "w": 0.7
+   },
+   {
+    "skill": "x_imputation_missing_values",
+    "w": 0.7
+   },
+   {
+    "skill": "x_joint_distributions",
+    "w": 0.7
+   },
+   {
+    "skill": "x_keras_neural_networks",
+    "w": 0.7
+   },
+   {
+    "skill": "x_learning_algorithm_choice",
+    "w": 0.7
+   },
+   {
     "skill": "x_list_comprehensions",
     "w": 0.7
    },
@@ -7118,7 +7610,27 @@
     "w": 0.7
    },
    {
+    "skill": "x_llm_benchmark_evaluation",
+    "w": 0.7
+   },
+   {
     "skill": "x_llm_calls_from_web",
+    "w": 0.7
+   },
+   {
+    "skill": "x_llm_inference_serving",
+    "w": 0.7
+   },
+   {
+    "skill": "x_low_rank_approximation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_matrix_factorisation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_model_interpretability",
     "w": 0.7
    },
    {
@@ -7134,6 +7646,18 @@
     "w": 0.7
    },
    {
+    "skill": "x_pipelines_composite_estimators",
+    "w": 0.7
+   },
+   {
+    "skill": "x_precision_coverage_tradeoff",
+    "w": 0.7
+   },
+   {
+    "skill": "x_profiling_time_memory",
+    "w": 0.7
+   },
+   {
     "skill": "x_python_conditionals_strings",
     "w": 0.7
    },
@@ -7146,6 +7670,18 @@
     "w": 0.7
    },
    {
+    "skill": "x_pytorch_tensors",
+    "w": 0.7
+   },
+   {
+    "skill": "x_relevant_training_data",
+    "w": 0.7
+   },
+   {
+    "skill": "x_responsible_model_debugging",
+    "w": 0.7
+   },
+   {
     "skill": "x_sql_from_python",
     "w": 0.7
    },
@@ -7154,11 +7690,31 @@
     "w": 0.7
    },
    {
+    "skill": "x_statistical_significance",
+    "w": 0.7
+   },
+   {
+    "skill": "x_svd",
+    "w": 0.7
+   },
+   {
+    "skill": "x_tensorboard_training",
+    "w": 0.7
+   },
+   {
+    "skill": "x_text_dataset_building",
+    "w": 0.7
+   },
+   {
     "skill": "x_text_tokenizing",
     "w": 0.7
    },
    {
     "skill": "x_third_party_libraries",
+    "w": 0.7
+   },
+   {
+    "skill": "x_threshold_tuning",
     "w": 0.7
    },
    {
@@ -8698,7 +9254,35 @@
     "w": 0.4
    },
    {
+    "skill": "x_ad_auctions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_adversarial_examples",
+    "w": 0.4
+   },
+   {
+    "skill": "x_approximate_bayesian_computation",
+    "w": 0.4
+   },
+   {
     "skill": "x_asymptotic_notation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_azure_ml_training",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bag_of_words",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bayes_factors_odds",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bayesian_linear_regression",
     "w": 0.4
    },
    {
@@ -8710,11 +9294,11 @@
     "w": 0.4
    },
    {
-    "skill": "x_build_systems_ci",
+    "skill": "x_budget_constrained_selection",
     "w": 0.4
    },
    {
-    "skill": "x_capacity_estimates",
+    "skill": "x_build_systems_ci",
     "w": 0.4
    },
    {
@@ -8722,7 +9306,15 @@
     "w": 0.4
    },
    {
+    "skill": "x_change_of_basis_vectors",
+    "w": 0.4
+   },
+   {
     "skill": "x_ci_github_actions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_claims_data_limits",
     "w": 0.4
    },
    {
@@ -8734,11 +9326,19 @@
     "w": 0.4
    },
    {
+    "skill": "x_collective_communication",
+    "w": 0.4
+   },
+   {
     "skill": "x_combinatorial_counting",
     "w": 0.4
    },
    {
     "skill": "x_command_line_args",
+    "w": 0.4
+   },
+   {
+    "skill": "x_conditional_generative_models",
     "w": 0.4
    },
    {
@@ -8750,11 +9350,39 @@
     "w": 0.4
    },
    {
+    "skill": "x_contrastive_representation_learning",
+    "w": 0.4
+   },
+   {
+    "skill": "x_convolution_equivariance",
+    "w": 0.4
+   },
+   {
+    "skill": "x_covariance_estimation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cox_proportional_hazards",
+    "w": 0.4
+   },
+   {
+    "skill": "x_custom_autograd_functions",
+    "w": 0.4
+   },
+   {
     "skill": "x_date_parsing",
     "w": 0.4
    },
    {
     "skill": "x_db_access_r",
+    "w": 0.4
+   },
+   {
+    "skill": "x_deeper_vision_layers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_derivatives_matrix_functions",
     "w": 0.4
    },
    {
@@ -8766,10 +9394,6 @@
     "w": 0.4
    },
    {
-    "skill": "x_edge_case_testing",
-    "w": 0.4
-   },
-   {
     "skill": "x_exceptions_tracebacks",
     "w": 0.4
    },
@@ -8778,7 +9402,23 @@
     "w": 0.4
    },
    {
+    "skill": "x_factorization_machines",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fairness_metrics",
+    "w": 0.4
+   },
+   {
     "skill": "x_flask_requests_sessions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_formulate_linear_models",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fully_sharded_training",
     "w": 0.4
    },
    {
@@ -8786,7 +9426,19 @@
     "w": 0.4
    },
    {
+    "skill": "x_greedy_algorithms_limits",
+    "w": 0.4
+   },
+   {
+    "skill": "x_grpo_policy_optimisation",
+    "w": 0.4
+   },
+   {
     "skill": "x_hash_tables_lookup",
+    "w": 0.4
+   },
+   {
+    "skill": "x_image_segmentation_clustering",
     "w": 0.4
    },
    {
@@ -8798,11 +9450,39 @@
     "w": 0.4
    },
    {
+    "skill": "x_integrated_gradients",
+    "w": 0.4
+   },
+   {
     "skill": "x_iterators_generators",
     "w": 0.4
    },
    {
+    "skill": "x_joint_discrete_distributions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_knowledge_graph_queries",
+    "w": 0.4
+   },
+   {
+    "skill": "x_label_noise_learning",
+    "w": 0.4
+   },
+   {
     "skill": "x_large_system_design",
+    "w": 0.4
+   },
+   {
+    "skill": "x_least_squares_learning",
+    "w": 0.4
+   },
+   {
+    "skill": "x_limit_theorems",
+    "w": 0.4
+   },
+   {
+    "skill": "x_linear_programming",
     "w": 0.4
    },
    {
@@ -8811,6 +9491,10 @@
    },
    {
     "skill": "x_lists_mutation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lu_factorisation",
     "w": 0.4
    },
    {
@@ -8826,6 +9510,18 @@
     "w": 0.4
    },
    {
+    "skill": "x_masked_lm_pretraining",
+    "w": 0.4
+   },
+   {
+    "skill": "x_matrix_norms",
+    "w": 0.4
+   },
+   {
+    "skill": "x_model_hub_sharing",
+    "w": 0.4
+   },
+   {
     "skill": "x_modules_imports",
     "w": 0.4
    },
@@ -8838,7 +9534,27 @@
     "w": 0.4
    },
    {
+    "skill": "x_multi_agent_systems",
+    "w": 0.4
+   },
+   {
+    "skill": "x_multiclass_strategies",
+    "w": 0.4
+   },
+   {
+    "skill": "x_neural_collaborative_filtering",
+    "w": 0.4
+   },
+   {
+    "skill": "x_neural_scaling_laws",
+    "w": 0.4
+   },
+   {
     "skill": "x_newton_root_finding",
+    "w": 0.4
+   },
+   {
+    "skill": "x_nltk_pipelines",
     "w": 0.4
    },
    {
@@ -8846,11 +9562,51 @@
     "w": 0.4
    },
    {
+    "skill": "x_numerical_accuracy",
+    "w": 0.4
+   },
+   {
     "skill": "x_numerical_differentiation",
     "w": 0.4
    },
    {
+    "skill": "x_onnx_export_web",
+    "w": 0.4
+   },
+   {
+    "skill": "x_optical_flow_motion",
+    "w": 0.4
+   },
+   {
+    "skill": "x_optimisation_matchmaking",
+    "w": 0.4
+   },
+   {
+    "skill": "x_out_of_distribution_generalisation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_padding_attention_masks",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pandas_arrow_dtypes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pandas_copy_on_write",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pandas_larger_than_memory",
+    "w": 0.4
+   },
+   {
     "skill": "x_pandas_multiindex",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pandas_rolling_windows",
     "w": 0.4
    },
    {
@@ -8866,11 +9622,79 @@
     "w": 0.4
    },
    {
+    "skill": "x_parameter_initialisation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_partial_dependence_ice",
+    "w": 0.4
+   },
+   {
+    "skill": "x_permutation_importance",
+    "w": 0.4
+   },
+   {
+    "skill": "x_policy_gradient_reinforce",
+    "w": 0.4
+   },
+   {
+    "skill": "x_positive_definite_minima",
+    "w": 0.4
+   },
+   {
+    "skill": "x_positive_definite_tests",
+    "w": 0.4
+   },
+   {
+    "skill": "x_predictive_coding_legal",
+    "w": 0.4
+   },
+   {
+    "skill": "x_probability_calibration",
+    "w": 0.4
+   },
+   {
+    "skill": "x_procrustes_distance",
+    "w": 0.4
+   },
+   {
     "skill": "x_profiling",
     "w": 0.4
    },
    {
+    "skill": "x_pseudoinverse",
+    "w": 0.4
+   },
+   {
     "skill": "x_python_io_fstrings",
+    "w": 0.4
+   },
+   {
+    "skill": "x_q_learning_continuous_states",
+    "w": 0.4
+   },
+   {
+    "skill": "x_qa_challenges",
+    "w": 0.4
+   },
+   {
+    "skill": "x_quadratic_forms",
+    "w": 0.4
+   },
+   {
+    "skill": "x_question_analysis_candidates",
+    "w": 0.4
+   },
+   {
+    "skill": "x_randomized_matrix_multiplication",
+    "w": 0.4
+   },
+   {
+    "skill": "x_recommender_tradeoffs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_recsys_overview",
     "w": 0.4
    },
    {
@@ -8886,11 +9710,31 @@
     "w": 0.4
    },
    {
+    "skill": "x_risk_factor_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "x_risk_factor_variables",
+    "w": 0.4
+   },
+   {
     "skill": "x_running_scripts",
     "w": 0.4
    },
    {
     "skill": "x_safe_deployment_rollback",
+    "w": 0.4
+   },
+   {
+    "skill": "x_saliency_attribution",
+    "w": 0.4
+   },
+   {
+    "skill": "x_semantic_instance_segmentation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sequence_aware_recommendation",
     "w": 0.4
    },
    {
@@ -8907,6 +9751,10 @@
    },
    {
     "skill": "x_special_methods",
+    "w": 0.4
+   },
+   {
+    "skill": "x_spectral_graph_clustering",
     "w": 0.4
    },
    {
@@ -8930,7 +9778,15 @@
     "w": 0.4
    },
    {
+    "skill": "x_student_t_f_distributions",
+    "w": 0.4
+   },
+   {
     "skill": "x_style_pitfalls",
+    "w": 0.4
+   },
+   {
+    "skill": "x_successive_halving",
     "w": 0.4
    },
    {
@@ -8942,7 +9798,15 @@
     "w": 0.4
    },
    {
+    "skill": "x_svr_time_series",
+    "w": 0.4
+   },
+   {
     "skill": "x_tdd_cycle",
+    "w": 0.4
+   },
+   {
+    "skill": "x_tensor_pipeline_parallelism",
     "w": 0.4
    },
    {
@@ -8950,7 +9814,23 @@
     "w": 0.4
    },
    {
+    "skill": "x_torch_compile",
+    "w": 0.4
+   },
+   {
+    "skill": "x_transforming_random_variables",
+    "w": 0.4
+   },
+   {
+    "skill": "x_two_sample_z_test_means",
+    "w": 0.4
+   },
+   {
     "skill": "x_unit_tests",
+    "w": 0.4
+   },
+   {
+    "skill": "x_visualising_cnn_features",
     "w": 0.4
    },
    {
@@ -8959,6 +9839,10 @@
    },
    {
     "skill": "x_word_frequency_maps",
+    "w": 0.4
+   },
+   {
+    "skill": "x_z_test_proportions",
     "w": 0.4
    },
    {
@@ -11110,7 +11994,19 @@
     "w": 0.2
    },
    {
+    "skill": "x_activation_atlases",
+    "w": 0.2
+   },
+   {
+    "skill": "x_agent_based_simulation",
+    "w": 0.2
+   },
+   {
     "skill": "x_api_integration_testing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_approximate_inference_deep_learning",
     "w": 0.2
    },
    {
@@ -11122,6 +12018,10 @@
     "w": 0.2
    },
    {
+    "skill": "x_assignment_problems_ip",
+    "w": 0.2
+   },
+   {
     "skill": "x_authorization_access_rules",
     "w": 0.2
    },
@@ -11130,7 +12030,15 @@
     "w": 0.2
    },
    {
+    "skill": "x_biclustering",
+    "w": 0.2
+   },
+   {
     "skill": "x_binary_exponentiation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_binary_integer_variables",
     "w": 0.2
    },
    {
@@ -11146,11 +12054,27 @@
     "w": 0.2
    },
    {
+    "skill": "x_capture_recapture",
+    "w": 0.2
+   },
+   {
+    "skill": "x_circuits_reverse_engineering",
+    "w": 0.2
+   },
+   {
     "skill": "x_class_responsibilities",
     "w": 0.2
    },
    {
     "skill": "x_cli_system_utilities",
+    "w": 0.2
+   },
+   {
+    "skill": "x_cognitive_architectures",
+    "w": 0.2
+   },
+   {
+    "skill": "x_cohort_study_design",
     "w": 0.2
    },
    {
@@ -11162,7 +12086,15 @@
     "w": 0.2
    },
    {
+    "skill": "x_concept_learning_near_misses",
+    "w": 0.2
+   },
+   {
     "skill": "x_constraint_satisfaction",
+    "w": 0.2
+   },
+   {
+    "skill": "x_context_free_grammars",
     "w": 0.2
    },
    {
@@ -11182,6 +12114,10 @@
     "w": 0.2
    },
    {
+    "skill": "x_direct_sums",
+    "w": 0.2
+   },
+   {
     "skill": "x_django_models_forms",
     "w": 0.2
    },
@@ -11195,6 +12131,10 @@
    },
    {
     "skill": "x_dp_tabulation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_early_vision_layers",
     "w": 0.2
    },
    {
@@ -11214,6 +12154,14 @@
     "w": 0.2
    },
    {
+    "skill": "x_fare_pricing_revenue_management",
+    "w": 0.2
+   },
+   {
+    "skill": "x_feature_visualisation",
+    "w": 0.2
+   },
+   {
     "skill": "x_fft_polynomial_multiplication",
     "w": 0.2
    },
@@ -11222,7 +12170,39 @@
     "w": 0.2
    },
    {
+    "skill": "x_fitted_value_iteration",
+    "w": 0.2
+   },
+   {
+    "skill": "x_fixed_cost_ip",
+    "w": 0.2
+   },
+   {
     "skill": "x_flask_routes_templates",
+    "w": 0.2
+   },
+   {
+    "skill": "x_forecasting_from_polls",
+    "w": 0.2
+   },
+   {
+    "skill": "x_fourier_matrix_circulant",
+    "w": 0.2
+   },
+   {
+    "skill": "x_frames_knowledge_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_generalised_eigenspaces",
+    "w": 0.2
+   },
+   {
+    "skill": "x_geographic_trend_maps",
+    "w": 0.2
+   },
+   {
+    "skill": "x_geometry_2d_linear_maps",
     "w": 0.2
    },
    {
@@ -11234,7 +12214,43 @@
     "w": 0.2
    },
    {
+    "skill": "x_gnn_graph_convolutions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_gnn_message_passing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_goal_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "x_gp_priors_over_functions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_gp_regression_posterior",
+    "w": 0.2
+   },
+   {
+    "skill": "x_graphical_linear_solution",
+    "w": 0.2
+   },
+   {
+    "skill": "x_greedy_budget_allocation",
+    "w": 0.2
+   },
+   {
     "skill": "x_growth_rates",
+    "w": 0.2
+   },
+   {
+    "skill": "x_heavy_tailed_distributions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_hierarchical_abundance",
     "w": 0.2
    },
    {
@@ -11246,7 +12262,15 @@
     "w": 0.2
    },
    {
+    "skill": "x_hypergeometric_distributions",
+    "w": 0.2
+   },
+   {
     "skill": "x_idempotent_api_design",
+    "w": 0.2
+   },
+   {
+    "skill": "x_incidence_matrices",
     "w": 0.2
    },
    {
@@ -11254,7 +12278,31 @@
     "w": 0.2
    },
    {
+    "skill": "x_integer_scheduling_districting",
+    "w": 0.2
+   },
+   {
+    "skill": "x_interactive_web_visualisation",
+    "w": 0.2
+   },
+   {
     "skill": "x_introspection",
+    "w": 0.2
+   },
+   {
+    "skill": "x_isotonic_regression",
+    "w": 0.2
+   },
+   {
+    "skill": "x_iterated_maps_powers",
+    "w": 0.2
+   },
+   {
+    "skill": "x_jordan_canonical_form",
+    "w": 0.2
+   },
+   {
+    "skill": "x_keyword_chatbot",
     "w": 0.2
    },
    {
@@ -11262,7 +12310,43 @@
     "w": 0.2
    },
    {
+    "skill": "x_lead_time_bias",
+    "w": 0.2
+   },
+   {
+    "skill": "x_lexical_answer_types",
+    "w": 0.2
+   },
+   {
+    "skill": "x_likelihood_ratio_processes",
+    "w": 0.2
+   },
+   {
+    "skill": "x_linear_ad_allocation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_linear_odes_matrices",
+    "w": 0.2
+   },
+   {
+    "skill": "x_linear_spreadsheet_solver",
+    "w": 0.2
+   },
+   {
     "skill": "x_load_performance_testing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_logical_constraints_ip",
+    "w": 0.2
+   },
+   {
+    "skill": "x_low_code_automl",
+    "w": 0.2
+   },
+   {
+    "skill": "x_lucas_critique",
     "w": 0.2
    },
    {
@@ -11270,7 +12354,39 @@
     "w": 0.2
    },
    {
+    "skill": "x_matlab_arrays_indexing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_matlab_scripts_plots",
+    "w": 0.2
+   },
+   {
+    "skill": "x_matrix_similarity",
+    "w": 0.2
+   },
+   {
     "skill": "x_max_subarray",
+    "w": 0.2
+   },
+   {
+    "skill": "x_merging_opinions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_method_of_moments",
+    "w": 0.2
+   },
+   {
+    "skill": "x_min_max_mixture_distributions",
+    "w": 0.2
+   },
+   {
+    "skill": "x_misleading_statistical_graphs",
+    "w": 0.2
+   },
+   {
+    "skill": "x_modifiable_risk_factors",
     "w": 0.2
    },
    {
@@ -11282,11 +12398,27 @@
     "w": 0.2
    },
    {
+    "skill": "x_network_flow_revenue",
+    "w": 0.2
+   },
+   {
+    "skill": "x_neural_style_transfer",
+    "w": 0.2
+   },
+   {
     "skill": "x_node_postgres_queries",
     "w": 0.2
    },
    {
     "skill": "x_node_runtime",
+    "w": 0.2
+   },
+   {
+    "skill": "x_non_robust_features",
+    "w": 0.2
+   },
+   {
+    "skill": "x_observational_health_evidence",
     "w": 0.2
    },
    {
@@ -11298,7 +12430,19 @@
     "w": 0.2
    },
    {
+    "skill": "x_ontology_building",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ontology_relationship_inference",
+    "w": 0.2
+   },
+   {
     "skill": "x_open_source_licences",
+    "w": 0.2
+   },
+   {
+    "skill": "x_optimistic_policy_iteration",
     "w": 0.2
    },
    {
@@ -11310,6 +12454,10 @@
     "w": 0.2
    },
    {
+    "skill": "x_pandas_sparse_structures",
+    "w": 0.2
+   },
+   {
     "skill": "x_peer_design_review",
     "w": 0.2
    },
@@ -11318,11 +12466,23 @@
     "w": 0.2
    },
    {
+    "skill": "x_pls_regression",
+    "w": 0.2
+   },
+   {
     "skill": "x_polynomial_interpolation",
     "w": 0.2
    },
    {
     "skill": "x_presenting_designs",
+    "w": 0.2
+   },
+   {
+    "skill": "x_proof_techniques",
+    "w": 0.2
+   },
+   {
+    "skill": "x_quotient_spaces",
     "w": 0.2
    },
    {
@@ -11346,7 +12506,11 @@
     "w": 0.2
    },
    {
-    "skill": "x_retry_backoff",
+    "skill": "x_restricted_boltzmann_machines",
+    "w": 0.2
+   },
+   {
+    "skill": "x_saliency_sanity_checks",
     "w": 0.2
    },
    {
@@ -11362,11 +12526,27 @@
     "w": 0.2
    },
    {
+    "skill": "x_sensitivity_shadow_prices",
+    "w": 0.2
+   },
+   {
+    "skill": "x_set_operations",
+    "w": 0.2
+   },
+   {
+    "skill": "x_sets_functions_relations",
+    "w": 0.2
+   },
+   {
     "skill": "x_shell_job_control_ssh",
     "w": 0.2
    },
    {
     "skill": "x_shell_scripting_tool_choice",
+    "w": 0.2
+   },
+   {
+    "skill": "x_shortest_paths_dp",
     "w": 0.2
    },
    {
@@ -11382,7 +12562,23 @@
     "w": 0.2
    },
    {
+    "skill": "x_solver_heuristics_integer",
+    "w": 0.2
+   },
+   {
+    "skill": "x_solver_results_interpretation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_sports_team_performance",
+    "w": 0.2
+   },
+   {
     "skill": "x_sql_standard_dialects",
+    "w": 0.2
+   },
+   {
+    "skill": "x_study_population_choice",
     "w": 0.2
    },
    {
@@ -11415,6 +12611,18 @@
    },
    {
     "skill": "x_vim_text_editing",
+    "w": 0.2
+   },
+   {
+    "skill": "x_weibull_lifetimes",
+    "w": 0.2
+   },
+   {
+    "skill": "x_weight_visualisation",
+    "w": 0.2
+   },
+   {
+    "skill": "x_weighted_objectives",
     "w": 0.2
    },
    {

@@ -822,6 +822,25 @@
    }
   },
   {
+   "id": "r_d06535e096dd",
+   "title": "migration",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/migration.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d06535e096dd",
+   "covers": [
+    {
+     "skill": "x_pandas_copy_on_write",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_95b4776a2447",
    "title": "missing data",
    "role": "teach",
@@ -841,6 +860,25 @@
    }
   },
   {
+   "id": "r_eb87e4c53aa7",
+   "title": "pyarrow",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/pyarrow.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_eb87e4c53aa7",
+   "covers": [
+    {
+     "skill": "x_pandas_arrow_dtypes",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_b0a1f1cda562",
    "title": "reshaping",
    "role": "teach",
@@ -852,6 +890,44 @@
     {
      "skill": "pandas_dataframes",
      "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce746eab4f15",
+   "title": "scale",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/scale.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_ce746eab4f15",
+   "covers": [
+    {
+     "skill": "x_pandas_larger_than_memory",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_374ea61c4242",
+   "title": "sparse",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/sparse.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_374ea61c4242",
+   "covers": [
+    {
+     "skill": "x_pandas_sparse_structures",
+     "w": 1
     }
    ],
    "review": {
@@ -947,6 +1023,25 @@
     {
      "skill": "matplotlib_plots",
      "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31a2b8c1eb82",
+   "title": "window",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/window.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_31a2b8c1eb82",
+   "covers": [
+    {
+     "skill": "x_pandas_rolling_windows",
+     "w": 1
     }
    ],
    "review": {

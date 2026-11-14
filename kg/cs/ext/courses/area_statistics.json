@@ -1,0 +1,491 @@
+{
+ "course_id": "area_statistics",
+ "course_name": "Statistics",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "statistics"
+ ],
+ "topics": [
+  {
+   "id": "x_macro_money",
+   "name": "Money, inflation and business cycles",
+   "children": [
+    {
+     "id": "x_money_demand_inflation",
+     "name": "Money demand and the inflation tax"
+    },
+    {
+     "id": "x_rational_expectations_equilibrium",
+     "name": "Rational expectations equilibrium",
+     "requires": [
+      "expectation_variance"
+     ]
+    },
+    {
+     "id": "x_stability_linear_re",
+     "name": "Stability of linear rational expectations models",
+     "requires": [
+      "x_rational_expectations_equilibrium",
+      "x_gaussian_elimination"
+     ]
+    },
+    {
+     "id": "x_fiscal_monetary_transitions",
+     "name": "Fiscal and monetary transition paths",
+     "requires": [
+      "x_money_demand_inflation"
+     ]
+    },
+    {
+     "id": "x_inflation_history",
+     "name": "Inflation history and price indices",
+     "requires": [
+      "central_tendency_variability"
+     ]
+    },
+    {
+     "id": "x_business_cycle_indicators",
+     "name": "Business cycles and economic indicators",
+     "requires": [
+      "ts_components_stationarity"
+     ]
+    },
+    {
+     "id": "x_multiplier_accelerator",
+     "name": "Multiplier-accelerator business cycle models",
+     "requires": [
+      "x_business_cycle_indicators"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_econ_dynamic_programming",
+   "name": "Dynamic programming for economic models",
+   "children": [
+    {
+     "id": "x_optimistic_policy_iteration",
+     "name": "Optimistic policy iteration",
+     "requires": [
+      "rl_foundations_sml"
+     ]
+    },
+    {
+     "id": "x_fitted_value_iteration",
+     "name": "Fitted value function iteration",
+     "requires": [
+      "x_optimistic_policy_iteration"
+     ]
+    },
+    {
+     "id": "x_time_iteration_euler",
+     "name": "Time iteration on the Euler equation",
+     "requires": [
+      "rl_foundations_sml"
+     ]
+    },
+    {
+     "id": "x_risk_sensitive_dp",
+     "name": "Risk-sensitive preferences in dynamic programs",
+     "requires": [
+      "rl_foundations_sml"
+     ]
+    },
+    {
+     "id": "x_parameterized_expectations",
+     "name": "Parameterized expectations for equilibrium computation",
+     "requires": [
+      "x_newton_root_finding"
+     ]
+    },
+    {
+     "id": "x_robust_control",
+     "name": "Robust control under model misspecification",
+     "requires": [
+      "x_risk_sensitive_dp"
+     ]
+    },
+    {
+     "id": "x_shortest_paths_dp",
+     "name": "Shortest paths by dynamic programming",
+     "requires": [
+      "x_dp_tabulation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_consumption_savings",
+   "name": "Consumption, savings and inequality",
+   "children": [
+    {
+     "id": "x_permanent_income_model",
+     "name": "Permanent income consumption model",
+     "requires": [
+      "expectation_variance"
+     ]
+    },
+    {
+     "id": "x_consumption_smoothing",
+     "name": "Consumption smoothing with present values",
+     "requires": [
+      "x_permanent_income_model"
+     ]
+    },
+    {
+     "id": "x_incomplete_markets_savings",
+     "name": "Heterogeneous agents with incomplete markets",
+     "requires": [
+      "x_permanent_income_model"
+     ]
+    },
+    {
+     "id": "x_lorenz_inequality",
+     "name": "Lorenz curves and income inequality",
+     "requires": [
+      "central_tendency_variability"
+     ]
+    },
+    {
+     "id": "x_heavy_tailed_distributions",
+     "name": "Heavy-tailed distributions",
+     "requires": [
+      "normal_distribution"
+     ]
+    },
+    {
+     "id": "x_kesten_processes",
+     "name": "Kesten processes and firm size dynamics",
+     "requires": [
+      "markov_chains_basics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_asset_prices",
+   "name": "Asset prices and beliefs",
+   "children": [
+    {
+     "id": "x_present_value_asset_prices",
+     "name": "Present value models of asset prices",
+     "requires": [
+      "x_summation_techniques"
+     ]
+    },
+    {
+     "id": "x_affine_pricing_sdf",
+     "name": "Affine asset pricing and stochastic discount factors",
+     "requires": [
+      "x_present_value_asset_prices"
+     ]
+    },
+    {
+     "id": "x_state_price_recovery",
+     "name": "Recovering state prices from option prices",
+     "requires": [
+      "x_affine_pricing_sdf"
+     ]
+    },
+    {
+     "id": "x_heterogeneous_beliefs",
+     "name": "Heterogeneous beliefs and asset bubbles",
+     "requires": [
+      "prior_likelihood_posterior"
+     ]
+    },
+    {
+     "id": "x_merging_opinions",
+     "name": "Merging of opinions under Bayesian learning",
+     "requires": [
+      "prior_likelihood_posterior"
+     ]
+    },
+    {
+     "id": "x_likelihood_ratio_processes",
+     "name": "Likelihood ratio processes",
+     "requires": [
+      "x_merging_opinions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_economic_learning",
+   "name": "Learning in economic models",
+   "children": [
+    {
+     "id": "x_least_squares_learning",
+     "name": "Least squares learning in self-referential models",
+     "requires": [
+      "expectation_variance"
+     ]
+    },
+    {
+     "id": "x_escape_dynamics",
+     "name": "Escape dynamics in adaptive learning",
+     "requires": [
+      "x_least_squares_learning"
+     ]
+    },
+    {
+     "id": "x_self_confirming_equilibria",
+     "name": "Self-confirming equilibria",
+     "requires": [
+      "x_least_squares_learning"
+     ]
+    },
+    {
+     "id": "x_bounded_rationality",
+     "name": "Bounded rationality and rational expectations",
+     "requires": [
+      "x_rational_expectations_equilibrium"
+     ]
+    },
+    {
+     "id": "x_time_inconsistency_policy",
+     "name": "Time inconsistency and policy credibility",
+     "requires": [
+      "x_rational_expectations_equilibrium"
+     ]
+    },
+    {
+     "id": "x_lucas_critique",
+     "name": "Econometric policy evaluation and the Lucas critique",
+     "requires": [
+      "x_rational_expectations_equilibrium"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_markets_mechanisms",
+   "name": "Markets, information and mechanisms",
+   "children": [
+    {
+     "id": "x_competitive_equilibrium",
+     "name": "Competitive equilibrium with heterogeneous consumers and many goods",
+     "requires": [
+      "constrained_optimization_kkt"
+     ]
+    },
+    {
+     "id": "x_information_market_equilibrium",
+     "name": "Information in market equilibrium",
+     "requires": [
+      "conditional_probability_bayes"
+     ]
+    },
+    {
+     "id": "x_selling_information",
+     "name": "Selling information: pricing and incentives",
+     "requires": [
+      "x_information_market_equilibrium"
+     ]
+    },
+    {
+     "id": "x_auction_revenue_equivalence",
+     "name": "Auction theory and revenue equivalence",
+     "requires": [
+      "expectation_variance"
+     ]
+    },
+    {
+     "id": "x_mechanism_design",
+     "name": "Mechanism design for allocating goods",
+     "requires": [
+      "x_auction_revenue_equivalence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_growth_models",
+   "name": "Growth models",
+   "children": [
+    {
+     "id": "x_von_neumann_growth",
+     "name": "Von Neumann growth model",
+     "requires": [
+      "x_gaussian_elimination"
+     ]
+    },
+    {
+     "id": "x_cass_koopmans_planning",
+     "name": "Cass-Koopmans optimal growth planning",
+     "requires": [
+      "rl_foundations_sml"
+     ]
+    },
+    {
+     "id": "x_competitive_growth_equilibrium",
+     "name": "Competitive equilibrium in growth models",
+     "requires": [
+      "x_cass_koopmans_planning"
+     ]
+    },
+    {
+     "id": "x_growth_distorting_taxes",
+     "name": "Growth models with distorting taxes",
+     "requires": [
+      "x_cass_koopmans_planning"
+     ]
+    },
+    {
+     "id": "x_overlapping_generations",
+     "name": "Overlapping generations models and transition paths",
+     "requires": [
+      "expectation_variance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_labour_investment",
+   "name": "Labour markets and investment",
+   "children": [
+    {
+     "id": "x_equalizing_difference_wages",
+     "name": "Equalizing differences in wages",
+     "requires": [
+      "constrained_optimization_kkt"
+     ]
+    },
+    {
+     "id": "x_job_search_wage_shocks",
+     "name": "Job search with persistent and transitory wage shocks",
+     "requires": [
+      "x_optimistic_policy_iteration"
+     ]
+    },
+    {
+     "id": "x_investment_adjustment_costs",
+     "name": "Investment under adjustment costs and organization capital",
+     "requires": [
+      "constrained_optimization_kkt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_estimation_bayes",
+   "name": "Estimation and Bayesian methods",
+   "children": [
+    {
+     "id": "x_capture_recapture",
+     "name": "Capture-recapture population size estimates",
+     "requires": [
+      "binomial_distribution"
+     ]
+    },
+    {
+     "id": "x_hierarchical_abundance",
+     "name": "Hierarchical binomial models for abundance",
+     "requires": [
+      "hierarchical_normal_model"
+     ]
+    },
+    {
+     "id": "x_method_of_moments",
+     "name": "Method of moments estimation",
+     "requires": [
+      "maximum_likelihood"
+     ]
+    },
+    {
+     "id": "x_approximate_bayesian_computation",
+     "name": "Approximate Bayesian computation",
+     "requires": [
+      "prior_likelihood_posterior"
+     ]
+    },
+    {
+     "id": "x_bayesian_linear_regression",
+     "name": "Bayesian linear regression",
+     "requires": [
+      "prior_likelihood_posterior"
+     ]
+    },
+    {
+     "id": "x_bayes_factors_odds",
+     "name": "Odds and Bayes factors in updating",
+     "requires": [
+      "x_probability_bayes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_distributions_tests",
+   "name": "Distributions, limit theorems and tests",
+   "children": [
+    {
+     "id": "x_joint_discrete_distributions",
+     "name": "Joint distributions of discrete random variables",
+     "requires": [
+      "pmf_pdf"
+     ]
+    },
+    {
+     "id": "x_hypergeometric_distributions",
+     "name": "Hypergeometric and multivariate hypergeometric distributions",
+     "requires": [
+      "binomial_distribution"
+     ]
+    },
+    {
+     "id": "x_student_t_f_distributions",
+     "name": "Student's t and F distributions",
+     "requires": [
+      "normal_distribution"
+     ]
+    },
+    {
+     "id": "x_min_max_mixture_distributions",
+     "name": "Minimum, maximum and mixture distributions",
+     "requires": [
+      "cdf"
+     ]
+    },
+    {
+     "id": "x_limit_theorems",
+     "name": "Convergence of random variables and limit theorems",
+     "requires": [
+      "probability_inequalities"
+     ]
+    },
+    {
+     "id": "x_z_test_proportions",
+     "name": "One and two proportion z-tests",
+     "requires": [
+      "test_normal_mean"
+     ]
+    },
+    {
+     "id": "x_two_sample_z_test_means",
+     "name": "Two-sample z-test for means",
+     "requires": [
+      "test_normal_mean"
+     ]
+    },
+    {
+     "id": "x_weibull_lifetimes",
+     "name": "Weibull lifetime models",
+     "requires": [
+      "x_survival_analysis"
+     ]
+    },
+    {
+     "id": "x_lead_time_bias",
+     "name": "Lead-time bias in survival statistics",
+     "requires": [
+      "x_survival_analysis"
+     ]
+    }
+   ]
+  }
+ ]
+}

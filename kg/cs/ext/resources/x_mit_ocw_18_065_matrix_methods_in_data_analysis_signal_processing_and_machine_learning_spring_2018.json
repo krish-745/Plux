@@ -115,6 +115,25 @@
    }
   },
   {
+   "id": "r_907a268a1884",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 6: Singular Value Decomposition (SVD)",
+   "role": "video",
+   "ord": 8,
+   "url": "https://www.youtube.com/watch?v=rYz83XPxiZo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_092abed6910a",
    "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 7: Eckart-Young: The Closest Rank k Matrix to A",
    "role": "video",
@@ -130,6 +149,25 @@
     {
      "skill": "matrix_rank",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae74f26811d9",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 8: Norms of Vectors and Matrices",
+   "role": "video",
+   "ord": 10,
+   "url": "https://www.youtube.com/watch?v=NcPUI7aPFhA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_matrix_norms",
+     "w": 1
     }
    ],
    "review": {
@@ -230,6 +268,25 @@
    }
   },
   {
+   "id": "r_245734771c28",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 13: Randomized Matrix Multiplication",
+   "role": "video",
+   "ord": 15,
+   "url": "https://www.youtube.com/watch?v=z0ykhV15wLw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_randomized_matrix_multiplication",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_9cec263c1efc",
    "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 14: Low Rank Changes in A and Its Inverse",
    "role": "video",
@@ -245,6 +302,63 @@
     {
      "skill": "matrix_rank",
      "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df7dc92127a9",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 15: Matrices A(t) Depending on t, Derivative = dA/dt",
+   "role": "video",
+   "ord": 17,
+   "url": "https://www.youtube.com/watch?v=z3SmljnD_nQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_derivatives_matrix_functions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28f477902af1",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 16: Derivatives of Inverse and Singular Values",
+   "role": "video",
+   "ord": 18,
+   "url": "https://www.youtube.com/watch?v=AdTvkFsqcDc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_derivatives_matrix_functions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fa180b39b75",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 17: Rapidly Decreasing Singular Values",
+   "role": "video",
+   "ord": 19,
+   "url": "https://www.youtube.com/watch?v=9BYsNpTCZGg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_low_rank_approximation",
+     "w": 1
     }
    ],
    "review": {
@@ -314,6 +428,25 @@
    }
   },
   {
+   "id": "r_bbdc80a7e5ff",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 22: Gradient Descent: Downhill to a Minimum",
+   "role": "video",
+   "ord": 24,
+   "url": "https://www.youtube.com/watch?v=AeRwohPuUHQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_gradient_descent_condition",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_45ee910e397f",
    "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 23: Accelerating Gradient Descent (Use Momentum)",
    "role": "video",
@@ -329,6 +462,25 @@
     {
      "skill": "stochastic_gradient_descent",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b2f8089c13a",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 24: Linear Programming and Two-Person Games",
+   "role": "video",
+   "ord": 26,
+   "url": "https://www.youtube.com/watch?v=feb9j65Iz4w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_linear_programming",
+     "w": 1
     }
    ],
    "review": {
@@ -417,6 +569,25 @@
    }
   },
   {
+   "id": "r_8780514dbac5",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 31: Eigenvectors of Circulant Matrices: Fourier Matrix",
+   "role": "video",
+   "ord": 31,
+   "url": "https://www.youtube.com/watch?v=1pFv7e9xtHo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_42f15794efea",
    "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 32: ImageNet is a Convolutional Neural Network (CNN), The Convolution Rule",
    "role": "video",
@@ -459,6 +630,44 @@
     {
      "skill": "loss_functions",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb5f374b0607",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 34: Distance Matrices, Procrustes Problem",
+   "role": "video",
+   "ord": 34,
+   "url": "https://www.youtube.com/watch?v=0Qws8BuK3RQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_procrustes_distance",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a0ced39ec13",
+   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 35: Finding Clusters in Graphs",
+   "role": "video",
+   "ord": 35,
+   "url": "https://www.youtube.com/watch?v=cxTmmasBiC8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_spectral_graph_clustering",
+     "w": 1
     }
    ],
    "review": {

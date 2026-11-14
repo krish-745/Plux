@@ -46,6 +46,25 @@
    }
   },
   {
+   "id": "r_e278d047b3aa",
+   "title": "Probability/Combinatorics",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/Probability/Combinatorics",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e278d047b3aa",
+   "covers": [
+    {
+     "skill": "x_combinatorial_counting",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_0004055bbeff",
    "title": "Probability/Random Variables",
    "role": "teach",
@@ -88,6 +107,63 @@
    }
   },
   {
+   "id": "r_55fdc4e02d4a",
+   "title": "Probability/Set Theory",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/Probability/Set_Theory",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_55fdc4e02d4a",
+   "covers": [
+    {
+     "skill": "x_set_operations",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6423cb6a1d8",
+   "title": "Probability/The Counting Principle",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikibooks.org/wiki/Probability/The_Counting_Principle",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c6423cb6a1d8",
+   "covers": [
+    {
+     "skill": "x_combinatorial_counting",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33495691f55e",
+   "title": "Probability/Transformation of Probability Densities",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/Probability/Transformation_of_Probability_Densities",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_33495691f55e",
+   "covers": [
+    {
+     "skill": "x_transforming_random_variables",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_cca28e3accf5",
    "title": "Probability/Properties of Distributions",
    "role": "teach",
@@ -107,6 +183,25 @@
    }
   },
   {
+   "id": "r_1d651d50afb8",
+   "title": "Probability/Joint Distributions and Independence",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikibooks.org/wiki/Probability/Joint_Distributions_and_Independence",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1d651d50afb8",
+   "covers": [
+    {
+     "skill": "x_joint_distributions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_e3df3e8588c1",
    "title": "Probability/Conditional Distributions",
    "role": "teach",
@@ -118,6 +213,25 @@
     {
      "skill": "conditional_probability_bayes",
      "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f204970ee0ec",
+   "title": "Probability/Transformation of Random Variables",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikibooks.org/wiki/Probability/Transformation_of_Random_Variables",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f204970ee0ec",
+   "covers": [
+    {
+     "skill": "x_transforming_random_variables",
+     "w": 1
     }
    ],
    "review": {

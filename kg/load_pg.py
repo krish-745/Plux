@@ -190,6 +190,11 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             edges[(r["id"], c["id"], "part_of")] = None
             for cv in r["covers"]:
                 edges[(r["id"], cv["skill"], "covers")] = cv["w"]
+    spath = ROOT / "skill_same.json"  # duplicate skill -> its canonical skill, so material on one counts for all
+    for canon, dups in (json.loads(spath.read_text(encoding="utf-8")) if spath.exists() else {}).items():
+        if canon != "_review":
+            for d in dups:
+                edges[(d, canon, "same_as")] = None
     edges_r = [(s, d, t, w) for (s, d, t), w in edges.items()]
 
     docs_r = [(s["sha256"], s.get("label"), s.get("kind"), s.get("course_id"), s.get("pages")) for s in sources + xsources]

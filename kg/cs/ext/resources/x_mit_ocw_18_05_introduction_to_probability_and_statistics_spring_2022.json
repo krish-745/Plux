@@ -1290,6 +1290,25 @@
    }
   },
   {
+   "id": "r_fdece387ebb2",
+   "title": "Reading 12b: Bayesian Updating: Odds",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class12-prep-b_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fdece387ebb2",
+   "covers": [
+    {
+     "skill": "x_bayes_factors_odds",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_da26822b9be8",
    "title": "Reading 13a: Bayesian Updating with Continuous Priors",
    "role": "teach",
@@ -1806,6 +1825,44 @@
    }
   },
   {
+   "id": "r_87a4e8770d70",
+   "title": "Reading 6b: Central Limit Theorem and the Law of Large Numbers",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class06-prep-b_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87a4e8770d70",
+   "covers": [
+    {
+     "skill": "x_limit_theorems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12cf136bbcbe",
+   "title": "Reading 7a: Joint Distributions, Independence",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class07-prep-a_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_12cf136bbcbe",
+   "covers": [
+    {
+     "skill": "x_joint_distributions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_93a6338caa2d",
    "title": "Class 02: Problems",
    "role": "practice",
@@ -1956,6 +2013,26 @@
     "tagged_by": "claude-haiku"
    },
    "solution_sha256": "bcd305cc0b25185233ac52c245525377c54071d84ae5147804c9910f3fa6a90f"
+  },
+  {
+   "id": "r_0bda9edc8e4c",
+   "title": "Class 07: Problems",
+   "role": "practice",
+   "ord": 116,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class07_pset_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0bda9edc8e4c",
+   "covers": [
+    {
+     "skill": "x_joint_distributions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "d74d9014e9a05c9ccb71a9c135f6465f41fb82f53999f854f2d2f2ecbaa4b15f"
   },
   {
    "id": "r_380e9e99bf39",
@@ -2346,6 +2423,26 @@
    "solution_sha256": "f62e91a1de8425ef74ba07a315d9b6ed2800e12e1591551c31770a7d8d10b06d"
   },
   {
+   "id": "r_bbba81851b44",
+   "title": "Problem Set 05",
+   "role": "practice",
+   "ord": 135,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset05_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bbba81851b44",
+   "covers": [
+    {
+     "skill": "x_joint_distributions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "e7af4e04ba03d0d60311917aa35793d10555edda565cf137c6a8e248c7fe9d91"
+  },
+  {
    "id": "r_c2a9b8dd2894",
    "title": "Problem Set 06",
    "role": "practice",
@@ -2716,6 +2813,25 @@
     "tagged_by": "claude-haiku"
    },
    "solution_sha256": "15da062b231e281c6b4e08456840ecf93f3a2ea76a1e945e705ce7a1cec9fd16"
+  },
+  {
+   "id": "r_238ce1c8b88e",
+   "title": "R Studio 1",
+   "role": "practice",
+   "ord": 196,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_studio1-instructions_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_238ce1c8b88e",
+   "covers": [
+    {
+     "skill": "x_monte_carlo",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   },
   {
    "id": "r_b05141ab0c30",

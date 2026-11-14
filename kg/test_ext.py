@@ -53,5 +53,16 @@ class Resources(unittest.TestCase):
         self.assertTrue(self.errs(id="R-1"))
 
 
+class SameTest(unittest.TestCase):
+    def test_groups(self):
+        from build import check_same
+        leaves = {"a", "b", "c", "d"}
+        self.assertEqual(check_same({"_review": {}, "a": ["b"], "c": ["d"]}, leaves), [])
+        self.assertTrue(check_same({"a": ["zz"]}, leaves))  # not a skill
+        self.assertTrue(check_same({"a": ["b"], "c": ["b"]}, leaves))  # in two groups
+        self.assertTrue(check_same({"a": ["b"], "b": ["c"]}, leaves))  # a chain, not flat
+        self.assertTrue(check_same({"a": []}, leaves))
+
+
 if __name__ == "__main__":
     unittest.main()

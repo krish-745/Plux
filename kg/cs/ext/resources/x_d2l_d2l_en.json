@@ -8,6 +8,25 @@
  },
  "resources": [
   {
+   "id": "r_066c856e5860",
+   "title": "geometry linear algebraic ops",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_appendix-mathematics-for-deep-learning/geometry-linear-algebraic-ops.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_066c856e5860",
+   "covers": [
+    {
+     "skill": "x_geometry_2d_linear_maps",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_d26ee1cf274e",
    "title": "maximum likelihood",
    "role": "teach",
@@ -46,6 +65,44 @@
    }
   },
   {
+   "id": "r_361491a4506c",
+   "title": "statistics",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_appendix-mathematics-for-deep-learning/statistics.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_361491a4506c",
+   "covers": [
+    {
+     "skill": "x_statistical_significance",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_144af54a2d46",
+   "title": "selecting servers gpus",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_appendix-tools-for-deep-learning/selecting-servers-gpus.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_144af54a2d46",
+   "covers": [
+    {
+     "skill": "x_gpu_computation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_0ff7897c3491",
    "title": "attention scoring functions",
    "role": "teach",
@@ -57,6 +114,25 @@
     {
      "skill": "self_attention",
      "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_814e0187a10e",
+   "title": "large pretraining transformers",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_814e0187a10e",
+   "covers": [
+    {
+     "skill": "x_neural_scaling_laws",
+     "w": 0.6
     }
    ],
    "review": {
@@ -164,6 +240,25 @@
    }
   },
   {
+   "id": "r_9a24c84a2a32",
+   "title": "custom layer",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_builders-guide/custom-layer.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9a24c84a2a32",
+   "covers": [
+    {
+     "skill": "x_custom_layers_modules",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_ec449d02827c",
    "title": "init param",
    "role": "teach",
@@ -183,6 +278,101 @@
    }
   },
   {
+   "id": "r_d36b8a49fda3",
+   "title": "lazy init",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_builders-guide/lazy-init.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d36b8a49fda3",
+   "covers": [
+    {
+     "skill": "x_parameter_initialisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8a3c2c30707",
+   "title": "model construction",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_builders-guide/model-construction.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c8a3c2c30707",
+   "covers": [
+    {
+     "skill": "x_custom_layers_modules",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddca72a9f474",
+   "title": "parameters",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_builders-guide/parameters.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ddca72a9f474",
+   "covers": [
+    {
+     "skill": "x_parameter_initialisation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f9b99a7c1cb",
+   "title": "read write",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_builders-guide/read-write.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5f9b99a7c1cb",
+   "covers": [
+    {
+     "skill": "x_checkpoint_saving_loading",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0375b07999c7",
+   "title": "use gpu",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_builders-guide/use-gpu.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0375b07999c7",
+   "covers": [
+    {
+     "skill": "x_gpu_computation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_0a407cf55b8c",
    "title": "auto parallelism",
    "role": "teach",
@@ -194,6 +384,63 @@
     {
      "skill": "computational_graphs",
      "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9108352a0582",
+   "title": "hybridize",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_computational-performance/hybridize.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9108352a0582",
+   "covers": [
+    {
+     "skill": "x_torch_compile",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67c25adc5f3d",
+   "title": "multiple gpus concise",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_computational-performance/multiple-gpus-concise.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_67c25adc5f3d",
+   "covers": [
+    {
+     "skill": "x_data_parallel_gpus",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7b0efc657dc",
+   "title": "multiple gpus",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_computational-performance/multiple-gpus.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f7b0efc657dc",
+   "covers": [
+    {
+     "skill": "x_data_parallel_gpus",
+     "w": 0.8
     }
    ],
    "review": {
@@ -232,6 +479,25 @@
     {
      "skill": "object_detection_cv",
      "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36089364fe1e",
+   "title": "fcn",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_computer-vision/fcn.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_36089364fe1e",
+   "covers": [
+    {
+     "skill": "x_semantic_instance_segmentation",
+     "w": 0.6
     }
    ],
    "review": {
@@ -297,6 +563,25 @@
    }
   },
   {
+   "id": "r_e0e7e3b53abc",
+   "title": "neural style",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_computer-vision/neural-style.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e0e7e3b53abc",
+   "covers": [
+    {
+     "skill": "x_neural_style_transfer",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_e86a7155b4dd",
    "title": "object detection dataset",
    "role": "teach",
@@ -327,6 +612,25 @@
     {
      "skill": "object_detection_cv",
      "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0bb3bb35d053",
+   "title": "semantic segmentation and dataset",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_computer-vision/semantic-segmentation-and-dataset.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0bb3bb35d053",
+   "covers": [
+    {
+     "skill": "x_semantic_instance_segmentation",
+     "w": 0.7
     }
    ],
    "review": {
@@ -658,6 +962,86 @@
    }
   },
   {
+   "id": "r_f9398b166214",
+   "title": "gp inference",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_gaussian-processes/gp-inference.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f9398b166214",
+   "covers": [
+    {
+     "skill": "x_gp_regression_posterior",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7df76e119b6",
+   "title": "gp intro",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_gaussian-processes/gp-intro.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e7df76e119b6",
+   "covers": [
+    {
+     "skill": "x_gp_priors_over_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_gp_regression_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9713c62fe5d",
+   "title": "gp priors",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_gaussian-processes/gp-priors.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b9713c62fe5d",
+   "covers": [
+    {
+     "skill": "x_gp_priors_over_functions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0283f4cd4183",
+   "title": "index",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_gaussian-processes/index.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0283f4cd4183",
+   "covers": [
+    {
+     "skill": "x_gp_priors_over_functions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_4288365b096d",
    "title": "dcgan",
    "role": "teach",
@@ -708,6 +1092,124 @@
    }
   },
   {
+   "id": "r_2929cde2ffb9",
+   "title": "hyperopt api",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_hyperparameter-optimization/hyperopt-api.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2929cde2ffb9",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_search",
+     "w": 0.6
+    },
+    {
+     "skill": "x_successive_halving",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3b4c18d2c29",
+   "title": "hyperopt intro",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_hyperparameter-optimization/hyperopt-intro.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d3b4c18d2c29",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_search",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fe59f1040c8",
+   "title": "index",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_hyperparameter-optimization/index.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1fe59f1040c8",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_search",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c80ca11d0f96",
+   "title": "rs async",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_hyperparameter-optimization/rs-async.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c80ca11d0f96",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_search",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eda76639c048",
+   "title": "sh async",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_hyperparameter-optimization/sh-async.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_eda76639c048",
+   "covers": [
+    {
+     "skill": "x_successive_halving",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e592092ef5b",
+   "title": "sh intro",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_hyperparameter-optimization/sh-intro.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5e592092ef5b",
+   "covers": [
+    {
+     "skill": "x_successive_halving",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_fa8e9a8cbe58",
    "title": "index",
    "role": "teach",
@@ -750,6 +1252,25 @@
     {
      "skill": "loss_functions",
      "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_524c1ae014be",
+   "title": "environment and distribution shift",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_linear-classification/environment-and-distribution-shift.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_524c1ae014be",
+   "covers": [
+    {
+     "skill": "x_out_of_distribution_generalisation",
+     "w": 0.8
     }
    ],
    "review": {
@@ -1273,6 +1794,48 @@
    }
   },
   {
+   "id": "r_e67cfac5fe81",
+   "title": "bert dataset",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_natural-language-processing-pretraining/bert-dataset.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e67cfac5fe81",
+   "covers": [
+    {
+     "skill": "x_masked_lm_pretraining",
+     "w": 0.5
+    },
+    {
+     "skill": "x_text_dataset_building",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60931e8df98a",
+   "title": "bert pretraining",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_natural-language-processing-pretraining/bert-pretraining.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_60931e8df98a",
+   "covers": [
+    {
+     "skill": "x_masked_lm_pretraining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
    "id": "r_8b306fe4f290",
    "title": "bert",
    "role": "teach",
@@ -1307,6 +1870,25 @@
     {
      "skill": "glove",
      "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d015676eeac2",
+   "title": "index",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_natural-language-processing-pretraining/index.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d015676eeac2",
+   "covers": [
+    {
+     "skill": "x_masked_lm_pretraining",
+     "w": 0.6
     }
    ],
    "review": {
@@ -1463,6 +2045,25 @@
     {
      "skill": "convex_functions",
      "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c61491221121",
+   "title": "gd",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_optimization/gd.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c61491221121",
+   "covers": [
+    {
+     "skill": "x_gradient_descent_condition",
+     "w": 0.7
     }
    ],
    "review": {
@@ -1633,6 +2234,223 @@
    "covers": [
     {
      "skill": "tensors_vectorization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f160f763045e",
+   "title": "autorec",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/autorec.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f160f763045e",
+   "covers": [
+    {
+     "skill": "x_neural_collaborative_filtering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6b9b965208b",
+   "title": "ctr",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/ctr.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c6b9b965208b",
+   "covers": [
+    {
+     "skill": "x_factorization_machines",
+     "w": 0.6
+    },
+    {
+     "skill": "x_implicit_feedback_ranking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3993cfc0760",
+   "title": "deepfm",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/deepfm.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b3993cfc0760",
+   "covers": [
+    {
+     "skill": "x_factorization_machines",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c5a2043946b",
+   "title": "fm",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/fm.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7c5a2043946b",
+   "covers": [
+    {
+     "skill": "x_factorization_machines",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_049b221b60c6",
+   "title": "index",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/index.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_049b221b60c6",
+   "covers": [
+    {
+     "skill": "x_recsys_overview",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8ca4da25cfb",
+   "title": "mf",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/mf.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e8ca4da25cfb",
+   "covers": [
+    {
+     "skill": "x_matrix_factorisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54a13bf73e33",
+   "title": "movielens",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/movielens.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_54a13bf73e33",
+   "covers": [
+    {
+     "skill": "x_matrix_factorisation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_recsys_overview",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4643a7d2fe93",
+   "title": "neumf",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/neumf.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4643a7d2fe93",
+   "covers": [
+    {
+     "skill": "x_neural_collaborative_filtering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_786082c050d4",
+   "title": "ranking",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/ranking.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_786082c050d4",
+   "covers": [
+    {
+     "skill": "x_implicit_feedback_ranking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1648bc094289",
+   "title": "recsys intro",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/recsys-intro.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1648bc094289",
+   "covers": [
+    {
+     "skill": "x_recsys_overview",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0bd6057f68d1",
+   "title": "seqrec",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recommender-systems/seqrec.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0bd6057f68d1",
+   "covers": [
+    {
+     "skill": "x_sequence_aware_recommendation",
      "w": 0.8
     }
    ],
