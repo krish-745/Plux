@@ -1,0 +1,116 @@
+{
+ "provenance": {
+  "harness": "sim-1@47df556",
+  "engine": "b928b39"
+ },
+ "learned_fit": {
+  "coef": [
+   -0.9962,
+   -0.4666,
+   1.3565,
+   -2.6219,
+   -0.5747
+  ],
+  "rows": 59535,
+  "base_rate": 0.24820693709582597
+ },
+ "need": 20,
+ "per_seed": {
+  "1": {
+   "engine_2of3": {
+    "lead_time": 2.3252895752895753,
+    "episodes": 1036,
+    "false_alarms_per_100": 18.320091770404044,
+    "calm_answers": 47074
+   },
+   "str03": {
+    "lead_time": 6.956563706563706,
+    "episodes": 1036,
+    "false_alarms_per_100": 7.1143306283723495,
+    "calm_answers": 47074
+   },
+   "str03_plus": {
+    "lead_time": 6.947876447876448,
+    "episodes": 1036,
+    "false_alarms_per_100": 7.517950460976335,
+    "calm_answers": 47074
+   },
+   "wheel_spin": {
+    "lead_time": 8.965250965250965,
+    "episodes": 1036,
+    "false_alarms_per_100": 0.7243913837787314,
+    "calm_answers": 47074
+   },
+   "learned": {
+    "lead_time": 13.98938223938224,
+    "episodes": 1036,
+    "false_alarms_per_100": 0.5183328376598547,
+    "calm_answers": 47074
+   }
+  },
+  "2": {
+   "engine_2of3": {
+    "lead_time": 2.3523166023166024,
+    "episodes": 1036,
+    "false_alarms_per_100": 18.354014211475235,
+    "calm_answers": 47145
+   },
+   "str03": {
+    "lead_time": 6.9971042471042475,
+    "episodes": 1036,
+    "false_alarms_per_100": 7.146038816417436,
+    "calm_answers": 47145
+   },
+   "str03_plus": {
+    "lead_time": 6.985521235521236,
+    "episodes": 1036,
+    "false_alarms_per_100": 7.510870717997666,
+    "calm_answers": 47145
+   },
+   "wheel_spin": {
+    "lead_time": 9.112934362934363,
+    "episodes": 1036,
+    "false_alarms_per_100": 0.812387315728073,
+    "calm_answers": 47145
+   },
+   "learned": {
+    "lead_time": 13.627413127413128,
+    "episodes": 1036,
+    "false_alarms_per_100": 0.5387633895428996,
+    "calm_answers": 47145
+   }
+  },
+  "3": {
+   "engine_2of3": {
+    "lead_time": 2.326325411334552,
+    "episodes": 1094,
+    "false_alarms_per_100": 18.33170648898697,
+    "calm_answers": 47126
+   },
+   "str03": {
+    "lead_time": 6.7349177330895795,
+    "episodes": 1094,
+    "false_alarms_per_100": 7.136188091499385,
+    "calm_answers": 47126
+   },
+   "str03_plus": {
+    "lead_time": 6.714808043875686,
+    "episodes": 1094,
+    "false_alarms_per_100": 7.575436065017188,
+    "calm_answers": 47126
+   },
+   "wheel_spin": {
+    "lead_time": 8.685557586837295,
+    "episodes": 1094,
+    "false_alarms_per_100": 0.7129822178839706,
+    "calm_answers": 47126
+   },
+   "learned": {
+    "lead_time": 13.06489945155393,
+    "episodes": 1094,
+    "false_alarms_per_100": 0.5135169545473837,
+    "calm_answers": 47126
+   }
+  }
+ }
+}

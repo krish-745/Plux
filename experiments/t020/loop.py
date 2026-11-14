@@ -33,11 +33,16 @@ CHECK_READY = 0.6
 
 def make_sim(h, seed, card, variant="sim1"):
     H = harness()
+    _ensure()
     sim = H.SimStudent.from_hidden(h, run_seed=f"{seed}-{card}")
     if variant == "sim1b":
         sim.__class__ = Sim1b
     elif variant == "sim1_power":
         sim.__class__ = Sim1Power
+    elif variant == "sim1_spacing":
+        sim.__class__ = Sim1Spacing
+    elif variant == "sim1_power_spacing":
+        sim.__class__ = Sim1PowerSpacing
     return sim
 
 
@@ -76,6 +81,23 @@ def _mk_variants():
             floor = m * self.retained_floor
             return floor + (m - floor) * (1 + (day - last) / self.half_life_days) ** -1.0
 
+    class _Spacing:
+        """Stand-in spacing effect (not in sim-1): a review passed alone multiplies the half-life by 1.8 (cap 365).
+        Fixed before any run; FSRS models stability growth too, so its result here is discounted."""
+
+        def answer(self, item, day, allow_hint=True):
+            a = super().answer(item, day, allow_hint)
+            if a.correct and not a.hinted:
+                self.half_life_days = min(365.0, self.half_life_days * 1.8)
+            return a
+
+    class Sim1Spacing(_Spacing, base):
+        pass
+
+    class Sim1PowerSpacing(_Spacing, Sim1Power):
+        pass
+
+    globals()["Sim1Spacing"], globals()["Sim1PowerSpacing"] = Sim1Spacing, Sim1PowerSpacing
     return Sim1b, Sim1Power
 
 
@@ -122,7 +144,7 @@ class Tutor:
 
 
 def run_card(h, card, seed, mastery_arm, *, diag=None, struggle=None, review=None, sim_variant="sim1",
-             observers=(), stop_on_proven=True, quiz=None):
+             observers=(), stop_on_proven=True, quiz=None, on_answer=None):
     """mastery_arm: an A1 model instance; diag: callable(sim, items, tutor) -> (obs list, belief) or None;
     struggle: an A6 detector instance or None; review: an A2 scheduler instance or None;
     observers: extra A1 models that watch the same stream (round 1 runs every arm on one stream);
@@ -155,6 +177,8 @@ def run_card(h, card, seed, mastery_arm, *, diag=None, struggle=None, review=Non
             if b is not None:
                 run.berrs[i].append(b - truth)
         tutor.observe(o)
+        if on_answer is not None:
+            on_answer(sim, o)
         run.answers += 1
         if kind == "check":
             run.checks += 1
@@ -214,6 +238,7 @@ def run_card(h, card, seed, mastery_arm, *, diag=None, struggle=None, review=Non
     first = track[id(mastery_arm)]
     if first:
         run.proven_at, run.proven_day, run.truth_at_proven = first[:3]
+        run.checks_at_proven = first[3]
     # after Proven: daily walk to the horizon, reviews on the A2 schedule
     if first and stop_on_proven:
         day = first[1]

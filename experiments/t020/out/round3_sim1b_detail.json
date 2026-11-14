@@ -1,0 +1,283 @@
+{
+ "provenance": {
+  "harness": "sim-1@47df556",
+  "engine": "6caf0b4"
+ },
+ "paths": {
+  "P-asbuilt": [
+   "engine",
+   "prd_bar",
+   "none",
+   "engine_2of3"
+  ],
+  "P-A_rules": [
+   "fixed",
+   "prd_bar",
+   "fixed",
+   "str03"
+  ],
+  "P-B_classic": [
+   "elo_sd",
+   "beta_lcb@0.6",
+   "fsrs",
+   "str03"
+  ],
+  "P-C_frontier": [
+   "irt",
+   "kt_v6",
+   "fsrs",
+   "str03_plus"
+  ],
+  "P-best": [
+   "fixed",
+   "bar_plus_elo@0.85",
+   "fixed",
+   "engine_2of3"
+  ]
+ },
+ "per_seed": {
+  "P-asbuilt": [
+   {
+    "false_proven": 0.09556313993174062,
+    "proven_share": 0.3100529100529101,
+    "checks_to_proven": 2.5017064846416384,
+    "diagnosis_usable": 0.5354497354497354,
+    "diagnosis_questions": 4,
+    "calibration_ece": null,
+    "belief_rmse": null,
+    "reviews_per_card": 0,
+    "lapsed_share": 0.5452031482663263,
+    "truth_end": 0.6516321052418032,
+    "reached_goal": 0.37777777777777777,
+    "flags_per_run": 9.975661375661376,
+    "answers_per_run": 69.31534391534392
+   },
+   {
+    "false_proven": 0.12457912457912458,
+    "proven_share": 0.3142857142857143,
+    "checks_to_proven": 2.5454545454545454,
+    "diagnosis_usable": 0.5121693121693122,
+    "diagnosis_questions": 4,
+    "calibration_ece": null,
+    "belief_rmse": null,
+    "reviews_per_card": 0,
+    "lapsed_share": 0.5736148779542812,
+    "truth_end": 0.6462709362551496,
+    "reached_goal": 0.36613756613756615,
+    "flags_per_run": 9.716402116402117,
+    "answers_per_run": 68.48253968253968
+   },
+   {
+    "false_proven": 0.12658227848101267,
+    "proven_share": 0.3343915343915344,
+    "checks_to_proven": 2.5158227848101267,
+    "diagnosis_usable": 0.49523809523809526,
+    "diagnosis_questions": 4,
+    "calibration_ece": null,
+    "belief_rmse": null,
+    "reviews_per_card": 0,
+    "lapsed_share": 0.5467553405884724,
+    "truth_end": 0.647697950679057,
+    "reached_goal": 0.3746031746031746,
+    "flags_per_run": 9.772486772486772,
+    "answers_per_run": 68.92910052910052
+   }
+  ],
+  "P-A_rules": [
+   {
+    "false_proven": 0.10285714285714286,
+    "proven_share": 0.37037037037037035,
+    "checks_to_proven": 2.52,
+    "diagnosis_usable": 0.6201058201058202,
+    "diagnosis_questions": 5,
+    "calibration_ece": null,
+    "belief_rmse": null,
+    "reviews_per_card": 4.3342857142857145,
+    "lapsed_share": 0.38761308281141266,
+    "truth_end": 0.651920382687158,
+    "reached_goal": 0.382010582010582,
+    "flags_per_run": 3.942857142857143,
+    "answers_per_run": 69.33862433862434
+   },
+   {
+    "false_proven": 0.11475409836065574,
+    "proven_share": 0.3873015873015873,
+    "checks_to_proven": 2.540983606557377,
+    "diagnosis_usable": 0.6074074074074074,
+    "diagnosis_questions": 5,
+    "calibration_ece": null,
+    "belief_rmse": null,
+    "reviews_per_card": 4.806010928961749,
+    "lapsed_share": 0.45593561368209257,
+    "truth_end": 0.6441122149356243,
+    "reached_goal": 0.3513227513227513,
+    "flags_per_run": 3.8296296296296295,
+    "answers_per_run": 67.78835978835978
+   },
+   {
+    "false_proven": 0.0918918918918919,
+    "proven_share": 0.3915343915343915,
+    "checks_to_proven": 2.5513513513513515,
+    "diagnosis_usable": 0.5989417989417989,
+    "diagnosis_questions": 5,
+    "calibration_ece": null,
+    "belief_rmse": null,
+    "reviews_per_card": 4.472972972972973,
+    "lapsed_share": 0.3991986503584985,
+    "truth_end": 0.6486360655873352,
+    "reached_goal": 0.36507936507936506,
+    "flags_per_run": 3.8878306878306876,
+    "answers_per_run": 68.73968253968253
+   }
+  ],
+  "P-B_classic": [
+   {
+    "false_proven": 0.18181818181818182,
+    "proven_share": 0.15132275132275133,
+    "checks_to_proven": 5.489510489510489,
+    "diagnosis_usable": 0.6783068783068783,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.15567593982609124,
+    "belief_rmse": 0.4614183282113895,
+    "reviews_per_card": 6.062937062937063,
+    "lapsed_share": 0.5670542635658915,
+    "truth_end": 0.679948851259439,
+    "reached_goal": 0.4708994708994709,
+    "flags_per_run": 3.97989417989418,
+    "answers_per_run": 75.25079365079365
+   },
+   {
+    "false_proven": 0.2185430463576159,
+    "proven_share": 0.15978835978835979,
+    "checks_to_proven": 5.582781456953643,
+    "diagnosis_usable": 0.6645502645502646,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.1567978865301915,
+    "belief_rmse": 0.46055430663586167,
+    "reviews_per_card": 5.788079470198675,
+    "lapsed_share": 0.6001480932987783,
+    "truth_end": 0.677286947029442,
+    "reached_goal": 0.45925925925925926,
+    "flags_per_run": 3.922751322751323,
+    "answers_per_run": 74.96084656084656
+   },
+   {
+    "false_proven": 0.1917808219178082,
+    "proven_share": 0.1544973544973545,
+    "checks_to_proven": 5.787671232876712,
+    "diagnosis_usable": 0.6592592592592592,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.15842339810732622,
+    "belief_rmse": 0.459436996391562,
+    "reviews_per_card": 5.095890410958904,
+    "lapsed_share": 0.5820952380952381,
+    "truth_end": 0.6783146292040688,
+    "reached_goal": 0.4634920634920635,
+    "flags_per_run": 3.9185185185185185,
+    "answers_per_run": 75.42116402116402
+   }
+  ],
+  "P-C_frontier": [
+   {
+    "false_proven": 0.35714285714285715,
+    "proven_share": 0.13333333333333333,
+    "checks_to_proven": 3.5317460317460316,
+    "diagnosis_usable": 0.6550264550264551,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.1820076902022571,
+    "belief_rmse": 0.21522979437209167,
+    "reviews_per_card": 5.5396825396825395,
+    "lapsed_share": 0.534527687296417,
+    "truth_end": 0.6860079379299938,
+    "reached_goal": 0.49523809523809526,
+    "flags_per_run": 4.117460317460317,
+    "answers_per_run": 76.53121693121693
+   },
+   {
+    "false_proven": 0.3670886075949367,
+    "proven_share": 0.1671957671957672,
+    "checks_to_proven": 3.632911392405063,
+    "diagnosis_usable": 0.6444444444444445,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.18315027993446262,
+    "belief_rmse": 0.21492014083832073,
+    "reviews_per_card": 4.531645569620253,
+    "lapsed_share": 0.4844850065189048,
+    "truth_end": 0.6822466517023272,
+    "reached_goal": 0.4740740740740741,
+    "flags_per_run": 4.065608465608466,
+    "answers_per_run": 75.95661375661376
+   },
+   {
+    "false_proven": 0.3900709219858156,
+    "proven_share": 0.1492063492063492,
+    "checks_to_proven": 3.5886524822695036,
+    "diagnosis_usable": 0.6243386243386243,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.18576196042767512,
+    "belief_rmse": 0.21416061395907726,
+    "reviews_per_card": 3.74468085106383,
+    "lapsed_share": 0.5313351498637602,
+    "truth_end": 0.6848205815332691,
+    "reached_goal": 0.48783068783068784,
+    "flags_per_run": 4.078306878306878,
+    "answers_per_run": 76.81798941798942
+   }
+  ],
+  "P-best": [
+   {
+    "false_proven": 0.06854838709677419,
+    "proven_share": 0.2624338624338624,
+    "checks_to_proven": 2.9475806451612905,
+    "diagnosis_usable": 0.6201058201058202,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.10744041705356518,
+    "belief_rmse": 0.36304423481068837,
+    "reviews_per_card": 3.967741935483871,
+    "lapsed_share": 0.28556521739130436,
+    "truth_end": 0.6706096062734408,
+    "reached_goal": 0.42962962962962964,
+    "flags_per_run": 10.011640211640211,
+    "answers_per_run": 72.71111111111111
+   },
+   {
+    "false_proven": 0.07462686567164178,
+    "proven_share": 0.28359788359788357,
+    "checks_to_proven": 3.0074626865671643,
+    "diagnosis_usable": 0.6074074074074074,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.10558083421288636,
+    "belief_rmse": 0.35671532136529716,
+    "reviews_per_card": 4.059701492537314,
+    "lapsed_share": 0.3014792899408284,
+    "truth_end": 0.6676982901910771,
+    "reached_goal": 0.4275132275132275,
+    "flags_per_run": 9.754497354497355,
+    "answers_per_run": 72.28359788359788
+   },
+   {
+    "false_proven": 0.045112781954887216,
+    "proven_share": 0.2814814814814815,
+    "checks_to_proven": 3.011278195488722,
+    "diagnosis_usable": 0.5989417989417989,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.10503994941648714,
+    "belief_rmse": 0.35729322640450517,
+    "reviews_per_card": 3.819548872180451,
+    "lapsed_share": 0.2755956213779781,
+    "truth_end": 0.6698383974562807,
+    "reached_goal": 0.4328042328042328,
+    "flags_per_run": 9.87089947089947,
+    "answers_per_run": 72.71322751322751
+   }
+  ]
+ },
+ "strong_vs_weak": {
+  "P-asbuilt": 0.7111111111111111,
+  "P-A_rules": 0.7555555555555555,
+  "P-B_classic": 1,
+  "P-C_frontier": 1,
+  "P-best": 1
+ },
+ "rerun_same": 1.0
+}

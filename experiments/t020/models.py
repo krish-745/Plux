@@ -315,7 +315,8 @@ class PFA:
 
 A1_ARMS = {"prd_bar": PrdBar, "bkt": BKT, "elo": EloModel, "bar_plus_p": BarPlusP, "bar_plus_elo": BarPlusElo, "beta_lcb": BetaLcb,
            "kt_v7": lambda c, k, **kw: KtVariant(c, k, "V7_floor_decay", **kw),
-           "kt_v0": lambda c, k, **kw: KtVariant(c, k, "V0_baseline", **kw), "pfa": PFA}
+           "kt_v0": lambda c, k, **kw: KtVariant(c, k, "V0_baseline", **kw), "pfa": PFA,
+           "kt_v6": lambda c, k, **kw: KtVariant(c, k, "V6_all", **kw)}
 A1_COMPLEXITY = {"prd_bar": 1, "bkt": 2, "elo": 2, "bar_plus_p": 3, "bar_plus_elo": 3, "beta_lcb": 3, "kt_v7": 4, "kt_v0": 4, "pfa": 3}
 
 
