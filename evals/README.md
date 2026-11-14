@@ -1,0 +1,79 @@
+# Evals (stream 2, owner tech-pm)
+
+```
+python -m evals                                  # everything; exit 1 only if a stream-2 check fails
+ENGINE_PATH=<checkout with engine/> python -m evals   # also runs stream 5's engine where it can
+```
+
+Results print to the terminal and go to `evals/out/results.json` (gitignored) so trail findings can quote them. With Langfuse keys in `.env.local`, each run is also a trace on our Langfuse server, and the last line prints its link (`evals/langfuse/README.md`). Without them, nothing changes.
+
+| Part | What | Feeds |
+| --- | --- | --- |
+| `students/` | 60 synthetic students + 3 named, with hidden answer keys. See its README | Everything |
+| `sim/` | The student simulator (X00) and its validity checks | T010 experiments, M-07, M-09 |
+| `students/semester.py` | Layer 4: the message each student types (with a hidden expected parse, plus 24 hand-written probes) and one simulated semester of events per student. See `students/README.md` | Parser evals (stream 5/6), evidence replay, M-09 |
+| `parse_eval.py` | Scores a goal and rule parser against the layer-4 gold, per target in `students/catalogues.yaml`. Runs the app's keyword parser from `ENGINE_PATH` (no LLM, no keys) | tech-2, tech-lead (the LLM parser next) |
+| `adapters/app_rows.py` | Students and their events as the app's `student`/`evidence` rows and the prototype's `EvidenceEvent`s; counts what each target can't see | tech-2, stream 7 |
+| `events.yaml` | ADP-01..ADP-11 as eval cases: trigger, tier, expected changes, fixture | tech-2 (A4), M-09 |
+| `measures.py` | The 13 measures of PRD section 13, each a number or an honest "not wired" | Trail findings |
+| `adapters/engine.py` | Imports stream 5's engine from `ENGINE_PATH`; never copies it | M-07 now; M-03..M-06, M-09 later |
+| `scorecard.py`, `plans/scorecard.yaml` | Picks a winner among an experiment's arms: gates, weights per PS line, seed-noise ties, veto, simplest-arm tie-break, ±10 weight sensitivity. **Proposed**, see `plans/4c-engine-master-plan.md` §14. `python -m evals.scorecard <results.json>` | T010 reports |
+| `tracing.py`, `langfuse/` | Optional Langfuse traces of every run (dev only). Tests in `tests/test_tracing.py` | Every stream, once each opts in |
+
+## The simulator (sim-1)
+
+- **Answers:** `P(correct) = 0.2 + 0.75 * Phi((mastery - difficulty) / 0.15)`, which gives a guessing floor of 0.2 and a slip rate of 0.05. A hint closes 30% of the gap to certain.
+- **Forgetting:** decays exponentially toward a retained floor, using the half-life in `hidden/<id>.yaml`.
+- **Misconceptions:** a trap item gets the same wrong answer 85% of the time until the misconception has been corrected 2 to 4 times. One correction is never enough.
+- **Hints:** a student asks for one with probability `hint_propensity * (1 - mastery)`.
+- **Confidence:** reported confidence is true mastery plus `claim_bias`.
+- **Learning:** each attempt closes `learning_rate` of the remaining gap, or 40% of that on a miss. Closing half of a gap takes 9 to 34 attempts if every answer is right (median 17), and about 43 for the median student if every answer is wrong.
+- **Clock:** a simulated clock in days. Nothing reads wall time.
+- **Not the strategies under test.** The simulator uses probit answers, not Elo, logistic IRT or BKT, and exponential-to-floor forgetting, not FSRS. That way no T010 strategy wins by sharing the simulator's model. **It is frozen for T010 from 2026-11-17**, and any change after that is a new version.
+- **Scale to the engine:** mastery and difficulty run 0 to 1. The engine's Elo value is `logit(x)`, so 0.5 maps to 0. See `to_elo` / `from_elo`.
+- **Known limits of sim-1 (tech-2: say before 2026-11-17 if either matters for T010):**
+  - No prerequisite links between cards. Learning one card never helps or hurts another.
+  - No leaf-level truth. Each card has one hidden mastery, so graph-backed cards with many leaves can't be scored yet.
+- **Item bank:** `sim/items.py`, 12 synthetic items per card, ids `syn:<card>:NN`. It stands in until streams 3 and 4 merge the real bank.
+
+## Bars
+
+Met twice, raise once (D008).
+
+| Check | Bar | Set | Last measured |
+| --- | --- | --- | --- |
+| students | `students/check.py` passes | 2026-11-12 | PASS |
+| calibration | Empirical vs model P(correct): largest bin gap ≤ 0.05 | 2026-11-12 | 0.021 |
+| monotonic | Accuracy strictly rises with mastery and falls with difficulty | 2026-11-12 | PASS |
+| decay | Every student loses mastery over 30 idle days; the floor holds | 2026-11-12 | mean drop 0.22 |
+| practice | Mastery rises after 10 attempts, for every student | 2026-11-12 | mean gain 0.21 |
+| hints | Hint rate at mastery < 0.3 is more than 1.5× the rate at > 0.7 | 2026-11-12 | 0.33 vs 0.03 |
+| confidence_bias | Mean of \|observed bias − claim_bias\| ≤ 0.03 | 2026-11-12 | 0.015 |
+| misconception | At least 20 cards; after 1 correction, ≥ 70% of trap answers are still wrong by misconception; after all corrections, none | 2026-11-12 | 57 cards, 0.85, 0 |
+| recovery | corr(hidden mastery, share right on 10 items) ≥ 0.8 | 2026-11-12 | 0.82 (fragile: 0.02 above the bar) |
+| determinism | Same seed gives identical attempts | 2026-11-12 | PASS |
+| semester | `students/check_semester.py` passes: rebuild is byte-identical; gold rules valid (and accepted by `app/llm/schemas.py` with `ENGINE_PATH`); all 10 rule kinds and 5 clarify reasons covered; logs in time order; corr(accuracy, hidden mastery) ≥ 0.5; corr(practice volume, real free hours) ≥ 0.6; ADP-01..06, 08..10 fire on their fixtures | 2026-11-13 | PASS (0.52, fragile: 0.02 above the bar; 0.86; 151 accepted) |
+| events.yaml | 11 cases in order; known bus events and tiers; every tier has a source; each fixture meets its `must` predicate | 2026-11-12 | PASS |
+
+## First engine finding (M-07, 2026-11-12)
+
+This runs the real `diagnose("gaps")` from `wbs/5.1-research@54f24cc` against 63 simulated students on the engine's **15 one-leaf cards** (`topics: []`), with the synthetic bank. Graph-backed cards are not measured yet, because the simulator has no leaf-level truth.
+- It stops at a median of **4 questions** (maximum 4).
+- When it stops, its belief is within 0.15 of the hidden mastery in **37%** of runs. Guessing 0.5 with no questions at all gets **16%**.
+
+The cause is the stop rule. It calls a card "clear" once every leaf has been seen twice and at least 4 questions have been asked, and on a one-leaf card that always happens at 4. The definition of a **usable diagnosis** (belief within 0.15 of the truth) is **proposed** and needs the yes of tech-2 and the tech lead. These results are input for EXP A3. They are not a verdict on the engine.
+
+## First parser finding (2026-11-13)
+
+The app's keyword parser (`wbs/5.1-research@a880c0b`, `app/llm/parse.py`, no LLM) on the 87 layer-4 messages, against `app_harness`. It gets 42 of 87 exactly right. When it should ask, it asks 32 times out of 39. Rule precision is 1.0 and recall 0.43. Three causes, all for tech-2:
+- **The catalogue's codes are invisible to it.** `CODE_RE` and the course-rule patterns want letters then 3 digits (`CS101`). The graph's codes are aliases, letters then 2 digits (`CSX12`, 4.1 `kg/SCHEMA.md`), so an unknown alias like `CSX99` passes the closed-world guard and no `avoid_course` or `require_course` rule is ever read.
+- **Aliases match too loosely and too tightly.** "product designer" hits the `product` alias, so G-PM. "A software engineering job" misses `software engineer`.
+- **Study hours become a class-hours cap** in 28 messages. On 2026-11-14 tech-pm decided that study hours are not class hours (see `students/README.md`).
+
+## Open, for the leads
+
+- **Next-step drift.** D009 section 4 orders `next_step` as review due > struggling prerequisite > the lead journey's next core card. The PRD's next-step rule (HOME-09, `docs/product/surfaces.md`) puts a sprint deadline first and adds a step for a card shared between journeys. The next-step eval waits until both PS leads say which rule stands.
+- **Engine import.** Importing `engine` pulls in `app.validator` and SQLAlchemy, although `diagnose` and `next_step` are pure (D010). The adapter loads those modules on their own. Should they import without database libraries? That's for tech-2.
+- **Proposed tiers in `events.yaml`** (`tier_source: proposed`). The TIER table doesn't list these actions, so these are tech-pm's reading, for the product lead: `update_cards` 1, `forecast_updated` 0, `propose_trim_to_core` 2 (the table stashes a sprint, not a card), `redraw_journeys` 1, `repropose_trunk` 2, `recheck_affected_plans` 0, `change_card_to_student` 1.
+- **Weak fixtures.** ADP-07 and ADP-10 use N01, whose files have no recommended elective or exam date yet, so their `must` predicates are marked `weak`.
+- **Owed for T005 and not built yet:** moving the gold sets out of `kb/src/kb/eval/` (coordinate with tech-3), and the CSE data-quality report.

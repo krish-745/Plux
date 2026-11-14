@@ -1,0 +1,67 @@
+# One id per card and journey across the four places that name them. Owner: tech-pm (stream 2).
+# Cohort data uses the `card` column (the PRD's Appendix A ids, as in evals/students/cards.yaml); adapters map out.
+#
+# Sources (pinned in pull.py PINS):
+#   prd       docs/product/journeys.md (Appendix A), mirrored in evals/students/cards.yaml
+#   engine    origin/wbs/5.1-research engine/data/cards.sample.json (23 cards; journeys sde, founder)
+#   frontend  origin/wbs/1.2-plan-you-screens frontend/src/base/journey.ts (personas sde, pm)
+#   kg        origin/wbs/4.1-skill-graph: topic ids the engine's card map expands to leaves; goals kg/cs/goals.json
+# null = that place has no such card. Gaps are findings, listed at the end.
+
+journeys:
+  #  cohort    prd                  engine    frontend  kg goal
+  sde:      {prd: Software engineer,  engine: sde,     frontend: sde,  kg: goal_software_engineer}
+  ai:       {prd: AI engineer,        engine: null,    frontend: null, kg: goal_ai_engineer}
+  founder:  {prd: Product or founder, engine: founder, frontend: pm,   kg: null}
+  designer: {prd: Designer,           engine: null,    frontend: null, kg: null}
+
+cards:
+  # card: {engine, frontend, kg_topics (engine's card map), graph_leaves (pull.py count at the pin)}
+  arrays:                    {engine: arrays,              frontend: arrays,     graph_leaves: 16}
+  recursion:                 {engine: recursion,           frontend: recursion,  graph_leaves: 5}
+  search_trees:              {engine: search_trees,        frontend: bst,        graph_leaves: 11}
+  graphs:                    {engine: graphs,              frontend: graphs,     graph_leaves: 12}
+  scheduling:                {engine: scheduling,          frontend: sched,      graph_leaves: 8}
+  databases:                 {engine: databases,           frontend: sql,        graph_leaves: 11}
+  networks:                  {engine: networks,            frontend: net,        graph_leaves: 11}
+  code_review:               {engine: code_review,         frontend: git,        graph_leaves: 0}
+  deployed_project:          {engine: deployed_project,    frontend: project,    graph_leaves: 0}
+  timed_sets:                {engine: timed_sets,          frontend: timed,      graph_leaves: 0}
+  mock_rounds:               {engine: mock_rounds,         frontend: mock,       graph_leaves: 0}
+  linear_algebra:            {engine: null,                frontend: null,       graph_leaves: 0}
+  probability:               {engine: null,                frontend: null,       graph_leaves: 0}
+  statistics:                {engine: null,                frontend: null,       graph_leaves: 0}
+  regression_classification: {engine: null,                frontend: null,       graph_leaves: 0}
+  evaluating_model:          {engine: null,                frontend: null,       graph_leaves: 0}
+  trained_model:             {engine: null,                frontend: null,       graph_leaves: 0}
+  framing_a_problem:         {engine: framing_a_problem,   frontend: problem,    graph_leaves: 0}
+  customer_interviews:       {engine: customer_interviews, frontend: interviews, graph_leaves: 0}
+  picking_a_segment:         {engine: picking_a_segment,   frontend: segments,   graph_leaves: 0}
+  metrics:                   {engine: metrics,             frontend: metrics,    graph_leaves: 0}
+  prioritising:              {engine: prioritising,        frontend: priority,   graph_leaves: 0}
+  prototyping:               {engine: prototyping,         frontend: proto,      graph_leaves: 0}
+  unit_economics:            {engine: unit_economics,      frontend: unit,       graph_leaves: 0}
+  getting_users:             {engine: getting_users,       frontend: gtm,        graph_leaves: 0}
+  pitching:                  {engine: pitching,            frontend: pitch,      graph_leaves: 0}
+  first_version:             {engine: first_version,       frontend: mvp,        graph_leaves: 0}
+  mock_investor_round:       {engine: mock_investor_round, frontend: mockpitch,  graph_leaves: 0}
+  visual_hierarchy:          {engine: null,                frontend: null,       graph_leaves: 0}
+  layout_spacing:            {engine: null,                frontend: null,       graph_leaves: 0}
+  colour_contrast:           {engine: null,                frontend: null,       graph_leaves: 0}
+  laws_of_ux:                {engine: null,                frontend: null,       graph_leaves: 0}
+  usability_testing:         {engine: null,                frontend: null,       graph_leaves: 0}
+  wireframing:               {engine: null,                frontend: null,       graph_leaves: 0}
+  design_tool:               {engine: null,                frontend: null,       graph_leaves: 0}
+  case_study:                {engine: null,                frontend: null,       graph_leaves: 0}
+  design_critique:           {engine: null,                frontend: null,       graph_leaves: 0}
+
+# Cards the engine or frontend have that the PRD's 37 don't: deeper (stretch) cards bought with points.
+extra:
+  balancing:   {engine: balancing (stretch), frontend: balancing (stretch, price 120), graph_leaves: 5}
+  frontend_only_deeper: [dist, design, retake, jtbd, pricing, terms, retakep]
+
+findings:
+  - Only sde exists in all four places. ai has a graph goal but no engine or frontend cards; designer exists only in the PRD.
+  - Only 8 cards (79 leaves, about 540 questions) are graph-backed. The other 29 have no leaves, so their evidence is card-level.
+  - The frontend renames 15 of the engine's ids (bst, sched, sql, net, git, project, timed, mock, problem, interviews, segments, priority, proto, unit, gtm, pitch, mvp, mockpitch).
+  - kg goals cover sde and ai only; founder and designer goals are absent (I-404).
