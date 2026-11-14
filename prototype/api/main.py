@@ -1,0 +1,345 @@
+"""Prototype 1 HTTP API (PrototypePlan_v1 section 4.2). Run: uvicorn prototype.api.main:app --port 8000
+
+No route here waits on a model except /explanation, /hint (rung 1) and /professor/turn. Home, the plan and
+answering a block are pure code (NFR-01).
+"""
+
+from __future__ import annotations
+
+import threading
+import uuid
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+from prototype.api import config  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+from prototype.api import db, explain, grading, kg_read, professor, views
+from prototype.api.engine import world
+from prototype.api.llm import get_llm, preflight
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    db.ensure_ready()
+    kg_read.preload()
+    world()
+    threading.Thread(target=preflight, daemon=True).start()  # the status page shows it; nothing waits on it
+    yield
+
+
+app = FastAPI(title="Funda prototype 1", lifespan=lifespan)
+
+
+def _sid(sid: str) -> str:
+    if sid not in world().student_ids:
+        raise HTTPException(404, f"unknown student {sid}")
+    return sid
+
+
+# ---------------- students and plans ----------------
+
+@app.get("/api/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
+@app.get("/api/students")
+def students() -> list[dict]:
+    w = world()
+    return [{**views.student_card(w, s), "readiness": views.readiness(w, s)} for s in w.student_ids]
+
+
+@app.get("/api/students/{sid}/today")
+def today(sid: str, minutes: int = 30) -> dict:
+    return views.today(world(), _sid(sid), minutes)
+
+
+@app.get("/api/students/{sid}/plan/semester")
+def plan_semester(sid: str) -> dict:
+    return views.semester(world(), _sid(sid))
+
+
+@app.get("/api/students/{sid}/plan/week")
+def plan_week(sid: str) -> dict:
+    w = world()
+    out = views.week(w, _sid(sid))
+    done = views.answered_this_week(w, sid)
+    for b in out["blocks"]:
+        for it in b["items"]:
+            it["done"] = it["id"] in done
+        b["done"] = all(i["done"] for i in b["items"] if i["activity"] in views.ASSESSED) and b["assessed"] > 0
+    return out
+
+
+@app.get("/api/students/{sid}/history")
+def plan_history(sid: str) -> list[dict]:
+    return views.history(world(), _sid(sid))
+
+
+@app.get("/api/students/{sid}/model")
+def student_model(sid: str) -> dict:
+    w = world()
+    return {**views.model(w, _sid(sid)), "evidence": views.evidence(w, sid), "memory": professor.memories(sid)}
+
+
+@app.get("/api/students/{sid}/changes/{version}")
+def change(sid: str, version: int) -> dict:
+    c = views.change_card(world(), _sid(sid), version)
+    if c is None:
+        raise HTTPException(404, "no such version")
+    return c
+
+
+@app.get("/api/students/{sid}/changes/{version}/explanation")
+def explanation(sid: str, version: int) -> dict:
+    """The model's words for a change, made once and cached. The template is already on screen meanwhile."""
+    return explain.explain(_sid(sid), version)
+
+
+# ---------------- practice ----------------
+
+@app.get("/api/students/{sid}/blocks/{topic}")
+def block(sid: str, topic: str) -> dict:
+    w = world()
+    wk = views.week(w, _sid(sid))
+    b = next((b for b in wk["blocks"] if b["topic"] == topic), None)
+    if b is None:
+        raise HTTPException(404, "that topic isn't in this week's plan")
+    done = views.answered_this_week(w, sid)
+    qs = []
+    for it in b["items"]:
+        if it["activity"] not in views.ASSESSED:
+            continue
+        pub = kg_read.item_public(it["id"])
+        if pub:
+            qs.append({**pub, "minutes": it["minutes"], "done": it["id"] in done})
+    return {**{k: b[k] for k in ("topic", "topic_name", "reason_words", "minutes", "recommended")}, "questions": qs}
+
+
+class Answer(BaseModel):
+    item_id: str
+    response: int | list[int] | str | None = None
+    seconds: float = Field(0, ge=0)
+    hints: int = Field(0, ge=0, le=3)
+    shown: bool = False  # "Just show me": no evidence for this item (decision F)
+
+
+class BlockAnswers(BaseModel):
+    answers: list[Answer]
+
+
+@app.post("/api/students/{sid}/blocks/{topic}/answers")
+def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
+    """Grade on the server, turn graded answers into evidence, one re-plan for the block (D017 replan: block)."""
+    w = world()
+    _sid(sid)
+    _, plan = w.latest(sid)
+    items = {it["id"]: it for b in plan["week"]["blocks"] if b["micro"] == topic for it in b["items"]}
+    if not items:
+        raise HTTPException(409, "this block is no longer in the plan; reload the week")
+    results, graded = [], []
+    for a in body.answers:
+        it = items.get(a.item_id)
+        if it is None:
+            raise HTTPException(400, f"{a.item_id} isn't in this block")
+        k = kg_read.key_for(kg_read.question_id(a.item_id))
+        correct = None if (k is None or a.shown) else grading.grade(k[0], a.response)
+        results.append({"item_id": a.item_id, "correct": correct, "shown": a.shown, **kg_read.item_reveal(a.item_id)})
+        if correct is not None:
+            graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
+                           "minutes": round(a.seconds / 60.0, 2)})
+    out = w.submit_block(sid, topic, graded)
+    card = views.change_card(w, sid, out["version"]) if out.get("changed") else None
+    return {"results": results, "recorded": len(graded), "changed": out.get("changed", False),
+            "version": out["version"], "triggers": out.get("triggers", []), "invalid": out.get("invalid"),
+            "change": card}
+
+
+class HintReq(BaseModel):
+    rung: int = Field(1, ge=1, le=3)
+
+
+HINT_SYSTEM = (
+    "You give a student one short nudge (one or two sentences) toward solving a practice question, without giving "
+    "the answer, the correct option letter, or the final number. Ask a guiding question or point at the idea to use."
+)
+
+
+@app.post("/api/items/{item_id}/hint")
+def hint(item_id: str, body: HintReq) -> dict:
+    """Rung 1: a model nudge on model-written questions only (decision E), leak-checked. Rungs 2-3: stored solution."""
+    pub = kg_read.item_public(item_id)
+    if pub is None:
+        raise HTTPException(404, "no such question")
+    steps = kg_read.solution_steps(item_id)
+    if body.rung == 1:
+        llm = get_llm()
+        if llm and pub["source"] == "derived":
+            try:
+                import json as _json
+
+                text = llm.text("hint", system=HINT_SYSTEM,
+                                user=_json.dumps({"question": pub["text"], "options": pub["options"]})).strip()
+                if text and not professor.leak(text, item_id) and not grading.re.search(r"\b[A-H]\b\)?\s*is", text):
+                    return {"rung": 1, "text": text, "source": "llm"}
+                llm.note_fallback("hint", "leak" if text else "empty")
+            except Exception as e:  # noqa: BLE001
+                llm.note_fallback("hint", type(e).__name__)
+        first = steps[0] if steps else "Re-read the question and name the idea it's testing."
+        return {"rung": 1, "text": f"Start here: {first}", "source": "stored"}
+    if body.rung == 2:
+        return {"rung": 2, "text": " ".join(steps[:2]) or "Work it one step at a time.", "source": "stored"}
+    return {"rung": 3, "text": " ".join(steps) or "No worked solution is stored for this one.", "source": "stored"}
+
+
+class Flag(BaseModel):
+    student_id: str | None = None
+    reason: str
+    note: str | None = None
+
+
+@app.post("/api/items/{item_id}/flag")
+def flag(item_id: str, body: Flag) -> dict:
+    with db.cursor() as cur:
+        cur.execute("INSERT INTO p1_flags (student_id, question_id, reason, note) VALUES (%s,%s,%s,%s)",
+                    (body.student_id, kg_read.question_id(item_id), body.reason[:40], (body.note or "")[:500]))
+    return {"ok": True}
+
+
+# ---------------- commands ----------------
+
+class Code(BaseModel):
+    code: str
+    reason: str | None = None
+
+
+@app.post("/api/students/{sid}/reject-course")
+def reject_course(sid: str, body: Code) -> dict:
+    try:
+        out = world().command(_sid(sid), "reject_course", body.code)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    return {**out, "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
+
+
+class GoalReq(BaseModel):
+    goal_id: str
+
+
+@app.post("/api/students/{sid}/goal")
+def change_goal(sid: str, body: GoalReq) -> dict:
+    try:
+        out = world().command(_sid(sid), "change_goal", body.goal_id)
+    except KeyError as e:
+        raise HTTPException(422, f"unknown goal {e}") from e
+    return {**out, "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
+
+
+@app.get("/api/students/{sid}/options")
+def options(sid: str) -> dict:
+    return world().options(_sid(sid))
+
+
+class Choice(BaseModel):
+    choice: str
+    topic: str | None = None
+
+
+@app.post("/api/students/{sid}/options/choose")
+def choose(sid: str, body: Choice) -> dict:
+    try:
+        out = world().command(_sid(sid), "choose_option", body.choice, body.topic)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    return {**out, "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
+
+
+@app.get("/api/goals")
+def goals() -> list[dict]:
+    return [{"id": g.id, "name": g.name, "mapped": bool(g.targets)} for g in world().kg.goals.values()]
+
+
+# ---------------- the Professor ----------------
+
+class TurnReq(BaseModel):
+    student_id: str
+    text: str
+    session_id: str | None = None
+    screen: str | None = None
+    topic: str | None = None
+    item_id: str | None = None
+
+
+@app.post("/api/professor/turn")
+def professor_turn(body: TurnReq) -> dict:
+    w = world()
+    return professor.turn(w, _sid(body.student_id), body.text, body.session_id or uuid.uuid4().hex[:12],
+                          body.screen, body.topic, body.item_id)
+
+
+@app.get("/api/students/{sid}/conversation")
+def conversation(sid: str) -> list[dict]:
+    return professor.history(_sid(sid))
+
+
+@app.delete("/api/students/{sid}/memory/{memory_id}")
+def forget(sid: str, memory_id: int) -> dict:
+    professor.forget(_sid(sid), memory_id)
+    return {"ok": True}
+
+
+# ---------------- time machine and admin ----------------
+
+class Advance(BaseModel):
+    days: float = Field(7, gt=0, le=120)
+
+
+@app.post("/api/students/{sid}/clock/advance")
+def advance(sid: str, body: Advance) -> dict:
+    return {"day": world().advance(_sid(sid), body.days)}
+
+
+class Sim(BaseModel):
+    quality: str = Field("strong", pattern="^(strong|weak|mixed)$")
+
+
+@app.post("/api/sim/{sid}/week")
+def sim_week(sid: str, body: Sim) -> dict:
+    w = world()
+    out = w.simulate_week(_sid(sid), body.quality)
+    out["change"] = views.change_card(w, sid, out["version_to"]) if out["version_to"] != out["version_from"] else None
+    out["day"] = w.clock(sid)
+    return out
+
+
+@app.post("/api/admin/reset")
+def reset() -> dict:
+    world().reset()
+    return {"ok": True}
+
+
+class ScoreEdit(BaseModel):
+    student_id: str
+    event_id: int
+    score: float = Field(ge=0, le=100)
+
+
+@app.post("/api/admin/score")
+def admin_score(body: ScoreEdit) -> dict:
+    out = world().admin_edit_score(_sid(body.student_id), body.event_id, body.score)
+    return out
+
+
+@app.get("/api/admin/status")
+def admin_status() -> dict:
+    llm = get_llm()
+    with db.cursor() as cur:
+        cur.execute("SELECT question_id, reason, note, created_at FROM p1_flags ORDER BY id DESC LIMIT 20")
+        flags = [dict(r) for r in cur.fetchall()]
+        cur.execute("SELECT source, count(*) n FROM p1_explanations GROUP BY source")
+        expl = {r["source"]: r["n"] for r in cur.fetchall()}
+    w = world()
+    return {"llm": {**(llm.status() if llm else {"model": None}), "preflight": preflight()},
+            "explanations": expl, "flags": flags,
+            "students": [{"id": s, "day": w.clock(s), "version": w.latest(s)[0]} for s in w.student_ids]}

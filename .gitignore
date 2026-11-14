@@ -30,3 +30,4 @@ node_modules/
 .next/
 prototype/data/
 prototype/*.log
+funda_planner.egg-info/

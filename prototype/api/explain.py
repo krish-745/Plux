@@ -1,0 +1,136 @@
+"""Explain a plan change in words, after the plan is already saved and shown (NFR-01).
+
+The checks are tech-2's, unchanged (narrate.facts, narrate.check, narrate.required, narrate.template): the model
+gets the delta's facts only (never the options, coverage or standing, which code writes), any course code, topic id
+or number not in the facts sends the template instead, and the code-written parts are appended. What we add:
+- a student-facing system prompt (second person, plain words, short);
+- after the check passes, ids are swapped for names a person reads ("Kruskal's algorithm", "Software engineer").
+  The swap runs on checked text, so it can't add a claim.
+The result is cached per student and version, so a version always shows the same words (NFR-05).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+
+from experiments.prototype_1 import narrate as N
+from experiments.prototype_1.schemas import PlanDelta
+
+from prototype.api import db, kg_read
+from prototype.api.engine import world
+from prototype.api.llm import get_llm
+
+PROMPT_VERSION = "explain-v1"
+SYSTEM = (
+    "You explain to a university student, in plain friendly words, how their study plan just changed. "
+    "Write to the student as 'you'. Use only the facts in the JSON. At most 3 short sentences: what changed, why "
+    "(the evidence behind it), and what it costs or buys. Name a course by its code and a topic by its id, exactly "
+    "as given in the JSON, wrapped in backticks; never invent a course, topic, number or rule. Don't name trigger "
+    "codes or internal field names (no 'mean', 'p', 'lcb', 'alpha'); say 'your recent answers' instead. "
+    "Don't describe options, coverage or the student's CPI standing: those are added separately."
+)
+
+TRIGGER_WORDS = {
+    "INIT": "your first plan",
+    "T1_SKIP_AHEAD": "you showed you already know it",
+    "T2_STRUGGLE": "these answers were hard going",
+    "T3_COMPLETED_UNVERIFIED": "a course is done but the skill isn't checked yet",
+    "T4_INTEREST_EVIDENCE_DIVERGENCE": "your answers and your goal point different ways",
+    "T5_STUDENT_OVERRIDE": "you changed something",
+    "T6_GOAL_SWITCH": "your goal changed",
+    "T7_ADMIN_EDIT": "the catalogue changed",
+}
+
+
+def _delta(sid: str, version: int) -> PlanDelta | None:
+    for h in world().store.plan_history(sid):
+        if h["version"] == version and h["delta"]:
+            return PlanDelta.model_validate(h["delta"])
+    return None
+
+
+def cached(sid: str, version: int) -> dict | None:
+    with db.cursor() as cur:
+        cur.execute("SELECT text, source, detail FROM p1_explanations WHERE student_id=%s AND version=%s",
+                    (sid, version))
+        r = cur.fetchone()
+    return dict(r) if r else None
+
+
+def topic_name(tid: str) -> str:
+    m = world().kg.micro.get(tid)
+    if m and m.get("name"):
+        return m["name"]
+    return kg_read.skill_name(tid)
+
+
+def goal_name(gid: str) -> str:
+    g = world().kg.goals.get(gid)
+    return g.name if g else gid
+
+
+def humanize(text: str) -> str:
+    """Swap ids for names on already-checked text."""
+    kg = world().kg
+    for code in sorted(TRIGGER_WORDS, key=len, reverse=True):
+        text = text.replace(code, TRIGGER_WORDS[code])
+    text = re.sub(r"\bGOAL_[A-Z_]+\b", lambda m: goal_name(m.group(0)), text)
+
+    def topic(m: re.Match) -> str:
+        t = m.group(1) or m.group(2)
+        if t in kg.micro or t in kg.ext_skills:
+            return topic_name(t)
+        return t.replace("_", " ") if m.group(1) else m.group(0)
+
+    text = re.sub(r"`([^`]+)`|\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\b", topic, text)
+    names = kg_read.course_names()
+
+    def course(m: re.Match) -> str:
+        c = m.group(0)
+        n = (names.get(c) or {}).get("name") or (kg.courses[c].title if c in kg.courses else None)
+        return f"{c} ({n})" if n else c
+
+    return re.sub(r"\b[A-Z]{2,3}\d{2,3}\b(?! \()", course, text)
+
+
+def _narrate(d: PlanDelta) -> dict:
+    llm = get_llm()
+    if llm is None:
+        return {"text": N.template(d), "source": "template"}
+    f = N.facts(d)
+    for_model = {k: v for k, v in f.items() if k not in N.CODE_ONLY}
+    try:
+        text = llm.text("explain", system=SYSTEM, user=json.dumps(for_model, sort_keys=True))
+    except Exception as e:  # noqa: BLE001 - timeout, rate limit, provider down: the plan is already saved
+        llm.note_fallback("explain", type(e).__name__)
+        return {"text": N.template(d), "source": "template", "llm_error": type(e).__name__}
+    bad = N.check(text, f)
+    if bad or not text.strip():
+        llm.note_fallback("explain", "rejected" if bad else "empty")
+        return {"text": N.template(d), "source": "template", "rejected": bad, "llm_text": text}
+    return {"text": " ".join(x for x in (text.strip(), N.required(d)) if x), "source": "llm"}
+
+
+def explain(sid: str, version: int) -> dict:
+    hit = cached(sid, version)
+    if hit:
+        return {**hit, "cached": True}
+    d = _delta(sid, version)
+    if d is None:
+        return {"text": "", "source": "none"}
+    out = _narrate(d)
+    shown = humanize(out["text"])
+    detail = {k: out[k] for k in ("rejected", "llm_error", "llm_text") if k in out} | {"prompt": PROMPT_VERSION}
+    with db.cursor() as cur:
+        cur.execute(
+            "INSERT INTO p1_explanations (student_id, version, text, source, detail) VALUES (%s,%s,%s,%s,%s) "
+            "ON CONFLICT DO NOTHING",
+            (sid, version, shown, out["source"], json.dumps(detail)),
+        )
+    return {"text": shown, "source": out["source"], "detail": detail, "cached": False}
+
+
+def template_for(sid: str, version: int) -> str:
+    d = _delta(sid, version)
+    return humanize(N.template(d)) if d else ""
