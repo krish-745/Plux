@@ -195,3 +195,20 @@ def test_subject_question_and_reset(lab):
     assert out['done'][0]['step'].startswith('students') and out['done'][0]['count'] == 1
     assert c.get('/api/lab/chats').json()['conversations'] == []
     assert st._one('SELECT count(*) AS n FROM kg_nodes')['n'] > 7000  # the graph is untouched
+
+
+@live
+def test_test_me_skips_steps_without_questions(lab):
+    make, st = lab
+    c = make()
+    conv, prof = say(c, None, 'plan for software roles, CSE, finished 5 semesters')
+    conv, prof = say(c, conv['id'], 'skip')
+    assert prof['meta']['kind'] == 'plan'
+    first = prof['meta']['plan']['steps'][0]['topic']['name']
+    conv, prof = say(c, conv['id'], 'test me')
+    assert prof['meta']['kind'] == 'question'
+    step = next(t for t in prof['meta']['trace'] if t['step'] == 'prove_it')['detail']
+    if step['skipped_no_questions']:
+        assert step['skipped_no_questions'][0] == first and 'no questions yet' in prof['text']
+    else:
+        assert step['topic'] == first

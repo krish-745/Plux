@@ -316,23 +316,33 @@ class Turn:
         t0 = time.perf_counter()
         plan = self.planner.plan(programme=profile['programme'], goal=profile['goal_id'],
                                  done_courses=self.students.courses_done(profile['id']),
-                                 evidence_rows=self.students.evidence(profile['id']), steps=1)
-        st = plan['steps'][0] if plan.get('ok') and plan['steps'] else None
-        if st is None or st['kind'] == 'none' or not st.get('topic'):
+                                 evidence_rows=self.students.evidence(profile['id']), steps=PLAN_STEPS)
+        steps = [s for s in (plan['steps'] if plan.get('ok') else []) if s['kind'] != 'none' and s.get('topic')]
+        if not steps:
             self.step('prove_it', 'Prove it', t0, {'nothing_to_check': True})
             self.meta['kind'] = 'other'
             return 'Nothing to check right now: everything your goal needs is proven.', state
-        session, q = self.guide.start(profile, 'test_out', [st['topic']['id']])
-        if q is None:
-            self.guide.finish(profile, session, status='stopped')
-            self.step('prove_it', 'Prove it', t0, {'topic': st['topic']['name'], 'no_questions': True})
+        # Check the first plan step that has checkable questions; say which steps had none (a gap in the bank).
+        skipped, st = [], None
+        for s in steps:
+            if self.guide.has_questions(profile, s['topic']['id']):
+                st = s
+                break
+            skipped.append(s['topic']['name'])
+        if st is None:
+            self.step('prove_it', 'Prove it', t0, {'no_questions_for': skipped})
             self.meta['kind'] = 'other'
-            return f"I have no checkable questions for {st['topic']['name']} yet. Say \"plan\" to see what's next.", state
+            return ("I have no checkable questions yet for your next steps (" + ', '.join(skipped) +
+                    '). Study them from your notes; I can check the ones after them later.'), state
+        session, q = self.guide.start(profile, 'test_out', [st['topic']['id']])
         self.step('prove_it', 'Start a prove-it check', t0, {
-            'session_id': session['id'], 'topic': st['topic']['name'], 'step_kind': st['kind'],
+            'session_id': session['id'], 'topic': st['topic']['name'], 'step_kind': st['kind'], 'step_n': st['n'],
+            'skipped_no_questions': skipped,
             'rule': "the engine's test_out: up to 3 questions of rising difficulty, stops at the first miss"})
         self.meta.update({'kind': 'question', 'question': q, 'session': {'id': session['id'], 'kind': 'test_out'}})
-        return (f"Let's check {st['topic']['name']}: up to 3 questions, each a little harder.\n\n{render_question(q)}",
+        lead = (f"I have no questions yet for {', '.join(skipped)}, so let's check step {st['n']}, "
+                f"{st['topic']['name']}" if skipped else f"Let's check {st['topic']['name']}")
+        return (f"{lead}: up to 3 questions, each a little harder.\n\n{render_question(q)}",
                 {**state, 'mode': 'test_out', 'session_id': session['id'], 'attempt_id': q['attempt_id']})
 
     # -- the plan --------------------------------------------------------------------------------------------------

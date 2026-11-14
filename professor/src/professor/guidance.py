@@ -74,6 +74,11 @@ class Guide:
         q['text'], q['stem'] = rows[0] if rows else ('', None)
         return q
 
+    def has_questions(self, profile: dict, topic_id: str) -> bool:
+        mods, _, cmap = self.planner.context(profile['programme'], profile['goal_id'])
+        card = cmap.cards.get(topic_id)
+        return card is not None and bool(self.items_for(card, mods[2], self.students.seen_questions(profile['id'])))
+
     # -- choosing ---------------------------------------------------------------------------------------------------
     def placement_topics(self, profile: dict, courses_done: list[str]) -> list[str]:
         mods, data, cmap = self.planner.context(profile['programme'], profile['goal_id'])
