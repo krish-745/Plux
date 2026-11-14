@@ -8,6 +8,7 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from typing import Any, Protocol
 
+from app import tracing
 from app.config import Settings, get_settings
 
 _calls: contextvars.ContextVar[list[str] | None] = contextvars.ContextVar("llm_calls", default=None)
@@ -28,6 +29,26 @@ def count_llm_calls() -> Iterator[list[str]]:
         yield log
     finally:
         _calls.reset(token)
+
+
+def _usage(resp: Any) -> dict[str, int] | None:
+    u = getattr(resp, "usage", None)
+    if u is None:
+        return None
+    out = {"input": getattr(u, "prompt_tokens", None), "output": getattr(u, "completion_tokens", None),
+           "total": getattr(u, "total_tokens", None)}
+    return {k: int(v) for k, v in out.items() if isinstance(v, int)} or None
+
+
+def _messages_in(messages: list[dict[str, str]]) -> Any:
+    """What a trace may hold of the prompt: the text only with FUNDA_TRACE_CONTENT=1 (D015), else sizes."""
+    if tracing.content_on():
+        return messages
+    return [{"role": m["role"], "chars": len(m["content"])} for m in messages]
+
+
+def _reply_out(text: str) -> Any:
+    return text if tracing.content_on() else {"chars": len(text)}
 
 
 class LLMClient(Protocol):
@@ -58,22 +79,33 @@ class LiteLLMClient:
         _record("complete_json")
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         fmt = {"type": "json_schema", "json_schema": {"name": name, "schema": schema, "strict": True}}
-        try:
-            resp = litellm.completion(messages=messages, response_format=fmt, **self._kw())
-        except litellm.exceptions.BadRequestError:
-            # Some providers lack json_schema; fall back to JSON mode with the schema in the prompt.
-            hint = f"\n\nReturn only JSON matching this schema:\n{json.dumps(schema)}"
-            messages[0]["content"] += hint
-            resp = litellm.completion(messages=messages, response_format={"type": "json_object"}, **self._kw())
-        return resp.choices[0].message.content or ""
+        with tracing.observe(f"llm.{name}", as_type="generation", model=self.s.llm_model,
+                             input=_messages_in(messages), metadata={"kind": "complete_json", "schema": name},
+                             model_parameters={"temperature": 0}) as gen:
+            try:
+                resp = litellm.completion(messages=messages, response_format=fmt, **self._kw())
+            except litellm.exceptions.BadRequestError:
+                # Some providers lack json_schema; fall back to JSON mode with the schema in the prompt.
+                tracing.update(gen, level="WARNING", status_message="json_schema unsupported; json_object fallback")
+                hint = f"\n\nReturn only JSON matching this schema:\n{json.dumps(schema)}"
+                messages[0]["content"] += hint
+                resp = litellm.completion(messages=messages, response_format={"type": "json_object"}, **self._kw())
+            text = resp.choices[0].message.content or ""
+            tracing.update(gen, output=_reply_out(text), usage_details=_usage(resp))
+        return text
 
     def complete_text(self, *, system: str, user: str) -> str:
         import litellm
 
         _record("complete_text")
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        resp = litellm.completion(messages=messages, **self._kw())
-        return resp.choices[0].message.content or ""
+        with tracing.observe("llm.text", as_type="generation", model=self.s.llm_model,
+                             input=_messages_in(messages), metadata={"kind": "complete_text"},
+                             model_parameters={"temperature": 0}) as gen:
+            resp = litellm.completion(messages=messages, **self._kw())
+            text = resp.choices[0].message.content or ""
+            tracing.update(gen, output=_reply_out(text), usage_details=_usage(resp))
+        return text
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         import litellm
@@ -86,8 +118,14 @@ class LiteLLMClient:
             kw["api_key"] = self.s.llm_api_key
         if self.s.llm_api_base:
             kw["api_base"] = self.s.llm_api_base
-        resp = litellm.embedding(**kw)
-        return [d["embedding"] for d in resp.data]
+        with tracing.observe("llm.embed", as_type="embedding", model=self.s.embedding_model,
+                             input={"texts": len(texts), "chars": sum(map(len, texts))},
+                             metadata={"kind": "embed"}) as obs:
+            resp = litellm.embedding(**kw)
+            vectors = [d["embedding"] for d in resp.data]
+            tracing.update(obs, output={"vectors": len(vectors), "dim": len(vectors[0]) if vectors else 0},
+                           usage_details=_usage(resp))
+        return vectors
 
 
 class FakeLLM:
