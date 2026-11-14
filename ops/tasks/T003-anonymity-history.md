@@ -7,7 +7,7 @@ stream: 2
 feeds: [all]
 assigned_by: product-lead
 links: [D007]
-updated: 2026-11-12
+updated: 2026-11-14
 ---
 # T003: Strip Co-Authored-By trailers from history before submission
 
@@ -27,3 +27,9 @@ Still open: "done when" needs a submission branch, and that comes at hand-in.
   3. How is it handed in: a pushed branch, a fresh repo or a zip? A zip with `.git` would carry every other branch and the `archive/*` and `backup/*` tags, which still hold trailers.
 
 **Note (product-lead session, 2026-11-12):** two more trailers reached main after this task opened (`01cada0`, `9ba7ecf`). Branch `shared/agent-checks` turns attribution off in `.claude/settings.json` and adds a hook that refuses such commits. See `ops/insights/2026-11-12-agent-usage.md`.
+
+## Progress (tech-pm, 2026-11-14)
+
+- `shared/t003-attribution-off` is merged to main: `attribution` is empty in `.claude/settings.json`, and `scripts/submission-snapshot.sh` is on main. With the no-coauthor hook already there, new trailers are stopped twice over. None has reached main since 2026-11-12.
+- Dry run: in a scratch clone of main, `scripts/submission-snapshot.sh main submission-dryrun` gave one commit as the team alias, and `scripts/anonymity-check.sh` went from FAIL to PASS (without `.anonymity-local`).
+- **Left for hand-in, needs both PS leads:** the three questions above (what to strip from the tree, who creates `.anonymity-local`, and the hand-in format). Then run the snapshot on the final ref and the check on it. That is the "done when".
