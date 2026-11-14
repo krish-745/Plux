@@ -52,6 +52,9 @@ def make_world(program: str = "cse", goals_from: str = "kg"):
 
 def difficulty_of(item_id: str) -> float:
     """A fixed difficulty per item, from its id, so a rerun asks the same thing."""
+    if item_id.startswith("syn:"):  # placeholder questions (experiments only): 01,02,03 at 1/6, 3/6, 5/6 of the range
+        lo, hi = DIFFICULTY_RANGE
+        return lo + (hi - lo) * ((2 * (int(item_id.rsplit(":", 1)[1]) - 1) + 1) / 6.0)
     u = int(hashlib.sha256(item_id.encode()).hexdigest()[:8], 16) / 2**32
     lo, hi = DIFFICULTY_RANGE
     return lo + (hi - lo) * u
@@ -83,6 +86,7 @@ def run_student(
     seed: int,
     skip_p: float = 0.0,
     forget_h: float | None = None,
+    on_answer=None,
 ) -> dict:
     rng = random.Random(f"{sid}-{seed}-answers")
     skip_rng = random.Random(f"{sid}-{seed}-skips")
@@ -121,7 +125,11 @@ def run_student(
                 out = buddy.process_event(ev)
             except PlanInvalid:
                 log["invalid"] += 1
+                if on_answer:  # experiments only: the event was logged before the plan failed
+                    on_answer(sid, micro, it, right, truth[micro], ev.timestamp_days, buddy)
                 continue
+            if on_answer:  # experiments only (t020 e12): watch the answer stream; default None leaves the run unchanged
+                on_answer(sid, micro, it, right, truth[micro], ev.timestamp_days, buddy)
             log["events"] += 1
             log["versions_changed"] += bool(out["changed"])
             log["triggers"].update(t for t in out["triggers"] if t != "NO_TRIGGER")

@@ -1,0 +1,417 @@
+{
+ "provenance": {
+  "graph": "1d32a5d",
+  "harness": "af107e4",
+  "branch_commit": "8f5b5c0",
+  "params": {
+   "WS_N": 10,
+   "WS_RUN": 3,
+   "MASTERY_BAR": 0.7,
+   "PROGRESS": 0.05,
+   "WINDOW": 10,
+   "MIN_JUDGED": 5,
+   "engine": "V7_floor_decay",
+   "skip_p": 0.1,
+   "forget_h": 60.0
+  }
+ },
+ "runs": [
+  "N01_0",
+  "N01_1",
+  "N01_2",
+  "S004_0",
+  "S004_1",
+  "S004_2",
+  "S013_0",
+  "S013_1",
+  "S013_2",
+  "S026_0",
+  "S026_1",
+  "S026_2",
+  "S028_0",
+  "S028_1",
+  "S028_2"
+ ],
+ "own_truth": {
+  "T2": {
+   "fires_per_100": 20.84,
+   "false_alarms_per_100_calm": 18.29,
+   "fires": 1194,
+   "answers": 5730,
+   "false_alarms": 632,
+   "calm_answers": 3455,
+   "episodes": 36,
+   "detected": 14,
+   "detect_rate": 0.389,
+   "lead_mean": 0.89,
+   "lead_median": 1.0,
+   "struggle_units": 35,
+   "cant_fire_units": 31,
+   "cant_fire_share": 0.886
+  },
+  "WS_LEAF": {
+   "fires_per_100": 0.87,
+   "false_alarms_per_100_calm": 1.45,
+   "fires": 50,
+   "answers": 5730,
+   "false_alarms": 50,
+   "calm_answers": 3455,
+   "episodes": 36,
+   "detected": 0,
+   "detect_rate": 0.0,
+   "lead_mean": 1.64,
+   "lead_median": 1.5,
+   "struggle_units": 35,
+   "cant_fire_units": 31,
+   "cant_fire_share": 0.886
+  },
+  "WS_CARD": {
+   "fires_per_100": 0.3,
+   "false_alarms_per_100_calm": 0.35,
+   "fires": 17,
+   "answers": 5730,
+   "false_alarms": 15,
+   "calm_answers": 4263,
+   "episodes": 98,
+   "detected": 2,
+   "detect_rate": 0.02,
+   "lead_mean": 6.55,
+   "lead_median": 3.0,
+   "struggle_units": 37,
+   "cant_fire_units": 10,
+   "cant_fire_share": 0.27
+  }
+ },
+ "leaf_truth": {
+  "T2": {
+   "fires_per_100": 20.84,
+   "false_alarms_per_100_calm": 18.29,
+   "fires": 1194,
+   "answers": 5730,
+   "false_alarms": 632,
+   "calm_answers": 3455,
+   "episodes": 36,
+   "detected": 14,
+   "detect_rate": 0.389,
+   "lead_mean": 0.89,
+   "lead_median": 1.0,
+   "struggle_units": 35,
+   "cant_fire_units": 31,
+   "cant_fire_share": 0.886
+  },
+  "WS_LEAF": {
+   "fires_per_100": 0.87,
+   "false_alarms_per_100_calm": 1.45,
+   "fires": 50,
+   "answers": 5730,
+   "false_alarms": 50,
+   "calm_answers": 3455,
+   "episodes": 36,
+   "detected": 0,
+   "detect_rate": 0.0,
+   "lead_mean": 1.64,
+   "lead_median": 1.5,
+   "struggle_units": 35,
+   "cant_fire_units": 31,
+   "cant_fire_share": 0.886
+  },
+  "WS_CARD": {
+   "fires_per_100": 0.3,
+   "false_alarms_per_100_calm": 0.35,
+   "fires": 17,
+   "answers": 5730,
+   "false_alarms": 12,
+   "calm_answers": 3455,
+   "episodes": 36,
+   "detected": 0,
+   "detect_rate": 0.0,
+   "lead_mean": 1.64,
+   "lead_median": 1.5,
+   "struggle_units": 35,
+   "cant_fire_units": 31,
+   "cant_fire_share": 0.886
+  }
+ },
+ "per_seed": {
+  "T2": {
+   "0": {
+    "fires_per_100": 20.78,
+    "false_alarms_per_100_calm": 18.4,
+    "fires": 414,
+    "answers": 1992,
+    "false_alarms": 218,
+    "calm_answers": 1185,
+    "episodes": 9,
+    "detected": 5,
+    "detect_rate": 0.556,
+    "lead_mean": 0.56,
+    "lead_median": 1,
+    "struggle_units": 9,
+    "cant_fire_units": 7,
+    "cant_fire_share": 0.778
+   },
+   "1": {
+    "fires_per_100": 21.24,
+    "false_alarms_per_100_calm": 18.38,
+    "fires": 388,
+    "answers": 1827,
+    "false_alarms": 202,
+    "calm_answers": 1099,
+    "episodes": 15,
+    "detected": 7,
+    "detect_rate": 0.467,
+    "lead_mean": 0.87,
+    "lead_median": 1,
+    "struggle_units": 14,
+    "cant_fire_units": 13,
+    "cant_fire_share": 0.929
+   },
+   "2": {
+    "fires_per_100": 20.51,
+    "false_alarms_per_100_calm": 18.1,
+    "fires": 392,
+    "answers": 1911,
+    "false_alarms": 212,
+    "calm_answers": 1171,
+    "episodes": 12,
+    "detected": 2,
+    "detect_rate": 0.167,
+    "lead_mean": 1.17,
+    "lead_median": 1.0,
+    "struggle_units": 12,
+    "cant_fire_units": 11,
+    "cant_fire_share": 0.917
+   }
+  },
+  "WS_LEAF": {
+   "0": {
+    "fires_per_100": 0.7,
+    "false_alarms_per_100_calm": 1.18,
+    "fires": 14,
+    "answers": 1992,
+    "false_alarms": 14,
+    "calm_answers": 1185,
+    "episodes": 9,
+    "detected": 0,
+    "detect_rate": 0.0,
+    "lead_mean": 1.67,
+    "lead_median": 1,
+    "struggle_units": 9,
+    "cant_fire_units": 7,
+    "cant_fire_share": 0.778
+   },
+   "1": {
+    "fires_per_100": 0.88,
+    "false_alarms_per_100_calm": 1.46,
+    "fires": 16,
+    "answers": 1827,
+    "false_alarms": 16,
+    "calm_answers": 1099,
+    "episodes": 15,
+    "detected": 0,
+    "detect_rate": 0.0,
+    "lead_mean": 1.8,
+    "lead_median": 2,
+    "struggle_units": 14,
+    "cant_fire_units": 13,
+    "cant_fire_share": 0.929
+   },
+   "2": {
+    "fires_per_100": 1.05,
+    "false_alarms_per_100_calm": 1.71,
+    "fires": 20,
+    "answers": 1911,
+    "false_alarms": 20,
+    "calm_answers": 1171,
+    "episodes": 12,
+    "detected": 0,
+    "detect_rate": 0.0,
+    "lead_mean": 1.42,
+    "lead_median": 1.0,
+    "struggle_units": 12,
+    "cant_fire_units": 11,
+    "cant_fire_share": 0.917
+   }
+  },
+  "WS_CARD": {
+   "0": {
+    "fires_per_100": 0.2,
+    "false_alarms_per_100_calm": 0.27,
+    "fires": 4,
+    "answers": 1992,
+    "false_alarms": 4,
+    "calm_answers": 1460,
+    "episodes": 33,
+    "detected": 0,
+    "detect_rate": 0.0,
+    "lead_mean": 7.58,
+    "lead_median": 4,
+    "struggle_units": 12,
+    "cant_fire_units": 2,
+    "cant_fire_share": 0.167
+   },
+   "1": {
+    "fires_per_100": 0.22,
+    "false_alarms_per_100_calm": 0.3,
+    "fires": 4,
+    "answers": 1827,
+    "false_alarms": 4,
+    "calm_answers": 1349,
+    "episodes": 34,
+    "detected": 0,
+    "detect_rate": 0.0,
+    "lead_mean": 6.29,
+    "lead_median": 3.5,
+    "struggle_units": 14,
+    "cant_fire_units": 5,
+    "cant_fire_share": 0.357
+   },
+   "2": {
+    "fires_per_100": 0.47,
+    "false_alarms_per_100_calm": 0.48,
+    "fires": 9,
+    "answers": 1911,
+    "false_alarms": 7,
+    "calm_answers": 1454,
+    "episodes": 31,
+    "detected": 2,
+    "detect_rate": 0.065,
+    "lead_mean": 5.74,
+    "lead_median": 2,
+    "struggle_units": 11,
+    "cant_fire_units": 3,
+    "cant_fire_share": 0.273
+   }
+  }
+ },
+ "t2_plan_effect": {
+  "t2_events": 1194,
+  "t2_versions": 858,
+  "versions": 2219,
+  "remediation_inserted": 444,
+  "path_items": 1063,
+  "answers": 5730
+ },
+ "per_run": {
+  "N01_0": {
+   "t2_events": 67,
+   "t2_versions": 56,
+   "versions": 160,
+   "remediation_inserted": 36,
+   "path_items": 108,
+   "answers": 446
+  },
+  "N01_1": {
+   "t2_events": 66,
+   "t2_versions": 54,
+   "versions": 145,
+   "remediation_inserted": 33,
+   "path_items": 86,
+   "answers": 381
+  },
+  "N01_2": {
+   "t2_events": 56,
+   "t2_versions": 45,
+   "versions": 139,
+   "remediation_inserted": 29,
+   "path_items": 58,
+   "answers": 426
+  },
+  "S004_0": {
+   "t2_events": 75,
+   "t2_versions": 68,
+   "versions": 176,
+   "remediation_inserted": 38,
+   "path_items": 123,
+   "answers": 425
+  },
+  "S004_1": {
+   "t2_events": 67,
+   "t2_versions": 55,
+   "versions": 166,
+   "remediation_inserted": 40,
+   "path_items": 91,
+   "answers": 472
+  },
+  "S004_2": {
+   "t2_events": 62,
+   "t2_versions": 55,
+   "versions": 148,
+   "remediation_inserted": 33,
+   "path_items": 84,
+   "answers": 357
+  },
+  "S013_0": {
+   "t2_events": 45,
+   "t2_versions": 37,
+   "versions": 129,
+   "remediation_inserted": 24,
+   "path_items": 56,
+   "answers": 396
+  },
+  "S013_1": {
+   "t2_events": 52,
+   "t2_versions": 39,
+   "versions": 118,
+   "remediation_inserted": 26,
+   "path_items": 59,
+   "answers": 346
+  },
+  "S013_2": {
+   "t2_events": 68,
+   "t2_versions": 48,
+   "versions": 151,
+   "remediation_inserted": 29,
+   "path_items": 94,
+   "answers": 466
+  },
+  "S026_0": {
+   "t2_events": 27,
+   "t2_versions": 26,
+   "versions": 82,
+   "remediation_inserted": 20,
+   "path_items": 32,
+   "answers": 210
+  },
+  "S026_1": {
+   "t2_events": 15,
+   "t2_versions": 15,
+   "versions": 62,
+   "remediation_inserted": 9,
+   "path_items": 13,
+   "answers": 178
+  },
+  "S026_2": {
+   "t2_events": 26,
+   "t2_versions": 24,
+   "versions": 83,
+   "remediation_inserted": 13,
+   "path_items": 21,
+   "answers": 214
+  },
+  "S028_0": {
+   "t2_events": 200,
+   "t2_versions": 127,
+   "versions": 251,
+   "remediation_inserted": 44,
+   "path_items": 96,
+   "answers": 515
+  },
+  "S028_1": {
+   "t2_events": 188,
+   "t2_versions": 109,
+   "versions": 209,
+   "remediation_inserted": 37,
+   "path_items": 74,
+   "answers": 450
+  },
+  "S028_2": {
+   "t2_events": 180,
+   "t2_versions": 100,
+   "versions": 200,
+   "remediation_inserted": 33,
+   "path_items": 68,
+   "answers": 448
+  }
+ }
+}
