@@ -111,8 +111,8 @@ Split anything over a day into its own task (team-ops).
 | `experiments/prototype_1/full_pipeline_detailed.md` | main | What is built, prototyped and proposed, with every number |
 | `ops/tasks/T010-strategy-experiments.md` | main | Experiment IDs, report format, run rules |
 | `ops/decisions/D009-backend-workflow.md` | main | Engine names, EXP slots, who decides what |
-| `ops/decisions/D010-cards-and-engine-interfaces.md`, `engine/`, `app/`, `experiments/prototype_1/`, `docs/reading/adaptation_implementation.md`, `docs/reading/implemented_architecture.md`, `docs/LLM_VS_DETERMINISTIC.md` | `wbs/5.1-research` | Your own code and notes |
-| `docs/architecture/ProfessorTurn_integration_v1.md` §4, `docs/architecture/deep/3-learning-planning-adaptation.md` | `wbs/2.3-architecture-v1` | Engine records, interim functions, the event flow (proposals) |
+| `ops/decisions/D010-cards-and-engine-interfaces.md`, `engine/`, `app/`, `experiments/prototype_1/`, `wbs/5.1-research:docs/reading/adaptation_implementation.md`, `wbs/5.1-research:docs/reading/implemented_architecture.md`, `wbs/5.1-research:docs/LLM_VS_DETERMINISTIC.md` | `wbs/5.1-research` | Your own code and notes |
+| `wbs/2.3-architecture-v1:docs/architecture/ProfessorTurn_integration_v1.md` §4, `wbs/2.3-architecture-v1:docs/architecture/deep/3-learning-planning-adaptation.md` | `wbs/2.3-architecture-v1` | Engine records, interim functions, the event flow (proposals) |
 | `kg/SCHEMA.md`, `kb/migrations/004_graph.sql`; `kg/me/` | `wbs/4.1-skill-graph`; `wbs/4.2-me-graph` | The graph you read |
 | `ops/tasks/T008-one-llm-gateway.md`, `T014`, `T015`, `T016` | main | The gateway, half credits, the ME graph, tracing |
 | `docs/PS.md` sections 5 to 7 | main | The rubric and the hard constraints every arm must keep |
