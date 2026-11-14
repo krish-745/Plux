@@ -214,7 +214,7 @@ def _t3_violations(plan: dict, kg: KnowledgeGraph, states: dict[str, SkillKTStat
     week = plan.get("week", {})
     for b in week.get("blocks", []):
         m = b["micro"]
-        if m in kg.micro and b["reason"] == "GOAL_PATH" and waits(m):
+        if m in kg.micro and b["reason"] in ("GOAL_PATH", "COURSE_PATH") and waits(m):
             v.append(f"{m} is planned while it waits on the check for {', '.join(sorted(waits(m)))}")
     for h in week.get("held", []):
         if h["micro"] not in kg.micro:

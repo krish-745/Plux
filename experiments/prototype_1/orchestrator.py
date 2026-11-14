@@ -84,7 +84,17 @@ class Buddy:
             "excluded": mres.excluded,
             "self_paced": mres.self_paced,
             "remediation": remediation,
-            "week": micro.build_week(p, goal, self.kg, states, remediation, gaps, self.rules["t3_unlock"]),
+            "week": micro.build_week(
+                p,
+                goal,
+                self.kg,
+                states,
+                remediation,
+                gaps,
+                self.rules["t3_unlock"],
+                current_courses=mres.semesters.get(p.current_semester, []),
+                academic_share=self.rules.get("academic_share", micro.ACADEMIC_SHARE),
+            ),
             "options": divergence.offers(goal, self.kg, states, decisions),
             "decisions": decisions,
             "method": self.method,
@@ -342,7 +352,7 @@ def diff(
             updated.append(u)
     old_held = {h["micro"]: h for h in ow.get("held", [])}
     new_held = {h["micro"]: h for h in nw.get("held", [])}
-    lessons = {m for m, r in nb if r == "GOAL_PATH"}
+    lessons = {m for m, r in nb if r in ("GOAL_PATH", "COURSE_PATH")}
     oo, no = old.get("options", {}), new.get("options", {})
 
     def where(p):

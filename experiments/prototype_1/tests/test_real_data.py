@@ -270,3 +270,39 @@ def test_verifier_requires_compulsory_courses_and_filled_slots_and_compulsory_ca
     b.reject_course("S028", pick)
     new = st.latest_plan("S028")[1]["programme"]["slots"]["DE-I"]["course"]
     assert new != pick and kg.courses[new].elective_slot == "DE-I"
+
+
+def _first_week(sid):
+    kg, c2l = _real_world()
+    p = R.profile_dict(R.read_student(sid)[0], kg, c2l)
+    st = Store(kg, Calibration())
+    st.reset_all([p])
+    Buddy(st).initial_plan(sid)
+    plan = st.latest_plan(sid)[1]
+    return kg, p, plan, plan["week"]
+
+
+def test_the_week_puts_the_current_semesters_courses_first_and_keeps_time_for_the_goal():
+    kg, p, plan, wk = _first_week("S028")  # CSE, semester 3, software engineer
+    current = set(plan["semesters"][str(p["current_semester"])])
+    mins = lambda b: sum(i["minutes"] for i in b["items"])  # noqa: E731
+    course = [b for b in wk["blocks"] if b.get("course")]
+    goal = [b for b in wk["blocks"] if not b.get("course")]
+    assert all(b["course"] in current for b in course)
+    academic, total = sum(mins(b) for b in course), wk["minutes"]
+    assert 0.5 <= academic / total <= 0.7, (academic, total)  # about the 60% share, the goal gets the rest
+    assert goal and any(b["reason"] == "GOAL_PATH" for b in goal)
+    # every current course that has material gets time this week
+    with_material = {c for c in current if any(kg.resources_for(t) for t in kg.courses[c].teaches)}
+    assert {b["course"] for b in course} >= with_material - {"CSX14"}  # CSX14's topics are behind checks this week
+    # an earlier topic is there only as a prerequisite of a current course's topic
+    for b in course:
+        t = b["micro"]
+        assert t in kg.courses[b["course"]].teaches or any(
+            t in kg.prereqs(x) for x in kg.courses[b["course"]].teaches if x in kg.micro
+        ), t
+
+
+def test_a_goal_with_no_topic_map_still_gets_a_week_of_its_courses():
+    kg, p, plan, wk = _first_week("S013")  # designer: no skills mapped to the goal
+    assert wk["blocks"] and all(b.get("course") for b in wk["blocks"])

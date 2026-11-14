@@ -12,6 +12,8 @@ DEFAULT_RULES = {
     "max_contact_hours_per_sem": None,
     # when a completed-but-unproven topic lets its dependents start (T3): routine | proven | bridge_pass
     "t3_unlock": "routine",
+    # share of the week for the current semester's courses; the goal gets the rest, and unused time flows across
+    "academic_share": 0.60,
 }
 T3_UNLOCK_MODES = ("routine", "proven", "bridge_pass")
 
