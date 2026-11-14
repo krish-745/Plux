@@ -124,3 +124,9 @@ Split anything over a day into its own task (team-ops).
 - **Stream 2 (tech-pm):** sim-2 by 18 Nov. M-14 to M-16 in `evals/measures.py`.
 
 ## Notes
+- 2026-11-14 tech-pm: cross-check of rounds 1 to 3 and A4 in `evals/plans/t020-rescore-2026-11-14.md` (`wbs/2.2-harness` 6690cfa). Three things for you:
+  - The files in `experiments/t020/out/` at 0f6e645 predate the reviewer fixes; the corrected round 3 from your code is in that note.
+  - Scorecard v2 (1233200) adds correct-Proven share, reached goal and lapsed days, and closes the never-say-Proven hole. Re-score your final runs with it.
+  - The graph branch is now `wbs/4.1-knowledge-graphs`, and `experiments/kg/pull.sh` defaults to a name that no longer exists.
+
+  The +2 checks gate stays until tech-pm and the product lead decide.
