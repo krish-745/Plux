@@ -59,15 +59,21 @@ const EXPLAIN: Record<string, string> = {
   skills: 'The skills inside Data Structures and how they build on each other.',
   history: 'Every change to your plan, newest first, with why it happened.'
 }
-/** The goal's progress as a small ring beside the title. */
+/** The goal's progress: a full faint track, the done part drawn over it, and the number in the middle (review W1). */
 function Ring({ value }: { value: number }) {
-  const r = 15
+  const r = 20
   const c = 2 * Math.PI * r
   return (
-    <svg className="mv-ring" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
-      <circle cx="18" cy="18" r={r} />
-      <circle cx="18" cy="18" r={r} strokeDasharray={`${(c * value) / 100} ${c}`} transform="rotate(-90 18 18)" />
-    </svg>
+    <span className="mv-ring" aria-hidden="true">
+      <svg viewBox="0 0 44 44" width="44" height="44">
+        <circle cx="22" cy="22" r={r} />
+        <circle cx="22" cy="22" r={r} strokeDasharray={`${(c * value) / 100} ${c}`} transform="rotate(-90 22 22)" />
+      </svg>
+      <b>
+        {value}
+        <small>%</small>
+      </b>
+    </span>
   )
 }
 const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening', shaky: 'notYet', new: 'notStarted' }
@@ -197,7 +203,8 @@ export default function MapScreen() {
             <Ring value={ready} />
             {/* The eyebrow names the goal; the title names the milestone on the way to it (SDE-ready). */}
             <span>
-              {p.goal}, {ready}% there
+              {p.goal}
+              <span className="mv-sr">, {ready}% there</span>
             </span>
           </h1>
           <p className="mv-plan-sub" data-req="PLAN-05">
