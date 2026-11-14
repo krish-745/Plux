@@ -37,3 +37,9 @@
 
 ## Feeds
 Stream 2 (scorecard and sim fixes), 4 (a non-CS goal map), 6 (LLM key for R1-a/b/d and P-D), 7 (`update_mastery` / `schedule_review` build later).
+
+## Addendum (later on 14 Nov)
+- Pushed: rerun outputs after the loop fix (f0e9041) and A4 re-plan results (b101a6b) on `wbs/5.1-research`. A4: per-event, local-patch and full re-plan gave identical plans (churn 0); RA4KT remediation picked different items in 7 of 9 runs with the same outcomes.
+- Reviewed two outside proposals for the pipeline. Corrections made: the schedulers did not tie under weak spacing; the count is 216 topics, not 252; CARD-11 demotes on two failed reviews, not one; re-plan cadence doesn't follow from A4; fast-K Elo is only inspired by Sigfrid's estimator.
+- Wrote a self-contained prompt for tier 1 (proof rule on the real graph, question-bank feasibility, fair guess-aware scoring, struggle on real counts) and tier 2 (reviews in the week, re-plan cadence, sensitivity of assumed numbers, explanation checker and timeout). It targets a new branch, `wbs/5.2-t020-tier12`, cut from `wbs/5.1-research`, and may be run on another laptop.
+- **First next time:** the I-502 report update above is still not done. If the tier 1/2 branch exists, read its `TIER12-results.md` before writing I-502, so the two reports don't contradict each other.
