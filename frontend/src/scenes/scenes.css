@@ -18,6 +18,7 @@
 .sb-part.lit .ink { stroke: var(--good); }
 .sb-part.lit text { fill: var(--good); }
 .sb-node .ink { stroke-width: 2.6; }
+.sb-key text.sb-note { font-family: var(--ui); font-size: 15px; fill: var(--soft); }
 .sb-bar rect, .sb-cell rect { fill: rgb(var(--paper-rgb) / 0.07); stroke: rgb(var(--paper-rgb) / 0.25); stroke-width: 1.4; transition: fill 200ms ease, stroke 200ms ease; }
 .sb-bar text.sb-in { font-family: var(--ui); font-size: 16px; font-weight: 700; }
 .sb-bar text.sb-side { text-anchor: end; font-family: var(--ui); font-size: 15px; fill: var(--soft); }
@@ -37,7 +38,7 @@ text.sb-text { fill: var(--soft); }
 /* ── Scenes on the original Board (lessons run there now) ── */
 .mv-scene { max-width: 640px; margin: 4px auto 0; transition: opacity 280ms ease; }
 .mv-scene.dim { opacity: 0.55; }
-.mv-scene .sb-node text, .mv-scene .sb-landed text { font-size: calc(26px * var(--board-scale)); }
+.mv-scene .sb-node text, .mv-scene .sb-landed text, .mv-scene .sb-key text:not(.sb-note) { font-size: calc(26px * var(--board-scale)); }
 .mv-scene-ask { display: grid; justify-items: center; gap: 12px; margin: 18px auto 0; max-width: 640px; font-family: var(--ui); }
 .mv-scene-q { font-weight: 700; font-size: 17px; text-align: center; text-wrap: balance; }
 .mv-scene-ask .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -52,6 +53,12 @@ text.sb-text { fill: var(--soft); }
 @media (max-width: 600px) {
   .mv-scene .sb-cell text, .mv-scene text.sb-text { font-size: 20px; }
   .mv-scene .sb-bar text { font-size: 24px; }
+  /* V1: the drawing runs to the page's edges, and each answer spot draws at about 33px with a 44px target. */
+  .mv-scene { max-width: none; margin-inline: -24px; }
+  .mv-scene .slot.sb-tap circle:not(.hit) { r: 31px; }
+  .mv-scene .slot.sb-tap circle.hit { r: 42px; }
+  .mv-scene .slot.sb-tap text { font-size: 34px; transform: translateY(3px); }
+  .mv-scene .sb-node text, .mv-scene .sb-landed text, .mv-scene .sb-key text:not(.sb-note) { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   @keyframes sb-in { from { opacity: 0; } to { opacity: 1; } }

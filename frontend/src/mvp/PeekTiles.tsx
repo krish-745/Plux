@@ -3,10 +3,10 @@
  * one item that matters, not a count: the change waiting on you (decided in place), the next dated thing, and your
  * cards with the journey ring. The rest of each is one tap away on its subpage.
  */
-import Dim from '@/base/Dim'
 import Icon from '@/base/Icon'
 import { PROOF_WORD, activeSkills, journey, persona, type Skill } from '@/base/journey'
 import { useTrack } from '@/base/store'
+import ChalkArt from './ChalkArt'
 import { ChangeCard } from './ChangeCards'
 import { STEPS } from './OutsideStep'
 import { dayLabel, log, openChanges } from './log'
@@ -28,7 +28,8 @@ function More({ n, href, what }: { n: number; href: string; what: string }) {
   )
 }
 
-export default function PeekTiles({ coming }: { coming: number }) {
+/** `next` is the first thing on Coming up's own list after the outside step, so the peek shows the next two (V5). */
+export default function PeekTiles({ coming, next }: { coming: number; next?: { t: string; s: string; href: string } }) {
   useTrack(journey, log)
   const changes = openChanges()
   const first = changes.find((c) => c.state === 'proposed') ?? changes[0]
@@ -49,15 +50,26 @@ export default function PeekTiles({ coming }: { coming: number }) {
       <section className="mv-peek-tile" aria-label="Coming up">
         <header>
           <h2>Coming up</h2>
-          <More n={coming - 1} href="#today/coming" what="things coming up" />
+          <More n={coming - (next ? 2 : 1)} href="#today/coming" what="things coming up" />
         </header>
-        <a className="row-card mv-peek-row" href="#today/coming">
-          <span className="row-copy">
-            <b>{step.t}</b>
-            <small>Due {dayLabel(log.today + step.due).split(' ')[0]}</small>
-          </span>
-          <Icon name="chev" size={18} className="row-go" />
-        </a>
+        <div className="mv-peek-list">
+          <a className="row-card mv-peek-row" href="#today/coming">
+            <span className="row-copy">
+              <b>{step.t}</b>
+              <small>Due {dayLabel(log.today + step.due).split(' ')[0]}</small>
+            </span>
+            <Icon name="chev" size={18} className="row-go" />
+          </a>
+          {next && (
+            <a className="row-card mv-peek-row" href={`#${next.href}`}>
+              <span className="row-copy">
+                <b>{next.t}</b>
+                <small>{next.s}</small>
+              </span>
+              <Icon name="chev" size={18} className="row-go" />
+            </a>
+          )}
+        </div>
       </section>
 
       <section className="mv-peek-tile" aria-label="Your cards">
@@ -69,12 +81,13 @@ export default function PeekTiles({ coming }: { coming: number }) {
           <span className="mv-pile" aria-hidden="true">
             {deck.slice(0, 3).reverse().map((s, i, a) => (
               <i key={s.id} className={TONE[s.proof]} style={{ rotate: `${(a.length - 1 - i) * -7}deg`, translate: `${(a.length - 1 - i) * -3}px 0` }}>
-                {i === a.length - 1 && <Dim name={s.art} size={30} />}
+                {i === a.length - 1 && <ChalkArt id={s.id} art={s.art} proof={s.proof} locked={!!s.price && s.proof === 'new'} size={42} />}
               </i>
             ))}
           </span>
           <span className="row-copy">
-            <b>{top ? `${top.t} · ${PROOF_WORD[top.proof].toLowerCase()}` : 'No cards yet'}</b>
+            <b>{top ? top.t : 'No cards yet'}</b>
+            {top && <span className="mv-peek-state">{PROOF_WORD[top.proof]}</span>}
             <small className="mv-peek-ring">
               <svg className="h-ring" viewBox="0 0 44 44" aria-hidden="true">
                 <circle cx="22" cy="22" r="18" />

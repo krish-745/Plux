@@ -98,6 +98,14 @@ describe('/mvp screens', () => {
     fireEvent.click(screen.getByRole('button', { name: /History/ }))
     expect(await screen.findByText('Your first plan', {}, { timeout: 3000 })).toBeTruthy()
   })
+  it('History decides a waiting change in its row (review P7)', async () => {
+    mvp(<MapScreen />)
+    fireEvent.click(screen.getByRole('button', { name: /History/ }))
+    const row = await screen.findByRole('group', { name: /^Decide: / }, { timeout: 3000 })
+    const id = log.changes.find((c) => c.state === 'proposed' && row.getAttribute('aria-label') === `Decide: ${c.title}`)!.id
+    fireEvent.click(screen.getAllByRole('button', { name: /Approve/ })[0]!)
+    expect(find(id)!.state).toBe('approved')
+  })
   it('You shows sources, observations and contest', () => {
     mvp(<YouScreen />)
     expect(screen.getByText('You said, 3 Nov', { exact: false })).toBeTruthy()

@@ -89,7 +89,7 @@ const SCREENS = [
   { id: 'today-cards-end', hash: 'today/cards', steps: [toEnd] },
   { id: 'today-changes-end', hash: 'today/changes', steps: [toEnd] },
   { id: 'dock-open', hash: 'today', steps: [clickSel('button.mascot')], settle: 1200 },
-  { id: 'plan-today', hash: 'map', steps: [clickText('Today')] },
+  { id: 'plan-today', hash: 'map', steps: [clickSel('.mv-plan-nav [role=tab]')] },
   { id: 'plan-week', hash: 'map', steps: [clickText('This week')] },
   { id: 'plan-journey', hash: 'map', steps: [clickText('Journey')] },
   { id: 'plan-degree', hash: 'map', steps: [clickText('Degree')] },
@@ -103,17 +103,22 @@ const SCREENS = [
   { id: 'board-lesson', hash: 'board', root: true, pre: [clickText('Binary search trees'), clickText('Don’t ask before lessons')], wait: ['where does 7 go', 40000], settle: 1500 },
   { id: 'lesson-first-run', hash: 'board/bst', firstRun: true, settle: 2500 },
   { id: 'lesson-start', hash: 'board/bst', settle: 7000 },
-  { id: 'lesson-question', hash: 'board/bst', wait: ['Tap where 7 goes', 35000] },
   { id: 'lesson-drawing', hash: 'board/bst', settle: 4200 },
   { id: 'lesson-funnel', hash: 'board/metrics', wait: ['Tap the step', 40000] },
   { id: 'lesson-table', hash: 'board/priority', wait: ['Tap the idea', 40000] },
   { id: 'lesson-numbers', hash: 'board/recursion', wait: ['What does factorial(4) return?', 40000], settle: 1500 },
-  { id: 'lesson-answered', hash: 'board/bst', wait: ['Tap where 7 goes', 35000], steps: [clickText('Right of 6')], settle: 3500 },
+  { id: 'lesson-question', hash: 'board/bst', wait: ['Stuck?', 35000], settle: 2500 },
+  { id: 'lesson-stuck', hash: 'board/bst', wait: ['Stuck?', 35000], steps: [clickText('Stuck?')], settle: 1500 },
+  { id: 'lesson-answered', hash: 'board/bst', wait: ['Stuck?', 35000], steps: [clickText('Right of 6')], settle: 3500 },
   { id: 'you-know', hash: 'you' },
   { id: 'you-proof', hash: 'you', steps: [clickText('Your proof')] },
   { id: 'you-noticed', hash: 'you', steps: [clickText('What I’ve noticed')] },
-  { id: 'you-sound', hash: 'you', steps: [clickText('How I sound')] }
+  { id: 'you-sound', hash: 'you', steps: [clickText('How I sound')] },
+  // Dev only: every card's chalk art in each state, captured as one tall page.
+  { id: 'dev-cards', hash: 'dev/cards', query: 'dev', full: true }
 ]
+/** SCALE=2 captures at twice the pixels, for the detail pass (joints, line ends, borders). */
+const SCALE = Number(process.env.SCALE ?? 1)
 
 async function main() {
   mkdirSync(OUT, { recursive: true })
@@ -122,14 +127,14 @@ async function main() {
   const js = async (expression) => (await c.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.value
   try {
     for (const size of SIZES) {
-      await c.send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: 1, mobile: size.mobile })
+      await c.send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: SCALE, mobile: size.mobile })
       for (const s of SCREENS.filter((x) => !ONLY || ONLY.includes(x.id))) {
         // A fresh, seeded app for every screen: saved state and the Board's first-run flag are cleared or set.
         await c.send('Page.navigate', { url: `${BASE}/mvp#landing` })
         await c.once('Page.loadEventFired')
         await js(`localStorage.clear(); sessionStorage.${s.firstRun ? 'removeItem' : 'setItem'}('funda-board-intro'${s.firstRun ? '' : ", '1'"}); true`)
         const loaded = c.once('Page.loadEventFired')
-        await c.send('Page.navigate', { url: `${BASE}/${s.root ? '' : 'mvp'}?shot=${s.id}#${s.hash}` })
+        await c.send('Page.navigate', { url: `${BASE}/${s.root ? '' : 'mvp'}?shot=${s.id}${s.query ? `&${s.query}` : ''}#${s.hash}` })
         await loaded
         await sleep(2500)
         for (const step of s.pre ?? []) {
@@ -142,7 +147,14 @@ async function main() {
           await sleep(900)
         }
         await sleep(s.settle ?? 800)
-        const { data } = await c.send('Page.captureScreenshot', { format: 'png' })
+        let clip
+        if (s.full) {
+          // Fixed dev tools would land mid-page in a full capture.
+          await js(`document.querySelectorAll('.proto, .dialkit-root, [class*=dialkit]').forEach((e) => (e.style.display = 'none')); true`)
+          const { cssContentSize: box } = await c.send('Page.getLayoutMetrics')
+          clip = { x: 0, y: 0, width: size.width, height: Math.ceil(box.height), scale: 1 }
+        }
+        const { data } = await c.send('Page.captureScreenshot', { format: 'png', ...(clip ? { clip, captureBeyondViewport: true } : {}) })
         writeFileSync(join(OUT, `${s.id}-${size.name}.png`), Buffer.from(data, 'base64'))
         process.stdout.write('.')
       }

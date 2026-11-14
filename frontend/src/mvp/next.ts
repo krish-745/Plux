@@ -77,7 +77,7 @@ export function wordsFor(p: Pick) {
     p.why === 'sprint' ? `${MIDSEM.t} mid-sem: ${p.t}` : short ? `One question on ${p.t}` : p.why === 'review' ? `Keep your ${p.t} card` : p.why === 'unblocks' ? `${p.t} opens the next branch` : p.why === 'shared' ? `${p.t}, for both journeys` : `Next up: ${p.t}`
   const why =
     p.why === 'sprint' ? `The exam is in ${p.sprintIn} days. ${p.ev}.` : p.why === 'review' ? `${p.ev}. A short review keeps it.` : p.why === 'unblocks' ? `${p.unblocks} cards wait on this branch. ${p.ev}.` : `${p.ev}.`
-  return { title, why, cta: `Start, ${p.minutes} min` }
+  return { title, why, cta: `Start · ${p.minutes} min` }
 }
 
 /* ── the week (PLAN-04): the same ranking, spread over the days ─────────── */
@@ -119,4 +119,42 @@ export function weekPlan(ranked: Pick[], from: number, hours = 6): Session[] {
     }
   }
   return days
+}
+
+/** One row of Plan > Today: the slots it covers (in minutes), what to do, and why. */
+export interface SlotRow { mins: number[]; id: string; title: string; why: string }
+/**
+ * Plan > Today (review P2): each slot offers something that fits its length. Five minutes is one question, ten the
+ * top step, thirty the top step and then the next new card by name. Slots that still land on the same step share a row.
+ */
+export function slotRows(cands: Candidate[], slots: number[], exploring: boolean): SlotRow[] {
+  const rows: SlotRow[] = []
+  let prev: Pick | undefined
+  for (const m of slots) {
+    const best = rank(cands, m, exploring)[0]
+    if (!best) continue
+    let row: SlotRow = { mins: [m], id: best.id, title: wordsFor(best).title, why: RULE_WORD[best.why] }
+    if (prev && prev.id === best.id && m >= 30) {
+      const fresh = rank(cands, m, exploring).find((p) => p.proof === 'new' && p.id !== best.id)
+      if (fresh) row = { ...row, title: `${wordsFor(prev).title}, then start ${fresh.t}`, why: `${RULE_WORD[best.why]} The rest of the time opens ${fresh.t}.` }
+    }
+    const same = rows.find((r) => r.title === row.title)
+    if (same) same.mins.push(m)
+    else rows.push(row)
+    prev = best
+  }
+  return rows
+}
+
+/** The student's next free gap today. Sample data until the timetable feeds it (H-T). */
+export const NEXT_GAP = { minutes: 10, at: '2:40' }
+/** The time chips on Home's step (H-T); "Other" takes any number of minutes. */
+export const TIME_CHIPS = [5, 10, 30] as const
+
+/** What a longer slot adds after the step: the first new card that fits, once there is time for both (H-T). */
+export function addOn(ranked: Pick[], chosen: Pick | undefined, minutes: number): Pick | undefined {
+  if (!chosen || minutes < 20) return undefined
+  const own = chosen.proof === 'new' ? 10 : 5
+  if (minutes - own < 10) return undefined
+  return ranked.find((r) => r !== chosen && r.proof === 'new')
 }

@@ -43,7 +43,8 @@ export interface Scene {
    * underlined on the board, as in the original's "Smaller goes *left*. Bigger goes *right*." */
   rule: string
   /** BRD-07: an unseen variant, answered with no help. */
-  variant: { data: unknown; ask: Ask; say: string }
+  /** `title` is the variant's question, shown as the heading; then `ask.prompt` is the instruction under the drawing (V4). */
+  variant: { data: unknown; ask: Ask; say: string; title?: string }
   /** BRD-08: open answer, graded against a fixed checklist. */
   sayBack: { prompt: string; checklist: { id: string; label: string; any: string[] }[] }
 }
@@ -57,6 +58,8 @@ export type Part = { secret?: boolean } & (
   | { id: string; t: 'bar'; x: number; y: number; w: number; h: number; label: string; value: string }
   | { id: string; t: 'cell'; x: number; y: number; w: number; h: number; label: string; head?: boolean }
   | { id: string; t: 'text'; x: number; y: number; label: string; size?: number; anchor?: 'start' | 'middle' | 'end' }
+  /** A value waiting to be placed, drawn as the original Board's dashed ghost circle with a note under it. */
+  | { id: string; t: 'key'; x: number; y: number; label: string; note: string }
   | { id: string; t: 'swatch'; x: number; y: number; w: number; h: number; fg: string; bg: string; label: string; size: number })
 
 export interface Option {

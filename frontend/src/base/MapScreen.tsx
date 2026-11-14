@@ -7,7 +7,7 @@ import SwapText from './SwapText'
 import Tabs from './Tabs'
 import { Transition } from './Transition'
 import { cx } from './cx'
-import { journey, persona, readiness } from './journey'
+import { goalName, journey, persona, readiness } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { feel, rest } from './theme'
@@ -137,8 +137,8 @@ export default function MapScreen() {
           <Tabs label="Journey" options={journeys.map((id) => ({ id, label: JOURNEY_NAME[id] }))} value={journey.personaId} quiet onChange={focus} />
         </div>
       )}
-      <header className="plan-head">
-        <div>
+      <header className={cx('plan-head', { 'mv-plan-head': mvp })}>
+        <div className={mvp ? 'mv-head-copy' : undefined}>
           <p className="h-goal">
             {p.aim}, by {p.by}
             {mvp && (
@@ -149,11 +149,14 @@ export default function MapScreen() {
             )}
           </p>
           <h1>
-            <SwapText text={zoom === 'today' ? 'Today, by the time you have' : zoom === 'week' ? 'This week' : zoom === 'tree' ? `${p.goal}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
+            <SwapText text={zoom === 'today' ? 'Today, by the time you have' : zoom === 'week' ? 'This week' : zoom === 'tree' ? `${goalName()}, ${ready}% there` : zoom === 'journey' ? 'Your whole degree' : zoom === 'history' ? 'How your plan has changed' : 'Data Structures, skill by skill'} />
           </h1>
           {mvp && zoom === 'skills' && (
             <nav className="mv-crumbs" aria-label="Where you are">
-              <button onClick={() => setView('journey')}>Degree</button>
+              {/* P8: the way back is a real pill, as on Today's subpages. */}
+              <button className="pill small mv-crumb-back" onClick={() => setView('journey')}>
+                <Icon name="chev" size={14} className="mv-back" /> Degree
+              </button>
               <span aria-hidden="true">›</span>
               <span>Data Structures</span>
               <span aria-hidden="true">›</span>
@@ -222,7 +225,7 @@ export default function MapScreen() {
             ))}
             <section className="term goal">
               <header>
-                <h2>SDE-ready</h2>
+                <h2>{goalName('sde')}</h2>
               </header>
               <small>August 2027</small>
               <Dim name="cap" size={88} />

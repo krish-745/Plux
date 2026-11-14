@@ -18,7 +18,7 @@ export const STOCK: Scene[] = [
       { say: 'Now 7 arrives. Where does it land?', ask: { q: 'place', prompt: 'Tap where 7 goes.', claimed: 's6R' } }
     ],
     rule: 'Smaller goes *left*. Bigger goes *right*.',
-    variant: { data: { keys: [20, 12, 30, 25, 40], insert: 27 }, ask: { q: 'place', prompt: 'Where does 27 go?' }, say: 'A new tree, no help this time. Where does 27 go?' },
+    variant: { data: { keys: [20, 12, 30, 25, 40], insert: 27 }, title: 'Where does 27 go?', ask: { q: 'place', prompt: 'Tap where 27 goes.' }, say: 'A new tree, no help this time.' },
     sayBack: { prompt: 'In one line: how do you find where a new key goes?', checklist: [
       { id: 'cmp', label: 'Compares at each node', any: ['compare', 'each node', 'every node', 'at each', 'check'] },
       { id: 'dir', label: 'Smaller left, bigger right', any: ['smaller', 'less', 'left'] },
@@ -35,7 +35,7 @@ export const STOCK: Scene[] = [
       { say: 'Which step leaks worst?', ask: { q: 'leak', prompt: 'Tap the step that loses the biggest share.', claimed: 't2' } }
     ],
     rule: 'Fix the step with the *smallest share* first.',
-    variant: { data: { stages: [{ label: 'Saw the ad', n: 5000 }, { label: 'Opened', n: 900 }, { label: 'Paid', n: 600 }] }, ask: { q: 'leak', prompt: 'Which step leaks worst?' }, say: 'A different product. On your own: where’s the leak?' },
+    variant: { data: { stages: [{ label: 'Saw the ad', n: 5000 }, { label: 'Opened', n: 900 }, { label: 'Paid', n: 600 }] }, title: 'Which step leaks worst?', ask: { q: 'leak', prompt: 'Tap the step that leaks worst.' }, say: 'A different product. On your own this time.' },
     sayBack: { prompt: 'In one line: how do you find the step to fix first?', checklist: [
       { id: 'share', label: 'Compares shares or rates', any: ['share', 'rate', 'percent', '%', 'ratio', 'proportion'] },
       { id: 'step', label: 'Step by step', any: ['each step', 'every step', 'step', 'stage'] },
@@ -102,7 +102,7 @@ export const STOCK: Scene[] = [
       { say: 'Which idea scores highest?', ask: { q: 'top', prompt: 'Tap the idea to build first.', claimed: 'r3' } }
     ],
     rule: '*Reach × impact ÷ effort*. Highest goes first.',
-    variant: { data: { name: 'ideas', cols: ['idea', 'reach', 'impact', 'effort'], rows: [['Reminders', 700, 1, 1], ['Mock tests', 300, 3, 2], ['Leaderboard', 800, 1, 3]], score: { mul: ['reach', 'impact'], div: 'effort' } }, ask: { q: 'top', prompt: 'Which first?' }, say: 'New ideas, no help: which goes first?' },
+    variant: { data: { name: 'ideas', cols: ['idea', 'reach', 'impact', 'effort'], rows: [['Reminders', 700, 1, 1], ['Mock tests', 300, 3, 2], ['Leaderboard', 800, 1, 3]], score: { mul: ['reach', 'impact'], div: 'effort' } }, title: 'Which idea goes first?', ask: { q: 'top', prompt: 'Tap the idea that goes first.' }, say: 'New ideas, and no help this time.' },
     sayBack: { prompt: 'In one line: how do you pick what to build first?', checklist: [
       { id: 'reach', label: 'Reach and impact', any: ['reach', 'impact', 'people'] },
       { id: 'effort', label: 'Divides by effort', any: ['effort', 'cost', 'time', 'divide'] }

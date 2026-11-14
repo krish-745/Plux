@@ -20,7 +20,7 @@
 .mv-why span { width: 100%; font-size: 13px; font-weight: 700; }
 .mv-change .pill.small { background: var(--ground); color: var(--paper); border-color: var(--ground); box-shadow: none; }
 .mv-change .pill.small.mv-quiet, .mv-why .pill.small { background: transparent; color: var(--ground); border-color: rgb(0 0 0 / 0.18); }
-.mv-change .pill.small.mv-quiet:hover, .mv-why .pill.small:hover { background: rgb(0 0 0 / 0.06); }
+@media (hover: hover) { .mv-change .pill.small.mv-quiet:hover, .mv-why .pill.small:hover { background: rgb(0 0 0 / 0.06); } }
 .mv-see { margin-left: auto; font-size: 13.5px; font-weight: 700; color: var(--ground); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Home: an outside step (OUT) and "something else" (HOME-01) ── */
@@ -33,7 +33,7 @@
 .mv-learnt { margin-top: 8px; }
 .mv-else { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 .mv-else-btn { height: 32px; padding: 0 12px; border-radius: 16px; font-size: 14px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
-.mv-else-btn:hover { color: var(--text); }
+@media (hover: hover) { .mv-else-btn:hover { color: var(--text); } }
 .mv-else-opt { display: grid; gap: 2px; padding: 10px 14px; border-radius: 16px; background: var(--row); border: 0.5px solid var(--row-line); text-align: left; max-width: 240px; }
 .mv-else-opt:hover { background: var(--row-up); transform: translateY(-1px); }
 .mv-else-opt b { font-size: 14.5px; line-height: 18px; }
@@ -42,7 +42,14 @@
 /* ── Plan: forecast (PLAN-05), feeds (PLAN-02), history (PLAN-06) ── */
 .mv-forecast { color: var(--soft); font-weight: 500; }
 .course small.mv-feeds { display: block; opacity: 0.7; font-size: 11.5px; line-height: 15px; margin-top: 2px; }
-.mv-history { max-width: 860px; margin: 28px auto 0; }
+.mv-history { max-width: 1200px; margin: 24px auto 0; }
+/* P7: a waiting change is decided in its row. */
+.mv-h-line { display: flex; align-items: center; gap: 12px; }
+.mv-h-line { flex-wrap: wrap; }
+.mv-h-line .mv-h-row { flex: 1 1 300px; min-width: 0; }
+.mv-h-acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
+.mv-history .mv-h-acts .pill.small { margin: 0; width: auto; gap: 6px; padding: 0 14px; }
+@media (max-width: 600px) { .mv-h-acts { padding: 0 0 12px 12px; } }
 .mv-history > .muted { margin: 0 8px 12px; }
 .mv-history ol { padding: 4px 18px; border-radius: 24px; background: var(--row); border: 0.5px solid var(--row-line); }
 .mv-history li { border-top: 1px solid var(--line); }
@@ -213,8 +220,9 @@
 @media (hover: hover) { .mv-sess:hover { background: rgb(var(--paper-rgb) / 0.13); } }
 .mv-sess b { font-size: 13.5px; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
 .mv-sess small { font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
-.mv-sess.sprint { box-shadow: inset 3px 0 0 var(--accent); }
-.mv-sess.review { box-shadow: inset 3px 0 0 var(--c-mar); }
+/* R6: a session's kind is a small mark before its name (a dot for a sprint, a ring for a review), not a side stripe. */
+.mv-sess:is(.sprint, .review) b::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; vertical-align: 1px; background: var(--accent); }
+.mv-sess.review b::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c-mar); }
 .mv-rest { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--faint); }
 .mv-sprint { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 14px; padding: 14px 16px; border-radius: 20px; background: var(--paper); color: var(--ground); box-shadow: var(--drop); }
 .mv-sprint b { display: block; font-size: 16px; }
@@ -320,7 +328,9 @@
 .home.mv-solo .h-centre { padding-top: clamp(200px, 27vh, 248px); }
 .home.mv-sub { grid-template-columns: minmax(0, 1fr); max-width: 600px; margin: 0 auto; padding: 96px 16px 140px; row-gap: 16px; }
 .home.mv-sub .h-side { margin-top: 0; }
-.home.mv-sub .h-cards .stk-box { align-self: center; }
+/* U1: the pile sits on the page's one left edge at 70%, and its fan room above and below doesn't push the collection down.
+   The offsets are the stage's empty margins around the resting pile (CardStack's STAGE), scaled by 0.7. */
+.home.mv-sub .h-cards .stk-box { align-self: flex-start; margin: -28px 0 -36px -83px; }
 .mv-sub-head { display: grid; justify-items: start; gap: 10px; }
 .mv-sub-head h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
 .mv-back { transform: rotate(180deg); }
@@ -397,25 +407,43 @@
 @media (max-width: 600px) { .mv-row-why { display: table; margin: 4px 0 2px; } }
 
 /* H1: Today's peek tiles, in the prototype's own card styles: the cream change card, a dark row, the card pile. */
-.mv-peek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: min(980px, calc(100vw - 48px)); margin-top: 26px; text-align: left; }
-.mv-peek-tile { display: grid; align-content: start; gap: 8px; min-width: 0; }
-.mv-peek-tile header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; padding: 0 4px; }
+/* V5: three tiles of one height across about 880px; each tile's body fills it. */
+.mv-peek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: min(880px, calc(100vw - 48px)); margin-top: 26px; margin-bottom: 16px; text-align: left; }
+.mv-peek-tile { display: grid; grid-template-rows: auto 1fr; gap: 8px; min-width: 0; }
+.mv-peek-tile > :last-child { min-height: 0; }
+.mv-peek-list { display: grid; grid-auto-rows: 1fr; gap: 8px; }
+.mv-peek-list .mv-peek-row { min-height: 0; padding-block: 10px; }
+.mv-peek-cards { height: 100%; }
+.mv-peek-tile header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; padding: 0 4px; }
 .mv-peek-tile h2 { font-size: 14px; font-weight: 700; color: var(--soft); }
 .mv-peek-more { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; padding: 0 6px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: var(--soft); }
 @media (hover: hover) { .mv-peek-more:hover { color: var(--text); background: var(--glass-on); } }
 .mv-peek-more:focus-visible, .mv-peek-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.mv-change.compact { padding: 12px 14px; }
-.mv-change.compact p { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.mv-change.compact .mv-acts { margin-top: 6px; }
+.mv-change.compact { padding: 10px 14px; gap: 2px; }
+.mv-change.compact p { line-height: 18px; }
+.mv-change.compact p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mv-change.compact .mv-acts { margin-top: 4px; }
 .mv-peek-row { min-height: 72px; }
 .mv-peek-row .row-copy b { font-size: 15.5px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mv-peek-row .row-copy small { font-size: 14px; }
-.mv-peek-ring { display: inline-flex; align-items: center; gap: 6px; }
-.mv-peek-ring .h-ring { width: 20px; height: 20px; }
+.mv-peek-ring { display: flex; align-items: center; gap: 6px; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mv-peek-ring .h-ring { flex: none; }
+.mv-peek-cards .row-copy { min-width: 0; }
+.mv-peek-cards .row-copy small { font-size: 13.5px; gap: 5px; }
+.mv-peek-cards .row-copy b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mv-peek-ring .h-ring { width: 18px; height: 18px; }
 .mv-peek-ring .h-ring circle { stroke-width: 7; }
-.mv-pile { position: relative; flex: none; width: 44px; height: 56px; margin-left: 4px; }
+/* HF3: a faint full track under the arc, so a low number reads as a ring part-filled, not a loading spinner */
+.mv-peek-ring .h-ring circle:not(.v) { stroke: rgb(var(--paper-rgb) / 0.26); }
+.mv-peek-state { display: block; font-size: 13.5px; font-weight: 600; color: var(--soft); }
+/* HF4: on Today, Start is the one filled button; a change card's Approve is the outlined secondary */
+.mv-peek .mv-change .pill.small:not(.mv-quiet) { background: transparent; color: var(--ground); border: 1.5px solid var(--ground); }
+@media (hover: hover) { .mv-peek .mv-change .pill.small:not(.mv-quiet):hover { background: rgb(0 0 0 / 0.08); } }
+.mv-peek .mv-change .pill.small.mv-quiet { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(0 0 0 / 0.3); }
+.mv-pile { position: relative; flex: none; width: 58px; height: 74px; margin-left: 6px; }
 .mv-pile i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 9px; background: var(--paper); box-shadow: 0 1px 0 rgb(0 0 0 / 0.25), var(--drop); transform-origin: 50% 100%; }
 .mv-pile i.tan { background: #d6c2a6; } .mv-pile i.blue { background: var(--c-blue); } .mv-pile i.pis { background: var(--c-pis); } .mv-pile i.lav { background: var(--c-lav); }
+.mv-pile .ca { color: rgb(0 0 0 / 0.78); --sc-hi: var(--paper); }
 .mv-peek-empty { padding: 14px 16px; border-radius: 20px; background: var(--row); font-size: 14px; line-height: 19px; color: var(--soft); }
 /* Phone: one row that snaps tile by tile, the first in full and the next peeking in. */
 @media (max-width: 720px) {
@@ -432,9 +460,10 @@
 @media (hover: none) { .mv-askbar kbd { display: none; } }
 /* Room for the tiles and the ask bar without scrolling at 1440x900: the professor sits a little higher. */
 @media (min-width: 901px) {
-  [data-edition='mvp'] .mascot.centre { top: clamp(28px, 3.6vh, 64px); }
-  [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: clamp(200px, 24vh, 248px); }
-  [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 18px; }
+  [data-edition='mvp'] .mascot.centre { top: clamp(18px, 2.4vh, 64px); }
+  /* HF2: at 1440x900 the tiles end 16px above the ask bar, so nothing sits under it at rest */
+  [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: clamp(184px, 22vh, 248px); }
+  [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 4px; }
 }
 
 /* H2–H4: a Today subpage is a page of its own: back pill and one title, content from the top, ending above the tab bar. */
@@ -445,5 +474,281 @@
 @media (max-width: 900px) {
   [data-edition='mvp'] .home.mv-solo .h-centre { padding-top: 154px; }
   [data-edition='mvp'] .home.mv-solo { padding-bottom: 176px; }
+  /* HF2: a phone can't hold the step and the tiles above the ask bar and the tab bar, so the page scrolls them clear
+     (the padding above) and whatever is passing under the bars fades out instead of reading through the glass. */
+  /* It hangs off the dock (fixed, centred), since the page's own box is transformed by its enter motion. */
+  [data-edition='mvp'] body:has(.home.mv-solo) .navp::before { content: ''; position: absolute; left: calc(50% - 50vw); bottom: -24px; width: 100vw; height: 168px; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(var(--ground-rgb) / 0), rgb(var(--ground-rgb) / 0.9) 46%); }
   [data-edition='mvp'] .home.mv-solo .mv-peek { margin-top: 10px; }
+}
+
+/* V2: on a phone the hint ladder is one "Stuck?" button, so the row stays clear of the speech bubble until opened. */
+.mv-stuck { display: none; }
+@media (max-width: 600px) {
+  [data-edition='mvp'] .mv-help .mv-stuck { display: inline-flex; min-height: 44px; }
+  [data-edition='mvp'] .mv-help .mv-stuck[aria-expanded='true'] { background: var(--glass-on); }
+  [data-edition='mvp'] .mv-help > span { display: none; }
+  [data-edition='mvp'] .mv-help.shut > :not(.mv-stuck) { display: none; }
+}
+
+/* V3: the picker on a phone. The guide sits below the toolbar, so the title moves down to clear it, and the list
+   scrolls far enough that the last starter clears the tool pill; a soft fade shows there is more under it. */
+@media (max-width: 600px) {
+  [data-edition='mvp'] .idle { padding-top: 200px; padding-bottom: 150px; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 150px), transparent calc(100% - 96px)); mask-image: linear-gradient(180deg, #000 calc(100% - 150px), transparent calc(100% - 96px)); }
+}
+
+/* P1: Plan's header on a wide screen. The tabs share the big title's row, right-aligned, in the same place on every
+   view; the goal line sits above and the explain line spans the column under them. */
+@media (min-width: 901px) {
+  .plan .mv-plan-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'goal goal' 'title nav' 'crumbs crumbs' 'explain explain'; align-items: center; gap: 0 24px; }
+  .plan .mv-plan-head .mv-head-copy { display: contents; }
+  .plan .mv-plan-head .h-goal { grid-area: goal; }
+  .plan .mv-plan-head .mv-crumbs { grid-area: crumbs; margin: 8px 0 0; }
+  .plan .mv-plan-head h1 { grid-area: title; min-width: 0; margin-top: 10px; }
+  .plan .mv-plan-head .mv-plan-nav { grid-area: nav; flex-wrap: nowrap; }
+  .plan .mv-plan-head .mv-explain { grid-area: explain; max-width: 72ch; }
+}
+
+/* P3: This week fills the screen. One 13px line per step, today in the cream "you're here" style of Degree's Sem 5,
+   and the budget as a thin bar. */
+.mv-hours { display: flex; align-items: center; gap: 10px; margin: 0 4px 14px; }
+.mv-hours-bar { position: relative; width: 160px; height: 6px; border-radius: 6px; background: rgb(var(--paper-rgb) / 0.12); overflow: hidden; }
+.mv-hours-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--accent); }
+.mv-hours small { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.mv-sess { display: block; min-height: 36px; padding: 9px 9px; font-size: 13px; line-height: 18px; }
+.mv-sess b, .mv-sess small { display: block; }
+.mv-sess small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mv-week li > * { min-width: 0; }
+.mv-sess b, .mv-sess small { font-size: 13px; }
+.mv-week li.now { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.mv-week li.now header small, .mv-week li.now .mv-sess small { color: rgb(0 0 0 / 0.62); }
+.mv-week li.now .mv-sess { background: rgb(0 0 0 / 0.08); color: var(--accent-ink); }
+@media (hover: hover) { .mv-week li.now .mv-sess:hover { background: rgb(0 0 0 / 0.14); } }
+.mv-week li.now .mv-sess.review b::before { box-shadow: inset 0 0 0 1.5px var(--accent-ink); }
+.mv-week li.now .mv-sess.sprint b::before { background: var(--accent-ink); }
+@media (min-width: 901px) {
+  .plan .mv-dist:has(.mv-week) { max-width: 1200px; }
+  .mv-week li { min-height: max(220px, calc(100dvh - 470px)); padding: 10px 8px; }
+  .mv-week header b { font-size: 15px; }
+  .mv-week header small { font-size: 13px; }
+}
+
+/* P5: Degree's "I moved Databases" notice sits below the semester columns, in the page, so it never covers their
+   footers; the columns take their own height so both fit above the tab bar. */
+[data-edition='mvp'] .plan .plan-diff { position: relative; left: auto; bottom: auto; width: auto; max-width: 860px; margin: 12px auto 0; }
+[data-edition='mvp'] .plan .plan-diff:not(.is-open) { display: none; }
+@starting-style { [data-edition='mvp'] .plan .plan-diff.is-open { opacity: 0; transform: translateY(var(--toast-distance)) scale(var(--toast-scale)); } }
+@media (min-width: 901px) {
+  [data-edition='mvp'] .plan .term { min-height: 0; }
+  [data-edition='mvp'] .plan .degree { margin-top: 20px; }
+}
+
+/* P6: Plan scrolls clear of the tab bar (its 88px plus 24), and a soft fade behind the bar shows that a row cut there
+   continues below. */
+[data-edition='mvp'] .scene.plan { padding-bottom: 136px; }
+[data-edition='mvp'] .scene.plan::after { content: ''; position: fixed; inset: auto 0 0; z-index: 9; height: 132px; background: linear-gradient(180deg, transparent, rgb(var(--ground-rgb) / 0.82)); pointer-events: none; }
+
+/* P8: Skills' way back to Degree is a pill, the breadcrumb's text follows it. */
+.mv-crumbs .pill.small.mv-crumb-back { height: 36px; min-height: 36px; padding: 0 14px 0 10px; text-decoration: none; color: var(--text); }
+
+/* ── Cards (review K1-K7): one face everywhere a card appears ──
+   The original card's shape and palette (3:4, 14px corners, the state colours), with the chalk drawing as the hero.
+   Sizes are in cqw so a large card is the same card. Text never drops below 11px. */
+.mv-cf, .mv-rv-sw { --sc: var(--row-up); --sc-ink: var(--paper); --sc-hi: var(--accent); --sc-chip: rgb(var(--ground-rgb) / 0.86);
+  position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; width: var(--cf-w, 120px); aspect-ratio: 3 / 4;
+  /* Its own padding can't be in cqw (that would measure the page), so it is a share of the card's width. */
+  padding: calc(var(--cf-w, 120px) * 0.07) calc(var(--cf-w, 120px) * 0.08) calc(var(--cf-w, 120px) * 0.08); container-type: inline-size; border-radius: 14px; color: var(--sc-ink); background: var(--sc); text-align: left; font-family: var(--ui);
+  transition: transform 150ms var(--ease-settle), box-shadow 150ms var(--ease-settle); }
+.mv-cf.proven, .mv-rv-sw.proven { --sc: var(--c-pis); --sc-ink: var(--c-pis-ink); --sc-hi: var(--paper); }
+.mv-cf.practising, .mv-rv-sw.practising { --sc: var(--c-blue); --sc-ink: var(--c-blue-ink); --sc-hi: var(--paper); }
+.mv-cf.fading, .mv-rv-sw.fading { --sc: var(--c-lav); --sc-ink: var(--c-lav-ink); }
+.mv-cf.claimed, .mv-cf.locked { background: transparent; color: var(--soft); }
+.mv-cf.locked { color: var(--text); }
+/* The outline is its own layer, so the hover and focus shadows don't replace it. */
+.mv-cf.claimed::before, .mv-cf.locked::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgb(var(--paper-rgb) / 0.42); pointer-events: none; }
+.mv-cf.locked::before { border-style: dashed; border-color: rgb(var(--paper-rgb) / 0.32); }
+.mv-cf-weight { justify-self: center; padding: 0 max(6px, 6cqw); height: max(18px, 16cqw); display: inline-flex; align-items: center; border-radius: 99px; font-size: max(11px, 8.5cqw); font-weight: 700; line-height: 1; background: color-mix(in srgb, currentColor 12%, transparent); transition: opacity 150ms ease; }
+/* A1: the art is the hero, about two thirds of the card's width, centred between the tag and the title. */
+.mv-cf-art { align-self: center; height: min(76cqw, 100%); width: auto; aspect-ratio: 1; overflow: visible; }
+.mv-cf .ca path { stroke-width: 1.5px; }
+.mv-cf-foot { justify-self: stretch; display: grid; gap: 1.5cqw; min-width: 0; }
+.mv-cf-foot b { font-size: max(13px, 12.5cqw); line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mv-cf-foot small { display: inline-flex; align-items: center; gap: max(4px, 2.5cqw); font-size: max(11px, 8.5cqw); font-weight: 700; opacity: 0.86; white-space: nowrap; }
+.mv-cf-foot .sc-glyph { flex: none; width: max(12px, 10cqw); height: max(12px, 10cqw); --sc: var(--sc); }
+
+/* The chip: a verb and a cost, at the top left, over the weight tag. */
+.mv-cf-chip { position: absolute; top: max(6px, 6cqw); left: max(6px, 6cqw); z-index: 1; display: inline-flex; align-items: center; height: max(20px, 17cqw); padding: 0 max(6px, 5cqw);
+  border-radius: 99px; font-size: max(11px, 8.5cqw); font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: var(--paper); background: var(--sc-chip); opacity: 0; transition: opacity 150ms ease; pointer-events: none; }
+.mv-cf-chip svg { margin-right: 1px; }
+.mv-cf-chip.due { background: var(--ground); box-shadow: 0 0 0 1.5px var(--c-mar); }
+.mv-cf.locked .mv-cf-chip, .mv-cf.claimed .mv-cf-chip, :is(.mv-cf:not(.proven, .practising, .fading)) .mv-cf-chip { background: var(--paper); color: var(--ground); }
+
+/* The chalk drawing: dashed where it isn't earned yet; the piece the Board picks out is filled when proven. */
+.ca path.dash { stroke-dasharray: 2.6 2.9; }
+.ca.new { opacity: 0.6; }
+.ca.locked { opacity: 0.36; }
+.ca.fading { opacity: 0.5; }
+.ca path.hi { fill: var(--sc-hi, var(--accent)); }
+.ca.draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ca-draw 420ms var(--ease-settle) both; animation-delay: calc(var(--i) * 70ms); }
+.ca.draw path.hi { animation: ca-draw 420ms var(--ease-settle) both, ca-fill 200ms ease-out both; animation-delay: calc(var(--i) * 70ms), calc(var(--i) * 70ms + 380ms); }
+@keyframes ca-draw { to { stroke-dashoffset: 0; } }
+@keyframes ca-fill { from { fill-opacity: 0; } }
+
+/* Hover (a frequent action): 150ms, a 2px lift, the chip in place of the weight tag. Focus shows the same. */
+@media (hover: hover) {
+  .mv-cf:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / 0.28); }
+  .mv-cf:hover .mv-cf-chip { opacity: 1; }
+  .mv-cf:hover .mv-cf-weight { opacity: 0; }
+}
+.mv-cf.is-hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / 0.28); }
+.mv-cf:focus-visible, .mv-cf.is-focus { outline: none; transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--paper), 0 6px 16px rgb(0 0 0 / 0.28); }
+:is(.mv-cf:focus-visible, .mv-cf.is-hover, .mv-cf.is-focus) .mv-cf-chip { opacity: 1; }
+:is(.mv-cf:focus-visible, .mv-cf.is-hover, .mv-cf.is-focus) .mv-cf-weight { opacity: 0; }
+.mv-cf:active, .mv-cf.is-press { transform: scale(0.96); }
+/* Touch has no hover: the chip shows on its own, only on cards that need doing (due or started), so the grid stays calm. */
+@media (hover: none) {
+  .mv-cf[data-needs] .mv-cf-chip { opacity: 1; }
+  .mv-cf[data-needs] .mv-cf-weight { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mv-cf, .mv-cf:hover, .mv-cf:focus-visible, .mv-cf.is-hover, .mv-cf.is-focus, .mv-cf:active { transform: none; transition: none; }
+  .mv-cf-chip, .mv-cf-weight { transition: none; }
+  .ca.draw path { animation: ca-fade 200ms ease-out both; stroke-dasharray: none; }
+}
+@keyframes ca-fade { from { opacity: 0; } }
+
+/* The same front inside something that is already the button (Plan's slot, the Home pile): it fills its holder, so
+   its padding can be in cqw of the holder. The slot's own lift and tilt give way to the card's 2px lift (K3). */
+.mv-cf-fill, .mv-cb-fill { position: absolute; inset: 0; container-type: inline-size; border-radius: inherit; }
+.mv-cf-fill > .mv-cf { width: 100%; height: 100%; aspect-ratio: auto; padding: 7cqw 8cqw 8cqw; }
+[data-edition='mvp'] .sc-slot { width: 120px; transition: none; }
+[data-edition='mvp'] :is(.sc-slot, .stk-face):is(:hover, :active) { transform: none; }
+[data-edition='mvp'] .sc-slot:focus-visible { outline: none; }
+[data-edition='mvp'] .sc-slot:focus-visible .mv-cf { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--paper), 0 6px 16px rgb(0 0 0 / 0.28); }
+[data-edition='mvp'] .sc-slot:focus-visible .mv-cf-chip { opacity: 1; }
+[data-edition='mvp'] .sc-slot:focus-visible .mv-cf-weight { opacity: 0; }
+[data-edition='mvp'] :is(.sc-slot, .stk-face):active .mv-cf { transform: scale(0.96); }
+@media (prefers-reduced-motion: reduce) { [data-edition='mvp'] :is(.sc-slot, .stk-face) .mv-cf { transform: none !important; } }
+
+/* ── The card back (K5, C1, C2): what an open card says. One face, sized in cqw, so it reads the same at any size. ── */
+.mv-cb { --sc: var(--row-up); --sc-ink: var(--paper); --sc-hi: var(--accent);
+  position: absolute; inset: 0; container-type: inline-size; overflow: hidden;
+  border-radius: inherit; color: var(--sc-ink); background: var(--sc); font-family: var(--ui); line-height: 1.35; text-align: left; }
+/* The layout sits one level in, so its cqw measure the card itself wherever the card is dropped (holo's back slot). */
+.mv-cb-in { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5cqw; padding: 7cqw; font-size: max(12px, 4.4cqw); }
+.mv-cb.proven { --sc: var(--c-pis); --sc-ink: var(--c-pis-ink); --sc-hi: var(--paper); }
+.mv-cb.practising { --sc: var(--c-blue); --sc-ink: var(--c-blue-ink); --sc-hi: var(--paper); }
+.mv-cb.fading { --sc: var(--c-lav); --sc-ink: var(--c-lav-ink); }
+.mv-cb.claimed, .mv-cb.locked { background: var(--ground); }
+.mv-cb.claimed::before, .mv-cb.locked::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgb(var(--paper-rgb) / 0.42); pointer-events: none; }
+.mv-cb.locked::before { border-style: dashed; border-color: rgb(var(--paper-rgb) / 0.32); }
+.mv-cb-head { display: flex; align-items: center; gap: 4cqw; }
+.mv-cb-art { flex: 1 1 0; min-height: 0; display: grid; place-items: center; opacity: 0.22; }
+.mv-cb-art svg { width: auto; height: 100%; max-height: 46cqw; aspect-ratio: 1; }
+.mv-cb-name { display: grid; gap: 1cqw; min-width: 0; justify-items: start; }
+.mv-cb-weight { padding: 0 max(6px, 2.4cqw); height: max(18px, 6cqw); display: inline-flex; align-items: center; border-radius: 99px; font-size: max(11px, 3.4cqw); font-weight: 700; line-height: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+.mv-cb-name b { font-size: max(16px, 7.2cqw); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+.mv-cb-name small { display: inline-flex; align-items: center; gap: 1.5cqw; font-size: max(11px, 3.8cqw); font-weight: 700; opacity: 0.86; }
+.mv-cb-name .sc-glyph { width: max(12px, 4.4cqw); height: max(12px, 4.4cqw); }
+.mv-cb-sec { display: grid; gap: 1.4cqw; }
+.mv-cb-sec h3 { margin: 0; font-size: max(11px, 3.6cqw); font-weight: 700; opacity: 0.72; }
+.mv-cb-sec p { margin: 0; text-wrap: pretty; }
+.mv-cb-evs { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.4cqw; }
+.mv-cb-evs li { display: flex; align-items: baseline; justify-content: space-between; gap: 3cqw; }
+.mv-cb-evs li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-cb-evs em { flex: none; font-style: normal; font-weight: 700; font-size: max(11px, 3.6cqw); font-variant-numeric: tabular-nums; }
+.mv-cb-evs em.weak { opacity: 0.7; }
+/* R1: courses, free reading and the branch it counts toward sit on one line of chips, not a stack of rows. */
+.mv-cb-chips { display: flex; flex-wrap: wrap; gap: 1.6cqw; }
+.mv-cb-chips i { display: inline-flex; align-items: center; gap: 1.4cqw; height: max(22px, 7.4cqw); padding: 0 max(8px, 2.6cqw); border-radius: 99px; font-style: normal; font-weight: 700; font-size: max(11px, 3.6cqw); white-space: nowrap;
+  background: color-mix(in srgb, currentColor 10%, transparent); }
+.mv-cb-chips i.free { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent); }
+.mv-cb-ring { flex: none; }
+.mv-cb-foot { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; }
+.mv-cb-foot small { font-size: max(11px, 3.6cqw); font-weight: 700; opacity: 0.8; text-wrap: balance; }
+.mv-cb-go { flex: none; min-height: 40px; }
+.mv-cb-go:not(.accent) { background: var(--sc-ink); color: var(--sc); border-color: transparent; box-shadow: none; }
+.mv-cb:is(.claimed, .locked) .mv-cb-go:not(.accent) { color: var(--ground); }
+
+/* ── An open card, before the holo thread's flight lands (C2): centred, about 360px, over a dim backdrop ── */
+.mv-open { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / 0.56); animation: mv-open-in 180ms var(--ease-settle) both; }
+.mv-open-card { position: relative; width: min(360px, 100%, (100dvh - 64px) * 0.75); aspect-ratio: 3 / 4; border-radius: 22px; container-type: inline-size; box-shadow: 0 24px 64px rgb(0 0 0 / 0.5); outline: none; }
+.mv-open-x { position: absolute; top: 10px; right: 10px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 99px; color: inherit; background: transparent; }
+.mv-open-card .mv-cb ~ .mv-open-x { color: var(--paper); }
+.mv-open-card:has(.mv-cb:is(.proven, .practising, .fading)) .mv-open-x { color: rgb(0 0 0 / 0.7); }
+@media (hover: hover) { .mv-open-x:hover { background: rgb(127 127 127 / 0.18); } }
+.mv-open-x:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@keyframes mv-open-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mv-open { animation: none; } }
+
+/* ── Your cards as a collection (K10): Recently earned, then each branch with its count ── */
+.mv-coll { display: grid; gap: 32px; margin-top: 32px; }
+.mv-coll h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--text); }
+.mv-coll h3 small { font-size: 13px; font-weight: 600; color: var(--soft); font-variant-numeric: tabular-nums; }
+.mv-coll-row { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 600px) {
+  .mv-coll-row { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding-inline: 16px; padding-block: 4px; scrollbar-width: none; }
+  .mv-coll-row > li { flex: none; scroll-snap-align: start; }
+}
+
+/* ── The Proven reveal (K9): the card draws in (about 600ms), then the word and the evidence arrive ── */
+.mv-reveal { display: flex; gap: 20px; align-items: center; padding: 16px; border-radius: 20px; background: var(--row); }
+.mv-reveal-card { flex: none; --cf-w: 132px; animation: mv-reveal-card 320ms var(--ease-settle) both; }
+.mv-reveal-card .mv-cf-weight { animation: mv-reveal-in 200ms ease-out 560ms both; }
+.mv-reveal-card .mv-cf-foot { animation: mv-reveal-in 200ms ease-out 620ms both; }
+.mv-reveal-copy { display: grid; gap: 4px; align-content: center; justify-items: start; min-width: 0; }
+.mv-reveal-copy > * { animation: mv-reveal-in 240ms var(--ease-settle) both; animation-delay: calc(640ms + var(--d, 0ms)); }
+.mv-reveal-copy small { color: var(--c-pis); font-size: 15px; font-weight: 700; }
+.mv-reveal-copy h2 { --d: 40ms; }
+.mv-reveal-copy p { --d: 80ms; margin: 0; color: var(--soft); font-size: 15px; line-height: 21px; text-wrap: pretty; }
+.mv-reveal-again { --d: 120ms; margin-top: 8px; }
+@keyframes mv-reveal-card { from { opacity: 0; transform: scale(0.94); } }
+@keyframes mv-reveal-in { from { opacity: 0; transform: translateY(4px); } }
+@media (max-width: 600px) { .mv-reveal { gap: 14px; padding: 12px; } .mv-reveal-card { --cf-w: 108px; } }
+@media (prefers-reduced-motion: reduce) { .mv-reveal-card, .mv-reveal-card *, .mv-reveal-copy > * { animation-duration: 1ms !important; animation-delay: 0ms !important; } }
+
+/* ── H-T: how long you have, as minutes on the step card. The step cross-fades (200ms) when the answer changes. ── */
+.mv-time { display: grid; justify-items: center; gap: 8px; }
+.mv-time-chips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 4px; border-radius: 99px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.mv-time-lead { padding: 0 6px 0 10px; font-size: 14px; font-weight: 600; color: var(--soft); }
+.mv-time-chip { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 700; color: var(--soft); font-variant-numeric: tabular-nums; transition: background-color 150ms ease, color 150ms ease; }
+@media (hover: hover) { .mv-time-chip:not(.on):hover { color: var(--text); background: var(--glass-on); } }
+.mv-time-chip.on { color: var(--text); background: var(--glass-on); }
+.mv-time-chip:focus-visible, .mv-time-other:focus-within { outline: 2px solid var(--paper); outline-offset: 2px; }
+.mv-time-chip:active { transform: scale(0.96); }
+.mv-time-other input { width: 3ch; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: right; outline: none; -moz-appearance: textfield; }
+.mv-time-other input::-webkit-inner-spin-button, .mv-time-other input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.mv-time-cap { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.mv-swap { animation: mv-swap 200ms ease-out both; }
+.mv-swap .t-stagger-line { transition: none; }
+@keyframes mv-swap { from { opacity: 0; } }
+@media (max-width: 600px) { .h-say.mv-swap h1 { min-height: 2lh; } .mv-time-lead { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mv-swap { animation: none; } .mv-time-chip:active { transform: none; } }
+.mv-addon { text-decoration: none; color: var(--text); }
+
+/* ── #dev/cards: the art review page (dev only) ── */
+.mv-review { min-height: 100dvh; padding: 40px 48px 80px; background: var(--ground); color: var(--text); font-family: var(--ui); }
+.mv-review h1 { font-size: 28px; margin: 0 0 6px; }
+.mv-review h2 { font-size: 17px; margin: 40px 0 16px; }
+.mv-review > p { margin: 0; color: var(--soft); max-width: 70ch; }
+.mv-rv-row { display: flex; flex-wrap: wrap; gap: 24px 16px; align-items: end; }
+.mv-rv-row figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.mv-rv-row figcaption, .mv-rv-grid th { font-size: 12px; font-weight: 700; color: var(--soft); text-align: center; }
+.mv-rv-big { --cf-w: 220px; }
+/* the holo thread's open card: 320 wide, 3:4 */
+.mv-rv-end { max-width: 460px; }
+.mv-rv-open { position: relative; width: 320px; aspect-ratio: 3 / 4; border-radius: 22px; container-type: inline-size; }
+.mv-rv-grid { border-collapse: separate; border-spacing: 8px; margin-left: -8px; }
+.mv-rv-grid th[scope='row'] { text-align: left; padding-right: 12px; color: var(--text); font-size: 13px; white-space: nowrap; }
+.mv-rv-grid td { padding: 0; }
+.mv-rv-sw { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; color: var(--sc-ink); background: var(--sc); }
+.mv-rv-sw.claimed { background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.42); color: var(--soft); }
+@media (max-width: 600px) {
+  .mv-review { padding: 24px 16px 64px; }
+  .mv-rv-sw { width: 52px; height: 52px; border-radius: 10px; }
+  .mv-rv-sw svg { width: 36px; height: 36px; }
+  .mv-rv-grid { border-spacing: 5px; margin-left: -5px; }
+  .mv-rv-grid th[scope='row'] { font-size: 12px; padding-right: 4px; white-space: normal; }
+  .mv-rv-big { --cf-w: 160px; }
 }

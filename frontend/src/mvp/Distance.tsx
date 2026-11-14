@@ -9,7 +9,7 @@ import { useTrack } from '@/base/store'
 import { stockFor } from '@/scenes/stock'
 import { MIDSEM, daysToExam, phaseOn } from './calendar'
 import { dayLabel, isOn, log } from './log'
-import { RULE_WORD, candidates, exploring, rank, weekPlan, wordsFor } from './next'
+import { candidates, exploring, rank, slotRows, weekPlan, type Pick } from './next'
 
 const SLOTS = [
   { m: 5, t: 'Between classes' },
@@ -17,32 +17,32 @@ const SLOTS = [
   { m: 30, t: 'A free period' }
 ]
 const href = (id: string) => (stockFor(id) ? `#board/${id}` : '#board')
+const kindOf = (p: Pick) => (p.why === 'sprint' ? 'sprint' : p.why === 'review' ? 'review' : p.proof === 'new' ? 'new' : 'practice')
 
 export function TodayView() {
   useTrack(journey, log)
+  const rows = slotRows(candidates(), SLOTS.map((s) => s.m), exploring())
   return (
     <section className="mv-dist" aria-label="Today">
       <p className="muted mv-dist-lead">{dayLabel(log.today)}</p>
       <ol className="mv-today">
-        {SLOTS.map((s) => {
-          const best = rank(candidates(), s.m, exploring())[0]
-          return (
-            <li key={s.m}>
-              <span className="mv-slot">
-                <b>{s.m} min</b>
-                <small>{s.t}</small>
-              </span>
-              {best ? (
-                <a className="mv-step" href={href(best.id)}>
-                  <b>{wordsFor(best).title}</b>
-                  <small>{RULE_WORD[best.why]}</small>
-                </a>
-              ) : (
-                <span className="mv-step none">Nothing fits five minutes yet. Start a card first.</span>
-              )}
-            </li>
-          )
-        })}
+        {rows.map((r) => (
+          <li key={r.mins.join('-')}>
+            <span className="mv-slot">
+              <b>{r.mins.join(' or ')} min</b>
+              <small>{r.mins.map((m) => SLOTS.find((s) => s.m === m)!.t).join(' or ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}</small>
+            </span>
+            <a className="mv-step" href={href(r.id)}>
+              <b>{r.title}</b>
+              <small>{r.why}</small>
+            </a>
+          </li>
+        ))}
+        {!rows.length && (
+          <li>
+            <span className="mv-step none">Nothing fits today yet. Start a card first.</span>
+          </li>
+        )}
       </ol>
     </section>
   )
@@ -67,9 +67,15 @@ export function WeekView() {
           </div>
         </aside>
       )}
-      <p className="muted mv-dist-lead">
-        {Math.round(total / 6) / 10} of your 6 hours planned.
-      </p>
+      {/* P3: the week's budget as a thin bar, not a sentence. */}
+      <div className="mv-hours">
+        <span className="mv-hours-bar" role="img" aria-label={`${Math.round(total / 6) / 10} of your 6 hours planned`}>
+          <i style={{ width: `${Math.min(100, (total / 360) * 100)}%` }} />
+        </span>
+        <small aria-hidden="true">
+          {Math.round(total / 6) / 10} of 6 h planned
+        </small>
+      </div>
       <ol className="mv-week">
         {week.map((d, i) => (
           <li key={d.day} className={i === 0 ? 'now' : undefined}>
@@ -79,10 +85,10 @@ export function WeekView() {
             </header>
             {d.picks.length ? (
               d.picks.map((p) => (
-                <a key={p.id} className={`mv-sess ${p.why}`} href={href(p.id)}>
+                <a key={p.id} className={`mv-sess ${p.why}`} href={href(p.id)} title={`${p.t} · ${p.minutes} min · ${kindOf(p)}`}>
                   <b>{p.t}</b>
                   <small>
-                    {p.minutes} min · {p.why === 'sprint' ? 'sprint' : p.why === 'review' ? 'review' : p.proof === 'new' ? 'new card' : 'practice'}
+                    {p.minutes} min · {kindOf(p)}
                   </small>
                 </a>
               ))

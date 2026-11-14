@@ -18,6 +18,7 @@ import { award as prove, journey } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
+import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
 import { candidates, exploring, rank } from '@/mvp/next'
@@ -94,6 +95,8 @@ function createBoard(mvp = false) {
     nailed: false,
     /* MVP: how far up the hint ladder the student went (BRD-15). 0 is none, 4 is "just show me". */
     hint: 0,
+    /* V2: on a phone the hint ladder folds into one "Stuck?" button until it's opened. */
+    helpOpen: false,
     flagKind: '',
     /* Scene mode: the Board plays a generated or stock scene (src/scenes) through the same loop. */
     scene: false,
@@ -286,6 +289,27 @@ function createBoard(mvp = false) {
   function scrollTo(sel: string) {
     nextTick(() => pageEl.current?.querySelector(sel)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
   }
+  /* V2: opening the hint ladder scrolls it clear of the speech bubble, which sits over the page's bottom on a phone. */
+  function toggleHelp() {
+    S.helpOpen = !S.helpOpen
+    if (S.helpOpen) clearBubble()
+  }
+  /* On a phone the question's help row scrolls up just clear of the speech bubble; elsewhere the page goes to the top. */
+  function askScroll() {
+    if (phone()) clearBubble()
+    else scrollTop()
+  }
+  function clearBubble() {
+    nextTick(() => {
+      const page = pageEl.current
+      const row = page?.querySelector('.mv-help')
+      const bubble = document.querySelector('.speech .bubble')
+      if (!page || !row) return
+      const limit = bubble ? bubble.getBoundingClientRect().top - 12 : page.getBoundingClientRect().bottom - 12
+      const over = row.getBoundingClientRect().bottom - limit
+      if (over > 0) page.scrollTo({ top: page.scrollTop + over, behavior: 'smooth' })
+    })
+  }
 
   function reset() {
     run += 1
@@ -299,6 +323,7 @@ function createBoard(mvp = false) {
     S.picked = null
     S.ladderAt = 0
     S.hint = 0
+    S.helpOpen = false
     S.ring = S.pencil = S.pointing = null
     S.beatAt = 0
     S.beatFill = 0
@@ -407,7 +432,7 @@ function createBoard(mvp = false) {
       revealAll()
       S.stage = 'ask'
       S.showSlots = true
-      scrollTop()
+      askScroll()
     } catch (e) {
       if (e !== stale) throw e
     }
@@ -494,6 +519,7 @@ function createBoard(mvp = false) {
     await say(sc().variant.say, id)
     S.stage = 'ask'
     S.showSlots = true
+    askScroll()
   }
   function endScene(text: string) {
     const g = gradeSayBack(sc(), text)
@@ -968,7 +994,9 @@ function createBoard(mvp = false) {
     }
     if (S.phase === 'intro' || S.phase === 'idle' || S.phase === 'loading' || S.phase === 'guess') {
       const x = S.stageBox.w / 2 - pad - size / 2
-      const y = (S.phase === 'loading' ? S.stageBox.h / 2 - size - 96 : S.phase === 'idle' ? 46 : 54) - homeTop
+      /* V3: on a phone the toolbar wraps, so on /mvp the guide waits below it instead of sitting on the speed control. */
+      const idleTop = mvp && phone() ? 92 : 46
+      const y = (S.phase === 'loading' ? S.stageBox.h / 2 - size - 96 : S.phase === 'idle' ? idleTop : 54) - homeTop
       return `translate(${x}px, ${y}px) scale(1.15)`
     }
     return 'translate(0, 0)'
@@ -1015,7 +1043,7 @@ function createBoard(mvp = false) {
     S, face, stageEl, guideEl, inputEl, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
-    submit, openTyping, cycleSpeed, sendFlag, help, showMe, onKeyDown, onKeyUp, measure, exitBoard,
+    submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
     X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene
   }
@@ -1173,7 +1201,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               onJump={b.jump}
               onToggle={() => (phase === 'lesson' ? (S.paused = !S.paused) : void b.startLesson())}
             >
-              {S.scene && b.X.loaded ? b.sc().title : 'Search trees'}
+              {S.scene && b.X.loaded ? topicOf(b.sc().card, b.sc().title) : 'Search trees'}
             </StepPlayer>
           )}
           <div className="tools-r">
@@ -1548,6 +1576,9 @@ export default function LearnBoard({ card }: { card?: string }) {
             {phase === 'done' && !S.scene && (
               <div className="end-wrap">
                 <div className="endcard pop-in">
+                  {mvp && S.nailed ? (
+                    <ProvenReveal card="bst" title="Inserting into a search tree" line="Right on the first try, with no hints." />
+                  ) : (
                   <div className="end-top">
                     <span className="tile pis">
                       <Dim name="shield" size={60} />
@@ -1557,7 +1588,12 @@ export default function LearnBoard({ card }: { card?: string }) {
                       <h2>Inserting into a search tree</h2>
                     </div>
                   </div>
-                  {S.nailed ? (
+                  )}
+                  {mvp && S.nailed ? (
+                    <p>
+                      <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
+                    </p>
+                  ) : S.nailed ? (
                     <p>
                       Right on the first try, with no hints. <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
                     </p>
@@ -1860,6 +1896,10 @@ const STARTERS = [
   { t: 'Can everyone read this text?', card: 'contrast' }
 ]
 
+/** The card's own name ("Search trees"), as the original's step player showed it. */
+const topicOf = (card: string, fallback: string) =>
+  Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === card)?.t ?? fallback
+
 /** A rule as chalk: words in *stars* are underlined, like the original's "Smaller goes left". */
 const chalk = (rule: string) => rule.split('*').map((w, i) => (i % 2 ? <mark key={i}>{w}</mark> : w))
 
@@ -1914,7 +1954,7 @@ function ScenePage({ b }: { b: Board }) {
             {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
           </small>
           <h2>
-            <mark>{S.sVar ? ask.prompt : scene.title}</mark>
+            <mark>{S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title}</mark>
           </h2>
         </div>
       )}
@@ -1924,7 +1964,8 @@ function ScenePage({ b }: { b: Board }) {
       {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (
         <div className="mv-scene-ask fade-up">
-          <p className="mv-scene-q">{ask.prompt}</p>
+          {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
+          {(!points || (S.sVar && scene.variant.title)) && <p className="mv-scene-q">{ask.prompt}</p>}
           {!points && (
             <div className="choices" role="group" aria-label="Your answer">
               {options.map((o) => (
@@ -1937,7 +1978,10 @@ function ScenePage({ b }: { b: Board }) {
         </div>
       )}
       {(S.stage === 'ask' || S.stage === 'ladder') && (
-        <div className="mv-help fade-up" data-req="BRD-15" role="group" aria-label="Help">
+        <div className={cx('mv-help fade-up', { shut: !S.helpOpen })} data-req="BRD-15" role="group" aria-label="Help">
+          <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
+            Stuck?
+          </button>
           <span>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
           {S.stage === 'ask' && !S.sVar && (
             <>
@@ -1978,10 +2022,16 @@ function ScenePage({ b }: { b: Board }) {
 function SceneEnd({ b }: { b: Board }) {
   const S = b.S
   const r = S.sResult
+  const mvp = useMvp()
   if (!r) return null
+  /* /mvp (K9): a proven card draws itself in as the end card's top, and the way out is the one main action. */
+  const reveal = mvp && r.proof === 'proven'
   return (
     <div className="end-wrap">
       <div className="endcard pop-in">
+        {reveal ? (
+          <ProvenReveal card={b.sc().card} title={b.sc().title} line="Two strong passes, one of them an unseen one done alone." />
+        ) : (
         <div className="end-top">
           <span className="tile pis">
             <Dim name="shield" size={60} />
@@ -1991,6 +2041,12 @@ function SceneEnd({ b }: { b: Board }) {
             <h2>{b.sc().title}</h2>
           </div>
         </div>
+        )}
+        {reveal ? (
+          <p>
+            <b>The card is yours</b>, and it comes back for review before it fades.
+          </p>
+        ) : (
         <p>
           {r.proof === 'proven' ? (
             <>
@@ -2004,6 +2060,7 @@ function SceneEnd({ b }: { b: Board }) {
             <>Nothing lost. Next time starts where you slipped.</>
           )}
         </p>
+        )}
         <div className="tally">
           <span>
             <Dim name="bolt" size={22} /> +{r.paid} points
@@ -2020,6 +2077,16 @@ function SceneEnd({ b }: { b: Board }) {
             </li>
           ))}
         </ul>
+        {reveal ? (
+          <div className="row">
+            <a className="pill dark" href="#today">
+              Back to today
+            </a>
+            <a className="pill outline" href="#board">
+              Another lesson
+            </a>
+          </div>
+        ) : (
         <div className="row">
           <a className="pill dark" href="#board">
             Another lesson
@@ -2028,6 +2095,7 @@ function SceneEnd({ b }: { b: Board }) {
             Back to today
           </a>
         </div>
+        )}
       </div>
     </div>
   )

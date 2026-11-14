@@ -11,7 +11,7 @@ import Stream from './Stream'
 import SwapText from './SwapText'
 import Tabs from './Tabs'
 import { cx } from './cx'
-import { activeSkills, journey, multiplier, nextUnlock, persona, proven, readiness, toGo, type Skill } from './journey'
+import { activeSkills, goalName, journey, multiplier, nextUnlock, persona, proven, readiness, toGo, type Skill } from './journey'
 import type { MoodId } from './moods'
 import { reveal } from './reveal'
 import { useTrack } from './store'
@@ -20,15 +20,16 @@ import CalendarStep from '@/mvp/CalendarStep'
 import ChangeCards from '@/mvp/ChangeCards'
 import OutsideStep from '@/mvp/OutsideStep'
 import PeekTiles from '@/mvp/PeekTiles'
+import CardsCollection from '@/mvp/CardsCollection'
 import { PHASE_WORD, SEM_END, phaseOn } from '@/mvp/calendar'
 import { useMvp } from '@/mvp/edition'
 import { log } from '@/mvp/log'
-import { RULE_WORD, candidates, exploring, rank, wordsFor } from '@/mvp/next'
+import { NEXT_GAP, RULE_WORD, addOn, candidates, exploring, rank, wordsFor } from '@/mvp/next'
+import TimeChips from '@/mvp/TimeChips'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
 import { stockFor } from '@/scenes/stock'
 
-/* MVP only: how many minutes each "how long have you got?" answer means, and the face that goes with each rule. */
-const MINUTES: Record<string, number> = { gap: 5, bus: 10, free: 30 }
+/* MVP only: the face that goes with each rule. */
 const MOOD_OF = { sprint: 'deadline', review: 'notYet', unblocks: 'almost', shared: 'asking', next: 'listening' } as const
 
 /* The pile leads with what wants attention: fading first, then what you're working on, then what you've earned. */
@@ -38,6 +39,8 @@ export default function HomeScreen() {
   useTrack(journey, log)
   const mvp = useMvp()
   const [picked, setPicked] = useState('bus')
+  /* H-T: on /mvp the slot is minutes, starting on the next gap in the day */
+  const [minutes, setMinutes] = useState<number>(NEXT_GAP.minutes)
   const [other, setOther] = useState<number | null>(null)
   const [offering, setOffering] = useState(false)
   const p = persona()
@@ -45,12 +48,13 @@ export default function HomeScreen() {
   /* HOME-08, HOME-09: on /mvp the step is chosen by the rule, unless the calendar takes the top slot. */
   const phase = phaseOn(log.today)
   const calendarSlot = mvp && (phase === 'registration' || phase === 'results' || phase === 'exam' || phase === 'end' || (phase === 'marks' && p.id === 'sde'))
-  const ranked = mvp ? rank(candidates(), MINUTES[picked] ?? 10, exploring()) : []
+  const ranked = mvp ? rank(candidates(), minutes, exploring()) : []
   const chosen = ranked[other ?? 0] ?? ranked[0]
   const ruled = chosen && { ...wordsFor(chosen), id: `${chosen.id}-${chosen.minutes}`, mood: MOOD_OF[chosen.why] as MoodId, label: base.label }
   const now = mvp && ruled && !calendarSlot ? ruled : base
   const startHref = mvp && chosen && stockFor(chosen.id) ? `#board/${chosen.id}` : '#board'
   const alternatives = ranked.filter((r) => r !== chosen).slice(0, 2)
+  const extra = mvp && !calendarSlot ? addOn(ranked, chosen, minutes) : undefined
   const later = mvp ? p.later.filter((r) => r.id !== 'moved' && r.id !== 'midsem' && r.id !== 'talks') : p.later
   const options = p.steps.map(({ id, label }) => ({ id, label }))
   /* On /mvp the first screen is only the next step, like the Board: one thing on stage. Everything else is a subpage
@@ -139,10 +143,10 @@ export default function HomeScreen() {
           <CalendarStep phase={phase} />
         ) : (
         <>
-        <div key={now.id} ref={reveal} className="h-say t-stagger">
+        <div key={now.id} ref={reveal} className={cx('h-say t-stagger', { 'mv-swap': mvp })}>
           <h1 className="t-stagger-line t-stagger-line--1">{now.title}</h1>
         </div>
-        <p className="h-words">
+        <p key={mvp ? `${now.id}-words` : undefined} className={cx('h-words', { 'mv-swap': mvp })}>
           <Stream key={said} text={said} />
         </p>
         {mvp && chosen && (
@@ -150,7 +154,18 @@ export default function HomeScreen() {
             <b>Why this one:</b> {RULE_WORD[chosen.why]} {phase === 'sprint' && <span>({PHASE_WORD[phase]})</span>}
           </p>
         )}
-        <Tabs label="How long have you got?" options={options} value={picked} quiet onChange={pick} />
+        {mvp ? (
+          <TimeChips
+            minutes={minutes}
+            onChange={(m) => {
+              setMinutes(m)
+              setOther(null)
+              setOffering(false)
+            }}
+          />
+        ) : (
+          <Tabs label="How long have you got?" options={options} value={picked} quiet onChange={pick} />
+        )}
         <a href={startHref} className="pill accent go t-learn" onPointerEnter={() => feel('right')}>
           <SwapText text={now.cta} />
           <span className="t-learn-chevron">
@@ -179,12 +194,19 @@ export default function HomeScreen() {
                   </button>
                 ))
               ) : (
-                <p className="mv-empty">Nothing else fits {MINUTES[picked]} minutes. Pick a longer slot for a new card.</p>
+                <p className="mv-empty">Nothing else fits {minutes} minutes. Pick a longer slot for a new card.</p>
               )
             ) : (
+              <>
+              {extra && (
+                <a className="mv-else-btn mv-addon" href={stockFor(extra.id) ? `#board/${extra.id}` : '#board'}>
+                  + Start {extra.t}
+                </a>
+              )}
               <button className="mv-else-btn" onClick={() => setOffering(true)}>
                 {other === null ? 'Something else' : 'Show me other options'}
               </button>
+              </>
             )}
             {other !== null && !offering && (
               <button className="mv-else-btn" onClick={() => setOther(null)}>
@@ -196,7 +218,7 @@ export default function HomeScreen() {
         </>
         )}
 
-        {view === '' && <PeekTiles coming={later.length + 2} />}
+        {view === '' && <PeekTiles coming={later.length + 2} next={later[0]} />}
 
         {!mvp && (
         <div className="h-ask">
@@ -231,11 +253,15 @@ export default function HomeScreen() {
             Your cards <small>{proven()} proven</small>
           </h2>
         ) : (
-          <p className="mv-sub-note">{proven()} proven</p>
+          <p className="mv-sub-note">
+            {proven()} proven{mvp && view === 'cards' ? '. A card counts as proven after two clean passes, one of them fresh and done alone.' : ''}
+          </p>
         )}
-        <CardStack cards={deck} scale={1} face={(card, big) => <SkillCard skill={card} big={big} />} />
+        <CardStack cards={deck} scale={mvp && view === 'cards' ? 0.7 : 1} face={(card, big) => <SkillCard skill={card} big={big} />} />
 
-        {mvp ? (
+        {mvp && view === 'cards' ? (
+          <CardsCollection />
+        ) : mvp ? (
           /* HOME-05: one ring per open journey; the one you lead with comes first. */
           (exploring() ? ([p.id, p.id === 'sde' ? 'pm' : 'sde'] as const) : ([p.id] as const)).map((id, i) => (
             <a key={id} className="row-card h-goal mv-ring" href="#map" data-req="HOME-05">
@@ -260,14 +286,14 @@ export default function HomeScreen() {
           </svg>
           <span className="row-copy">
             <b>
-              {p.goal}, {ready}%
+              {goalName()}, {ready}%
             </b>
             <small>{toGo()} skills to go</small>
           </span>
           <Icon name="chev" size={18} className="row-go" />
         </a>
         )}
-        {unlock && (
+        {unlock && !(mvp && view === 'cards') && (
           <a className="row-card h-power" href="#map">
             <span className="h-bolt">
               <Icon name="bolt" bold size={20} />
