@@ -205,6 +205,7 @@ def needed_micro(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState]
 
 
 ACADEMIC_SHARE = 0.60  # default share of the week for the current semester's courses (rules: academic_share)
+REPAIR_SHARE = 0.50  # with current courses: repairs (T2, T4) take at most this part of their side's time
 
 
 def course_topics(
@@ -307,20 +308,44 @@ def build_week(
         if bridge_due(states[k]) and k not in on_a_path and k not in behind_a_fix:
             add(k, bridge(k, kg, states[k]))
     # 2. and 3. prescribed paths are sequences of their own, so their blocks are not held by T3
-    for reason, path in paths:
-        for k in path:
-            if not states[k].proficiency_demonstrated:
-                add(k, bundle(k, kg, profile, reason))
+    def repair(side_paths: list[tuple[str, list[str]]], cap: int, course_of=None) -> None:
+        """Repair paths in order while they stay under cap; a path cut short continues next week."""
+        start = used
+        for reason, path in side_paths:
+            for k in path:
+                if states[k].proficiency_demonstrated or k in chosen:
+                    continue
+                b = bundle(k, kg, profile, reason)
+                if course_of:
+                    b["course"] = course_of(reason)
+                if used - start + sum(i["minutes"] for i in b["items"]) > cap:
+                    return
+                add(k, b)
+
+    if not own:
+        repair(paths, budget)
     # 4. lessons: the current semester's courses up to their share, then the goal, then whatever time is left over
     if own:
-        # every current course gets an equal slice of the academic share, so each one moves every week
-        slice_ = max(0, int(budget * academic_share) - used) // len(own)
+        # a repair counts on the side it serves: a current course's topic (or one it leads to) or the goal
+        def target_course(reason: str) -> str | None:
+            t = reason.split(":", 1)[1]
+            return serves.get(t) or next((serves[d] for d in sorted(kg.descendants(t)) if d in serves), None)
+
+        acad_paths = [(r, p) for r, p in paths if target_course(r)]
+        goal_paths = [(r, p) for r, p in paths if not target_course(r)]
+        share = int(budget * academic_share)
+        repair(acad_paths, int(share * REPAIR_SHARE), target_course)
+        # every current course gets an equal slice of what is left of the academic share, so each one moves every week
+        slice_ = max(0, share - used) // len(own)
         for c in own:
             lessons(per_course[c], "COURSE_PATH", slice_)
         deferred[:] = [k for k in deferred if k not in chosen]
-        lessons(academic, "COURSE_PATH", max(0, int(budget * academic_share) - used))  # the share's remainder
+        lessons(academic, "COURSE_PATH", max(0, share - used))  # the share's remainder
         deferred[:] = [k for k in deferred if k not in chosen]
+        goal_start = used
+        repair(goal_paths, int((budget - goal_start) * REPAIR_SHARE))
         lessons(goal_needed, "GOAL_PATH", budget - used)
+        repair(acad_paths + goal_paths, budget - used, lambda r: target_course(r))  # repairs left over, if time
         deferred[:] = [k for k in deferred if k not in chosen]
         lessons(academic, "COURSE_PATH", budget - used)
     else:

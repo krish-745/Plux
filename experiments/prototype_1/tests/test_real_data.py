@@ -306,3 +306,21 @@ def test_the_week_puts_the_current_semesters_courses_first_and_keeps_time_for_th
 def test_a_goal_with_no_topic_map_still_gets_a_week_of_its_courses():
     kg, p, plan, wk = _first_week("S013")  # designer: no skills mapped to the goal
     assert wk["blocks"] and all(b.get("course") for b in wk["blocks"])
+
+
+def test_repairs_do_not_crowd_the_current_courses_out_after_week_one():
+    from experiments.prototype_1.real_run import run_student
+
+    kg, c2l = _real_world()
+    p, h = R.read_student("S028")
+    prof = R.profile_dict(p, kg, c2l)
+    truth = R.leaf_truth(h, c2l, sorted(kg.micro), 0)
+    st = Store(kg, Calibration())
+    st.reset_all([prof])
+    run_student(Buddy(st), "S028", truth, weeks=1, seed=0)
+    wk = st.latest_plan("S028")[1]["week"]
+    mins = lambda b: sum(i["minutes"] for i in b["items"])  # noqa: E731
+    course = sum(mins(b) for b in wk["blocks"] if b.get("course"))
+    assert any(b["reason"].startswith("REMEDIATE") for b in wk["blocks"])  # repairs exist by now ...
+    assert course / wk["minutes"] >= 0.5  # ... and the current courses still get their share
+    assert len({b["course"] for b in wk["blocks"] if b.get("course")}) >= 3
