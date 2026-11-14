@@ -14,12 +14,14 @@ import { useEffect, type ComponentProps, type ReactNode } from 'react'
 import { cx } from '@/base/cx'
 import ChalkArt from '../ChalkArt'
 
-export default function HoloDepth({ back, front, className }: { back: ReactNode; front?: ReactNode; className?: string }) {
+/** `shadow`: the drawing's own silhouette, blurred onto the face, so it falls under the strokes and never inside a
+ * hollow shape. Without one, a soft oval. */
+export default function HoloDepth({ back, front, shadow, className }: { back: ReactNode; front?: ReactNode; shadow?: ReactNode; className?: string }) {
   useEffect(follow, [])
   return (
     <span className={cx('hd', className)} aria-hidden="true">
       <span className="hd-stage">
-        <span className="hd-shadow" />
+        <span className={cx('hd-shadow', { solid: !shadow })}>{shadow}</span>
         <span className="hd-glow" />
         <span className="hd-l hd-back">{back}</span>
         {front && <span className="hd-l hd-front">{front}</span>}
@@ -30,7 +32,7 @@ export default function HoloDepth({ back, front, className }: { back: ReactNode;
 
 /** A skill card's ChalkArt, in two layers. Takes ChalkArt's own props. */
 export function ChalkDepth({ className, ...art }: Omit<ComponentProps<typeof ChalkArt>, 'layer'>) {
-  return <HoloDepth className={className} back={<ChalkArt {...art} layer="back" />} front={<ChalkArt {...art} layer="front" />} />
+  return <HoloDepth className={className} back={<ChalkArt {...art} layer="back" />} front={<ChalkArt {...art} layer="front" />} shadow={<ChalkArt {...art} draw={false} />} />
 }
 
 /* ── the pointer: one listener for the whole page, writing --hx/--hy (-1 to 1) on the card under it ── */
