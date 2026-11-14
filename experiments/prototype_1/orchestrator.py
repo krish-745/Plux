@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import copy
 
-from experiments.prototype_1 import coverage, divergence, macro, micro, triggers
+from experiments.prototype_1 import coverage, divergence, macro, micro, ordinance, triggers
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.graph import Course, KnowledgeGraph
 from experiments.prototype_1.narrate import narrate
@@ -74,6 +74,7 @@ class Buddy:
         return {
             "goal_id": p.goal_id,
             "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded),
+            "standing": ordinance.standing(p.cgpa if p.cgpa_known else None, p.consecutive_low_cpi_semesters),
             "semesters": {str(s): cs for s, cs in mres.semesters.items()},
             "excluded": mres.excluded,
             "self_paced": mres.self_paced,
@@ -297,7 +298,7 @@ def _kt_change(prev: SkillKTState, new: SkillKTState) -> dict:
 
 
 # plan fields that the delta shows through a field of its own; any other change goes to other_changes
-_SHOWN = {"semesters", "week", "options", "decisions", "coverage"}
+_SHOWN = {"semesters", "week", "options", "decisions", "coverage", "standing"}
 _WEEK_SHOWN = {"blocks", "held", "unverified", "minutes"}
 
 
@@ -370,6 +371,7 @@ def diff(
         options_withdrawn=sorted(set(oo) - set(no)),
         decisions={k: v for k, v in sorted(new.get("decisions", {}).items()) if old.get("decisions", {}).get(k) != v},
         coverage=copy.deepcopy(new.get("coverage")) if new.get("coverage") != old.get("coverage") else None,
+        standing=copy.deepcopy(new["standing"]) if new.get("standing") and new.get("standing") != old.get("standing") else None,
         other_changes=other,
     )
     if v_from and not delta.shows_a_plan_change():

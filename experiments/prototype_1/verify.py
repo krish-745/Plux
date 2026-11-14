@@ -106,6 +106,7 @@ def verify_plan(
             if p in pos and pos[p] > pos[m]:
                 v.append(f"{m} is planned before its prerequisite {p}")
     v += _coverage_violations(plan, profile, kg, set(placed))
+    v += _standing_violations(plan, profile)
     v += _t3_violations(plan, kg, states, rules)
     for topic, offer in sorted(plan.get("options", {}).items()):
         if topic not in kg.micro:
@@ -165,6 +166,20 @@ def _t3_violations(plan: dict, kg: KnowledgeGraph, states: dict[str, SkillKTStat
         elif sorted(waits(h["micro"])) != sorted(h["waiting_on"]):
             v.append(f"{h['micro']} is held on {h['waiting_on']}, but it waits on {sorted(waits(h['micro']))}")
     return v
+
+
+def _standing_violations(plan: dict, profile: StudentProfile) -> list[str]:
+    """Re-derive the CPI standing and reject a plan whose standing is wrong. Like the coverage check, a partial plan
+    with no standing field is left alone; the orchestrator always composes one."""
+    from experiments.prototype_1 import ordinance
+
+    want = ordinance.standing(profile.cgpa if profile.cgpa_known else None, profile.consecutive_low_cpi_semesters)
+    if "standing" not in plan:
+        return []
+    got = plan["standing"]
+    if got != want:
+        return [f"standing says {got and got.get('level')}, but the CPI gives {want['level']}"]
+    return []
 
 
 def _coverage_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, planned: set[str]) -> list[str]:

@@ -196,7 +196,7 @@ flowchart TD
 | `graph.py` | 4-layer graph, mock seed, `micro_layer_from_kg()` |
 | `event_store.py` | SQLite log, cache, replay, admin edit, reset, plan versions |
 | `verify.py` | Independent plan check |
-| `ordinance.py` | The ordinance's credit and contact-hour caps as numbers with clause cites; converts to the graph's credit scale (half the ordinance's) |
+| `ordinance.py` | The ordinance's credit and contact-hour caps as numbers with clause cites (28 credits and 32 contact hours a semester, 8.4(b)); ordinance credits equal the graph's (7.1), so no conversion; also `standing()`, the CPI warning of 12.1(a) |
 | `kt_variants.py`, `kt_bench.py` | Six alternative belief updates (V1 to V6) and a benchmark, for A1 and A2. `app/student_state.py` stays the baseline |
 | `realdata.py`, `real_run.py`, `course_alias.py` | Real graph and students in, closed loop out (section 6b) |
 | `narrate.py` | Explanation; the coverage and T4 sentences are written in code and not sent to the model |

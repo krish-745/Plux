@@ -35,21 +35,22 @@ def _plan(kg, profile, codes, sem):
     return {"semesters": {str(sem): codes}}
 
 
-def test_ordinance_credits_are_twice_the_graphs():
-    assert O.to_graph_credits(50) == 25
-    assert REAL_RULES["max_total_credits_per_sem"] == 25
+def test_ordinance_credits_are_the_graphs_own():
+    assert O.to_graph_credits(28) == 28
+    assert REAL_RULES["max_total_credits_per_sem"] == 28  # 8.4(b)
+    assert O.MIN_CREDITS_PER_SEM == 16
     assert REAL_RULES["max_contact_hours_per_sem"] == 32
     assert DEFAULT_RULES["max_total_credits_per_sem"] is None  # the mock seed has no institute rule
 
 
-def test_every_real_course_is_half_the_ordinance_credits():
+def test_every_real_course_has_the_ordinance_credits():  # 7.1: L + T + 0.5 P
     kglib = pytest.importorskip("experiments.kg.kglib")
     if not (kglib.BASE / "SOURCE.json").exists():
         pytest.skip("run experiments/kg/pull.sh")
     for prog in kglib.PROGRAMS:
         for c in kglib.load(prog)["courses"]:
             l, t, p = (float(x) for x in c["ltpc"].split("-")[:3])
-            assert 2 * l + 2 * t + p == pytest.approx(O.CREDIT_SCALE ** -1 * c["credits"]), c["course_id"]
+            assert l + t + p / 2 == pytest.approx(c["credits"] / O.CREDIT_SCALE), c["course_id"]
 
 
 def test_total_credit_cap_counts_the_programmes_own_courses():
@@ -60,7 +61,7 @@ def test_total_credit_cap_counts_the_programmes_own_courses():
     profile = profile.model_copy(update=dict(current_semester=1, last_semester=8, cgpa=10.0, next_sem_credit_headroom=99,
                                              completed_courses={}))
     plan = _plan(kg, profile, codes, sem)
-    assert not [v for v in verify_plan(plan, profile, kg, {}, {"max_total_credits_per_sem": 25}) if "in total" in v]
+    assert not [v for v in verify_plan(plan, profile, kg, {}, {"max_total_credits_per_sem": 28}) if "in total" in v]
     over = [v for v in verify_plan(plan, profile, kg, {}, {"max_total_credits_per_sem": 22}) if "in total" in v]
     assert over and "over the cap of 22" in over[0]
 
@@ -140,17 +141,69 @@ def test_unplanned_core_course_still_counts_where_the_programme_puts_it():
     assert any("semester 2" in v and "in total over" in v for v in verify_plan(plan, profile, kg, {}, rules))
 
 
-def test_core_course_moved_to_another_term_is_not_counted_twice():
-    """Regression: a core course planned outside its home term was counted as fixed load there as well,
-    so the verifier rejected plans the solver had accepted (11 of 63 real students)."""
-    kg, profile, *_ = _world(core_credits=6, core_hours=9, sem=2)
-    plan = {"semesters": {"2": [], "3": ["CORE1"]}}
-    rules = {**DEFAULT_RULES, "max_total_credits_per_sem": 6.0, "max_contact_hours_per_sem": 9.0}
-    assert not [v for v in verify_plan(plan, profile, kg, {}, rules) if "in total over" in v or "contact hours" in v]
+# --- 12.1(a), 19.1(c): the CPI line of 5.0 ---
+
+@pytest.mark.parametrize(
+    "cpi, earlier, level",
+    [(8.0, 0, "ok"), (5.5, 0, "ok"), (5.49, 0, "watch"), (5.0, 0, "watch"), (4.99, 0, "below"),
+     (4.99, 1, "may_not_continue"), (6.0, 1, "ok"), (None, 0, "unknown")],
+)
+def test_standing_levels(cpi, earlier, level):
+    assert O.standing(cpi, earlier)["level"] == level
 
 
-def test_unplanned_core_course_still_counts_where_the_programme_puts_it():
-    kg, profile, *_ = _world(core_credits=6, core_hours=9, sem=2)
-    plan = {"semesters": {"2": [], "3": []}}
-    rules = {**DEFAULT_RULES, "max_total_credits_per_sem": 5.0}
-    assert any("semester 2" in v and "in total over" in v for v in verify_plan(plan, profile, kg, {}, rules))
+def test_standing_sentences_name_the_cpi_and_the_rule():
+    assert O.standing_sentence(O.standing(7.0)) == ""
+    assert O.standing_sentence(O.standing(None)) == ""
+    assert "5.20" in O.standing_sentence(O.standing(5.2)) and "close to" in O.standing_sentence(O.standing(5.2))
+    below = O.standing_sentence(O.standing(4.6))
+    assert "4.60" in below and "recommends" in below and "approves" in below
+    assert "second semester in a row" in O.standing_sentence(O.standing(4.6, 1))
+
+
+def _buddy_with_cpi(cpi, known=True, earlier=0):
+    seed, students = mock_seed()
+    students = [{**s, "cgpa": cpi, "cgpa_known": known, "consecutive_low_cpi_semesters": earlier}
+                if s["student_id"] == "riya" else s for s in students]
+    st = Store(KnowledgeGraph(seed), Calibration())
+    st.reset_all(students)
+    return Buddy(st)
+
+
+def test_a_student_near_the_line_is_warned_and_the_plan_still_stands():
+    from experiments.prototype_1 import narrate
+    b = _buddy_with_cpi(5.2)
+    out = b.initial_plan("riya")  # verified inside: a warning never makes a plan invalid
+    _, plan = b.store.latest_plan("riya")
+    assert plan["standing"]["level"] == "watch"
+    assert out["delta"].standing and "close to" in out["explanation"]["text"]
+    seen = []
+
+    class Spy:
+        def complete_text(self, system, user):
+            seen.append(user)
+            return "Your plan changed."
+
+    result = narrate.narrate(out["delta"], Spy())
+    assert seen and "standing" not in seen[0] and "5.2" not in seen[0]  # written in code, never sent to the model
+    assert "close to" in result["text"]  # and still said
+
+
+def test_a_student_under_the_line_gets_the_stronger_warning():
+    assert "recommends" in _buddy_with_cpi(4.6).initial_plan("riya")["explanation"]["text"]
+    assert "second semester in a row" in _buddy_with_cpi(4.6, earlier=1).initial_plan("riya")["explanation"]["text"]
+
+
+def test_no_warning_when_the_cpi_is_fine_or_not_disclosed():
+    for cpi, known in ((8.0, True), (0.0, False)):  # 0.0 is the placeholder for "not disclosed"
+        assert "CPI" not in _buddy_with_cpi(cpi, known).initial_plan("riya")["explanation"]["text"]
+
+
+def test_the_verifier_rejects_a_wrong_standing():
+    b = _buddy_with_cpi(5.2)
+    b.initial_plan("riya")
+    _, plan = b.store.latest_plan("riya")
+    profile, S = b.store.profile("riya"), b.store.states("riya")
+    assert not [v for v in verify_plan(plan, profile, b.kg, S, DEFAULT_RULES) if "standing" in v]
+    plan = {**plan, "standing": {"level": "ok", "cpi": 5.2, "line": 5.0}}
+    assert any("standing" in v for v in verify_plan(plan, profile, b.kg, S, DEFAULT_RULES))

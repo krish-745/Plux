@@ -54,6 +54,8 @@ class StudentProfile(BaseModel):
     programme: str
     year: int
     cgpa: float
+    cgpa_known: bool = True  # False when the student did not disclose it and cgpa is a placeholder
+    consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
     goal_id: str
     completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
@@ -98,6 +100,8 @@ class PlanDelta(BaseModel):
     decisions: dict[str, str] = {}  # the student's choices, new or changed: "GOAL:topic" -> A | A_DONE | B
     # the coverage boundary, when it is new or has changed
     coverage: dict | None = None
+    # the CPI standing (12.1(a)), when it is new or has changed
+    standing: dict | None = None
     # any other plan field that changed, so no version is ever saved with nothing to show
     other_changes: list[str] = []
 
@@ -116,5 +120,6 @@ class PlanDelta(BaseModel):
             or self.options_withdrawn
             or self.decisions
             or self.coverage
+            or self.standing
             or self.other_changes
         )

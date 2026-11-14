@@ -345,6 +345,7 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         programme=p["programme"]["name"],
         year=p["year"],
         cgpa=float(cg) if cg is not None else 0.0,  # not disclosed
+        cgpa_known=cg is not None,
         goal_id=TYPE_GOAL[p["goal"]["type"]],
         completed_courses=done,
         self_declared_skills=claims,
