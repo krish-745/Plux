@@ -1,5 +1,6 @@
 /** The journey as branches off one line. Grow one, set one aside or cut one, and it tells you what that costs before anything moves. */
 import { useState } from 'react'
+import { useMvp } from '@/mvp/edition'
 import Icon from './Icon'
 import SkillCard from './SkillCard'
 import { Transition, TransitionGroup } from './Transition'
@@ -15,6 +16,7 @@ const SHELF_WORD: Record<Shelf, string> = { archived: 'Archived', pruned: 'Cut' 
 
 export default function JourneyTree() {
   useTrack(journey)
+  const mvp = useMvp()
   const [ask, setAsk] = useState<Ask | null>(null)
   const [sel, setSel] = useState<Skill | null>(null)
   const [short, setShort] = useState('')
@@ -82,6 +84,12 @@ export default function JourneyTree() {
               ))}
               {canExtend(b) && (
                 <li key="grow">
+                  {/* /mvp: a locked card is still a card (the Locked front: dashed outline, "Open · ⚡price" on hover). */}
+                  {mvp ? (
+                    <button className="sc-slot mv-jt-locked" aria-label={`Add ${b.more.t} for ${b.more.price} points`} onClick={(e) => grow(b, e)}>
+                      <SkillCard skill={b.more} proof="new" />
+                    </button>
+                  ) : (
                   <button className="jt-grow" aria-label={`Add ${b.more.t} for ${b.more.price} points`} onClick={(e) => grow(b, e)}>
                     <Icon name="plus" bold size={20} />
                     <b>{b.more.t}</b>
@@ -90,6 +98,7 @@ export default function JourneyTree() {
                       {b.more.price}
                     </small>
                   </button>
+                  )}
                 </li>
               )}
             </TransitionGroup>
