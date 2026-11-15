@@ -230,7 +230,9 @@ def load_external(graph_dir: str = "cs") -> dict:
         elif "ref" not in n:
             skills[n["id"]] = {"id": n["id"], "name": n["name"], "area": parent, "requires": list(n.get("requires", []))}
 
-    for f in sorted((root / "ext" / "courses").glob("area_*.json")):
+    # graph 4de3343 named these area_*.json; graph fa769de names them x_l1_*.json (same shape)
+    skill_files = sorted({*(root / "ext" / "courses").glob("area_*.json"), *(root / "ext" / "courses").glob("x_l1_*.json")})
+    for f in skill_files:
         for t in json.loads(f.read_text(encoding="utf-8"))["topics"]:
             walk(t, t.get("name", ""))
     learning = []

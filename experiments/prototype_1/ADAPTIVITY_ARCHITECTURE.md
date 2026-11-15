@@ -1,8 +1,8 @@
 # The adaptivity architecture of prototype 1, end to end
 
-Stream 5 (tech-2), written 2026-11-15 on `wbs/5.1-research`, from the code at `85fff87` plus the uncommitted `i502` preset in the working tree. The 247 tests in `experiments/prototype_1/tests` pass on that tree.
+Stream 5 (tech-2), written 2026-11-15 on `wbs/5.1-research`, from the code at `6aae9db` (which includes the `i502` preset), on knowledge graph `fa769de`. The prototype tests pass on that graph (247, with two external-material tests fixed by the `realdata.load_external` change that accepts `x_l1_*.json` skill files).
 
-This file covers how the prototype adapts to a student, from the first belief to the re-planned week. It gives every algorithm, its formula, its constants and its exit rule, each with the file and function it lives in. It describes mechanism only. Data counts, run results and the history of changes are in `PROTOTYPE_FULL.md` (14 Nov), linked rather than copied. Where the two files differ, this one was checked against the code a day later.
+This file covers how the prototype adapts to a student, from the first belief to the re-planned week. It gives every algorithm, its formula, its constants and its exit rule, each with the file and function it lives in. It describes mechanism only. Data counts (measured on the older graph `4de3343` there; the figures in this file are on `fa769de`), run results and the history of changes are in `PROTOTYPE_FULL.md` (14 Nov), linked rather than copied. Where the two files differ, this one was checked against the code a day later.
 
 It is an experiment. Nothing here is in `app/` or `engine/` yet, and T020 decides what moves.
 
@@ -44,7 +44,7 @@ The prototype has five switches that change how it adapts. They are independent,
 
 A preset is a bundle of six rule choices:
 
-| Rule | `baseline` | `d017` (committed, opt-in) | `i502` (**uncommitted**, opt-in) |
+| Rule | `baseline` | `d017` (committed, opt-in) | `i502` (committed, opt-in) |
 | --- | --- | --- | --- |
 | `proof_rule` (when a topic is proven) | `baseline`: P(mastered) and a lower bound | `bar_elo` | `bar_elo` |
 | `struggle_rule` (when T2 fires) | `two_of_three` | `wheel_spin` | `wheel_spin` |
@@ -53,7 +53,7 @@ A preset is a bundle of six rule choices:
 | `review_pick` (which question a review asks) | `rotate` | `rotate` | `fresh` |
 | `replan` (when the week is rebuilt) | `answer` | `block` | `block` |
 
-`i502` is in the working tree only (`settings.py`, `kt_engine.finish`, `micro.bridge`) and its tests (`tests/test_i502.py`) are untracked. Read it as a candidate.
+`i502` lives in `settings.py`, `kt_engine.finish` and `micro.bridge`, with tests in `tests/test_i502.py`. It is committed but unmeasured on this code. Read it as a candidate.
 
 **The demo configuration** is the one `full_run.py` runs: belief V7, repair RA4KT, T3 `routine`, the clock set every week, with the preset chosen on the command line (`baseline` by default, `d017` for the D017 pilot).
 
@@ -340,7 +340,7 @@ It runs before each update (in place of step 2) and at plan time.
 **Review ladder** (presets `d017` and `i502`; ladder 1, 3, 7, 14, 30, 60, 120 days):
 
 - `review_fail: gates` (`d017`). The proof rule re-runs on every answer, so any miss un-proves the topic (the bar needs no miss streak) and leaves the ladder. When a topic first becomes proven, it is due a review one day later. An answer on or after the due day is the review: a pass climbs one step, a non-pass resets to step 0.
-- `review_fail: practising` (`i502`). Only a due review changes a proven topic. An answer before the due day keeps it proven, whatever the gates say. A passed review climbs one step, even if Elo dipped. A failed review sends it back to Practising with Elo at 0, passed items cleared and the run at 0, so it has to meet the full proof rule again. Old questions may count again, because 1,285 of 1,587 topics have fewer than 3 quick questions.
+- `review_fail: practising` (`i502`). Only a due review changes a proven topic. An answer before the due day keeps it proven, whatever the gates say. A passed review climbs one step, even if Elo dipped. A failed review sends it back to Practising with Elo at 0, passed items cleared and the run at 0, so it has to meet the full proof rule again. Old questions may count again, because 1,281 of 1,583 topics have fewer than 3 quick questions.
 
 ---
 
@@ -684,7 +684,7 @@ Values the code uses for adaptation. The ones marked **guess** are listed in `se
 2. **Holds, the T2 prune and `routine` gates still read the baseline gate** (`routine_unlocked`, P >= 0.85 and 3 results) under `bar_elo`. A topic can open its dependents under one rule and be proven under another.
 3. **Wheel-spin repair paths are short-lived.** The prune keeps a path only while the miss streak is above 0, but wheel-spin fires on "never 3 right in a row". A path is dropped at the next re-plan for any other topic when the streak is 0, and comes back only with a new answer on its own topic.
 4. **Per topic, not per card.** Elo and wheel-spin count per leaf topic; T020 measured them per card. See `PROTOTYPE_FULL.md` section 17.
-5. **Topics with no question** (932 of 1,587) can be taught but never checked or proven, so the loop keeps them unconfirmed. Topics with 1 or 2 quick questions repeat them.
+5. **Topics with no question** (934 of 1,583, on graph `fa769de`) can be taught but never checked or proven, so the loop keeps them unconfirmed. Topics with 1 or 2 quick questions repeat them.
 6. **Single answer and batch differ** on T2 for a topic that ends the batch proven (section 2).
 7. **Other branches** are planned with CSE rules; `full_run` skips them unless `--all-branches`.
 8. **No real calibration.** With no cohort answers, every item difficulty is 0 and the conformal widths are the defaults.
@@ -721,4 +721,4 @@ Values the code uses for adaptation. The ones marked **guess** are listed in `se
 | `orchestrator.py` | `Buddy`: compose, events, batches, commands, admin, the delta |
 | `narrate.py`, `llm_openrouter.py` | template and checked LLM explanations |
 | `real_run.py`, `full_run.py` | the simulator, cohort runs, full runs with reports |
-| `tests/` | 247 tests, including `test_settings.py` (presets, guessed numbers) and `test_i502.py` (untracked) |
+| `tests/` | 247 tests, including `test_settings.py` (presets, guessed numbers) and `test_i502.py` |
