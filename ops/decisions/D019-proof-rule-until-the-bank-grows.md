@@ -21,15 +21,15 @@ Source: e12, 3 seeds, two closed-loop runs and two open-loop runs (`experiments/
 | Rule | Topics proven | False proven (below 0.8) | Checks to prove one |
 | --- | --- | --- | --- |
 | V7 gate | 140 to 207 | 19 to 33 | 2.7 |
-| Bar + Elo | 19 to 47 | 0 | 8.8 to 17 |
+| Bar + Elo (steady K, what `d017` runs) | 19 to 47 | 0 | 16.5 to 17.1 |
 | Bar + Elo, fast K (arm c) | 43 to 98 | 0 to 5 | 8.8 to 10.4 |
 
 The bank is the limit. Of the topics a goal needs, 61% (SDE) and 64% (AI) have no quick question, and only 27% (SDE) and 25% (AI) have the two different questions bar + Elo asks for (from the real graph, 15 Nov). The rest can never be Proven under bar + Elo, however well the student does. e12 blocked 90 topics this way in one run.
 
 ## Options
 1. **Keep D017's bar + Elo.** Few false Proven, but most known topics never show Proven. The plan then keeps asking for checks and lessons on things the student knows. Cost: the demo looks slow and the student sees almost nothing proven (T022 saw 1 of 138 assessed topics in 4 weeks).
-2. **Fall back to the V7 gate until the bank grows** (what I-502 says). Proves 3 to 6 times more topics. Cost: 19 to 33 topics per run marked Proven that the student does not know. Every one of those is a "you've got this" that is wrong.
-3. **Bar + Elo with fast K (arm c).** In the middle: 2 to 4 times the proofs of plain bar + Elo, near-zero false Proven, and the best error (MAE 0.11 to 0.15). Still blocked on topics with fewer than 2 questions. Measured by tech-pm in a simulation only.
+2. **Fall back to the V7 gate until the bank grows** (what I-502 says). Proves 4 to 9 times more topics than plain bar + Elo. Cost: 19 to 33 topics per run marked Proven that the student does not know. Every one of those is a "you've got this" that is wrong.
+3. **Bar + Elo with fast K (arm c).** In the middle: about 2 to 3 times the proofs of plain bar + Elo, half the checks per proof, near-zero false Proven, and the best error (MAE 0.11 to 0.15). Still blocked on topics with fewer than 2 questions. Measured by tech-pm in a simulation only.
 
 ## Recommendation (tech-2, medium confidence)
 Option 3 for the build, with the bank work (I-502 #1, three questions per goal topic) as the real fix. It keeps the honesty D017 bought and recovers part of what option 1 loses. If the leads want the demo to show many Proven topics before the bank grows, option 2 is the fallback, and the screen should then say "checked once" and not "proven". Option 2 trades correctness for volume, and a judge who reads the Mastery rubric line will see that.
