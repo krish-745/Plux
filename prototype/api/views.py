@@ -211,13 +211,20 @@ def _tid(x):
     return t.split(" (")[0] if t else t
 
 
+def _card(sid: str, h: dict) -> dict:
+    c = cached(sid, h["version"])
+    return {**h, "text": c["text"] if c else template_for(sid, h["version"]),
+            "source": c["source"] if c else "template", "pending_words": c is None}
+
+
 def change_card(w: World, sid: str, version: int) -> dict | None:
-    for h in history(w, sid):
-        if h["version"] == version:
-            c = cached(sid, version)
-            return {**h, "text": c["text"] if c else template_for(sid, version),
-                    "source": c["source"] if c else "template", "pending_words": c is None}
-    return None
+    h = next((h for h in history(w, sid) if h["version"] == version), None)
+    return _card(sid, h) if h else None
+
+
+def change_cards(w: World, sid: str, limit: int) -> list[dict]:
+    """The newest `limit` versions as cards, history read once (one read per card made /history quadratic)."""
+    return [_card(sid, h) for h in history(w, sid)[:limit]]
 
 
 def model(w: World, sid: str) -> dict:

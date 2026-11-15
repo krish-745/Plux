@@ -10,7 +10,9 @@ import threading
 import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from prototype.api import config  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
@@ -29,6 +31,31 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Funda prototype 1", lifespan=lifespan)
+
+MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
+
+
+@app.middleware("http")
+async def body_limit(request: Request, call_next):
+    n = request.headers.get("content-length")
+    if n is not None and (not n.isdigit() or int(n) > MAX_BODY_BYTES):
+        return JSONResponse({"detail": "request body too large"}, status_code=413)
+    return await call_next(request)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid(request: Request, exc: RequestValidationError):
+    """422 without echoing the input back: an echoed NaN can't be written as JSON and turned the 422 into a 500."""
+    errs = [{k: v for k, v in e.items() if k in ("type", "loc", "msg")} for e in exc.errors()]
+    return JSONResponse({"detail": errs}, status_code=422)
+
+
+@app.exception_handler(Exception)
+async def during_reset(request: Request, exc: Exception):
+    """A read that lands while an admin reset wipes the store fails half-way; say so instead of a bare 500."""
+    if world().resetting:
+        return JSONResponse({"detail": "the prototype is resetting; try again in a moment"}, status_code=503)
+    raise exc
 
 
 def _sid(sid: str) -> str:
@@ -51,7 +78,7 @@ def students() -> list[dict]:
 
 
 @app.get("/api/students/{sid}/today")
-def today(sid: str, minutes: int = 30) -> dict:
+def today(sid: str, minutes: int = Query(30, ge=5, le=600)) -> dict:
     return views.today(world(), _sid(sid), minutes)
 
 
@@ -73,10 +100,10 @@ def plan_week(sid: str) -> dict:
 
 
 @app.get("/api/students/{sid}/history")
-def plan_history(sid: str) -> list[dict]:
-    """Every version, newest first, each as a change card. Only the newest few get the model's words on demand."""
-    w = world()
-    return [views.change_card(w, _sid(sid), h["version"]) for h in views.history(w, sid)]
+def plan_history(sid: str, limit: int = Query(50, ge=1, le=500)) -> list[dict]:
+    """The newest versions (50 by default), newest first, each as a change card. Only the newest few get the
+    model's words on demand."""
+    return views.change_cards(world(), _sid(sid), limit)
 
 
 @app.get("/api/students/{sid}/model")
@@ -96,7 +123,9 @@ def change(sid: str, version: int) -> dict:
 @app.get("/api/students/{sid}/changes/{version}/explanation")
 def explanation(sid: str, version: int) -> dict:
     """The model's words for a change, made once and cached. The template is already on screen meanwhile."""
-    return explain.explain(_sid(sid), version)
+    if views.change_card(world(), _sid(sid), version) is None:
+        raise HTTPException(404, "no such version")
+    return explain.explain(sid, version)
 
 
 # ---------------- practice ----------------
@@ -129,7 +158,7 @@ class Answer(BaseModel):
 
 
 class BlockAnswers(BaseModel):
-    answers: list[Answer]
+    answers: list[Answer] = Field(max_length=200)  # a block holds a few dozen items at most; capped again below
 
 
 @app.post("/api/students/{sid}/blocks/{topic}/answers")
@@ -141,13 +170,20 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
     items = {it["id"]: it for b in plan["week"]["blocks"] if b["micro"] == topic for it in b["items"]}
     if not items:
         raise HTTPException(409, "this block is no longer in the plan; reload the week")
+    if len(body.answers) > len(items):
+        raise HTTPException(422, f"this block has {len(items)} items; got {len(body.answers)} answers")
     results, graded = [], []
     shown_before = views.shown_this_week(w, sid)
+    seen_q: set[str] = set()
     for a in body.answers:
         it = items.get(a.item_id)
         if it is None:
             raise HTTPException(400, f"{a.item_id} isn't in this block")
         qid = kg_read.question_id(a.item_id)
+        # one answer per question per submit: a repeated item (or two items wrapping one question) is evidence once
+        if qid in seen_q:
+            continue
+        seen_q.add(qid)
         if a.shown:  # remembered on the server, so a reload can't turn a revealed answer into evidence
             with db.cursor() as cur:
                 cur.execute("INSERT INTO p1_shown (student_id, question_id, day) VALUES (%s,%s,%s) "
@@ -211,6 +247,8 @@ class Flag(BaseModel):
 
 @app.post("/api/items/{item_id}/flag")
 def flag(item_id: str, body: Flag) -> dict:
+    if kg_read.item_public(item_id) is None:
+        raise HTTPException(404, "no such question")
     with db.cursor() as cur:
         cur.execute("INSERT INTO p1_flags (student_id, question_id, reason, note) VALUES (%s,%s,%s,%s)",
                     (body.student_id, kg_read.question_id(item_id), body.reason[:40], (body.note or "")[:500]))
@@ -226,6 +264,8 @@ class Code(BaseModel):
 
 @app.post("/api/students/{sid}/reject-course")
 def reject_course(sid: str, body: Code) -> dict:
+    if body.code not in world().kg.courses:
+        raise HTTPException(404, f"unknown course {body.code!r}")
     try:
         out = world().command(_sid(sid), "reject_course", body.code)
     except ValueError as e:
@@ -303,7 +343,7 @@ def forget(sid: str, memory_id: int) -> dict:
 # ---------------- time machine and admin ----------------
 
 class Advance(BaseModel):
-    days: float = Field(7, gt=0, le=120)
+    days: float = Field(7, gt=0, le=120, allow_inf_nan=False)
 
 
 @app.post("/api/students/{sid}/clock/advance")
@@ -338,8 +378,10 @@ class ScoreEdit(BaseModel):
 
 @app.post("/api/admin/score")
 def admin_score(body: ScoreEdit) -> dict:
-    out = world().admin_edit_score(_sid(body.student_id), body.event_id, body.score)
-    return out
+    try:
+        return world().admin_edit_score(_sid(body.student_id), body.event_id, body.score)
+    except KeyError as e:
+        raise HTTPException(404, f"no evidence event {body.event_id} for {body.student_id}") from e
 
 
 @app.get("/api/admin/status")

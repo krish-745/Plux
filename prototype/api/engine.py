@@ -93,6 +93,7 @@ class World:
                                "experiments/prototype_1/data/real/course_alias.json (python -m "
                                "experiments.prototype_1.course_alias) and rebuild the image")
         self._event_id = 0
+        self.resetting = False
         if not self._has_students():
             self.reset()
         else:
@@ -114,13 +115,20 @@ class World:
     def reset(self) -> None:
         """Back to the seed: the engine's own reset, our tables, then a first plan per student."""
         with self.lock:
-            self.buddy.reset_all([self.profiles[s] for s in self.student_ids])
-            db.reset_p1_tables()
-            self._event_id = 0
-            for sid in self.student_ids:
-                self.set_clock(sid, 0.0)
-                self._at(sid)
-                self.buddy.initial_plan(sid)
+            self.resetting = True
+            try:
+                self._reset()
+            finally:
+                self.resetting = False
+
+    def _reset(self) -> None:
+        self.buddy.reset_all([self.profiles[s] for s in self.student_ids])
+        db.reset_p1_tables()
+        self._event_id = 0
+        for sid in self.student_ids:
+            self.set_clock(sid, 0.0)
+            self._at(sid)
+            self.buddy.initial_plan(sid)
 
     def clock(self, sid: str) -> float:
         with db.cursor() as cur:
