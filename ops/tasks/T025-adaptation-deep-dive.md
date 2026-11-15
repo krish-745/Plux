@@ -21,7 +21,7 @@ Check in particular:
 - Efficiency: does a student with proof skip content? Is anything redundant?
 - Multi-semester: does a change in semester 2 carry into 3 and 4?
 
-**Output:** one insight file, `ops/insights/I-5xx-adaptation-to-15.md`, with the same four parts as T024: how it works now, a scorecard against the rubric clauses, at most 6 ranked changes (cost, gain, how to check; cuts listed, not silent), and one 30-minute spike with its result.
+**Output:** a report in your own words and your own format, in one file `ops/insights/I-5xx-adaptation-report.md`: what you understood, what you would change and why, and what you tried. No fixed template. Do the small experiments you think are worth it, and say what each showed, even if it failed. If you propose cutting something, say what it costs and saves.
 
 **Done when** the insight file is on main and tech-pm and tech-lead have each read it. You own `experiments/prototype_1`, so after a yes you may build the top change on your branch behind a setting, so evals can compare.
 
