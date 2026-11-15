@@ -6,10 +6,17 @@ from __future__ import annotations
 
 import os
 
-import psycopg
-import pytest
+# D015: keys in prototype/.env must never turn tracing on under test; the egress test must see only the provider.
+# Set before any app import, so config._load_dotenv's setdefault can't override it.
+os.environ["FUNDA_TRACING"] = "off"
+for _k in [k for k in os.environ if k.startswith("LANGFUSE_")]:
+    del os.environ[_k]
 
-BASE = os.environ.get("P1_TEST_DB_ADMIN", "postgresql://funda:funda@127.0.0.1:5433/funda")
+import psycopg  # noqa: E402
+import pytest  # noqa: E402
+
+# host: the compose db on 5433; inside the api container: its own DATABASE_URL (db:5432), so tests never skip there
+BASE = os.environ.get("P1_TEST_DB_ADMIN") or os.environ.get("DATABASE_URL") or "postgresql://funda:funda@127.0.0.1:5433/funda"
 TEST_URL = BASE.rsplit("/", 1)[0] + "/funda_test"
 
 
