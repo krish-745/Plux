@@ -18,6 +18,10 @@ PRESETS: dict[str, dict] = {
         "struggle_rule": "two_of_three",
         # No review of a proven topic
         "review_ladder": None,
+        # A failed review: the proof rule re-runs on every answer, so a miss can un-prove (and one pass re-prove)
+        "review_fail": "gates",
+        # A review asks the next question in catalogue order
+        "review_pick": "rotate",
         # Re-plan after every answer
         "replan": "answer",
     },
@@ -28,7 +32,24 @@ PRESETS: dict[str, dict] = {
         "struggle_rule": "wheel_spin",
         # D017 pick 3: the fixed ladder, in days
         "review_ladder": (1, 3, 7, 14, 30, 60, 120),
+        "review_fail": "gates",
+        "review_pick": "rotate",
         # Re-plan once per block (all the answers on one topic in a sitting), not per answer
+        "replan": "block",
+    },
+    # d017 plus I-502 #3 and #4 (T020 tier 1+2, ops/insights/I-502-tier12-recommendations.md). Not yet measured on
+    # this code: e5's numbers come from tech-pm's tracker, which differs in one way noted at review_fail below.
+    "i502": {
+        "proof_rule": "bar_elo",
+        "struggle_rule": "wheel_spin",
+        "review_ladder": (1, 3, 7, 14, 30, 60, 120),
+        # I-502 #3 (e5 arm B): a proven topic stays proven until a due review; a failed review sends it back to
+        # Practising with its Elo at 0 and its passes cleared, so it is proven again only by the full rule. Unlike
+        # e5's tracker, old questions may count again: 1,285 of 1,587 topics have fewer than 3 quick questions,
+        # and with "new questions only" they could never be proven a second time.
+        "review_fail": "practising",
+        # I-502 #4: a review asks a quick question the student has not passed on this topic, when one exists
+        "review_pick": "fresh",
         "replan": "block",
     },
 }
