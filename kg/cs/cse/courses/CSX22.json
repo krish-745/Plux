@@ -6,29 +6,27 @@
   "ltpc": "3-0-3-4.5",
   "credits": 4.5,
   "topics": [
-    {"id": "compiler_intro", "name": "Introduction to compilers", "source": "syllabus", "children": [
-      {"id": "compiler_vs_interpreter", "name": "Interpreters vs. compilers and the role of translation", "source": "syllabus", "requires": ["programming_paradigms_overview"]},
-      {"id": "compiler_phases", "name": "Phases of a compiler, front end and back end", "source": "syllabus", "requires": ["compiler_vs_interpreter"]}
-    ]},
     {"id": "lexical_analysis", "name": "Lexical analysis", "source": "syllabus", "children": [
+      {"id": "compiler_intro", "name": "Introduction to compilers", "source": "syllabus", "children": [
+        {"id": "compiler_vs_interpreter", "name": "Interpreters vs. compilers and the role of translation", "source": "syllabus", "requires": ["programming_paradigms_overview"]},
+        {"id": "compiler_phases", "name": "Phases of a compiler, front end and back end", "source": "syllabus", "requires": ["compiler_vs_interpreter"]}
+      ]},
       {"id": "tokens_lexemes_patterns", "name": "Tokens, lexemes and patterns", "requires": ["compiler_phases", "regular_expressions"]},
       {"id": "lexer_from_automata", "name": "Building a lexer from regular expressions via automata", "source": "syllabus", "requires": ["tokens_lexemes_patterns", "regex_automata_equivalence"]},
       {"id": "lexer_conflict_resolution", "name": "Longest match and rule priority", "source": "syllabus", "requires": ["lexer_from_automata"]},
       {"id": "lex_flex", "name": "Using Lex/Flex", "source": "syllabus", "requires": ["lexer_from_automata"]}
     ]},
-    {"id": "syntax_analysis", "name": "Syntax analysis", "source": "syllabus", "children": [
+    {"id": "top_down_parsing", "name": "Top-down parsing", "source": "syllabus", "children": [
       {"id": "grammar_transformations", "name": "Removing ambiguity and left recursion, left factoring", "source": "syllabus", "requires": ["parse_trees_ambiguity"]},
-      {"id": "top_down_parsing", "name": "Top-down parsing", "source": "syllabus", "children": [
-        {"id": "recursive_descent", "name": "Recursive-descent parsing", "requires": ["grammar_transformations", "recursion_base_and_recursive_case"]},
-        {"id": "first_follow_sets", "name": "FIRST and FOLLOW sets", "requires": ["grammar_transformations"]},
-        {"id": "ll1_parsing", "name": "LL(1) parsing tables", "requires": ["first_follow_sets"]}
-      ]},
-      {"id": "bottom_up_parsing", "name": "Bottom-up parsing", "source": "syllabus", "children": [
-        {"id": "shift_reduce", "name": "Shift-reduce parsing and handles", "requires": ["cfg_design", "stack_operations"]},
-        {"id": "lr0_slr", "name": "LR(0) items and SLR parsing", "requires": ["shift_reduce", "first_follow_sets", "nfa_to_dfa"]},
-        {"id": "clr_lalr", "name": "Canonical LR(1) and LALR parsing", "requires": ["lr0_slr"]},
-        {"id": "parser_conflicts", "name": "Shift-reduce and reduce-reduce conflicts and their resolution", "source": "syllabus", "requires": ["lr0_slr"]}
-      ]},
+      {"id": "recursive_descent", "name": "Recursive-descent parsing", "requires": ["grammar_transformations", "recursion_base_and_recursive_case"]},
+      {"id": "first_follow_sets", "name": "FIRST and FOLLOW sets", "requires": ["grammar_transformations"]},
+      {"id": "ll1_parsing", "name": "LL(1) parsing tables", "requires": ["first_follow_sets"]}
+    ]},
+    {"id": "bottom_up_parsing", "name": "Bottom-up parsing", "source": "syllabus", "children": [
+      {"id": "shift_reduce", "name": "Shift-reduce parsing and handles", "requires": ["cfg_design", "stack_operations"]},
+      {"id": "lr0_slr", "name": "LR(0) items and SLR parsing", "requires": ["shift_reduce", "first_follow_sets", "nfa_to_dfa"]},
+      {"id": "clr_lalr", "name": "Canonical LR(1) and LALR parsing", "requires": ["lr0_slr"]},
+      {"id": "parser_conflicts", "name": "Shift-reduce and reduce-reduce conflicts and their resolution", "source": "syllabus", "requires": ["lr0_slr"]},
       {"id": "cyk_parsing", "name": "CYK parsing", "source": "syllabus", "requires": ["cnf_gnf", "memoization_vs_tabulation"]},
       {"id": "yacc_bison", "name": "Using Yacc/Bison and ANTLR", "source": "syllabus", "requires": ["clr_lalr"]}
     ]},

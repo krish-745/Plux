@@ -31,21 +31,21 @@
       {"id": "sctp", "name": "SCTP: multi-streaming and multi-homing", "source": "syllabus", "requires": ["tcp_connection_management"]}
     ]},
     {"id": "network_layer", "name": "Network layer", "source": "syllabus", "children": [
-      {"id": "ip_addressing", "name": "IP addressing", "source": "syllabus", "children": [
-        {"id": "ipv4_subnetting_cidr", "name": "IPv4 addresses, subnetting and CIDR", "requires": ["base_conversion"]},
-        {"id": "nat_dhcp", "name": "NAT and DHCP", "requires": ["ipv4_subnetting_cidr"]},
-        {"id": "ipv6", "name": "IPv6 addressing and transition", "source": "syllabus", "requires": ["ipv4_subnetting_cidr"]}
-      ]},
       {"id": "ip_forwarding_datagram", "name": "IPv4 datagram format, forwarding and fragmentation", "source": "syllabus", "requires": ["ipv4_subnetting_cidr"]},
-      {"id": "routing", "name": "Routing", "source": "syllabus", "children": [
-        {"id": "link_state_routing", "name": "Link-state routing and OSPF", "requires": ["dijkstra", "ip_forwarding_datagram"]},
-        {"id": "distance_vector_routing", "name": "Distance-vector routing and RIP", "requires": ["bellman_ford", "ip_forwarding_datagram"]},
-        {"id": "bgp", "name": "Inter-domain routing with BGP", "requires": ["distance_vector_routing"]},
-        {"id": "multicast_routing", "name": "Multicast routing: reverse-path forwarding, flood-and-prune"},
-        {"id": "adhoc_routing", "name": "Ad hoc routing: DSR, AODV and OLSR"}
-      ]},
       {"id": "icmp", "name": "ICMP, ping and traceroute", "requires": ["ip_forwarding_datagram"]},
       {"id": "mpls", "name": "MPLS and label-switched paths"}
+    ]},
+    {"id": "ip_addressing", "name": "IP addressing", "source": "syllabus", "children": [
+      {"id": "ipv4_subnetting_cidr", "name": "IPv4 addresses, subnetting and CIDR", "requires": ["base_conversion"]},
+      {"id": "nat_dhcp", "name": "NAT and DHCP", "requires": ["ipv4_subnetting_cidr"]},
+      {"id": "ipv6", "name": "IPv6 addressing and transition", "source": "syllabus", "requires": ["ipv4_subnetting_cidr"]}
+    ]},
+    {"id": "routing", "name": "Routing", "source": "syllabus", "children": [
+      {"id": "link_state_routing", "name": "Link-state routing and OSPF", "requires": ["dijkstra", "ip_forwarding_datagram"]},
+      {"id": "distance_vector_routing", "name": "Distance-vector routing and RIP", "requires": ["bellman_ford", "ip_forwarding_datagram"]},
+      {"id": "bgp", "name": "Inter-domain routing with BGP", "requires": ["distance_vector_routing"]},
+      {"id": "multicast_routing", "name": "Multicast routing: reverse-path forwarding, flood-and-prune"},
+      {"id": "adhoc_routing", "name": "Ad hoc routing: DSR, AODV and OLSR"}
     ]},
     {"id": "link_layer", "name": "Link layer", "source": "syllabus", "children": [
       {"id": "error_detection", "name": "Error detection: parity, checksum and CRC", "source": "syllabus", "requires": ["codes_bcd_gray_parity"]},
@@ -65,12 +65,10 @@
       {"id": "sdn", "name": "Software-defined networking: control and data plane separation", "source": "syllabus", "requires": ["routing"]},
       {"id": "nfv", "name": "Network function virtualisation", "source": "syllabus", "requires": ["sdn"]}
     ]},
-    {"id": "network_qos", "name": "Quality of service", "children": [
+    {"id": "network_qos", "name": "Quality of service and network security", "source": "inferred", "children": [
       {"id": "qos_service_classes", "name": "QoS service classes: CBR, VBR, ABR and best effort"},
       {"id": "leaky_token_bucket", "name": "Traffic shaping and policing: leaky bucket and token bucket"},
-      {"id": "intserv_diffserv", "name": "IntServ with RSVP and DiffServ"}
-    ]},
-    {"id": "cn_security", "name": "Network security", "children": [
+      {"id": "intserv_diffserv", "name": "IntServ with RSVP and DiffServ"},
       {"ref": "public_key_basics"}
     ]}
   ]

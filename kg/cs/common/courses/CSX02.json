@@ -9,7 +9,8 @@
     {"id": "c_programming_basics", "name": "Introduction and programming basics", "source": "syllabus", "children": [
       {"id": "c_program_structure", "name": "Structure of a C program: headers, main, compile-link-run"},
       {"id": "c_data_types", "name": "Primitive data types, sizes and variable declaration", "source": "syllabus"},
-      {"id": "c_formatted_io", "name": "Formatted input and output with printf and scanf"}
+      {"id": "c_formatted_io", "name": "Formatted input and output with printf and scanf"},
+      {"id": "programming_paradigms_overview", "name": "Compiled vs. interpreted and procedural vs. object-oriented languages"}
     ]},
     {"id": "c_expressions", "name": "Expressions", "source": "syllabus", "children": [
       {"id": "c_arithmetic_operators", "name": "Arithmetic, increment and decrement operators", "requires": ["c_data_types"]},
@@ -81,9 +82,6 @@
       {"id": "c_compile_errors", "name": "Reading compiler errors and warnings", "requires": ["c_program_structure"]},
       {"id": "c_runtime_debugging", "name": "Finding runtime bugs with a debugger or tracing", "requires": ["c_compile_errors"]},
       {"id": "c_error_handling", "name": "Checking return values and handling errors", "requires": ["c_function_definition_call"]}
-    ]},
-    {"id": "contemporary_languages", "name": "Contemporary programming languages and applications", "source": "syllabus", "children": [
-      {"id": "programming_paradigms_overview", "name": "Compiled vs. interpreted and procedural vs. object-oriented languages"}
     ]}
   ]
 }

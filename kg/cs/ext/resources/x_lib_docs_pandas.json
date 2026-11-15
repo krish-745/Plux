@@ -489,7 +489,7 @@
    "from_source": "xsrc_035353cb5b70",
    "covers": [
     {
-     "skill": "x_pandas_time_series",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -508,7 +508,7 @@
    "from_source": "xsrc_e8293cee2da3",
    "covers": [
     {
-     "skill": "x_pandas_text_columns",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -565,7 +565,7 @@
    "from_source": "xsrc_18ecbacb8286",
    "covers": [
     {
-     "skill": "x_pandas_multiindex",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -603,7 +603,7 @@
    "from_source": "xsrc_250c8eaf8467",
    "covers": [
     {
-     "skill": "x_pandas_categorical_nullable",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.7
     }
    ],
@@ -622,7 +622,7 @@
    "from_source": "xsrc_6fc8da0e9a01",
    "covers": [
     {
-     "skill": "x_pandas_categorical_nullable",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -679,7 +679,7 @@
    "from_source": "xsrc_cd4dfc7c5094",
    "covers": [
     {
-     "skill": "x_pandas_multiindex",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -698,7 +698,7 @@
    "from_source": "xsrc_56b156eb1da4",
    "covers": [
     {
-     "skill": "x_pandas_udfs_performance",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -774,7 +774,7 @@
    "from_source": "xsrc_b512e56e87d1",
    "covers": [
     {
-     "skill": "x_pandas_categorical_nullable",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -831,7 +831,7 @@
    "from_source": "xsrc_d06535e096dd",
    "covers": [
     {
-     "skill": "x_pandas_copy_on_write",
+     "skill": "x_python_for_ml_pandas",
      "w": 1
     }
    ],
@@ -869,7 +869,7 @@
    "from_source": "xsrc_eb87e4c53aa7",
    "covers": [
     {
-     "skill": "x_pandas_arrow_dtypes",
+     "skill": "x_python_for_ml_pandas",
      "w": 1
     }
    ],
@@ -907,7 +907,7 @@
    "from_source": "xsrc_ce746eab4f15",
    "covers": [
     {
-     "skill": "x_pandas_larger_than_memory",
+     "skill": "x_python_for_ml_pandas",
      "w": 1
     }
    ],
@@ -926,7 +926,7 @@
    "from_source": "xsrc_374ea61c4242",
    "covers": [
     {
-     "skill": "x_pandas_sparse_structures",
+     "skill": "x_python_for_ml_pandas",
      "w": 1
     }
    ],
@@ -945,7 +945,7 @@
    "from_source": "xsrc_3661d10c2bf1",
    "covers": [
     {
-     "skill": "x_pandas_text_columns",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -964,7 +964,7 @@
    "from_source": "xsrc_3d6833a0a6cc",
    "covers": [
     {
-     "skill": "x_pandas_time_series",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -983,7 +983,7 @@
    "from_source": "xsrc_e849351cc553",
    "covers": [
     {
-     "skill": "x_pandas_time_series",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -1002,7 +1002,7 @@
    "from_source": "xsrc_8f3630f46c25",
    "covers": [
     {
-     "skill": "x_pandas_udfs_performance",
+     "skill": "x_python_for_ml_pandas",
      "w": 0.8
     }
    ],
@@ -1040,7 +1040,7 @@
    "from_source": "xsrc_31a2b8c1eb82",
    "covers": [
     {
-     "skill": "x_pandas_rolling_windows",
+     "skill": "x_python_for_ml_pandas",
      "w": 1
     }
    ],

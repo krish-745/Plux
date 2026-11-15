@@ -39,9 +39,7 @@
       {"id": "dav_kmeans", "name": "k-means", "source": "syllabus", "requires": ["r_basics"]},
       {"id": "dav_dbscan", "name": "DBSCAN", "source": "syllabus", "requires": ["dav_kmeans"]},
       {"id": "dav_hierarchical", "name": "Hierarchical clustering", "source": "syllabus", "requires": ["dav_kmeans"]},
-      {"id": "dav_cluster_evaluation", "name": "Evaluating clusterings", "source": "syllabus", "requires": ["dav_kmeans"]}
-    ]},
-    {"id": "dav_applications", "name": "Real-world applications and case studies", "source": "syllabus", "children": [
+      {"id": "dav_cluster_evaluation", "name": "Evaluating clusterings", "source": "syllabus", "requires": ["dav_kmeans"]},
       {"id": "dav_case_studies", "name": "Industry case studies and a mini project", "source": "syllabus", "requires": ["chart_choice_principles", "dav_evaluation"]}
     ]}
   ]

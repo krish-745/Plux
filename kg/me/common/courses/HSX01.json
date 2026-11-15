@@ -24,11 +24,11 @@
       {"id": "communication_barriers", "name": "Communication barriers and remedies", "source": "syllabus", "requires": ["communication_types_forms"]},
       {"id": "intercultural_neutral_language", "name": "Intercultural communication and neutral language", "source": "syllabus", "requires": ["communication_barriers"]}
     ]},
-    {"id": "listening_reading", "name": "Listening and reading", "source": "syllabus", "children": [
-      {"id": "active_listening", "name": "Types of listening and active-listening strategies", "source": "syllabus", "requires": ["lsrw_skills"]},
-      {"id": "reading_comprehension", "name": "Reading comprehension, interpretation and critical analysis", "source": "syllabus", "requires": ["lsrw_skills"]}
-    ]},
     {"id": "comprehension_composition", "name": "Comprehension and composition", "source": "syllabus", "children": [
+      {"id": "listening_reading", "name": "Listening and reading", "source": "syllabus", "children": [
+        {"id": "active_listening", "name": "Types of listening and active-listening strategies", "source": "syllabus", "requires": ["lsrw_skills"]},
+        {"id": "reading_comprehension", "name": "Reading comprehension, interpretation and critical analysis", "source": "syllabus", "requires": ["lsrw_skills"]}
+      ]},
       {"id": "summarisation_precis", "name": "Summarisation and précis writing", "source": "syllabus", "requires": ["reading_comprehension"]},
       {"id": "business_letters", "name": "Business letters, notices, agendas and minutes", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
       {"id": "cv_resume", "name": "Writing a CV or résumé", "source": "syllabus", "requires": ["sentence_construction_agreement"]},

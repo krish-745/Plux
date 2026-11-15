@@ -1,0 +1,111 @@
+{
+ "course_id": "fnd_l1_customers",
+ "course_name": "Customers",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "fnd_l2_framing_a_problem",
+   "name": "Framing a problem",
+   "children": [
+    {
+     "id": "fnd_problem_statements",
+     "name": "Problem statements"
+    },
+    {
+     "id": "fnd_pain_vs_nice_to_have",
+     "name": "Pain vs nice-to-have"
+    },
+    {
+     "id": "fnd_assumption_mapping",
+     "name": "Assumption mapping"
+    },
+    {
+     "id": "fnd_riskiest_assumption",
+     "name": "Riskiest assumption"
+    },
+    {
+     "id": "fnd_problem_solution_fit",
+     "name": "Problem–solution fit"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_customer_interviews",
+   "name": "Customer interviews",
+   "children": [
+    {
+     "id": "fnd_the_mom_test",
+     "name": "The Mom Test"
+    },
+    {
+     "id": "fnd_open_ended_questions",
+     "name": "Open-ended questions"
+    },
+    {
+     "id": "fnd_avoiding_leading_questions",
+     "name": "Avoiding leading questions"
+    },
+    {
+     "id": "fnd_recruiting_interviewees",
+     "name": "Recruiting interviewees"
+    },
+    {
+     "id": "fnd_synthesis_and_affinity_mapping",
+     "name": "Synthesis & affinity mapping"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_picking_a_segment",
+   "name": "Picking a segment",
+   "children": [
+    {
+     "id": "fnd_market_segmentation",
+     "name": "Market segmentation"
+    },
+    {
+     "id": "fnd_picking_a_segment_personas",
+     "name": "Personas"
+    },
+    {
+     "id": "fnd_early_adopters",
+     "name": "Early adopters"
+    },
+    {
+     "id": "fnd_beachhead_market",
+     "name": "Beachhead market"
+    },
+    {
+     "id": "fnd_tam_sam_som",
+     "name": "TAM/SAM/SOM"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_jobs_to_be_done",
+   "name": "Jobs to be done",
+   "children": [
+    {
+     "id": "fnd_jtbd_framework",
+     "name": "JTBD framework"
+    },
+    {
+     "id": "fnd_job_statements",
+     "name": "Job statements"
+    },
+    {
+     "id": "fnd_forces_of_progress_push_pull_anxiety_habit",
+     "name": "Forces of progress (push/pull/anxiety/habit)"
+    },
+    {
+     "id": "fnd_competing_alternatives",
+     "name": "Competing alternatives"
+    }
+   ]
+  }
+ ]
+}

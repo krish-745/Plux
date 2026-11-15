@@ -43,13 +43,15 @@
       {"id": "outbreak_detection", "name": "Outbreak detection", "source": "syllabus", "requires": ["influence_maximization"]},
       {"id": "heterogeneous_networks", "name": "Heterogeneous social network mining", "source": "syllabus", "requires": ["sn_as_graphs"]}
     ]},
-    {"id": "opinion_dynamics", "name": "Opinion analysis on social networks", "source": "syllabus", "children": [
-      {"id": "contagion_opinion_formation", "name": "Contagion and opinion formation models", "source": "syllabus", "requires": ["cascades_threshold_models"]},
-      {"id": "coordination_cooperation", "name": "Coordination and cooperation games on networks", "source": "syllabus", "requires": ["saddle_point_pure"]}
-    ]},
-    {"id": "dynamic_networks", "name": "Dynamic networks, link prediction and social learning", "source": "syllabus", "children": [
-      {"id": "link_prediction", "name": "Link prediction with similarity heuristics and classifiers", "source": "syllabus", "requires": ["sn_as_graphs", "classification_metrics"]},
-      {"id": "social_learning", "name": "Social learning on networks", "source": "syllabus", "requires": ["contagion_opinion_formation"]}
+    {"id": "social_dynamics", "name": "Opinion dynamics, dynamic networks and link prediction", "children": [
+      {"id": "opinion_dynamics", "name": "Opinion analysis on social networks", "source": "syllabus", "children": [
+        {"id": "contagion_opinion_formation", "name": "Contagion and opinion formation models", "source": "syllabus", "requires": ["cascades_threshold_models"]},
+        {"id": "coordination_cooperation", "name": "Coordination and cooperation games on networks", "source": "syllabus", "requires": ["saddle_point_pure"]}
+      ]},
+      {"id": "dynamic_networks", "name": "Dynamic networks, link prediction and social learning", "source": "syllabus", "children": [
+        {"id": "link_prediction", "name": "Link prediction with similarity heuristics and classifiers", "source": "syllabus", "requires": ["sn_as_graphs", "classification_metrics"]},
+        {"id": "social_learning", "name": "Social learning on networks", "source": "syllabus", "requires": ["contagion_opinion_formation"]}
+      ]}
     ]}
   ]
 }

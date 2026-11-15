@@ -36,31 +36,8 @@
    "from_source": "xsrc_f4409559637a",
    "covers": [
     {
-     "skill": "x_react_components_props",
+     "skill": "x_component_lifecycle",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ccb0a3e7c092",
-   "title": "part1b",
-   "role": "teach",
-   "ord": 6,
-   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/1/en/part1b.md",
-   "licence": "CC-BY-NC-SA-3.0",
-   "from_source": "xsrc_ccb0a3e7c092",
-   "covers": [
-    {
-     "skill": "x_js_basics",
-     "w": 0.5
-    },
-    {
-     "skill": "x_js_modules",
-     "w": 0.3
     }
    ],
    "review": {
@@ -78,7 +55,7 @@
    "from_source": "xsrc_7e91bd391459",
    "covers": [
     {
-     "skill": "x_react_components_props",
+     "skill": "x_component_lifecycle",
      "w": 0.7
     }
    ],
@@ -97,7 +74,7 @@
    "from_source": "xsrc_5c2d79397bc8",
    "covers": [
     {
-     "skill": "x_react_state_events",
+     "skill": "x_react_next_js_hooks",
      "w": 0.7
     }
    ],
@@ -116,11 +93,11 @@
    "from_source": "xsrc_d202def352c5",
    "covers": [
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.5
     },
     {
-     "skill": "x_safe_deployment_rollback",
+     "skill": "x_blue_green_deploys",
      "w": 0.3
     }
    ],
@@ -139,7 +116,7 @@
    "from_source": "xsrc_a9dc41fd8e33",
    "covers": [
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.8
     }
    ],
@@ -158,7 +135,7 @@
    "from_source": "xsrc_7052107e7776",
    "covers": [
     {
-     "skill": "x_safe_deployment_rollback",
+     "skill": "x_blue_green_deploys",
      "w": 0.7
     }
    ],
@@ -177,7 +154,7 @@
    "from_source": "xsrc_f0e2d4ad2000",
    "covers": [
     {
-     "skill": "x_safe_deployment_rollback",
+     "skill": "x_blue_green_deploys",
      "w": 0.8
     }
    ],
@@ -196,7 +173,7 @@
    "from_source": "xsrc_8ebd0d80c68e",
    "covers": [
     {
-     "skill": "x_devtools_inspection",
+     "skill": "x_debugging_debuggers",
      "w": 0.5
     }
    ],
@@ -215,7 +192,7 @@
    "from_source": "xsrc_62fac34a57c4",
    "covers": [
     {
-     "skill": "x_react_state_events",
+     "skill": "x_react_next_js_hooks",
      "w": 0.7
     }
    ],
@@ -234,11 +211,11 @@
    "from_source": "xsrc_e6093485a766",
    "covers": [
     {
-     "skill": "x_fetch_api",
+     "skill": "x_promises_async_await",
      "w": 0.6
     },
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.3
     }
    ],
@@ -257,27 +234,8 @@
    "from_source": "xsrc_f76fbc115aaa",
    "covers": [
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_5859de7a8974",
-   "title": "part2e",
-   "role": "teach",
-   "ord": 34,
-   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/2/en/part2e.md",
-   "licence": "CC-BY-NC-SA-3.0",
-   "from_source": "xsrc_5859de7a8974",
-   "covers": [
-    {
-     "skill": "x_react_styling",
-     "w": 0.8
     }
    ],
    "review": {
@@ -295,7 +253,7 @@
    "from_source": "xsrc_2d21d77d8121",
    "covers": [
     {
-     "skill": "x_node_runtime",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -314,12 +272,8 @@
    "from_source": "xsrc_a8eda951bca6",
    "covers": [
     {
-     "skill": "x_express_routing",
-     "w": 0.6
-    },
-    {
-     "skill": "x_express_app_middleware",
-     "w": 0.3
+     "skill": "x_node_js_express",
+     "w": 0.9
     }
    ],
    "review": {
@@ -337,11 +291,11 @@
    "from_source": "xsrc_87316fe45d55",
    "covers": [
     {
-     "skill": "x_express_forms_validation",
+     "skill": "x_node_js_express",
      "w": 0.4
     },
     {
-     "skill": "x_mongoose_models",
+     "skill": "x_nosql_mongodb",
      "w": 0.4
     }
    ],
@@ -360,12 +314,8 @@
    "from_source": "xsrc_c6585f3bd88e",
    "covers": [
     {
-     "skill": "x_node_runtime",
-     "w": 0.5
-    },
-    {
-     "skill": "x_express_app_middleware",
-     "w": 0.3
+     "skill": "x_node_js_express",
+     "w": 0.8
     }
    ],
    "review": {
@@ -383,7 +333,7 @@
    "from_source": "xsrc_2952bb6445ae",
    "covers": [
     {
-     "skill": "x_api_integration_testing",
+     "skill": "x_testing_integration",
      "w": 0.8
     }
    ],
@@ -421,7 +371,7 @@
    "from_source": "xsrc_4fb2cbd18f79",
    "covers": [
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.8
     }
    ],
@@ -440,11 +390,11 @@
    "from_source": "xsrc_1fe6904698c8",
    "covers": [
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.4
     },
     {
-     "skill": "x_react_controlled_inputs",
+     "skill": "x_react_next_js_hooks",
      "w": 0.3
     }
    ],
@@ -463,7 +413,7 @@
    "from_source": "xsrc_d55da398b215",
    "covers": [
     {
-     "skill": "x_unit_testing_react",
+     "skill": "x_testing_unit",
      "w": 0.8
     }
    ],
@@ -482,7 +432,7 @@
    "from_source": "xsrc_8a9a0f9f6912",
    "covers": [
     {
-     "skill": "x_e2e_testing",
+     "skill": "x_testing_e2e",
      "w": 0.8
     }
    ],
@@ -501,7 +451,7 @@
    "from_source": "xsrc_7de15d9109d1",
    "covers": [
     {
-     "skill": "x_react_router",
+     "skill": "x_react_next_js_routing",
      "w": 0.8
     }
    ],
@@ -520,7 +470,7 @@
    "from_source": "xsrc_3dc0dfa1426e",
    "covers": [
     {
-     "skill": "x_react_global_state",
+     "skill": "x_state_management_redux",
      "w": 0.7
     }
    ],
@@ -539,7 +489,7 @@
    "from_source": "xsrc_78a3936d7717",
    "covers": [
     {
-     "skill": "x_react_global_state",
+     "skill": "x_state_management_redux",
      "w": 0.8
     }
    ],
@@ -558,7 +508,7 @@
    "from_source": "xsrc_34dad2e7acaa",
    "covers": [
     {
-     "skill": "x_react_server_state",
+     "skill": "x_react_query",
      "w": 0.8
     }
    ],
@@ -577,7 +527,7 @@
    "from_source": "xsrc_9ad92f091515",
    "covers": [
     {
-     "skill": "x_react_global_state",
+     "skill": "x_state_management_redux",
      "w": 0.7
     }
    ],
@@ -596,7 +546,7 @@
    "from_source": "xsrc_49530f40cf28",
    "covers": [
     {
-     "skill": "x_react_effects_refs",
+     "skill": "x_react_next_js_hooks",
      "w": 0.8
     }
    ],
@@ -615,7 +565,7 @@
    "from_source": "xsrc_90777d8f7b5e",
    "covers": [
     {
-     "skill": "x_react_class_components",
+     "skill": "x_component_lifecycle",
      "w": 0.8
     }
    ],
@@ -634,11 +584,11 @@
    "from_source": "xsrc_2daeee33265c",
    "covers": [
     {
-     "skill": "x_node_postgres_queries",
+     "skill": "x_relational_dbs_postgresql",
      "w": 0.4
     },
     {
-     "skill": "x_express_routing",
+     "skill": "x_node_js_express",
      "w": 0.3
     }
    ],

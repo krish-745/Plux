@@ -31,6 +31,8 @@ EXTS = set(MIME)  # pptx is read locally for free
 
 
 def pages(path):
+    if path.suffix.lower() == ".md":  # chandra OCR text from the raw folder: one marker per page
+        return len(re.findall(r"(?m)^<!-- page \d+ -->", path.read_text(encoding="utf-8", errors="ignore")))
     if path.suffix.lower() != ".pdf":
         return 1
     out = subprocess.run(["pdfinfo", str(path)], capture_output=True, text=True, errors="ignore").stdout
@@ -110,17 +112,23 @@ def plan():
     for f in sorted(KG.glob("*/program.json")):
         p = json.loads(f.read_text(encoding="utf-8"))
         progs |= {c for cs in [*p["semesters"].values(), *p.get("electives", {}).values()] for c in cs}
-    seen, files = set(), []
-    for row in catalog_rows:
+    # OCR text already in the raw folder (.md, chandra). source_path names the original it was made from:
+    # that original takes the text (f["md"]) and the .md itself is not listed again. Originals come first.
+    md_of = {r["source_path"]: RAW / r["path"] for r in catalog_rows if r["path"].endswith(".md") and r.get("source_path")}
+    seen, files, listed = set(), [], set()
+    for row in sorted(catalog_rows, key=lambda r: r["path"].endswith(".md")):
         p = RAW / row["path"]
         sha = by12.get(row["sha256_12"])
-        if not sha or sha in seen or p.suffix.lower() not in EXTS | {".pptx"}:
+        if not sha or sha in seen or p.suffix.lower() not in EXTS | {".pptx", ".md"}:
+            continue
+        if p.suffix == ".md" and row.get("source_path") in listed:
             continue
         r = inv[sha]
         if sha in done:
             sc, kind = done[sha]["scope"], done[sha]["kind"]
             # files were renamed after the first clean: keep the hint and folder it saw
             hint, folder = (prior[sha]["course_hint"], prior[sha]["folder"]) if sha in prior else (PAIRED.get(r["course"], r["course"]), p.parent.name)
+            hint = old.get(hint, hint)
         else:
             code = PAIRED.get(r["course"], r["course"])
             code = old.get(code, code)
@@ -129,7 +137,11 @@ def plan():
                 continue
             sc, kind, folder, hint = (GRAPH if dept else "common"), ("assessment" if r["kind"] in ASSESS_KINDS else "notes"), p.parent.name, code
         seen.add(sha)
-        files.append({"path": p, "folder": folder, "hint": hint, "sha": sha, "scope": sc, "kind": kind, "pages": pages(p)})
+        listed.add(row["path"])
+        f = {"path": p, "folder": folder, "hint": hint, "sha": sha, "scope": sc, "kind": kind, "pages": pages(p)}
+        if md := (p if p.suffix == ".md" else md_of.get(row["path"])):
+            f["md"] = md  # text exists: import_md.py brings it in, never uploaded
+        files.append(f)
     order = {(GRAPH, "assessment"): 0, (GRAPH, "notes"): 1, ("common", "assessment"): 2, ("common", "notes"): 3}
     return sorted(files, key=lambda f: (order[f["scope"], f["kind"]], f["path"].as_posix()))
 
@@ -215,7 +227,9 @@ def main():
     if a.files:
         want = {Path(p).resolve() for p in a.files}
         files = [f for f in files if f["path"].resolve() in want]
-    todo = [f for f in files if not (OUT / f["sha"] / "result.md").exists()][:a.limit]
+    if waiting := sum(1 for f in files if "md" in f and not (OUT / f["sha"] / "result.md").exists()):
+        print(f"{waiting} files have OCR text in the raw folder: run pipeline/import_md.py (free)")
+    todo = [f for f in files if "md" not in f and not (OUT / f["sha"] / "result.md").exists()][:a.limit]
 
     groups = {}
     for f in files:

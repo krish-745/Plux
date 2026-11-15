@@ -223,7 +223,7 @@
    "from_source": "xsrc_9f20e19fe31c",
    "covers": [
     {
-     "skill": "x_dataset_annotation_curation",
+     "skill": "x_annotation_tools",
      "w": 0.8
     }
    ],
@@ -242,7 +242,7 @@
    "from_source": "xsrc_d4a998aba1f3",
    "covers": [
     {
-     "skill": "x_dataset_annotation_curation",
+     "skill": "x_annotation_tools",
      "w": 0.8
     }
    ],
@@ -261,7 +261,7 @@
    "from_source": "xsrc_d46bc272c870",
    "covers": [
     {
-     "skill": "x_dataset_annotation_curation",
+     "skill": "x_annotation_tools",
      "w": 0.8
     }
    ],
@@ -280,7 +280,7 @@
    "from_source": "xsrc_d3b6d62678a7",
    "covers": [
     {
-     "skill": "x_dataset_annotation_curation",
+     "skill": "x_annotation_tools",
      "w": 0.8
     }
    ],
@@ -299,7 +299,7 @@
    "from_source": "xsrc_10e7ca6036ba",
    "covers": [
     {
-     "skill": "x_dataset_annotation_curation",
+     "skill": "x_annotation_tools",
      "w": 0.8
     }
    ],
@@ -318,7 +318,7 @@
    "from_source": "xsrc_8ae9d25dbf65",
    "covers": [
     {
-     "skill": "x_dataset_annotation_curation",
+     "skill": "x_annotation_tools",
      "w": 0.8
     }
    ],
@@ -356,7 +356,7 @@
    "from_source": "xsrc_3559db4bbd56",
    "covers": [
     {
-     "skill": "x_chat_template_formatting",
+     "skill": "x_instruction_tuning",
      "w": 0.8
     }
    ],
@@ -413,7 +413,7 @@
    "from_source": "xsrc_35a8f1489348",
    "covers": [
     {
-     "skill": "x_llm_benchmark_evaluation",
+     "skill": "x_llm_evaluation_benchmarks",
      "w": 0.8
     }
    ],
@@ -489,7 +489,7 @@
    "from_source": "xsrc_8c62c68a4461",
    "covers": [
     {
-     "skill": "x_grpo_policy_optimisation",
+     "skill": "x_fine_tuning_rlhf",
      "w": 0.8
     }
    ],
@@ -508,7 +508,7 @@
    "from_source": "xsrc_e731d6d5f611",
    "covers": [
     {
-     "skill": "x_grpo_policy_optimisation",
+     "skill": "x_fine_tuning_rlhf",
      "w": 0.8
     }
    ],
@@ -527,7 +527,7 @@
    "from_source": "xsrc_9f6063994d27",
    "covers": [
     {
-     "skill": "x_grpo_policy_optimisation",
+     "skill": "x_fine_tuning_rlhf",
      "w": 0.8
     }
    ],
@@ -546,7 +546,7 @@
    "from_source": "xsrc_f6fbeb14e966",
    "covers": [
     {
-     "skill": "x_grpo_policy_optimisation",
+     "skill": "x_fine_tuning_rlhf",
      "w": 0.8
     }
    ],
@@ -565,7 +565,7 @@
    "from_source": "xsrc_4ca163945a65",
    "covers": [
     {
-     "skill": "x_grpo_policy_optimisation",
+     "skill": "x_fine_tuning_rlhf",
      "w": 0.8
     }
    ],
@@ -630,7 +630,7 @@
    "from_source": "xsrc_1760241b7718",
    "covers": [
     {
-     "skill": "x_padding_attention_masks",
+     "skill": "x_self_attention",
      "w": 0.8
     }
    ],
@@ -668,7 +668,7 @@
    "from_source": "xsrc_b6f7ed02f382",
    "covers": [
     {
-     "skill": "x_llm_inference_serving",
+     "skill": "x_inference_optimization_vllm",
      "w": 0.8
     }
    ],
@@ -836,7 +836,7 @@
    "from_source": "xsrc_357027a04860",
    "covers": [
     {
-     "skill": "x_model_hub_sharing",
+     "skill": "x_hugging_face_transformers",
      "w": 0.8
     }
    ],
@@ -855,7 +855,7 @@
    "from_source": "xsrc_3ff81376da42",
    "covers": [
     {
-     "skill": "x_model_hub_sharing",
+     "skill": "x_hugging_face_transformers",
      "w": 0.8
     }
    ],
@@ -874,7 +874,7 @@
    "from_source": "xsrc_dde17f135b3b",
    "covers": [
     {
-     "skill": "x_model_hub_sharing",
+     "skill": "x_hugging_face_transformers",
      "w": 0.8
     }
    ],
@@ -893,7 +893,7 @@
    "from_source": "xsrc_c49b07550183",
    "covers": [
     {
-     "skill": "x_model_hub_sharing",
+     "skill": "x_hugging_face_transformers",
      "w": 0.8
     }
    ],
@@ -914,25 +914,6 @@
     {
      "skill": "data_cleaning_integration",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_fa7c57212a4d",
-   "title": "5",
-   "role": "teach",
-   "ord": 61,
-   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter5/5.mdx",
-   "licence": "Apache-2.0",
-   "from_source": "xsrc_fa7c57212a4d",
-   "covers": [
-    {
-     "skill": "x_text_dataset_building",
-     "w": 0.8
     }
    ],
    "review": {
@@ -1175,7 +1156,7 @@
    "from_source": "xsrc_3d1d5fa7306e",
    "covers": [
     {
-     "skill": "x_masked_lm_pretraining",
+     "skill": "x_pretrained_models_bert",
      "w": 0.8
     }
    ],
@@ -1292,25 +1273,6 @@
    }
   },
   {
-   "id": "r_f298aedeeedd",
-   "title": "7",
-   "role": "teach",
-   "ord": 92,
-   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter8/7.mdx",
-   "licence": "Apache-2.0",
-   "from_source": "xsrc_f298aedeeedd",
-   "covers": [
-    {
-     "skill": "x_exceptions_tracebacks",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_daa36eaf01e7",
    "title": "5",
    "role": "teach",
@@ -1320,7 +1282,7 @@
    "from_source": "xsrc_daa36eaf01e7",
    "covers": [
     {
-     "skill": "x_model_hub_sharing",
+     "skill": "x_hugging_face_transformers",
      "w": 0.8
     }
    ],

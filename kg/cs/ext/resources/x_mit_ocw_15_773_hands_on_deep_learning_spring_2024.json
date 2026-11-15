@@ -634,12 +634,12 @@
    "from_source": "xsrc_db54c7efe1cb",
    "covers": [
     {
-     "skill": "backpropagation",
-     "w": 0.3
-    },
-    {
      "skill": "stochastic_gradient_descent",
      "w": 0.4
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.3
     },
     {
      "skill": "loss_functions",

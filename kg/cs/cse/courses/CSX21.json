@@ -6,11 +6,11 @@
   "ltpc": "3-0-3-4.5",
   "credits": 4.5,
   "topics": [
-    {"id": "ml_fundamentals", "name": "Understanding machine learning", "source": "syllabus", "children": [
-      {"id": "ml_definition_tasks", "name": "Definition and tasks: classification, regression, prediction, clustering", "source": "syllabus", "requires": ["supervised_vs_unsupervised"]},
-      {"id": "semi_supervised_learning", "name": "Semi-supervised learning", "source": "syllabus", "requires": ["ml_definition_tasks"]}
-    ]},
     {"id": "generalization", "name": "Learning to generalise", "source": "syllabus", "children": [
+      {"id": "ml_fundamentals", "name": "Understanding machine learning", "source": "syllabus", "children": [
+        {"id": "ml_definition_tasks", "name": "Definition and tasks: classification, regression, prediction, clustering", "source": "syllabus", "requires": ["supervised_vs_unsupervised"]},
+        {"id": "semi_supervised_learning", "name": "Semi-supervised learning", "source": "syllabus", "requires": ["ml_definition_tasks"]}
+      ]},
       {"ref": "overfitting_underfitting"},
       {"id": "bias_variance_decomposition", "name": "Bias-variance decomposition of expected error", "source": "syllabus", "requires": ["overfitting_underfitting", "expectation_variance"]},
       {"id": "regularization_l1_l2", "name": "Regularisation: ridge (L2) and lasso (L1)", "source": "syllabus", "requires": ["overfitting_underfitting", "linear_regression"]}

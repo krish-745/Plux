@@ -17,12 +17,8 @@
    "from_source": "xsrc_1888dd96798c",
    "covers": [
     {
-     "skill": "x_a11y_testing",
-     "w": 0.5
-    },
-    {
-     "skill": "x_a11y_principles",
-     "w": 0.3
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.8
     }
    ],
    "review": {
@@ -40,7 +36,7 @@
    "from_source": "xsrc_6aea152f7797",
    "covers": [
     {
-     "skill": "x_a11y_principles",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.6
     }
    ],
@@ -59,7 +55,7 @@
    "from_source": "xsrc_538c5f10a123",
    "covers": [
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.7
     }
    ],
@@ -78,7 +74,7 @@
    "from_source": "xsrc_ffae5151abfc",
    "covers": [
     {
-     "skill": "x_a11y_principles",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.6
     }
    ],
@@ -97,7 +93,7 @@
    "from_source": "xsrc_85846d7c7ffc",
    "covers": [
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.7
     }
    ],
@@ -116,7 +112,7 @@
    "from_source": "xsrc_ab31e55bb7d0",
    "covers": [
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.8
     }
    ],
@@ -135,7 +131,7 @@
    "from_source": "xsrc_5e9d184a7978",
    "covers": [
     {
-     "skill": "x_a11y_testing",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.8
     }
    ],
@@ -154,7 +150,7 @@
    "from_source": "xsrc_9e37dc15ad91",
    "covers": [
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.8
     }
    ],
@@ -173,7 +169,7 @@
    "from_source": "xsrc_ff862c514a08",
    "covers": [
     {
-     "skill": "x_a11y_principles",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.8
     }
    ],
@@ -192,7 +188,7 @@
    "from_source": "xsrc_60651ebe6813",
    "covers": [
     {
-     "skill": "x_css_flexbox",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -211,7 +207,7 @@
    "from_source": "xsrc_362d9610ea2f",
    "covers": [
     {
-     "skill": "x_css_flow_floats_positioning",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -230,12 +226,8 @@
    "from_source": "xsrc_20ae611af510",
    "covers": [
     {
-     "skill": "x_css_flow_floats_positioning",
-     "w": 0.4
-    },
-    {
-     "skill": "x_css_flex_grid_choice",
-     "w": 0.3
+     "skill": "x_css_flexbox_grid",
+     "w": 0.7
     }
    ],
    "review": {
@@ -253,7 +245,7 @@
    "from_source": "xsrc_48e86ac5fbf8",
    "covers": [
     {
-     "skill": "x_css_grid",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -272,12 +264,8 @@
    "from_source": "xsrc_2f115a95e407",
    "covers": [
     {
-     "skill": "x_css_flex_grid_choice",
-     "w": 0.5
-    },
-    {
-     "skill": "x_css_grid",
-     "w": 0.3
+     "skill": "x_css_flexbox_grid",
+     "w": 0.8
     }
    ],
    "review": {
@@ -295,7 +283,7 @@
    "from_source": "xsrc_e51ddf994b0e",
    "covers": [
     {
-     "skill": "x_css_flow_floats_positioning",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -314,7 +302,7 @@
    "from_source": "xsrc_224172796f22",
    "covers": [
     {
-     "skill": "x_css_flow_floats_positioning",
+     "skill": "x_css_flexbox_grid",
      "w": 0.6
     }
    ],
@@ -333,7 +321,7 @@
    "from_source": "xsrc_ea2093b515da",
    "covers": [
     {
-     "skill": "x_css_responsive_layout",
+     "skill": "x_responsive_design",
      "w": 0.8
     }
    ],
@@ -352,7 +340,7 @@
    "from_source": "xsrc_fcc05b0e1aea",
    "covers": [
     {
-     "skill": "x_css_responsive_layout",
+     "skill": "x_responsive_design",
      "w": 0.8
     }
    ],
@@ -371,7 +359,7 @@
    "from_source": "xsrc_44c542061a70",
    "covers": [
     {
-     "skill": "x_css_flow_floats_positioning",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -390,7 +378,7 @@
    "from_source": "xsrc_f43151b74dd1",
    "covers": [
     {
-     "skill": "x_css_flow_floats_positioning",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -409,7 +397,7 @@
    "from_source": "xsrc_9bfb00cc5d87",
    "covers": [
     {
-     "skill": "x_css_responsive_layout",
+     "skill": "x_responsive_design",
      "w": 0.8
     }
    ],
@@ -428,7 +416,7 @@
    "from_source": "xsrc_2013f5fff2eb",
    "covers": [
     {
-     "skill": "x_css_flexbox",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -447,7 +435,7 @@
    "from_source": "xsrc_fc88fc09047d",
    "covers": [
     {
-     "skill": "x_css_flow_floats_positioning",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -466,7 +454,7 @@
    "from_source": "xsrc_1b52a7f73c81",
    "covers": [
     {
-     "skill": "x_css_grid",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -485,7 +473,7 @@
    "from_source": "xsrc_914436f20fc9",
    "covers": [
     {
-     "skill": "x_css_flow_floats_positioning",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -504,7 +492,7 @@
    "from_source": "xsrc_1b01065c71fb",
    "covers": [
     {
-     "skill": "x_css_responsive_layout",
+     "skill": "x_responsive_design",
      "w": 0.8
     }
    ],
@@ -523,7 +511,7 @@
    "from_source": "xsrc_95fe6255fef6",
    "covers": [
     {
-     "skill": "x_a11y_keyboard_focus",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.7
     }
    ],
@@ -542,7 +530,7 @@
    "from_source": "xsrc_884a1772ca95",
    "covers": [
     {
-     "skill": "x_react_components_props",
+     "skill": "x_component_lifecycle",
      "w": 0.8
     }
    ],
@@ -561,7 +549,7 @@
    "from_source": "xsrc_938f6d471f6f",
    "covers": [
     {
-     "skill": "x_react_components_props",
+     "skill": "x_component_lifecycle",
      "w": 0.5
     }
    ],
@@ -580,7 +568,7 @@
    "from_source": "xsrc_505222e749f9",
    "covers": [
     {
-     "skill": "x_react_state_events",
+     "skill": "x_react_next_js_hooks",
      "w": 0.8
     }
    ],
@@ -599,45 +587,7 @@
    "from_source": "xsrc_dc5eb546574b",
    "covers": [
     {
-     "skill": "x_react_components_props",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_270087dc4d5c",
-   "title": "index",
-   "role": "teach",
-   "ord": 46,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/frameworks_libraries/react_todo_list_beginning/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_270087dc4d5c",
-   "covers": [
-    {
-     "skill": "x_react_styling",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8a474e303157",
-   "title": "index",
-   "role": "teach",
-   "ord": 48,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/scripting/a_first_splash/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_8a474e303157",
-   "covers": [
-    {
-     "skill": "x_js_basics",
+     "skill": "x_component_lifecycle",
      "w": 0.8
     }
    ],
@@ -736,7 +686,7 @@
    "from_source": "xsrc_15bb8ed88b82",
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.8
     }
    ],
@@ -755,7 +705,7 @@
    "from_source": "xsrc_6bab561da86d",
    "covers": [
     {
-     "skill": "x_dom_events",
+     "skill": "x_javascript_and_dom_events",
      "w": 0.8
     }
    ],
@@ -774,7 +724,7 @@
    "from_source": "xsrc_4ca4d835f1a6",
    "covers": [
     {
-     "skill": "x_dom_events",
+     "skill": "x_javascript_and_dom_events",
      "w": 0.8
     }
    ],
@@ -816,11 +766,7 @@
    "from_source": "xsrc_efe9c33d44e4",
    "covers": [
     {
-     "skill": "x_js_arrays_strings",
-     "w": 0.5
-    },
-    {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.3
     }
    ],
@@ -839,11 +785,11 @@
    "from_source": "xsrc_60273bc30075",
    "covers": [
     {
-     "skill": "x_dom_events",
+     "skill": "x_javascript_and_dom_events",
      "w": 0.5
     },
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.4
     }
    ],
@@ -862,11 +808,7 @@
    "from_source": "xsrc_25343fe89a2c",
    "covers": [
     {
-     "skill": "x_js_basics",
-     "w": 0.6
-    },
-    {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 0.3
     }
    ],
@@ -885,7 +827,7 @@
    "from_source": "xsrc_fe1826493298",
    "covers": [
     {
-     "skill": "x_fetch_api",
+     "skill": "x_promises_async_await",
      "w": 0.5
     }
    ],
@@ -954,26 +896,7 @@
    "from_source": "xsrc_57eb97283e38",
    "covers": [
     {
-     "skill": "x_fetch_api",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_707c75b1f993",
-   "title": "index",
-   "role": "teach",
-   "ord": 64,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/scripting/object_basics/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_707c75b1f993",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
+     "skill": "x_promises_async_await",
      "w": 0.8
     }
    ],
@@ -1029,25 +952,6 @@
    }
   },
   {
-   "id": "r_3946cb7caa4a",
-   "title": "index",
-   "role": "teach",
-   "ord": 67,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/scripting/strings/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_3946cb7caa4a",
-   "covers": [
-    {
-     "skill": "x_js_arrays_strings",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_617ab584c715",
    "title": "index",
    "role": "teach",
@@ -1095,11 +999,11 @@
    "from_source": "xsrc_f302b0cba93d",
    "covers": [
     {
-     "skill": "x_dom_events",
+     "skill": "x_javascript_and_dom_events",
      "w": 0.5
     },
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.4
     }
    ],
@@ -1141,7 +1045,7 @@
    "from_source": "xsrc_a2b0cf34620d",
    "covers": [
     {
-     "skill": "x_fetch_api",
+     "skill": "x_promises_async_await",
      "w": 0.5
     }
    ],
@@ -1197,44 +1101,6 @@
    }
   },
   {
-   "id": "r_972c3a2dd267",
-   "title": "index",
-   "role": "teach",
-   "ord": 76,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/scripting/test_your_skills/object_basics/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_972c3a2dd267",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f89cf21eae25",
-   "title": "index",
-   "role": "teach",
-   "ord": 77,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/scripting/test_your_skills/strings/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_f89cf21eae25",
-   "covers": [
-    {
-     "skill": "x_js_arrays_strings",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_cc39b81449ac",
    "title": "index",
    "role": "teach",
@@ -1246,25 +1112,6 @@
     {
      "skill": "c_data_types",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_25a3ec2f3b31",
-   "title": "index",
-   "role": "teach",
-   "ord": 79,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/scripting/useful_string_methods/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_25a3ec2f3b31",
-   "covers": [
-    {
-     "skill": "x_js_arrays_strings",
-     "w": 0.8
     }
    ],
    "review": {
@@ -1288,25 +1135,6 @@
     {
      "skill": "c_scope_lifetime",
      "w": 0.2
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_6228a40a77e3",
-   "title": "index",
-   "role": "teach",
-   "ord": 81,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/scripting/what_is_javascript/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_6228a40a77e3",
-   "covers": [
-    {
-     "skill": "x_js_basics",
-     "w": 0.6
     }
    ],
    "review": {
@@ -1343,7 +1171,7 @@
    "from_source": "xsrc_e439488bf4bc",
    "covers": [
     {
-     "skill": "x_html_text_links",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1362,7 +1190,7 @@
    "from_source": "xsrc_bd5e80fbf1bf",
    "covers": [
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1381,7 +1209,7 @@
    "from_source": "xsrc_a06bff2f7dff",
    "covers": [
     {
-     "skill": "x_html_text_links",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1400,7 +1228,7 @@
    "from_source": "xsrc_a3ac151810a7",
    "covers": [
     {
-     "skill": "x_devtools_inspection",
+     "skill": "x_debugging_debuggers",
      "w": 0.8
     }
    ],
@@ -1419,7 +1247,7 @@
    "from_source": "xsrc_7de3db90fedf",
    "covers": [
     {
-     "skill": "x_html_text_links",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1438,7 +1266,7 @@
    "from_source": "xsrc_6969ec848916",
    "covers": [
     {
-     "skill": "x_html_form_controls",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1457,7 +1285,7 @@
    "from_source": "xsrc_11cf62ed015e",
    "covers": [
     {
-     "skill": "x_html_text_links",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1476,7 +1304,7 @@
    "from_source": "xsrc_b6a10716a590",
    "covers": [
     {
-     "skill": "x_html_form_controls",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1495,7 +1323,7 @@
    "from_source": "xsrc_71f9a1752978",
    "covers": [
     {
-     "skill": "x_html_images_media",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1514,26 +1342,7 @@
    "from_source": "xsrc_919b7f9a3331",
    "covers": [
     {
-     "skill": "x_html_images_media",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_01d134a45d01",
-   "title": "index",
-   "role": "teach",
-   "ord": 95,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/structuring_content/including_vector_graphics_in_html/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_01d134a45d01",
-   "covers": [
-    {
-     "skill": "x_svg_on_web",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1552,7 +1361,7 @@
    "from_source": "xsrc_95cfb0154458",
    "covers": [
     {
-     "skill": "x_html_text_links",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1571,12 +1380,8 @@
    "from_source": "xsrc_f890ee2a6e75",
    "covers": [
     {
-     "skill": "x_html_document_structure",
-     "w": 0.5
-    },
-    {
-     "skill": "x_html_text_links",
-     "w": 0.4
+     "skill": "x_html_semantics",
+     "w": 0.9
     }
    ],
    "review": {
@@ -1594,7 +1399,7 @@
    "from_source": "xsrc_4df2876ef50e",
    "covers": [
     {
-     "skill": "x_html_images_media",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1613,11 +1418,11 @@
    "from_source": "xsrc_18da452ad0bf",
    "covers": [
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.5
     },
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.3
     }
    ],
@@ -1636,11 +1441,11 @@
    "from_source": "xsrc_0f0d4d820066",
    "covers": [
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.5
     },
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.3
     }
    ],
@@ -1659,7 +1464,7 @@
    "from_source": "xsrc_055d2b4f1b15",
    "covers": [
     {
-     "skill": "x_html_text_links",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1678,7 +1483,7 @@
    "from_source": "xsrc_00dec449bb84",
    "covers": [
     {
-     "skill": "x_html_images_media",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1697,7 +1502,7 @@
    "from_source": "xsrc_46f81f9a662a",
    "covers": [
     {
-     "skill": "x_html_form_labels_validation",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1716,7 +1521,7 @@
    "from_source": "xsrc_57317c2ad723",
    "covers": [
     {
-     "skill": "x_html_text_links",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1735,7 +1540,7 @@
    "from_source": "xsrc_376f1662c052",
    "covers": [
     {
-     "skill": "x_html_images_media",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1754,7 +1559,7 @@
    "from_source": "xsrc_e2df82ebe318",
    "covers": [
     {
-     "skill": "x_html_text_links",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1773,7 +1578,7 @@
    "from_source": "xsrc_d5e4b5a45c47",
    "covers": [
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -1792,26 +1597,7 @@
    "from_source": "xsrc_32c7405fc228",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_5cc4ea0ce751",
-   "title": "index",
-   "role": "teach",
-   "ord": 114,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/styling_basics/backgrounds_and_borders/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_5cc4ea0ce751",
-   "covers": [
-    {
-     "skill": "x_css_text_backgrounds",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -1830,7 +1616,7 @@
    "from_source": "xsrc_dad53db6f5e1",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -1849,7 +1635,7 @@
    "from_source": "xsrc_db954da7e2a7",
    "covers": [
     {
-     "skill": "x_css_box_model",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -1868,7 +1654,7 @@
    "from_source": "xsrc_4a1f167de49e",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -1887,7 +1673,7 @@
    "from_source": "xsrc_0e5c1ff1f207",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -1906,7 +1692,7 @@
    "from_source": "xsrc_cf05145a0ce4",
    "covers": [
     {
-     "skill": "x_devtools_inspection",
+     "skill": "x_debugging_debuggers",
      "w": 0.8
     }
    ],
@@ -1925,12 +1711,8 @@
    "from_source": "xsrc_60fd1eb60e5a",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
-     "w": 0.5
-    },
-    {
-     "skill": "x_css_box_model",
-     "w": 0.4
+     "skill": "x_css_flexbox_grid",
+     "w": 0.9
     }
    ],
    "review": {
@@ -1948,7 +1730,7 @@
    "from_source": "xsrc_19133bbcfd8b",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.6
     }
    ],
@@ -1967,7 +1749,7 @@
    "from_source": "xsrc_228e89117387",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -1986,11 +1768,7 @@
    "from_source": "xsrc_0d0823a10f22",
    "covers": [
     {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.5
-    },
-    {
-     "skill": "x_css_responsive_images",
+     "skill": "x_responsive_design",
      "w": 0.3
     }
    ],
@@ -2009,31 +1787,8 @@
    "from_source": "xsrc_431d8ba9bf16",
    "covers": [
     {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.4
-    },
-    {
-     "skill": "x_css_responsive_images",
+     "skill": "x_responsive_design",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_847f0f7a806e",
-   "title": "index",
-   "role": "teach",
-   "ord": 127,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/styling_basics/organizing/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_847f0f7a806e",
-   "covers": [
-    {
-     "skill": "x_css_tooling",
-     "w": 0.6
     }
    ],
    "review": {
@@ -2051,7 +1806,7 @@
    "from_source": "xsrc_52df89dc9a8a",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -2070,12 +1825,8 @@
    "from_source": "xsrc_149de1ee1b2b",
    "covers": [
     {
-     "skill": "x_css_box_model",
+     "skill": "x_css_flexbox_grid",
      "w": 0.5
-    },
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.3
     }
    ],
    "review": {
@@ -2093,50 +1844,8 @@
    "from_source": "xsrc_8d320a55ac24",
    "covers": [
     {
-     "skill": "x_css_functions_clamp",
-     "w": 0.5
-    },
-    {
-     "skill": "x_css_box_model",
+     "skill": "x_css_flexbox_grid",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f5f6a5409b49",
-   "title": "index",
-   "role": "teach",
-   "ord": 132,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/styling_basics/styling_a_bio_page/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_f5f6a5409b49",
-   "covers": [
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_dbbd0e9f01a2",
-   "title": "index",
-   "role": "teach",
-   "ord": 134,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/styling_basics/test_your_skills/backgrounds_and_borders/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_dbbd0e9f01a2",
-   "covers": [
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.8
     }
    ],
    "review": {
@@ -2154,7 +1863,7 @@
    "from_source": "xsrc_b441841a888b",
    "covers": [
     {
-     "skill": "x_css_box_model",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -2173,7 +1882,7 @@
    "from_source": "xsrc_9f56145ca119",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -2192,11 +1901,7 @@
    "from_source": "xsrc_ebf5e0f0040e",
    "covers": [
     {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.4
-    },
-    {
-     "skill": "x_css_responsive_images",
+     "skill": "x_responsive_design",
      "w": 0.3
     }
    ],
@@ -2215,7 +1920,7 @@
    "from_source": "xsrc_968106c8ab07",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -2234,50 +1939,8 @@
    "from_source": "xsrc_02b6f1e49282",
    "covers": [
     {
-     "skill": "x_css_box_model",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_674557330f50",
-   "title": "index",
-   "role": "teach",
-   "ord": 142,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/styling_basics/test_your_skills/values/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_674557330f50",
-   "covers": [
-    {
-     "skill": "x_css_functions_clamp",
-     "w": 0.5
-    },
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_e82e5e986183",
-   "title": "index",
-   "role": "teach",
-   "ord": 143,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/styling_basics/values_and_units/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_e82e5e986183",
-   "covers": [
-    {
-     "skill": "x_css_functions_clamp",
-     "w": 0.6
     }
    ],
    "review": {
@@ -2295,31 +1958,8 @@
    "from_source": "xsrc_fa82599ce9f4",
    "covers": [
     {
-     "skill": "x_css_resets_defaults",
-     "w": 0.6
-    },
-    {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_13bed85ab141",
-   "title": "index",
-   "role": "teach",
-   "ord": 145,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/text_styling/fundamentals/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_13bed85ab141",
-   "covers": [
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.8
     }
    ],
    "review": {
@@ -2337,45 +1977,7 @@
    "from_source": "xsrc_3bff2e6c6a6f",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_80cfa46f892a",
-   "title": "index",
-   "role": "teach",
-   "ord": 149,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/text_styling/typesetting_a_homepage/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_80cfa46f892a",
-   "covers": [
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c6354ca0d70b",
-   "title": "index",
-   "role": "teach",
-   "ord": 150,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/core/text_styling/web_fonts/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_c6354ca0d70b",
-   "covers": [
-    {
-     "skill": "x_css_text_backgrounds",
+     "skill": "x_css_flexbox_grid",
      "w": 0.6
     }
    ],
@@ -2413,31 +2015,8 @@
    "from_source": "xsrc_7fc473141f57",
    "covers": [
     {
-     "skill": "x_dom_events",
+     "skill": "x_javascript_and_dom_events",
      "w": 0.5
-    },
-    {
-     "skill": "x_css_keyframe_animations",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_924eed50989c",
-   "title": "index",
-   "role": "teach",
-   "ord": 154,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/extensions/advanced_javascript_objects/classes_in_javascript/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_924eed50989c",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.8
     }
    ],
    "review": {
@@ -2455,69 +2034,8 @@
    "from_source": "xsrc_9360b7c96394",
    "covers": [
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.5
-    },
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ac9ddd729540",
-   "title": "index",
-   "role": "teach",
-   "ord": 157,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/extensions/advanced_javascript_objects/object_building_practice/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_ac9ddd729540",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_87a5c461e896",
-   "title": "index",
-   "role": "teach",
-   "ord": 158,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/extensions/advanced_javascript_objects/object_prototypes/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_87a5c461e896",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d10c44fa04d9",
-   "title": "index",
-   "role": "teach",
-   "ord": 160,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/extensions/advanced_javascript_objects/test_your_skills/object-oriented_javascript/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_d10c44fa04d9",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.8
     }
    ],
    "review": {
@@ -2535,7 +2053,7 @@
    "from_source": "xsrc_c603239359af",
    "covers": [
     {
-     "skill": "x_js_async_promises",
+     "skill": "x_promises_async_await",
      "w": 0.8
     }
    ],
@@ -2554,7 +2072,7 @@
    "from_source": "xsrc_bc70ae73859b",
    "covers": [
     {
-     "skill": "x_js_async_promises",
+     "skill": "x_promises_async_await",
      "w": 0.8
     }
    ],
@@ -2573,7 +2091,7 @@
    "from_source": "xsrc_f713495f6c3e",
    "covers": [
     {
-     "skill": "x_web_workers",
+     "skill": "x_event_loop",
      "w": 0.8
     }
    ],
@@ -2592,7 +2110,7 @@
    "from_source": "xsrc_96c6eadc8ee6",
    "covers": [
     {
-     "skill": "x_js_async_promises",
+     "skill": "x_promises_async_await",
      "w": 0.8
     }
    ],
@@ -2611,45 +2129,7 @@
    "from_source": "xsrc_a4e21ac0980e",
    "covers": [
     {
-     "skill": "x_js_async_promises",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8667663ca8c0",
-   "title": "index",
-   "role": "teach",
-   "ord": 167,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/extensions/client-side_apis/client-side_storage/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_8667663ca8c0",
-   "covers": [
-    {
-     "skill": "x_client_storage",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_a31a18a6901e",
-   "title": "index",
-   "role": "teach",
-   "ord": 168,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/extensions/client-side_apis/drawing_graphics/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_a31a18a6901e",
-   "covers": [
-    {
-     "skill": "x_canvas_drawing",
+     "skill": "x_promises_async_await",
      "w": 0.8
     }
    ],
@@ -2668,27 +2148,8 @@
    "from_source": "xsrc_e938d017ac34",
    "covers": [
     {
-     "skill": "x_html_images_media",
+     "skill": "x_html_semantics",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d2e579844a6f",
-   "title": "index",
-   "role": "teach",
-   "ord": 173,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/extensions/client-side_tools/deployment/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_d2e579844a6f",
-   "covers": [
-    {
-     "skill": "x_deploy_static_site",
-     "w": 0.8
     }
    ],
    "review": {
@@ -2706,12 +2167,8 @@
    "from_source": "xsrc_542ef1321efe",
    "covers": [
     {
-     "skill": "x_html_form_controls",
+     "skill": "x_html_semantics",
      "w": 0.5
-    },
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.3
     }
    ],
    "review": {
@@ -2729,7 +2186,7 @@
    "from_source": "xsrc_9e9ac4ee020e",
    "covers": [
     {
-     "skill": "x_html_form_controls",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -2748,11 +2205,7 @@
    "from_source": "xsrc_cc1f9fe78f0a",
    "covers": [
     {
-     "skill": "x_js_form_validation_api",
-     "w": 0.5
-    },
-    {
-     "skill": "x_html_form_labels_validation",
+     "skill": "x_html_semantics",
      "w": 0.4
     }
    ],
@@ -2771,11 +2224,11 @@
    "from_source": "xsrc_521f1536feee",
    "covers": [
     {
-     "skill": "x_html_form_labels_validation",
+     "skill": "x_html_semantics",
      "w": 0.5
     },
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.3
     }
    ],
@@ -2794,11 +2247,11 @@
    "from_source": "xsrc_7ce10c3a3484",
    "covers": [
     {
-     "skill": "x_html_form_labels_validation",
+     "skill": "x_html_semantics",
      "w": 0.5
     },
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.3
     }
    ],
@@ -2817,7 +2270,7 @@
    "from_source": "xsrc_3855fbeee0a9",
    "covers": [
     {
-     "skill": "x_html_form_controls",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -2836,7 +2289,7 @@
    "from_source": "xsrc_87aa8953f923",
    "covers": [
     {
-     "skill": "x_html_form_controls",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -2855,7 +2308,7 @@
    "from_source": "xsrc_da4ad5289747",
    "covers": [
     {
-     "skill": "x_html_form_submission",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -2874,11 +2327,11 @@
    "from_source": "xsrc_60c1279ca441",
    "covers": [
     {
-     "skill": "x_html_form_submission",
+     "skill": "x_html_semantics",
      "w": 0.5
     },
     {
-     "skill": "x_fetch_api",
+     "skill": "x_promises_async_await",
      "w": 0.3
     }
    ],
@@ -2897,12 +2350,8 @@
    "from_source": "xsrc_a53997fb7c81",
    "covers": [
     {
-     "skill": "x_html_form_controls",
+     "skill": "x_html_semantics",
      "w": 0.5
-    },
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.3
     }
    ],
    "review": {
@@ -2920,7 +2369,7 @@
    "from_source": "xsrc_e183e9df061b",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -2939,12 +2388,8 @@
    "from_source": "xsrc_37f795d7a414",
    "covers": [
     {
-     "skill": "x_html_form_controls",
-     "w": 0.6
-    },
-    {
-     "skill": "x_html_form_submission",
-     "w": 0.3
+     "skill": "x_html_semantics",
+     "w": 0.9
     }
    ],
    "review": {
@@ -2962,26 +2407,7 @@
    "from_source": "xsrc_23ff095ee6cb",
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_eb9b0c53aa42",
-   "title": "index",
-   "role": "teach",
-   "ord": 218,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/extensions/server-side/django/deployment/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_eb9b0c53aa42",
-   "covers": [
-    {
-     "skill": "x_deploy_paas",
+     "skill": "x_auth_security_rbac",
      "w": 0.6
     }
    ],
@@ -3000,12 +2426,8 @@
    "from_source": "xsrc_7b1091c42f06",
    "covers": [
     {
-     "skill": "x_django_models_forms",
-     "w": 0.4
-    },
-    {
-     "skill": "x_django_views_templates",
-     "w": 0.4
+     "skill": "x_django_fastapi",
+     "w": 0.8
     }
    ],
    "review": {
@@ -3023,7 +2445,7 @@
    "from_source": "xsrc_e90854c5a930",
    "covers": [
     {
-     "skill": "x_django_models_forms",
+     "skill": "x_django_fastapi",
      "w": 0.8
     }
    ],
@@ -3042,7 +2464,7 @@
    "from_source": "xsrc_749edfb560da",
    "covers": [
     {
-     "skill": "x_django_views_templates",
+     "skill": "x_django_fastapi",
      "w": 0.8
     }
    ],
@@ -3061,7 +2483,7 @@
    "from_source": "xsrc_f8791a418aef",
    "covers": [
     {
-     "skill": "x_django_views_templates",
+     "skill": "x_django_fastapi",
      "w": 0.8
     }
    ],
@@ -3080,7 +2502,7 @@
    "from_source": "xsrc_6e89b44cd6bf",
    "covers": [
     {
-     "skill": "x_django_models_forms",
+     "skill": "x_django_fastapi",
      "w": 0.8
     }
    ],
@@ -3099,7 +2521,7 @@
    "from_source": "xsrc_1c4ae91de2ee",
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.6
     }
    ],
@@ -3118,26 +2540,7 @@
    "from_source": "xsrc_d4e96a42ca2b",
    "covers": [
     {
-     "skill": "x_web_xss_csrf",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_bb936c58149e",
-   "title": "index",
-   "role": "teach",
-   "ord": 232,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/extensions/server-side/express_nodejs/deployment/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_bb936c58149e",
-   "covers": [
-    {
-     "skill": "x_deploy_paas",
+     "skill": "x_web_security_xss",
      "w": 0.6
     }
    ],
@@ -3156,7 +2559,7 @@
    "from_source": "xsrc_d3221a389fc5",
    "covers": [
     {
-     "skill": "x_node_runtime",
+     "skill": "x_node_js_express",
      "w": 0.6
     }
    ],
@@ -3175,7 +2578,7 @@
    "from_source": "xsrc_8d2a43151a23",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3194,7 +2597,7 @@
    "from_source": "xsrc_1ed98e878e7d",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3213,7 +2616,7 @@
    "from_source": "xsrc_d7364c2fed3b",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3232,7 +2635,7 @@
    "from_source": "xsrc_4c8ebfc20145",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3251,7 +2654,7 @@
    "from_source": "xsrc_315a4c5c12d8",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3270,7 +2673,7 @@
    "from_source": "xsrc_3c8ba600144c",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3289,7 +2692,7 @@
    "from_source": "xsrc_358d1d9bd975",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3308,7 +2711,7 @@
    "from_source": "xsrc_161b68939c2d",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3327,7 +2730,7 @@
    "from_source": "xsrc_b228936e7c06",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3346,7 +2749,7 @@
    "from_source": "xsrc_5d3be002b341",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.6
     }
    ],
@@ -3365,7 +2768,7 @@
    "from_source": "xsrc_9de37d6283d3",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3384,7 +2787,7 @@
    "from_source": "xsrc_563f113b7d44",
    "covers": [
     {
-     "skill": "x_express_forms_validation",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3403,7 +2806,7 @@
    "from_source": "xsrc_2bf2e6dcd05c",
    "covers": [
     {
-     "skill": "x_express_forms_validation",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3422,7 +2825,7 @@
    "from_source": "xsrc_92a34249247d",
    "covers": [
     {
-     "skill": "x_express_forms_validation",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3441,7 +2844,7 @@
    "from_source": "xsrc_7ad7117d3fbb",
    "covers": [
     {
-     "skill": "x_express_forms_validation",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3460,7 +2863,7 @@
    "from_source": "xsrc_803062cc52db",
    "covers": [
     {
-     "skill": "x_express_forms_validation",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3479,7 +2882,7 @@
    "from_source": "xsrc_bd99c42b68e0",
    "covers": [
     {
-     "skill": "x_express_forms_validation",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3498,7 +2901,7 @@
    "from_source": "xsrc_e2f385c8f6bb",
    "covers": [
     {
-     "skill": "x_express_forms_validation",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3517,12 +2920,8 @@
    "from_source": "xsrc_4c5520ddc7e9",
    "covers": [
     {
-     "skill": "x_express_routing",
-     "w": 0.5
-    },
-    {
-     "skill": "x_node_runtime",
-     "w": 0.4
+     "skill": "x_node_js_express",
+     "w": 0.9
     }
    ],
    "review": {
@@ -3540,7 +2939,7 @@
    "from_source": "xsrc_116dffa00e07",
    "covers": [
     {
-     "skill": "x_mongoose_models",
+     "skill": "x_nosql_mongodb",
      "w": 0.8
     }
    ],
@@ -3559,7 +2958,7 @@
    "from_source": "xsrc_44faabbfdeed",
    "covers": [
     {
-     "skill": "x_express_routing",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3578,7 +2977,7 @@
    "from_source": "xsrc_d635c0f3acf1",
    "covers": [
     {
-     "skill": "x_express_app_middleware",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3616,7 +3015,7 @@
    "from_source": "xsrc_3c6b862d94ce",
    "covers": [
     {
-     "skill": "x_web_xss_csrf",
+     "skill": "x_web_security_xss",
      "w": 0.6
     }
    ],
@@ -3635,7 +3034,7 @@
    "from_source": "xsrc_adfdc9eddcc4",
    "covers": [
     {
-     "skill": "x_node_runtime",
+     "skill": "x_node_js_express",
      "w": 0.8
     }
    ],
@@ -3729,25 +3128,6 @@
    }
   },
   {
-   "id": "r_f91a6dc99a39",
-   "title": "index",
-   "role": "teach",
-   "ord": 288,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/getting_started/your_first_website/adding_interactivity/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_f91a6dc99a39",
-   "covers": [
-    {
-     "skill": "x_js_basics",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_0874dd5bc650",
    "title": "index",
    "role": "teach",
@@ -3757,7 +3137,7 @@
    "from_source": "xsrc_0874dd5bc650",
    "covers": [
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.8
     }
    ],
@@ -3776,31 +3156,12 @@
    "from_source": "xsrc_a4ff536ad894",
    "covers": [
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.4
     },
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_76390de1764b",
-   "title": "index",
-   "role": "teach",
-   "ord": 291,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/getting_started/your_first_website/publishing_your_website/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_76390de1764b",
-   "covers": [
-    {
-     "skill": "x_deploy_static_site",
-     "w": 0.8
     }
    ],
    "review": {
@@ -3818,12 +3179,8 @@
    "from_source": "xsrc_8880320902b1",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
-     "w": 0.5
-    },
-    {
-     "skill": "x_css_box_model",
-     "w": 0.5
+     "skill": "x_css_flexbox_grid",
+     "w": 1.0
     }
    ],
    "review": {
@@ -3841,11 +3198,11 @@
    "from_source": "xsrc_a4f7f9269a93",
    "covers": [
     {
-     "skill": "x_css_flex_grid_choice",
+     "skill": "x_css_flexbox_grid",
      "w": 0.5
     },
     {
-     "skill": "x_css_responsive_layout",
+     "skill": "x_responsive_design",
      "w": 0.3
     }
    ],
@@ -3864,7 +3221,7 @@
    "from_source": "xsrc_4b9e84abea0e",
    "covers": [
     {
-     "skill": "x_a11y_principles",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.6
     }
    ],
@@ -3883,7 +3240,7 @@
    "from_source": "xsrc_9862446390a7",
    "covers": [
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.6
     }
    ],
@@ -3902,45 +3259,7 @@
    "from_source": "xsrc_4406f2f30055",
    "covers": [
     {
-     "skill": "x_a11y_principles",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_6c404cd12824",
-   "title": "index",
-   "role": "teach",
-   "ord": 301,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/howto/solve_css_problems/add_a_shadow/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_6c404cd12824",
-   "covers": [
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4f44c53b641d",
-   "title": "index",
-   "role": "teach",
-   "ord": 302,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/howto/solve_css_problems/add_a_text_shadow/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_4f44c53b641d",
-   "covers": [
-    {
-     "skill": "x_css_text_backgrounds",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.6
     }
    ],
@@ -3959,31 +3278,8 @@
    "from_source": "xsrc_7c21df8ce944",
    "covers": [
     {
-     "skill": "x_css_flexbox",
-     "w": 0.5
-    },
-    {
-     "skill": "x_css_grid",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_7be47ad14a54",
-   "title": "index",
-   "role": "teach",
-   "ord": 304,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/howto/solve_css_problems/create_fancy_boxes/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_7be47ad14a54",
-   "covers": [
-    {
-     "skill": "x_css_text_backgrounds",
-     "w": 0.6
+     "skill": "x_css_flexbox_grid",
+     "w": 1.0
     }
    ],
    "review": {
@@ -4001,7 +3297,7 @@
    "from_source": "xsrc_9d09bb9b492d",
    "covers": [
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.6
     }
    ],
@@ -4020,7 +3316,7 @@
    "from_source": "xsrc_13d1be5c6e52",
    "covers": [
     {
-     "skill": "x_css_responsive_images",
+     "skill": "x_responsive_design",
      "w": 0.5
     }
    ],
@@ -4039,7 +3335,7 @@
    "from_source": "xsrc_de05b3a3b323",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.6
     }
    ],
@@ -4058,26 +3354,7 @@
    "from_source": "xsrc_1ae21bfc5ec9",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_bccbdc4b2560",
-   "title": "index",
-   "role": "teach",
-   "ord": 315,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/learn_web_development/howto/solve_javascript_problems/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_bccbdc4b2560",
-   "covers": [
-    {
-     "skill": "x_js_basics",
+     "skill": "x_css_flexbox_grid",
      "w": 0.6
     }
    ],
@@ -4096,7 +3373,7 @@
    "from_source": "xsrc_416ebc3d4c51",
    "covers": [
     {
-     "skill": "x_devtools_inspection",
+     "skill": "x_debugging_debuggers",
      "w": 0.6
     }
    ],
@@ -4115,7 +3392,7 @@
    "from_source": "xsrc_ad0322f53a97",
    "covers": [
     {
-     "skill": "x_devtools_inspection",
+     "skill": "x_debugging_debuggers",
      "w": 0.4
     }
    ],
@@ -4134,7 +3411,7 @@
    "from_source": "xsrc_73c122549a17",
    "covers": [
     {
-     "skill": "x_html_text_links",
+     "skill": "x_html_semantics",
      "w": 0.5
     }
    ],
@@ -4172,7 +3449,7 @@
    "from_source": "xsrc_907a874bb5f4",
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.5
     }
    ],
@@ -4210,7 +3487,7 @@
    "from_source": "xsrc_261c38888c42",
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.6
     }
    ],
@@ -4229,7 +3506,7 @@
    "from_source": "xsrc_5b3b50080347",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4248,7 +3525,7 @@
    "from_source": "xsrc_64f850c1ffbe",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4267,7 +3544,7 @@
    "from_source": "xsrc_7fe6637899c4",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4286,7 +3563,7 @@
    "from_source": "xsrc_ab6f4fad2295",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4305,7 +3582,7 @@
    "from_source": "xsrc_d0d9e3a3b076",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4324,7 +3601,7 @@
    "from_source": "xsrc_9490562feaed",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4343,7 +3620,7 @@
    "from_source": "xsrc_a84da8393bb9",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4362,7 +3639,7 @@
    "from_source": "xsrc_a44869c4a585",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4381,7 +3658,7 @@
    "from_source": "xsrc_16cb8b016e54",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4400,7 +3677,7 @@
    "from_source": "xsrc_8c4b5ace7f28",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4419,7 +3696,7 @@
    "from_source": "xsrc_628d87dc82f7",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4438,7 +3715,7 @@
    "from_source": "xsrc_d8145939ff3e",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4457,7 +3734,7 @@
    "from_source": "xsrc_1f11b5084629",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4476,7 +3753,7 @@
    "from_source": "xsrc_2c255d0724a5",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4495,7 +3772,7 @@
    "from_source": "xsrc_9f200dfd123f",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4514,7 +3791,7 @@
    "from_source": "xsrc_7a8ce59efa4b",
    "covers": [
     {
-     "skill": "x_http_cors",
+     "skill": "x_web_security_csrf",
      "w": 0.6
     }
    ],
@@ -4533,7 +3810,7 @@
    "from_source": "xsrc_21e57d24ea4e",
    "covers": [
     {
-     "skill": "x_web_xss_csrf",
+     "skill": "x_web_security_xss",
      "w": 0.5
     }
    ],
@@ -4552,7 +3829,7 @@
    "from_source": "xsrc_7634104d53e8",
    "covers": [
     {
-     "skill": "x_web_xss_csrf",
+     "skill": "x_web_security_xss",
      "w": 0.5
     }
    ],
@@ -4571,7 +3848,7 @@
    "from_source": "xsrc_53634addd29f",
    "covers": [
     {
-     "skill": "x_same_origin_policy",
+     "skill": "x_web_security_csrf",
      "w": 0.5
     }
    ],
@@ -4590,7 +3867,7 @@
    "from_source": "xsrc_be4da192d2c4",
    "covers": [
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.6
     }
    ],
@@ -4609,7 +3886,7 @@
    "from_source": "xsrc_a04dcfc8a443",
    "covers": [
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.6
     }
    ],
@@ -4628,7 +3905,7 @@
    "from_source": "xsrc_b9afa3bfdf0f",
    "covers": [
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.6
     }
    ],
@@ -4647,7 +3924,7 @@
    "from_source": "xsrc_2327ceddf8ae",
    "covers": [
     {
-     "skill": "x_web_workers",
+     "skill": "x_event_loop",
      "w": 0.6
     }
    ],
@@ -4666,84 +3943,8 @@
    "from_source": "xsrc_ae1a6ecd7f8e",
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d600e0768242",
-   "title": "index",
-   "role": "teach",
-   "ord": 377,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/control_flow_and_error_handling/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_d600e0768242",
-   "covers": [
-    {
-     "skill": "x_js_basics",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_46c4a43cd338",
-   "title": "index",
-   "role": "teach",
-   "ord": 378,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/data_structures/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_46c4a43cd338",
-   "covers": [
-    {
-     "skill": "x_js_basics",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2fd7a7cd843e",
-   "title": "index",
-   "role": "teach",
-   "ord": 379,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/enumerability_and_ownership_of_properties/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_2fd7a7cd843e",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_beb2bd123da3",
-   "title": "index",
-   "role": "teach",
-   "ord": 380,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/equality_comparisons_and_sameness/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_beb2bd123da3",
-   "covers": [
-    {
-     "skill": "x_js_basics",
-     "w": 0.5
     }
    ],
    "review": {
@@ -4784,140 +3985,7 @@
    "from_source": "xsrc_11e59a5c148d",
    "covers": [
     {
-     "skill": "x_js_functions_closures",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0fa7023008fb",
-   "title": "index",
-   "role": "teach",
-   "ord": 383,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/grammar_and_types/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_0fa7023008fb",
-   "covers": [
-    {
-     "skill": "x_js_basics",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0f8eceb4b2fa",
-   "title": "index",
-   "role": "teach",
-   "ord": 385,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/indexed_collections/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_0f8eceb4b2fa",
-   "covers": [
-    {
-     "skill": "x_js_arrays_strings",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_bd7d9009174d",
-   "title": "index",
-   "role": "teach",
-   "ord": 386,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/inheritance_and_the_prototype_chain/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_bd7d9009174d",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_21b15636f0ff",
-   "title": "index",
-   "role": "teach",
-   "ord": 391,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/language_overview/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_21b15636f0ff",
-   "covers": [
-    {
-     "skill": "x_js_basics",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1c7fc419ee4f",
-   "title": "index",
-   "role": "teach",
-   "ord": 392,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/loops_and_iteration/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_1c7fc419ee4f",
-   "covers": [
-    {
-     "skill": "x_js_basics",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b0009c393e02",
-   "title": "index",
-   "role": "teach",
-   "ord": 395,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/modules/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_b0009c393e02",
-   "covers": [
-    {
-     "skill": "x_js_modules",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_9e1f96704b7b",
-   "title": "index",
-   "role": "teach",
-   "ord": 396,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/modules/module_graph/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_9e1f96704b7b",
-   "covers": [
-    {
-     "skill": "x_js_modules",
+     "skill": "x_javascript_typescript_closures",
      "w": 0.6
     }
    ],
@@ -4936,73 +4004,8 @@
    "from_source": "xsrc_20617b5950e9",
    "covers": [
     {
-     "skill": "x_js_modules",
-     "w": 0.5
-    },
-    {
-     "skill": "x_node_runtime",
+     "skill": "x_node_js_express",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_de11b32f1418",
-   "title": "index",
-   "role": "teach",
-   "ord": 398,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/modules/modules_on_the_web/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_de11b32f1418",
-   "covers": [
-    {
-     "skill": "x_js_modules",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_e089b5cbcec9",
-   "title": "index",
-   "role": "teach",
-   "ord": 399,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/numbers_and_strings/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_e089b5cbcec9",
-   "covers": [
-    {
-     "skill": "x_js_arrays_strings",
-     "w": 0.4
-    },
-    {
-     "skill": "x_js_basics",
-     "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8ad65d83695d",
-   "title": "index",
-   "role": "teach",
-   "ord": 409,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/using_classes/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_8ad65d83695d",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.6
     }
    ],
    "review": {
@@ -5020,26 +4023,7 @@
    "from_source": "xsrc_f7af04e405c5",
    "covers": [
     {
-     "skill": "x_js_async_promises",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0cc58e985a4a",
-   "title": "index",
-   "role": "teach",
-   "ord": 411,
-   "url": "https://github.com/mdn/content/blob/64d2a33125b048766fa69bba398e750e29ffa875/files/en-us/web/javascript/guide/working_with_objects/index.md",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": "xsrc_0cc58e985a4a",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
+     "skill": "x_promises_async_await",
      "w": 0.6
     }
    ],

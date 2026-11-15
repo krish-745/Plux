@@ -27,101 +27,6 @@
    }
   },
   {
-   "id": "r_432d4f4400b8",
-   "title": "Lecture 1",
-   "role": "teach",
-   "ord": 2,
-   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/in-class-questions-and-video-solutions/lecture-1/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_432d4f4400b8",
-   "covers": [
-    {
-     "skill": "x_expressions_variables",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_26d1bd5f1c42",
-   "title": "Lecture 1: Welcome",
-   "role": "teach",
-   "ord": 4,
-   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec1/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_26d1bd5f1c42",
-   "covers": [
-    {
-     "skill": "x_expressions_variables",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c073e68a38c1",
-   "title": "Introduction to Computer Science and Programming in Python: Bindings",
-   "role": "video",
-   "ord": 5,
-   "url": "https://www.youtube.com/watch?v=EFCdr_43qmU",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_expressions_variables",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f247a6fa03d0",
-   "title": "Introduction to Computer Science and Programming in Python: Python vs. Math",
-   "role": "video",
-   "ord": 7,
-   "url": "https://www.youtube.com/watch?v=F-_PKUUM-qY",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_expressions_variables",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_dc36051585dc",
-   "title": "Introduction to Computer Science and Programming in Python: Shell vs. Editor",
-   "role": "video",
-   "ord": 8,
-   "url": "https://www.youtube.com/watch?v=Y6J8I056Ffw",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_22ac40adb61f",
    "title": "Lecture 2",
    "role": "teach",
@@ -533,12 +438,8 @@
    "from_source": "xsrc_d492ed2bf8d4",
    "covers": [
     {
-     "skill": "x_list_aliasing_cloning",
-     "w": 0.5
-    },
-    {
-     "skill": "x_tuples_immutability",
-     "w": 0.4
+     "skill": "x_data_structures",
+     "w": 0.9
     }
    ],
    "review": {
@@ -556,12 +457,8 @@
    "from_source": "xsrc_a5f0a9da11b4",
    "covers": [
     {
-     "skill": "x_list_aliasing_cloning",
-     "w": 0.5
-    },
-    {
-     "skill": "x_tuples_immutability",
-     "w": 0.4
+     "skill": "x_data_structures",
+     "w": 0.9
     }
    ],
    "review": {
@@ -598,7 +495,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_list_aliasing_cloning",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -617,7 +514,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_lists_mutation",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -636,7 +533,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_lists_mutation",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -655,7 +552,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_tuples_immutability",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -712,7 +609,7 @@
    "from_source": "xsrc_5a0c38fd7a20",
    "covers": [
     {
-     "skill": "x_black_glass_box_testing",
+     "skill": "x_testing_unit",
      "w": 1
     }
    ],
@@ -754,7 +651,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_black_glass_box_testing",
+     "skill": "x_testing_unit",
      "w": 1
     }
    ],
@@ -960,7 +857,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_special_methods",
+     "skill": "x_oop_principles_polymorphism",
      "w": 1
     }
    ],

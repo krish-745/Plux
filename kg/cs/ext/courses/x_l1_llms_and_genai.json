@@ -1,0 +1,208 @@
+{
+ "course_id": "x_l1_llms_and_genai",
+ "course_name": "LLMs & GenAI",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_llm_fundamentals",
+   "name": "LLM Fundamentals",
+   "children": [
+    {
+     "id": "x_llm_fundamentals_pretraining",
+     "name": "Pretraining"
+    },
+    {
+     "id": "x_scaling_laws",
+     "name": "Scaling laws",
+     "requires": [
+      "x_cross_validation"
+     ]
+    },
+    {
+     "id": "x_context_windows",
+     "name": "Context windows"
+    },
+    {
+     "id": "x_decoding_greedy_top_k_top_p_temperature",
+     "name": "Decoding (greedy, top-k, top-p, temperature)"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_prompt_engineering",
+   "name": "Prompt Engineering",
+   "children": [
+    {
+     "id": "x_zero_few_shot",
+     "name": "Zero/few-shot"
+    },
+    {
+     "id": "x_chain_of_thought",
+     "name": "Chain-of-thought"
+    },
+    {
+     "id": "x_system_prompts",
+     "name": "System prompts"
+    },
+    {
+     "id": "x_structured_outputs",
+     "name": "Structured outputs"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_rag",
+   "name": "RAG",
+   "children": [
+    {
+     "id": "x_rag_chunking",
+     "name": "Chunking"
+    },
+    {
+     "id": "x_rag_embeddings",
+     "name": "Embeddings"
+    },
+    {
+     "id": "x_vector_dbs_faiss_pinecone_pgvector",
+     "name": "Vector DBs (FAISS, Pinecone, pgvector)"
+    },
+    {
+     "id": "x_retrieval_and_re_ranking",
+     "name": "Retrieval & re-ranking"
+    },
+    {
+     "id": "x_hybrid_search",
+     "name": "Hybrid search"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_fine_tuning",
+   "name": "Fine-tuning",
+   "children": [
+    {
+     "id": "x_fine_tuning_sft",
+     "name": "SFT"
+    },
+    {
+     "id": "x_lora_qlora",
+     "name": "LoRA/QLoRA"
+    },
+    {
+     "ref": "llm_finetuning"
+    },
+    {
+     "id": "x_instruction_tuning",
+     "name": "Instruction tuning",
+     "requires": [
+      "llm_finetuning"
+     ]
+    },
+    {
+     "id": "x_fine_tuning_rlhf",
+     "name": "RLHF",
+     "requires": [
+      "llm_finetuning",
+      "mdp_basics"
+     ]
+    },
+    {
+     "id": "x_fine_tuning_dpo",
+     "name": "DPO"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_agents",
+   "name": "Agents",
+   "children": [
+    {
+     "id": "x_tool_function_calling",
+     "name": "Tool/function calling"
+    },
+    {
+     "id": "x_agent_frameworks_langchain_llamaindex",
+     "name": "Agent frameworks (LangChain, LlamaIndex)"
+    },
+    {
+     "id": "x_agents_memory",
+     "name": "Memory"
+    },
+    {
+     "id": "x_agents_mcp",
+     "name": "MCP"
+    },
+    {
+     "id": "x_multi_agent_systems",
+     "name": "Multi-agent systems",
+     "requires": [
+      "agent_types"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_llm_evaluation",
+   "name": "LLM Evaluation",
+   "children": [
+    {
+     "id": "x_llm_evaluation_benchmarks",
+     "name": "Benchmarks",
+     "requires": [
+      "prompt_engineering",
+      "x_hypothesis_testing"
+     ]
+    },
+    {
+     "id": "x_llm_as_judge",
+     "name": "LLM-as-judge"
+    },
+    {
+     "id": "x_hallucination_detection",
+     "name": "Hallucination detection"
+    },
+    {
+     "id": "x_llm_evaluation_guardrails",
+     "name": "Guardrails"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_inference_optimization",
+   "name": "Inference Optimization",
+   "children": [
+    {
+     "id": "x_inference_optimization_quantization",
+     "name": "Quantization"
+    },
+    {
+     "id": "x_kv_cache",
+     "name": "KV cache"
+    },
+    {
+     "id": "x_inference_optimization_distillation",
+     "name": "Distillation"
+    },
+    {
+     "id": "x_inference_optimization_vllm",
+     "name": "vLLM",
+     "requires": [
+      "decoder_only_transformer"
+     ]
+    },
+    {
+     "id": "x_inference_optimization_batching",
+     "name": "Batching"
+    },
+    {
+     "id": "x_speculative_decoding",
+     "name": "Speculative decoding"
+    }
+   ]
+  }
+ ]
+}

@@ -15,7 +15,7 @@
     ]},
     {"id": "central_force", "name": "Central force problem", "source": "syllabus", "children": [
       {"id": "central_force_conservation", "name": "Angular momentum conservation and effective potential", "source": "syllabus", "requires": ["orthogonal_coordinates"]},
-      {"id": "kepler_orbits", "name": "Orbits and applications of central forces", "source": "syllabus", "requires": ["central_force_conservation"]}
+      {"id": "kepler_orbits", "name": "Orbits under central forces", "source": "syllabus", "requires": ["central_force_conservation"]}
     ]},
     {"id": "rigid_body_dynamics", "name": "Rigid body rotation and non-inertial frames", "source": "syllabus", "children": [
       {"id": "angular_velocity_vector", "name": "Vector nature of angular velocity", "source": "syllabus", "requires": ["orthogonal_coordinates"]},
@@ -41,7 +41,7 @@
       {"id": "michelson_morley_postulates", "name": "Michelson-Morley experiment and the postulates", "source": "syllabus"},
       {"id": "lorentz_transformation", "name": "Lorentz transformation", "source": "syllabus", "requires": ["michelson_morley_postulates", "matrix_operations"]},
       {"id": "time_dilation_length_contraction", "name": "Time dilation and length contraction", "source": "syllabus", "requires": ["lorentz_transformation"]},
-      {"id": "relativity_applications", "name": "Applications: velocity addition, relativistic momentum and energy", "source": "syllabus", "requires": ["time_dilation_length_contraction"]}
+      {"id": "relativity_applications", "name": "Relativistic velocity addition, momentum and energy", "source": "syllabus", "requires": ["time_dilation_length_contraction"]}
     ]},
     {"id": "particle_dynamics", "name": "Dynamics of particles and systems of particles", "children": [
       {"id": "work_energy_conservation", "name": "Work-energy theorem and energy conservation, including constrained motion"},

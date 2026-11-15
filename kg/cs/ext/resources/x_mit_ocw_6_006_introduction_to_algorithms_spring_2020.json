@@ -1730,12 +1730,12 @@
      "w": 0.3
     },
     {
-     "skill": "dfs",
-     "w": 0.2
-    },
-    {
      "skill": "dijkstra",
      "w": 0.3
+    },
+    {
+     "skill": "dfs",
+     "w": 0.2
     }
    ],
    "review": {
@@ -2206,16 +2206,16 @@
    "from_source": "xsrc_80987eb64686",
    "covers": [
     {
+     "skill": "topological_sort",
+     "w": 0.3
+    },
+    {
      "skill": "bfs",
      "w": 0.2
     },
     {
      "skill": "dfs",
      "w": 0.2
-    },
-    {
-     "skill": "topological_sort",
-     "w": 0.3
     },
     {
      "skill": "bellman_ford",

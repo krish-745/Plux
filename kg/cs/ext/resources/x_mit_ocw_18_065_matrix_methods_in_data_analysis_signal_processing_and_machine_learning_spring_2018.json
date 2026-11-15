@@ -124,7 +124,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_svd",
+     "skill": "x_linear_algebra_svd",
      "w": 1
     }
    ],
@@ -166,7 +166,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_matrix_norms",
+     "skill": "x_vectors_and_matrices",
      "w": 1
     }
    ],
@@ -277,7 +277,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_randomized_matrix_multiplication",
+     "skill": "x_matrix_multiplication",
      "w": 1
     }
    ],
@@ -319,7 +319,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_derivatives_matrix_functions",
+     "skill": "x_jacobian_hessian",
      "w": 1
     }
    ],
@@ -338,7 +338,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_derivatives_matrix_functions",
+     "skill": "x_jacobian_hessian",
      "w": 1
     }
    ],
@@ -357,7 +357,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_low_rank_approximation",
+     "skill": "x_linear_algebra_svd",
      "w": 1
     }
    ],
@@ -437,7 +437,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_gradient_descent_condition",
+     "skill": "x_gradient_descent",
      "w": 1
     }
    ],
@@ -462,25 +462,6 @@
     {
      "skill": "stochastic_gradient_descent",
      "w": 0.2
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0b2f8089c13a",
-   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 24: Linear Programming and Two-Person Games",
-   "role": "video",
-   "ord": 26,
-   "url": "https://www.youtube.com/watch?v=feb9j65Iz4w",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_linear_programming",
-     "w": 1
     }
    ],
    "review": {
@@ -569,25 +550,6 @@
    }
   },
   {
-   "id": "r_8780514dbac5",
-   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 31: Eigenvectors of Circulant Matrices: Fourier Matrix",
-   "role": "video",
-   "ord": 31,
-   "url": "https://www.youtube.com/watch?v=1pFv7e9xtHo",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_fourier_matrix_circulant",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_42f15794efea",
    "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 32: ImageNet is a Convolutional Neural Network (CNN), The Convolution Rule",
    "role": "video",
@@ -630,44 +592,6 @@
     {
      "skill": "loss_functions",
      "w": 0.2
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_fb5f374b0607",
-   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 34: Distance Matrices, Procrustes Problem",
-   "role": "video",
-   "ord": 34,
-   "url": "https://www.youtube.com/watch?v=0Qws8BuK3RQ",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_procrustes_distance",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1a0ced39ec13",
-   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 35: Finding Clusters in Graphs",
-   "role": "video",
-   "ord": 35,
-   "url": "https://www.youtube.com/watch?v=cxTmmasBiC8",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_spectral_graph_clustering",
-     "w": 1
     }
    ],
    "review": {

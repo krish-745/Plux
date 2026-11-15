@@ -1,0 +1,97 @@
+{
+ "course_id": "x_l1_specialized_ml",
+ "course_name": "Specialized ML",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_recommender_systems",
+   "name": "Recommender Systems",
+   "children": [
+    {
+     "id": "x_collaborative_filtering",
+     "name": "Collaborative filtering",
+     "requires": [
+      "dav_knn",
+      "matrix_factorization_embeddings",
+      "mlp_architecture"
+     ]
+    },
+    {
+     "ref": "matrix_factorization_embeddings"
+    },
+    {
+     "id": "x_two_tower_models",
+     "name": "Two-tower models"
+    },
+    {
+     "id": "x_recommender_systems_ranking",
+     "name": "Ranking",
+     "requires": [
+      "lstm",
+      "matrix_factorization_embeddings",
+      "x_collaborative_filtering"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_time_series",
+   "name": "Time Series",
+   "children": [
+    {
+     "id": "x_time_series_arima",
+     "name": "ARIMA"
+    },
+    {
+     "id": "x_time_series_prophet",
+     "name": "Prophet"
+    },
+    {
+     "id": "x_lstm_forecasting",
+     "name": "LSTM forecasting"
+    },
+    {
+     "id": "x_time_series_seasonality",
+     "name": "Seasonality"
+    },
+    {
+     "id": "x_anomaly_detection",
+     "name": "Anomaly detection"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_reinforcement_learning",
+   "name": "Reinforcement Learning",
+   "children": [
+    {
+     "id": "x_reinforcement_learning_mdps",
+     "name": "MDPs"
+    },
+    {
+     "ref": "q_learning"
+    },
+    {
+     "id": "x_policy_gradients",
+     "name": "Policy gradients",
+     "requires": [
+      "backpropagation",
+      "rl_foundations_sml"
+     ]
+    },
+    {
+     "id": "x_reinforcement_learning_ppo",
+     "name": "PPO"
+    },
+    {
+     "id": "x_multi_armed_bandits",
+     "name": "Multi-armed bandits"
+    }
+   ]
+  }
+ ]
+}

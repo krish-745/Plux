@@ -26,21 +26,16 @@
       {"id": "multiple_sequence_alignment", "name": "Multiple sequence alignment", "source": "syllabus", "requires": ["needleman_wunsch"]},
       {"id": "sequence_motifs", "name": "Sequence and structure motif mining", "source": "syllabus", "requires": ["multiple_sequence_alignment"]}
     ]},
-    {"id": "phylogenetics_genomics", "name": "Phylogenetics, genome context and transcriptomics", "source": "syllabus", "children": [
+    {"id": "phylogenetics_genomics", "name": "Phylogenetics, genomics, transcriptomics and proteomics", "source": "inferred", "children": [
       {"id": "phylogenetic_trees", "name": "Phylogenetic trees: UPGMA and neighbour-joining", "source": "syllabus", "requires": ["multiple_sequence_alignment", "hierarchical_clustering"]},
       {"id": "genome_context_methods", "name": "Genome context methods for function prediction", "source": "syllabus", "requires": ["sequence_databases"]},
-      {"id": "rna_seq_analysis", "name": "RNA-seq and gene expression analysis", "source": "syllabus", "requires": ["sequence_databases", "hypothesis_testing"]}
-    ]},
-    {"id": "mass_spectrometry", "name": "Mass spectrometry for proteomics and metabolomics", "source": "syllabus", "children": [
+      {"id": "rna_seq_analysis", "name": "RNA-seq and gene expression analysis", "source": "syllabus", "requires": ["sequence_databases", "hypothesis_testing"]},
       {"id": "ms_basics", "name": "Mass spectrometry basics and peptide identification", "source": "syllabus", "requires": ["protein_structure_levels"]}
     ]},
     {"id": "structural_simulation", "name": "Docking, dynamics and big biological data", "source": "syllabus", "children": [
       {"id": "protein_docking", "name": "Protein-protein and protein-ligand docking", "source": "syllabus", "requires": ["structure_visualization_modelling"]},
       {"id": "molecular_dynamics", "name": "Molecular dynamics simulation", "source": "syllabus", "requires": ["structure_visualization_modelling", "separable_linear_first_order"]},
       {"id": "bio_big_data_algorithms", "name": "Algorithms for big biological data: indexing, ML pipelines", "source": "syllabus", "requires": ["blast_heuristics", "ml_definition_tasks"]}
-    ]},
-    {"id": "bio_applications", "name": "Applications of bioinformatics", "source": "syllabus", "children": [
-      {"id": "bio_case_studies", "name": "Applications in drug discovery, medicine and agriculture", "source": "syllabus", "requires": ["protein_docking", "rna_seq_analysis"]}
     ]}
   ]
 }

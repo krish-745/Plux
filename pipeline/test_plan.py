@@ -77,6 +77,22 @@ class Plan(unittest.TestCase):
             self.plan()
         self.assertIn("lost.png", str(e.exception))
 
+    def test_md_text_pairs_with_its_original_or_stands_alone(self):
+        cat = list(csv.DictReader((self.raw / "catalog.csv").open(encoding="utf-8")))
+        inv = list(csv.DictReader((self.work / "inventory_final.csv").open(encoding="utf-8")))
+        for name, h, src in (("me_pyq.md", "333333333333", "me_pyq.png"), ("alone.md", "444444444444", "")):
+            (self.raw / name).write_text("# t\nSource: x\n<!-- page 1 -->\na\n<!-- page 2 -->\nb\n", encoding="utf-8")
+            cat.append({"path": name, "dept": "ME", "course_code": "ME2101", "type": "ocr", "sha256_12": h, "source_path": src})
+            inv.append({"path": name, "sha256": h + "0" * 52, "catalog_sha12": h, "status": "checked", "course": "ME2101",
+                        "branch": "me", "kind": "pyq", "level": "btech"})
+        write(self.raw / "catalog.csv", CAT + ["source_path"], cat)
+        write(self.work / "inventory_final.csv", INV, inv)
+        got = self.plan()
+        self.assertNotIn("me_pyq.md", got)  # its original is listed and carries the text
+        self.assertEqual(got["me_pyq.png"]["md"].name, "me_pyq.md")
+        self.assertEqual((got["alone.md"]["md"].name, got["alone.md"]["pages"]), ("alone.md", 2))
+        self.assertNotIn("md", got["repaired.png"])
+
     def test_cs_graph_takes_cs_files_only(self):
         self.assertIn("cs.png", self.plan("cs"))
         self.assertNotIn("me_pyq.png", self.plan("cs"))

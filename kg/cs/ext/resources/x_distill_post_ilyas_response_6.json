@@ -17,7 +17,7 @@
    "from_source": "xsrc_3dd4e7d3646c",
    "covers": [
     {
-     "skill": "x_label_noise_learning",
+     "skill": "x_weak_supervision",
      "w": 0.8
     }
    ],

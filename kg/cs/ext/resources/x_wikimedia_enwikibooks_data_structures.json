@@ -143,11 +143,11 @@
    "from_source": "xsrc_4583ea5572b2",
    "covers": [
     {
-     "skill": "x_hash_tables_lookup",
+     "skill": "x_hashmap_hashset",
      "w": 0.5
     },
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 0.3
     }
    ],

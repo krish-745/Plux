@@ -157,44 +157,6 @@
    }
   },
   {
-   "id": "r_21ca600020ae",
-   "title": "09 errors",
-   "role": "teach",
-   "ord": 9,
-   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/09-errors.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_21ca600020ae",
-   "covers": [
-    {
-     "skill": "x_exceptions_tracebacks",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f979c6bb42ba",
-   "title": "10 defensive",
-   "role": "teach",
-   "ord": 10,
-   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/10-defensive.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_f979c6bb42ba",
-   "covers": [
-    {
-     "skill": "x_assertions_defensive",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_e5bc24117de1",
    "title": "11 debugging",
    "role": "teach",
@@ -206,25 +168,6 @@
     {
      "skill": "c_runtime_debugging",
      "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_37b7c9eafb4f",
-   "title": "12 cmdline",
-   "role": "teach",
-   "ord": 12,
-   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/12-cmdline.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_37b7c9eafb4f",
-   "covers": [
-    {
-     "skill": "x_command_line_args",
-     "w": 0.9
     }
    ],
    "review": {

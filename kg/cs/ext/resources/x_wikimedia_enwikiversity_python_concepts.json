@@ -8,25 +8,6 @@
  },
  "resources": [
   {
-   "id": "r_9e93977764d6",
-   "title": "Python Concepts/Introduction and Setup",
-   "role": "teach",
-   "ord": 1,
-   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Introduction_and_Setup",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_9e93977764d6",
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_5351a18ca533",
    "title": "Python Concepts/Basic data types",
    "role": "teach",
@@ -119,29 +100,6 @@
    }
   },
   {
-   "id": "r_b8d3314601c7",
-   "title": "Python Concepts/Libraries",
-   "role": "teach",
-   "ord": 6,
-   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Libraries",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_b8d3314601c7",
-   "covers": [
-    {
-     "skill": "x_stdlib_modules",
-     "w": 0.5
-    },
-    {
-     "skill": "x_third_party_libraries",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_11c93d1529d4",
    "title": "Python Concepts/Classes",
    "role": "teach",
@@ -151,11 +109,11 @@
    "from_source": "xsrc_11c93d1529d4",
    "covers": [
     {
-     "skill": "x_classes_attributes",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.6
     },
     {
-     "skill": "x_lists_mutation",
+     "skill": "x_data_structures",
      "w": 0.3
     }
    ],
@@ -207,29 +165,6 @@
    }
   },
   {
-   "id": "r_e5b46bc6886b",
-   "title": "Python Concepts/Quizzes/Running",
-   "role": "teach",
-   "ord": 15,
-   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Quizzes/Running",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_e5b46bc6886b",
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 0.6
-    },
-    {
-     "skill": "x_style_pitfalls",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_7559b43a3ef7",
    "title": "Python Concepts/Quizzes/Functions & classes",
    "role": "teach",
@@ -268,25 +203,6 @@
     {
      "skill": "da_numpy_pandas",
      "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_5ae946605454",
-   "title": "Python Concepts/With Statement",
-   "role": "teach",
-   "ord": 18,
-   "url": "https://en.wikiversity.org/wiki/Python_Concepts/With_Statement",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_5ae946605454",
-   "covers": [
-    {
-     "skill": "x_context_managers",
-     "w": 0.9
     }
    ],
    "review": {
@@ -704,44 +620,6 @@
    }
   },
   {
-   "id": "r_43f8d25d3744",
-   "title": "Python Concepts/Modules",
-   "role": "teach",
-   "ord": 41,
-   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Modules",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_43f8d25d3744",
-   "covers": [
-    {
-     "skill": "x_modules_imports",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_03632e3a6a1d",
-   "title": "Python Concepts/Regular Expressions",
-   "role": "teach",
-   "ord": 43,
-   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Regular_Expressions",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_03632e3a6a1d",
-   "covers": [
-    {
-     "skill": "x_regex_patterns",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_b64cbba3d152",
    "title": "Python Concepts/Iteration and Iterators",
    "role": "teach",
@@ -751,7 +629,7 @@
    "from_source": "xsrc_b64cbba3d152",
    "covers": [
     {
-     "skill": "x_iterators_generators",
+     "skill": "x_python_generators",
      "w": 0.9
     }
    ],
@@ -776,44 +654,6 @@
     {
      "skill": "first_shell_script",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_7f81c42bacff",
-   "title": "Python Concepts/Introduction and Setup/Windows Installation",
-   "role": "teach",
-   "ord": 49,
-   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Introduction_and_Setup/Windows_Installation",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_7f81c42bacff",
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_034f9cc2b5b5",
-   "title": "Python Concepts/Introduction and Setup/MacOS Installation",
-   "role": "teach",
-   "ord": 50,
-   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Introduction_and_Setup/MacOS_Installation",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_034f9cc2b5b5",
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 0.6
     }
    ],
    "review": {

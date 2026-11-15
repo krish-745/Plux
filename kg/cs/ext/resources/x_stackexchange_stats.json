@@ -446,7 +446,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 0.5
     }
    ],
@@ -550,7 +550,7 @@
    "score": 289,
    "covers": [
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 1.0
     }
    ],
@@ -674,7 +674,7 @@
    "score": 260,
    "covers": [
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 1.0
     }
    ],
@@ -790,7 +790,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -911,26 +911,6 @@
    "covers": [
     {
      "skill": "pca",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_17336",
-   "title": "How exactly does one “control for other variables”?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/17336",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 216,
-   "covers": [
-    {
-     "skill": "x_misleading_statistical_graphs",
      "w": 1.0
     }
    ],
@@ -1182,7 +1162,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 0.5
     }
    ],
@@ -2036,10 +2016,6 @@
     {
      "skill": "pmf_pdf",
      "w": 0.33
-    },
-    {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 0.33
     }
    ],
    "review": {
@@ -2116,26 +2092,6 @@
     {
      "skill": "normal_distribution",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_114385",
-   "title": "What is the difference between convolutional neural networks, restricted Boltzmann machines, and auto-encoders?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/114385",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 140,
-   "covers": [
-    {
-     "skill": "x_restricted_boltzmann_machines",
-     "w": 1.0
     }
    ],
    "review": {
@@ -2538,7 +2494,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 0.25
     }
    ],
@@ -2666,11 +2622,11 @@
    "score": 121,
    "covers": [
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -2990,7 +2946,7 @@
    "score": 114,
    "covers": [
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 1.0
     }
    ],
@@ -3110,7 +3066,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -3130,7 +3086,7 @@
    "score": 110,
    "covers": [
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 1.0
     }
    ],
@@ -3154,7 +3110,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -3722,7 +3678,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -3742,7 +3698,7 @@
    "score": 100,
    "covers": [
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 1.0
     }
    ],
@@ -3766,7 +3722,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -3862,11 +3818,11 @@
    "score": 99,
    "covers": [
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -4522,7 +4478,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.33
     }
    ],
@@ -4782,7 +4738,7 @@
    "score": 87,
    "covers": [
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 1.0
     }
    ],
@@ -4850,7 +4806,7 @@
    "score": 86,
    "covers": [
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 1.0
     }
    ],
@@ -5346,7 +5302,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -6542,15 +6498,11 @@
    "score": 70,
    "covers": [
     {
+     "skill": "x_hypothesis_testing",
+     "w": 0.66
+    },
+    {
      "skill": "chi_square_tests",
-     "w": 0.33
-    },
-    {
-     "skill": "x_two_sample_z_test_means",
-     "w": 0.33
-    },
-    {
-     "skill": "x_z_test_proportions",
      "w": 0.33
     }
    ],
@@ -6614,7 +6566,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_two_sample_z_test_means",
+     "skill": "x_hypothesis_testing",
      "w": 0.5
     }
    ],
@@ -7302,7 +7254,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -7434,7 +7386,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -7618,7 +7570,7 @@
    "score": 63,
    "covers": [
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 1.0
     }
    ],
@@ -7638,7 +7590,7 @@
    "score": 63,
    "covers": [
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 1.0
     }
    ],
@@ -7747,10 +7699,6 @@
     },
     {
      "skill": "normal_distribution",
-     "w": 0.33
-    },
-    {
-     "skill": "x_heavy_tailed_distributions",
      "w": 0.33
     }
    ],
@@ -7974,7 +7922,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_two_sample_z_test_means",
+     "skill": "x_hypothesis_testing",
      "w": 0.33
     }
    ],
@@ -8038,7 +7986,7 @@
    "score": 61,
    "covers": [
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 1.0
     }
    ],
@@ -8134,7 +8082,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 0.33
     }
    ],
@@ -8628,10 +8576,6 @@
     {
      "skill": "hypotheses_errors",
      "w": 0.25
-    },
-    {
-     "skill": "x_risk_factor_analysis",
-     "w": 0.25
     }
    ],
    "review": {
@@ -8651,10 +8595,6 @@
    "covers": [
     {
      "skill": "da_logistic_classification",
-     "w": 0.5
-    },
-    {
-     "skill": "x_risk_factor_analysis",
      "w": 0.5
     }
    ],
@@ -8890,7 +8830,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.33
     }
    ],
@@ -8914,7 +8854,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -8962,7 +8902,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -9152,26 +9092,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_36015",
-   "title": "Prediction in Cox regression",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/36015",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 56,
-   "covers": [
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_243384",
    "title": "Deriving Bellman's Equation in Reinforcement Learning",
    "role": "discussion",
@@ -9207,26 +9127,6 @@
    "covers": [
     {
      "skill": "hidden_markov_models",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_41771",
-   "title": "R libraries for deep learning",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/41771",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 56,
-   "covers": [
-    {
-     "skill": "x_restricted_boltzmann_machines",
      "w": 1.0
     }
    ],
@@ -9556,10 +9456,6 @@
     {
      "skill": "markov_chains_basics",
      "w": 0.25
-    },
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 0.25
     }
    ],
    "review": {
@@ -9886,11 +9782,11 @@
    "score": 53,
    "covers": [
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.5
     },
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 0.5
     }
    ],
@@ -10134,7 +10030,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.33
     }
    ],
@@ -10230,7 +10126,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_z_test_proportions",
+     "skill": "x_hypothesis_testing",
      "w": 0.33
     }
    ],
@@ -10274,7 +10170,7 @@
    "score": 51,
    "covers": [
     {
-     "skill": "x_interactive_web_visualisation",
+     "skill": "x_visualization_plotly",
      "w": 1.0
     }
    ],
@@ -10323,10 +10219,6 @@
     },
     {
      "skill": "poisson_distribution",
-     "w": 0.33
-    },
-    {
-     "skill": "x_risk_factor_analysis",
      "w": 0.33
     }
    ],
@@ -10494,7 +10386,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.33
     }
    ],
@@ -10766,7 +10658,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.33
     }
    ],
@@ -11302,7 +11194,7 @@
    "score": 46,
    "covers": [
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 1.0
     }
    ],
@@ -11430,11 +11322,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_limit_theorems",
-     "w": 0.33
-    },
-    {
-     "skill": "x_misleading_statistical_graphs",
+     "skill": "expectation_variance",
      "w": 0.33
     }
    ],
@@ -11582,7 +11470,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_transforming_random_variables",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -11818,7 +11706,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.33
     }
    ],
@@ -11998,7 +11886,7 @@
    "score": 43,
    "covers": [
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 1.0
     }
    ],
@@ -12038,7 +11926,7 @@
    "score": 43,
    "covers": [
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 1.0
     }
    ],
@@ -12062,7 +11950,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -12358,7 +12246,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.5
     }
    ],
@@ -12402,7 +12290,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -12600,26 +12488,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_144041",
-   "title": "What is the difference between censoring and truncation?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/144041",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 41,
-   "covers": [
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_1995",
    "title": "Under what conditions should one use multilevel/hierarchical analysis?",
    "role": "discussion",
@@ -12796,10 +12664,6 @@
     {
      "skill": "regularization_l1_l2",
      "w": 0.5
-    },
-    {
-     "skill": "x_pls_regression",
-     "w": 0.5
     }
    ],
    "review": {
@@ -12882,7 +12746,7 @@
    "score": 40,
    "covers": [
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 1.0
     }
    ],
@@ -13266,7 +13130,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -13488,10 +13352,6 @@
     {
      "skill": "poisson_distribution",
      "w": 0.5
-    },
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 0.5
     }
    ],
    "review": {
@@ -13622,7 +13482,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -13670,7 +13530,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -13759,10 +13619,6 @@
    "covers": [
     {
      "skill": "da_logistic_classification",
-     "w": 0.5
-    },
-    {
-     "skill": "x_risk_factor_analysis",
      "w": 0.5
     }
    ],
@@ -13932,26 +13788,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_64739",
-   "title": "In survival analysis, why do we use semi-parametric models (Cox proportional hazards) instead of fully parametric models?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/64739",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 37,
-   "covers": [
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_46588",
    "title": "Why are Gaussian process models called non-parametric?",
    "role": "discussion",
@@ -14059,10 +13895,6 @@
     },
     {
      "skill": "state_space_kalman",
-     "w": 0.33
-    },
-    {
-     "skill": "x_heavy_tailed_distributions",
      "w": 0.33
     }
    ],
@@ -14190,15 +14022,11 @@
    "score": 36,
    "covers": [
     {
-     "skill": "central_limit_theorem",
-     "w": 0.33
-    },
-    {
      "skill": "expectation_variance",
-     "w": 0.33
+     "w": 0.66
     },
     {
-     "skill": "x_limit_theorems",
+     "skill": "central_limit_theorem",
      "w": 0.33
     }
    ],
@@ -14311,11 +14139,7 @@
    "covers": [
     {
      "skill": "x_collaborative_filtering",
-     "w": 0.5
-    },
-    {
-     "skill": "x_content_based_filtering",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -14458,7 +14282,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.33
     }
    ],
@@ -14782,7 +14606,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -14806,7 +14630,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 0.5
     }
    ],
@@ -15138,7 +14962,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.33
     }
    ],
@@ -15163,10 +14987,6 @@
     },
     {
      "skill": "pca",
-     "w": 0.33
-    },
-    {
-     "skill": "x_pls_regression",
      "w": 0.33
     }
    ],
@@ -15218,7 +15038,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.33
     }
    ],
@@ -15239,11 +15059,7 @@
    "covers": [
     {
      "skill": "expectation_variance",
-     "w": 0.5
-    },
-    {
-     "skill": "x_limit_theorems",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -15430,7 +15246,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.5
     }
    ],
@@ -15518,7 +15334,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.5
     }
    ],
@@ -15542,7 +15358,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.5
     }
    ],
@@ -15742,7 +15558,7 @@
    "score": 32,
    "covers": [
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 1.0
     }
    ],
@@ -15766,7 +15582,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -16236,46 +16052,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_10726",
-   "title": "Differences between heavy tail and fat tail distributions",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/10726",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 30,
-   "covers": [
-    {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_6780",
-   "title": "How to calculate Zipf's law coefficient from a set of top frequencies?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/6780",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 30,
-   "covers": [
-    {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_85804",
    "title": "Choosing between $z$-test and $t$-test",
    "role": "discussion",
@@ -16298,7 +16074,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_two_sample_z_test_means",
+     "skill": "x_hypothesis_testing",
      "w": 0.25
     }
    ],
@@ -16386,7 +16162,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.33
     }
    ],
@@ -16406,7 +16182,7 @@
    "score": 30,
    "covers": [
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 1.0
     }
    ],
@@ -16434,7 +16210,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.33
     }
    ],
@@ -16594,7 +16370,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -16814,7 +16590,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 0.33
     }
    ],
@@ -16942,7 +16718,7 @@
    "score": 29,
    "covers": [
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 1.0
     }
    ],
@@ -16966,7 +16742,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.5
     }
    ],
@@ -17018,7 +16794,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 0.33
     }
    ],
@@ -17038,7 +16814,7 @@
    "score": 29,
    "covers": [
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 1.0
     }
    ],
@@ -17135,26 +16911,6 @@
    "covers": [
     {
      "skill": "hidden_markov_models",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_95428",
-   "title": "Deep belief networks or Deep Boltzmann Machines?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/95428",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 29,
-   "covers": [
-    {
-     "skill": "x_restricted_boltzmann_machines",
      "w": 1.0
     }
    ],
@@ -17396,26 +17152,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_27426",
-   "title": "How do I fit a set of data to a Pareto distribution in R?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/27426",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 28,
-   "covers": [
-    {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_36093",
    "title": "Construction of Dirichlet distribution with Gamma distribution",
    "role": "discussion",
@@ -17458,7 +17194,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.33
     }
    ],
@@ -17486,7 +17222,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.33
     }
    ],
@@ -17536,26 +17272,6 @@
     {
      "skill": "ts_components_stationarity",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_44896",
-   "title": "How to interpret the output of predict.coxph?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/44896",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 28,
-   "covers": [
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 1.0
     }
    ],
    "review": {
@@ -17698,7 +17414,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 0.5
     }
    ],
@@ -17792,10 +17508,6 @@
     {
      "skill": "beta_gamma",
      "w": 0.5
-    },
-    {
-     "skill": "x_weibull_lifetimes",
-     "w": 0.5
     }
    ],
    "review": {
@@ -17820,10 +17532,6 @@
     {
      "skill": "normal_distribution",
      "w": 0.33
-    },
-    {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 0.33
     }
    ],
    "review": {
@@ -17843,10 +17551,6 @@
    "covers": [
     {
      "skill": "da_logistic_classification",
-     "w": 0.5
-    },
-    {
-     "skill": "x_risk_factor_analysis",
      "w": 0.5
     }
    ],
@@ -17870,7 +17574,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.5
     }
    ],
@@ -17978,7 +17682,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 0.33
     }
    ],
@@ -18060,10 +17764,6 @@
     {
      "skill": "data_transformation_normalization",
      "w": 0.33
-    },
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 0.33
     }
    ],
    "review": {
@@ -18114,7 +17814,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_z_test_proportions",
+     "skill": "x_hypothesis_testing",
      "w": 0.33
     }
    ],
@@ -18274,7 +17974,7 @@
    "score": 27,
    "covers": [
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 1.0
     }
    ],
@@ -18320,10 +18020,6 @@
     {
      "skill": "mixture_models_em",
      "w": 0.33
-    },
-    {
-     "skill": "x_weibull_lifetimes",
-     "w": 0.33
     }
    ],
    "review": {
@@ -18342,7 +18038,7 @@
    "score": 26,
    "covers": [
     {
-     "skill": "x_two_sample_z_test_means",
+     "skill": "x_hypothesis_testing",
      "w": 1.0
     }
    ],
@@ -18386,7 +18082,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.5
     }
    ],
@@ -18534,7 +18230,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.5
     }
    ],
@@ -18624,26 +18320,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_220938",
-   "title": "Restricted Boltzmann Machine : how is it used in machine learning?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/220938",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 26,
-   "covers": [
-    {
-     "skill": "x_restricted_boltzmann_machines",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_24074",
    "title": "What's a good tool to create Sankey diagrams?",
    "role": "discussion",
@@ -18678,7 +18354,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -18822,7 +18498,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 0.5
     }
    ],
@@ -18850,7 +18526,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.33
     }
    ],
@@ -18940,10 +18616,6 @@
     {
      "skill": "beta_gamma",
      "w": 0.5
-    },
-    {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 0.5
     }
    ],
    "review": {
@@ -19014,7 +18686,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 0.5
     }
    ],
@@ -19043,10 +18715,6 @@
     },
     {
      "skill": "random_vectors_covariance",
-     "w": 0.25
-    },
-    {
-     "skill": "x_cox_proportional_hazards",
      "w": 0.25
     }
    ],
@@ -19094,15 +18762,11 @@
    "score": 25,
    "covers": [
     {
-     "skill": "dm_tasks_overview",
-     "w": 0.33
-    },
-    {
      "skill": "x_collaborative_filtering",
-     "w": 0.33
+     "w": 0.66
     },
     {
-     "skill": "x_content_based_filtering",
+     "skill": "dm_tasks_overview",
      "w": 0.33
     }
    ],
@@ -19192,26 +18856,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_130809",
-   "title": "Autoencoders can't learn meaningful features",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/130809",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 25,
-   "covers": [
-    {
-     "skill": "x_restricted_boltzmann_machines",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_394648",
    "title": "Differences between prior distribution and prior predictive distribution?",
    "role": "discussion",
@@ -19270,7 +18914,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -19366,7 +19010,7 @@
    "score": 25,
    "covers": [
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 1.0
     }
    ],
@@ -19387,10 +19031,6 @@
    "covers": [
     {
      "skill": "partial_pooling",
-     "w": 0.5
-    },
-    {
-     "skill": "x_misleading_statistical_graphs",
      "w": 0.5
     }
    ],
@@ -19506,7 +19146,7 @@
    "score": 24,
    "covers": [
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 1.0
     }
    ],
@@ -19534,7 +19174,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.33
     }
    ],
@@ -19734,7 +19374,7 @@
    "score": 24,
    "covers": [
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 1.0
     }
    ],
@@ -19810,7 +19450,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_z_test_proportions",
+     "skill": "x_hypothesis_testing",
      "w": 0.5
     }
    ],
@@ -19834,7 +19474,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_z_test_proportions",
+     "skill": "x_hypothesis_testing",
      "w": 0.5
     }
    ],
@@ -20056,10 +19696,6 @@
     {
      "skill": "chi_square_tests",
      "w": 0.5
-    },
-    {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 0.5
     }
    ],
    "review": {
@@ -20082,11 +19718,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 0.33
-    },
-    {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.33
     }
    ],
@@ -20112,10 +19744,6 @@
     {
      "skill": "regularization_l1_l2",
      "w": 0.33
-    },
-    {
-     "skill": "x_pls_regression",
-     "w": 0.33
     }
    ],
    "review": {
@@ -20138,7 +19766,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.5
     }
    ],
@@ -20170,7 +19798,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.25
     }
    ],
@@ -20194,7 +19822,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.5
     }
    ],
@@ -20214,7 +19842,7 @@
    "score": 23,
    "covers": [
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 1.0
     }
    ],
@@ -20422,7 +20050,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 0.5
     }
    ],
@@ -20466,7 +20094,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_z_test_proportions",
+     "skill": "x_hypothesis_testing",
      "w": 0.5
     }
    ],
@@ -20646,7 +20274,7 @@
    "score": 23,
    "covers": [
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 1.0
     }
    ],
@@ -20768,10 +20396,6 @@
     {
      "skill": "regularization_l1_l2",
      "w": 0.25
-    },
-    {
-     "skill": "x_pls_regression",
-     "w": 0.25
     }
    ],
    "review": {
@@ -20795,10 +20419,6 @@
     },
     {
      "skill": "pca",
-     "w": 0.33
-    },
-    {
-     "skill": "x_pls_regression",
      "w": 0.33
     }
    ],
@@ -20842,7 +20462,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -20904,30 +20524,6 @@
     {
      "skill": "da_simple_multiple_regression",
      "w": 0.5
-    },
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_580095",
-   "title": "How do survival models \"account for censoring\"? (Do they?)",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/580095",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 22,
-   "covers": [
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 1.0
     }
    ],
    "review": {
@@ -20967,11 +20563,7 @@
    "covers": [
     {
      "skill": "x_collaborative_filtering",
-     "w": 0.5
-    },
-    {
-     "skill": "x_content_based_filtering",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -21127,10 +20719,6 @@
    "covers": [
     {
      "skill": "maximum_likelihood",
-     "w": 0.5
-    },
-    {
-     "skill": "x_approximate_bayesian_computation",
      "w": 0.5
     }
    ],
@@ -21402,7 +20990,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.33
     }
    ],
@@ -21426,7 +21014,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.5
     }
    ],
@@ -21522,15 +21110,11 @@
    "score": 21,
    "covers": [
     {
+     "skill": "x_hypothesis_testing",
+     "w": 0.66
+    },
+    {
      "skill": "chi_square_tests",
-     "w": 0.33
-    },
-    {
-     "skill": "x_two_sample_z_test_means",
-     "w": 0.33
-    },
-    {
-     "skill": "x_z_test_proportions",
      "w": 0.33
     }
    ],
@@ -21735,11 +21319,7 @@
    "covers": [
     {
      "skill": "x_collaborative_filtering",
-     "w": 0.5
-    },
-    {
-     "skill": "x_content_based_filtering",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -21762,7 +21342,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 0.5
     }
    ],
@@ -21783,10 +21363,6 @@
    "covers": [
     {
      "skill": "maximum_likelihood",
-     "w": 0.5
-    },
-    {
-     "skill": "x_approximate_bayesian_computation",
      "w": 0.5
     }
    ],
@@ -22022,7 +21598,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.25
     }
    ],
@@ -22046,7 +21622,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.5
     }
    ],
@@ -22070,7 +21646,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.5
     }
    ],
@@ -22095,10 +21671,6 @@
     },
     {
      "skill": "glm",
-     "w": 0.33
-    },
-    {
-     "skill": "x_risk_factor_analysis",
      "w": 0.33
     }
    ],
@@ -22326,7 +21898,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_z_test_proportions",
+     "skill": "x_hypothesis_testing",
      "w": 0.5
     }
    ],
@@ -22486,7 +22058,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 0.33
     }
    ],
@@ -22507,10 +22079,6 @@
    "covers": [
     {
      "skill": "hypotheses_errors",
-     "w": 0.5
-    },
-    {
-     "skill": "x_misleading_statistical_graphs",
      "w": 0.5
     }
    ],
@@ -22580,10 +22148,6 @@
     {
      "skill": "maximum_likelihood",
      "w": 0.5
-    },
-    {
-     "skill": "x_weibull_lifetimes",
-     "w": 0.5
     }
    ],
    "review": {
@@ -22602,7 +22166,7 @@
    "score": 19,
    "covers": [
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 1.0
     }
    ],
@@ -22624,10 +22188,6 @@
     {
      "skill": "da_logistic_classification",
      "w": 0.5
-    },
-    {
-     "skill": "x_risk_factor_analysis",
-     "w": 0.5
     }
    ],
    "review": {
@@ -22648,10 +22208,6 @@
     {
      "skill": "glm",
      "w": 0.5
-    },
-    {
-     "skill": "x_risk_factor_analysis",
-     "w": 0.5
     }
    ],
    "review": {
@@ -22671,10 +22227,6 @@
    "covers": [
     {
      "skill": "chi_square_tests",
-     "w": 0.5
-    },
-    {
-     "skill": "x_risk_factor_analysis",
      "w": 0.5
     }
    ],
@@ -22822,7 +22374,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 0.5
     }
    ],
@@ -22842,15 +22394,11 @@
    "score": 19,
    "covers": [
     {
-     "skill": "dm_tasks_overview",
-     "w": 0.33
-    },
-    {
      "skill": "x_collaborative_filtering",
-     "w": 0.33
+     "w": 0.66
     },
     {
-     "skill": "x_content_based_filtering",
+     "skill": "dm_tasks_overview",
      "w": 0.33
     }
    ],
@@ -23000,26 +22548,6 @@
     {
      "skill": "ts_components_stationarity",
      "w": 0.25
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_231988",
-   "title": "Modern Use Cases of Restricted Boltzmann Machines (RBM's)?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/231988",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 19,
-   "covers": [
-    {
-     "skill": "x_restricted_boltzmann_machines",
-     "w": 1.0
     }
    ],
    "review": {
@@ -23178,7 +22706,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_image_segmentation_clustering",
+     "skill": "kmeans_intro",
      "w": 0.5
     }
    ],
@@ -23198,7 +22726,7 @@
    "score": 18,
    "covers": [
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 1.0
     }
    ],
@@ -23222,7 +22750,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.5
     }
    ],
@@ -23248,10 +22776,6 @@
     {
      "skill": "least_squares_normal_equation",
      "w": 0.33
-    },
-    {
-     "skill": "x_pls_regression",
-     "w": 0.33
     }
    ],
    "review": {
@@ -23270,7 +22794,7 @@
    "score": 18,
    "covers": [
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 1.0
     }
    ],
@@ -23294,7 +22818,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 0.5
     }
    ],
@@ -23434,7 +22958,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 0.33
     }
    ],
@@ -23531,10 +23055,6 @@
     },
     {
      "skill": "split_criteria",
-     "w": 0.33
-    },
-    {
-     "skill": "x_restricted_boltzmann_machines",
      "w": 0.33
     }
    ],
@@ -23686,7 +23206,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_interactive_web_visualisation",
+     "skill": "x_visualization_plotly",
      "w": 0.5
     }
    ],
@@ -23814,7 +23334,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_transforming_random_variables",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -23898,7 +23418,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.5
     }
    ],
@@ -23922,11 +23442,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.33
     },
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 0.33
     }
    ],
@@ -23970,40 +23490,16 @@
    "score": 17,
    "covers": [
     {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
      "skill": "central_limit_theorem",
      "w": 0.25
     },
     {
      "skill": "test_normal_mean",
      "w": 0.25
-    },
-    {
-     "skill": "x_two_sample_z_test_means",
-     "w": 0.25
-    },
-    {
-     "skill": "x_z_test_proportions",
-     "w": 0.25
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_1455",
-   "title": "What is the distribution of OR (odds ratio)?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/1455",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 17,
-   "covers": [
-    {
-     "skill": "x_risk_factor_analysis",
-     "w": 1.0
     }
    ],
    "review": {
@@ -24022,19 +23518,15 @@
    "score": 17,
    "covers": [
     {
+     "skill": "x_precision_recall",
+     "w": 0.5
+    },
+    {
      "skill": "da_logistic_classification",
      "w": 0.25
     },
     {
      "skill": "model_selection_criteria",
-     "w": 0.25
-    },
-    {
-     "skill": "x_scoring_metrics",
-     "w": 0.25
-    },
-    {
-     "skill": "x_threshold_tuning",
      "w": 0.25
     }
    ],
@@ -24211,11 +23703,7 @@
    "covers": [
     {
      "skill": "x_collaborative_filtering",
-     "w": 0.5
-    },
-    {
-     "skill": "x_content_based_filtering",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -24234,7 +23722,7 @@
    "score": 17,
    "covers": [
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 1.0
     }
    ],
@@ -24402,7 +23890,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_partial_dependence_ice",
+     "skill": "x_feature_importance",
      "w": 0.33
     }
    ],
@@ -24474,7 +23962,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_transforming_random_variables",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -24600,10 +24088,6 @@
     {
      "skill": "poisson_distribution",
      "w": 0.5
-    },
-    {
-     "skill": "x_weibull_lifetimes",
-     "w": 0.5
     }
    ],
    "review": {
@@ -24622,19 +24106,15 @@
    "score": 16,
    "covers": [
     {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
      "skill": "hypotheses_errors",
      "w": 0.25
     },
     {
      "skill": "test_normal_mean",
-     "w": 0.25
-    },
-    {
-     "skill": "x_two_sample_z_test_means",
-     "w": 0.25
-    },
-    {
-     "skill": "x_z_test_proportions",
      "w": 0.25
     }
    ],
@@ -24654,19 +24134,15 @@
    "score": 16,
    "covers": [
     {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
      "skill": "da_logistic_classification",
      "w": 0.25
     },
     {
      "skill": "test_normal_mean",
-     "w": 0.25
-    },
-    {
-     "skill": "x_two_sample_z_test_means",
-     "w": 0.25
-    },
-    {
-     "skill": "x_z_test_proportions",
      "w": 0.25
     }
    ],
@@ -24763,11 +24239,7 @@
    "covers": [
     {
      "skill": "x_collaborative_filtering",
-     "w": 0.5
-    },
-    {
-     "skill": "x_content_based_filtering",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -24787,11 +24259,7 @@
    "covers": [
     {
      "skill": "x_collaborative_filtering",
-     "w": 0.5
-    },
-    {
-     "skill": "x_content_based_filtering",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -24810,27 +24278,7 @@
    "score": 16,
    "covers": [
     {
-     "skill": "x_method_of_moments",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_166",
-   "title": "How do you decide the sample size when polling a large population?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/166",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 16,
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
+     "skill": "x_mle_map",
      "w": 1.0
     }
    ],
@@ -24879,10 +24327,6 @@
    "covers": [
     {
      "skill": "feature_selection_methods",
-     "w": 0.5
-    },
-    {
-     "skill": "x_restricted_boltzmann_machines",
      "w": 0.5
     }
    ],
@@ -24942,7 +24386,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.25
     }
    ],
@@ -25178,7 +24622,7 @@
    "score": 16,
    "covers": [
     {
-     "skill": "x_interactive_web_visualisation",
+     "skill": "x_visualization_plotly",
      "w": 1.0
     }
    ],
@@ -25202,7 +24646,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_partial_dependence_ice",
+     "skill": "x_feature_importance",
      "w": 0.5
     }
    ],
@@ -25226,7 +24670,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_partial_dependence_ice",
+     "skill": "x_feature_importance",
      "w": 0.5
     }
    ],
@@ -25266,11 +24710,11 @@
    "score": 16,
    "covers": [
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -25426,7 +24870,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.5
     }
    ],
@@ -25490,48 +24934,8 @@
      "w": 0.5
     },
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_135043",
-   "title": "Relationship between Gumbel and Weibull distribution, accelerated failure time models, and Survreg using R",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/135043",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 15,
-   "covers": [
-    {
-     "skill": "x_weibull_lifetimes",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_101045",
-   "title": "Model assumptions of partial least squares (PLS) regression",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/101045",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 15,
-   "covers": [
-    {
-     "skill": "x_pls_regression",
-     "w": 1.0
     }
    ],
    "review": {
@@ -25550,15 +24954,11 @@
    "score": 15,
    "covers": [
     {
+     "skill": "x_hypothesis_testing",
+     "w": 0.66
+    },
+    {
      "skill": "test_normal_mean",
-     "w": 0.33
-    },
-    {
-     "skill": "x_two_sample_z_test_means",
-     "w": 0.33
-    },
-    {
-     "skill": "x_z_test_proportions",
      "w": 0.33
     }
    ],
@@ -25610,7 +25010,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -25767,11 +25167,7 @@
    "covers": [
     {
      "skill": "x_collaborative_filtering",
-     "w": 0.5
-    },
-    {
-     "skill": "x_content_based_filtering",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -25791,11 +25187,7 @@
    "covers": [
     {
      "skill": "x_collaborative_filtering",
-     "w": 0.5
-    },
-    {
-     "skill": "x_content_based_filtering",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -25822,7 +25214,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 0.33
     }
    ],
@@ -25895,10 +25287,6 @@
    "covers": [
     {
      "skill": "dav_svm",
-     "w": 0.5
-    },
-    {
-     "skill": "x_restricted_boltzmann_machines",
      "w": 0.5
     }
    ],
@@ -26140,30 +25528,6 @@
     {
      "skill": "pca",
      "w": 0.5
-    },
-    {
-     "skill": "x_pls_regression",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_322506",
-   "title": "Difference between PLS regression and PLS path modeling. Criticism of PLS",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/322506",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 14,
-   "covers": [
-    {
-     "skill": "x_pls_regression",
-     "w": 1.0
     }
    ],
    "review": {
@@ -26182,7 +25546,7 @@
    "score": 14,
    "covers": [
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 1.0
     }
    ],
@@ -26360,26 +25724,6 @@
     {
      "skill": "normal_distribution",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_2182",
-   "title": "Can you explain why statistical tie is not naively rejected when $p_1-p_2 < 2 \\,\\text {MOE}$?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/2182",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 14,
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
-     "w": 1.0
     }
    ],
    "review": {
@@ -26674,7 +26018,7 @@
    "score": 14,
    "covers": [
     {
-     "skill": "x_interactive_web_visualisation",
+     "skill": "x_visualization_plotly",
      "w": 1.0
     }
    ],
@@ -26852,26 +26196,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_372723",
-   "title": "Why are The Simpsons (TV series) so apparently successful in \"predicting\" the future?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/372723",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 14,
-   "covers": [
-    {
-     "skill": "x_misleading_statistical_graphs",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_283572",
    "title": "Using iloc to set values",
    "role": "discussion",
@@ -26932,10 +26256,6 @@
     {
      "skill": "kernel_density_estimation",
      "w": 0.5
-    },
-    {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 0.5
     }
    ],
    "review": {
@@ -26958,7 +26278,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.5
     }
    ],
@@ -27032,30 +26352,6 @@
     {
      "skill": "normal_distribution",
      "w": 0.33
-    },
-    {
-     "skill": "x_weibull_lifetimes",
-     "w": 0.33
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_23983",
-   "title": "Partial least squares regression in R: why is PLS on standardized data not equivalent to maximizing correlation?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/23983",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 13,
-   "covers": [
-    {
-     "skill": "x_pls_regression",
-     "w": 1.0
     }
    ],
    "review": {
@@ -27082,7 +26378,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 0.33
     }
    ],
@@ -27106,7 +26402,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 0.5
     }
    ],
@@ -27310,7 +26606,7 @@
    "score": 13,
    "covers": [
     {
-     "skill": "x_interactive_web_visualisation",
+     "skill": "x_visualization_plotly",
      "w": 1.0
     }
    ],
@@ -27342,7 +26638,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.25
     }
    ],
@@ -27370,7 +26666,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.33
     }
    ],
@@ -27502,7 +26798,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 0.5
     }
    ],
@@ -27594,7 +26890,7 @@
    "score": 13,
    "covers": [
     {
-     "skill": "x_image_segmentation_clustering",
+     "skill": "kmeans_intro",
      "w": 1.0
     }
    ],
@@ -27706,48 +27002,8 @@
      "w": 0.5
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_260504",
-   "title": "How to solve least absolute deviation by simplex method?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/260504",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 13,
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_384909",
-   "title": "Formulating quantile regression as Linear Programming problem?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/384909",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 13,
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 1.0
     }
    ],
    "review": {
@@ -27822,28 +27078,8 @@
      "w": 0.5
     },
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_44247",
-   "title": "Is there a multivariate version of the Weibull distribution?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/44247",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 12,
-   "covers": [
-    {
-     "skill": "x_weibull_lifetimes",
-     "w": 1.0
     }
    ],
    "review": {
@@ -27862,7 +27098,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 1.0
     }
    ],
@@ -28002,7 +27238,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.25
     }
    ],
@@ -28084,26 +27320,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_129999",
-   "title": "Is there a known bias with telephone polls in the U.S.?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/129999",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 12,
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_22021",
    "title": "How are margins of error related to confidence Intervals?",
    "role": "discussion",
@@ -28115,10 +27331,6 @@
    "covers": [
     {
      "skill": "confidence_intervals",
-     "w": 0.5
-    },
-    {
-     "skill": "x_forecasting_from_polls",
      "w": 0.5
     }
    ],
@@ -28239,10 +27451,6 @@
    "covers": [
     {
      "skill": "correlation_covariance",
-     "w": 0.5
-    },
-    {
-     "skill": "x_isotonic_regression",
      "w": 0.5
     }
    ],
@@ -28530,7 +27738,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_interactive_web_visualisation",
+     "skill": "x_visualization_plotly",
      "w": 1.0
     }
    ],
@@ -28622,11 +27830,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_heavy_tailed_distributions",
-     "w": 0.25
-    },
-    {
-     "skill": "x_transforming_random_variables",
+     "skill": "x_random_variables",
      "w": 0.25
     }
    ],
@@ -28650,11 +27854,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 0.33
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.33
     }
    ],
@@ -28674,11 +27878,11 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 0.5
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -28766,7 +27970,7 @@
    "score": 11,
    "covers": [
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 1.0
     }
    ],
@@ -28786,7 +27990,7 @@
    "score": 11,
    "covers": [
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 1.0
     }
    ],
@@ -28814,7 +28018,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 0.33
     }
    ],
@@ -29055,10 +28259,6 @@
    "covers": [
     {
      "skill": "model_selection_criteria",
-     "w": 0.5
-    },
-    {
-     "skill": "x_approximate_bayesian_computation",
      "w": 0.5
     }
    ],
@@ -29398,7 +28598,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.5
     }
    ],
@@ -29554,7 +28754,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_transforming_random_variables",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -29574,15 +28774,11 @@
    "score": 11,
    "covers": [
     {
+     "skill": "x_random_variables",
+     "w": 0.66
+    },
+    {
      "skill": "pmf_pdf",
-     "w": 0.33
-    },
-    {
-     "skill": "x_joint_distributions",
-     "w": 0.33
-    },
-    {
-     "skill": "x_transforming_random_variables",
      "w": 0.33
     }
    ],
@@ -29738,7 +28934,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.25
     }
    ],
@@ -29762,7 +28958,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.5
     }
    ],
@@ -29834,7 +29030,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -29858,7 +29054,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -29910,7 +29106,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 0.25
     }
    ],
@@ -29955,26 +29151,6 @@
    "covers": [
     {
      "skill": "beta_binomial_model",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_8371",
-   "title": "Do confidence intervals apply to quota sampling?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/8371",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 10,
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
      "w": 1.0
     }
    ],
@@ -30084,26 +29260,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_158139",
-   "title": "Is it right to consider the output of the neural network as its confidence in predicting the output?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/158139",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 10,
-   "covers": [
-    {
-     "skill": "x_isotonic_regression",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_402604",
    "title": "How to test whether $\\mu_1 < \\mu_2 <\\mu_3$?",
    "role": "discussion",
@@ -30115,10 +29271,6 @@
    "covers": [
     {
      "skill": "hypotheses_errors",
-     "w": 0.5
-    },
-    {
-     "skill": "x_isotonic_regression",
      "w": 0.5
     }
    ],
@@ -30362,7 +29514,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_transforming_random_variables",
+     "skill": "x_random_variables",
      "w": 0.33
     }
    ],
@@ -30382,7 +29534,7 @@
    "score": 10,
    "covers": [
     {
-     "skill": "x_transforming_random_variables",
+     "skill": "x_random_variables",
      "w": 1.0
     }
    ],
@@ -30430,7 +29582,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_q_learning_continuous_states",
+     "skill": "q_learning",
      "w": 0.5
     }
    ],
@@ -30454,7 +29606,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 0.5
     }
    ],
@@ -30474,7 +29626,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 1.0
     }
    ],
@@ -30494,7 +29646,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 1.0
     }
    ],
@@ -30522,7 +29674,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 0.33
     }
    ],
@@ -30542,7 +29694,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 1.0
     }
    ],
@@ -30563,10 +29715,6 @@
    "covers": [
     {
      "skill": "beta_gamma",
-     "w": 0.5
-    },
-    {
-     "skill": "x_weibull_lifetimes",
      "w": 0.5
     }
    ],
@@ -30656,26 +29804,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_6570",
-   "title": "Should a multiple choice poll contain a neutral response?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/6570",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 9,
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_219833",
    "title": "Density estimation for large dataset",
    "role": "discussion",
@@ -30692,26 +29820,6 @@
     {
      "skill": "nonparametric_density_estimation",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_2966",
-   "title": "Estimating latent performance potential based on a sequence of observations",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/2966",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 9,
-   "covers": [
-    {
-     "skill": "x_isotonic_regression",
-     "w": 1.0
     }
    ],
    "review": {
@@ -30816,10 +29924,6 @@
     {
      "skill": "population_vs_sample",
      "w": 0.5
-    },
-    {
-     "skill": "x_capture_recapture",
-     "w": 0.5
     }
    ],
    "review": {
@@ -30886,7 +29990,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_interactive_web_visualisation",
+     "skill": "x_visualization_plotly",
      "w": 1.0
     }
    ],
@@ -31118,35 +30222,7 @@
    "score": 8,
    "covers": [
     {
-     "skill": "x_capture_recapture",
-     "w": 0.5
-    },
-    {
-     "skill": "x_hypergeometric_distributions",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_206024",
-   "title": "Weibull Survival Model with Time Varying Covariates in R",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/206024",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 8,
-   "covers": [
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 0.5
-    },
-    {
-     "skill": "x_weibull_lifetimes",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 0.5
     }
    ],
@@ -31167,10 +30243,6 @@
    "covers": [
     {
      "skill": "expectation_variance",
-     "w": 0.5
-    },
-    {
-     "skill": "x_weibull_lifetimes",
      "w": 0.5
     }
    ],
@@ -31242,7 +30314,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -31264,30 +30336,6 @@
     {
      "skill": "prior_likelihood_posterior",
      "w": 0.5
-    },
-    {
-     "skill": "x_approximate_bayesian_computation",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_94040",
-   "title": "Inferring parameters for a regression with features of both multivariate probit and ordinal regression?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/94040",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 8,
-   "covers": [
-    {
-     "skill": "x_approximate_bayesian_computation",
-     "w": 1.0
     }
    ],
    "review": {
@@ -31388,46 +30436,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_16317",
-   "title": "Predicting total number of bugs based on number of bugs revealed by each tester",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/16317",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 8,
-   "covers": [
-    {
-     "skill": "x_capture_recapture",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_43707",
-   "title": "Capture-recapture sampling valid in literary analysis?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/43707",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 8,
-   "covers": [
-    {
-     "skill": "x_capture_recapture",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_306248",
    "title": "Bayesian network vs. association rules",
    "role": "discussion",
@@ -31494,7 +30502,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_partial_dependence_ice",
+     "skill": "x_feature_importance",
      "w": 0.5
     }
    ],
@@ -31610,7 +30618,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_transforming_random_variables",
+     "skill": "x_random_variables",
      "w": 0.33
     }
    ],
@@ -31812,26 +30820,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_260238",
-   "title": "How should this BBC chart (Brexit correlation between education and results) have been drawn?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/260238",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 8,
-   "covers": [
-    {
-     "skill": "x_misleading_statistical_graphs",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_269905",
    "title": "Does this NYT article incorrectly assume independent increments?",
    "role": "discussion",
@@ -31842,11 +30830,7 @@
    "score": 8,
    "covers": [
     {
-     "skill": "x_joint_distributions",
-     "w": 0.5
-    },
-    {
-     "skill": "x_misleading_statistical_graphs",
+     "skill": "x_random_variables",
      "w": 0.5
     }
    ],
@@ -31868,10 +30852,6 @@
     {
      "skill": "hypotheses_errors",
      "w": 0.5
-    },
-    {
-     "skill": "x_misleading_statistical_graphs",
-     "w": 0.5
     }
    ],
    "review": {
@@ -31891,10 +30871,6 @@
    "covers": [
     {
      "skill": "bias_variance_decomposition",
-     "w": 0.5
-    },
-    {
-     "skill": "x_misleading_statistical_graphs",
      "w": 0.5
     }
    ],
@@ -31939,10 +30915,6 @@
    "covers": [
     {
      "skill": "da_simple_multiple_regression",
-     "w": 0.5
-    },
-    {
-     "skill": "x_formulate_linear_models",
      "w": 0.5
     }
    ],
@@ -32010,7 +30982,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -32034,7 +31006,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 0.5
     }
    ],
@@ -32060,30 +31032,6 @@
     {
      "skill": "hypotheses_errors",
      "w": 0.33
-    },
-    {
-     "skill": "x_forecasting_from_polls",
-     "w": 0.33
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_277093",
-   "title": "Opinion polls during which voters are allowed to see accumulated intermediate result",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/277093",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
-     "w": 1.0
     }
    ],
    "review": {
@@ -32104,50 +31052,6 @@
     {
      "skill": "metropolis_hastings",
      "w": 0.5
-    },
-    {
-     "skill": "x_approximate_bayesian_computation",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_380076",
-   "title": "Proof of Approximate / Exact Bayesian Computation",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/380076",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_approximate_bayesian_computation",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_400719",
-   "title": "Does Approximate Bayesian Computation (ABC) follow the Likelihood Principle?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/400719",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_approximate_bayesian_computation",
-     "w": 1.0
     }
    ],
    "review": {
@@ -32328,26 +31232,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_110981",
-   "title": "why is adaboost predicting probabilities with so little standard deviation?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/110981",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_isotonic_regression",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_467126",
    "title": "Monotonic splines in Python",
    "role": "discussion",
@@ -32363,10 +31247,6 @@
     },
     {
      "skill": "nonparametric_regression",
-     "w": 0.33
-    },
-    {
-     "skill": "x_isotonic_regression",
      "w": 0.33
     }
    ],
@@ -32392,30 +31272,6 @@
     {
      "skill": "da_logistic_classification",
      "w": 0.33
-    },
-    {
-     "skill": "x_isotonic_regression",
-     "w": 0.33
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_445164",
-   "title": "Estimate the number of common members in two populations",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/445164",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_capture_recapture",
-     "w": 1.0
     }
    ],
    "review": {
@@ -32486,7 +31342,7 @@
    "score": 7,
    "covers": [
     {
-     "skill": "x_interactive_web_visualisation",
+     "skill": "x_visualization_plotly",
      "w": 1.0
     }
    ],
@@ -32526,7 +31382,7 @@
    "score": 7,
    "covers": [
     {
-     "skill": "x_transforming_random_variables",
+     "skill": "x_random_variables",
      "w": 1.0
     }
    ],
@@ -32554,7 +31410,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.33
     }
    ],
@@ -32656,26 +31512,6 @@
    }
   },
   {
-   "id": "r_se_stats_q_262186",
-   "title": "Statistical language in \"The Avengers\"",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/262186",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_misleading_statistical_graphs",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_stats_q_474904",
    "title": "Overlap-tile strategy in U-Nets",
    "role": "discussion",
@@ -32686,7 +31522,7 @@
    "score": 7,
    "covers": [
     {
-     "skill": "x_image_segmentation_clustering",
+     "skill": "kmeans_intro",
      "w": 1.0
     }
    ],
@@ -32732,34 +31568,6 @@
     {
      "skill": "hypotheses_errors",
      "w": 0.33
-    },
-    {
-     "skill": "x_forecasting_from_polls",
-     "w": 0.33
-    },
-    {
-     "skill": "x_misleading_statistical_graphs",
-     "w": 0.33
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_496402",
-   "title": "Count data with largely varying sample sizes. Can I get anything from the data?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/496402",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 6,
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
-     "w": 1.0
     }
    ],
    "review": {
@@ -32780,10 +31588,6 @@
     {
      "skill": "maximum_likelihood",
      "w": 0.5
-    },
-    {
-     "skill": "x_approximate_bayesian_computation",
-     "w": 0.5
     }
    ],
    "review": {
@@ -32803,10 +31607,6 @@
    "covers": [
     {
      "skill": "prior_likelihood_posterior",
-     "w": 0.5
-    },
-    {
-     "skill": "x_approximate_bayesian_computation",
      "w": 0.5
     }
    ],
@@ -32918,7 +31718,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.25
     }
    ],
@@ -32995,10 +31795,6 @@
    "covers": [
     {
      "skill": "statistical_outliers",
-     "w": 0.5
-    },
-    {
-     "skill": "x_isotonic_regression",
      "w": 0.5
     }
    ],
@@ -33086,7 +31882,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.5
     }
    ],
@@ -33110,7 +31906,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_partial_dependence_ice",
+     "skill": "x_feature_importance",
      "w": 0.5
     }
    ],
@@ -33334,7 +32130,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_two_sample_z_test_means",
+     "skill": "x_hypothesis_testing",
      "w": 0.33
     }
    ],
@@ -33406,11 +32202,7 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_isotonic_regression",
-     "w": 0.5
-    },
-    {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 0.5
     }
    ],
@@ -33436,34 +32228,6 @@
     {
      "skill": "test_normal_mean",
      "w": 0.33
-    },
-    {
-     "skill": "x_isotonic_regression",
-     "w": 0.33
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_stats_q_497189",
-   "title": "Survival analysis when exact time to event unknown?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://stats.stackexchange.com/q/497189",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 5,
-   "covers": [
-    {
-     "skill": "x_capture_recapture",
-     "w": 0.5
-    },
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 0.5
     }
    ],
    "review": {
@@ -33542,7 +32306,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_partial_dependence_ice",
+     "skill": "x_feature_importance",
      "w": 0.5
     }
    ],
@@ -33878,7 +32642,7 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_image_segmentation_clustering",
+     "skill": "kmeans_intro",
      "w": 1.0
     }
    ],
@@ -33906,7 +32670,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_image_segmentation_clustering",
+     "skill": "kmeans_intro",
      "w": 0.33
     }
    ],
@@ -33980,10 +32744,6 @@
     {
      "skill": "supervised_vs_unsupervised",
      "w": 0.33
-    },
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.33
     }
    ],
    "review": {
@@ -34003,10 +32763,6 @@
    "covers": [
     {
      "skill": "python_basics",
-     "w": 0.5
-    },
-    {
-     "skill": "x_formulate_linear_models",
      "w": 0.5
     }
    ],

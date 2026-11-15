@@ -6,25 +6,5 @@
   "licence": null,
   "item": "distill:post--circuits-visualizing-weights"
  },
- "resources": [
-  {
-   "id": "r_e54a1f28f765",
-   "title": "index",
-   "role": "teach",
-   "ord": 3,
-   "url": "https://github.com/distillpub/post--circuits-visualizing-weights/blob/870841dd90a4a47c171ab25e8870f84c4d29c70c/public/index.html",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_e54a1f28f765",
-   "covers": [
-    {
-     "skill": "x_weight_visualisation",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  }
- ]
+ "resources": []
 }

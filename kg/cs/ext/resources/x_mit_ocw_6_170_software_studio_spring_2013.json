@@ -27,48 +27,6 @@
    }
   },
   {
-   "id": "r_b32a20220b75",
-   "title": "Recitation 2: Rails Basics",
-   "role": "teach",
-   "ord": 5,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_rec2-railsbas/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_b32a20220b75",
-   "covers": [
-    {
-     "skill": "x_rails_routes_associations",
-     "w": 0.4
-    },
-    {
-     "skill": "x_rails_controllers",
-     "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_368110a2de82",
-   "title": "Recitation 3: Ruby Basics",
-   "role": "teach",
-   "ord": 6,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_rec3-ruby/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_368110a2de82",
-   "covers": [
-    {
-     "skill": "x_ruby_basics",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_6bbfa56c53df",
    "title": "Recitation 4: Sessions and Authentication",
    "role": "teach",
@@ -78,11 +36,11 @@
    "from_source": "xsrc_6bbfa56c53df",
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.5
     },
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.3
     }
    ],
@@ -101,11 +59,11 @@
    "from_source": "xsrc_344b38555149",
    "covers": [
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.4
     },
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.4
     }
    ],
@@ -124,7 +82,7 @@
    "from_source": "xsrc_dc0b4cef97f0",
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.7
     }
    ],
@@ -143,7 +101,7 @@
    "from_source": "xsrc_200637a8305e",
    "covers": [
     {
-     "skill": "x_web_xss_csrf",
+     "skill": "x_web_security_xss",
      "w": 0.8
     }
    ],
@@ -162,7 +120,7 @@
    "from_source": "xsrc_43b0f96538bc",
    "covers": [
     {
-     "skill": "x_web_xss_csrf",
+     "skill": "x_web_security_xss",
      "w": 0.8
     }
    ],
@@ -204,31 +162,8 @@
    "from_source": "xsrc_63e265bda196",
    "covers": [
     {
-     "skill": "x_http_cors",
-     "w": 0.5
-    },
-    {
-     "skill": "x_same_origin_policy",
-     "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0db854cd8b4a",
-   "title": "Project 0: A Simple \"Hello World\" App",
-   "role": "teach",
-   "ord": 17,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/pages/projects/project-0-a-simple-hello-world-app/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_0db854cd8b4a",
-   "covers": [
-    {
-     "skill": "x_deploy_paas",
-     "w": 0.7
+     "skill": "x_web_security_csrf",
+     "w": 0.9
     }
    ],
    "review": {
@@ -246,7 +181,7 @@
    "from_source": "xsrc_68b0426aa93b",
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.7
     }
    ],
@@ -265,35 +200,8 @@
    "from_source": "xsrc_d535e20c8b48",
    "covers": [
     {
-     "skill": "x_express_templates_pages",
-     "w": 0.5
-    },
-    {
-     "skill": "x_express_forms_validation",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_e7d2cdea7ece",
-   "title": "Ruby on Rails: Hints and Gotcha's",
-   "role": "teach",
-   "ord": 24,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/pages/related-resources/ruby-on-rails-hints-and-gotchas/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_e7d2cdea7ece",
-   "covers": [
-    {
-     "skill": "x_rails_controllers",
-     "w": 0.5
-    },
-    {
-     "skill": "x_rails_views",
-     "w": 0.3
+     "skill": "x_node_js_express",
+     "w": 0.8
     }
    ],
    "review": {
@@ -311,12 +219,8 @@
    "from_source": "xsrc_d8e65b2145d2",
    "covers": [
     {
-     "skill": "x_fetch_api",
-     "w": 0.6
-    },
-    {
-     "skill": "x_js_async_promises",
-     "w": 0.3
+     "skill": "x_promises_async_await",
+     "w": 0.9
     }
    ],
    "review": {
@@ -334,39 +238,8 @@
    "from_source": "xsrc_54d3f5fd0b7a",
    "covers": [
     {
-     "skill": "x_fetch_api",
-     "w": 0.6
-    },
-    {
-     "skill": "x_js_async_promises",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_adbe718edb96",
-   "title": "An Overview of Rails",
-   "role": "teach",
-   "ord": 27,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_10-rails-ovrvw/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_adbe718edb96",
-   "covers": [
-    {
-     "skill": "x_rails_routes_associations",
-     "w": 0.4
-    },
-    {
-     "skill": "x_rails_controllers",
-     "w": 0.3
-    },
-    {
-     "skill": "x_rails_views",
-     "w": 0.2
+     "skill": "x_promises_async_await",
+     "w": 0.9
     }
    ],
    "review": {
@@ -384,7 +257,7 @@
    "from_source": "xsrc_d370c6c1ef1c",
    "covers": [
     {
-     "skill": "x_same_origin_policy",
+     "skill": "x_web_security_csrf",
      "w": 0.8
     }
    ],
@@ -422,7 +295,7 @@
    "from_source": "xsrc_6a31f5f2c372",
    "covers": [
     {
-     "skill": "x_web_xss_csrf",
+     "skill": "x_web_security_xss",
      "w": 0.8
     }
    ],
@@ -441,11 +314,11 @@
    "from_source": "xsrc_19a162df500e",
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.7
     },
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.2
     }
    ],
@@ -464,7 +337,7 @@
    "from_source": "xsrc_8d9d2de79403",
    "covers": [
     {
-     "skill": "x_dom_events",
+     "skill": "x_javascript_and_dom_events",
      "w": 0.9
     }
    ],
@@ -483,7 +356,7 @@
    "from_source": "xsrc_4ca08c4a0d3d",
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.7
     }
    ],
@@ -502,7 +375,7 @@
    "from_source": "xsrc_365e0745b369",
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.8
     }
    ],
@@ -540,11 +413,11 @@
    "from_source": "xsrc_faca217ee4e2",
    "covers": [
     {
-     "skill": "x_same_origin_policy",
+     "skill": "x_web_security_csrf",
      "w": 0.5
     },
     {
-     "skill": "x_open_redirects",
+     "skill": "x_owasp_top_10",
      "w": 0.4
     }
    ],
@@ -563,7 +436,7 @@
    "from_source": "xsrc_b30ac5bdee49",
    "covers": [
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.9
     }
    ],
@@ -620,7 +493,7 @@
    "from_source": "xsrc_b98591075edb",
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 0.9
     }
    ],
@@ -641,44 +514,6 @@
     {
      "skill": "pl_history_evolution",
      "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_70400e8210ba",
-   "title": "JavaScript: Objects, Literals & Constructors",
-   "role": "teach",
-   "ord": 53,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_38-java-obt-lt/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_70400e8210ba",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f71fecb5b501",
-   "title": "JavaScript: Prototypes",
-   "role": "teach",
-   "ord": 54,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_40-java-prot/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_f71fecb5b501",
-   "covers": [
-    {
-     "skill": "x_js_objects_prototypes",
-     "w": 0.9
     }
    ],
    "review": {
@@ -767,25 +602,6 @@
    }
   },
   {
-   "id": "r_cd9ac0cba4f7",
-   "title": "Modeling Basic HTTP",
-   "role": "teach",
-   "ord": 59,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_57-mdl-http/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_cd9ac0cba4f7",
-   "covers": [
-    {
-     "skill": "x_alloy_web_models",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_e2efe724f3af",
    "title": "Modularity & Dependences",
    "role": "teach",
@@ -801,120 +617,6 @@
     {
      "skill": "coupling_cohesion",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_87458a87c91a",
-   "title": "Object Models: Classification",
-   "role": "teach",
-   "ord": 61,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_19-objt-mdl-class/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_87458a87c91a",
-   "covers": [
-    {
-     "skill": "x_alloy_web_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_536e10f2a60f",
-   "title": "Object Models: Dynamics",
-   "role": "teach",
-   "ord": 62,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_22-objt-mdl-dyn/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_536e10f2a60f",
-   "covers": [
-    {
-     "skill": "x_alloy_web_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c09418582e2f",
-   "title": "Object Models: Intro & Rationale",
-   "role": "teach",
-   "ord": 63,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_17-objt-mdl-rtnl/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_c09418582e2f",
-   "covers": [
-    {
-     "skill": "x_alloy_web_models",
-     "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_bea6b44619a9",
-   "title": "Object Models: Math Structures",
-   "role": "teach",
-   "ord": 64,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_18-objt-mdl-math/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_bea6b44619a9",
-   "covers": [
-    {
-     "skill": "x_alloy_web_models",
-     "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f3e2fedd634b",
-   "title": "Object Models: Relationships",
-   "role": "teach",
-   "ord": 65,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_20-objt-mdl-rel/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_f3e2fedd634b",
-   "covers": [
-    {
-     "skill": "x_alloy_web_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_3853758f202b",
-   "title": "Object Models: Semantics",
-   "role": "teach",
-   "ord": 66,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_21-objt-mdl-sem/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_3853758f202b",
-   "covers": [
-    {
-     "skill": "x_alloy_web_models",
-     "w": 0.8
     }
    ],
    "review": {
@@ -951,35 +653,8 @@
    "from_source": "xsrc_b1eaf51c8ee3",
    "covers": [
     {
-     "skill": "x_orm_models",
+     "skill": "x_er_modelling",
      "w": 0.5
-    },
-    {
-     "skill": "x_model_validations_callbacks",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_10ef838f3be6",
-   "title": "REST in Rails",
-   "role": "teach",
-   "ord": 72,
-   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_14-rest-in-rail/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_10ef838f3be6",
-   "covers": [
-    {
-     "skill": "x_rails_routes_associations",
-     "w": 0.6
-    },
-    {
-     "skill": "x_rails_controllers",
-     "w": 0.3
     }
    ],
    "review": {
@@ -997,7 +672,7 @@
    "from_source": "xsrc_a6875fd80d4e",
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.8
     }
    ],
@@ -1016,7 +691,7 @@
    "from_source": "xsrc_680bfaf765d4",
    "covers": [
     {
-     "skill": "x_web_xss_csrf",
+     "skill": "x_web_security_xss",
      "w": 0.8
     }
    ],
@@ -1035,12 +710,8 @@
    "from_source": "xsrc_0e0381123f98",
    "covers": [
     {
-     "skill": "x_web_xss_csrf",
-     "w": 0.5
-    },
-    {
-     "skill": "x_output_encoding_xss",
-     "w": 0.3
+     "skill": "x_web_security_xss",
+     "w": 0.8
     }
    ],
    "review": {
@@ -1077,12 +748,8 @@
    "from_source": "xsrc_c7ec42481148",
    "covers": [
     {
-     "skill": "x_web_basics_http",
-     "w": 0.6
-    },
-    {
-     "skill": "x_http_request_response",
-     "w": 0.3
+     "skill": "x_http_https",
+     "w": 0.9
     }
    ],
    "review": {
@@ -1100,7 +767,7 @@
    "from_source": "xsrc_1e0b7553a9cc",
    "covers": [
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.7
     }
    ],
@@ -1119,12 +786,8 @@
    "from_source": "xsrc_51cebf5addcb",
    "covers": [
     {
-     "skill": "x_fetch_api",
-     "w": 0.5
-    },
-    {
-     "skill": "x_js_async_promises",
-     "w": 0.4
+     "skill": "x_promises_async_await",
+     "w": 0.9
     }
    ],
    "review": {
@@ -1161,7 +824,7 @@
    "from_source": "xsrc_f3a9cf1e7a37",
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 0.9
     }
    ],

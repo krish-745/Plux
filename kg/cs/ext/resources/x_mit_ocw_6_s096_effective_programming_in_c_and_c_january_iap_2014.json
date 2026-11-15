@@ -63,7 +63,7 @@
    "from_source": "xsrc_6a31038d73df",
    "covers": [
     {
-     "skill": "x_c_buffer_overflow",
+     "skill": "x_pointers_and_memory",
      "w": 0.8
     }
    ],

@@ -109,7 +109,7 @@
    "from_source": "xsrc_fc8d96bc7cb6",
    "covers": [
     {
-     "skill": "x_checkpoint_saving_loading",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -216,7 +216,7 @@
    "from_source": "xsrc_3a75fa1bcbf7",
    "covers": [
     {
-     "skill": "x_data_parallel_gpus",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -327,7 +327,7 @@
    "from_source": "xsrc_d52db8fab62e",
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -346,7 +346,7 @@
    "from_source": "xsrc_1e31219dde81",
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -365,7 +365,7 @@
    "from_source": "xsrc_87623755e484",
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -591,7 +591,7 @@
    "from_source": "xsrc_5d12d5bbb6be",
    "covers": [
     {
-     "skill": "x_adversarial_examples",
+     "skill": "x_model_security",
      "w": 0.8
     }
    ],
@@ -610,7 +610,7 @@
    "from_source": "xsrc_f0277712ac78",
    "covers": [
     {
-     "skill": "x_profiling_time_memory",
+     "skill": "x_gpu_utilization",
      "w": 0.8
     }
    ],
@@ -629,7 +629,7 @@
    "from_source": "xsrc_209665091539",
    "covers": [
     {
-     "skill": "x_profiling_time_memory",
+     "skill": "x_gpu_utilization",
      "w": 0.8
     }
    ],
@@ -648,12 +648,8 @@
    "from_source": "xsrc_87ec736fd79a",
    "covers": [
     {
-     "skill": "x_hyperparameter_search",
-     "w": 0.5
-    },
-    {
-     "skill": "x_successive_halving",
-     "w": 0.4
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.9
     }
    ],
    "review": {
@@ -694,12 +690,8 @@
    "from_source": "xsrc_dcc07e817868",
    "covers": [
     {
-     "skill": "x_model_interpretability",
-     "w": 0.6
-    },
-    {
-     "skill": "x_saliency_attribution",
-     "w": 0.3
+     "skill": "x_feature_importance",
+     "w": 0.9
     }
    ],
    "review": {
@@ -742,25 +734,6 @@
     {
      "skill": "convolution_operation",
      "w": 0.2
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1fdc353be7a4",
-   "title": "tensorboardyt tutorial",
-   "role": "teach",
-   "ord": 58,
-   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/introyt/tensorboardyt_tutorial.py",
-   "licence": "BSD-3-Clause",
-   "from_source": "xsrc_1fdc353be7a4",
-   "covers": [
-    {
-     "skill": "x_tensorboard_training",
-     "w": 0.8
     }
    ],
    "review": {
@@ -820,7 +793,7 @@
    "from_source": "xsrc_3c41bd581e64",
    "covers": [
     {
-     "skill": "x_profiling_time_memory",
+     "skill": "x_gpu_utilization",
      "w": 0.8
     }
    ],
@@ -985,7 +958,7 @@
    "from_source": "xsrc_2b49b3636727",
    "covers": [
     {
-     "skill": "x_onnx_export_web",
+     "skill": "x_model_serving_onnx",
      "w": 0.8
     }
    ],
@@ -1004,7 +977,7 @@
    "from_source": "xsrc_16b58bfed98e",
    "covers": [
     {
-     "skill": "x_onnx_export_web",
+     "skill": "x_model_serving_onnx",
      "w": 0.8
     }
    ],
@@ -1023,7 +996,7 @@
    "from_source": "xsrc_32384dfbb230",
    "covers": [
     {
-     "skill": "x_onnx_export_web",
+     "skill": "x_model_serving_onnx",
      "w": 0.8
     }
    ],
@@ -1042,7 +1015,7 @@
    "from_source": "xsrc_11988edc4478",
    "covers": [
     {
-     "skill": "x_profiling_time_memory",
+     "skill": "x_gpu_utilization",
      "w": 0.8
     }
    ],
@@ -1084,7 +1057,7 @@
    "from_source": "xsrc_bfd1ba0da517",
    "covers": [
     {
-     "skill": "x_checkpoint_saving_loading",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -1122,7 +1095,7 @@
    "from_source": "xsrc_96ffdbe67188",
    "covers": [
     {
-     "skill": "x_autograd_leaf_tensors",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -1141,7 +1114,7 @@
    "from_source": "xsrc_1a666097ba78",
    "covers": [
     {
-     "skill": "x_fully_sharded_training",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1160,7 +1133,7 @@
    "from_source": "xsrc_35608c1ef404",
    "covers": [
     {
-     "skill": "x_fully_sharded_training",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1179,7 +1152,7 @@
    "from_source": "xsrc_a8338c0a5b6d",
    "covers": [
     {
-     "skill": "x_fully_sharded_training",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1198,7 +1171,7 @@
    "from_source": "xsrc_0cae640912a9",
    "covers": [
     {
-     "skill": "x_tensor_pipeline_parallelism",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1263,7 +1236,7 @@
    "from_source": "xsrc_50b98407aacc",
    "covers": [
     {
-     "skill": "x_torch_compile",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -1282,7 +1255,7 @@
    "from_source": "xsrc_707907895d79",
    "covers": [
     {
-     "skill": "x_custom_autograd_functions",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -1301,7 +1274,7 @@
    "from_source": "xsrc_375fc7d98e40",
    "covers": [
     {
-     "skill": "x_custom_autograd_functions",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -1320,7 +1293,7 @@
    "from_source": "xsrc_bb8f145d55dd",
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1339,7 +1312,7 @@
    "from_source": "xsrc_776f91213993",
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1358,7 +1331,7 @@
    "from_source": "xsrc_573819e41f43",
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1377,7 +1350,7 @@
    "from_source": "xsrc_8712a899952d",
    "covers": [
     {
-     "skill": "x_collective_communication",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1396,7 +1369,7 @@
    "from_source": "xsrc_67a81fefa390",
    "covers": [
     {
-     "skill": "x_collective_communication",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1438,7 +1411,7 @@
    "from_source": "xsrc_2ab0426938d4",
    "covers": [
     {
-     "skill": "x_profiling_time_memory",
+     "skill": "x_gpu_utilization",
      "w": 0.8
     }
    ],
@@ -1457,7 +1430,7 @@
    "from_source": "xsrc_5e349b24d853",
    "covers": [
     {
-     "skill": "x_torch_compile",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -1522,7 +1495,7 @@
    "from_source": "xsrc_c19188e197f5",
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 0.8
     }
    ],
@@ -1541,7 +1514,7 @@
    "from_source": "xsrc_7e1f40c658bb",
    "covers": [
     {
-     "skill": "x_tensor_pipeline_parallelism",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -1560,7 +1533,7 @@
    "from_source": "xsrc_74c4d66841e7",
    "covers": [
     {
-     "skill": "x_policy_gradient_reinforce",
+     "skill": "x_policy_gradients",
      "w": 0.7
     }
    ],
@@ -1654,25 +1627,6 @@
    }
   },
   {
-   "id": "r_6f446665bb94",
-   "title": "tensorboard tutorial",
-   "role": "teach",
-   "ord": 134,
-   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/tensorboard_tutorial.rst",
-   "licence": "BSD-3-Clause",
-   "from_source": "xsrc_6f446665bb94",
-   "covers": [
-    {
-     "skill": "x_tensorboard_training",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_cd2ec3181823",
    "title": "torch compile conv bn fuser",
    "role": "teach",
@@ -1682,7 +1636,7 @@
    "from_source": "xsrc_cd2ec3181823",
    "covers": [
     {
-     "skill": "x_torch_compile",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -1701,7 +1655,7 @@
    "from_source": "xsrc_c0380e4d9c2b",
    "covers": [
     {
-     "skill": "x_torch_compile",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -1720,7 +1674,7 @@
    "from_source": "xsrc_6cbbf9de72b1",
    "covers": [
     {
-     "skill": "x_torch_compile",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],

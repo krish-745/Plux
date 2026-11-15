@@ -1,0 +1,103 @@
+{
+ "course_id": "des_l1_making",
+ "course_name": "Making",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "des_l2_wireframing",
+   "name": "Wireframing",
+   "children": [
+    {
+     "id": "des_low_fidelity_sketches",
+     "name": "Low-fidelity sketches"
+    },
+    {
+     "id": "des_user_flows",
+     "name": "User flows"
+    },
+    {
+     "id": "des_information_architecture",
+     "name": "Information architecture"
+    },
+    {
+     "id": "des_content_first_design",
+     "name": "Content-first design"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_prototyping",
+   "name": "Prototyping",
+   "children": [
+    {
+     "id": "des_interactive_prototypes",
+     "name": "Interactive prototypes"
+    },
+    {
+     "id": "des_micro_interactions",
+     "name": "Micro-interactions"
+    },
+    {
+     "id": "des_prototyping_transitions",
+     "name": "Transitions"
+    },
+    {
+     "id": "des_testing_with_prototypes",
+     "name": "Testing with prototypes"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_working_in_a_design_tool",
+   "name": "Working in a design tool",
+   "children": [
+    {
+     "id": "des_figma_frames",
+     "name": "Figma frames"
+    },
+    {
+     "id": "des_auto_layout",
+     "name": "Auto layout"
+    },
+    {
+     "id": "des_components_and_variants",
+     "name": "Components & variants"
+    },
+    {
+     "id": "des_working_in_a_design_tool_styles",
+     "name": "Styles"
+    },
+    {
+     "id": "des_developer_handoff",
+     "name": "Developer handoff"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_design_systems",
+   "name": "Design systems",
+   "children": [
+    {
+     "id": "des_design_tokens",
+     "name": "Design tokens"
+    },
+    {
+     "id": "des_component_libraries",
+     "name": "Component libraries"
+    },
+    {
+     "id": "des_design_systems_documentation",
+     "name": "Documentation"
+    },
+    {
+     "id": "des_material_design_and_apple_hig",
+     "name": "Material Design & Apple HIG"
+    }
+   ]
+  }
+ ]
+}

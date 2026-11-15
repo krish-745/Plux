@@ -248,25 +248,6 @@
    }
   },
   {
-   "id": "r_6d27c173ee5e",
-   "title": "Introduction to Software Engineering/Reengineering/Reverse Engineering",
-   "role": "teach",
-   "ord": 19,
-   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Reengineering/Reverse_Engineering",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_6d27c173ee5e",
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_b6efb57865cf",
    "title": "Introduction to Software Engineering/Planning/Requirements",
    "role": "teach",
@@ -297,29 +278,6 @@
     {
      "skill": "requirements_elicitation",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_285422ddd71a",
-   "title": "Introduction to Software Engineering/Reengineering",
-   "role": "teach",
-   "ord": 22,
-   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Reengineering",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_285422ddd71a",
-   "covers": [
-    {
-     "skill": "x_legacy_system_migration",
-     "w": 0.6
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.3
     }
    ],
    "review": {
@@ -436,7 +394,7 @@
    "from_source": "xsrc_831f890e3035",
    "covers": [
     {
-     "skill": "x_software_doc_types",
+     "skill": "x_process_documentation",
      "w": 0.9
     }
    ],
@@ -501,7 +459,7 @@
    "from_source": "xsrc_8a5ffe1958b0",
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 0.9
     }
    ],
@@ -638,50 +596,8 @@
    "from_source": "xsrc_4db80648f779",
    "covers": [
     {
-     "skill": "x_continuous_deployment",
+     "skill": "x_github_actions",
      "w": 0.6
-    },
-    {
-     "skill": "x_launch_checklist",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_27329b48291c",
-   "title": "Introduction to Software Engineering/Deployment/Maintenance",
-   "role": "teach",
-   "ord": 46,
-   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Deployment/Maintenance",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_27329b48291c",
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_10bef1bdd440",
-   "title": "Introduction to Software Engineering/Deployment/Evolution",
-   "role": "teach",
-   "ord": 47,
-   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Deployment/Evolution",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_10bef1bdd440",
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.9
     }
    ],
    "review": {
@@ -813,7 +729,7 @@
    "from_source": "xsrc_f8da8714dff2",
    "covers": [
     {
-     "skill": "x_build_systems_ci",
+     "skill": "x_github_actions",
      "w": 0.9
     }
    ],
@@ -832,7 +748,7 @@
    "from_source": "xsrc_702dc9f19988",
    "covers": [
     {
-     "skill": "x_software_doc_types",
+     "skill": "x_process_documentation",
      "w": 0.9
     }
    ],
@@ -851,7 +767,7 @@
    "from_source": "xsrc_5442bfb309b9",
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 0.9
     }
    ],

@@ -108,6 +108,22 @@ def build(courses):
     if errors:
         return None, None, None, errors
 
+    def ordered(i):  # leaves in syllabus order, each once
+        kids = nodes[i]["children"]
+        return list(dict.fromkeys(l for k in kids for l in ordered(k))) if kids else [i]
+
+    def sections(t):
+        """A top-level topic's leaves, grouped under its direct sub-topics; loose leaves get heading None."""
+        out = []
+        for k in nodes[t]["children"] or [t]:
+            if nodes[k]["children"]:
+                out.append({"heading": nodes[k]["name"], "micro": ordered(k)})
+            elif out and out[-1]["heading"] is None:
+                out[-1]["micro"].append(k)
+            else:
+                out.append({"heading": None, "micro": [k]})
+        return out
+
     ontology = {t: leaves(t) for c in courses for t in tops[c["course_id"]]}
     modules = []
     for c in courses:
@@ -124,6 +140,7 @@ def build(courses):
                 "teaches_macro": [t],
                 "teaches_micro": sorted(taught),
                 "requires_micro": sorted({r for l in taught for r in req[l]} - taught),
+                "sections": sections(t),
             })
     graph = {
         "courses": [{k: c[k] for k in c if k != "topics"} for c in courses],
@@ -189,8 +206,68 @@ def program_view(program, graph, ontology, modules):
         "ontology": {t: ontology[t] for m in mods for t in m["teaches_macro"]},
         "modules": mods,
         "gaps": [{"skill": a, "requires_untaught": b} for a, b in gaps],
+        "levels": levels(course_ids, graph, mods),
     }
     return view, errors
+
+
+def levels(course_ids, graph, modules):
+    """The student's three levels: L1 course -> L2 topic (a top-level topic) -> L3 micro-topic (a leaf skill).
+
+    Storage stays the free-depth tree; this is a view of it. Middle groups become section headings inside
+    their L2. A micro-topic shared with another course is one node: its home_course says where it is defined.
+    Stub courses (no topics) are listed with an empty topics list, so they stay plannable.
+    """
+    node = {n["id"]: n for n in graph["nodes"]}
+    course = {c["course_id"]: c for c in graph["courses"]}
+    out = []
+    for cid in (c for c in dict.fromkeys(course_ids) if c in course):  # unknown ones are reported by program_view
+        c = course[cid]
+        topics = [{"id": m["teaches_macro"][0], "module_id": m["node_id"], "name": m["module_name"],
+                   "micro": [{"id": l, "name": node[l]["name"], "home_course": node[l]["course_id"]}
+                             for s in m["sections"] for l in s["micro"]],
+                   "sections": [{"heading": s["heading"], "micro": s["micro"]} for s in m["sections"]]}
+                  for m in modules if m["course_id"] == cid]
+        out.append({"course_id": cid, "course_name": c["course_name"], "course_type": c["course_type"],
+                    "semester": c.get("semester"), "credits": c.get("credits"), "topics": topics})
+    return out
+
+
+def level_sizes(levels, low=3, high=8):
+    """Plan step 2 lint: how many L2 topics hold low..high micro-topics, and which fall outside."""
+    sizes = [(c["course_id"], t["id"], len(t["micro"])) for c in levels for t in c["topics"]]
+    inside = sum(low <= n <= high for _, _, n in sizes)
+    return {"topics": len(sizes), "inside": inside, "share_inside": round(inside / len(sizes), 3) if sizes else 1.0,
+            "one_item": sorted((c, t) for c, t, n in sizes if n == 1),
+            "over": sorted((c, t, n) for c, t, n in sizes if n > high)}
+
+
+def level_cycles(levels, graph):
+    """Plan step 7: an L2 needs another L2 of its course when one of its micro-topics requires one there.
+    L2 order is derived from that, so it must have no cycle. Returns each cycle as [course, L2, ..., L2]."""
+    req = {}
+    for e in graph["edges"]:
+        if e["type"] == "requires":
+            req.setdefault(e["from"], set()).add(e["to"])
+    cycles = []
+    for c in levels:
+        home = {m["id"]: t["id"] for t in c["topics"] for m in t["micro"]}
+        needs = {t["id"]: {home[r] for m in t["micro"] for r in req.get(m["id"], ()) if home.get(r, t["id"]) != t["id"]}
+                 for t in c["topics"]}
+        state = {}
+
+        def visit(t, path):
+            state[t] = 1
+            for u in sorted(needs[t]):
+                if state.get(u) == 1:
+                    cycles.append([c["course_id"]] + path[path.index(u):] + [u])
+                elif u not in state:
+                    visit(u, path + [u])
+            state[t] = 2
+        for t in needs:
+            if t not in state:
+                visit(t, [t])
+    return cycles
 
 
 FORMATS = {"mcq", "msq", "short", "long", "numeric", "code", "proof"}
@@ -486,6 +563,9 @@ def main(argv):
         for folder, prog in programs:
             view, errs = program_view(prog, graph, ontology, modules)
             errors += errs
+            if not errs:
+                errors += [f"{prog['program_id']}: L2 cycle in {c[0]}: {' > '.join(c[1:])}"
+                           for c in level_cycles(view["levels"], graph)]
             if not errors:
                 items_view(view, qfiles, nfiles, sources, modules, goals)
                 errors += [f"{prog['program_id']} questions.json: {e}" for e in
@@ -505,6 +585,9 @@ def main(argv):
         g = view["graph"]
         print(f"{prog['program_id']}: {len(g['courses'])} courses, {len(view['modules'])} modules, "
               f"{len(g['nodes'])} nodes, {len(view['gaps'])} untaught prerequisites -> kg/{gname}/{folder.name}/out/")
+        z = level_sizes(view["levels"])
+        print(f"  levels: {z['topics']} L2 topics, {z['share_inside']:.0%} hold 3 to 8 micro-topics, "
+              f"{len(z['one_item'])} hold one, {len(z['over'])} hold more than 8")
     if load_db:  # needs psycopg: uv run --project kb python kg/build.py --load
         from load_pg import load, rows
         data = rows(courses, graph, [p for _, p in programs], sources, qfiles, nfiles, goals)

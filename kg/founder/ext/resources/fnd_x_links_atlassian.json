@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_atlassian",
+  "name": "atlassian (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:atlassian"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_d75acfac6d3b",
+   "title": "Atlassian Team Playbook",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.atlassian.com/team-playbook",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

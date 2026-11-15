@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_links_steveblank",
+  "name": "steveblank (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:steveblank"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_bee78c4dcfcb",
+   "title": "Steve Blank blog and customer development",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://steveblank.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

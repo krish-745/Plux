@@ -1,0 +1,119 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_391_early_stage_capital_fall_2010",
+  "name": "Early Stage Capital",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-391-early-stage-capital-fall-2010"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_fdb8ae346549",
+   "title": "Early Stage Capital: Term Sheets 101",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/15-391-early-stage-capital-fall-2010/resources/mit15_391f10_lec01/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fdb8ae346549",
+   "covers": [
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_term_sheets_vesting",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_pre_post_money_valuation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_220493b53566",
+   "title": "Early Stage Capital: Term Sheets 101",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/15-391-early-stage-capital-fall-2010/resources/mit15_391f10_lec02/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_220493b53566",
+   "covers": [
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_term_sheets_vesting",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_pre_post_money_valuation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_e619c09f4a75",
+   "title": "Fact Pattern: MIT/FIT Corporation",
+   "role": "practice",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/15-391-early-stage-capital-fall-2010/resources/mit15_391f10_assn2_facts/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e619c09f4a75",
+   "covers": [
+    {
+     "skill": "fnd_pre_post_money_valuation",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_cap_tables",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_056e04311508",
+   "title": "Term Sheet",
+   "role": "practice",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/15-391-early-stage-capital-fall-2010/resources/mit15_391f10_term_sheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_056e04311508",
+   "covers": [
+    {
+     "skill": "fnd_pre_post_money_valuation",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_cap_tables",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

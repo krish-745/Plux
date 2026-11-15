@@ -17,11 +17,11 @@
     {"id": "spectral_graph_analysis", "name": "Spectral analysis of graphs", "source": "syllabus", "children": [
       {"id": "graph_laplacian", "name": "Adjacency and Laplacian matrices and their spectra", "requires": ["adjacency_matrix", "eigenvalues_eigenvectors"]},
       {"id": "spectral_partitioning", "name": "Spectral partitioning and the Fiedler vector", "source": "syllabus", "requires": ["graph_laplacian"]},
-      {"id": "spectral_clustering", "name": "Spectral clustering for community detection", "source": "syllabus", "requires": ["spectral_partitioning", "kmeans_algorithm"]}
-    ]},
-    {"id": "gml_tasks", "name": "Machine learning on graphs", "source": "syllabus", "children": [
-      {"id": "graph_ml_tasks", "name": "Node, edge and graph-level prediction tasks", "source": "syllabus", "requires": ["ml_definition_tasks", "graph_terminology"]},
-      {"id": "handcrafted_graph_features", "name": "Hand-crafted node and graph features", "requires": ["graph_ml_tasks", "clustering_coefficient"]}
+      {"id": "spectral_clustering", "name": "Spectral clustering for community detection", "source": "syllabus", "requires": ["spectral_partitioning", "kmeans_algorithm"]},
+      {"id": "gml_tasks", "name": "Machine learning on graphs", "source": "syllabus", "children": [
+        {"id": "graph_ml_tasks", "name": "Node, edge and graph-level prediction tasks", "source": "syllabus", "requires": ["ml_definition_tasks", "graph_terminology"]},
+        {"id": "handcrafted_graph_features", "name": "Hand-crafted node and graph features", "requires": ["graph_ml_tasks", "clustering_coefficient"]}
+      ]}
     ]},
     {"id": "graph_representation_learning", "name": "Node and graph representation learning", "source": "syllabus", "children": [
       {"id": "shallow_embeddings", "name": "Shallow embeddings", "source": "syllabus", "children": [

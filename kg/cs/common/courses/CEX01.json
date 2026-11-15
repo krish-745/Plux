@@ -32,7 +32,7 @@
       {"id": "orthographic_to_isometric", "name": "Isometric views of combined solids from orthographic projections", "source": "syllabus", "requires": ["isometric_scale_views"]}
     ]},
     {"id": "cad_intro", "name": "Introduction to AutoCAD", "source": "syllabus", "children": [
-      {"id": "autocad_basics", "name": "AutoCAD drawing and editing commands", "source": "syllabus", "requires": ["line_types_dimensioning"]},
+      {"id": "autocad_basics", "name": "CAD drawing and editing commands (AutoCAD)", "source": "syllabus", "requires": ["line_types_dimensioning"]},
       {"id": "autocad_isometric", "name": "Solving isometric problems in AutoCAD", "source": "syllabus", "requires": ["autocad_basics", "isometric_scale_views"]}
     ]}
   ]

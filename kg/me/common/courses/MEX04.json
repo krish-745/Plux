@@ -24,20 +24,20 @@
       {"id": "wedge_screw_friction", "name": "Wedge and square-threaded screw friction", "source": "syllabus", "requires": ["dry_friction"]},
       {"id": "belt_friction", "name": "Belt friction", "source": "syllabus", "requires": ["dry_friction", "separable_linear_first_order"]},
       {"id": "disk_bearing_friction", "name": "Disk friction, thrust and journal bearings", "source": "syllabus", "requires": ["dry_friction", "multiple_integrals"]},
-      {"id": "rolling_resistance", "name": "Wheel friction and rolling resistance", "source": "syllabus", "requires": ["dry_friction"]}
-    ]},
-    {"id": "centroid_inertia", "name": "Centroid and moment of inertia", "source": "syllabus", "children": [
-      {"id": "centroids", "name": "Centroids of areas and composite shapes", "source": "syllabus", "requires": ["multiple_integrals"]},
-      {"id": "area_moment_of_inertia", "name": "Area moments of inertia and the parallel-axis theorem", "source": "syllabus", "requires": ["centroids"]}
+      {"id": "rolling_resistance", "name": "Wheel friction and rolling resistance", "source": "syllabus", "requires": ["dry_friction"]},
+      {"id": "centroid_inertia", "name": "Centroid and moment of inertia", "source": "syllabus", "children": [
+        {"id": "centroids", "name": "Centroids of areas and composite shapes", "source": "syllabus", "requires": ["multiple_integrals"]},
+        {"id": "area_moment_of_inertia", "name": "Area moments of inertia and the parallel-axis theorem", "source": "syllabus", "requires": ["centroids"]}
+      ]}
     ]},
     {"id": "stress_strain", "name": "Introduction to stress and strain", "source": "syllabus", "children": [
       {"id": "normal_shear_stress", "name": "Normal and shear stress", "source": "syllabus", "requires": ["free_body_diagrams"]},
       {"id": "stress_strain_relation", "name": "Strain and the stress-strain relation (Hooke's law)", "source": "syllabus", "requires": ["normal_shear_stress"]},
-      {"id": "cauchy_formula", "name": "Cauchy's formula and the stress tensor", "source": "syllabus", "requires": ["normal_shear_stress", "matrix_operations"]}
-    ]},
-    {"id": "axial_torsion", "name": "Axial loading and torsion", "source": "syllabus", "children": [
-      {"id": "axially_loaded_members", "name": "Stress and deformation in axially loaded members", "source": "syllabus", "requires": ["stress_strain_relation"]},
-      {"id": "torsion_circular_shafts", "name": "Torsion of axisymmetric shafts", "source": "syllabus", "requires": ["stress_strain_relation", "area_moment_of_inertia"]}
+      {"id": "cauchy_formula", "name": "Cauchy's formula and the stress tensor", "source": "syllabus", "requires": ["normal_shear_stress", "matrix_operations"]},
+      {"id": "axial_torsion", "name": "Axial loading and torsion", "source": "syllabus", "children": [
+        {"id": "axially_loaded_members", "name": "Stress and deformation in axially loaded members", "source": "syllabus", "requires": ["stress_strain_relation"]},
+        {"id": "torsion_circular_shafts", "name": "Torsion of axisymmetric shafts", "source": "syllabus", "requires": ["stress_strain_relation", "area_moment_of_inertia"]}
+      ]}
     ]}
   ]
 }

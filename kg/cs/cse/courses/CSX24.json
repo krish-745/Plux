@@ -38,14 +38,12 @@
       {"id": "surface_modelling", "name": "Modelling surfaces with patches", "source": "syllabus", "requires": ["curve_continuity"]},
       {"id": "fractals", "name": "Fractals: Koch curve and midpoint-displacement terrain"}
     ]},
-    {"id": "hidden_surface_removal", "name": "Hidden surface removal", "source": "syllabus", "children": [
+    {"id": "hidden_surface_removal", "name": "Hidden surface removal and illumination", "source": "inferred", "children": [
       {"id": "back_face_culling", "name": "Back-face removal", "source": "syllabus", "requires": ["viewing_transformation"]},
       {"id": "z_buffer", "name": "Z-buffer algorithm", "source": "syllabus", "requires": ["back_face_culling"]},
       {"id": "scanline_vsd", "name": "Scan-line visible-surface detection", "source": "syllabus", "requires": ["polygon_filling", "back_face_culling"]},
       {"id": "painters_algorithm", "name": "Painter's (depth-sort) algorithm", "source": "syllabus", "requires": ["back_face_culling"]},
-      {"id": "bsp_trees", "name": "BSP trees", "source": "syllabus", "requires": ["painters_algorithm", "binary_tree_representation"]}
-    ]},
-    {"id": "illumination_shading", "name": "Illumination and shading", "children": [
+      {"id": "bsp_trees", "name": "BSP trees", "source": "syllabus", "requires": ["painters_algorithm", "binary_tree_representation"]},
       {"id": "illumination_models", "name": "Illumination models: ambient, diffuse, specular and Phong"}
     ]}
   ]

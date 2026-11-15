@@ -6,25 +6,5 @@
   "licence": null,
   "item": "distill:post--circuits--frequency-edges"
  },
- "resources": [
-  {
-   "id": "r_cbcb872d6d8c",
-   "title": "index",
-   "role": "teach",
-   "ord": 3,
-   "url": "https://github.com/distillpub/post--circuits--frequency-edges/blob/b17ba556b1b13e87593f26c35a53b4d0bcff676b/public/index.html",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_cbcb872d6d8c",
-   "covers": [
-    {
-     "skill": "x_early_vision_layers",
-     "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  }
- ]
+ "resources": []
 }

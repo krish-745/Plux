@@ -1,0 +1,53 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_835_entrepreneurial_marketing_spring_2002",
+  "name": "Entrepreneurial Marketing",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-835-entrepreneurial-marketing-spring-2002"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_426c2a19d106",
+   "title": "Session 4: Marketing Research",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/15-835-entrepreneurial-marketing-spring-2002/resources/session4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_426c2a19d106",
+   "covers": [
+    {
+     "skill": "fnd_beachhead_market",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_3c972bb3ea0c",
+   "title": "Session 9: Segmentation and Targeting",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/15-835-entrepreneurial-marketing-spring-2002/resources/session9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3c972bb3ea0c",
+   "covers": [
+    {
+     "skill": "fnd_market_segmentation",
+     "w": 0.8
+    },
+    {
+     "skill": "fnd_beachhead_market",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

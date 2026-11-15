@@ -1,0 +1,56 @@
+{
+ "course_id": "x_l1_research_skills",
+ "course_name": "Research Skills",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_paper_reading",
+   "name": "Paper Reading",
+   "children": [
+    {
+     "id": "x_reading_arxiv_papers",
+     "name": "Reading arXiv papers"
+    },
+    {
+     "id": "x_reproducing_results",
+     "name": "Reproducing results"
+    },
+    {
+     "id": "x_ablation_studies",
+     "name": "Ablation studies"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_key_papers",
+   "name": "Key Papers",
+   "children": [
+    {
+     "id": "x_attention_is_all_you_need",
+     "name": "Attention Is All You Need"
+    },
+    {
+     "ref": "x_pretrained_models_bert"
+    },
+    {
+     "id": "x_gpt_series",
+     "name": "GPT series"
+    },
+    {
+     "ref": "x_cnns_resnet"
+    },
+    {
+     "id": "x_key_papers_lora",
+     "name": "LoRA"
+    },
+    {
+     "ref": "retrieval_augmented_generation"
+    }
+   ]
+  }
+ ]
+}

@@ -24,6 +24,9 @@ DESIGN_ITEMS = {  # the only product-design material in the corpus (audit, 2026-
     "mit_ocw:15-783j-product-design-and-development-spring-2006",
     "mit_ocw:res-15-009-lead-user-innovation-handbook",
 }
+DESIGN_ALSO = {  # UX and service-design guides that also serve cs and founder: user research, usability, accessibility
+    "18f_guides:guides", "govuk:service-manual", "open_practice_library:openpracticelibrary",
+}
 SE_SITE_GRAPH = {"softwareengineering": "cs", "stats": "cs", "datascience": "cs", "ai": "cs", "pm": "founder"}
 ROLE = {"lecture_notes": "teach", "chapter": "teach", "guide": "teach", "lesson": "teach", "wiki_page": "teach",
         "slides": "teach", "pset": "practice", "exam": "practice", "exercise": "practice",
@@ -99,7 +102,7 @@ def main():
         if item_id in DESIGN_ITEMS:
             return ["design"]
         g = (["cs"] if "sde_aiml" in field else []) + (["founder"] if "entrepreneurship" in field else [])
-        return g
+        return g + (["design"] if item_id in DESIGN_ALSO else [])
 
     ledger, seen_sha = [], {}
     by_item = defaultdict(list)

@@ -1,18 +1,12 @@
 """The database extensions the graph needs: pgvector (vector and halfvec). No AGE: graph queries are recursive SQL (I-403). Needs `docker compose -f compose.kb.yaml up -d db`."""
-import os
-
 import pytest
 
 psycopg = pytest.importorskip("psycopg")
-URL = os.environ.get("DATABASE_URL", "host=127.0.0.1 port=5432 dbname=kb user=kb password=kb")
 
 
 @pytest.fixture(scope="module")
-def conn():
-    try:
-        c = psycopg.connect(URL, autocommit=True, connect_timeout=3)
-    except Exception:
-        pytest.skip("database not running")
+def conn(test_dsn):
+    c = psycopg.connect(test_dsn, autocommit=True)
     yield c
     c.close()
 

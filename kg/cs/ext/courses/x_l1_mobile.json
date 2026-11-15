@@ -1,0 +1,39 @@
+{
+ "course_id": "x_l1_mobile",
+ "course_name": "Mobile",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_native",
+   "name": "Native",
+   "children": [
+    {
+     "id": "x_android_kotlin",
+     "name": "Android/Kotlin"
+    },
+    {
+     "id": "x_ios_swift",
+     "name": "iOS/Swift"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_cross_platform",
+   "name": "Cross-platform",
+   "children": [
+    {
+     "id": "x_react_native",
+     "name": "React Native"
+    },
+    {
+     "id": "x_cross_platform_flutter",
+     "name": "Flutter"
+    }
+   ]
+  }
+ ]
+}

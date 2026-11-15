@@ -1,4 +1,4 @@
-"""Loader tests against the dev database (skipped when it is not running)."""
+"""Loader tests against the test database kb_test (tests/conftest.py; skipped when the server is down)."""
 import pandas as pd
 import pytest
 
@@ -8,11 +8,8 @@ from kb.load import load_documents  # noqa: E402
 
 
 @pytest.fixture()
-def conn():
-    try:
-        c = psycopg.connect("host=127.0.0.1 port=5432 dbname=kb user=kb password=kb", connect_timeout=3)
-    except Exception:
-        pytest.skip("database not running")
+def conn(test_dsn):
+    c = psycopg.connect(test_dsn)
     c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
     migrate(c)
     yield c

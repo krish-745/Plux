@@ -6,29 +6,5 @@
   "licence": null,
   "item": "links:mathworks"
  },
- "resources": [
-  {
-   "id": "r_0d1079b155ff",
-   "title": "MATLAB Onramp",
-   "role": "teach",
-   "ord": 0,
-   "url": "https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted",
-   "licence": "proprietary",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_matlab_arrays_indexing",
-     "w": 0.5
-    },
-    {
-     "skill": "x_matlab_scripts_plots",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  }
- ]
+ "resources": []
 }

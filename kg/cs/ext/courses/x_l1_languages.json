@@ -1,0 +1,133 @@
+{
+ "course_id": "x_l1_languages",
+ "course_name": "Languages",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_python",
+   "name": "Python",
+   "children": [
+    {
+     "id": "x_data_structures",
+     "name": "Data structures",
+     "requires": [
+      "x_frequency_counting"
+     ]
+    },
+    {
+     "id": "x_python_generators",
+     "name": "Generators",
+     "requires": [
+      "x_data_structures"
+     ]
+    },
+    {
+     "id": "x_python_decorators",
+     "name": "Decorators"
+    },
+    {
+     "id": "x_python_gil",
+     "name": "GIL"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_java",
+   "name": "Java",
+   "children": [
+    {
+     "id": "x_java_collections",
+     "name": "Collections"
+    },
+    {
+     "id": "x_jvm_and_gc",
+     "name": "JVM & GC"
+    },
+    {
+     "id": "x_java_streams",
+     "name": "Streams"
+    },
+    {
+     "id": "x_java_generics",
+     "name": "Generics"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_cpp",
+   "name": "C++",
+   "children": [
+    {
+     "id": "x_cpp_stl",
+     "name": "STL"
+    },
+    {
+     "id": "x_pointers_and_memory",
+     "name": "Pointers & memory",
+     "requires": [
+      "c_string_char_arrays"
+     ]
+    },
+    {
+     "id": "x_cpp_raii",
+     "name": "RAII"
+    },
+    {
+     "id": "x_cpp_templates",
+     "name": "Templates"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_javascript_typescript",
+   "name": "JavaScript / TypeScript",
+   "children": [
+    {
+     "id": "x_javascript_typescript_closures",
+     "name": "Closures"
+    },
+    {
+     "id": "x_event_loop",
+     "name": "Event loop",
+     "requires": [
+      "x_promises_async_await"
+     ]
+    },
+    {
+     "id": "x_promises_async_await",
+     "name": "Promises/async-await",
+     "requires": [
+      "x_http_https",
+      "x_javascript_typescript_closures"
+     ]
+    },
+    {
+     "id": "x_type_system",
+     "name": "Type system"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_go",
+   "name": "Go",
+   "children": [
+    {
+     "id": "x_go_goroutines",
+     "name": "Goroutines"
+    },
+    {
+     "id": "x_go_channels",
+     "name": "Channels"
+    },
+    {
+     "id": "x_go_interfaces",
+     "name": "Interfaces"
+    }
+   ]
+  }
+ ]
+}

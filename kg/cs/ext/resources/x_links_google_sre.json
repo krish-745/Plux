@@ -17,7 +17,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_error_budgets",
+     "skill": "x_monitoring_prometheus_grafana",
      "w": 0.7
     }
    ],
@@ -36,7 +36,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_slos_and_slis",
+     "skill": "x_monitoring_prometheus_grafana",
      "w": 0.7
     }
    ],

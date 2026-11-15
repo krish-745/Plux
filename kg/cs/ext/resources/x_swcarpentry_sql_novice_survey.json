@@ -84,25 +84,6 @@
    }
   },
   {
-   "id": "r_059f4b2a0bca",
-   "title": "05 null",
-   "role": "teach",
-   "ord": 5,
-   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/05-null.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_059f4b2a0bca",
-   "covers": [
-    {
-     "skill": "x_null_three_valued_logic",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_cd401da73490",
    "title": "06 agg",
    "role": "teach",
@@ -183,44 +164,6 @@
     {
      "skill": "sql_dml",
      "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_5a4059005ac1",
-   "title": "10 prog",
-   "role": "teach",
-   "ord": 10,
-   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/10-prog.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_5a4059005ac1",
-   "covers": [
-    {
-     "skill": "x_db_access_python",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_005c72173003",
-   "title": "11 prog R",
-   "role": "teach",
-   "ord": 11,
-   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/11-prog-R.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_005c72173003",
-   "covers": [
-    {
-     "skill": "x_db_access_r",
-     "w": 0.9
     }
    ],
    "review": {

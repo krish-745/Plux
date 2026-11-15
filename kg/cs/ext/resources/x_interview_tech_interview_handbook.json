@@ -192,29 +192,6 @@
    }
   },
   {
-   "id": "r_2aee3035f445",
-   "title": "math",
-   "role": "teach",
-   "ord": 12,
-   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/math.md",
-   "licence": "MIT",
-   "from_source": "xsrc_2aee3035f445",
-   "covers": [
-    {
-     "skill": "x_modular_arithmetic_basics",
-     "w": 0.6
-    },
-    {
-     "skill": "x_modular_division",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_7900d664d968",
    "title": "matrix",
    "role": "teach",
@@ -385,12 +362,8 @@
    "from_source": "xsrc_a88b5b040606",
    "covers": [
     {
-     "skill": "x_trie_insert_search",
-     "w": 0.5
-    },
-    {
-     "skill": "x_trie_prefix_search",
-     "w": 0.4
+     "skill": "x_advanced_trie",
+     "w": 0.9
     }
    ],
    "review": {
@@ -408,7 +381,7 @@
    "from_source": "xsrc_923732ebdf37",
    "covers": [
     {
-     "skill": "x_approaching_unfamiliar_problems",
+     "skill": "x_pattern_recognition",
      "w": 0.8
     }
    ],
@@ -427,7 +400,7 @@
    "from_source": "xsrc_926ee4a947f0",
    "covers": [
     {
-     "skill": "x_large_system_design",
+     "skill": "x_requirement_gathering",
      "w": 0.8
     }
    ],

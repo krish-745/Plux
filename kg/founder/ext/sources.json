@@ -1,0 +1,1042 @@
+[
+ {
+  "id": "xsrc_011984047626",
+  "sha256": "0119840476262e561073623748485a9267d8e98bc22161d9bb1fe672a51b6f23",
+  "kind": "guide",
+  "course_id": null,
+  "label": "painstorming",
+  "pages": null
+ },
+ {
+  "id": "xsrc_035bc92baf01",
+  "sha256": "035bc92baf01cbb8cf84e8b561f9c3d72f7d6fa1b84423fcd7b5fcda948af0e7",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Financial section evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_04babf8e3318",
+  "sha256": "04babf8e3318c00dcc99b3bd78e7d59effd9b07c463037c7c12ffffaa1bb8ead",
+  "kind": "guide",
+  "course_id": null,
+  "label": "kano model",
+  "pages": null
+ },
+ {
+  "id": "xsrc_056e04311508",
+  "sha256": "056e043115087f5bc5681bdde4d40f222a81b1b68c407adc2f0459e3e8e5d929",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Term Sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_06de1dfac36b",
+  "sha256": "06de1dfac36b8da06097b916c61e4957b566f8af0b0cc7591c67ff1b1000d127",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "15.393 IAP 25 Thinking About Valuation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0717840be1cc",
+  "sha256": "0717840be1ccb4e86a4daef7153fa5198bf4f5152be442c5d7f509b9a95603a0",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Analytics Funnel Problem Set (Beta 1.0 Version) - 15.810 Fall 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0cdc70ebc5bf",
+  "sha256": "0cdc70ebc5bfec368833be0018e16840209aa40d3afb44a712f63cb6f3383b2c",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Competition section evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0ea7a894ef11",
+  "sha256": "0ea7a894ef114d284803c9937315f7e57a062e0c6b35637f8ee50111653b41a4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "how now wow prioritization matrix",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0f4c681c87fb",
+  "sha256": "0f4c681c87fbfd728831045566247245f9ee6b7d10f9f8d7e08e875d2e2a25bf",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ui design workshop",
+  "pages": null
+ },
+ {
+  "id": "xsrc_11bff89a9a5a",
+  "sha256": "11bff89a9a5a53c5dd68cedde5c698dc120faa571813fc817fd5309e2281b4de",
+  "kind": "guide",
+  "course_id": null,
+  "label": "How to apply the Service Standard",
+  "pages": null
+ },
+ {
+  "id": "xsrc_12d6b690639d",
+  "sha256": "12d6b690639dda9f731ce18e40da830ae15dd91ec05d23a3a075b574a264921b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "comparative analysis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_13a0e32d3b07",
+  "sha256": "13a0e32d3b07714c2e3c9441a021aef8c5bfa9984002e6d8b50dbe41e1cc6e3b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Assignment 7",
+  "pages": null
+ },
+ {
+  "id": "xsrc_190edac416fd",
+  "sha256": "190edac416fd3eb5b18be26438fcd6be4f66d9299e241f6f7cf82a3e563b68b3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Write a recruitment brief",
+  "pages": null
+ },
+ {
+  "id": "xsrc_199618d5084f",
+  "sha256": "199618d5084ffeae91bb05e9a01ac3238a636ee9fb71d06ea2ebcf9155c7ebf5",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Case: Pill Caddy - 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1bad1b5dc1c8",
+  "sha256": "1bad1b5dc1c82a626ef7c2c9febfd9b5399aeb9948eb124a215797c62028c1ba",
+  "kind": "guide",
+  "course_id": null,
+  "label": "experiment canvas",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1c148f6f0eec",
+  "sha256": "1c148f6f0eec5642cf8339fd67b878d76c3e65592abd3424f032e943418279d1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "qualitative data analysis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1fa32c77bbdc",
+  "sha256": "1fa32c77bbdcf4df594bcec2c101590ffd2113ee44d0fc95326182bd31275240",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 17: Evolution of a Sales Model - Jive Software - 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2103bc62b295",
+  "sha256": "2103bc62b29594c955b55cd11ed6bc0d1ccaa8ad7a8f9e3f27e29307047771f2",
+  "kind": "transcript",
+  "course_id": null,
+  "label": "Session 4, Part 1: Presenting Your Venture transcript",
+  "pages": null
+ },
+ {
+  "id": "xsrc_215f6695d9e1",
+  "sha256": "215f6695d9e1ddc8fa3da7b06bf8f249b9036abcc2664c2d6b8192f91818122f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "personas",
+  "pages": null
+ },
+ {
+  "id": "xsrc_220493b53566",
+  "sha256": "220493b535661f4d9146a25400e86fe92640123aaa3f6aee1d95540534d33759",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Early Stage Capital: Term Sheets 101",
+  "pages": null
+ },
+ {
+  "id": "xsrc_24499cbc287c",
+  "sha256": "24499cbc287cb3f14c2783187a1d5a2d899d29fc0934a861c694ca122aca57ad",
+  "kind": "guide",
+  "course_id": null,
+  "label": "hmw",
+  "pages": null
+ },
+ {
+  "id": "xsrc_266881115d4f",
+  "sha256": "266881115d4ffd195f785598370c89f286ea94fbd8662042cc6d149e92159cfc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Using in-depth interviews",
+  "pages": null
+ },
+ {
+  "id": "xsrc_26b35a0d228b",
+  "sha256": "26b35a0d228b0c4f5a085a894bf72f845627a3a629d3850109c4633efc8c3839",
+  "kind": "guide",
+  "course_id": null,
+  "label": "storytelling framework",
+  "pages": null
+ },
+ {
+  "id": "xsrc_29a0ecd53350",
+  "sha256": "29a0ecd533500ca7f3efc90c03f7ea94e6cd12747193c01fdc90bc3eab093f05",
+  "kind": "guide",
+  "course_id": null,
+  "label": "the rice scoring model",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2d613c178b63",
+  "sha256": "2d613c178b63211eb19ec8b5ce3cc9260e799ef504677021b9d4415a5593de98",
+  "kind": "transcript",
+  "course_id": null,
+  "label": "Session 2, Part 2: How Are You Going to Make Money?\u2014The Business/Venture Model transcript",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2fe53145e38a",
+  "sha256": "2fe53145e38a4cadad74ea9dbb013165229b2e6eea8b8fa5a4c8b7666ddb7a1c",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Competitive Implications of Technology & Market dynamics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3177ef58998b",
+  "sha256": "3177ef58998bb58192ceb9401a056b95da093f549f3c430c6710a5a3e0fcffd7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "18f agile based project approach",
+  "pages": null
+ },
+ {
+  "id": "xsrc_321d31318499",
+  "sha256": "321d31318499305e349057c0773ffef45c207191e42f05a06eb4fbb82f4b3799",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Assignment 4",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3432fcccc5f8",
+  "sha256": "3432fcccc5f8f5c57d9b969311529a1a6c0cb9b9d4e44bfcd46fbd309becf9ec",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Class Five",
+  "pages": null
+ },
+ {
+  "id": "xsrc_352d9a28496c",
+  "sha256": "352d9a28496cb6a5558bcf0a7d4798d7b5ba8c4eb59b68e194df38528ec03051",
+  "kind": "transcript",
+  "course_id": null,
+  "label": "Session 1, Part 2: Market Identification and Sales: Finding Your Customer transcript",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3652442b6887",
+  "sha256": "3652442b6887a9add617e318bf6ce40b2107c6ca96592569f5c1f05b1133293f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "stakeholder and user interviews",
+  "pages": null
+ },
+ {
+  "id": "xsrc_365c06293eb2",
+  "sha256": "365c06293eb2ae0ff65d6c4d4e3ca95ecbd9d84b47432359e1124b992d901ac7",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Market definition evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_38bdb8c183de",
+  "sha256": "38bdb8c183defff776b99542e03bc9bb58463c42e29b5c21f847e63adc09fb4c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "abstraction ladder",
+  "pages": null
+ },
+ {
+  "id": "xsrc_396dd2aa6954",
+  "sha256": "396dd2aa6954c274320c4662f1e24fb5acfed79a85ceffba679b0c72275c74fb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "make research actionable",
+  "pages": null
+ },
+ {
+  "id": "xsrc_39a603447667",
+  "sha256": "39a603447667f950e2732381c2c54e5b5383a71a30b2b3994767c382b25af389",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Deploying software regularly",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3c972bb3ea0c",
+  "sha256": "3c972bb3ea0ca67c88c95f8d70d6c380ac0209f818bb58fe828f03816461b6a3",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Session 9: Segmentation and Targeting",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3daf3d23ded6",
+  "sha256": "3daf3d23ded63d77cfa00454e88a820bda90a27b388854c482a110dc192fe376",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3 planning",
+  "pages": null
+ },
+ {
+  "id": "xsrc_41435f53685a",
+  "sha256": "41435f53685a15cb05b9bfe957689274fd32f6e60b9467a61bd2451d36abf6b0",
+  "kind": "transcript",
+  "course_id": null,
+  "label": "Lecture 15371 transcript",
+  "pages": null
+ },
+ {
+  "id": "xsrc_426c2a19d106",
+  "sha256": "426c2a19d10625072042b4fc5ff992e094151923e6e0de3a49edfe96b4de51db",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Session 4: Marketing Research",
+  "pages": null
+ },
+ {
+  "id": "xsrc_43079825f7be",
+  "sha256": "43079825f7bec7da6a4aa7becdfe3d9968fe7cb1f8ad4bfe6885cca687f18f32",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Developing a roadmap",
+  "pages": null
+ },
+ {
+  "id": "xsrc_432f692a4781",
+  "sha256": "432f692a4781462f64bac3be2c6b1b9c374f63a6862fef389f3a608fbe0cbeef",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Assignment 8",
+  "pages": null
+ },
+ {
+  "id": "xsrc_46031e4224c0",
+  "sha256": "46031e4224c0ac11bf7c895e5ae406af76e941da2cd77c182d4adeaee4f1e2f8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "How the beta phase works",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4f966ec39937",
+  "sha256": "4f966ec39937b93f7a2cdd3ae66b63999ee16460ff76a12a96cbfd21a3db9f54",
+  "kind": "exam",
+  "course_id": null,
+  "label": "MIT RES.15-009 Lead User Innovation Handbook",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4fb5206e7dd0",
+  "sha256": "4fb5206e7dd0f6fa09a886e77519dc7ee34b9c8faad317758326c757ccbb9f19",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Target customer evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_502ac2f038ee",
+  "sha256": "502ac2f038eec087b8e174cf03c9c930abfab601d8c234f0a94b2fdc3b27ec14",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Analytics Funnel Spreadsheet - 15.810 Fall 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_516ccbf4917f",
+  "sha256": "516ccbf4917f2518f34b455e8fbb8cb00c60c24e493cdeb34880d8e6247265f1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Finding participants for user research",
+  "pages": null
+ },
+ {
+  "id": "xsrc_53fd39bf33ea",
+  "sha256": "53fd39bf33ea09b933d0306d5804f6f7a8fa3da495c8fc1fea781abb3390ca1d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "design hypothesis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5d917b9f2b67",
+  "sha256": "5d917b9f2b6784a7d45c1f43e37f197e4a02b3522087b8a73009f8816244f7a3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "design of experiments",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5e935ceb7dbb",
+  "sha256": "5e935ceb7dbb693bde4f39d9887882fd6dbceb74599db35dc8e4a7516fc393c6",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 4: Action Learning Project - 15.810 Fall 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_60a27e48f834",
+  "sha256": "60a27e48f8346056e8d70c1712c7cc56235e39c41913c1a2b78827d030e41877",
+  "kind": "guide",
+  "course_id": null,
+  "label": "jobs to be done",
+  "pages": null
+ },
+ {
+  "id": "xsrc_62409b43354b",
+  "sha256": "62409b43354b416e680f166ca94e8e2a29255f84544d80bcc5e0ec71802fbb5c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "roadmap",
+  "pages": null
+ },
+ {
+  "id": "xsrc_62e19cf2d530",
+  "sha256": "62e19cf2d530ba877b00748e897865b6cccd99f2220c31a1fdbb4931c3f01471",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Analyse a research session",
+  "pages": null
+ },
+ {
+  "id": "xsrc_659ec4af778f",
+  "sha256": "659ec4af778f3aa2d751ff1c540ddf88e597713808274d4ffc4e751a97e7ca1c",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Entrepreneurship",
+  "pages": null
+ },
+ {
+  "id": "xsrc_695b10394db1",
+  "sha256": "695b10394db1cf12fc8153673f6b6e6980d407997b5f37196ffce2aa784efe19",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 3: Prospecting - Pill Caddy - 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6c935a000367",
+  "sha256": "6c935a00036704b780fa63fbae07fd1a826d0e7b54d984aa1dd6549084914dd7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "lean ux workshop",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6fc1b1c60d02",
+  "sha256": "6fc1b1c60d0237ac3bbe6f5d05f247b8e22ae2847382c31fc8bb5e124b85fac6",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Edge Analytics \u2013 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7640ef7fc894",
+  "sha256": "7640ef7fc894e8501abc058946114b4e0f4b0763f79031faf9e960a08c76de5d",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 16: Complex Sales Situations - Edge Analytics - 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_77b8d1644bb6",
+  "sha256": "77b8d1644bb60e6625958ea0df1f722f624f8a1d5b04babe37b90fbafc44d1a8",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 15 notes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7ed93e007c15",
+  "sha256": "7ed93e007c157d5cad002279fa9f2f627d5eb53b3c7601ebc25291a14c96e0ff",
+  "kind": "guide",
+  "course_id": null,
+  "label": "affinity mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_803d85f4137c",
+  "sha256": "803d85f4137ca76381eef0fcc47252593e2ee71340043e72303247682ebb363b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Discussion Questions: What's Expected at the Start?",
+  "pages": null
+ },
+ {
+  "id": "xsrc_804f5fe6728a",
+  "sha256": "804f5fe6728a0f4fe6b6e42677a413579d08fd474d2261dfd372c3bd6efdcc19",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 18: Freemium Sales Models - Dropbox - 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8073bff41c3a",
+  "sha256": "8073bff41c3aea0cb46ebbecc46a608f2907e368c6033a854edc3b73461eb1a4",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Launching the Toyota Prius",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8218c9ffcb15",
+  "sha256": "8218c9ffcb1574665116187d2e725ebe3c8ef710a2e3ca5fe0f15a7175386fae",
+  "kind": "guide",
+  "course_id": null,
+  "label": "start at the end",
+  "pages": null
+ },
+ {
+  "id": "xsrc_83d65c488123",
+  "sha256": "83d65c488123322a48fc3ed54c0ee281be972d0442ee638135f294310b3770e1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "5 elements canvas",
+  "pages": null
+ },
+ {
+  "id": "xsrc_861ab3eb9376",
+  "sha256": "861ab3eb9376d7fa78c441d23656e7049fac653b3f2dd179379f663f7ccfd41f",
+  "kind": "slides",
+  "course_id": null,
+  "label": "Session 4, Part 1: Presenting Your Venture",
+  "pages": null
+ },
+ {
+  "id": "xsrc_868b0f33d60d",
+  "sha256": "868b0f33d60d457a2a15cdd7f2829d8b8229f999a7dd7028d8e03481fb628fa8",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 4 Idea speed dating",
+  "pages": null
+ },
+ {
+  "id": "xsrc_86ae0453f069",
+  "sha256": "86ae0453f069c220c595d00fd213b03542aff4a471102cb89b4bd22f9762dab3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "proto persona",
+  "pages": null
+ },
+ {
+  "id": "xsrc_872da60f1ce5",
+  "sha256": "872da60f1ce50094cad2dc9ba859a2d5705257bfd88bd10b9f96d2aab0b48727",
+  "kind": "pset",
+  "course_id": null,
+  "label": "iTeams: Problem Statement Checklist",
+  "pages": null
+ },
+ {
+  "id": "xsrc_88f5c0368b73",
+  "sha256": "88f5c0368b731174136c668b6750620b780f6cf4bbe7d16b910646a633454afe",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Case: LuLu Instruments - 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8916cc20938d",
+  "sha256": "8916cc20938d891558f242342018cefd2ff595fd9ceaf48520e2e9e1157f240c",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Class One \u2013 Technology Dynamics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8ce4e8ec84c4",
+  "sha256": "8ce4e8ec84c44c7484490e01568b1a0e454d910cff788143485bcd1b43a180e3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Assignment 9",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8d9e367732da",
+  "sha256": "8d9e367732da4f2e442774ef8844847078e79c2c088ee3b6830737e507dfd71d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "affinity mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8e6fc93e507b",
+  "sha256": "8e6fc93e507bfd6d44e7f9d1e35d2c2d2ace2bef0ee85509cb6e963aadf05429",
+  "kind": "guide",
+  "course_id": null,
+  "label": "10. Define what success looks like and publish performance data",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8fd10569ac94",
+  "sha256": "8fd10569ac9471807d2108e3903328f83bac85ade524853b048cf137be0e66f1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "researcher introduces themselves",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8fd41bdd75eb",
+  "sha256": "8fd41bdd75ebc93ea29da47e812c09d71819247956b6768aec61c947e7d9a994",
+  "kind": "guide",
+  "course_id": null,
+  "label": "How to set performance metrics for your service",
+  "pages": null
+ },
+ {
+  "id": "xsrc_93a035efc540",
+  "sha256": "93a035efc540856e469d9e562097135233c6a147d6add8eb214ad255bc8dc117",
+  "kind": "guide",
+  "course_id": null,
+  "label": "affinity mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_94e907b00613",
+  "sha256": "94e907b0061399b4088a1d639f27d15d2428ab66aa27c90676d080ec08ca9948",
+  "kind": "guide",
+  "course_id": null,
+  "label": "moscow method",
+  "pages": null
+ },
+ {
+  "id": "xsrc_978bb49fdd0e",
+  "sha256": "978bb49fdd0e1e82420dfa0df3af45f4bc67397d9164885847b9459ea58ed78b",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 6 Target customer",
+  "pages": null
+ },
+ {
+  "id": "xsrc_98d76c9b1736",
+  "sha256": "98d76c9b17363440c4b6d10576a0fd58ed05444d159554b3e16b222e1c6c7822",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Case: Delphi Software - 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_98db64f9e6d8",
+  "sha256": "98db64f9e6d840ad14873f5276c480af4cb444fd5244439983ba0c1da1fbb9a6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Using performance data to improve your service: an introduction",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9a3663cfdcfd",
+  "sha256": "9a3663cfdcfd26359d4357117419960d95c896068d2af5d4fb93ab7a8095d20e",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Presentation with Q&A",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9b10901d69f5",
+  "sha256": "9b10901d69f51aa08e8932c8f07c17c2db0f9adf62033ebb0dcdbf3af17a08a4",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 7 Market segmentation & how to do primary customer research",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9bd61f178dd0",
+  "sha256": "9bd61f178dd0e22cd20371d192ddf801237f6b57ae26535f2e4690104cee36fb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "compensation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9f547429857f",
+  "sha256": "9f547429857fdbb58137d665d530ac5bb651b5e6c22056a4606d87606ed98b35",
+  "kind": "guide",
+  "course_id": null,
+  "label": "minimum viable product mvp",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9f9e690b707b",
+  "sha256": "9f9e690b707b8f8eda6fcdd15ea35b7871fdce279e98515d6f145685e152ce3d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "recruiting",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a293dc54ff89",
+  "sha256": "a293dc54ff89b7c8eea6a60e787adf799619c1570b5f6032f7a9eb0bb8d4e157",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 7: Channel Conflict - Formprint - 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a59118fbb0aa",
+  "sha256": "a59118fbb0aa83183ec5a98f05440b1cfb4c917adb5ba28102fc814f652f3bb9",
+  "kind": "guide",
+  "course_id": null,
+  "label": "lean inception",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a74527611e28",
+  "sha256": "a74527611e2843fe2a0b90ae3ee49a8f87300c09e8c6d4c597f537d15bc30fee",
+  "kind": "guide",
+  "course_id": null,
+  "label": "interview checklist",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a76aa5c0203a",
+  "sha256": "a76aa5c0203a8071ed42e3312517c4ababb93f3371270840b3d05046e4445592",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Go to market evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a944dc174dba",
+  "sha256": "a944dc174dbae14e574d93ee82fb318a8eb545166f902c7c996db4afcc55df0c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "problem",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ab6a62b1fa47",
+  "sha256": "ab6a62b1fa4799d965627171a5fbf12d27dd6ae8658d5b4e316f2285e123c147",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Human resources section evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ae219380825c",
+  "sha256": "ae219380825ce92b6b5ff43d8e53b9eb84dc5b3c8b171cf6a4d6853feeff6a2d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "3. Provide a joined up experience across all channels",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b0b1d1683129",
+  "sha256": "b0b1d1683129f3fe6dbf4c25829dd096f598d022479cf105ab93d435e9bc8d43",
+  "kind": "guide",
+  "course_id": null,
+  "label": "prototyping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b15e527e435f",
+  "sha256": "b15e527e435f524946bc0b2571bb243836604f757d28829c99df3adadfa0c183",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Designing good questions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b17f3b2ad659",
+  "sha256": "b17f3b2ad6593f2b97b05e2e21e47a1cd50b412a085373a72488760c33e59ba9",
+  "kind": "pset",
+  "course_id": null,
+  "label": "BBVA Compass Case Spreadsheet - 15.810 Fall 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b313a3da87b3",
+  "sha256": "b313a3da87b3999a0f2e995f21cb1ce8f5096b5022433b7650133ef6a2ccdceb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Measuring user satisfaction",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b47c89f5d5d5",
+  "sha256": "b47c89f5d5d515aec923e3a50d2c6c43e1cf63a79f8caef874168f220a3d8dba",
+  "kind": "guide",
+  "course_id": null,
+  "label": "interview guide",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b6db8f7a510b",
+  "sha256": "b6db8f7a510b849c526189630482db8fb5f688d40e30682d62a4a2af0807cc89",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Making prototypes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b81ae7956f05",
+  "sha256": "b81ae7956f05a88e8a6a5d936958853ef7f8c50b2d6a026838439bf168f7e0ca",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Measuring the success of your service",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b899f903f5b1",
+  "sha256": "b899f903f5b18eac132d265b3d15f2c766a42d0fe5435be90806c6d7443504c5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "cohort analysis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b9acf7d6443d",
+  "sha256": "b9acf7d6443d0c4063bb10c5bd62c6920931969c29b7f05cd820d45c97d56f21",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 14: Promotion - 15.810 Fall 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bd68da984f23",
+  "sha256": "bd68da984f23ec46609d74a604f6e83583d0a9f4b46174651a40ba8f3cf39d78",
+  "kind": "guide",
+  "course_id": null,
+  "label": "8. Iterate and improve frequently",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c04d6b6a3c83",
+  "sha256": "c04d6b6a3c839aaa0f50236e47c52795dcdb16b3210d0dba31ae6e02bc683139",
+  "kind": "guide",
+  "course_id": null,
+  "label": "metrics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c0e66fd122db",
+  "sha256": "c0e66fd122db32ae30f50be2754ded2aff8bd4971f96e0f9789982d00a5a88be",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Product section evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c58ce2d7db88",
+  "sha256": "c58ce2d7db881daa5b53daddc16ff9c4b8fbbc146725de8a38245f93a34b40db",
+  "kind": "guide",
+  "course_id": null,
+  "label": "gather feedback",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c614729e54d8",
+  "sha256": "c614729e54d8a31ddff2ccad62e62dca2fedbcd915771547fa4b5c0f3d9ee118",
+  "kind": "guide",
+  "course_id": null,
+  "label": "archetypes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c9472b061240",
+  "sha256": "c9472b061240537f1307e4737c569443245edf66d37abc13e1965e26e2ee2167",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Assignment 3",
+  "pages": null
+ },
+ {
+  "id": "xsrc_caa01fb43eca",
+  "sha256": "caa01fb43ecaa8ce9d12d5f61a66e00889d1607767af52fa2ed06f364310fe05",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Get a GOV.UK feedback page",
+  "pages": null
+ },
+ {
+  "id": "xsrc_cdd3da968e54",
+  "sha256": "cdd3da968e5452ad3bbd8b7cfc0fff6af9132918a6300d79cad922bb2c04baca",
+  "kind": "transcript",
+  "course_id": null,
+  "label": "Lecture 15371 transcript",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d29f9014eb06",
+  "sha256": "d29f9014eb0647fc49fdc2f3e982b9b9a41c33cb422962e47fdf9eb8d36f945d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "impact effort prioritization matrix",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d2fce0a39971",
+  "sha256": "d2fce0a399717f4c3269395f5b2b21a6a48440af8d038c53a65b297c8c6670bb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "north star framework",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d2feb9dc369f",
+  "sha256": "d2feb9dc369ff7d4588cffad0e5511777dd348667ecabcd23d6b942419ffb034",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Measuring completion rate",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d69e43024b87",
+  "sha256": "d69e43024b87fa9ae51804d46002b820545b37df751d537cbf3aaa26a2920883",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Customer acquisition evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d7ed02a9461b",
+  "sha256": "d7ed02a9461b80e61fd9550cecd16d3118c1575396eac41ad3bbcc2a00eee8d7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "funnel analysis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d8840bdc6fce",
+  "sha256": "d8840bdc6fcee0f3c77943a107c14405e1a8c30a6d16f7edd7b2ddb7ffd41912",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "15.393 IAP25 Dilution: A Primer.docx",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d8d7dcdbaacf",
+  "sha256": "d8d7dcdbaacf2d0a98a2273fdee617ffae5cdfcdb926ce918ae45eafb93b7596",
+  "kind": "exam",
+  "course_id": null,
+  "label": "Final business plan evaluation sheet",
+  "pages": null
+ },
+ {
+  "id": "xsrc_db0c147f069a",
+  "sha256": "db0c147f069a59e11fd76fe1ded93285d9403a5cb1e7b1dac7bacddbbe4016cb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "measure",
+  "pages": null
+ },
+ {
+  "id": "xsrc_df36c56811ef",
+  "sha256": "df36c56811ef827e02ad1f245d93041b88cf37e135120c4ccc7aa2861a60c750",
+  "kind": "slides",
+  "course_id": null,
+  "label": "Session 2, Part 2: Business/Venture Model",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e619c09f4a75",
+  "sha256": "e619c09f4a757c993d1d49cc97bc7160e6d3d00b2e8031720a3c85eea5b6abd1",
+  "kind": "pset",
+  "course_id": null,
+  "label": "Fact Pattern: MIT/FIT Corporation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ea930f436f48",
+  "sha256": "ea930f436f485605f1c58df3a47083662304f3c5b435316fee05ed97ebb12310",
+  "kind": "guide",
+  "course_id": null,
+  "label": "user story mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_eac31820e0a5",
+  "sha256": "eac31820e0a59ac977a38f8ba3bdb72a15ac089a924a16e43a4e6d484d7f243a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "How the alpha phase works",
+  "pages": null
+ },
+ {
+  "id": "xsrc_eda520174697",
+  "sha256": "eda5201746978962c3ccefd3b48d75e0036c875c270bcdd4938c805b07f9fad5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "build a prototype",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f1bdbb8cf2ab",
+  "sha256": "f1bdbb8cf2abb1626fd6f785d510dcad44228249f9a7f3b8861c82b1ccc142b7",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 10: Pricing - 15.810 Fall 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f1e83deb7321",
+  "sha256": "f1e83deb73216453736eef1e40949abf855ca75520cecff82ef0a3e84756acf3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "user persona",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f59216bf2b05",
+  "sha256": "f59216bf2b05f15feb4b91d24076782201626955c468fa92e8ab2af8084afb28",
+  "kind": "guide",
+  "course_id": null,
+  "label": "The 2020 Scrum GuideTM",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f68bd5058f2b",
+  "sha256": "f68bd5058f2b25f9df2b4d8c2b791d7f04150894859acb7248effecf02e1385c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Getting the scope of your transaction right",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f940d1525b71",
+  "sha256": "f940d1525b71cea191d24ff2b65d610fd066cee40984907c33af5438eed37faa",
+  "kind": "guide",
+  "course_id": null,
+  "label": "release strategies",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f9599803fad9",
+  "sha256": "f9599803fad945fec3878e4ce1c760ccc452dfabe4c9055e2f3debc0c789eb1e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Assignment 5",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fa2c6dca7e01",
+  "sha256": "fa2c6dca7e0125d8776aca50a724217d600bf203891a17b1c8dc5c19bea92c77",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Lecture 19 Product development",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fdb8ae346549",
+  "sha256": "fdb8ae346549e3b79ce188a437d8691eb19ec9cab1f115cb5417710c21cc5aaf",
+  "kind": "lecture_notes",
+  "course_id": null,
+  "label": "Early Stage Capital: Term Sheets 101",
+  "pages": null
+ }
+]

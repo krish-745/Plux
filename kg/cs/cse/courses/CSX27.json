@@ -6,11 +6,11 @@
   "ltpc": "3-0-3-4.5",
   "credits": 4.5,
   "topics": [
-    {"id": "iot_intro", "name": "Introduction to IoT", "source": "syllabus", "children": [
-      {"id": "iot_predecessors", "name": "Predecessors of IoT: M2M, WSN, CPS", "source": "syllabus"},
-      {"id": "iot_architecture_layers", "name": "Emergence of IoT and its layered architecture", "source": "syllabus", "requires": ["iot_predecessors", "osi_tcpip_layers"]}
-    ]},
     {"id": "iot_hardware", "name": "Sensors, actuators and processors", "source": "syllabus", "children": [
+      {"id": "iot_intro", "name": "Introduction to IoT", "source": "syllabus", "children": [
+        {"id": "iot_predecessors", "name": "Predecessors of IoT: M2M, WSN, CPS", "source": "syllabus"},
+        {"id": "iot_architecture_layers", "name": "Emergence of IoT and its layered architecture", "source": "syllabus", "requires": ["iot_predecessors", "osi_tcpip_layers"]}
+      ]},
       {"id": "sensor_types", "name": "Sensor types and characteristics", "source": "syllabus"},
       {"id": "actuator_types", "name": "Actuator types", "source": "syllabus"},
       {"id": "iot_processing_topologies", "name": "IoT processing topologies: on-site vs. off-site", "source": "syllabus", "requires": ["iot_architecture_layers"]},

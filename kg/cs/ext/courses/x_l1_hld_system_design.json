@@ -1,0 +1,168 @@
+{
+ "course_id": "x_l1_hld_system_design",
+ "course_name": "HLD / System Design",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_scalability",
+   "name": "Scalability",
+   "children": [
+    {
+     "id": "x_horizontal_vs_vertical_scaling",
+     "name": "Horizontal vs vertical scaling"
+    },
+    {
+     "id": "x_stateless_services",
+     "name": "Stateless services"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_load_balancing",
+   "name": "Load Balancing",
+   "children": [
+    {
+     "id": "x_round_robin",
+     "name": "Round robin"
+    },
+    {
+     "id": "x_consistent_hashing",
+     "name": "Consistent hashing"
+    },
+    {
+     "id": "x_l4_vs_l7",
+     "name": "L4 vs L7"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_caching_and_cdn",
+   "name": "Caching & CDN",
+   "children": [
+    {
+     "ref": "x_nosql_redis"
+    },
+    {
+     "id": "x_caching_and_cdn_memcached",
+     "name": "Memcached"
+    },
+    {
+     "id": "x_cdn_edge_caching",
+     "name": "CDN edge caching"
+    },
+    {
+     "id": "x_cache_invalidation",
+     "name": "Cache invalidation"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_message_queues",
+   "name": "Message Queues",
+   "children": [
+    {
+     "ref": "kafka"
+    },
+    {
+     "id": "x_message_queues_rabbitmq",
+     "name": "RabbitMQ"
+    },
+    {
+     "id": "x_pub_sub",
+     "name": "Pub/Sub"
+    },
+    {
+     "id": "x_event_driven_design",
+     "name": "Event-driven design"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_data_distribution",
+   "name": "Data Distribution",
+   "children": [
+    {
+     "id": "x_data_distribution_sharding",
+     "name": "Sharding"
+    },
+    {
+     "id": "x_data_distribution_replication",
+     "name": "Replication"
+    },
+    {
+     "id": "x_data_distribution_partitioning",
+     "name": "Partitioning"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_microservices",
+   "name": "Microservices",
+   "children": [
+    {
+     "id": "x_service_discovery",
+     "name": "Service discovery"
+    },
+    {
+     "id": "x_api_gateway",
+     "name": "API gateway"
+    },
+    {
+     "id": "x_circuit_breaker",
+     "name": "Circuit breaker"
+    },
+    {
+     "id": "x_saga_pattern",
+     "name": "Saga pattern"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_distributed_theory",
+   "name": "Distributed Theory",
+   "children": [
+    {
+     "ref": "cap_theorem"
+    },
+    {
+     "id": "x_consistency_models",
+     "name": "Consistency models"
+    },
+    {
+     "id": "x_consensus_raft_paxos",
+     "name": "Consensus (Raft/Paxos)"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_design_problems",
+   "name": "Design Problems",
+   "children": [
+    {
+     "id": "x_url_shortener",
+     "name": "URL shortener"
+    },
+    {
+     "id": "x_chat_app",
+     "name": "Chat app"
+    },
+    {
+     "id": "x_news_feed",
+     "name": "News feed"
+    },
+    {
+     "id": "x_design_problems_uber",
+     "name": "Uber"
+    },
+    {
+     "id": "x_design_problems_youtube",
+     "name": "YouTube"
+    }
+   ]
+  }
+ ]
+}

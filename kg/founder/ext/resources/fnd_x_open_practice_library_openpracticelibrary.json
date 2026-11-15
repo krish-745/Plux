@@ -1,0 +1,510 @@
+{
+ "course": {
+  "id": "fnd_x_open_practice_library_openpracticelibrary",
+  "name": "Open Practice Library",
+  "url": null,
+  "licence": null,
+  "item": "open_practice_library:openpracticelibrary"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_83d65c488123",
+   "title": "5 elements canvas",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/5-elements-canvas.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_83d65c488123",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_pain_vs_nice_to_have",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_38bdb8c183de",
+   "title": "abstraction ladder",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/abstraction-ladder.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_38bdb8c183de",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_93a035efc540",
+   "title": "affinity mapping",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/affinity-mapping.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_93a035efc540",
+   "covers": [
+    {
+     "skill": "fnd_synthesis_and_affinity_mapping",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_b899f903f5b1",
+   "title": "cohort analysis",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/cohort-analysis.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b899f903f5b1",
+   "covers": [
+    {
+     "skill": "fnd_retention_and_cohorts",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_5d917b9f2b67",
+   "title": "design of experiments",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/design-of-experiments.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5d917b9f2b67",
+   "covers": [
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_1bad1b5dc1c8",
+   "title": "experiment canvas",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/experiment-canvas.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1bad1b5dc1c8",
+   "covers": [
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_d7ed02a9461b",
+   "title": "funnel analysis",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/funnel-analysis.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d7ed02a9461b",
+   "covers": [
+    {
+     "skill": "fnd_aarrr_funnel",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_24499cbc287c",
+   "title": "hmw",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/hmw.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_24499cbc287c",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_0ea7a894ef11",
+   "title": "how now wow prioritization matrix",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/how-now-wow-prioritization-matrix.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0ea7a894ef11",
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_d29f9014eb06",
+   "title": "impact effort prioritization matrix",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/impact-effort-prioritization-matrix.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d29f9014eb06",
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_60a27e48f834",
+   "title": "jobs to be done",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/jobs-to-be-done.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_60a27e48f834",
+   "covers": [
+    {
+     "skill": "fnd_jtbd_framework",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_04babf8e3318",
+   "title": "kano model",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/kano-model.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_04babf8e3318",
+   "covers": [
+    {
+     "skill": "fnd_kano_model",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_a59118fbb0aa",
+   "title": "lean inception",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/lean-inception.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a59118fbb0aa",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_6c935a000367",
+   "title": "lean ux workshop",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/lean-ux-workshop.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6c935a000367",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_9f547429857f",
+   "title": "minimum viable product mvp",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/minimum-viable-product-mvp.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9f547429857f",
+   "covers": [
+    {
+     "skill": "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+     "w": 0.7
+    },
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_94e907b00613",
+   "title": "moscow method",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/moscow-method.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_94e907b00613",
+   "covers": [
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_d2fce0a39971",
+   "title": "north star framework",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/north-star-framework.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d2fce0a39971",
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_011984047626",
+   "title": "painstorming",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/painstorming.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_011984047626",
+   "covers": [
+    {
+     "skill": "fnd_pain_vs_nice_to_have",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_86ae0453f069",
+   "title": "proto persona",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/proto-persona.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_86ae0453f069",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8218c9ffcb15",
+   "title": "start at the end",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/start-at-the-end.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8218c9ffcb15",
+   "covers": [
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_26b35a0d228b",
+   "title": "storytelling framework",
+   "role": "teach",
+   "ord": 233,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/storytelling-framework.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_26b35a0d228b",
+   "covers": [
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_29a0ecd53350",
+   "title": "the rice scoring model",
+   "role": "teach",
+   "ord": 256,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/the-rice-scoring-model.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_29a0ecd53350",
+   "covers": [
+    {
+     "skill": "fnd_prioritising_rice",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_0f4c681c87fb",
+   "title": "ui design workshop",
+   "role": "teach",
+   "ord": 261,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/ui-design-workshop.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0f4c681c87fb",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f1e83deb7321",
+   "title": "user persona",
+   "role": "teach",
+   "ord": 263,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/user-persona.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f1e83deb7321",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_ea930f436f48",
+   "title": "user story mapping",
+   "role": "teach",
+   "ord": 264,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/user-story-mapping.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ea930f436f48",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

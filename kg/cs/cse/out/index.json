@@ -19919,10 +19919,6 @@
       "blast_heuristics",
       "ml_definition_tasks"
     ],
-    "bio_case_studies": [
-      "protein_docking",
-      "rna_seq_analysis"
-    ],
     "bioinorganic_chemistry": [
       "crystal_field_theory"
     ],
@@ -20204,10 +20200,6 @@
     ],
     "cayley_hamilton": [
       "eigenvalues_eigenvectors"
-    ],
-    "cda_domain_applications": [
-      "fourier_transform_basics",
-      "l1_l2_regularized_inversion"
     ],
     "cda_lossless": [
       "huffman_encoding"
@@ -22399,9 +22391,6 @@
     "mux_demux": [
       "logic_gates"
     ],
-    "mv_applications": [
-      "misclassification_cost"
-    ],
     "mv_mle": [
       "maximum_likelihood",
       "mvn_joint_marginal_conditional"
@@ -22835,9 +22824,6 @@
     ],
     "power_series_method": [
       "homogeneous_constant_coeff"
-    ],
-    "pr_applications": [
-      "bayes_decision_theory"
     ],
     "pr_normalization_noise": [
       "feature_scaling_encoding"
@@ -25329,6 +25315,7 @@
       "model_selection_criteria",
       "neural_network_intro",
       "overfitting_underfitting",
+      "prior_likelihood_posterior",
       "prompt_engineering",
       "recursion_base_and_recursive_case",
       "regression_metrics",
@@ -25420,6 +25407,7 @@
       "linear_map_definition",
       "linear_systems",
       "lr_schedules",
+      "matrix_factorization_embeddings",
       "matrix_of_linear_map",
       "max_margin_classifier",
       "maximum_likelihood",
@@ -25488,6 +25476,7 @@
       "acf_pacf",
       "active_learning",
       "active_listening",
+      "activity_selection",
       "adjacency_list",
       "adjacency_matrix",
       "adt_interface_vs_implementation",
@@ -25533,6 +25522,7 @@
       "c_2d_array_pointer_indexing",
       "c_2d_arrays",
       "c_arrays_in_functions",
+      "c_bitwise_operators",
       "c_error_handling",
       "c_for_loop",
       "c_function_definition_call",
@@ -25560,6 +25550,7 @@
       "content_based_retrieval",
       "continuous_integration_refactoring",
       "convex_sets_geometry",
+      "counting_sort",
       "coupling_cohesion",
       "critical_points_hessian_test",
       "critical_section_problem",
@@ -25577,6 +25568,7 @@
       "dfs",
       "dijkstra",
       "dimensionality_reduction_intro",
+      "disjoint_set_union",
       "distance_density_outliers",
       "distributed_caching",
       "distributed_databases_nosql",
@@ -25601,6 +25593,7 @@
       "five_vs",
       "floating_point_ieee754",
       "flynn_taxonomy",
+      "fractional_knapsack",
       "functions_discrete",
       "gan_intro",
       "gat",
@@ -25629,6 +25622,7 @@
       "higher_order_functions",
       "hill_climbing",
       "hive",
+      "huffman_encoding",
       "image_representation",
       "inclusion_exclusion",
       "ingestion_tools",
@@ -25648,6 +25642,7 @@
       "kmeans_documents",
       "kmeans_init_choosing_k",
       "kmeans_intro",
+      "knapsack_01",
       "knn_text",
       "kubernetes_orchestration",
       "l1_l2_regularized_inversion",
@@ -25674,7 +25669,6 @@
       "mapreduce_jobs",
       "markov_chains_basics",
       "mathematical_induction",
-      "matrix_factorization_embeddings",
       "matrix_inverse",
       "matrix_rank",
       "mcmc_diagnostics",
@@ -25692,6 +25686,7 @@
       "multiple_integrals",
       "mv_mle",
       "mvn_joint_marginal_conditional",
+      "n_queens",
       "naive_bayes_text",
       "nonconvex_optimization",
       "nonparametric_regression",
@@ -25716,7 +25711,6 @@
       "posterior_predictive_checks",
       "pr_normalization_noise",
       "pr_system_design",
-      "prior_likelihood_posterior",
       "priority_queue_adt",
       "privacy_preserving_dm",
       "probabilistic_data_models",
@@ -25727,6 +25721,7 @@
       "programming_paradigms_overview",
       "project_reports",
       "python_viz_libraries",
+      "q_learning",
       "query_expansion",
       "query_likelihood_lm",
       "query_optimization",
@@ -25828,7 +25823,6 @@
       "acquisition_challenges",
       "acquisition_systems",
       "active_passive_voice",
-      "activity_selection",
       "advanced_vocabulary",
       "aes_internals",
       "agile_metrics",
@@ -25880,7 +25874,6 @@
       "business_letters",
       "c_arithmetic_operators",
       "c_array_of_pointers",
-      "c_bitwise_operators",
       "c_break_continue",
       "c_compile_errors",
       "c_data_types",
@@ -25918,7 +25911,6 @@
       "cascades_threshold_models",
       "cassandra",
       "cayley_hamilton",
-      "cda_domain_applications",
       "cda_lossless",
       "cda_lossy_jpeg",
       "change_order_integration",
@@ -25959,7 +25951,6 @@
       "control_hazards_branch_prediction",
       "correlation_sampling",
       "countability",
-      "counting_sort",
       "coupled_oscillations_normal_modes",
       "covariance_tests",
       "cpu_performance_power",
@@ -25988,7 +25979,6 @@
       "dfs_iterative_deepening",
       "direct_contrapositive_proof",
       "discrete_log_elgamal",
-      "disjoint_set_union",
       "distributed_system_examples",
       "distributed_transactions_2pc",
       "divisibility_gcd",
@@ -26030,7 +26020,6 @@
       "forward_backward_chaining",
       "fourier_transform_basics",
       "fp_growth",
-      "fractional_knapsack",
       "functional_dependencies",
       "fuzzy_cmeans",
       "gdpr_ccpa",
@@ -26066,7 +26055,6 @@
       "homogeneous_constant_coeff",
       "hotelling_t2",
       "hotelling_test",
-      "huffman_encoding",
       "hungarian_algorithm",
       "hypervisors_vm_management",
       "immutability_purity",
@@ -26092,7 +26080,6 @@
       "karger_min_cut",
       "kmedoids",
       "kmp",
-      "knapsack_01",
       "kotlin_java_basics",
       "kruskal_mst",
       "lambda_calculus",
@@ -26141,7 +26128,6 @@
       "multiplexing_ports",
       "multiscale_cascade_models",
       "mutex_semaphores",
-      "mv_applications",
       "mv_probability_inequalities",
       "mvn_linear_functions",
       "mvn_quadratic_forms",
@@ -26188,7 +26174,6 @@
       "pl_memory_management",
       "polynomial_reductions",
       "postorder_traversal",
-      "pr_applications",
       "preferential_attachment",
       "preorder_traversal",
       "prim_mst",
@@ -26202,7 +26187,6 @@
       "proof_by_contradiction",
       "pthreads",
       "public_key_basics",
-      "q_learning",
       "quantifiers",
       "rabin_karp",
       "radix_sort",

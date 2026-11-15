@@ -3,7 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
-from kg.build import build, check_items, check_questions, load_items, module_for
+from kg.build import (build, check_items, check_questions, level_cycles, level_sizes, levels, load_items, module_for,
+                      program_view)
 
 HERE = Path(__file__).parent / "cs"  # the CSE graph (D014); load_items() reads it too, FUNDA_GRAPH defaults to cs
 
@@ -22,6 +23,54 @@ class RealData(unittest.TestCase):
         for m in modules:
             self.assertTrue(set(m["teaches_micro"]) <= leaf_ids)
             self.assertFalse(set(m["requires_micro"]) & set(m["teaches_micro"]))
+
+
+class Levels(unittest.TestCase):
+    """Three-level view (course -> topic -> micro-topic) over the free-depth tree."""
+
+    def test_sections_keep_syllabus_order_and_middle_groups_become_headings(self):
+        a = course("A1", 1, [{"id": "t", "name": "T", "children": [
+            {"id": "x", "name": "X"},
+            {"id": "g", "name": "G", "children": [{"id": "y", "name": "Y"}, {"id": "z", "name": "Z"}]},
+            {"id": "w", "name": "W"}]}])
+        graph, _, modules, errors = build([a])
+        self.assertEqual(errors, [])
+        self.assertEqual(modules[0]["sections"], [{"heading": None, "micro": ["x"]},
+                                                  {"heading": "G", "micro": ["y", "z"]},
+                                                  {"heading": None, "micro": ["w"]}])
+        lv = levels(["A1"], graph, modules)
+        self.assertEqual([m["id"] for m in lv[0]["topics"][0]["micro"]], ["x", "y", "z", "w"])
+
+    def test_shared_micro_topic_names_its_home_course(self):
+        a = course("A1", 1, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X"}]}])
+        b = course("B1", 2, [{"id": "t2", "name": "T2", "children": [{"ref": "x"}, {"id": "y", "name": "Y"}]}])
+        graph, _, modules, _ = build([a, b])
+        micro = levels(["B1"], graph, modules)[0]["topics"][0]["micro"]
+        self.assertEqual([(m["id"], m["home_course"]) for m in micro], [("x", "A1"), ("y", "B1")])
+
+    def test_real_programmes_every_leaf_in_one_topic_per_course_and_no_empty_topic(self):
+        courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/courses/*.json"))]
+        graph, ontology, modules, errors = build(courses)
+        self.assertEqual(errors, [])
+        for prog in sorted(HERE.glob("*/program.json")):
+            view, errs = program_view(json.loads(prog.read_text(encoding="utf-8")), graph, ontology, modules)
+            self.assertEqual(errs, [])
+            for c in view["levels"]:
+                ids = [m["id"] for t in c["topics"] for m in t["micro"]]
+                self.assertTrue(all(t["micro"] for t in c["topics"]), f"{c['course_id']}: empty topic")
+                self.assertEqual(len(ids), len(set(ids)), f"{c['course_id']}: a micro-topic sits in two topics")
+            self.assertEqual(level_cycles(view["levels"], graph), [])
+            z = level_sizes(view["levels"])  # KG_SPLIT_PLAN bar: 90% of L2 hold 3 to 8, none holds one
+            self.assertGreaterEqual(z["share_inside"], 0.9)
+            self.assertEqual((z["one_item"], z["over"]), ([], []))
+
+    def test_l2_cycle_is_found(self):
+        a = course("A1", 1, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X"},
+                                                                     {"id": "w", "name": "W", "requires": ["y"]}]},
+                             {"id": "t2", "name": "T2", "children": [{"id": "y", "name": "Y", "requires": ["x"]}]}])
+        graph, _, modules, errors = build([a])
+        self.assertEqual(errors, [])
+        self.assertEqual(level_cycles(levels(["A1"], graph, modules), graph), [["A1", "t1", "t2", "t1"]])
 
 
 def graph_ids(paths):

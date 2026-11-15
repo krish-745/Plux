@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_links_reforge",
+  "name": "reforge (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:reforge"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_344cb0c10709",
+   "title": "Reforge",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.reforge.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_aarrr_funnel",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_retention_and_cohorts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

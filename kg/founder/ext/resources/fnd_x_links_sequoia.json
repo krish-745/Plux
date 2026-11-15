@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_sequoia",
+  "name": "sequoia (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:sequoia"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_10741d9dd7c6",
+   "title": "Sequoia: Writing a business plan",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.sequoiacap.com/article/writing-a-business-plan/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_pitch_deck_structure",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

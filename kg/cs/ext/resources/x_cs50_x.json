@@ -71,16 +71,16 @@
    "from_source": "xsrc_3b185b36213e",
    "covers": [
     {
-     "skill": "linear_search",
-     "w": 0.2
-    },
-    {
      "skill": "binary_search",
      "w": 0.3
     },
     {
      "skill": "merge_sort",
      "w": 0.3
+    },
+    {
+     "skill": "linear_search",
+     "w": 0.2
     },
     {
      "skill": "big_o",
@@ -133,16 +133,16 @@
    "from_source": "xsrc_b23813b14ea1",
    "covers": [
     {
+     "skill": "singly_linked_list",
+     "w": 0.3
+    },
+    {
      "skill": "stack_operations",
      "w": 0.25
     },
     {
      "skill": "queue_operations",
      "w": 0.2
-    },
-    {
-     "skill": "singly_linked_list",
-     "w": 0.3
     },
     {
      "skill": "bst_search_insert",
@@ -164,11 +164,7 @@
    "from_source": "xsrc_2b8bf6b44d27",
    "covers": [
     {
-     "skill": "x_python_functions_modules",
-     "w": 0.5
-    },
-    {
-     "skill": "x_python_loops_collections",
+     "skill": "x_data_structures",
      "w": 0.4
     }
    ],
@@ -187,11 +183,11 @@
    "from_source": "xsrc_354a6378add1",
    "covers": [
     {
-     "skill": "x_sql_updates_constraints",
+     "skill": "acid_properties",
      "w": 0.6
     },
     {
-     "skill": "x_sql_select_queries",
+     "skill": "x_sql_joins",
      "w": 0.3
     }
    ],
@@ -210,11 +206,11 @@
    "from_source": "xsrc_7a5e151cfe0f",
    "covers": [
     {
-     "skill": "x_flask_requests_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.5
     },
     {
-     "skill": "x_flask_routes_templates",
+     "skill": "x_django_fastapi",
      "w": 0.4
     }
    ],
@@ -260,12 +256,12 @@
      "w": 0.3
     },
     {
-     "skill": "c_string_io",
-     "w": 0.2
-    },
-    {
      "skill": "c_nested_loops",
      "w": 0.3
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.2
     }
    ],
    "review": {
@@ -445,12 +441,12 @@
    "from_source": "xsrc_71a81089cc54",
    "covers": [
     {
-     "skill": "adt_interface_vs_implementation",
-     "w": 0.2
-    },
-    {
      "skill": "singly_linked_list",
      "w": 0.3
+    },
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.2
     },
     {
      "skill": "array_vs_linked_list",
@@ -503,15 +499,7 @@
    "from_source": "xsrc_4cd270ad221d",
    "covers": [
     {
-     "skill": "x_python_io_fstrings",
-     "w": 0.3
-    },
-    {
-     "skill": "x_python_conditionals_strings",
-     "w": 0.3
-    },
-    {
-     "skill": "x_python_loops_collections",
+     "skill": "x_data_structures",
      "w": 0.2
     }
    ],
@@ -530,7 +518,7 @@
    "from_source": "xsrc_a6b7b076ea95",
    "covers": [
     {
-     "skill": "x_python_loops_collections",
+     "skill": "x_data_structures",
      "w": 0.6
     }
    ],
@@ -549,11 +537,7 @@
    "from_source": "xsrc_49afa70aa274",
    "covers": [
     {
-     "skill": "x_sql_from_python",
-     "w": 0.7
-    },
-    {
-     "skill": "x_sql_select_queries",
+     "skill": "x_sql_joins",
      "w": 0.2
     }
    ],
@@ -572,15 +556,15 @@
    "from_source": "xsrc_0f4f3831d65a",
    "covers": [
     {
-     "skill": "x_sql_updates_constraints",
+     "skill": "acid_properties",
      "w": 0.4
     },
     {
-     "skill": "x_sql_schema_normalization",
+     "skill": "x_normalization_1nf_bcnf",
      "w": 0.3
     },
     {
-     "skill": "x_sql_select_queries",
+     "skill": "x_sql_joins",
      "w": 0.2
     }
    ],
@@ -599,11 +583,11 @@
    "from_source": "xsrc_3ff61ec07971",
    "covers": [
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.6
     },
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.2
     }
    ],
@@ -622,7 +606,7 @@
    "from_source": "xsrc_fbe4ad211552",
    "covers": [
     {
-     "skill": "x_html_css_layout",
+     "skill": "x_css_flexbox_grid",
      "w": 0.6
     }
    ],
@@ -641,12 +625,8 @@
    "from_source": "xsrc_05ead7f23e5f",
    "covers": [
     {
-     "skill": "x_flask_routes_templates",
+     "skill": "x_django_fastapi",
      "w": 0.4
-    },
-    {
-     "skill": "x_sql_from_python",
-     "w": 0.3
     }
    ],
    "review": {
@@ -664,11 +644,7 @@
    "from_source": "xsrc_b768dcf02c4a",
    "covers": [
     {
-     "skill": "x_flask_routes_templates",
-     "w": 0.4
-    },
-    {
-     "skill": "x_sql_from_python",
+     "skill": "x_django_fastapi",
      "w": 0.4
     }
    ],
@@ -714,12 +690,12 @@
      "w": 0.4
     },
     {
-     "skill": "c_data_types",
-     "w": 0.2
-    },
-    {
      "skill": "c_function_definition_call",
      "w": 0.3
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.2
     }
    ],
    "review": {
@@ -952,50 +928,8 @@
    "from_source": "xsrc_105e79a4b97b",
    "covers": [
     {
-     "skill": "x_trie_insert_search",
-     "w": 0.6
-    },
-    {
-     "skill": "x_trie_prefix_search",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_3efa6de389b2",
-   "title": "Home Federal Savings Bank - CS50x 2026",
-   "role": "teach",
-   "ord": 51,
-   "url": "https://cs50.harvard.edu/x/practice/bank/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_3efa6de389b2",
-   "covers": [
-    {
-     "skill": "x_python_conditionals_strings",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c5213af18656",
-   "title": "Frank, Ian and Glenâs Letters - CS50x 2026",
-   "role": "teach",
-   "ord": 52,
-   "url": "https://cs50.harvard.edu/x/practice/figlet/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_c5213af18656",
-   "covers": [
-    {
-     "skill": "x_python_functions_modules",
-     "w": 0.7
+     "skill": "x_advanced_trie",
+     "w": 0.9
     }
    ],
    "review": {
@@ -1040,7 +974,7 @@
    "from_source": "xsrc_b2b54142a771",
    "covers": [
     {
-     "skill": "x_csv_with_dictionaries",
+     "skill": "x_data_structures",
      "w": 0.8
     }
    ],
@@ -1059,12 +993,8 @@
    "from_source": "xsrc_2086d53922f6",
    "covers": [
     {
-     "skill": "x_python_loops_collections",
+     "skill": "x_data_structures",
      "w": 0.4
-    },
-    {
-     "skill": "x_python_io_fstrings",
-     "w": 0.3
     }
    ],
    "review": {
@@ -1082,11 +1012,11 @@
    "from_source": "xsrc_43afe64681cc",
    "covers": [
     {
-     "skill": "x_sql_updates_constraints",
+     "skill": "acid_properties",
      "w": 0.5
     },
     {
-     "skill": "x_sql_select_queries",
+     "skill": "x_sql_joins",
      "w": 0.4
     }
    ],
@@ -1105,7 +1035,7 @@
    "from_source": "xsrc_62b5ab0fd3a1",
    "covers": [
     {
-     "skill": "x_sql_schema_normalization",
+     "skill": "x_normalization_1nf_bcnf",
      "w": 0.8
     }
    ],
@@ -1124,7 +1054,7 @@
    "from_source": "xsrc_91f419f29109",
    "covers": [
     {
-     "skill": "x_html_css_layout",
+     "skill": "x_css_flexbox_grid",
      "w": 0.8
     }
    ],
@@ -1143,7 +1073,7 @@
    "from_source": "xsrc_671d617e27c6",
    "covers": [
     {
-     "skill": "x_flask_routes_templates",
+     "skill": "x_django_fastapi",
      "w": 0.8
     }
    ],
@@ -1665,25 +1595,6 @@
    }
   },
   {
-   "id": "r_ff692a0d2de1",
-   "title": "Hello, Again - CS50x 2026",
-   "role": "teach",
-   "ord": 81,
-   "url": "https://cs50.harvard.edu/x/psets/6/hello/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_ff692a0d2de1",
-   "covers": [
-    {
-     "skill": "x_python_io_fstrings",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_3d884bc947de",
    "title": "Mario - CS50x 2026",
    "role": "teach",
@@ -1693,12 +1604,8 @@
    "from_source": "xsrc_3d884bc947de",
    "covers": [
     {
-     "skill": "x_python_loops_collections",
+     "skill": "x_data_structures",
      "w": 0.5
-    },
-    {
-     "skill": "x_python_io_fstrings",
-     "w": 0.3
     }
    ],
    "review": {
@@ -1831,7 +1738,7 @@
    "from_source": "xsrc_5f8ee292c215",
    "covers": [
     {
-     "skill": "x_sql_select_queries",
+     "skill": "x_sql_joins",
      "w": 0.8
     }
    ],
@@ -1850,7 +1757,7 @@
    "from_source": "xsrc_2baeec89ac7b",
    "covers": [
     {
-     "skill": "x_sql_select_queries",
+     "skill": "x_sql_joins",
      "w": 0.8
     }
    ],
@@ -1869,7 +1776,7 @@
    "from_source": "xsrc_119fa8074e3e",
    "covers": [
     {
-     "skill": "x_sql_select_queries",
+     "skill": "x_sql_joins",
      "w": 0.8
     }
    ],
@@ -1888,11 +1795,11 @@
    "from_source": "xsrc_b2029aa96418",
    "covers": [
     {
-     "skill": "x_javascript_pages",
+     "skill": "x_dom_manipulation",
      "w": 0.4
     },
     {
-     "skill": "x_html_css_layout",
+     "skill": "x_css_flexbox_grid",
      "w": 0.3
     }
    ],
@@ -1911,11 +1818,11 @@
    "from_source": "xsrc_6f64a468b0de",
    "covers": [
     {
-     "skill": "x_html_css_layout",
+     "skill": "x_css_flexbox_grid",
      "w": 0.5
     },
     {
-     "skill": "x_javascript_pages",
+     "skill": "x_dom_manipulation",
      "w": 0.2
     }
    ],
@@ -1934,11 +1841,7 @@
    "from_source": "xsrc_5246bbf6a2af",
    "covers": [
     {
-     "skill": "x_flask_routes_templates",
-     "w": 0.4
-    },
-    {
-     "skill": "x_sql_from_python",
+     "skill": "x_django_fastapi",
      "w": 0.4
     }
    ],
@@ -1957,11 +1860,7 @@
    "from_source": "xsrc_6c882a22c1aa",
    "covers": [
     {
-     "skill": "x_flask_requests_sessions",
-     "w": 0.4
-    },
-    {
-     "skill": "x_sql_from_python",
+     "skill": "x_sessions_and_cookies",
      "w": 0.4
     }
    ],

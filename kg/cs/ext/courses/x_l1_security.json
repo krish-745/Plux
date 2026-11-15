@@ -1,0 +1,88 @@
+{
+ "course_id": "x_l1_security",
+ "course_name": "Security",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_web_security",
+   "name": "Web Security",
+   "children": [
+    {
+     "id": "x_owasp_top_10",
+     "name": "OWASP Top 10",
+     "requires": [
+      "os_objectives",
+      "version_control_git",
+      "x_web_security_csrf",
+      "x_web_security_xss"
+     ]
+    },
+    {
+     "id": "x_web_security_xss",
+     "name": "XSS",
+     "requires": [
+      "x_html_semantics",
+      "x_sessions_and_cookies"
+     ]
+    },
+    {
+     "id": "x_web_security_csrf",
+     "name": "CSRF",
+     "requires": [
+      "x_http_https"
+     ]
+    },
+    {
+     "id": "x_sql_injection",
+     "name": "SQL injection"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_auth_security",
+   "name": "Auth Security",
+   "children": [
+    {
+     "id": "x_password_hashing",
+     "name": "Password hashing",
+     "requires": [
+      "x_owasp_top_10"
+     ]
+    },
+    {
+     "id": "x_token_security",
+     "name": "Token security"
+    },
+    {
+     "id": "x_auth_security_rbac",
+     "name": "RBAC",
+     "requires": [
+      "x_sessions_and_cookies"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_cryptography",
+   "name": "Cryptography",
+   "children": [
+    {
+     "id": "x_symmetric_asymmetric_encryption",
+     "name": "Symmetric/asymmetric encryption"
+    },
+    {
+     "id": "x_cryptography_tls",
+     "name": "TLS"
+    },
+    {
+     "id": "x_cryptography_hashing",
+     "name": "Hashing"
+    }
+   ]
+  }
+ ]
+}

@@ -8,25 +8,6 @@
  },
  "resources": [
   {
-   "id": "r_983e1e0fefab",
-   "title": "Structured Query Language/Return Codes",
-   "role": "teach",
-   "ord": 2,
-   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Return_Codes",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_983e1e0fefab",
-   "covers": [
-    {
-     "skill": "x_sqlstate_return_codes",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_6c62a99803f4",
    "title": "Structured Query Language/Introduction to SQL",
    "role": "teach",
@@ -241,25 +222,6 @@
     {
      "skill": "database_models",
      "w": 0.2
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2671d5b892bd",
-   "title": "Structured Query Language/SQL: The Standard ISO IEC 9075 and various Implementations",
-   "role": "teach",
-   "ord": 15,
-   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SQL:_The_Standard_ISO_IEC_9075_and_various_Implementations",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_2671d5b892bd",
-   "covers": [
-    {
-     "skill": "x_sql_standard_dialects",
-     "w": 0.9
     }
    ],
    "review": {
@@ -558,25 +520,6 @@
    }
   },
   {
-   "id": "r_18ca10b9621f",
-   "title": "Structured Query Language/SELECT: Case Expression",
-   "role": "teach",
-   "ord": 30,
-   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SELECT:_Case_Expression",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_18ca10b9621f",
-   "covers": [
-    {
-     "skill": "x_case_expressions",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_8a851c6bfcb8",
    "title": "Structured Query Language/Views",
    "role": "teach",
@@ -844,25 +787,6 @@
    }
   },
   {
-   "id": "r_a14622d96cbc",
-   "title": "Structured Query Language/Temporary Table",
-   "role": "teach",
-   "ord": 44,
-   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Temporary_Table",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_a14622d96cbc",
-   "covers": [
-    {
-     "skill": "x_temporary_tables",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_3e53c93b1c74",
    "title": "Structured Query Language/Managing Indexes",
    "role": "teach",
@@ -939,25 +863,6 @@
    }
   },
   {
-   "id": "r_ecadcecb70eb",
-   "title": "Structured Query Language/NULLs and the Three Valued Logic",
-   "role": "teach",
-   "ord": 49,
-   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/NULLs_and_the_Three_Valued_Logic",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_ecadcecb70eb",
-   "covers": [
-    {
-     "skill": "x_null_three_valued_logic",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_33003a05bd96",
    "title": "Structured Query Language/Transactions",
    "role": "teach",
@@ -969,25 +874,6 @@
     {
      "skill": "acid_properties",
      "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_cc462e6dc4b6",
-   "title": "Structured Query Language/SQLSTATE",
-   "role": "teach",
-   "ord": 51,
-   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SQLSTATE",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_cc462e6dc4b6",
-   "covers": [
-    {
-     "skill": "x_sqlstate_return_codes",
-     "w": 0.9
     }
    ],
    "review": {
@@ -1047,7 +933,7 @@
    "from_source": "xsrc_2f91e743e3e9",
    "covers": [
     {
-     "skill": "x_recursive_queries",
+     "skill": "x_sql_subqueries",
      "w": 0.9
     }
    ],
@@ -1066,7 +952,7 @@
    "from_source": "xsrc_928c1bb44682",
    "covers": [
     {
-     "skill": "x_window_functions_frames",
+     "skill": "x_window_functions",
      "w": 0.9
     }
    ],

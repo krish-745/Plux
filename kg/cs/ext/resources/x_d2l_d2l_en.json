@@ -17,7 +17,7 @@
    "from_source": "xsrc_066c856e5860",
    "covers": [
     {
-     "skill": "x_geometry_2d_linear_maps",
+     "skill": "x_vectors_and_matrices",
      "w": 0.6
     }
    ],
@@ -74,7 +74,7 @@
    "from_source": "xsrc_361491a4506c",
    "covers": [
     {
-     "skill": "x_statistical_significance",
+     "skill": "x_hypothesis_testing",
      "w": 0.7
     }
    ],
@@ -93,7 +93,7 @@
    "from_source": "xsrc_144af54a2d46",
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 0.6
     }
    ],
@@ -131,7 +131,7 @@
    "from_source": "xsrc_814e0187a10e",
    "covers": [
     {
-     "skill": "x_neural_scaling_laws",
+     "skill": "x_scaling_laws",
      "w": 0.6
     }
    ],
@@ -249,7 +249,7 @@
    "from_source": "xsrc_9a24c84a2a32",
    "covers": [
     {
-     "skill": "x_custom_layers_modules",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -287,7 +287,7 @@
    "from_source": "xsrc_d36b8a49fda3",
    "covers": [
     {
-     "skill": "x_parameter_initialisation",
+     "skill": "x_weight_initialization",
      "w": 0.8
     }
    ],
@@ -306,7 +306,7 @@
    "from_source": "xsrc_c8a3c2c30707",
    "covers": [
     {
-     "skill": "x_custom_layers_modules",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.6
     }
    ],
@@ -325,7 +325,7 @@
    "from_source": "xsrc_ddca72a9f474",
    "covers": [
     {
-     "skill": "x_parameter_initialisation",
+     "skill": "x_weight_initialization",
      "w": 0.7
     }
    ],
@@ -344,7 +344,7 @@
    "from_source": "xsrc_5f9b99a7c1cb",
    "covers": [
     {
-     "skill": "x_checkpoint_saving_loading",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.8
     }
    ],
@@ -363,7 +363,7 @@
    "from_source": "xsrc_0375b07999c7",
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 0.8
     }
    ],
@@ -401,7 +401,7 @@
    "from_source": "xsrc_9108352a0582",
    "covers": [
     {
-     "skill": "x_torch_compile",
+     "skill": "x_dl_frameworks_pytorch",
      "w": 0.6
     }
    ],
@@ -420,7 +420,7 @@
    "from_source": "xsrc_67c25adc5f3d",
    "covers": [
     {
-     "skill": "x_data_parallel_gpus",
+     "skill": "x_distributed_training_ddp",
      "w": 0.6
     }
    ],
@@ -439,7 +439,7 @@
    "from_source": "xsrc_f7b0efc657dc",
    "covers": [
     {
-     "skill": "x_data_parallel_gpus",
+     "skill": "x_distributed_training_ddp",
      "w": 0.8
     }
    ],
@@ -496,7 +496,7 @@
    "from_source": "xsrc_36089364fe1e",
    "covers": [
     {
-     "skill": "x_semantic_instance_segmentation",
+     "skill": "x_segmentation_u_net_mask_r_cnn",
      "w": 0.6
     }
    ],
@@ -563,25 +563,6 @@
    }
   },
   {
-   "id": "r_e0e7e3b53abc",
-   "title": "neural style",
-   "role": "teach",
-   "ord": 63,
-   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_computer-vision/neural-style.md",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_e0e7e3b53abc",
-   "covers": [
-    {
-     "skill": "x_neural_style_transfer",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_e86a7155b4dd",
    "title": "object detection dataset",
    "role": "teach",
@@ -629,7 +610,7 @@
    "from_source": "xsrc_0bb3bb35d053",
    "covers": [
     {
-     "skill": "x_semantic_instance_segmentation",
+     "skill": "x_segmentation_u_net_mask_r_cnn",
      "w": 0.7
     }
    ],
@@ -962,86 +943,6 @@
    }
   },
   {
-   "id": "r_f9398b166214",
-   "title": "gp inference",
-   "role": "teach",
-   "ord": 85,
-   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_gaussian-processes/gp-inference.md",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_f9398b166214",
-   "covers": [
-    {
-     "skill": "x_gp_regression_posterior",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_e7df76e119b6",
-   "title": "gp intro",
-   "role": "teach",
-   "ord": 86,
-   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_gaussian-processes/gp-intro.md",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_e7df76e119b6",
-   "covers": [
-    {
-     "skill": "x_gp_priors_over_functions",
-     "w": 0.5
-    },
-    {
-     "skill": "x_gp_regression_posterior",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b9713c62fe5d",
-   "title": "gp priors",
-   "role": "teach",
-   "ord": 87,
-   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_gaussian-processes/gp-priors.md",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_b9713c62fe5d",
-   "covers": [
-    {
-     "skill": "x_gp_priors_over_functions",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0283f4cd4183",
-   "title": "index",
-   "role": "teach",
-   "ord": 88,
-   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_gaussian-processes/index.md",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_0283f4cd4183",
-   "covers": [
-    {
-     "skill": "x_gp_priors_over_functions",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_4288365b096d",
    "title": "dcgan",
    "role": "teach",
@@ -1101,12 +1002,8 @@
    "from_source": "xsrc_2929cde2ffb9",
    "covers": [
     {
-     "skill": "x_hyperparameter_search",
-     "w": 0.6
-    },
-    {
-     "skill": "x_successive_halving",
-     "w": 0.3
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.9
     }
    ],
    "review": {
@@ -1124,7 +1021,7 @@
    "from_source": "xsrc_d3b4c18d2c29",
    "covers": [
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.8
     }
    ],
@@ -1143,7 +1040,7 @@
    "from_source": "xsrc_1fe59f1040c8",
    "covers": [
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.6
     }
    ],
@@ -1162,7 +1059,7 @@
    "from_source": "xsrc_c80ca11d0f96",
    "covers": [
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.7
     }
    ],
@@ -1181,7 +1078,7 @@
    "from_source": "xsrc_eda76639c048",
    "covers": [
     {
-     "skill": "x_successive_halving",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.8
     }
    ],
@@ -1200,7 +1097,7 @@
    "from_source": "xsrc_5e592092ef5b",
    "covers": [
     {
-     "skill": "x_successive_halving",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.8
     }
    ],
@@ -1269,7 +1166,7 @@
    "from_source": "xsrc_524c1ae014be",
    "covers": [
     {
-     "skill": "x_out_of_distribution_generalisation",
+     "skill": "x_data_drift",
      "w": 0.8
     }
    ],
@@ -1803,12 +1700,8 @@
    "from_source": "xsrc_e67cfac5fe81",
    "covers": [
     {
-     "skill": "x_masked_lm_pretraining",
+     "skill": "x_pretrained_models_bert",
      "w": 0.5
-    },
-    {
-     "skill": "x_text_dataset_building",
-     "w": 0.4
     }
    ],
    "review": {
@@ -1826,7 +1719,7 @@
    "from_source": "xsrc_60931e8df98a",
    "covers": [
     {
-     "skill": "x_masked_lm_pretraining",
+     "skill": "x_pretrained_models_bert",
      "w": 0.8
     }
    ],
@@ -1887,7 +1780,7 @@
    "from_source": "xsrc_d015676eeac2",
    "covers": [
     {
-     "skill": "x_masked_lm_pretraining",
+     "skill": "x_pretrained_models_bert",
      "w": 0.6
     }
    ],
@@ -2062,7 +1955,7 @@
    "from_source": "xsrc_c61491221121",
    "covers": [
     {
-     "skill": "x_gradient_descent_condition",
+     "skill": "x_gradient_descent",
      "w": 0.7
     }
    ],
@@ -2252,7 +2145,7 @@
    "from_source": "xsrc_f160f763045e",
    "covers": [
     {
-     "skill": "x_neural_collaborative_filtering",
+     "skill": "x_collaborative_filtering",
      "w": 0.7
     }
    ],
@@ -2271,11 +2164,11 @@
    "from_source": "xsrc_c6b9b965208b",
    "covers": [
     {
-     "skill": "x_factorization_machines",
+     "skill": "matrix_factorization_embeddings",
      "w": 0.6
     },
     {
-     "skill": "x_implicit_feedback_ranking",
+     "skill": "x_recommender_systems_ranking",
      "w": 0.2
     }
    ],
@@ -2294,7 +2187,7 @@
    "from_source": "xsrc_b3993cfc0760",
    "covers": [
     {
-     "skill": "x_factorization_machines",
+     "skill": "matrix_factorization_embeddings",
      "w": 0.8
     }
    ],
@@ -2313,7 +2206,7 @@
    "from_source": "xsrc_7c5a2043946b",
    "covers": [
     {
-     "skill": "x_factorization_machines",
+     "skill": "matrix_factorization_embeddings",
      "w": 0.8
     }
    ],
@@ -2332,7 +2225,7 @@
    "from_source": "xsrc_049b221b60c6",
    "covers": [
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 0.8
     }
    ],
@@ -2351,7 +2244,7 @@
    "from_source": "xsrc_e8ca4da25cfb",
    "covers": [
     {
-     "skill": "x_matrix_factorisation",
+     "skill": "matrix_factorization_embeddings",
      "w": 0.8
     }
    ],
@@ -2370,11 +2263,11 @@
    "from_source": "xsrc_54a13bf73e33",
    "covers": [
     {
-     "skill": "x_matrix_factorisation",
+     "skill": "matrix_factorization_embeddings",
      "w": 0.5
     },
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 0.3
     }
    ],
@@ -2393,7 +2286,7 @@
    "from_source": "xsrc_4643a7d2fe93",
    "covers": [
     {
-     "skill": "x_neural_collaborative_filtering",
+     "skill": "x_collaborative_filtering",
      "w": 0.8
     }
    ],
@@ -2412,7 +2305,7 @@
    "from_source": "xsrc_786082c050d4",
    "covers": [
     {
-     "skill": "x_implicit_feedback_ranking",
+     "skill": "x_recommender_systems_ranking",
      "w": 0.8
     }
    ],
@@ -2431,7 +2324,7 @@
    "from_source": "xsrc_1648bc094289",
    "covers": [
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 0.8
     }
    ],
@@ -2450,7 +2343,7 @@
    "from_source": "xsrc_0bd6057f68d1",
    "covers": [
     {
-     "skill": "x_sequence_aware_recommendation",
+     "skill": "x_recommender_systems_ranking",
      "w": 0.8
     }
    ],

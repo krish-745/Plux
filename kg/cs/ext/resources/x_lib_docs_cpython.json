@@ -17,11 +17,11 @@
    "from_source": "xsrc_e322d827e777",
    "covers": [
     {
-     "skill": "x_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.5
     },
     {
-     "skill": "x_classes_attributes",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.4
     }
    ],
@@ -69,44 +69,6 @@
    }
   },
   {
-   "id": "r_5b2b278a22c1",
-   "title": "errors",
-   "role": "teach",
-   "ord": 6,
-   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/errors.rst",
-   "licence": "PSF-2.0",
-   "from_source": "xsrc_5b2b278a22c1",
-   "covers": [
-    {
-     "skill": "x_exceptions_tracebacks",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_73c4aa79d2d3",
-   "title": "floatingpoint",
-   "role": "teach",
-   "ord": 7,
-   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/floatingpoint.rst",
-   "licence": "PSF-2.0",
-   "from_source": "xsrc_73c4aa79d2d3",
-   "covers": [
-    {
-     "skill": "x_float_precision",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_091ac1cde4f3",
    "title": "inputoutput",
    "role": "teach",
@@ -137,82 +99,6 @@
     {
      "skill": "python_basics",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_acae97e5bf4e",
-   "title": "modules",
-   "role": "teach",
-   "ord": 13,
-   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/modules.rst",
-   "licence": "PSF-2.0",
-   "from_source": "xsrc_acae97e5bf4e",
-   "covers": [
-    {
-     "skill": "x_modules_imports",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_10bf5a884b91",
-   "title": "stdlib",
-   "role": "teach",
-   "ord": 14,
-   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/stdlib.rst",
-   "licence": "PSF-2.0",
-   "from_source": "xsrc_10bf5a884b91",
-   "covers": [
-    {
-     "skill": "x_stdlib_modules",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0f12435384e9",
-   "title": "stdlib2",
-   "role": "teach",
-   "ord": 15,
-   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/stdlib2.rst",
-   "licence": "PSF-2.0",
-   "from_source": "xsrc_0f12435384e9",
-   "covers": [
-    {
-     "skill": "x_stdlib_modules",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_9e5d8ff6d632",
-   "title": "venv",
-   "role": "teach",
-   "ord": 16,
-   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/venv.rst",
-   "licence": "PSF-2.0",
-   "from_source": "xsrc_9e5d8ff6d632",
-   "covers": [
-    {
-     "skill": "x_virtual_environments",
-     "w": 0.8
     }
    ],
    "review": {

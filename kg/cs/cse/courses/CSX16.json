@@ -30,14 +30,12 @@
         {"id": "control_hazards_branch_prediction", "name": "Control hazards and branch prediction", "requires": ["pipeline_basics"]}
       ]}
     ]},
-    {"id": "arch_memory", "name": "Cache memory organisation", "source": "syllabus", "children": [
+    {"id": "arch_memory", "name": "Cache memory and I/O subsystems", "source": "inferred", "children": [
       {"id": "cache_basics", "name": "Cache hits, misses, block size and cache size", "source": "syllabus", "requires": ["memory_hierarchy"]},
       {"id": "cache_mapping", "name": "Direct-mapped, set-associative and fully associative mapping", "source": "syllabus", "requires": ["cache_basics", "base_conversion"]},
       {"id": "cache_replacement", "name": "Replacement policies: LRU, FIFO, random", "source": "syllabus", "requires": ["cache_mapping"]},
       {"id": "cache_write_policy", "name": "Write-through vs. write-back", "source": "syllabus", "requires": ["cache_basics"]},
-      {"id": "amat", "name": "Average memory access time", "requires": ["cache_basics"]}
-    ]},
-    {"id": "arch_io", "name": "Peripheral devices and I/O subsystems", "source": "syllabus", "children": [
+      {"id": "amat", "name": "Average memory access time", "requires": ["cache_basics"]},
       {"id": "io_subsystem_design", "name": "I/O subsystems and device characteristics", "source": "syllabus", "requires": ["dma", "buses"]}
     ]},
     {"id": "advanced_architectures", "name": "Advanced architectures", "source": "syllabus", "children": [

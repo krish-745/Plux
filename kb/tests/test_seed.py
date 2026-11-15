@@ -3,7 +3,7 @@
 - It is anonymous: no private term (.anonymity-local, substring match like scripts/anonymity-check.sh, which skips this
   binary file), no real course code, no email.
 - It is fresh: its row counts match what the current kg/ JSON loads, so a seed not re-exported after a change fails.
-- It loads into an empty database, refuses a second load, and reloads with reset (dev database; skipped when down).
+- It loads into an empty database, refuses a second load, and reloads with reset (test database kb_test, tests/conftest.py; skipped when down).
 """
 import gzip
 import json
@@ -68,14 +68,11 @@ def test_seed_matches_the_json():
         assert s[table] == n, f"{table}: seed has {s[table]}, kg/ JSON has {n}: re-run build.py --load --reset --export-seed"
 
 
-def test_seed_loads_refuses_and_resets():
+def test_seed_loads_refuses_and_resets(test_dsn):
     psycopg = pytest.importorskip("psycopg")
     from kb.db import migrate
     from load_pg import load_seed
-    try:
-        c = psycopg.connect("host=127.0.0.1 port=5432 dbname=kb user=kb password=kb", connect_timeout=3)
-    except Exception:
-        pytest.skip("database not running")
+    c = psycopg.connect(test_dsn)
     c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
     migrate(c)
     counts = load_seed(c)
@@ -91,3 +88,16 @@ def test_seed_loads_refuses_and_resets():
     c.rollback()
     assert load_seed(c, reset=True)["kg_nodes"] == counts["kg_nodes"]
     c.close()
+
+
+@pytest.mark.parametrize("graph", ["cs", "founder", "design"])
+def test_seed_holds_only_its_graph(graph):
+    """Graphs share one database (kb/migrations/007): every node in a graph's seed is tagged with that graph."""
+    path = REPO / "kg" / graph / "seed" / "kg.seed.gz"
+    lines, table = [], None
+    for line in gzip.decompress(path.read_bytes()).decode("utf-8").splitlines():
+        if line.startswith("\. "):
+            table = line.split()[1]
+        elif table == "kg_nodes":
+            lines.append(line)
+    assert lines and {l.split("\t")[-1] for l in lines} == {graph}

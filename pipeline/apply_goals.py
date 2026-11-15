@@ -13,7 +13,7 @@ from paths import KG, WORK as _W  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 WORK = _W / "09_goals"
-NAMES = {"software_engineer": "Software engineer", "ai_engineer": "AI engineer"}
+NAMES = {"software_engineer": "Software engineer", "ai_engineer": "AI engineer", "founder": "Product or founder", "designer": "Designer"}
 
 
 def main():

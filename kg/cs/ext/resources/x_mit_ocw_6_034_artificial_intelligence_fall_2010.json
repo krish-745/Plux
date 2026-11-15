@@ -69,25 +69,6 @@
    }
   },
   {
-   "id": "r_e40f6e3ca370",
-   "title": "Artificial Intelligence: Lecture 2: Reasoning: Goal Trees and Problem Solving",
-   "role": "video",
-   "ord": 5,
-   "url": "https://www.youtube.com/watch?v=PNKj529yY5c",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_goal_trees",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_e817501adbd5",
    "title": "Artificial Intelligence: Mega-Recitation 2: Basic Search, Optimal Search",
    "role": "video",
@@ -189,7 +170,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1
     }
    ],
@@ -310,25 +291,6 @@
    }
   },
   {
-   "id": "r_e5feb67ecd95",
-   "title": "Artificial Intelligence: Mega-Recitation 7: Near Misses, Arch Learning",
-   "role": "video",
-   "ord": 16,
-   "url": "https://www.youtube.com/watch?v=J-ocRQCjcwE",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_concept_learning_near_misses",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_4ccb8c29f831",
    "title": "Artificial Intelligence: Lecture 8: Constraints: Search, Domain Reduction",
    "role": "video",
@@ -361,7 +323,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_constraint_satisfaction",
+     "skill": "x_recursion_and_backtracking_sudoku",
      "w": 0.7
     }
    ],
@@ -422,7 +384,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1
     }
    ],
@@ -460,27 +422,8 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_learning_algorithm_choice",
+     "skill": "x_model_choice",
      "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_fd40c068ce18",
-   "title": "Artificial Intelligence: Lecture 15: Learning: Near Misses, Felicity Conditions",
-   "role": "video",
-   "ord": 25,
-   "url": "https://www.youtube.com/watch?v=sh3EPjhhd40",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_concept_learning_near_misses",
-     "w": 0.8
     }
    ],
    "review": {
@@ -500,44 +443,6 @@
     {
      "skill": "boosting",
      "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_22e8cd166a52",
-   "title": "Artificial Intelligence: Lecture 18: Representations: Classes, Trajectories, Transitions",
-   "role": "video",
-   "ord": 27,
-   "url": "https://www.youtube.com/watch?v=bQI0OmJPby4",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_frames_knowledge_representation",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_9f5252d083f8",
-   "title": "Artificial Intelligence: Lecture 19: Architectures: GPS, SOAR, Subsumption, Society of Mind",
-   "role": "video",
-   "ord": 28,
-   "url": "https://www.youtube.com/watch?v=PimSbFGrwXM",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_cognitive_architectures",
-     "w": 1
     }
    ],
    "review": {
@@ -612,7 +517,7 @@
    "from_source": "xsrc_e092c8202e60",
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1
     }
    ],
@@ -692,7 +597,7 @@
    "from_source": "xsrc_1934083472ba",
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1
     }
    ],
@@ -786,29 +691,6 @@
     {
      "skill": "knn",
      "w": 0.2
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_40907ba5ba50",
-   "title": "Lab 0",
-   "role": "practice",
-   "ord": 49,
-   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_lab0/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_40907ba5ba50",
-   "covers": [
-    {
-     "skill": "x_expressions_variables",
-     "w": 0.5
-    },
-    {
-     "skill": "x_python_io_fstrings",
-     "w": 0.3
     }
    ],
    "review": {

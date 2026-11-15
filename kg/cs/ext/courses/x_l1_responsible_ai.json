@@ -1,0 +1,88 @@
+{
+ "course_id": "x_l1_responsible_ai",
+ "course_name": "Responsible AI",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_fairness_and_bias",
+   "name": "Fairness & Bias",
+   "children": [
+    {
+     "id": "x_bias_detection",
+     "name": "Bias detection",
+     "requires": [
+      "x_fairness_metrics"
+     ]
+    },
+    {
+     "id": "x_fairness_metrics",
+     "name": "Fairness metrics",
+     "requires": [
+      "x_precision_recall"
+     ]
+    },
+    {
+     "id": "x_mitigation_techniques",
+     "name": "Mitigation techniques"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_explainability",
+   "name": "Explainability",
+   "children": [
+    {
+     "id": "x_explainability_shap",
+     "name": "SHAP"
+    },
+    {
+     "id": "x_explainability_lime",
+     "name": "LIME"
+    },
+    {
+     "id": "x_feature_importance",
+     "name": "Feature importance",
+     "requires": [
+      "backpropagation",
+      "dav_decision_trees",
+      "random_forest"
+     ]
+    },
+    {
+     "id": "x_attention_visualization",
+     "name": "Attention visualization"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_privacy_and_safety",
+   "name": "Privacy & Safety",
+   "children": [
+    {
+     "id": "x_data_privacy",
+     "name": "Data privacy"
+    },
+    {
+     "id": "x_differential_privacy",
+     "name": "Differential privacy"
+    },
+    {
+     "id": "x_prompt_injection",
+     "name": "Prompt injection"
+    },
+    {
+     "id": "x_model_security",
+     "name": "Model security",
+     "requires": [
+      "backpropagation",
+      "loss_functions"
+     ]
+    }
+   ]
+  }
+ ]
+}

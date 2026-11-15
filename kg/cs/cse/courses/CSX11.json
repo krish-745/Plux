@@ -31,11 +31,11 @@
       {"id": "pumping_lemma_cfl", "name": "Pumping lemma for context-free languages", "source": "syllabus", "requires": ["pumping_lemma_regular", "cnf_gnf"]},
       {"id": "cfl_closure_properties", "name": "Closure properties of CFLs", "source": "syllabus", "requires": ["cfg_design"]}
     ]},
-    {"id": "context_sensitive_languages", "name": "Context-sensitive languages", "source": "syllabus", "children": [
-      {"id": "csg", "name": "Context-sensitive grammars and languages", "source": "syllabus", "requires": ["chomsky_hierarchy"]},
-      {"id": "linear_bounded_automata", "name": "Linear bounded automata and their equivalence with CSGs", "source": "syllabus", "requires": ["csg", "turing_machine_basics"]}
-    ]},
     {"id": "turing_machines", "name": "Turing machines", "source": "syllabus", "children": [
+      {"id": "context_sensitive_languages", "name": "Context-sensitive languages", "source": "syllabus", "children": [
+        {"id": "csg", "name": "Context-sensitive grammars and languages", "source": "syllabus", "requires": ["chomsky_hierarchy"]},
+        {"id": "linear_bounded_automata", "name": "Linear bounded automata and their equivalence with CSGs", "source": "syllabus", "requires": ["csg", "turing_machine_basics"]}
+      ]},
       {"id": "turing_machine_basics", "name": "The basic Turing machine model and designing TMs", "source": "syllabus", "requires": ["dfa"]},
       {"id": "recognizable_decidable", "name": "Turing-recognisable vs. decidable languages and their closure", "source": "syllabus", "requires": ["turing_machine_basics"]},
       {"id": "tm_variants", "name": "TM variants: multi-tape and nondeterministic TMs", "source": "syllabus", "requires": ["turing_machine_basics"]},

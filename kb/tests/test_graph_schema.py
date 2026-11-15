@@ -1,4 +1,4 @@
-"""Migration 004 (kg/SCHEMA.md, Postgres section) against the dev database (skipped when it is not running)."""
+"""Migration 004 (kg/SCHEMA.md, Postgres section) against the test database kb_test (tests/conftest.py; skipped when the server is down)."""
 import pytest
 
 psycopg = pytest.importorskip("psycopg")
@@ -6,11 +6,8 @@ from kb.db import migrate  # noqa: E402
 
 
 @pytest.fixture()
-def conn():
-    try:
-        c = psycopg.connect("host=127.0.0.1 port=5432 dbname=kb user=kb password=kb", connect_timeout=3)
-    except Exception:
-        pytest.skip("database not running")
+def conn(test_dsn):
+    c = psycopg.connect(test_dsn)
     c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
     migrate(c)
     yield c

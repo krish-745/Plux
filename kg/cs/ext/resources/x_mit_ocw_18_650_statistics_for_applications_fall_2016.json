@@ -124,7 +124,7 @@
    "from_source": "xsrc_6e5a437f7adf",
    "covers": [
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 0.9
     }
    ],
@@ -143,7 +143,7 @@
    "from_source": "xsrc_21e134a6fd69",
    "covers": [
     {
-     "skill": "x_method_of_moments",
+     "skill": "x_mle_map",
      "w": 0.8
     }
    ],
@@ -658,7 +658,7 @@
    "from_source": "xsrc_b4c8c653ff5b",
    "covers": [
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.8
     }
    ],

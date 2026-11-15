@@ -173,25 +173,6 @@
    }
   },
   {
-   "id": "r_bec965ede632",
-   "title": "How the live phase works",
-   "role": "teach",
-   "ord": 13,
-   "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_bec965ede632",
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_451dd83f1389",
    "title": "Measuring and reporting progress",
    "role": "teach",
@@ -226,44 +207,6 @@
     {
      "skill": "release_sprint_planning",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_43486e6e220f",
-   "title": "Retiring your service",
-   "role": "teach",
-   "ord": 17,
-   "url": "https://www.gov.uk/service-manual/agile-delivery/retiring-your-service",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_43486e6e220f",
-   "covers": [
-    {
-     "skill": "x_decommissioning",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d2e774d5d241",
-   "title": "Managing and improving your service through its lifecycle",
-   "role": "teach",
-   "ord": 18,
-   "url": "https://www.gov.uk/service-manual/agile-delivery/running-your-service-in-a-sustainable-way",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_d2e774d5d241",
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
-     "w": 1
     }
    ],
    "review": {
@@ -329,25 +272,6 @@
    }
   },
   {
-   "id": "r_b6db8f7a510b",
-   "title": "Making prototypes",
-   "role": "teach",
-   "ord": 61,
-   "url": "https://www.gov.uk/service-manual/design/making-prototypes",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_b6db8f7a510b",
-   "covers": [
-    {
-     "skill": "x_prototyping",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_17975e990be6",
    "title": "Making your service more inclusive",
    "role": "teach",
@@ -357,26 +281,7 @@
    "from_source": "xsrc_17975e990be6",
    "covers": [
     {
-     "skill": "x_accessibility_basics",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_42fa46029375",
-   "title": "Map and understand a user's whole problem",
-   "role": "teach",
-   "ord": 64,
-   "url": "https://www.gov.uk/service-manual/design/map-a-users-whole-problem",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_42fa46029375",
-   "covers": [
-    {
-     "skill": "x_user_journey_mapping",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.6
     }
    ],
@@ -405,44 +310,6 @@
    }
   },
   {
-   "id": "r_cd7875cbc9db",
-   "title": "Writing effective letters",
-   "role": "teach",
-   "ord": 73,
-   "url": "https://www.gov.uk/service-manual/design/writing-effective-letters",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_cd7875cbc9db",
-   "covers": [
-    {
-     "skill": "x_plain_language",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_9ef3bf46786d",
-   "title": "Writing for user interfaces",
-   "role": "teach",
-   "ord": 74,
-   "url": "https://www.gov.uk/service-manual/design/writing-for-user-interfaces",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_9ef3bf46786d",
-   "covers": [
-    {
-     "skill": "x_interface_text",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_3ac507b32f54",
    "title": "Getting an accessibility audit",
    "role": "teach",
@@ -452,7 +319,7 @@
    "from_source": "xsrc_3ac507b32f54",
    "covers": [
     {
-     "skill": "x_accessibility_testing",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -471,7 +338,7 @@
    "from_source": "xsrc_f5d507943983",
    "covers": [
     {
-     "skill": "x_accessibility_basics",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -490,7 +357,7 @@
    "from_source": "xsrc_7ca0994a80bc",
    "covers": [
     {
-     "skill": "x_accessibility_testing",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -509,121 +376,7 @@
    "from_source": "xsrc_39e52509cf81",
    "covers": [
     {
-     "skill": "x_a11y_principles",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8fd41bdd75eb",
-   "title": "How to set performance metrics for your service",
-   "role": "teach",
-   "ord": 86,
-   "url": "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_8fd41bdd75eb",
-   "covers": [
-    {
-     "skill": "x_success_metrics",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d2feb9dc369f",
-   "title": "Measuring completion rate",
-   "role": "teach",
-   "ord": 87,
-   "url": "https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_d2feb9dc369f",
-   "covers": [
-    {
-     "skill": "x_completion_rate",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b81ae7956f05",
-   "title": "Measuring the success of your service",
-   "role": "teach",
-   "ord": 91,
-   "url": "https://www.gov.uk/service-manual/measuring-success/measuring-the-success-of-your-service",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_b81ae7956f05",
-   "covers": [
-    {
-     "skill": "x_success_metrics",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b313a3da87b3",
-   "title": "Measuring user satisfaction",
-   "role": "teach",
-   "ord": 92,
-   "url": "https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_b313a3da87b3",
-   "covers": [
-    {
-     "skill": "x_user_satisfaction",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_aee573f69084",
-   "title": "Usability benchmarking a website or whole service",
-   "role": "teach",
-   "ord": 93,
-   "url": "https://www.gov.uk/service-manual/measuring-success/usability-benchmarking-a-website-or-whole-service",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_aee573f69084",
-   "covers": [
-    {
-     "skill": "x_usability_benchmarking",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8e6fc93e507b",
-   "title": "10. Define what success looks like and publish performance data",
-   "role": "teach",
-   "ord": 104,
-   "url": "https://www.gov.uk/service-manual/service-standard/point-10-define-success-publish-performance-data",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_8e6fc93e507b",
-   "covers": [
-    {
-     "skill": "x_success_metrics",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -642,7 +395,7 @@
    "from_source": "xsrc_ca4709d8b1e8",
    "covers": [
     {
-     "skill": "x_service_monitoring",
+     "skill": "x_monitoring_prometheus_grafana",
      "w": 0.6
     }
    ],
@@ -661,7 +414,7 @@
    "from_source": "xsrc_81aa0c181508",
    "covers": [
     {
-     "skill": "x_accessibility_basics",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.5
     }
    ],
@@ -737,7 +490,7 @@
    "from_source": "xsrc_92d7aca725ec",
    "covers": [
     {
-     "skill": "x_accessibility_basics",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.6
     }
    ],
@@ -756,27 +509,8 @@
    "from_source": "xsrc_f33834e9e715",
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_031ffa5a7ee0",
-   "title": "Using commercial-off-the-shelf (COTS) products and services",
-   "role": "teach",
-   "ord": 120,
-   "url": "https://www.gov.uk/service-manual/technology/commercial-off-the-shelf-products-and-services",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_031ffa5a7ee0",
-   "covers": [
-    {
-     "skill": "x_build_vs_buy",
-     "w": 1
     }
    ],
    "review": {
@@ -813,7 +547,7 @@
    "from_source": "xsrc_e9bd2b6935ca",
    "covers": [
     {
-     "skill": "x_cross_browser_testing",
+     "skill": "x_testing_e2e",
      "w": 1
     }
    ],
@@ -832,7 +566,7 @@
    "from_source": "xsrc_cbbac1081b7b",
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 0.5
     }
    ],
@@ -870,26 +604,7 @@
    "from_source": "xsrc_e005ad9c3a03",
    "covers": [
     {
-     "skill": "x_service_monitoring",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_40155c56a337",
-   "title": "Moving away from legacy systems",
-   "role": "teach",
-   "ord": 134,
-   "url": "https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_40155c56a337",
-   "covers": [
-    {
-     "skill": "x_legacy_system_migration",
+     "skill": "x_monitoring_prometheus_grafana",
      "w": 1
     }
    ],
@@ -918,25 +633,6 @@
    }
   },
   {
-   "id": "r_6acf4732f271",
-   "title": "Test your service's performance",
-   "role": "teach",
-   "ord": 140,
-   "url": "https://www.gov.uk/service-manual/technology/test-your-services-performance",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_6acf4732f271",
-   "covers": [
-    {
-     "skill": "x_load_performance_testing",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_ecce3b5fb9a4",
    "title": "Testing with assistive technologies",
    "role": "teach",
@@ -946,7 +642,7 @@
    "from_source": "xsrc_ecce3b5fb9a4",
    "covers": [
     {
-     "skill": "x_a11y_testing",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -965,7 +661,7 @@
    "from_source": "xsrc_b23066838042",
    "covers": [
     {
-     "skill": "x_service_monitoring",
+     "skill": "x_monitoring_prometheus_grafana",
      "w": 0.6
     }
    ],
@@ -984,7 +680,7 @@
    "from_source": "xsrc_80720a67654b",
    "covers": [
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.6
     }
    ],
@@ -1003,7 +699,7 @@
    "from_source": "xsrc_acc4469e8964",
    "covers": [
     {
-     "skill": "x_penetration_testing",
+     "skill": "x_owasp_top_10",
      "w": 1
     }
    ],
@@ -1022,7 +718,7 @@
    "from_source": "xsrc_df4030d0101e",
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 0.4
     }
    ],
@@ -1041,12 +737,8 @@
    "from_source": "xsrc_8bc7560bc268",
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.7
-    },
-    {
-     "skill": "x_client_storage",
-     "w": 0.3
     }
    ],
    "review": {
@@ -1064,7 +756,7 @@
    "from_source": "xsrc_fcbf29e5b9db",
    "covers": [
     {
-     "skill": "x_css_responsive_layout",
+     "skill": "x_responsive_design",
      "w": 1
     }
    ],
@@ -1104,215 +796,6 @@
     {
      "skill": "team_structures",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ab16eadb3b62",
-   "title": "Working with contractors or third parties",
-   "role": "teach",
-   "ord": 159,
-   "url": "https://www.gov.uk/service-manual/the-team/working-contractors-third-parties",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_ab16eadb3b62",
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_569ea44a6622",
-   "title": "Capturing research questions",
-   "role": "teach",
-   "ord": 161,
-   "url": "https://www.gov.uk/service-manual/user-research/capturing-research-questions",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_569ea44a6622",
-   "covers": [
-    {
-     "skill": "x_research_planning",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_59cd12d3d2eb",
-   "title": "Creating an experience map",
-   "role": "teach",
-   "ord": 164,
-   "url": "https://www.gov.uk/service-manual/user-research/creating-an-experience-map",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_59cd12d3d2eb",
-   "covers": [
-    {
-     "skill": "x_user_journey_mapping",
-     "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b2a6bbbd2ba3",
-   "title": "Getting informed consent for user research",
-   "role": "teach",
-   "ord": 168,
-   "url": "https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_b2a6bbbd2ba3",
-   "covers": [
-    {
-     "skill": "x_research_ethics_privacy",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_5ea17029c338",
-   "title": "Managing user research data and participant privacy",
-   "role": "teach",
-   "ord": 170,
-   "url": "https://www.gov.uk/service-manual/user-research/managing-user-research-data-participant-privacy",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_5ea17029c338",
-   "covers": [
-    {
-     "skill": "x_research_ethics_privacy",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2da559f8a61b",
-   "title": "Plan a round of user research",
-   "role": "teach",
-   "ord": 171,
-   "url": "https://www.gov.uk/service-manual/user-research/plan-round-of-user-research",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_2da559f8a61b",
-   "covers": [
-    {
-     "skill": "x_research_planning",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_3505b1c24eb6",
-   "title": "Plan user research for your service",
-   "role": "teach",
-   "ord": 172,
-   "url": "https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_3505b1c24eb6",
-   "covers": [
-    {
-     "skill": "x_research_planning",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_866b1eb3671f",
-   "title": "Doing user research remotely by phone or video call",
-   "role": "teach",
-   "ord": 173,
-   "url": "https://www.gov.uk/service-manual/user-research/remote-user-research-phone-video-call",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_866b1eb3671f",
-   "covers": [
-    {
-     "skill": "x_moderated_interviews",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_266881115d4f",
-   "title": "Using in-depth interviews",
-   "role": "teach",
-   "ord": 187,
-   "url": "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_266881115d4f",
-   "covers": [
-    {
-     "skill": "x_moderated_interviews",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_72c3b470c316",
-   "title": "Using moderated usability testing",
-   "role": "teach",
-   "ord": 188,
-   "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_72c3b470c316",
-   "covers": [
-    {
-     "skill": "x_usability_testing",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_190edac416fd",
-   "title": "Write a recruitment brief",
-   "role": "teach",
-   "ord": 189,
-   "url": "https://www.gov.uk/service-manual/user-research/write-a-recruitment-brief",
-   "licence": "OGL-UK-3.0",
-   "from_source": "xsrc_190edac416fd",
-   "covers": [
-    {
-     "skill": "x_research_planning",
-     "w": 0.6
     }
    ],
    "review": {

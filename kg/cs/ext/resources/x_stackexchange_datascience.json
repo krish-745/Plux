@@ -22,7 +22,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 0.5
     }
    ],
@@ -46,11 +46,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -126,7 +126,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -146,7 +146,7 @@
    "score": 198,
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1.0
     }
    ],
@@ -190,7 +190,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -210,7 +210,7 @@
    "score": 178,
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1.0
     }
    ],
@@ -254,7 +254,7 @@
    "score": 150,
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1.0
     }
    ],
@@ -338,11 +338,11 @@
    "score": 114,
    "covers": [
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -383,11 +383,7 @@
    "covers": [
     {
      "skill": "backpropagation",
-     "w": 0.5
-    },
-    {
-     "skill": "x_neural_networks_backprop",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -414,7 +410,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.33
     }
    ],
@@ -434,7 +430,7 @@
    "score": 98,
    "covers": [
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 1.0
     }
    ],
@@ -478,7 +474,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -522,11 +518,11 @@
    "score": 87,
    "covers": [
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -598,7 +594,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -622,7 +618,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -646,7 +642,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -778,7 +774,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -826,7 +822,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -898,7 +894,7 @@
    "score": 59,
    "covers": [
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 1.0
     }
    ],
@@ -982,11 +978,11 @@
    "score": 55,
    "covers": [
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -1050,7 +1046,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -1070,7 +1066,7 @@
    "score": 48,
    "covers": [
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 1.0
     }
    ],
@@ -1094,7 +1090,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -1118,7 +1114,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -1278,7 +1274,7 @@
    "score": 44,
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 1.0
     }
    ],
@@ -1319,11 +1315,7 @@
    "covers": [
     {
      "skill": "backpropagation",
-     "w": 0.5
-    },
-    {
-     "skill": "x_neural_networks_backprop",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -1350,7 +1342,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.33
     }
    ],
@@ -1370,7 +1362,7 @@
    "score": 41,
    "covers": [
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 1.0
     }
    ],
@@ -1398,11 +1390,11 @@
      "w": 0.25
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -1422,15 +1414,15 @@
    "score": 41,
    "covers": [
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -1450,11 +1442,11 @@
    "score": 41,
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -1474,11 +1466,11 @@
    "score": 41,
    "covers": [
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -1586,7 +1578,7 @@
    "score": 40,
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 1.0
     }
    ],
@@ -1614,7 +1606,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.33
     }
    ],
@@ -1678,7 +1670,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -1746,7 +1738,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 0.5
     }
    ],
@@ -1818,11 +1810,11 @@
    "score": 36,
    "covers": [
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -1870,7 +1862,7 @@
    "score": 36,
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 1.0
     }
    ],
@@ -1894,7 +1886,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -1914,7 +1906,7 @@
    "score": 35,
    "covers": [
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 1.0
     }
    ],
@@ -1938,11 +1930,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -2014,7 +2006,7 @@
    "score": 34,
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 1.0
     }
    ],
@@ -2034,11 +2026,11 @@
    "score": 34,
    "covers": [
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -2058,11 +2050,11 @@
    "score": 34,
    "covers": [
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.5
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.5
     }
    ],
@@ -2226,7 +2218,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -2346,7 +2338,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.5
     }
    ],
@@ -2534,7 +2526,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -2590,7 +2582,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.33
     }
    ],
@@ -2614,11 +2606,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.33
     }
    ],
@@ -2758,7 +2750,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.5
     }
    ],
@@ -2851,11 +2843,7 @@
    "covers": [
     {
      "skill": "backpropagation",
-     "w": 0.5
-    },
-    {
-     "skill": "x_neural_networks_backprop",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -2922,7 +2910,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     }
    ],
@@ -3051,11 +3039,7 @@
    "covers": [
     {
      "skill": "backpropagation",
-     "w": 0.5
-    },
-    {
-     "skill": "x_neural_networks_backprop",
-     "w": 0.5
+     "w": 1.0
     }
    ],
    "review": {
@@ -3074,7 +3058,7 @@
    "score": 25,
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 1.0
     }
    ],
@@ -3122,7 +3106,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -3178,15 +3162,15 @@
      "w": 0.25
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.25
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -3262,7 +3246,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -3306,7 +3290,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.5
     }
    ],
@@ -3327,7 +3311,7 @@
    "covers": [
     {
      "skill": "backpropagation",
-     "w": 0.25
+     "w": 0.5
     },
     {
      "skill": "loss_functions",
@@ -3335,10 +3319,6 @@
     },
     {
      "skill": "stochastic_gradient_descent",
-     "w": 0.25
-    },
-    {
-     "skill": "x_neural_networks_backprop",
      "w": 0.25
     }
    ],
@@ -3366,7 +3346,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -3486,7 +3466,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -3642,7 +3622,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -3762,11 +3742,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -3786,7 +3766,7 @@
    "score": 21,
    "covers": [
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 1.0
     }
    ],
@@ -3826,11 +3806,11 @@
    "score": 21,
    "covers": [
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -3910,7 +3890,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -4000,10 +3980,6 @@
     {
      "skill": "da_ts_components",
      "w": 0.5
-    },
-    {
-     "skill": "x_markov_chains_pagerank",
-     "w": 0.5
     }
    ],
    "review": {
@@ -4026,11 +4002,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -4050,7 +4026,7 @@
    "score": 20,
    "covers": [
     {
-     "skill": "x_model_interpretability",
+     "skill": "x_feature_importance",
      "w": 1.0
     }
    ],
@@ -4090,7 +4066,7 @@
    "score": 18,
    "covers": [
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 1.0
     }
    ],
@@ -4210,7 +4186,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -4274,7 +4250,7 @@
    "score": 17,
    "covers": [
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 1.0
     }
    ],
@@ -4372,26 +4348,6 @@
    }
   },
   {
-   "id": "r_se_datascience_q_14282",
-   "title": "Visualization of multiple Markov models",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://datascience.stackexchange.com/q/14282",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 17,
-   "covers": [
-    {
-     "skill": "x_markov_chains_pagerank",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_datascience_q_24878",
    "title": "GANs (generative adversarial networks) possible for text as well?",
    "role": "discussion",
@@ -4423,10 +4379,6 @@
    "covers": [
     {
      "skill": "supervised_vs_unsupervised",
-     "w": 0.5
-    },
-    {
-     "skill": "x_restricted_boltzmann_machines",
      "w": 0.5
     }
    ],
@@ -4502,7 +4454,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -4522,7 +4474,7 @@
    "score": 16,
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 1.0
     }
    ],
@@ -4594,7 +4546,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 0.5
     }
    ],
@@ -4618,11 +4570,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -4690,7 +4642,7 @@
    "score": 16,
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 1.0
     }
    ],
@@ -4714,11 +4666,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -4794,7 +4746,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -4866,7 +4818,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -4898,7 +4850,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -5034,11 +4986,11 @@
      "w": 0.25
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -5218,7 +5170,7 @@
    "score": 14,
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 1.0
     }
    ],
@@ -5290,7 +5242,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     }
    ],
@@ -5314,7 +5266,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -5338,11 +5290,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.33
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.33
     }
    ],
@@ -5366,11 +5318,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.33
     }
    ],
@@ -5390,7 +5342,7 @@
    "score": 14,
    "covers": [
     {
-     "skill": "x_permutation_importance",
+     "skill": "x_feature_importance",
      "w": 1.0
     }
    ],
@@ -5442,7 +5394,7 @@
    "score": 13,
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 1.0
     }
    ],
@@ -5490,7 +5442,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 0.5
     }
    ],
@@ -5514,7 +5466,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.5
     }
    ],
@@ -5538,15 +5490,15 @@
      "w": 0.25
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.25
     },
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -5566,7 +5518,7 @@
    "score": 13,
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 1.0
     }
    ],
@@ -5634,7 +5586,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -5658,7 +5610,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_hyperparameter_search",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -5758,7 +5710,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 1.0
     }
    ],
@@ -5786,7 +5738,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     }
    ],
@@ -5890,7 +5842,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 1.0
     }
    ],
@@ -5938,7 +5890,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 0.33
     }
    ],
@@ -5958,7 +5910,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 1.0
     }
    ],
@@ -5982,7 +5934,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 0.5
     }
    ],
@@ -6002,7 +5954,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 1.0
     }
    ],
@@ -6086,11 +6038,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.33
     }
    ],
@@ -6118,7 +6070,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.33
     }
    ],
@@ -6238,7 +6190,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_permutation_importance",
+     "skill": "x_feature_importance",
      "w": 0.5
     }
    ],
@@ -6390,7 +6342,7 @@
    "score": 11,
    "covers": [
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 1.0
     }
    ],
@@ -6434,7 +6386,7 @@
    "score": 11,
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 1.0
     }
    ],
@@ -6478,11 +6430,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -6506,7 +6458,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.5
     }
    ],
@@ -6602,11 +6554,11 @@
      "w": 0.25
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -6630,7 +6582,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_imputation_missing_values",
+     "skill": "x_missing_values",
      "w": 0.5
     }
    ],
@@ -6682,7 +6634,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -6734,7 +6686,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -6774,11 +6726,11 @@
    "score": 10,
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.5
     },
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 0.5
     }
    ],
@@ -6886,11 +6838,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -6914,7 +6866,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.5
     }
    ],
@@ -6962,11 +6914,11 @@
      "w": 0.25
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.25
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.25
     }
    ],
@@ -6986,7 +6938,7 @@
    "score": 10,
    "covers": [
     {
-     "skill": "x_gpu_computation",
+     "skill": "x_gpu_utilization",
      "w": 1.0
     }
    ],
@@ -7034,7 +6986,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -7082,7 +7034,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.5
     }
    ],
@@ -7194,11 +7146,11 @@
      "w": 0.25
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.25
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.25
     }
    ],
@@ -7222,7 +7174,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -7306,7 +7258,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],
@@ -7330,7 +7282,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -7426,7 +7378,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_permutation_importance",
+     "skill": "x_feature_importance",
      "w": 1.0
     }
    ],
@@ -7454,7 +7406,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_permutation_importance",
+     "skill": "x_feature_importance",
      "w": 0.33
     }
    ],
@@ -7506,7 +7458,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 0.33
     }
    ],
@@ -7526,7 +7478,7 @@
    "score": 8,
    "covers": [
     {
-     "skill": "x_distributed_data_parallel",
+     "skill": "x_distributed_training_ddp",
      "w": 1.0
     }
    ],
@@ -7850,7 +7802,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.25
     }
    ],
@@ -7930,7 +7882,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -7958,7 +7910,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -7982,11 +7934,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -8072,66 +8024,6 @@
    }
   },
   {
-   "id": "r_se_datascience_q_17860",
-   "title": "Reward dependent on (state, action) versus (state, action, successor state)",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://datascience.stackexchange.com/q/17860",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_markov_chains_pagerank",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_datascience_q_18457",
-   "title": "Comparing transition matrices for Markov chains",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://datascience.stackexchange.com/q/18457",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_markov_chains_pagerank",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_datascience_q_9753",
-   "title": "How do I choose a discount factor in Markov Decision Problems?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://datascience.stackexchange.com/q/9753",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_markov_chains_pagerank",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_datascience_q_15062",
    "title": "Why augmenting the training data with binary attributes works better for our dataset?",
    "role": "discussion",
@@ -8170,11 +8062,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -8246,15 +8138,11 @@
    "score": 7,
    "covers": [
     {
-     "skill": "x_grid_search_tuning",
-     "w": 0.33
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.66
     },
     {
-     "skill": "x_hyperparameter_search",
-     "w": 0.33
-    },
-    {
-     "skill": "x_pipelines_composite_estimators",
+     "skill": "x_scikit_learn",
      "w": 0.33
     }
    ],
@@ -8282,7 +8170,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_pipelines_composite_estimators",
+     "skill": "x_scikit_learn",
      "w": 0.33
     }
    ],
@@ -8306,7 +8194,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_model_interpretability",
+     "skill": "x_feature_importance",
      "w": 0.5
     }
    ],
@@ -8414,7 +8302,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -8442,7 +8330,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.33
     }
    ],
@@ -8466,7 +8354,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_recsys_overview",
+     "skill": "x_collaborative_filtering",
      "w": 0.5
     }
    ],
@@ -8726,7 +8614,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 0.5
     }
    ],
@@ -8826,7 +8714,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_permutation_importance",
+     "skill": "x_feature_importance",
      "w": 0.25
     }
    ],
@@ -8846,7 +8734,7 @@
    "score": 6,
    "covers": [
     {
-     "skill": "x_permutation_importance",
+     "skill": "x_feature_importance",
      "w": 1.0
     }
    ],
@@ -8874,7 +8762,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_pipelines_composite_estimators",
+     "skill": "x_scikit_learn",
      "w": 0.33
     }
    ],
@@ -8894,7 +8782,7 @@
    "score": 6,
    "covers": [
     {
-     "skill": "x_pipelines_composite_estimators",
+     "skill": "x_scikit_learn",
      "w": 1.0
     }
    ],
@@ -8914,7 +8802,7 @@
    "score": 6,
    "covers": [
     {
-     "skill": "x_pipelines_composite_estimators",
+     "skill": "x_scikit_learn",
      "w": 1.0
     }
    ],
@@ -8934,7 +8822,7 @@
    "score": 6,
    "covers": [
     {
-     "skill": "x_model_interpretability",
+     "skill": "x_feature_importance",
      "w": 1.0
     }
    ],
@@ -9146,32 +9034,12 @@
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.25
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_datascience_q_38845",
-   "title": "What is the relationship between MDP and RL?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://datascience.stackexchange.com/q/38845",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 5,
-   "covers": [
-    {
-     "skill": "x_markov_chains_pagerank",
-     "w": 1.0
     }
    ],
    "review": {
@@ -9218,7 +9086,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.33
     }
    ],
@@ -9262,15 +9130,15 @@
      "w": 0.25
     },
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.25
     },
     {
-     "skill": "x_cv_tasks_overview",
+     "skill": "x_image_classification",
      "w": 0.25
     },
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 0.25
     }
    ],
@@ -9526,7 +9394,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.33
     }
    ],
@@ -9546,7 +9414,7 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_pipelines_composite_estimators",
+     "skill": "x_scikit_learn",
      "w": 1.0
     }
    ],
@@ -9566,7 +9434,7 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_pipelines_composite_estimators",
+     "skill": "x_scikit_learn",
      "w": 1.0
     }
    ],
@@ -9586,11 +9454,11 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_model_interpretability",
+     "skill": "x_feature_importance",
      "w": 0.5
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],
@@ -9610,7 +9478,7 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_model_interpretability",
+     "skill": "x_feature_importance",
      "w": 1.0
     }
    ],
@@ -9630,7 +9498,7 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_model_interpretability",
+     "skill": "x_feature_importance",
      "w": 1.0
     }
    ],
@@ -9658,11 +9526,11 @@
      "w": 0.25
     },
     {
-     "skill": "x_model_interpretability",
+     "skill": "x_feature_importance",
      "w": 0.25
     },
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.25
     }
    ],

@@ -6,11 +6,11 @@
   "ltpc": "3-0-0-3",
   "credits": 3,
   "topics": [
-    {"id": "ir_intro", "name": "Introduction to information retrieval", "source": "syllabus", "children": [
-      {"id": "ir_terminology", "name": "IR concepts: documents, queries, relevance", "source": "syllabus"},
-      {"id": "ir_vs_ie", "name": "Information retrieval vs. information extraction", "source": "syllabus", "requires": ["ir_terminology"]}
-    ]},
     {"id": "ir_indexing", "name": "Indexing", "source": "syllabus", "children": [
+      {"id": "ir_intro", "name": "Introduction to information retrieval", "source": "syllabus", "children": [
+        {"id": "ir_terminology", "name": "IR concepts: documents, queries, relevance", "source": "syllabus"},
+        {"id": "ir_vs_ie", "name": "Information retrieval vs. information extraction", "source": "syllabus", "requires": ["ir_terminology"]}
+      ]},
       {"id": "tokenization_normalization", "name": "Tokenisation, stop words, stemming and lemmatisation", "requires": ["ir_terminology"]},
       {"id": "inverted_index", "name": "Inverted index construction", "source": "syllabus", "requires": ["tokenization_normalization", "hash_functions"]},
       {"id": "zipf_heaps_laws", "name": "Zipf's and Heaps' laws", "source": "syllabus", "requires": ["inverted_index"]},
@@ -38,11 +38,11 @@
       {"id": "rocchio_classification", "name": "Rocchio classification", "source": "syllabus", "requires": ["cosine_similarity_ranking"]},
       {"id": "naive_bayes_text", "name": "Naive Bayes for text", "source": "syllabus", "requires": ["naive_bayes_ai", "tf_idf"]},
       {"id": "knn_text", "name": "kNN for text", "source": "syllabus", "requires": ["knn_classifier", "cosine_similarity_ranking"]},
-      {"id": "svm_text", "name": "SVM for text", "source": "syllabus", "requires": ["tf_idf"]}
-    ]},
-    {"id": "text_clustering_ir", "name": "Document clustering", "source": "syllabus", "children": [
-      {"id": "kmeans_documents", "name": "k-means on documents", "source": "syllabus", "requires": ["kmeans_intro", "tf_idf"]},
-      {"id": "hierarchical_document_clustering", "name": "Hierarchical document clustering", "source": "syllabus", "requires": ["kmeans_documents"]}
+      {"id": "svm_text", "name": "SVM for text", "source": "syllabus", "requires": ["tf_idf"]},
+      {"id": "text_clustering_ir", "name": "Document clustering", "source": "syllabus", "children": [
+        {"id": "kmeans_documents", "name": "k-means on documents", "source": "syllabus", "requires": ["kmeans_intro", "tf_idf"]},
+        {"id": "hierarchical_document_clustering", "name": "Hierarchical document clustering", "source": "syllabus", "requires": ["kmeans_documents"]}
+      ]}
     ]},
     {"id": "ir_advanced", "name": "Advanced topics: search, feedback, ranking and query expansion", "source": "syllabus", "children": [
       {"id": "relevance_feedback", "name": "Relevance feedback and pseudo-relevance feedback", "source": "syllabus", "requires": ["rocchio_classification"]},

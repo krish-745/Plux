@@ -47,7 +47,7 @@
     ]},
     {"id": "dc_case_studies", "name": "Case studies and advanced topics", "source": "syllabus", "children": [
       {"id": "mapreduce", "name": "MapReduce", "source": "syllabus", "requires": ["distributed_file_systems", "c_function_definition_call"]},
-      {"id": "kafka", "name": "Apache Kafka and distributed logs", "source": "syllabus", "requires": ["replication_redundancy"]},
+      {"id": "kafka", "name": "Distributed logs and publish-subscribe streaming (Kafka)", "source": "syllabus", "requires": ["replication_redundancy"]},
       {"id": "containers_docker", "name": "Containers with Docker", "source": "syllabus", "requires": ["virtualization_basics"]},
       {"id": "kubernetes_orchestration", "name": "Container orchestration with Kubernetes", "source": "syllabus", "requires": ["containers_docker", "load_balancing"]}
     ]}

@@ -198,63 +198,6 @@
    }
   },
   {
-   "id": "r_cd5bcc9874af",
-   "title": "11 licensing",
-   "role": "teach",
-   "ord": 11,
-   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/11-licensing.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_cd5bcc9874af",
-   "covers": [
-    {
-     "skill": "x_open_source_licences",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c10443a4bbc2",
-   "title": "12 citation",
-   "role": "teach",
-   "ord": 12,
-   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/12-citation.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_c10443a4bbc2",
-   "covers": [
-    {
-     "skill": "x_citing_software",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_a6d4f3fe6d0b",
-   "title": "13 hosting",
-   "role": "teach",
-   "ord": 13,
-   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/13-hosting.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_a6d4f3fe6d0b",
-   "covers": [
-    {
-     "skill": "x_hosting_scientific_code",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_3305a0cf97f5",
    "title": "14 supplemental rstudio",
    "role": "teach",

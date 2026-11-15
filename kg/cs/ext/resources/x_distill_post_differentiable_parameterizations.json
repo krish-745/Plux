@@ -6,25 +6,5 @@
   "licence": null,
   "item": "distill:post--differentiable-parameterizations"
  },
- "resources": [
-  {
-   "id": "r_0903a8fae2c5",
-   "title": "index",
-   "role": "teach",
-   "ord": 3,
-   "url": "https://github.com/distillpub/post--differentiable-parameterizations/blob/127d36b401ba8d41134d9c0802ed2b0b51cc429f/public/index.html",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_0903a8fae2c5",
-   "covers": [
-    {
-     "skill": "x_feature_visualisation",
-     "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  }
- ]
+ "resources": []
 }

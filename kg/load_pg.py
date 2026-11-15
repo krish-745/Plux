@@ -19,7 +19,9 @@ except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without
     WORK = Path(__file__).resolve().parent.parent / "work" / os.environ.get("FUNDA_GRAPH", "cs")
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
+GRAPH = os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
+ROOT = HERE / GRAPH
+assert GRAPH in ("cs", "me", "founder", "design"), GRAPH  # also guards the graph name pasted into the seed queries
 TEXT = WORK / "06_text"
 
 
@@ -205,10 +207,10 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
 
 def load(conn, data, sources, reset=False):
     """Insert `data` (from rows()) in one transaction. Returns {table: rows inserted}."""
-    if conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes)").fetchone()[0]:
+    if conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes WHERE graph = %s)", (GRAPH,)).fetchone()[0]:
         if not reset:
-            raise SystemExit("kg tables are not empty: refusing to overwrite admin edits (use --reset to reload)")
-        conn.execute("DELETE FROM kg_nodes")  # cascades to every kg_* table and edge
+            raise SystemExit(f"the {GRAPH} graph is already loaded: refusing to overwrite admin edits (use --reset to reload)")
+        conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (GRAPH,))  # cascades to its kg_* rows and edges; other graphs stay
     # documents: add only the missing ones, never change an existing row (stream 3 owns the table)
     with conn.cursor() as cur:
         cur.executemany("INSERT INTO documents (sha256, title, doc_type, course_code, page_count, bucket)"
@@ -222,7 +224,7 @@ def load(conn, data, sources, reset=False):
             for r in rws:
                 cp.write_row(r)
 
-    copy("kg_nodes", ("id", "kind", "origin"), data["nodes"])
+    copy("kg_nodes", ("id", "kind", "origin", "graph"), [(*r, GRAPH) for r in data["nodes"]])
     copy("kg_courses", ("id", "name", "course_code", "programmes", "semester", "course_type", "credits", "has_lab",
                         "url", "licence"), data["courses"])
     copy("kg_topics", ("id", "kind", "name"), data["topics"])
@@ -243,38 +245,40 @@ def load(conn, data, sources, reset=False):
     return {k: len(v) for k, v in data.items()}
 
 
-# --- The seed: the whole loaded graph in one file, so anyone can fill a database without kg/ JSON, work/ or the pipeline.
+# --- The seed: one whole graph in one file (kg/<graph>/seed/), so anyone can fill a database without kg/ JSON, work/ or the
+# pipeline. Each graph exports and reloads only its own nodes (kg_nodes.graph), so cs, founder and design share a database.
 # Format: gzip of sections "\. <table> <col,col,...>" followed by that table's rows in Postgres COPY text format.
 # Rows that point at a document carry its sha256, not its uuid, so the seed loads into a database whose documents table
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
 SEED = ROOT / "seed" / "kg.seed.gz"
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
-                  " FROM documents WHERE id IN (SELECT document_id FROM kg_notes UNION SELECT document_id FROM kg_question_sources"
-                  " UNION SELECT document_id FROM kg_resources)"
+                  " FROM documents WHERE id IN (SELECT document_id FROM kg_notes WHERE id IN {own}"
+                  " UNION SELECT document_id FROM kg_question_sources WHERE question_id IN {own}"
+                  " UNION SELECT document_id FROM kg_resources WHERE id IN {own})"
                   " ORDER BY sha256",
      "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
-    ("kg_nodes", "SELECT id, kind, origin FROM kg_nodes ORDER BY id", "id, kind, origin"),
+    ("kg_nodes", "SELECT id, kind, origin, graph FROM kg_nodes WHERE graph = '{g}' ORDER BY id", "id, kind, origin, graph"),
     ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence"
-                   " FROM kg_courses ORDER BY id",
+                   " FROM kg_courses WHERE id IN {own} ORDER BY id",
      "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence"),
-    ("kg_topics", "SELECT id, kind, name FROM kg_topics ORDER BY id", "id, kind, name"),
-    ("kg_skills", "SELECT id, name, aliases FROM kg_skills ORDER BY id", "id, name, aliases"),
-    ("kg_goals", "SELECT id, name FROM kg_goals ORDER BY id", "id, name"),
+    ("kg_topics", "SELECT id, kind, name FROM kg_topics WHERE id IN {own} ORDER BY id", "id, kind, name"),
+    ("kg_skills", "SELECT id, name, aliases FROM kg_skills WHERE id IN {own} ORDER BY id", "id, name, aliases"),
+    ("kg_goals", "SELECT id, name FROM kg_goals WHERE id IN {own} ORDER BY id", "id, name"),
     ("kg_questions", "SELECT id, kind, source, format, question_text, difficulty, stem_id FROM kg_questions"
-                     " ORDER BY kind DESC, id",  # stems first: questions point at them
+                     " WHERE id IN {own} ORDER BY kind DESC, id",  # stems first: questions point at them
      "id, kind, source, format, question_text, difficulty, stem_id"),
     ("kg_question_sources", "SELECT s.question_id, d.sha256, s.exam, s.year, s.number, s.marks, s.paper_marks"
-                            " FROM kg_question_sources s JOIN documents d ON d.id = s.document_id ORDER BY 1",
+                            " FROM kg_question_sources s JOIN documents d ON d.id = s.document_id WHERE s.question_id IN {own} ORDER BY 1",
      "question_id, sha256, exam, year, number, marks, paper_marks"),
-    ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers ORDER BY 1",
+    ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers WHERE question_id IN {own} ORDER BY 1",
      "question_id, options, answer, solution"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
-                 " JOIN documents d ON d.id = n.document_id ORDER BY 1", "id, name, sha256, pages, note_text"),
+                 " JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY 1", "id, name, sha256, pages, note_text"),
     ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary"
-                     " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id ORDER BY 1",
+                     " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id IN {own} ORDER BY 1",
      "id, name, sha256, role, ord, url, licence, solution_sha256, summary"),
-    ("kg_edges", "SELECT src, dst, type, w FROM kg_edges ORDER BY type, src, dst", "src, dst, type, w"),
+    ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE src IN {own} ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
 MARK = "\\. "  # starts a section; a COPY data line can never start with backslash-dot (COPY escapes a backslash)
@@ -287,6 +291,7 @@ def export_seed(conn, path=SEED):
     counts = {}
     with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:  # same graph, same bytes
         for table, query, cols in SEED_TABLES:
+            query = query.format(g=GRAPH, own=f"(SELECT id FROM kg_nodes WHERE graph = '{GRAPH}')")  # this graph only
             out.write(f"{MARK}{table} {cols.replace(' ', '')}\n".encode())
             n = 0
             with conn.cursor().copy(f"COPY ({query}) TO STDOUT") as cp:
@@ -300,10 +305,10 @@ def export_seed(conn, path=SEED):
 def load_seed(conn, path=SEED, reset=False):
     """Fill an empty database (or, with reset, replace the graph) from the seed, in one transaction. Returns {table: rows}."""
     import gzip
-    if conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes)").fetchone()[0]:
+    if conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes WHERE graph = %s)", (GRAPH,)).fetchone()[0]:
         if not reset:
-            raise SystemExit("kg tables are not empty: refusing to overwrite admin edits (use --reset to reload)")
-        conn.execute("DELETE FROM kg_nodes")
+            raise SystemExit(f"the {GRAPH} graph is already loaded: refusing to overwrite admin edits (use --reset to reload)")
+        conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (GRAPH,))
     sections, cur = [], None
     with gzip.open(path, "rb") as f:
         for line in f:

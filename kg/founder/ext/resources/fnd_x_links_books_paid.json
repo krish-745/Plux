@@ -1,0 +1,103 @@
+{
+ "course": {
+  "id": "fnd_x_links_books_paid",
+  "name": "books_paid (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:books_paid"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_075482ecd39e",
+   "title": "The Mom Test (Rob Fitzpatrick)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.momtestbook.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_the_mom_test",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_c4f0470fa2ba",
+   "title": "Disciplined Entrepreneurship (Bill Aulet)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://disciplinedentrepreneurship.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_market_segmentation",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_beachhead_market",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_da8b1e5ce5b4",
+   "title": "Inspired (Marty Cagan)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.svpg.com/books/inspired-how-to-create-tech-products-customers-love-2nd-edition/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f4ebbf27bd56",
+   "title": "The Lean Startup (Eric Ries)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://theleanstartup.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1100 @@
+{
+ "course": {
+  "id": "des_x_18f_guides_guides",
+  "name": "18F Guides",
+  "url": null,
+  "licence": null,
+  "item": "18f_guides:guides"
+ },
+ "resources": [
+  {
+   "id": "des_r_59d7017d0055",
+   "title": "interview reminders",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/_includes/eng-hiring/interview-reminders.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_59d7017d0055",
+   "covers": [
+    {
+     "skill": "des_avoiding_leading_questions",
+     "w": 0.4
+    },
+    {
+     "skill": "des_open_ended_questions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_7ed93e007c15",
+   "title": "affinity mapping",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/_includes/methods/markdown/affinity-mapping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_7ed93e007c15",
+   "covers": [
+    {
+     "skill": "des_synthesis_and_affinity_mapping",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_212d80e1517d",
+   "title": "alternativeversions",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/alternativeversions.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_212d80e1517d",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_1ac86ba2074d",
+   "title": "checklist",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/checklist.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_1ac86ba2074d",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_55a427ef1638",
+   "title": "color",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/color.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_55a427ef1638",
+   "covers": [
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.6
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_85bf16482ec6",
+   "title": "css",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/css.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_85bf16482ec6",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.5
+    },
+    {
+     "skill": "des_screen_readers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d239f8ade8b6",
+   "title": "flashing",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/flashing.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d239f8ade8b6",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d8dbced40820",
+   "title": "forms",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/forms.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d8dbced40820",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.5
+    },
+    {
+     "skill": "des_screen_readers",
+     "w": 0.2
+    },
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_02385a6981e7",
+   "title": "headings",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/headings.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_02385a6981e7",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.4
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_9e5b2333236a",
+   "title": "hiddencontent",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/hiddencontent.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9e5b2333236a",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e942281a1b24",
+   "title": "iframes",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/iframes.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_e942281a1b24",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.4
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_1df80cdd12df",
+   "title": "images",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/images.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_1df80cdd12df",
+   "covers": [
+    {
+     "skill": "des_alt_text",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d9cb5a525795",
+   "title": "index",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/index.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d9cb5a525795",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_44bb135edd20",
+   "title": "keyboard",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/keyboard.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_44bb135edd20",
+   "covers": [
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f71ddf706b4d",
+   "title": "landmarks",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/landmarks.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f71ddf706b4d",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.6
+    },
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_6cb82991947e",
+   "title": "language",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/language.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6cb82991947e",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.6
+    },
+    {
+     "skill": "des_screen_readers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_35307b70f807",
+   "title": "links",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/links.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_35307b70f807",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.4
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e1a4d7b401eb",
+   "title": "multimedia",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/multimedia.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_e1a4d7b401eb",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.6
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c7db87ce2ba6",
+   "title": "tables",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/tables.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c7db87ce2ba6",
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.5
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d827b244c2d7",
+   "title": "timeouts",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/timeouts.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d827b244c2d7",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d74de3db14ad",
+   "title": "tools",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/tools.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d74de3db14ad",
+   "covers": [
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.5
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e13fdcadafda",
+   "title": "color palette",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/brand/color-palette.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_e13fdcadafda",
+   "covers": [
+    {
+     "skill": "des_building_palettes",
+     "w": 0.6
+    },
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_25bfd8e2359a",
+   "title": "typography",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/brand/typography.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_25bfd8e2359a",
+   "covers": [
+    {
+     "skill": "des_hierarchy_with_type",
+     "w": 0.4
+    },
+    {
+     "skill": "des_size_and_weight",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c58ce2d7db88",
+   "title": "gather feedback",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-approach/gather-feedback.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c58ce2d7db88",
+   "covers": [
+    {
+     "skill": "des_giving_and_receiving_feedback",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_845bb67eccb0",
+   "title": "index",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-approach/index.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_845bb67eccb0",
+   "covers": [
+    {
+     "skill": "des_content_first_design",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_322369747ff6",
+   "title": "keep refining",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-approach/keep-refining.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_322369747ff6",
+   "covers": [
+    {
+     "skill": "des_design_critique_round_iterating",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_1b641cc12e93",
+   "title": "structure the content",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-approach/structure-the-content.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_1b641cc12e93",
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_5ce32bfc545f",
+   "title": "inclusive language",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-style/inclusive-language.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_5ce32bfc545f",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_fe96f357ccac",
+   "title": "about",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/about.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_fe96f357ccac",
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_8d9e367732da",
+   "title": "affinity mapping",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/affinity-mapping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_8d9e367732da",
+   "covers": [
+    {
+     "skill": "des_synthesis_and_affinity_mapping",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_3b22bacee321",
+   "title": "interface audit",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/interface-audit.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3b22bacee321",
+   "covers": [
+    {
+     "skill": "des_components_and_variants",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_1c148f6f0eec",
+   "title": "qualitative data analysis",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/qualitative-data-analysis.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_1c148f6f0eec",
+   "covers": [
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_b204b4a6fa71",
+   "title": "site mapping",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/site-mapping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b204b4a6fa71",
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_6e1d63ae3ff2",
+   "title": "task flow analysis",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/task-flow-analysis.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6e1d63ae3ff2",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_6ce310e4e99b",
+   "title": "kj method",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/discover/kj-method.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6ce310e4e99b",
+   "covers": [
+    {
+     "skill": "des_synthesis_and_affinity_mapping",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_3652442b6887",
+   "title": "stakeholder and user interviews",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/discover/stakeholder-and-user-interviews.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3652442b6887",
+   "covers": [
+    {
+     "skill": "des_open_ended_questions",
+     "w": 0.4
+    },
+    {
+     "skill": "des_the_mom_test",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_5cc8a3651bd3",
+   "title": "design pattern library",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/make/design-pattern-library.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_5cc8a3651bd3",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_b0b1d1683129",
+   "title": "prototyping",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/make/prototyping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b0b1d1683129",
+   "covers": [
+    {
+     "skill": "des_interactive_prototypes",
+     "w": 0.4
+    },
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_750c65254cfe",
+   "title": "wireframing",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/make/wireframing.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_750c65254cfe",
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_ed51044e1990",
+   "title": "card sorting",
+   "role": "teach",
+   "ord": 199,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/validate/card-sorting.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_ed51044e1990",
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d0763388e656",
+   "title": "usability testing",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/validate/usability-testing.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d0763388e656",
+   "covers": [
+    {
+     "skill": "des_think_aloud",
+     "w": 0.4
+    },
+    {
+     "skill": "des_test_scripts",
+     "w": 0.3
+    },
+    {
+     "skill": "des_moderated_vs_unmoderated",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_a944dc174dba",
+   "title": "problem",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/product/define/problem.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a944dc174dba",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_eda520174697",
+   "title": "build a prototype",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/design/build-a-prototype.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_eda520174697",
+   "covers": [
+    {
+     "skill": "des_interactive_prototypes",
+     "w": 0.5
+    },
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_9c052447e434",
+   "title": "use a design system",
+   "role": "teach",
+   "ord": 231,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/design/use-a-design-system.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9c052447e434",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_tokens",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_0fc0e1c11744",
+   "title": "accessibility",
+   "role": "teach",
+   "ord": 238,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/research/accessibility.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0fc0e1c11744",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f0ccb8d2cb5b",
+   "title": "do",
+   "role": "teach",
+   "ord": 241,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/research/do.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f0ccb8d2cb5b",
+   "covers": [
+    {
+     "skill": "des_moderated_vs_unmoderated",
+     "w": 0.4
+    },
+    {
+     "skill": "des_test_scripts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_396dd2aa6954",
+   "title": "make research actionable",
+   "role": "teach",
+   "ord": 245,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/research/make-research-actionable.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_396dd2aa6954",
+   "covers": [
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.5
+    },
+    {
+     "skill": "des_presenting_work",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_a74527611e28",
+   "title": "interview checklist",
+   "role": "teach",
+   "ord": 254,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/interview-checklist.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a74527611e28",
+   "covers": [
+    {
+     "skill": "des_open_ended_questions",
+     "w": 0.3
+    },
+    {
+     "skill": "des_avoiding_leading_questions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_ec0d0f139dc0",
+   "title": "interview debrief guide",
+   "role": "teach",
+   "ord": 255,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/interview-debrief-guide.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_ec0d0f139dc0",
+   "covers": [
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_b47c89f5d5d5",
+   "title": "interview guide",
+   "role": "teach",
+   "ord": 256,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/interview-guide.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b47c89f5d5d5",
+   "covers": [
+    {
+     "skill": "des_open_ended_questions",
+     "w": 0.4
+    },
+    {
+     "skill": "des_the_mom_test",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_7aa0b3f296a8",
+   "title": "usability test guide",
+   "role": "teach",
+   "ord": 262,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/usability-test-guide.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_7aa0b3f296a8",
+   "covers": [
+    {
+     "skill": "des_test_scripts",
+     "w": 0.7
+    },
+    {
+     "skill": "des_think_aloud",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

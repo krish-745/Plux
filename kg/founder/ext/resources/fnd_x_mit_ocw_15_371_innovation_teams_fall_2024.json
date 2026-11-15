@@ -1,0 +1,125 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_371_innovation_teams_fall_2024",
+  "name": "Innovation Teams",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-371-innovation-teams-fall-2024"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_81913f62bd0d",
+   "title": "Innovation Teams: Video 6: Don’t Start Small, Start With What You Have - MIT Innovation Teams",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=xlPhW4Z0LKY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8694d34558e9",
+   "title": "Innovation Teams: Video 8: Are You Sure That’s a Risk? - MIT Innovation Teams",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=Hdi8zAUZJ4Q",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_803d85f4137c",
+   "title": "Discussion Questions: What's Expected at the Start?",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/15-371-innovation-teams-fall-2024/pages/discussion-questions-whats-expected-at-the-start/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_803d85f4137c",
+   "covers": [
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_cdd3da968e54",
+   "title": "Lecture 15371 transcript",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/15-371-innovation-teams-fall-2024/resources/ocw_15371_video_06_v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cdd3da968e54",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_41435f53685a",
+   "title": "Lecture 15371 transcript",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/15-371-innovation-teams-fall-2024/resources/ocw_15371_video_08_v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_41435f53685a",
+   "covers": [
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_872da60f1ce5",
+   "title": "iTeams: Problem Statement Checklist",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/15-371-innovation-teams-fall-2024/resources/mitocw_15371_problem_statement_checklist_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_872da60f1ce5",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}
