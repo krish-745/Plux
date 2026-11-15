@@ -1,6 +1,6 @@
 # The adaptivity architecture of prototype 1, end to end
 
-Stream 5 (tech-2), written 2026-11-15 on `wbs/5.1-research`, from the code at `6aae9db` (which includes the `i502` preset), on knowledge graph `fa769de`. The prototype tests pass on that graph (247, with two external-material tests fixed by the `realdata.load_external` change that accepts `x_l1_*.json` skill files).
+Stream 5 (tech-2), written 2026-11-15 on `wbs/5.1-research`, from the code at `9942153` (which includes the `i502` preset and its per-course wheel-spin), on knowledge graph `fa769de`. Updated the same day for the new graph, the graph structure (section 4.1) and the per-course wheel-spin. The tests last ran green on the graph at 247, after `realdata.load_external` was changed to accept `x_l1_*.json` skill files; they were not rerun after the `9942153` commit by this edit.
 
 This file covers how the prototype adapts to a student, from the first belief to the re-planned week. It gives every algorithm, its formula, its constants and its exit rule, each with the file and function it lives in. It describes mechanism only. Data counts (measured on the older graph `4de3343` there; the figures in this file are on `fa769de`), run results and the history of changes are in `PROTOTYPE_FULL.md` (14 Nov), linked rather than copied. Where the two files differ, this one was checked against the code a day later.
 
@@ -47,7 +47,7 @@ A preset is a bundle of six rule choices:
 | Rule | `baseline` | `d017` (committed, opt-in) | `i502` (committed, opt-in) |
 | --- | --- | --- | --- |
 | `proof_rule` (when a topic is proven) | `baseline`: P(mastered) and a lower bound | `bar_elo` | `bar_elo` |
-| `struggle_rule` (when T2 fires) | `two_of_three` | `wheel_spin` | `wheel_spin` |
+| `struggle_rule` (when T2 fires) | `two_of_three` | `wheel_spin` | `wheel_spin_course` (I-502 #7) |
 | `review_ladder` (re-checks of a proven topic) | none | 1, 3, 7, 14, 30, 60, 120 days | same ladder |
 | `review_fail` (what a failed review does) | `gates` | `gates` | `practising` |
 | `review_pick` (which question a review asks) | `rotate` | `rotate` | `fresh` |
@@ -207,6 +207,28 @@ A passed course never makes a topic proven. It starts the topic as Flagged, so t
 
 ## 4. Layer 1: data in
 
+### 4.1 Where the data lives, and the graph's structure
+
+Courses, programme files and questions live on `origin/wbs/4.1-knowledge-graphs` (stream 4), under `kg/`. `experiments/kg/pull.sh` copies that branch into `experiments/kg/base/` (git-ignored); `SOURCE.json` there records the commit (`fa769de` now). The institute's rules live on this branch, in `ordinance.py` and `rules.py` (the ordinance document itself stays outside git). `origin/main` holds neither. So a run needs both branches.
+
+| Part of `kg/` | Holds |
+| --- | --- |
+| `cs/common/courses` | first-year compulsory courses and IKS (12), the same in every B.Tech |
+| `cs/cse/courses`, `cs/aids/courses` | the programme's own compulsory courses and DEs (57, 5) |
+| `cs/ide/courses` | HSS and IDE electives (63), mostly stubs with no topics |
+| `cs/cse/program.json` | per semester the compulsory courses; the elective slots DE-I to DE-VI, HSS-I/II, IDE-I to III with their options |
+| `cs/<programme>/questions`, `notes` | questions and note chunks linked to leaf skills |
+| `cs/<programme>/out/graph.json` | the built graph: courses, nodes, edges (what the prototype reads) |
+| `cs/<programme>/out/levels.json` | the three-level view (D018, proposed): L1 course, L2 topic, L3 micro-topic. Not read by the prototype |
+| `cs/ext`, `cs/goals.json` | 448 external skills (`courses/x_l1_*.json`), 8,183 resources in 156 sources, goal links for software engineer and AI engineer |
+| `founder/`, `design/`, `me/` | standalone graphs the prototype does not read |
+
+The model is a tree of free depth: course, then topics (any nesting), then leaf skills. Only leaf skills carry mastery, questions and prerequisites. Edges on the CSE graph: `part_of` 2,162, `requires` 1,937, `tests` 4,440 (question to skill), `covers` 2,137 (note to skill), `needs` 2,020 (goal to skill, weighted 1.0, 0.7, 0.4 or 0.2), `derived_from` 1,550 (generated question to its source). Nodes: 1,583 leaf skills, 490 topics, 3,254 questions, 1,586 notes, 129 courses (33 compulsory, 33 DE, 63 IDE; 61 with content). Everything a model tagged is `proposed`; no person has checked it.
+
+The prototype keeps the leaf skills and their `requires` as its topic graph and treats each course as one level above. The three-level view (390 L2 topics) is not used yet, so adaptation, proof and review all run on leaf skills (L3), which is what D018 also proposes.
+
+### 4.2 What adaptation reads from it
+
 The detail and the counts are in `PROTOTYPE_FULL.md` sections 2 and 3. What matters for adaptivity:
 
 **The topic graph** (`graph.KnowledgeGraph`). Leaf topics with `requires` edges form a DAG `G_kc` (prerequisite to dependent). `rebuild()` computes:
@@ -351,7 +373,7 @@ It runs before each update (in place of step 2) and at plan time.
 | Code | Fires when | What it changes |
 | --- | --- | --- |
 | **T1** fast-forward | the topic was not proven and now is | nothing stored; compose drops the topic from the week and its dependents can start |
-| **T2** struggle | `two_of_three` (baseline): `consecutive_misses >= 2`, or `y_eff < 0.50` while `P < 0.60`. `wheel_spin` (d017, i502): `assessments_taken >= 10` and never 3 right in a row | a repair path is computed and stored in `plan["remediation"]` (section 9.1) |
+| **T2** struggle | `two_of_three` (baseline): `consecutive_misses >= 2`, or `y_eff < 0.50` while `P < 0.60`. `wheel_spin` (d017): `assessments_taken >= 10` and never 3 right in a row, on that topic. `wheel_spin_course` (i502): the same test over every topic of the current-semester course that teaches the topic, together: the course's `assessments_taken` add up to 10 or more and none of its topics has ever had 3 right in a row (`Buddy._unit` collects the states). A topic no current course teaches is its own unit | a repair path is computed and stored in `plan["remediation"]` (section 9.1) |
 | **T3** completed, unverified | a `module_completion` event on a topic that is not proven | nothing stored; the flag is on the state, and compose schedules the check and the holds |
 | **T4** interest vs evidence | a goal target with `assessments_taken >= 4` and `P(grade >= required) < 0.20` | nothing stored; compose re-derives the offer every time (section 9.4) |
 | **T5** student override | `reject_course`, `request_placement` | the semester plan is solved again |
@@ -516,7 +538,7 @@ The week also lists `deferred`, `held` (with `waiting_on`), `unverified` (flagge
 
 *Order (`tspp_order`).* A greedy nearest-neighbour walk from the target over the chosen topics by hop distance, then reversed so foundations come first. If that order puts a topic before one of its prerequisites, fall back to topological order (`tspp_repaired = true`).
 
-*Exit (`orchestrator._prune_remediation`).* At every re-plan a path is kept only while its target is not `routine_unlocked` and still has `consecutive_misses > 0`. So a baseline T2 path ends at the first pass (the streak resets at 0.70). Under `wheel_spin` the path is dropped at the next re-plan whenever the miss streak is 0. It is rebuilt only by a new answer on that same topic, for as long as the topic has never had 3 right in a row. With `replan: block`, the next batch is usually another topic, so a wheel-spin path often lasts one version. Within a path, proven topics are skipped.
+*Exit (`orchestrator._prune_remediation`).* At every re-plan a path is kept only while its target is not `routine_unlocked` and still has `consecutive_misses > 0`. So a baseline T2 path ends at the first pass (the streak resets at 0.70). Under `wheel_spin` or `wheel_spin_course` the path is dropped at the next re-plan whenever the miss streak is 0. It is rebuilt only by a new answer on that same topic, for as long as the topic has never had 3 right in a row. With `replan: block`, the next batch is usually another topic, so a wheel-spin path often lasts one version. Within a path, proven topics are skipped.
 
 An admin score edit re-runs the T2 predicate on every changed topic's latest result and adds or removes its path.
 
@@ -656,7 +678,7 @@ Values the code uses for adaptation. The ones marked **guess** are listed in `se
 | Gates | P, N, lower bound | 0.85, 3, 0.70 | notes default |
 | | miss below, reset at | 0.50, 0.70 | notes default |
 | D017 | Elo K, proof level | 0.4, 0.85 | **guess** (D017) |
-| | wheel-spin | 10 tries, 3 in a row | Beck and Gong 2013 |
+| | wheel-spin | 10 tries, 3 in a row; per topic (d017) or summed over a current course (i502) | Beck and Gong 2013 |
 | | ladder | 1, 3, 7, 14, 30, 60, 120 days | D017 |
 | | review cap | 8 a week | **guess** |
 | Triggers | T2 streak, y, P | 2, 0.50, 0.60 | notes default |
@@ -683,7 +705,7 @@ Values the code uses for adaptation. The ones marked **guess** are listed in `se
 1. **V7 projection undoes `i502`'s "proven until the review".** `project_state_at` re-runs `_gates`, which recomputes proven from `bar_elo`. So when a proven topic gets an early near-pass that drops Elo under 0.85, the stored state stays proven but the state the planner reads is not. Checked on 15 Nov: stored `True`, projected `False`. Any `i502` run on V7 with a clock (every `full_run`) is affected; V0 is not (no projection).
 2. **Holds, the T2 prune and `routine` gates still read the baseline gate** (`routine_unlocked`, P >= 0.85 and 3 results) under `bar_elo`. A topic can open its dependents under one rule and be proven under another.
 3. **Wheel-spin repair paths are short-lived.** The prune keeps a path only while the miss streak is above 0, but wheel-spin fires on "never 3 right in a row". A path is dropped at the next re-plan for any other topic when the streak is 0, and comes back only with a new answer on its own topic.
-4. **Per topic, not per card.** Elo and wheel-spin count per leaf topic; T020 measured them per card. See `PROTOTYPE_FULL.md` section 17.
+4. **Per topic, not per card.** Elo counts per leaf topic; T020 measured it per card. Wheel-spin is per topic under `d017` and per current course under `i502` (an approximation: T020's e4 counted one interleaved sequence, this adds per-topic counts and checks `ever_run` per topic; `Buddy._unit` picks the first current course by code that teaches the topic). See `PROTOTYPE_FULL.md` section 17.
 5. **Topics with no question** (934 of 1,583, on graph `fa769de`) can be taught but never checked or proven, so the loop keeps them unconfirmed. Topics with 1 or 2 quick questions repeat them.
 6. **Single answer and batch differ** on T2 for a topic that ends the batch proven (section 2).
 7. **Other branches** are planned with CSE rules; `full_run` skips them unless `--all-branches`.
