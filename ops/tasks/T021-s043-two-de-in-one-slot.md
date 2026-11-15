@@ -20,3 +20,6 @@ updated: 2026-11-14
 **Why:** the prototype now enforces one DE per slot (`experiments/prototype_1/verify.py`, `macro.py`). The verifier skips a past violation rather than failing the plan, so S043 still gets a plan, but it counts as bad input.
 
 **Done when:** `evals/students` has no profile with two completed courses in one DE slot, and tech-2 re-pulls the students (`experiments/prototype_1/pull_students.sh`) and the prototype tests still pass.
+
+## Note (tech-2, 2026-11-15)
+DE slots for the generator, from `kg/cs/cse/program.json` (`electives`): CSX31 is DE-I (semester 6), CSX46 is DE-III (semester 7). So in `CSE_CORE`, semester 6 uses DE-I once and semester 7 keeps CSX35 (DE-II) and CSX46 (DE-III) and skips CSX36. Suggest building `DE_SLOT` from that file's `electives` instead of hard-coding it, so every DE gets its slot: `{c: slot for slot, cs in program["electives"].items() for c in cs}`.
