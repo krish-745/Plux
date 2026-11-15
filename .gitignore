@@ -12,7 +12,8 @@
 work/
 __pycache__/
 
-# raw source files (exam papers, notes, rules) and local setup notes: never commit
+# raw source files (exam papers, notes, rules), the scraped open courseware corpus and its source archives
+# (13.5 GB + 8.5 GB), and local setup notes: never commit
 Internal Scrapped Data/
 External Scrapped Data/
 External Scrapped Data (source archives)/

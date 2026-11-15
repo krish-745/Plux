@@ -62,6 +62,7 @@ paths:
   - {glob: "kb/src/kb/load.py", stream: 4}
   - {glob: "kb/tests/test_age_pgvector.py", stream: 4}
   - {glob: "kb/tests/test_load.py", stream: 4}
+  - {glob: "kb/tests/test_seed.py", stream: 4}
   - {glob: "kb/cse_kbv1.md", stream: 4}
   - {glob: "experiments/mlkg/*", stream: 4}
   - {glob: "experiments/MULTILEVEL_KG_EXPERIMENT.md", stream: 4}
