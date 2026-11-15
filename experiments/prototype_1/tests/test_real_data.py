@@ -381,3 +381,46 @@ def test_a_week_recommends_resources_and_a_self_study_list_without_changing_its_
     ss = wk["self_study"]
     assert 0 < len(ss) <= 5 and all(s["skill"] in kg.ext_skills and s["resources"] for s in ss)
     assert wk["minutes"] <= wk["budget_minutes"]  # unchanged: the recommendations take no budget
+
+
+def test_registered_semester_is_locked_until_it_ends():
+    """The first plan registers the current semester. A goal change, a swap request or a rejection later in the
+    semester never changes it; later semesters (the next IDE or DE) may still change for the goal."""
+    from experiments.prototype_1 import macro as M
+    from experiments.prototype_1.verify import verify_plan
+
+    kg, c2l = _real_world()
+    p = R.profile_dict(R.read_student("S013")[0], kg, c2l)
+    st = Store(kg, Calibration())
+    st.reset_all([p])
+    b = Buddy(st)
+    b.initial_plan("S013")
+    cur = str(p["current_semester"])
+    reg = st.latest_plan("S013")[1]["semesters"][cur]
+    assert sorted(st.profile("S013").registered_courses) == sorted(reg) and reg
+    b.change_goal("S013", next(g for g in kg.goals if g != p["goal_id"]))
+    assert st.latest_plan("S013")[1]["semesters"][cur] == reg
+    ide = next(c for c in reg if (kg.courses[c].elective_slot or "").startswith("IDE"))
+    other = next(c for c, k in kg.courses.items() if k.elective_slot == kg.courses[ide].elective_slot and c != ide)
+    b.request_placement("S013", [M.Request(course=other, semester=int(cur))])
+    assert st.latest_plan("S013")[1]["semesters"][cur] == reg
+    with pytest.raises(ValueError, match="registered"):
+        b.reject_course("S013", ide)
+    broken = copy.deepcopy(st.latest_plan("S013")[1])
+    broken["semesters"][cur] = [c for c in reg if c != ide] + [other]
+    out = verify_plan(broken, st.profile("S013"), kg, st.planning_states("S013"), {})
+    assert any("after registration" in x for x in out) and any("mid-semester" in x for x in out), out
+
+
+def test_ide_never_comes_from_the_students_own_department():
+    from experiments.prototype_1.verify import _dept, _ide_violations
+
+    kg, _ = _real_world()
+    own = {_dept(c.code) for c in kg.courses.values() if (c.elective_slot or "").startswith("DE-")}
+    ides = [c for c, k in kg.courses.items() if (k.elective_slot or "").startswith("IDE")]
+    assert ides and not any(_dept(c) in own for c in ides)  # the programme file holds no own-branch IDE
+    de = next(c for c, k in kg.courses.items() if (k.elective_slot or "").startswith("DE-"))
+    import dataclasses
+
+    kg.courses[de] = dataclasses.replace(kg.courses[de], elective_slot="IDE-I")
+    assert _ide_violations({6: [de]}, kg)

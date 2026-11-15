@@ -60,7 +60,8 @@ def walk(sid: str, mode: str, seed: int):
             action = f"event {node} {e.signal_type} {e.raw_score}"
             outs.append(b.process_event(e))
         elif roll < 0.68:
-            code = rng.choice(courses + ["XX999"])
+            reg = set(b.store.profile(sid).registered_courses)  # a registered course is locked (checked elsewhere)
+            code = rng.choice([c for c in courses if c not in reg] + ["XX999"])
             action = f"reject {code}"
             outs.append(b.reject_course(sid, code))
         elif roll < 0.75:

@@ -72,6 +72,9 @@ class StudentProfile(BaseModel):
     mutex_course_pairs: list[tuple[str, str]] = []
     preferred_modalities: list[str] = ["short_video"]
     locked_out_nodes: set[str] = set()
+    # the courses registered for the current semester: fixed until the semester ends (no swap, drop or add,
+    # electives and IDE included). Empty until the first plan of the semester registers them.
+    registered_courses: list[str] = []
     current_semester: int = 1
     last_semester: int = 8
 

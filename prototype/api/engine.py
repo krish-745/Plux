@@ -84,6 +84,14 @@ class World:
         self.student_ids = list(s.students)
         self.raw = {sid: R.read_student(sid) for sid in self.student_ids}
         self.profiles = {sid: R.profile_dict(p, self.kg, self.c2l) for sid, (p, _h) in self.raw.items()}
+        # A student past semester 1 with courses on record but none mapped means the course-code map is missing:
+        # every earlier course would turn into a backlog and squeeze the programme out of the plan. Fail loudly.
+        lost = [sid for sid, (p, _h) in self.raw.items()
+                if p["semester"] > 1 and p["courses_completed"] and not self.profiles[sid]["completed_courses"]]
+        if lost:
+            raise RuntimeError(f"completed courses did not map to the graph for {lost[:5]}...: build "
+                               "experiments/prototype_1/data/real/course_alias.json (python -m "
+                               "experiments.prototype_1.course_alias) and rebuild the image")
         self._event_id = 0
         if not self._has_students():
             self.reset()

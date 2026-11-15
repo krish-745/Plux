@@ -120,6 +120,7 @@ def candidates(
     todo = [r.course for r in requests] + list(goal.courses)
     todo += [code for code, c in kg.courses.items() if unmet & set(c.teaches)]
     todo += sorted(requirements(profile, kg).courses)  # the programme's own, whatever the goal
+    todo += list(profile.registered_courses)  # this semester's registration is fixed, so always plannable
     while todo:
         c = todo.pop()
         if c in considered or c not in kg.courses:
@@ -216,6 +217,12 @@ class _Model:
             if live:
                 m.Add(sum(x[c, s] for c in live for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_SLOT_{slot}"))
 
+        # Registration lock: once the current semester's courses are registered they cannot change until it ends.
+        # A hard constraint, not a group, so no relaxation can drop it; a request for this semester just fails.
+        reg = set(profile.registered_courses)
+        if reg:
+            for c in cands:
+                m.Add(x[c, profile.current_semester] == (1 if c in reg else 0))
         for c in cands:
             m.Add(sum(x[c, s] for s in sems) <= 1)
             course = kg.courses[c]

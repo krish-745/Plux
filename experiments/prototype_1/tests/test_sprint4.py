@@ -53,6 +53,9 @@ def test_every_saved_plan_verifies_and_versions_increase():
 def test_t5_impossible_request_is_explained():
     b = fresh("ra4kt")
     b.initial_plan("riya")
+    p = b.store.profile("riya")
+    p.registered_courses = []  # this test is about the mutex; the registration lock has its own test
+    b.store.update_profile(p)
     out = b.request_placement("riya", [macro.Request("CS201", 5), macro.Request("MA204", 5)])
     assert "MUTEX_CS201_MA204" in out["delta"].mus_conflicts
     assert "MUTEX_CS201_MA204" in out["explanation"]["text"]
