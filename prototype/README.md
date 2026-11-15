@@ -33,6 +33,8 @@ For development without Docker for the app: `docker compose -f prototype/compose
 
 Tests: `pytest prototype/api/tests` (needs the `db` service up). They include an egress test: a full run connects to nothing but the database and the model provider.
 
+Dev tracing (D015, never in the submission): put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` in `prototype/.env`, then `docker compose -f compose.yaml -f compose.tracing.yaml up --build` from `prototype/`. Each API request becomes one trace with its model calls nested inside, with sizes and token counts but no prompt text. `/api/admin/status` says whether tracing is on and why. Tests always run with tracing off.
+
 ## A 3-minute walk-through
 
 1. **Pick S028** (software engineer). Today shows one next step sized to the time you pick, the latest plan changes, and how much of the goal is proven.

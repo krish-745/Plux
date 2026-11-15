@@ -9,6 +9,10 @@ WORKDIR /srv
 
 COPY prototype/api/requirements.lock /tmp/requirements.lock
 RUN pip install -r /tmp/requirements.lock
+# Dev-only Langfuse tracing (D015): only compose.tracing.yaml sets TRACING=1. The submitted image never has it,
+# and app/tracing.py is a no-op without the package.
+ARG TRACING=0
+RUN if [ "$TRACING" = "1" ]; then pip install "langfuse==4.18.0"; fi
 
 # Only what runs: the engine and its graph builder, the CSE graph seed, the stream-6 LLM wrapper, our API.
 COPY app ./app

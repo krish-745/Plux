@@ -7,6 +7,7 @@ answering a block are pure code (NFR-01).
 from __future__ import annotations
 
 import threading
+import time
 import uuid
 from contextlib import asynccontextmanager
 
@@ -15,8 +16,16 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from prototype.api import config  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
-from prototype.api import db, explain, grading, kg_read, professor, views
+from app import tracing
+from prototype.api import (
+    config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    db,
+    explain,
+    grading,
+    kg_read,
+    professor,
+    views,
+)
 from prototype.api.engine import world
 from prototype.api.llm import get_llm, preflight
 
@@ -28,11 +37,34 @@ async def lifespan(app: FastAPI):
     world()
     threading.Thread(target=preflight, daemon=True).start()  # the status page shows it; nothing waits on it
     yield
+    tracing.flush()
 
 
 app = FastAPI(title="Funda prototype 1", lifespan=lifespan)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
+
+
+UNTRACED = {"/api/health"}  # the Docker healthcheck hits it every 10 s
+
+
+@app.middleware("http")
+async def trace_requests(request: Request, call_next):
+    """One Langfuse trace per API request when tracing is on (D015); the model calls inside nest under it as
+    generations (app/llm/client.py). Route template, method, status and latency only: never bodies, query
+    strings, headers, cookies or the student id in the path."""
+    if request.url.path in UNTRACED or not tracing.status()[0]:
+        return await call_next(request)
+    start = time.perf_counter()
+    with tracing.observe(f"{request.method} request", as_type="span") as obs:
+        response = await call_next(request)
+        route = getattr(request.scope.get("route"), "path", None) or "unmatched"
+        tracing.update(obs, name=f"{request.method} {route}", output={"status": response.status_code},
+                       metadata={"app": "prototype_1", "route": route, "method": request.method,
+                                 "status": response.status_code,
+                                 "latency_ms": round((time.perf_counter() - start) * 1000, 1)},
+                       level="ERROR" if response.status_code >= 500 else None)
+    return response
 
 
 @app.middleware("http")
@@ -393,6 +425,8 @@ def admin_status() -> dict:
         cur.execute("SELECT source, count(*) n FROM p1_explanations GROUP BY source")
         expl = {r["source"]: r["n"] for r in cur.fetchall()}
     w = world()
+    on, why = tracing.status()
     return {"llm": {**(llm.status() if llm else {"model": None}), "preflight": preflight()},
+            "tracing": {"on": on, "why": why},
             "explanations": expl, "flags": flags,
             "students": [{"id": s, "day": w.clock(s), "version": w.latest(s)[0]} for s in w.student_ids]}
