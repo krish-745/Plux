@@ -19,14 +19,9 @@ Read, in this order:
 3. `prototype/README.md`, and run the prototype once (`sh prototype/up.sh`, then the 3-minute walk-through). Needs Docker.
 4. `docs/PS.md` section 7, the rubric rows for Personalisation, Adaptation and Mastery Evaluation.
 
-Then add one short note at the bottom of this file (under 15 lines) answering:
-- What goes in and what comes out of the engine? (events in; plan, change and explanation out)
-- Which modules does an answer pass through, in order? (`orchestrator.py` is the map.)
-- Which parts are code and which are the model? What does the model never decide?
-- Where does the engine meet the graph (4A) and the Professor (4B)?
-- One thing that surprised you or looks wrong.
+Then write a short report in your own words and your own format, as a note at the bottom of this file. Say what you understood and what you think of it. There is no question list to answer; the leads will read it to see how you think about the engine.
 
-**Done when** your note is on this file and you can answer "what happens when a student submits an answer?" without opening the code. Aim for half a day.
+**Done when** your report is on this file. Aim for half a day.
 
 **Rules that bind:** no student names, roll numbers or keys in notes. Reading is free; to change another stream's paths, file a task to its owner (D007).
 

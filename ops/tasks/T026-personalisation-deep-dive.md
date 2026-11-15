@@ -22,7 +22,7 @@ Check in particular:
 - Course codes: can the plan name a course that is not in the knowledge base? Is every recommendation cited?
 - Goals with no topic map yet (the designer goal in the prototype): what does a judge see?
 
-**Output:** one insight file, `ops/insights/I-5xx-personalisation-to-15.md`: how it works now, a scorecard against the three rubric questions, at most 6 ranked changes (cost, gain, how to check; cuts listed, not silent), and one 30-minute spike with its result.
+**Output:** a report in your own words and your own format, in one file `ops/insights/I-5xx-personalisation-report.md`: what you understood, what you would change and why, and what you tried. No fixed template. Do the small experiments you think are worth it, and say what each showed, even if it failed. If you propose cutting something, say what it costs and saves.
 
 **Done when** the insight file is on main and tech-pm and tech-lead have each read it. Do not edit `experiments/prototype_1` (stream 5) or the graph (stream 4); file a task to the owner for any change there.
 

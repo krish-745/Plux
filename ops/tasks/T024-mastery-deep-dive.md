@@ -19,11 +19,7 @@ updated: 2026-11-15
 - Questions and grading: where questions come from (graph, generated), who checked the answer keys, what code grades and what it does not (written and multi-part answers record no evidence today; see the known gaps in `prototype/README.md`).
 - "Shown answers don't count as evidence": confirm it holds everywhere.
 
-**Output:** one insight file, `ops/insights/I-5xx-mastery-to-15.md`, with:
-1. How mastery works now, in one page, with file references.
-2. A scorecard against the rubric row's questions: what a judge can see today, what is missing, how sure you are.
-3. A ranked list of changes (at most 6). For each: cost in days, gain, and how we would check it (a test or an eval in `evals/`). List proposed cuts too, with cost and saving; do not drop anything silently.
-4. One 30-minute spike on the change you rate highest, with the result, even if it failed.
+**Output:** a report in your own words and your own format, in one file `ops/insights/I-5xx-mastery-report.md`: what you understood, what you would change and why, and what you tried. No fixed template. Do the small experiments you think are worth it, and say what each showed, even if it failed. If you propose cutting something, say what it costs and saves.
 
 **Done when** the insight file is on main and tech-pm and tech-lead have each read it. Turn the top changes into tasks after they say yes. Do not edit `experiments/prototype_1` yourself; it is stream 5's path (file a task to tech-2).
 
