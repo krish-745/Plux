@@ -42,6 +42,12 @@ class Resources(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(self.errs(), [])
 
+    def test_duration(self):
+        self.assertEqual(self.errs(role="video", duration_s=169), [])
+        for bad in (0, -1, 1.5, "3:00"):
+            self.assertTrue(any("duration_s" in e for e in self.errs(role="video", duration_s=bad)), bad)
+        self.assertTrue(any("duration_s" in e for e in self.errs(duration_s=60)))  # not a video
+
     def test_rules(self):
         self.assertTrue(self.errs(role="lecture"))
         self.assertTrue(self.errs(covers=[]))

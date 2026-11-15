@@ -28,7 +28,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3425
   },
   {
    "id": "r_1eeaa3812b1b",
@@ -51,7 +52,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4670
   },
   {
    "id": "r_4e709f4121a2",
@@ -70,7 +72,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4662
   },
   {
    "id": "r_6c1146a6362e",
@@ -93,7 +96,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4606
   },
   {
    "id": "r_8223e49e2115",
@@ -116,7 +120,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4582
   },
   {
    "id": "r_b6612d25d009",
@@ -139,7 +144,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4623
   },
   {
    "id": "r_c192db352f43",
@@ -162,7 +168,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4597
   },
   {
    "id": "r_c95b19edcc25",
@@ -185,7 +192,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4632
   },
   {
    "id": "r_d1f29cb6e875",
@@ -208,7 +216,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4538
   },
   {
    "id": "r_da564b025c25",
@@ -231,7 +240,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4702
   },
   {
    "id": "r_da8e637b2a99",
@@ -254,7 +264,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4469
   },
   {
    "id": "r_4e93948963e4",

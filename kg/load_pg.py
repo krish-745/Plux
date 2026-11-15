@@ -188,7 +188,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
         for r in f["resources"]:
             nodes.append((r["id"], "resource", "external"))
             resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
-                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"])))
+                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]), r.get("duration_s")))
             edges[(r["id"], c["id"], "part_of")] = None
             for cv in r["covers"]:
                 edges[(r["id"], cv["skill"], "covers")] = cv["w"]
@@ -238,7 +238,7 @@ def load(conn, data, sources, reset=False):
     copy("kg_answers", ("question_id", "options", "answer", "solution"), data["answers"])
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
     by_sha = {s["sha256"]: doc[s["sha256"]] for s in sources}
-    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary"),
+    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s"),
          [(*r[:6], by_sha.get(r[6]), *r[7:]) for r in data.get("resources", [])])
     copy("kg_edges", ("src", "dst", "type", "w"), data["edges"])
     conn.commit()
@@ -275,9 +275,9 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
      "question_id, options, answer, solution"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
                  " JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY 1", "id, name, sha256, pages, note_text"),
-    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary"
+    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s"
                      " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id IN {own} ORDER BY 1",
-     "id, name, sha256, role, ord, url, licence, solution_sha256, summary"),
+     "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE src IN {own} ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
@@ -338,7 +338,7 @@ def load_seed(conn, path=SEED, reset=False):
             rest = [c for c in cols if c != "sha256"]
             sel = ", ".join(f"t.{c}" for c in rest)
             casts = {"kg_question_sources": {"year": "int", "marks": "numeric", "paper_marks": "numeric"},
-                     "kg_notes": {"pages": "int[]"}, "kg_resources": {"ord": "int"}}[table]
+                     "kg_notes": {"pages": "int[]"}, "kg_resources": {"ord": "int", "duration_s": "int"}}[table]
             sel = ", ".join(f"t.{c}::{casts[c]}" if c in casts else f"t.{c}" for c in rest)
             ins = ", ".join(rest[:1] + ["document_id"] + rest[1:])
             first, others = sel.split(", ", 1)

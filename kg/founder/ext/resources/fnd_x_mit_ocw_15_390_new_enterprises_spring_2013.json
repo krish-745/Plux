@@ -62,7 +62,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 181
   },
   {
    "id": "fnd_r_9b10901d69f5",
@@ -100,7 +101,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 131
   },
   {
    "id": "fnd_r_82f5af83654e",
@@ -119,7 +121,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 238
   },
   {
    "id": "fnd_r_35d0b7aeb7ea",
@@ -138,7 +141,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 138
   },
   {
    "id": "fnd_r_fa2c6dca7e01",

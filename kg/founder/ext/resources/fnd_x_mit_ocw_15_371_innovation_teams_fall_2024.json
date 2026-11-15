@@ -24,7 +24,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 168
   },
   {
    "id": "fnd_r_8694d34558e9",
@@ -43,7 +44,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 206
   },
   {
    "id": "fnd_r_803d85f4137c",
