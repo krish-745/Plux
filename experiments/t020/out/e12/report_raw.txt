@@ -1,0 +1,14 @@
+run_pad0.json
+  a {"proven": 139.667, "assessed": 208.667, "fp70": 3.333, "fp80": 19.0, "missed": 30.333, "missed_pool": 166.333, "goal_true70": 0.513, "goal_proven_true70": 0.018, "blocked_exhausted": 33.0, "blocked_lt2": 14.0, "bar_unmet": 0.0, "elo_low": 0.0, "checks_to_proven": 2.69, "mae": 0.208}
+  b {"proven": 22.0, "assessed": 208.667, "fp70": 0.0, "fp80": 0.0, "missed": 144.333, "missed_pool": 166.333, "goal_true70": 0.513, "goal_proven_true70": 0.003, "blocked_exhausted": 90.333, "blocked_lt2": 36.667, "bar_unmet": 139.0, "elo_low": 47.667, "checks_to_proven": 17.05, "mae": 0.177}
+  c {"proven": 43.0, "assessed": 208.667, "fp70": 0.0, "fp80": 0.0, "missed": 123.333, "missed_pool": 166.333, "goal_true70": 0.513, "goal_proven_true70": 0.006, "blocked_exhausted": 82.0, "blocked_lt2": 36.667, "bar_unmet": 139.0, "elo_low": 26.667, "checks_to_proven": 9.993, "mae": 0.119}
+run_pad3.json
+  a {"proven": 207.333, "assessed": 349.0, "fp70": 13.0, "fp80": 33.0, "missed": 72.0, "missed_pool": 263.667, "goal_true70": 0.514, "goal_proven_true70": 0.024, "blocked_exhausted": 14.333, "blocked_lt2": 0.0, "bar_unmet": 0.0, "elo_low": 0.0, "checks_to_proven": 2.777, "mae": 0.198}
+  b {"proven": 18.667, "assessed": 349.0, "fp70": 0.0, "fp80": 0.0, "missed": 245.0, "missed_pool": 263.667, "goal_true70": 0.514, "goal_proven_true70": 0.003, "blocked_exhausted": 52.0, "blocked_lt2": 0.0, "bar_unmet": 264.0, "elo_low": 66.333, "checks_to_proven": 17.067, "mae": 0.206}
+  c {"proven": 51.333, "assessed": 349.0, "fp70": 0.0, "fp80": 0.0, "missed": 212.333, "missed_pool": 263.667, "goal_true70": 0.514, "goal_proven_true70": 0.007, "blocked_exhausted": 33.667, "blocked_lt2": 0.0, "bar_unmet": 264.0, "elo_low": 33.667, "checks_to_proven": 8.8, "mae": 0.15}
+closed_pad0.json
+  b {"proven": 45.0, "assessed": 332.0, "fp70": 0.0, "fp80": 0.0, "missed": 216.0, "missed_pool": 261.0, "goal_true70": 0.515, "goal_proven_true70": 0.003, "blocked_exhausted": 135.0, "blocked_lt2": 58.0, "bar_unmet": 230.0, "elo_low": 57.0, "checks_to_proven": 16.69, "mae": 0.156}
+  c {"proven": 83.0, "assessed": 332.0, "fp70": 0.0, "fp80": 1.0, "missed": 178.0, "missed_pool": 261.0, "goal_true70": 0.515, "goal_proven_true70": 0.006, "blocked_exhausted": 121.0, "blocked_lt2": 58.0, "bar_unmet": 230.0, "elo_low": 19.0, "checks_to_proven": 10.42, "mae": 0.112}
+closed_pad3.json
+  b {"proven": 47.0, "assessed": 585.0, "fp70": 0.0, "fp80": 0.0, "missed": 381.0, "missed_pool": 428.0, "goal_true70": 0.517, "goal_proven_true70": 0.003, "blocked_exhausted": 70.0, "blocked_lt2": 0.0, "bar_unmet": 457.0, "elo_low": 81.0, "checks_to_proven": 16.51, "mae": 0.194}
+  c {"proven": 98.0, "assessed": 585.0, "fp70": 0.0, "fp80": 5.0, "missed": 331.0, "missed_pool": 428.0, "goal_true70": 0.517, "goal_proven_true70": 0.007, "blocked_exhausted": 44.0, "blocked_lt2": 0.0, "bar_unmet": 457.0, "elo_low": 30.0, "checks_to_proven": 8.94, "mae": 0.148}

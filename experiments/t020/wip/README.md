@@ -1,6 +1,8 @@
-# Unfinished T020 tier 1+2 work (parked 2026-11-14, resume after the first prototype)
+# T020 tier 1+2: status (2026-11-15)
 
-- e5 (reviews in the week): runs finished (summary_main.json) but nobody checked them, and there is no report. prototype-changes.patch holds its prototype edits (micro, orchestrator, event_store, verify, plus proof.py); NOT applied to the branch. About 10 min to verify and write up.
-- e7 (which constants matter): sweep stopped partway (raw.jsonl partial). Needs a rerun of over 60 min.
-- e12 (experiments 1+2) lives in ../e12_proof.py and ../out/e12: open loop with pad 0 and pad 3 and closed loop with pad 0 are done; closed loop with pad 3 was not run; no REPORT.md yet. Summarise with `python -m experiments.t020.e12_proof report --out experiments/t020/out/e12`. About 10 min.
-- Still to write: TIER12-results.md, a copy on main (ops/insights), and the handoff.
+All eight experiments have run. Results are in `../TIER12-results.md`.
+
+- e5: 18 runs (S028, N01). Extending to S026, S013, S004 is about 45 min: `python -m experiments.t020.e5_reviews --students S026,S013,S004 --tag rest`, with the prototype patch applied.
+- e7: 171 of 171 runs and the CHECK_READY side sweep are done (`wip/e7/`).
+- e12: all four runs are done and reported (`out/e12/report_raw.txt`).
+- Still to do: copy TIER12-results.md to main (ops/insights) and write the handoff.

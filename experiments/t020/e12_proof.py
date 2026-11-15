@@ -318,7 +318,7 @@ def main():
         for f in sorted(out.glob("run_pad*.json")) + sorted(out.glob("closed_pad*.json")):
             d = json.loads(f.read_text())
             print(f.name)
-            for arm in ("a", "b", "c"):
+            for arm in [x for x in ("a", "b", "c") if any(x in r["arms"] for r in d["records"])]:
                 r = agg(d["records"], arm)
                 if r["per_seed"]:
                     print(" ", arm, json.dumps(r["mean"]))
