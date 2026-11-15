@@ -41,7 +41,8 @@ PRESETS: dict[str, dict] = {
     # this code: e5's numbers come from tech-pm's tracker, which differs in one way noted at review_fail below.
     "i502": {
         "proof_rule": "bar_elo",
-        "struggle_rule": "wheel_spin",
+        # I-502 #7 (e4): wheel-spin counted over a current course's topics together, not per topic
+        "struggle_rule": "wheel_spin_course",
         "review_ladder": (1, 3, 7, 14, 30, 60, 120),
         # I-502 #3 (e5 arm B): a proven topic stays proven until a due review; a failed review sends it back to
         # Practising with its Elo at 0 and its passes cleared, so it is proven again only by the full rule. Unlike

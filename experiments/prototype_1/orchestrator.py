@@ -15,7 +15,7 @@ from collections import Counter
 
 import copy
 
-from experiments.prototype_1 import coverage, divergence, macro, micro, ordinance, triggers
+from experiments.prototype_1 import coverage, divergence, macro, micro, ordinance, settings, triggers
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.graph import Course, KnowledgeGraph
 from experiments.prototype_1.narrate import narrate
@@ -167,6 +167,22 @@ class Buddy:
             raise RuntimeError(f"{student_id} has no plan yet: call initial_plan first")
         return latest[1]
 
+    def _unit(self, sid: str, node: str, states: dict[str, SkillKTState] | None = None) -> list[SkillKTState] | None:
+        """The states of the topics taught by the same current course as `node` (I-502 #7), or None when the rule is
+        per topic or no current course teaches it (then the topic is its own unit, as in e4)."""
+        if settings.ACTIVE["struggle_rule"] != "wheel_spin_course":
+            return None
+        p = self.store.profile(sid)
+        course = next(
+            (c for c in sorted(self.kg.courses.values(), key=lambda c: c.code)
+             if c.semester == p.current_semester and node in c.teaches),
+            None,
+        )
+        if course is None:
+            return None
+        states = states or self.store.states(sid)
+        return [states[t] for t in sorted(course.teaches) if t in states]
+
     # ---- evidence events ----
 
     def process_event(self, event: EvidenceEvent) -> dict:
@@ -175,7 +191,7 @@ class Buddy:
         event, prev, new = self.store.append_event(event)
         y_eff, _, _ = normalize_signal(event)
         p = self.store.profile(sid)
-        found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id])
+        found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id], self._unit(sid, event.node_id))
         states = self.store.planning_states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
         for t in found:
@@ -211,7 +227,7 @@ class Buddy:
             y_eff, _, _ = normalize_signal(ev)
             first_prev.setdefault(ev.node_id, prev)
             last[ev.node_id] = new
-            found_all += triggers.detect_triggers(prev, new, ev, y_eff, goal)
+            found_all += triggers.detect_triggers(prev, new, ev, y_eff, goal, self._unit(sid, ev.node_id))
             last_id = ev.event_id
         states = self.store.planning_states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
@@ -310,7 +326,7 @@ class Buddy:
         remediation = _prune_remediation(old.get("remediation", {}), after)
         # a score edit can undo or create a struggle: same T2 predicate as a live event, on the latest result
         for k in changed:
-            if triggers.struggling(after[k], after[k].last_y_eff):
+            if triggers.struggling(after[k], after[k].last_y_eff, self._unit(sid, k, after)):
                 remediation[k] = micro.remediation_path(k, self.kg, after, self.method)["path"]
             else:
                 remediation.pop(k, None)

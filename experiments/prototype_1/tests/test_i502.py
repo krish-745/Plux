@@ -35,9 +35,9 @@ def test_every_preset_has_the_same_switches():
     assert len(keys) == 1
 
 
-def test_i502_keeps_d017_apart_from_the_two_review_switches():
+def test_i502_keeps_d017_apart_from_the_three_i502_switches():
     d, i = settings.PRESETS["d017"], settings.PRESETS["i502"]
-    assert {k for k in d if d[k] != i[k]} == {"review_fail", "review_pick"}
+    assert {k for k in d if d[k] != i[k]} == {"review_fail", "review_pick", "struggle_rule"}
 
 
 @pytest.mark.parametrize("y", [0.0, 0.5, 0.69])
@@ -105,3 +105,34 @@ def test_a_fresh_review_skips_questions_already_passed():
 def test_a_fresh_review_falls_back_to_a_passed_question_when_none_is_new():
     s = _state(["q0", "q1"], taken=7)
     assert [i["id"] for i in micro.bridge("t", _KG(2), s, fresh=True)["items"]] == ["q1"]
+
+
+def _unit(*states):
+    return list(states)
+
+
+def _with(attempts, ever_run=False):
+    s = kt.init_skill("t", Calibration())
+    s.assessments_taken, s.ever_run = attempts, ever_run
+    return s
+
+
+def test_course_wheel_spin_counts_a_courses_topics_together():
+    from experiments.prototype_1 import triggers
+
+    settings.use("i502")
+    a, b = _with(6), _with(5)  # 6 + 5 = 11 attempts across the course, never three in a row
+    assert triggers.struggling(a, 0.0, _unit(a, b))
+    assert not triggers.struggling(a, 0.0)  # alone: 6 tries, not enough
+    settings.use("d017")
+    assert not triggers.struggling(a, 0.0, _unit(a, b))  # the per-topic rule ignores the unit
+
+
+def test_course_wheel_spin_is_quiet_once_any_topic_of_the_course_had_a_run_of_three():
+    from experiments.prototype_1 import triggers
+
+    settings.use("i502")
+    a, b = _with(6), _with(5, ever_run=True)
+    assert not triggers.struggling(a, 0.0, _unit(a, b))
+    c = _with(4)
+    assert not triggers.struggling(c, 0.0, _unit(c, _with(5)))  # 9 attempts: under ten
