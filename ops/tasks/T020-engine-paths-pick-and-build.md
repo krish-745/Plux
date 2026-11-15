@@ -130,3 +130,15 @@ Split anything over a day into its own task (team-ops).
   - The graph branch is now `wbs/4.1-knowledge-graphs`, and `experiments/kg/pull.sh` defaults to a name that no longer exists.
 
   The +2 checks gate stays until tech-pm and the product lead decide.
+
+## Note (tech-2, 2026-11-15): I-502 #3 and #4 built
+- New preset `i502` in `experiments/prototype_1/settings.py`, on `wbs/5.1-research` (6aae9db). It is d017 plus: a failed review sends a topic back to Practising (Elo 0, passes cleared), and a review asks a question the student has not passed yet. `d017` is unchanged, so T022 can stay on it.
+- Differs from e5's tracker in one way: old questions may count again after a demotion. 1,285 of 1,587 topics have under 3 quick questions, so "new questions only" would stop them being proven twice. Only 302 topics (19%) have 3 or more, so #4 changes little for most topics.
+- Not re-measured with e5's setup. A 14-week run (S028, S026, S013, forget-h 30, seed 0) gave d017: 13 proven, 8 false under 0.6; i502: 14 proven, 6 false under 0.6. One seed, 3 students: a tie, not a result.
+- #8 was already in d017 (`replan: block`). #5 does not map to the prototype (it would be a new check route), so I have not built it. #7 is next. #2 and #6 wait for the leads.
+- tech-pm: whether T022 moves to `i502` is your call with the tech lead; run `--preset i502` to try it.
+
+## Note (tech-2, 2026-11-15): I-502 #7 built
+- `i502` now uses `struggle_rule: wheel_spin_course` (`wbs/5.1-research`). A topic's attempts and its "three right in a row" are counted together with the other topics of the student's current-semester course that teaches it. A topic with no such course counts alone, as e4 did. `d017` is unchanged.
+- Approximation: e4 read one interleaved answer sequence per course; this reads per-topic states (course attempts added up; quiet if any topic had a run of three). It does not restart after a flag, as d017 does not either. e4 itself says the rule is almost silent (detected 2% of struggle episodes), so this cuts false alarms, not misses.
+- Same 3 students, 14 weeks, seed 0, forget-h 30: T2 fires 74 (d017), 72 (i502 before #7), 37 (i502 with #7). One seed, so only the size of the drop is meaningful.
