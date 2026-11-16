@@ -6,7 +6,7 @@ from experiments.prototype_1 import settings as engine_settings
 from experiments.prototype_1.kt_engine import GATE_N
 from experiments.prototype_1.stats import sigmoid
 
-from prototype.api import db, kg_read
+from prototype.api import db, kg_read, retrieve, sources
 from prototype.api.engine import World
 from prototype.api.explain import TRIGGER_WORDS, cached, goal_name, humanize, template_for, topic_name
 
@@ -92,7 +92,7 @@ def student_card(w: World, sid: str) -> dict:
     }
 
 
-def _block_view(w: World, b: dict) -> dict:
+def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
     items = []
     for it in b["items"]:
         row = {"id": it["id"], "activity": it["activity"], "minutes": it["minutes"], "format": it.get("format")}
@@ -100,9 +100,11 @@ def _block_view(w: World, b: dict) -> dict:
             pub = kg_read.item_public(it["id"])
             row["gradable"] = bool(pub and pub["gradable"])
             row["source"] = pub["source"] if pub else None
+            row["sources"] = pub["sources"] if pub else []  # R4 hook (A3)
         else:
             r = w.kg.resources.get(it["id"])
             row["title"] = getattr(r, "source", None) or it["id"]
+            row["sources"] = [sources.source_of(it["id"])]  # R4 hook (A3): "Source not recorded" when the id isn't a graph row
         items.append(row)
     return {
         "topic": b["micro"],
@@ -117,6 +119,7 @@ def _block_view(w: World, b: dict) -> dict:
             for r in (b.get("recommended") or [])
         ],
         "checks_left": b.get("checks_left"),
+        "sources": retrieve.materials_for(graphs, b["micro"])["sources"],  # R4 hook (A3): what to read for this topic
     }
 
 
@@ -133,7 +136,8 @@ REASONS = {
 def week(w: World, sid: str) -> dict:
     v, plan = w.latest(sid)
     wk = plan.get("week", {})
-    blocks = [_block_view(w, b) for b in wk.get("blocks", [])]
+    graphs = retrieve.graphs_for(w.profile(sid))  # R1 hook (A3)
+    blocks = [_block_view(w, b, graphs) for b in wk.get("blocks", [])]
     return {
         "version": v,
         "budget_minutes": wk.get("budget_minutes") or wk.get("budget"),

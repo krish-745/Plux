@@ -183,6 +183,23 @@ def block(sid: str, topic: str) -> dict:
     return {**{k: b[k] for k in ("topic", "topic_name", "reason_words", "minutes", "recommended")}, "questions": qs}
 
 
+@app.get("/api/topics/{skill_id}/past-papers")  # A3 hook (L8): a topic page's "Past papers on this topic"
+def past_papers(skill_id: str, student_id: str | None = None, limit: int = Query(6, ge=1, le=20)) -> dict:
+    """Past-paper, tutorial and assignment questions on a topic, each with its exam and year as a Source."""
+    from prototype.api import retrieve
+
+    graphs = retrieve.graphs_for(world().profile(_sid(student_id))) if student_id else []
+    own = retrieve.skill_graph(skill_id)
+    if own is None:
+        raise HTTPException(404, "no such topic")
+    if own not in {v for g in graphs for v in retrieve.visible(g)}:
+        graphs = [own]  # no student, or a topic outside their graphs: read it from the graph it lives in
+    qs = retrieve.past_questions(graphs, skill_id, limit)
+    return {"topic": skill_id, "topic_name": explain.topic_name(skill_id), "questions": [
+        {"item_id": q["id"], "question_id": q["id"], "format": q["format"], "text": q["text"], "difficulty": q["difficulty"],
+         "source": q["source"], "sources": q["sources"]} for q in qs]}
+
+
 class Answer(BaseModel):
     item_id: str
     response: int | list[int] | str | None = None

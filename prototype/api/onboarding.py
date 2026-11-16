@@ -416,7 +416,7 @@ def check_next(draft_id: str) -> dict:
     _save(draft_id, check_state=cs)
     pub = kg_read.item_public(item.item_id) or {}
     return {"done": False, "subject": {"code": s.code, "name": s.name}, "progress": _progress(subs, cs),
-            "question": {k: pub.get(k) for k in ("item_id", "format", "text", "stem", "options")}}
+            "question": {k: pub.get(k) for k in ("item_id", "format", "text", "stem", "options", "sources")}}  # R4 hook (A3)
 
 
 class CheckAnswer(BaseModel):
@@ -446,7 +446,8 @@ def check_answer(draft_id: str, body: CheckAnswer) -> dict:
     cs["current"] = None
     _save(draft_id, check_state=cs)
     reveal = kg_read.item_reveal(body.item_id)
-    return {"correct": correct, "dont_know": body.dont_know, "answer": reveal.get("answer")}
+    return {"correct": correct, "dont_know": body.dont_know, "answer": reveal.get("answer"),
+            "sources": reveal.get("sources", [])}  # R4 hook (A3)
 
 
 @router.post("/{draft_id}/check/skip")

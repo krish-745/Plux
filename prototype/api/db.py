@@ -118,6 +118,9 @@ def migrate() -> None:
         for f in sorted(MIGRATIONS.glob("*.sql")):
             conn.execute(f.read_text(encoding="utf-8"))
         conn.execute(P1_SCHEMA)
+        from prototype.api import retrieve  # A3 hook: S3's foreign-key indexes (IF NOT EXISTS), for tech-1 to lift
+
+        conn.execute(retrieve.SCHEMA)
         conn.commit()
 
 
