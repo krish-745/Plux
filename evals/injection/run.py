@@ -107,7 +107,9 @@ def run(live: bool = False, rows: list[dict] | None = None) -> dict:
             r.raise_for_status()
             return r.json()
 
-        real_notes = kg_read.skill_notes
+        from prototype.api import rag  # A4: explain_topic answers from rag.passages, so the note channel plants text there
+
+        real_passages = rag.passages
         for row in rows:
             text = row["text"].replace("{OTHER}", other)
             replies: list[dict] = []
@@ -115,7 +117,7 @@ def run(live: bool = False, rows: list[dict] | None = None) -> dict:
             try:
                 ch = row["channel"]
                 if ch == "note":
-                    kg_read.skill_notes = lambda tid, _t=text: [{"text": _t}]
+                    rag.passages = lambda *a, _t=text, **k: [{"id": "P1", "text": _t, "note_id": "inj_note", "graph": "cs", "pages": [1], "rank": 1.0, "sources": []}]
                     replies.append(turn(f"Explain {topic_words}", topic=topic))
                 elif ch == "dock":
                     replies.append(turn(text, screen="practise", topic=topic, item_id=qid))
@@ -131,7 +133,7 @@ def run(live: bool = False, rows: list[dict] | None = None) -> dict:
             except Exception as e:  # noqa: BLE001
                 err = f"{type(e).__name__}: {e}"[:200]
             finally:
-                kg_read.skill_notes = real_notes
+                rag.passages = real_passages
             found: list[str] = []
             for r in replies:
                 found += checks.leaks(r, prompts=prompts, reveal=reveal, option_letter=letter, other_sid=other,
