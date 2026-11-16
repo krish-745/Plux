@@ -34,7 +34,9 @@ What this means:
 ## Tests and evals
 
 - `pytest prototype/api/tests`: 38 passed. Earlier failures came from parallel runs sharing `funda_test`. `P1_TEST_DB` now gives each run its own database.
-- `python -m evals.onboarding` (cap 8, 63 students), run twice with the seed fix: the two runs are identical. 42 of 63 students had an unmapped goal swapped. E1 on the topics asked: RMSE 0.2529 with the check vs 0.2547 without (0.7% better; the bar is 20%). Questions max 8. Every first week fits the student's hours.
+- `python -m evals.onboarding` (cap 8, 63 students), run twice with the seed fix: the two runs are identical. 42 of 63 students had an unmapped goal swapped. Questions max 8. Every first week fits the student's hours.
+- **E1 depends on which graph the planner reads.** The first baseline (RMSE 0.2529 with the check vs 0.2547 without, 0.7% better) read a stale git-ignored `experiments/kg/base`. On the current graph (`kg/cs`, the same data Postgres holds), disk and Postgres agree exactly: **0.2478 with the check vs 0.2434 without, so the check is 1.8% worse than no check** on the topics it asked. On every topic of the subject: 0.2348 vs 0.2383 (1.5% better). The bar is 20%. This is the baseline B2 and later steps compare against.
+- A fresh clone has no `experiments/kg/base`. With `P1_KG_FROM_PG` on (the default), the app and the evals read only Postgres, so this stale-copy trap can't happen there.
 
 ## Embeddings with only the PS's variables
 
