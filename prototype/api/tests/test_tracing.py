@@ -18,6 +18,7 @@ SECRET = "the student's own words about Kruskal"
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
+    monkeypatch.delenv("LLM_FAKE", raising=False)
     monkeypatch.setattr(tracing, "_client", None)
     monkeypatch.setattr(tracing, "_span_exporter", None)
     monkeypatch.setattr(tracing, "_state", {"checked": False, "on": False, "why": ""})
@@ -66,7 +67,7 @@ def test_model_call_nests_under_request_without_prompt_text(monkeypatch):
     assert TestClient(_app()).post("/api/items/Q1/hint").json() == {"text": "Start with the lightest edge."}
     tracing.flush()
     spans = {s.name: s for s in exporter.get_finished_spans()}
-    req, gen = spans["POST /api/items/{item_id}/hint"], spans["llm.text"]
+    req, gen = spans["POST /api/items/{item_id}/hint"], spans["llm.hint"]
     assert gen.parent is not None and gen.parent.span_id == req.context.span_id
     assert gen.context.trace_id == req.context.trace_id
     sent = json.dumps([dict(s.attributes or {}) for s in spans.values()], default=str)
