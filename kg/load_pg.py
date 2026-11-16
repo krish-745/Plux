@@ -67,9 +67,20 @@ def difficulty_ranks(ratings, levels=10):
     return {q: level[v] for q, v in ratings.items()}
 
 
-def ratings():
-    p = WORK / "10_difficulty" / "ratings.json"
+def _json(p):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def ratings():
+    # kg/common items are rated once, on the cs side (tech-1, 2026-11-16); the graph's own ratings win
+    shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH == "me" else {}
+    return {**shared, **_json(WORK / "10_difficulty" / "ratings.json")}
+
+
+def skill_aliases():
+    # kg/common skills are aliased once, in kg/cs/skill_aliases.json (tech-1, 2026-11-16)
+    shared = {k: v for k, v in _json(HERE / "cs" / "skill_aliases.json").items() if k != "_review"} if GRAPH == "me" else {}
+    return {**shared, **_json(ROOT / "skill_aliases.json")}
 
 
 def has_lab(ltpc):
@@ -110,8 +121,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
     diff = difficulty_ranks(ratings())
-    apath = ROOT / "skill_aliases.json"
-    aliases = json.loads(apath.read_text(encoding="utf-8")) if apath.exists() else {}
+    aliases = skill_aliases()
 
     # origin (D016): internal or external on every node except skills and goals (None)
     ext_course = {c["course_id"] for c in courses if c.get("origin") == "external"}

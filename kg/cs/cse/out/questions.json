@@ -3169,7 +3169,7 @@
       "c_formatted_io",
       "c_string_io"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_csx02_ese2024_cf66a9_44",
@@ -12260,7 +12260,7 @@
     "tested_micro_skills": [
       "melting_pouring_solidification"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_7",
@@ -12269,7 +12269,7 @@
     "tested_micro_skills": [
       "wood_pattern_making"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_8",
@@ -12278,7 +12278,7 @@
     "tested_micro_skills": [
       "sand_moulding"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_9",
@@ -12287,7 +12287,7 @@
     "tested_micro_skills": [
       "sand_moulding"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_10",
@@ -12296,7 +12296,7 @@
     "tested_micro_skills": [
       "wood_pattern_making"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_11",
@@ -12305,7 +12305,7 @@
     "tested_micro_skills": [
       "sand_moulding"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_12",
@@ -12314,7 +12314,7 @@
     "tested_micro_skills": [
       "melting_pouring_solidification"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_13",
@@ -12323,7 +12323,7 @@
     "tested_micro_skills": [
       "casting_defects"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_15",
@@ -12332,7 +12332,7 @@
     "tested_micro_skills": [
       "sand_moulding"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_16",
@@ -12341,7 +12341,7 @@
     "tested_micro_skills": [
       "sand_moulding"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_17",
@@ -12350,7 +12350,7 @@
     "tested_micro_skills": [
       "sand_moulding"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_18",
@@ -12359,7 +12359,7 @@
     "tested_micro_skills": [
       "sand_moulding"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_19",
@@ -12368,7 +12368,7 @@
     "tested_micro_skills": [
       "sand_moulding"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_20",
@@ -12377,7 +12377,7 @@
     "tested_micro_skills": [
       "wood_pattern_making"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_21",
@@ -12386,7 +12386,7 @@
     "tested_micro_skills": [
       "wood_pattern_making"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_22",
@@ -12395,7 +12395,7 @@
     "tested_micro_skills": [
       "sand_moulding"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_24",
@@ -12404,7 +12404,7 @@
     "tested_micro_skills": [
       "soldering"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_27",
@@ -12413,7 +12413,7 @@
     "tested_micro_skills": [
       "soldering"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_28",
@@ -12422,7 +12422,7 @@
     "tested_micro_skills": [
       "soldering"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_29",
@@ -12431,7 +12431,7 @@
     "tested_micro_skills": [
       "soldering"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_33",
@@ -12440,7 +12440,7 @@
     "tested_micro_skills": [
       "gmaw"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_36",
@@ -12449,7 +12449,7 @@
     "tested_micro_skills": [
       "gmaw"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_39",
@@ -12458,7 +12458,7 @@
     "tested_micro_skills": [
       "weld_joint_types"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_40",
@@ -12467,7 +12467,7 @@
     "tested_micro_skills": [
       "weld_joint_types"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_41",
@@ -12476,7 +12476,7 @@
     "tested_micro_skills": [
       "weld_joint_types"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_44",
@@ -12485,7 +12485,7 @@
     "tested_micro_skills": [
       "sheet_development_cutting"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_46",
@@ -12494,7 +12494,7 @@
     "tested_micro_skills": [
       "sheet_development_cutting"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_47",
@@ -12503,7 +12503,7 @@
     "tested_micro_skills": [
       "sheet_development_cutting"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_e8bb33_49",
@@ -12512,7 +12512,7 @@
     "tested_micro_skills": [
       "soldering"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_f24281_7",
@@ -12521,7 +12521,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_8",
@@ -12530,7 +12530,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex03_quiz_f24281_10",
@@ -12539,7 +12539,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_f24281_11",
@@ -12548,7 +12548,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_12",
@@ -12557,7 +12557,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_13",
@@ -12566,7 +12566,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_14",
@@ -12575,7 +12575,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex03_quiz_f24281_15",
@@ -12584,7 +12584,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex03_quiz_f24281_16",
@@ -12593,7 +12593,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_17",
@@ -12602,7 +12602,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex03_quiz_f24281_18",
@@ -12611,7 +12611,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_19",
@@ -12620,7 +12620,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex03_quiz_f24281_20",
@@ -12629,7 +12629,7 @@
     "tested_micro_skills": [
       "milling_indexing"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex03_quiz_f24281_21",
@@ -12638,7 +12638,7 @@
     "tested_micro_skills": [
       "milling_indexing"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex03_quiz_f24281_22",
@@ -12647,7 +12647,7 @@
     "tested_micro_skills": [
       "milling_indexing"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_23",
@@ -12656,7 +12656,7 @@
     "tested_micro_skills": [
       "lathe_operations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_24",
@@ -12665,7 +12665,7 @@
     "tested_micro_skills": [
       "process_selection_assembly"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_25",
@@ -12674,7 +12674,7 @@
     "tested_micro_skills": [
       "cnc_g_m_codes"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_26",
@@ -12683,7 +12683,7 @@
     "tested_micro_skills": [
       "cnc_g_m_codes"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_30",
@@ -12692,7 +12692,7 @@
     "tested_micro_skills": [
       "cnc_g_m_codes"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_33",
@@ -12701,7 +12701,7 @@
     "tested_micro_skills": [
       "cnc_g_m_codes"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_f24281_34",
@@ -12710,7 +12710,7 @@
     "tested_micro_skills": [
       "cnc_g_m_codes"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_f24281_35",
@@ -12720,7 +12720,7 @@
       "cnc_g_m_codes",
       "cnc_profile_job"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex03_quiz_f24281_36",
@@ -12729,7 +12729,7 @@
     "tested_micro_skills": [
       "cnc_g_m_codes"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex03_quiz_f24281_40",
@@ -12738,7 +12738,7 @@
     "tested_micro_skills": [
       "cnc_setup_offsets"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex03_quiz_f24281_41",
@@ -12747,7 +12747,7 @@
     "tested_micro_skills": [
       "cnc_g_m_codes"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex04_quiz2026_610164_1_a",
@@ -13729,7 +13729,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_025cf9_1_b",
@@ -13738,7 +13738,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_025cf9_1_c",
@@ -13747,7 +13747,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_tutorial_025cf9_1_d",
@@ -13756,7 +13756,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_025cf9_2_a",
@@ -13765,7 +13765,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_tutorial_025cf9_2_b",
@@ -13774,7 +13774,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_tutorial_025cf9_2_c",
@@ -13783,7 +13783,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_025cf9_2_d",
@@ -13802,7 +13802,7 @@
       "dry_friction",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_0ab504_1_b",
@@ -13811,7 +13811,7 @@
     "tested_micro_skills": [
       "dry_friction"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_0ab504_1_c",
@@ -13820,7 +13820,7 @@
     "tested_micro_skills": [
       "dry_friction"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_0ab504_2_a",
@@ -13830,7 +13830,7 @@
       "free_body_diagrams",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_other_0ab504_2_b",
@@ -13840,7 +13840,7 @@
       "free_body_diagrams",
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_other_0ab504_2_c",
@@ -13850,7 +13850,7 @@
       "free_body_diagrams",
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_other_0ab504_2_d",
@@ -13859,7 +13859,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_other_0ab504_2_e",
@@ -13868,7 +13868,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_other_0ab504_2_f",
@@ -13877,7 +13877,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_0ab504_3_a",
@@ -13896,7 +13896,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_other_0ab504_5_a",
@@ -13905,7 +13905,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_other_0ab504_5_b",
@@ -13914,7 +13914,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_other_0ab504_5_c",
@@ -13923,7 +13923,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_3_a",
@@ -13932,7 +13932,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_3_b",
@@ -13941,7 +13941,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_3_c",
@@ -13950,7 +13950,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_3_d",
@@ -13960,7 +13960,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_3_e",
@@ -13969,7 +13969,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_3_f",
@@ -13978,7 +13978,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_4_a",
@@ -13987,7 +13987,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_4_b",
@@ -13996,7 +13996,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_4_c",
@@ -14006,7 +14006,7 @@
       "equilibrium_equations",
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_4_d",
@@ -14024,7 +14024,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_4_f",
@@ -14033,7 +14033,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_4_g",
@@ -14042,7 +14042,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_4_h",
@@ -14051,7 +14051,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_4_i",
@@ -14060,7 +14060,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_1_a",
@@ -14069,7 +14069,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_1_b",
@@ -14078,7 +14078,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_1_c",
@@ -14087,7 +14087,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_1_d",
@@ -14096,7 +14096,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_1_e",
@@ -14105,7 +14105,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_1_f",
@@ -14115,7 +14115,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_2_a",
@@ -14124,7 +14124,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_2_b",
@@ -14133,7 +14133,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_2_c",
@@ -14142,7 +14142,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_2_d",
@@ -14151,7 +14151,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_2_e",
@@ -14160,7 +14160,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_2_f",
@@ -14169,7 +14169,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_2_g",
@@ -14178,7 +14178,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2024_0e5dc6_2_h",
@@ -14187,7 +14187,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_tutorial_1aacbc_1",
@@ -14197,7 +14197,7 @@
       "force_vectors_moments",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_1aacbc_2_a",
@@ -14206,7 +14206,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_1aacbc_2_b",
@@ -14215,7 +14215,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_quiz_275564_1_a",
@@ -14224,7 +14224,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_quiz_275564_1_b",
@@ -14251,7 +14251,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_quiz_275564_1_e",
@@ -14260,7 +14260,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_quiz_275564_1_f",
@@ -14269,7 +14269,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_quiz_275564_1_g",
@@ -14279,7 +14279,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_2970f1_1_a",
@@ -14288,7 +14288,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_2970f1_1_b",
@@ -14297,7 +14297,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_2970f1_1_c",
@@ -14306,7 +14306,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_2970f1_1_d",
@@ -14315,7 +14315,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_2970f1_2",
@@ -14325,7 +14325,7 @@
       "static_indeterminacy",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_29e6b8_1_a",
@@ -14334,7 +14334,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_other_29e6b8_1_b",
@@ -14352,7 +14352,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_other_29e6b8_1_d",
@@ -14361,7 +14361,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_29e6b8_1_e",
@@ -14370,7 +14370,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_other_29e6b8_1_f",
@@ -14379,7 +14379,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_other_29e6b8_2_a",
@@ -14388,7 +14388,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_other_29e6b8_2_b",
@@ -14397,7 +14397,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_other_29e6b8_2_c",
@@ -14407,7 +14407,7 @@
       "equilibrium_equations",
       "beams_frames_loading"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_other_29e6b8_3_a",
@@ -14425,7 +14425,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_other_29e6b8_3_c",
@@ -14443,7 +14443,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_other_29e6b8_3_e",
@@ -14453,7 +14453,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_29e6b8_3_f",
@@ -14462,7 +14462,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_3ecc5d_1",
@@ -14471,7 +14471,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_3ecc5d_2",
@@ -14480,7 +14480,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_quiz_4168c6_1_a",
@@ -14489,7 +14489,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_quiz_4168c6_1_b",
@@ -14507,7 +14507,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_quiz_4168c6_1_d",
@@ -14516,7 +14516,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_quiz_4168c6_1_e",
@@ -14525,7 +14525,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_quiz_4168c6_1_f",
@@ -14543,7 +14543,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_quiz_44c3be_1_a",
@@ -14552,7 +14552,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_quiz_44c3be_1_b",
@@ -14579,7 +14579,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_quiz_44c3be_1_e",
@@ -14588,7 +14588,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_quiz_44c3be_1_f",
@@ -14597,7 +14597,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_quiz_44c3be_1_g",
@@ -14607,7 +14607,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_tutorial_45057f_1",
@@ -14616,7 +14616,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_45057f_2",
@@ -14625,7 +14625,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_45057f_3",
@@ -14635,7 +14635,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_ese2024_491f16_1_a",
@@ -14644,7 +14644,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2024_491f16_1_b",
@@ -14653,7 +14653,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2024_491f16_1_c",
@@ -14662,7 +14662,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2024_491f16_1_d",
@@ -14671,7 +14671,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_491f16_1_e",
@@ -14680,7 +14680,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_491f16_1_f",
@@ -14690,7 +14690,7 @@
       "sfd_bmd",
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_491f16_2_a",
@@ -14700,7 +14700,7 @@
       "free_body_diagrams",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2024_491f16_2_b",
@@ -14738,7 +14738,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2024_491f16_3_a",
@@ -14756,7 +14756,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_491f16_3_c",
@@ -14765,7 +14765,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_491f16_3_d",
@@ -14783,7 +14783,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_491f16_3_f",
@@ -14792,7 +14792,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_491f16_3_g",
@@ -14801,7 +14801,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_ese2024_491f16_3_h",
@@ -14810,7 +14810,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_ese2024_491f16_4_a",
@@ -14819,7 +14819,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2024_491f16_4_b",
@@ -14828,7 +14828,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2024_491f16_4_c",
@@ -14837,7 +14837,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_491f16_4_d",
@@ -14846,7 +14846,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2024_491f16_4_e",
@@ -14855,7 +14855,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_491f16_4_f",
@@ -14864,7 +14864,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_4a98a9_1_a",
@@ -14873,7 +14873,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_tutorial_4a98a9_1_b",
@@ -14883,7 +14883,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_4a98a9_1_c",
@@ -14893,7 +14893,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_4a98a9_2_a",
@@ -14902,7 +14902,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_4a98a9_2_b",
@@ -14912,7 +14912,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_tutorial_4a98a9_2_c",
@@ -14922,7 +14922,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_tutorial_4bae0f_1_a",
@@ -14932,7 +14932,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_4bae0f_1_b",
@@ -14941,7 +14941,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_tutorial_4bae0f_2_a",
@@ -14951,7 +14951,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_4bae0f_2_b",
@@ -14961,7 +14961,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_4cec1a_a",
@@ -14971,7 +14971,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_4cec1a_b",
@@ -14981,7 +14981,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_4cec1a_c",
@@ -14991,7 +14991,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_4cec1a_d",
@@ -15001,7 +15001,7 @@
       "equivalent_force_systems",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_other_4cec1a_e",
@@ -15021,7 +15021,7 @@
       "static_indeterminacy",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_1",
@@ -15030,7 +15030,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_2",
@@ -15039,7 +15039,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_3",
@@ -15048,7 +15048,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_4",
@@ -15057,7 +15057,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_5",
@@ -15066,7 +15066,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_6",
@@ -15075,7 +15075,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_7",
@@ -15084,7 +15084,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_8",
@@ -15093,7 +15093,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_9",
@@ -15102,7 +15102,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_10",
@@ -15111,7 +15111,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_11",
@@ -15129,7 +15129,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_13",
@@ -15156,7 +15156,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_16",
@@ -15165,7 +15165,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_17",
@@ -15174,7 +15174,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_18",
@@ -15201,7 +15201,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_21",
@@ -15228,7 +15228,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_24",
@@ -15237,7 +15237,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_25",
@@ -15341,7 +15341,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_36",
@@ -15381,7 +15381,7 @@
       "equivalent_force_systems",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_40",
@@ -15391,7 +15391,7 @@
       "equivalent_force_systems",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_41",
@@ -15401,7 +15401,7 @@
       "equivalent_force_systems",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_42",
@@ -15411,7 +15411,7 @@
       "equivalent_force_systems",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_43",
@@ -15421,7 +15421,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_44",
@@ -15441,7 +15441,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_46",
@@ -15471,7 +15471,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_49",
@@ -15481,7 +15481,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_50",
@@ -15491,7 +15491,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_51",
@@ -15501,7 +15501,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_52",
@@ -15511,7 +15511,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_53",
@@ -15521,7 +15521,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_54",
@@ -15531,7 +15531,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_55",
@@ -15541,7 +15541,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_56",
@@ -15551,7 +15551,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_57",
@@ -15561,7 +15561,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_58",
@@ -15571,7 +15571,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_59",
@@ -15581,7 +15581,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_60",
@@ -15591,7 +15591,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_61",
@@ -15601,7 +15601,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_62",
@@ -15611,7 +15611,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_63",
@@ -15621,7 +15621,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_64",
@@ -15641,7 +15641,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_66",
@@ -15651,7 +15651,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_67",
@@ -15661,7 +15661,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_68",
@@ -15671,7 +15671,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_69",
@@ -15681,7 +15681,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_70",
@@ -15691,7 +15691,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_71",
@@ -15700,7 +15700,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_72",
@@ -15709,7 +15709,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_73",
@@ -15718,7 +15718,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_74",
@@ -15727,7 +15727,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_75",
@@ -15736,7 +15736,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_76",
@@ -15745,7 +15745,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_77",
@@ -15754,7 +15754,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_78",
@@ -15763,7 +15763,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_79",
@@ -15772,7 +15772,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_80",
@@ -15781,7 +15781,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_81",
@@ -15790,7 +15790,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_82",
@@ -15799,7 +15799,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_83",
@@ -15808,7 +15808,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_84",
@@ -15817,7 +15817,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_85",
@@ -15826,7 +15826,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_86",
@@ -15835,7 +15835,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_87",
@@ -15844,7 +15844,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_88",
@@ -15853,7 +15853,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_89",
@@ -15862,7 +15862,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_90",
@@ -15871,7 +15871,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_91",
@@ -15881,7 +15881,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_92",
@@ -15891,7 +15891,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_93",
@@ -15901,7 +15901,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_94",
@@ -15911,7 +15911,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_95",
@@ -15921,7 +15921,7 @@
       "force_vectors_moments",
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_96",
@@ -15931,7 +15931,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_97",
@@ -15941,7 +15941,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_98",
@@ -15951,7 +15951,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_99",
@@ -15961,7 +15961,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_100",
@@ -15971,7 +15971,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_101",
@@ -15981,7 +15981,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_102",
@@ -15991,7 +15991,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_103",
@@ -16001,7 +16001,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_104",
@@ -16011,7 +16011,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_105",
@@ -16021,7 +16021,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_106",
@@ -16031,7 +16031,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_107",
@@ -16041,7 +16041,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_108",
@@ -16051,7 +16051,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_109",
@@ -16061,7 +16061,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_110",
@@ -16071,7 +16071,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_111",
@@ -16081,7 +16081,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_112",
@@ -16091,7 +16091,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_113",
@@ -16101,7 +16101,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_114",
@@ -16111,7 +16111,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_115",
@@ -16121,7 +16121,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_116",
@@ -16131,7 +16131,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_117",
@@ -16141,7 +16141,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_118",
@@ -16151,7 +16151,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_119",
@@ -16161,7 +16161,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_120",
@@ -16171,7 +16171,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_121",
@@ -16181,7 +16181,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_122",
@@ -16191,7 +16191,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_123",
@@ -16201,7 +16201,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_124",
@@ -16211,7 +16211,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_125",
@@ -16221,7 +16221,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_126",
@@ -16231,7 +16231,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_127",
@@ -16241,7 +16241,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_128",
@@ -16260,7 +16260,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_130",
@@ -16270,7 +16270,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_131",
@@ -16280,7 +16280,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_132",
@@ -16290,7 +16290,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_133",
@@ -16299,7 +16299,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_134",
@@ -16308,7 +16308,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_135",
@@ -16318,7 +16318,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_136",
@@ -16328,7 +16328,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_137",
@@ -16338,7 +16338,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_assignment_53ea14_2_138",
@@ -16348,7 +16348,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_tutorial_601d5c_1_a",
@@ -16357,7 +16357,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_tutorial_601d5c_1_b",
@@ -16367,7 +16367,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_tutorial_601d5c_1_c",
@@ -16376,7 +16376,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_601d5c_2",
@@ -16385,7 +16385,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_quiz_66da5f_1_a",
@@ -16394,7 +16394,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_quiz_66da5f_1_b",
@@ -16403,7 +16403,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_quiz_66da5f_1_c",
@@ -16413,7 +16413,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_quiz_66da5f_1_d",
@@ -16423,7 +16423,7 @@
       "equivalent_force_systems",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_quiz_66da5f_1_e",
@@ -16432,7 +16432,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_1_a",
@@ -16441,7 +16441,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_1_b",
@@ -16450,7 +16450,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_1_c",
@@ -16468,7 +16468,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_1_e_i",
@@ -16477,7 +16477,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_1_e_ii",
@@ -16486,7 +16486,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_1_f",
@@ -16495,7 +16495,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_1_g",
@@ -16504,7 +16504,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_2_a",
@@ -16513,7 +16513,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_2_b",
@@ -16522,7 +16522,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_2_c",
@@ -16531,7 +16531,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_2_d",
@@ -16540,7 +16540,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_2_e",
@@ -16549,7 +16549,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_3_a",
@@ -16558,7 +16558,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_3_b",
@@ -16567,7 +16567,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_3_c",
@@ -16576,7 +16576,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_3_d",
@@ -16586,7 +16586,7 @@
       "equivalent_force_systems",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_3_e",
@@ -16596,7 +16596,7 @@
       "equivalent_force_systems",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_4_a",
@@ -16605,7 +16605,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_4_b",
@@ -16614,7 +16614,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_4_c",
@@ -16623,7 +16623,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_698dc7_4_d",
@@ -16633,7 +16633,7 @@
       "truss_method_of_joints",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_tutorial2026_6b088e_1_a",
@@ -16642,7 +16642,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_tutorial2026_6b088e_1_b",
@@ -16651,7 +16651,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial2026_6b088e_1_c",
@@ -16660,7 +16660,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial2026_6b088e_1_d",
@@ -16669,7 +16669,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial2026_6b088e_2_e",
@@ -16678,7 +16678,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_tutorial_6bf497_1_a",
@@ -16696,7 +16696,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_6bf497_2_a",
@@ -16705,7 +16705,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_tutorial_6bf497_2_b",
@@ -16714,7 +16714,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_6bf497_2_c",
@@ -16724,7 +16724,7 @@
       "force_vectors_moments",
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_6bf497_2_d",
@@ -16733,7 +16733,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_1_a_i",
@@ -16742,7 +16742,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_1_a_ii",
@@ -16751,7 +16751,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_1_a_iii",
@@ -16761,7 +16761,7 @@
       "wedge_screw_friction",
       "dry_friction"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_1_b_i",
@@ -16771,7 +16771,7 @@
       "free_body_diagrams",
       "dry_friction"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_1_b_ii",
@@ -16781,7 +16781,7 @@
       "wedge_screw_friction",
       "dry_friction"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_1_c_i",
@@ -16791,7 +16791,7 @@
       "free_body_diagrams",
       "dry_friction"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_1_c_ii",
@@ -16800,7 +16800,7 @@
     "tested_micro_skills": [
       "dry_friction"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_1_c_iii",
@@ -16810,7 +16810,7 @@
       "dry_friction",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_2_a",
@@ -16819,7 +16819,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_2_b",
@@ -16828,7 +16828,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_2_c",
@@ -16837,7 +16837,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_2_d",
@@ -16846,7 +16846,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_2_e",
@@ -16866,7 +16866,7 @@
       "torsion_circular_shafts",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_3",
@@ -16875,7 +16875,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_4_a",
@@ -16884,7 +16884,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_4_b",
@@ -16893,7 +16893,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_4_c",
@@ -16902,7 +16902,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_4_d",
@@ -16911,7 +16911,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_4_e",
@@ -16920,7 +16920,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_4_f",
@@ -16930,7 +16930,7 @@
       "normal_shear_stress",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_5_a",
@@ -16939,7 +16939,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_5_b",
@@ -16948,7 +16948,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_5_c",
@@ -16957,7 +16957,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_5_d_i",
@@ -16966,7 +16966,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_5_d_ii",
@@ -16975,7 +16975,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_5_d_iii",
@@ -16984,7 +16984,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2026_6f28c4_5_d_iv",
@@ -17002,7 +17002,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_1_b",
@@ -17011,7 +17011,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_1_c",
@@ -17020,7 +17020,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_1_d",
@@ -17029,7 +17029,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_1_e",
@@ -17038,7 +17038,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_1_f",
@@ -17047,7 +17047,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_1_g",
@@ -17056,7 +17056,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_2_a",
@@ -17066,7 +17066,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_2_b",
@@ -17075,7 +17075,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_2_c",
@@ -17084,7 +17084,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_2_d",
@@ -17093,7 +17093,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_2_e",
@@ -17102,7 +17102,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_2_f",
@@ -17111,7 +17111,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_3_a",
@@ -17120,7 +17120,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_3_b",
@@ -17129,7 +17129,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_3_c",
@@ -17138,7 +17138,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_3_d",
@@ -17148,7 +17148,7 @@
       "static_indeterminacy",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_3_e",
@@ -17158,7 +17158,7 @@
       "static_indeterminacy",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_3_f",
@@ -17167,7 +17167,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_4_a",
@@ -17177,7 +17177,7 @@
       "free_body_diagrams",
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_4_b",
@@ -17186,7 +17186,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_4_c",
@@ -17195,7 +17195,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_4_d",
@@ -17204,7 +17204,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_4_e",
@@ -17213,7 +17213,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_4_f",
@@ -17223,7 +17223,7 @@
       "torsion_circular_shafts",
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_4_g",
@@ -17233,7 +17233,7 @@
       "torsion_circular_shafts",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_4_h",
@@ -17242,7 +17242,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_ese2025_75ac63_4_i",
@@ -17251,7 +17251,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_tutorial_7e1a53_1_a",
@@ -17269,7 +17269,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_7e1a53_2_a",
@@ -17278,7 +17278,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_tutorial_7e1a53_2_b",
@@ -17287,7 +17287,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_7e1a53_2_c",
@@ -17297,7 +17297,7 @@
       "force_vectors_moments",
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_7e1a53_2_d",
@@ -17306,7 +17306,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_1_a",
@@ -17324,7 +17324,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_1_c",
@@ -17333,7 +17333,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_1_d",
@@ -17343,7 +17343,7 @@
       "equivalent_force_systems",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_1_e",
@@ -17352,7 +17352,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_1_f",
@@ -17361,7 +17361,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_2_a",
@@ -17370,7 +17370,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_2_b",
@@ -17379,7 +17379,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_2_c",
@@ -17388,7 +17388,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_2_d",
@@ -17397,7 +17397,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_2_e",
@@ -17406,7 +17406,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_3_a",
@@ -17415,7 +17415,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_3_b",
@@ -17425,7 +17425,7 @@
       "static_indeterminacy",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_3_c",
@@ -17434,7 +17434,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_3_d",
@@ -17443,7 +17443,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_3_e",
@@ -17453,7 +17453,7 @@
       "free_body_diagrams",
       "beams_frames_loading"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_3_f",
@@ -17462,7 +17462,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_3_g",
@@ -17472,7 +17472,7 @@
       "equilibrium_equations",
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_4_a",
@@ -17481,7 +17481,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_4_b",
@@ -17490,7 +17490,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_4_c",
@@ -17499,7 +17499,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_4_d",
@@ -17508,7 +17508,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_4_e",
@@ -17517,7 +17517,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_4_f",
@@ -17526,7 +17526,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2025_7ff209_4_g",
@@ -17553,7 +17553,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial2026_809809_1_a",
@@ -17562,7 +17562,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_tutorial2026_809809_1_b",
@@ -17580,7 +17580,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial2026_809809_1_d",
@@ -17589,7 +17589,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial2026_809809_2_e",
@@ -17598,7 +17598,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_88b836_1_a",
@@ -17618,7 +17618,7 @@
       "dry_friction",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_88b836_1_b_ii",
@@ -17628,7 +17628,7 @@
       "dry_friction",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_88b836_2_a",
@@ -17638,7 +17638,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_88b836_2_b",
@@ -17656,7 +17656,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_other_88b836_2_d",
@@ -17665,7 +17665,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_other_91816f_1_a",
@@ -17674,7 +17674,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_other_91816f_1_b",
@@ -17683,7 +17683,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_other_91816f_1_c",
@@ -17692,7 +17692,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_other_91816f_1_d",
@@ -17701,7 +17701,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_91816f_2_b",
@@ -17710,7 +17710,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_91816f_2_c",
@@ -17719,7 +17719,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_other_91816f_2_d",
@@ -17728,7 +17728,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex04_tutorial_922f4f_1",
@@ -17738,7 +17738,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_tutorial_922f4f_2_a",
@@ -17747,7 +17747,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_tutorial_922f4f_2_b",
@@ -17756,7 +17756,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_99c804_1_a",
@@ -17766,7 +17766,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2026_99c804_1_b",
@@ -17775,7 +17775,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_99c804_1_c",
@@ -17785,7 +17785,7 @@
       "equilibrium_equations",
       "beams_frames_loading"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_99c804_1_d",
@@ -17794,7 +17794,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_mse2026_99c804_2_a",
@@ -17803,7 +17803,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_99c804_2_b",
@@ -17812,7 +17812,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2026_99c804_2_c",
@@ -17821,7 +17821,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_99c804_2_d",
@@ -17830,7 +17830,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_99c804_2_e",
@@ -17848,7 +17848,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2026_99c804_3_h",
@@ -17857,7 +17857,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2026_99c804_3_h_2",
@@ -17866,7 +17866,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_mse2026_99c804_3_b",
@@ -17875,7 +17875,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_99c804_3_c",
@@ -17884,7 +17884,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_mse2026_99c804_3_d",
@@ -17893,7 +17893,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_99c804_3_e",
@@ -17902,7 +17902,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_99c804_3_f",
@@ -17911,7 +17911,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2026_99c804_4_a",
@@ -17920,7 +17920,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2026_99c804_4_b",
@@ -17929,7 +17929,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_99c804_4_c",
@@ -17939,7 +17939,7 @@
       "static_indeterminacy",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_99c804_4_d",
@@ -17948,7 +17948,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2026_99c804_4_e",
@@ -17957,7 +17957,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_99c804_4_f",
@@ -17966,7 +17966,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_99c804_4_g",
@@ -17976,7 +17976,7 @@
       "equilibrium_equations",
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_9d06d8_1_a",
@@ -17985,7 +17985,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_tutorial_9d06d8_1_b",
@@ -17995,7 +17995,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_9d06d8_1_c",
@@ -18004,7 +18004,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_9d06d8_2",
@@ -18013,7 +18013,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_quiz_9ec101_a",
@@ -18022,7 +18022,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_quiz_9ec101_b",
@@ -18031,7 +18031,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_quiz_9ec101_c",
@@ -18040,7 +18040,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_quiz_9ec101_d",
@@ -18049,7 +18049,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_quiz_9ec101_e",
@@ -18068,7 +18068,7 @@
       "equivalent_force_systems",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_quiz_9ec101_g",
@@ -18077,7 +18077,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_a2644e_1",
@@ -18086,7 +18086,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_1_a",
@@ -18095,7 +18095,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_1_b",
@@ -18104,7 +18104,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_1_c",
@@ -18113,7 +18113,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_1_d",
@@ -18122,7 +18122,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_1_e",
@@ -18131,7 +18131,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_1_f",
@@ -18140,7 +18140,7 @@
     "tested_micro_skills": [
       "centroids"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_2_a",
@@ -18149,7 +18149,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_2_b",
@@ -18158,7 +18158,7 @@
     "tested_micro_skills": [
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_2_c",
@@ -18168,7 +18168,7 @@
       "equilibrium_equations",
       "beams_frames_loading"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_3_a",
@@ -18177,7 +18177,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_3_b",
@@ -18186,7 +18186,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_3_c",
@@ -18195,7 +18195,7 @@
     "tested_micro_skills": [
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_3_d",
@@ -18205,7 +18205,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_3_e",
@@ -18215,7 +18215,7 @@
       "equilibrium_equations",
       "force_vectors_moments"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_3_f",
@@ -18224,7 +18224,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_3_g",
@@ -18233,7 +18233,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_4_a",
@@ -18242,7 +18242,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_4_b",
@@ -18251,7 +18251,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_4_c",
@@ -18260,7 +18260,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_4_d",
@@ -18269,7 +18269,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_4_e",
@@ -18278,7 +18278,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_4_f",
@@ -18287,7 +18287,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_4_g",
@@ -18296,7 +18296,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_mse2026_b9f5c8_4_h",
@@ -18315,7 +18315,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial2026_bf95ac_1_a",
@@ -18324,7 +18324,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_tutorial2026_bf95ac_1_b",
@@ -18342,7 +18342,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial2026_bf95ac_1_d",
@@ -18351,7 +18351,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial2026_bf95ac_2_a",
@@ -18360,7 +18360,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_tutorial2026_bf95ac_2_b",
@@ -18378,7 +18378,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial2026_bf95ac_2_d",
@@ -18387,7 +18387,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial2026_bf95ac_2_e",
@@ -18397,7 +18397,7 @@
       "sfd_bmd",
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_tutorial_cfeb2b_1",
@@ -18406,7 +18406,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_cfeb2b_2",
@@ -18415,7 +18415,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_cfeb2b_3",
@@ -18424,7 +18424,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_cfeb2b_4",
@@ -18433,7 +18433,7 @@
     "tested_micro_skills": [
       "truss_method_of_sections"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_cfeb2b_5",
@@ -18443,7 +18443,7 @@
       "equilibrium_equations",
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_1_a",
@@ -18452,7 +18452,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_1_b",
@@ -18470,7 +18470,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_1_d",
@@ -18479,7 +18479,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_1_e",
@@ -18488,7 +18488,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_1_f",
@@ -18498,7 +18498,7 @@
       "sfd_bmd",
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_2_a",
@@ -18507,7 +18507,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_2_b",
@@ -18525,7 +18525,7 @@
     "tested_micro_skills": [
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_2_d",
@@ -18534,7 +18534,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_2_e",
@@ -18543,7 +18543,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_2_f",
@@ -18552,7 +18552,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_2_g",
@@ -18562,7 +18562,7 @@
       "normal_shear_stress",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_3_a",
@@ -18571,7 +18571,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_3_b",
@@ -18580,7 +18580,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_3_c",
@@ -18589,7 +18589,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_3_d",
@@ -18598,7 +18598,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_3_e",
@@ -18607,7 +18607,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_3_f",
@@ -18616,7 +18616,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_3_g",
@@ -18625,7 +18625,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_3_h",
@@ -18634,7 +18634,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_3_i",
@@ -18643,7 +18643,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_4_a",
@@ -18652,7 +18652,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_4_b",
@@ -18661,7 +18661,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_4_c",
@@ -18670,7 +18670,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_4_d",
@@ -18679,7 +18679,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_4_e",
@@ -18688,7 +18688,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_4_f",
@@ -18697,7 +18697,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_4_g",
@@ -18706,7 +18706,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2025_db20cc_4_h",
@@ -18715,7 +18715,7 @@
     "tested_micro_skills": [
       "area_moment_of_inertia"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_1_a",
@@ -18724,7 +18724,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_1_b",
@@ -18742,7 +18742,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_1_d",
@@ -18751,7 +18751,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_1_e",
@@ -18760,7 +18760,7 @@
     "tested_micro_skills": [
       "sfd_bmd"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_1_f",
@@ -18770,7 +18770,7 @@
       "sfd_bmd",
       "equivalent_force_systems"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_2_a",
@@ -18780,7 +18780,7 @@
       "free_body_diagrams",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_2_b",
@@ -18789,7 +18789,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_2_c",
@@ -18798,7 +18798,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_2_d",
@@ -18807,7 +18807,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_2_e",
@@ -18816,7 +18816,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_3_a",
@@ -18834,7 +18834,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_3_c",
@@ -18843,7 +18843,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_3_d",
@@ -18852,7 +18852,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_3_e",
@@ -18861,7 +18861,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_3_f",
@@ -18870,7 +18870,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_3_g",
@@ -18879,7 +18879,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_3_h",
@@ -18888,7 +18888,7 @@
     "tested_micro_skills": [
       "torsion_circular_shafts"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_4_a",
@@ -18897,7 +18897,7 @@
     "tested_micro_skills": [
       "free_body_diagrams"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_4_b",
@@ -18906,7 +18906,7 @@
     "tested_micro_skills": [
       "static_indeterminacy"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_4_c",
@@ -18915,7 +18915,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_4_d",
@@ -18924,7 +18924,7 @@
     "tested_micro_skills": [
       "stress_strain_relation"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_4_e",
@@ -18933,7 +18933,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_ese2024_e8dd3c_4_f",
@@ -18943,7 +18943,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_tutorial_ed5fe8_1a",
@@ -18952,7 +18952,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.3
   },
   {
     "question_id": "q_mex04_tutorial_ed5fe8_1b",
@@ -18961,7 +18961,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_ed5fe8_1c",
@@ -18970,7 +18970,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_tutorial_ed5fe8_1d",
@@ -18979,7 +18979,7 @@
     "tested_micro_skills": [
       "truss_method_of_joints"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_tutorial_ed5fe8_2",
@@ -18989,7 +18989,7 @@
       "static_indeterminacy",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_other_2b738b_1_1",
@@ -18998,7 +18998,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_2",
@@ -19007,7 +19007,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_3",
@@ -19017,7 +19017,7 @@
       "axially_loaded_members",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_4",
@@ -19027,7 +19027,7 @@
       "axially_loaded_members",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_5",
@@ -19045,7 +19045,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_7",
@@ -19055,7 +19055,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_other_2b738b_1_8",
@@ -19075,7 +19075,7 @@
       "equivalent_force_systems",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_10",
@@ -19085,7 +19085,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_11",
@@ -19095,7 +19095,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_12",
@@ -19115,7 +19115,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_14",
@@ -19125,7 +19125,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_15",
@@ -19134,7 +19134,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_mex04_other_2b738b_1_16",
@@ -19143,7 +19143,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_17",
@@ -19152,7 +19152,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_18",
@@ -19180,7 +19180,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.2
   },
   {
     "question_id": "q_mex04_other_2b738b_1_21",
@@ -19208,7 +19208,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_24",
@@ -19218,7 +19218,7 @@
       "normal_shear_stress",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_25",
@@ -19228,7 +19228,7 @@
       "normal_shear_stress",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_26",
@@ -19247,7 +19247,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_28",
@@ -19257,7 +19257,7 @@
       "normal_shear_stress",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_29",
@@ -19277,7 +19277,7 @@
       "cauchy_formula",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_31",
@@ -19307,7 +19307,7 @@
       "cauchy_formula",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_other_2b738b_1_34",
@@ -19337,7 +19337,7 @@
       "cauchy_formula",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_other_2b738b_1_37",
@@ -19367,7 +19367,7 @@
       "truss_method_of_joints",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_40",
@@ -19377,7 +19377,7 @@
       "truss_method_of_joints",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_41",
@@ -19397,7 +19397,7 @@
       "truss_method_of_joints",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_2b738b_1_43",
@@ -19406,7 +19406,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.6
   },
   {
     "question_id": "q_mex04_other_2b738b_1_44",
@@ -19425,7 +19425,7 @@
       "normal_shear_stress",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_46",
@@ -19435,7 +19435,7 @@
       "normal_shear_stress",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_47",
@@ -19444,7 +19444,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_48",
@@ -19453,7 +19453,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_49",
@@ -19463,7 +19463,7 @@
       "axially_loaded_members",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_50",
@@ -19473,7 +19473,7 @@
       "axially_loaded_members",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_51",
@@ -19484,7 +19484,7 @@
       "normal_shear_stress",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_2b738b_1_52",
@@ -19495,7 +19495,7 @@
       "normal_shear_stress",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_2b738b_1_53",
@@ -19506,7 +19506,7 @@
       "axially_loaded_members",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_54",
@@ -19517,7 +19517,7 @@
       "axially_loaded_members",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_55",
@@ -19528,7 +19528,7 @@
       "normal_shear_stress",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_2b738b_1_56",
@@ -19539,7 +19539,7 @@
       "normal_shear_stress",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 1.0
   },
   {
     "question_id": "q_mex04_other_2b738b_1_57",
@@ -19558,7 +19558,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_59",
@@ -19567,7 +19567,7 @@
     "tested_micro_skills": [
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_60",
@@ -19577,7 +19577,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "q_mex04_other_2b738b_1_61",
@@ -19596,7 +19596,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_63",
@@ -19605,7 +19605,7 @@
     "tested_micro_skills": [
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_64",
@@ -19615,7 +19615,7 @@
       "cauchy_formula",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_65",
@@ -19625,7 +19625,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_mex04_other_2b738b_1_66",
@@ -19635,7 +19635,7 @@
       "equilibrium_equations",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_67",
@@ -19645,7 +19645,7 @@
       "normal_shear_stress",
       "equilibrium_equations"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_68",
@@ -19655,7 +19655,7 @@
       "normal_shear_stress",
       "axially_loaded_members"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.4
   },
   {
     "question_id": "q_mex04_other_2b738b_1_69",
@@ -19665,7 +19665,7 @@
       "cauchy_formula",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.9
   },
   {
     "question_id": "q_mex04_other_2b738b_1_70",
@@ -19675,7 +19675,7 @@
       "cauchy_formula",
       "normal_shear_stress"
     ],
-    "difficulty_weight": 0.5
+    "difficulty_weight": 0.8
   },
   {
     "question_id": "n_mex04_699a1f_ef3f23f0_d1",
