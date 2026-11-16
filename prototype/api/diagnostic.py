@@ -33,10 +33,11 @@ PRIOR_MEAN = {  # what we know before asking, in logits (0 = an average question
 }
 PER_SUBJECT_MAX = 3
 PER_SUBJECT_MIN = 2
-# Cap swept over all 63 synthetic students (python -m evals.p2 --cap N, 16 Nov): on the topics it asked, belief RMSE
-# with the check vs none was 4: 0.262/0.261, 6: 0.265/0.264, 8: 0.240/0.252. Only 8 moved belief toward truth, so
-# 8 it is (median 8 questions, about 2 minutes). The gain is small because the simulated claims are already close
-# to truth; real claims are noisier. A proposal for tech-2 (trail 5), not a settled number.
+# Swept over all 63 synthetic students, 3 seeds each (python -m evals.p2 --subjects S --cap N --seed K, 16 Nov).
+# Belief RMSE on the asked topics, check vs no check, mean gain: 2 subjects x 6 questions 1.5%, 3x6 3.0%, 3x8 2.7%,
+# 4x8 4.1% (2.5 to 5.3% across seeds, the only setting positive on every seed). So 4 subjects and 8 questions.
+# The gain is far below the plan's 20% bar. Likely cause, not yet checked: two or three diagnostic_quiz answers move
+# the engine's belief very little. A finding for tech-2 (trail 5), not a number to tune here. Time is not measured.
 STAGE_A_CAP = 8
 MAX_SUBJECTS = 4
 STRONG_AT = 0.70  # chance of solving an average question; at or above: "strong"

@@ -1,4 +1,4 @@
-# Prototype 1
+# Prototype 2
 
 A study plan that re-plans on what a student has shown, and says why. It joins three parts that were built apart:
 
@@ -34,6 +34,27 @@ For development without Docker for the app: `docker compose -f prototype/compose
 Tests: `pytest prototype/api/tests` (needs the `db` service up). They include an egress test: a full run connects to nothing but the database and the model provider.
 
 Dev tracing (D015, never in the submission): put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` in `prototype/.env`, then `docker compose -f compose.yaml -f compose.tracing.yaml up --build` from `prototype/`. Each API request becomes one trace with its model calls nested inside, with sizes and token counts but no prompt text. `/api/admin/status` says whether tracing is on and why. Tests always run with tracing off.
+
+## New in prototype 2: onboarding, the check, and evals
+
+**Onboarding.** On the home page, press "I'm new". Eight short steps: consent, a first name, your semester (earlier core courses come pre-ticked; untick any you haven't passed), your goal, what you've already learned, a short adaptive check, your time, and the Professor's tone. Then the reveal shows what your answers showed, what you said that isn't checked yet, and your first plan. A refresh resumes where you were.
+
+- The check asks up to 8 questions over at most 4 subjects, 2 or 3 each, each picked from the answers so far. "Don't know" is always there. Answers are written as `diagnostic_quiz` evidence, so they move belief but never prove a topic on their own.
+- New students are saved in Postgres and survive a restart. `up.sh reset` removes them and restores the 63 seed students.
+- Grades and limits come later, from a card on the Plan tab. A grade below a pass puts the course back into the plan.
+
+**Evals.** One command, no model calls, its own database (`funda_eval`), so the demo data is untouched:
+
+```sh
+docker compose -f prototype/compose.yaml up -d db
+python -m evals.p2              # E1 and E2 on all 63 synthetic students
+python -m evals.p2 --tests      # also E3, the API contract tests
+python -m evals.p2 --upload     # also send the run to Langfuse (dev only)
+```
+
+It prints a pass or fail line per bar and writes `evals/out/p2_results.json`, which is the record. E1 asks whether the check moves belief toward each student's hidden truth on the topics it asked. E2 asks whether every onboarded student gets a sound first plan.
+
+**Seeing runs in Langfuse.** With the `LANGFUSE_*` keys in `prototype/.env`, `--upload` creates the dataset `p2-onboarding-diagnostic` (one item per synthetic student, ids and numbers only) and records the run under it, named by commit and time. Open your `LANGFUSE_HOST`, project `funda-dev`, then Datasets, `p2-onboarding-diagnostic`, Runs. Each run has a score per student and run-level scores for every bar, so runs can be compared side by side. Without keys, `--upload` says so and sends nothing.
 
 ## A 3-minute walk-through
 
