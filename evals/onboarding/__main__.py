@@ -41,10 +41,11 @@ def _setup_env() -> None:
     import psycopg
 
     base = os.environ.get("DATABASE_URL") or "postgresql://funda:funda@127.0.0.1:5433/funda"
-    url = base.rsplit("/", 1)[0] + "/funda_eval"
+    name = os.environ.get("P1_EVAL_DB", "funda_eval")  # a unique name lets two eval runs go at once
+    url = base.rsplit("/", 1)[0] + "/" + name
     with psycopg.connect(base, connect_timeout=3, autocommit=True) as c:
-        if not c.execute("SELECT 1 FROM pg_database WHERE datname='funda_eval'").fetchone():
-            c.execute("CREATE DATABASE funda_eval")
+        if not c.execute("SELECT 1 FROM pg_database WHERE datname=%s", (name,)).fetchone():
+            c.execute(f'CREATE DATABASE "{name}"')
     os.environ["DATABASE_URL"] = url
     os.environ["P1_DATA_DIR"] = tempfile.mkdtemp(prefix="p2eval-")
     os.environ["LLM_MODEL"] = ""  # no model: the evals measure code, not wording
@@ -148,8 +149,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--only", help="comma-separated student ids")
     ap.add_argument("--cap", type=int, help="try another question cap for the check (a sweep; default: the app's)")
     ap.add_argument("--subjects", type=int, help="try another number of subjects checked (a sweep; default: the app's)")
+    ap.add_argument("--version", type=int, choices=(1, 2),
+                    help="onboarding version to run (default: P1_ONBOARDING_V, else 1)")
+    ap.add_argument("--out", help="where to write the results (default: evals/out/onboarding_results.json)")
     ap.add_argument("--seed", type=int, default=0, help="seed for the hidden truth and the simulated answers")
     a = ap.parse_args(argv)
+    if a.version:
+        os.environ["P1_ONBOARDING_V"] = str(a.version)
     from prototype.api import diagnostic
 
     if a.cap:
@@ -166,15 +172,16 @@ def main(argv: list[str]) -> int:
     _ids = _random.Random(f"p2-drafts-{a.seed}")
     onboarding.uuid = type("SeededUuid", (), {"uuid4": staticmethod(lambda: _uuid.UUID(int=_ids.getrandbits(128)))})
     result = run(a.only.split(",") if a.only else None, a.seed)
-    result.update(cap=diagnostic.STAGE_A_CAP, subjects=diagnostic.MAX_SUBJECTS, seed=a.seed)
+    result.update(version=int(os.environ.get("P1_ONBOARDING_V", "1")), cap=diagnostic.STAGE_A_CAP, subjects=diagnostic.MAX_SUBJECTS, seed=a.seed)
     if a.tests:
         t = subprocess.run([sys.executable, "-m", "pytest", "-q", "prototype/api/tests"], cwd=ROOT,
                            capture_output=True, text=True)
         last = (t.stdout.strip().splitlines() or [""])[-1]
         result["summary"]["bars"]["E3 API and onboarding contract tests pass"] = t.returncode == 0
         result["summary"]["e3_tests"] = last
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    out = Path(a.out) if a.out else OUT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2), encoding="utf-8")
     s = result["summary"]
     print(f"onboarding evals at {result['git']}: {s['finished']}/{s['students']} students, {result['seconds']} s")
     for k, v in s.items():
@@ -184,7 +191,7 @@ def main(argv: list[str]) -> int:
     for k, v in s["bars"].items():
         print(f"  {'PASS' if v else 'FAIL'}  {k}")
     print(f"  ({s['note']})")
-    print(f"written: {OUT.relative_to(ROOT)}")
+    print(f"written: {out}")
     if a.upload:
         print(upload(result))
     return 0 if all(s["bars"].values()) else 1

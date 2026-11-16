@@ -59,6 +59,10 @@ class Subject:
     name: str
     basis: str  # comfortable | passed | a_little | none: where the prior comes from
     items: list[Item] = field(default_factory=list)
+    # v2 only. prior_mu: the prior mean in logits, set from grades in code (None: the basis table above).
+    # chain: topic -> (its prerequisites, its dependents), both limited to this subject's topics (None: v1 selection).
+    prior_mu: float | None = None
+    chain: dict[str, tuple[frozenset, frozenset]] | None = None
 
 
 def difficulty_logit(d: int | float | None) -> float:
@@ -82,9 +86,15 @@ def p_right(theta: float, item: Item, dont_know: bool = False) -> float:
     return c + (1.0 - c) / (1.0 + math.exp(-(theta - item.difficulty)))
 
 
-def posterior(basis: str, answers: list[tuple[Item, bool, bool]]) -> list[float]:
-    """Weights over GRID. answers: (item, correct, dont_know)."""
-    mu = PRIOR_MEAN.get(basis, PRIOR_MEAN["none"])
+def grade_prior_mu(m0: float) -> float:
+    """A starting belief in [0, 1] (the engine's own blend of a grade and the cohort mean) as a prior mean in logits."""
+    m0 = min(0.95, max(0.05, m0))
+    return math.log(m0 / (1.0 - m0))
+
+
+def posterior(basis: str, answers: list[tuple[Item, bool, bool]], prior_mu: float | None = None) -> list[float]:
+    """Weights over GRID. answers: (item, correct, dont_know). prior_mu overrides the basis table (v2: from grades)."""
+    mu = prior_mu if prior_mu is not None else PRIOR_MEAN.get(basis, PRIOR_MEAN["none"])
     logw = [-0.5 * ((t - mu) / PRIOR_SD) ** 2 for t in GRID]
     for item, correct, dk in answers:
         for i, t in enumerate(GRID):
@@ -125,8 +135,38 @@ def next_item(subject: Subject, answers: list[tuple[Item, bool, bool]], seed: st
     if not left:
         return None
     fresh = [i for i in left if i.micro not in asked_t] or left  # spread over different topics first
-    theta = mean_theta(posterior(subject.basis, answers))
+    theta = mean_theta(posterior(subject.basis, answers, subject.prior_mu))
+    if subject.chain is not None:
+        return _mid_chain(subject, answers, fresh, theta, seed)
     return min(fresh, key=lambda i: (-round(information(theta, i), 6), _tiebreak(seed, i.item_id)))
+
+
+def resolved_topics(subject: Subject, answers: list[tuple[Item, bool, bool]]) -> set[str]:
+    """Topics an answer already settles (ALEKS-style): a right answer marks the topic and what lies below it
+    (its prerequisites) as likely known; a wrong one marks the topic and what lies above it (its dependents) as
+    likely unknown. Asked topics count too."""
+    out: set[str] = set()
+    for item, correct, _ in answers:
+        below, above = (subject.chain or {}).get(item.micro, (frozenset(), frozenset()))
+        out |= {item.micro} | set(below if correct else above)
+    return out
+
+
+def _mid_chain(subject: Subject, answers, fresh: list[Item], theta: float, seed: str) -> Item:
+    """v2: ask on the middle of a prerequisite chain, so one answer says something at both ends. For each topic
+    still open, count the open topics below it and above it; the middle is where both counts are high. Ties go to
+    the most informative question, then a stable order."""
+    chain = subject.chain or {}
+    done = resolved_topics(subject, answers)
+    open_ = {i.micro for i in subject.items} - done
+    pool = [i for i in fresh if i.micro in open_] or fresh
+
+    def key(i: Item):
+        below, above = chain.get(i.micro, (frozenset(), frozenset()))
+        nb, na = len(below & open_), len(above & open_)
+        return (-min(nb, na), -(nb + na), -round(information(theta, i), 6), _tiebreak(seed, i.item_id))
+
+    return min(pool, key=key)
 
 
 def subject_done(subject: Subject, answers: list[tuple[Item, bool, bool]]) -> str | None:
