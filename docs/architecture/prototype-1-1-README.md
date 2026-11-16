@@ -12,6 +12,12 @@ Branch `wbs/2.5-prototype-1-1`, stream 2 (tech-pm). Plan state as of 16 Nov. Not
 | 4 | `prototype-1-1-part6-llm-and-context.md` | tech-3's model door, context, memory and Professor gold eval; section F lists the lines it changes in Parts 3–5 |
 | 5 | `prototype-1-1-part7-full-retrieval.md` | **Read this before reviewing the order.** Full retrieval (S0–S6, hybrid, RAG, page citations) is core; the 4.1 re-sync (now at 3f11a8f2, new migration 009); fresh-clone rules for vectors; ME scope; the core and after-core lists; slice targets for 23 Nov, 29 Nov and 4 Dec |
 
+| 6 | `prototype-1-1-part8-review-and-revised-order.md` | **The review of all of the above (17 Nov), and the order now in force (section F).** Where the plan is weak, what other learning products do (with links), the PS line by line as Covered, Partial or Missing, one student through four moments, what the product team needs from the console, the order with acceptance criteria, and edge cases |
+
+**Decided 17 Nov (tech-pm):** Part 8's order replaces Part 7's. Hybrid search waits for its own sweep. The Mechanical planner (C0) stays after core.
+
+Part 4 also gained P6 on 17 Nov: what the student sees for each behaviour.
+
 ## Source documents (copied unchanged, for reference)
 
 | File | From |
@@ -38,6 +44,9 @@ Not in git: tech-2's `Engine-Loop-Improvements.pdf`, which Part 4 summarises wit
 | One world per programme (C0), and ME goals | tech-2, tech-1, product lead |
 | Levels shown to students, auto-archive, thinking fold, panel ships | product lead |
 | Langfuse lab out of events-only mode | tech-3 |
+| A Mechanical student with a software goal (the PRD's lead student). Default for speed: C0 stays after core and the demo leads with a CSE student. Other choice: bring C0 forward, about 2 days in stream 5's code | both leads, with tech-2 |
+| Part 8's S1–S6 and Part 4's P6 (what the student sees), through D008 | product lead |
+| Owners and dates for the 10 PS lines that are in no part (Part 8, section C) | both leads |
 
 ## Known facts checked on 16 Nov
 

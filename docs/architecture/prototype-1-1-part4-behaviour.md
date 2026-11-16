@@ -120,6 +120,23 @@ Built Part 2 differs from the review in five places. v2 is **judged against v1 o
 | After onboarding | The check can be skipped; claims stay "you said" | Week one opens with 5-minute checks on anything still unsure (T3). Unsure means check, never skip | Meeting |
 | Two kinds of knowing | One score | "Understands" and "can implement" tested separately, and implementing only when the goal needs it | Meeting |
 
+## P6. What the student sees for each behaviour (added 17 Nov; proposed)
+
+P0 to P5 say what the engine reads and changes. This table says what the student is shown, so no behaviour changes the plan silently and none is turned into a verdict. Part 8 (section D) walks one student through four of these moments and lists the small builds as S1 to S6.
+
+| Behaviour we read | What the student sees | Never |
+| --- | --- | --- |
+| Slow and right (T8) | "You get these right. A few quick ones to make them faster." | A lower mastery, or the word "slow" |
+| Away for a while (T9) | Strength bars a little lower, and one short restart session first | A count of missed days, or a pile of overdue work |
+| A weak check (T2) | The change, its reason in one sentence, and "Was this right? Yes / Not this" | A raw trigger code, or a change with no reason |
+| Many hints, or fast wrong answers | "Want me to walk through one first?" | A penalty, or "you're guessing" |
+| The same proven topic again and again (T1) | "You've already got this. Keep it, or move on?" | A silent archive, unless the product lead picks auto |
+| Said it, never tested (T3) | "You told us you know this. Two quick questions to count it." | Treating the claim as proof, or as a lie |
+| A review comes due (T11) | One short card, with the last time it was seen | More than 8 a week (D017) |
+| A flagged generated question | "Thanks. This one won't count, right or wrong, until we've looked." | A wrong key costing the student, or flags used to keep only right answers |
+
+These are product proposals: they go to the product lead through D008 (trail #4) before any is built. Each sentence is written once, in one file, with one sentence per trigger. A test fails when a trigger has none (Part 8, S1). Copy goes through `/humanizer` and the no-guilt grader (P1 #6).
+
 ## P1. The test panel (stream 2; the lead's notes, every item kept)
 
 > How the panel looks, the cohort home screen, student journeys, fast-forward modes and automated testing with Langfuse are in Part 5 (`docs/architecture/prototype-1-1-part5-admin-and-testing.md`). Everything below stays as is.

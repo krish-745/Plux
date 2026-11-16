@@ -2,6 +2,8 @@
 
 > Part of `docs/architecture/prototype-1-1-plan.md`. Written 16 Nov by tech-pm. **This replaces the "proposed cut line" in Part 5.** That line was tech-pm-session's own estimate, not a rule or a team decision. tech-pm has asked for a fully working prototype that follows tech-1's retrieval plan, so retrieval moves into the core.
 
+> **17 Nov: tech-pm accepted Part 8's order** (`prototype-1-1-part8-review-and-revised-order.md`, section F). Each step's content and done-when lines below still hold. What changed: the order and slices follow Part 8; step 7 is split, so side-question answers ship on keyword search first (R7a) and the vector half (R7c) is built only if the sweep (R7b) beats keyword search by E5's bar; steps 4 and 10 are built once, in the last slice; step 11's simulator and S0–S2 sit just below the line.
+
 ## What changes
 
 | Before (Parts 3 and 5) | Now |
@@ -12,6 +14,8 @@
 | One cut line | Two tiers: **core** (must ship in 1.1) and **after core** (ships if time allows, in the order listed) |
 
 ## Re-sync first: 4.1 moved again today
+
+> Checked again 17 Nov: 4.1 is at e05d5a84. The only new commits are a merge of main (ops and handoff files). `kb/`, `kg/` and `pipeline/` are unchanged since 3f11a8f2, so the notes below still hold.
 
 `wbs/4.1-knowledge-graphs` is now at 3f11a8f2, two commits past 00ae118:
 - `778c4b0b` puts elective slots, L-T-P-C, the summer flag, each skill's home course and its source into Postgres, so the planner can read them. That covers most of R8's disk reads.
@@ -101,6 +105,8 @@ The deadline is **6 Dec** (`ops/status.md`), about 14 working days from 17 Nov. 
 That is about 5 days over for one person. The way to close it without cutting core:
 - **tech-1 builds S0–S2 and the vector side of R7 (S5–S6) on their own branch, in parallel.** It's their plan, they own those files, and they are already iterating on it. We sync, as on 16 Nov. That saves about 4 days here and removes the cross-stream edits.
 - **The console (step 10) starts with the cohort grid and student journey only.** The charts come in a second pass.
+
+> **Reviewed 17 Nov (Part 8):** steps 1–6 add up to 8.5 days against the 6 days left before 23 Nov. Part 8, section F proposes another order of the same steps, with hybrid search gated on its own sweep and the student-facing changes moved up. tech-pm accepted it on 17 Nov, so the targets below are replaced by Part 8's slices A, B and C.
 
 **Slice targets:**
 - **23 Nov:** steps 1–6 (repair, isolation, panel, door, kind A and sources on the website).

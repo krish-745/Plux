@@ -10,6 +10,9 @@
 >
 > **Part 6** (`docs/architecture/prototype-1-1-part6-llm-and-context.md`) takes in tech-3's LLM and context work from `wbs/3.1-kb-ingest`: the model door (cache, cap, cost log, fake model, thinking), conversation context budgets, typed student memory, and the Professor gold eval with its baseline (0 made up, 0 hits). Its section F lists the lines it changes in Parts 3–5, including Langfuse traces in place of dataset runs.
 
+>
+> **Part 8** (`docs/architecture/prototype-1-1-part8-review-and-revised-order.md`, 17 Nov) reviews Parts 2 to 7 against the PS and against other learning products. It lists the weak points, classes every PS line as Covered, Partial or Missing, and proposes an order with acceptance criteria. tech-pm accepted its order on 17 Nov: R7 splits into R7a (keyword RAG), R7b (the sweep) and R7c (vectors, only if the sweep wins).
+
 ## Context
 
 Prototype 1 (`wbs/2.4-prototype-v1`) runs the whole loop for 3 seeded students. The I-503 review and the 16 Nov meeting found the biggest gap at the start of the loop. **Assess** is weak. No new student can join from the website: the home page only picks one of 3 students. There is no diagnostic: the Elo check in `engine/diagnose.py` isn't wired in. A claim like "I know a little DSA" is spread evenly over a whole card and never tested.
@@ -252,6 +255,7 @@ The user's request was to implement tech-1's plan on this branch, so (a) is the 
 - The student's programme picks `cs` or `me`, and each of those sees its own graph plus `common`.
 - Each goal picks its own graph. `founder` and `design` see only themselves.
 - A CS student with a founder goal therefore needs two calls: `cs` for the programme's skills and `founder` for the goal's. Merge the two by rank and keep each result's `graph` tag.
+- Added 17 Nov: a Mechanical student with a Software or AI goal gets `me` for the programme and `cs` for the goal, merged the same way (D016).
 - New helper `graphs_for(student) -> list[str]` in `prototype/api`. The retrieval functions keep `graph` required with no default, as in S3.
 
 ### R2. Source coverage first (a gate)
@@ -381,4 +385,5 @@ S4 needs the pieces in `work/<graph>/04_chunks`, and those aren't in git (0 file
 12. Part 5's checks (end of `prototype-1-1-part5-admin-and-testing.md`) pass.
 13. Part 6's checks (end of `prototype-1-1-part6-llm-and-context.md`) pass.
 13b. Part 7's "fully functional" checks (end of `prototype-1-1-part7-full-retrieval.md`) pass.
+13c. Every PS line that Part 8 (section C) marks Missing has an owner and a task, or a lead's written "not in 1.1". Part 8's edge cases (section G) each have a test or a suite row.
 14. `/advisor` before calling 1.1 done. Then post the E1 to E4 table as a trail finding.

@@ -38,6 +38,8 @@ Gaps that change the plan:
 
 The first thing the admin sees. It's built from saved runs, never computed on page load.
 
+> **Proposed 17 Nov (Part 8, section E):** the console opens on a **"Who needs attention?" list**, and this grid becomes the second view. Every view is titled with the question it answers, carries one line of plain words written by code, shows how many students each number covers with a **Simulated** tag, and has one main button. Part 8 gives the eight views as questions, the plain labels for engine terms, and what replaces what. It adds no charts to the list below.
+
 **The grid:** rows are programmes (`cs`, `me`, "no graph"), columns are goals (SDE, AI, Founder, Designer, no goal). Each cell shows:
 - student count;
 - median mastery on goal skills, and its change since the last run;
@@ -47,6 +49,8 @@ The first thing the admin sees. It's built from saved runs, never computed on pa
 - a small sparkline of mastery over the run.
 
 Empty cells (ME × SDE, ME × AI, every "no graph" cell) show why they're empty.
+
+> **Drift flagged 17 Nov, not resolved here:** D016 says Mechanical students reach the Software and AI goals from the CSE pool at plan time, so ME × SDE and ME × AI shouldn't be empty. 6 seed students are in those cells (4 SDE, 2 AI), and the PRD's lead student is one of that kind. See Part 8, point 7b.
 
 **Charts below the grid** (each with a table view, for reading exact numbers):
 
@@ -74,6 +78,7 @@ Opened from any cell, chart or table row. Students are shown by a plain label (P
 4. **Plan now.** The week, the semester plan, and why each item is there.
 5. **Parameters.** Part 4 P2's adaptive values: "default → now, because …".
 6. **Compare.** Pin two runs or two students and see them side by side.
+7. **What the student told us** (proposed 17 Nov). Their "Not this" taps on plan changes and their question flags, in the timeline next to the change or question they belong to (Part 8, S5 and S6). It is the only part of this page that isn't the engine talking about the student.
 
 ## D. Fast-forward, done several ways
 
@@ -128,17 +133,20 @@ Scoped to `/admin`, with its own layout. The student app's design is unchanged.
 - Light and dark mode, and it still works at phone width (tables scroll inside their card).
 - **Before building:** load the `design`, `ui-craft` and `dataviz` skills, and keep chart colours to the `dataviz` palette.
 
-**Patterns to borrow** (from memory, not checked this session; check each before copying):
+**Patterns to borrow** (first written from memory. Rows marked "17 Nov" were found by a web search on that date and read as search summaries; **the pages themselves weren't opened**, so open one before copying from it. The rest are still unchecked):
 
 | Product | Pattern | Checked |
 | --- | --- | --- |
-| Langfuse, Braintrust | Experiment runs side by side with score diffs per item | not checked |
+| Langfuse, Braintrust | Experiment runs side by side with score diffs per item | Langfuse: datasets, experiments and annotation queues where a person scores replies, 17 Nov ([docs](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)). Braintrust not checked |
 | Grafana | One time-range picker driving every panel; small-multiples | not checked |
 | Amplitude, Mixpanel | Retention curves and cohort tables by start week | not checked |
-| ALEKS teacher reports | Class mastery pie and per-student learning progress | not checked |
-| Khan Academy teacher dashboard | Skill-by-student mastery grid by level | not checked |
+| ALEKS teacher reports | Class mastery pie and per-student learning progress | 17 Nov: the pie shows class progress by topic area; the Time and Topic report opens on one week and drills down to a student's answers ([basics](https://www.mheducation.com/support/aleks-support-center/knowledge/aleks-reports-basics.html), [guide](https://www.mheducation.com/unitas/school/explore/sites/aleks/reports-time-and-topic-report.pdf)) |
+| Khan Academy teacher dashboard | Skill-by-student mastery grid by level | 17 Nov, partly: mastery progress sits under a class Progress view, and the product has changed its reports, so read the current page before copying ([help](https://support.khanacademy.org/hc/en-us/articles/360031123551-How-can-I-monitor-Mastery-progress-)) |
+| ASSISTments reports (added) | Hardest problems first; CSV export | 17 Nov, vendor page ([reports](https://www.assistments.org/data-reports)) |
 | Linear, Vercel dashboards | Dense, quiet UI; keyboard navigation; one accent | not checked |
 | PostHog | A per-user event timeline you can scrub | not checked |
+
+Reviews of learner dashboards (Jivet et al., [LAK'18](https://dx.doi.org/10.1145/3170358.3170421); Bodily and Verbert, 2017) report weak grounding in learning theory and mixed reactions to peer comparison. Part 8, section E takes one design rule from that area, one button per view. The rule is our reading, not a quoted finding.
 
 ## What the T020 experiments mean for this console
 
