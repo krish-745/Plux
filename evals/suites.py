@@ -42,6 +42,15 @@ def onboarding(**_) -> dict:
     return {"status": "PASS" if r.returncode == 0 else "FAIL", "summary": tail[:200]}
 
 
+def side_questions(**_) -> dict:
+    """E6 / A4: 20 side questions through the Professor on its own database; needs the compose `db` service. Runs with
+    LLM_FAKE=1 here (template answers); `python -m evals.side_questions --real` is the opt-in real-model run. Not in --quick."""
+    r = subprocess.run([sys.executable, "-m", "evals.side_questions"], cwd=ROOT, capture_output=True, text=True,
+                       env={**os.environ, "PYTHONPATH": str(ROOT), "PYTHONDONTWRITEBYTECODE": "1", "LLM_FAKE": "1"})
+    tail = (r.stdout.strip().splitlines() or r.stderr.strip().splitlines() or [""])[-1]
+    return {"status": "PASS" if r.returncode == 0 else "FAIL", "summary": tail[:200]}
+
+
 def injection(**_) -> dict:
     from evals.injection import run as inj
 
@@ -52,7 +61,7 @@ SUITES = {
     "onboarding": onboarding,
     "professor_gold": _slot("professor_gold", "the Professor gold set (E4)"),
     "sources": sources,
-    "side_questions": _slot("side_questions", "side questions (E6)"),
+    "side_questions": side_questions,
     "injection": injection,
 }
 QUICK = ("injection",)  # plus the harness's own students and events checks, run in evals/__main__.py

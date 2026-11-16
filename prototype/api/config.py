@@ -157,3 +157,12 @@ def get_door_settings() -> DoorSettings:
         timeout_by_effort=_int_map(env("LLM_TIMEOUT_BY_EFFORT", "low=20,medium=45,high=90")),
         data_dir=p1.data_dir,
     )
+
+
+def chat_passage_tokens() -> int:
+    """CHAT_PASSAGE_TOKENS (Part 6 L2): the budget for retrieved note passages in one chat prompt, so RAG never pushes
+    out the summary or the recent turns. Proposed 2,000; E6 tunes it."""
+    try:
+        return max(100, int(os.environ.get("CHAT_PASSAGE_TOKENS", "2000")))
+    except ValueError:
+        return 2000
