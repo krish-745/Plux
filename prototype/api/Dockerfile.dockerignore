@@ -8,8 +8,14 @@
 !kb/migrations/**
 !prototype/__init__.py
 !prototype/api/**
+!evals/students/profiles/**
+!evals/students/named/**
 **/__pycache__
 **/.env
 **/*.log
 prototype/api/tests
 kg/spikes
+# the old copy of the students, hidden truth included: the seed now comes from evals/students (visible only)
+experiments/prototype_1/data/real/students/hidden
+experiments/prototype_1/data/real/students/profiles
+experiments/prototype_1/data/real/students/named

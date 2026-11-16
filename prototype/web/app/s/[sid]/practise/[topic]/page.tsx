@@ -19,7 +19,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   Dialog,
   DialogClose,
@@ -31,23 +30,14 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-  FieldTitle,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Progress } from "@/components/ui/progress"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { AnswerControl } from "@/components/funda/answer-control"
 import { ChangeCard } from "@/components/funda/change-card"
+import { MathText } from "@/components/funda/math-text"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
 import { post, type BlockDetail, type Question, type Result, type SubmitOut } from "@/lib/api"
@@ -55,12 +45,6 @@ import { refreshAll, useApi } from "@/lib/use-api"
 import { cn } from "@/lib/utils"
 
 type Draft = { response?: number | number[] | string; hints: string[]; seconds: number; shown?: Result }
-const LETTERS = "ABCDEFGH"
-const FORMAT_WORDS: Record<string, string> = {
-  mcq: "Pick one",
-  msq: "Pick every one that's right",
-  numeric: "Type a number",
-}
 
 function answered(q: Question, d?: Draft) {
   if (!d) return false
@@ -137,111 +121,12 @@ function Reveal({ r }: { r: Result }) {
       {r.answer && (
         <p>
           <span className="font-medium">Answer: </span>
-          {r.answer}
+          <MathText text={r.answer} />
         </p>
       )}
-      {r.solution && <p className="whitespace-pre-line text-muted-foreground">{r.solution}</p>}
+      {r.solution && <MathText text={r.solution} className="block whitespace-pre-line text-muted-foreground" />}
       {!r.answer && !r.solution && <p className="text-muted-foreground">No worked answer is stored for this one.</p>}
     </div>
-  )
-}
-
-function AnswerControl({
-  q,
-  value,
-  onChange,
-  disabled,
-}: {
-  q: Question
-  value: Draft["response"]
-  onChange: (v: Draft["response"]) => void
-  disabled: boolean
-}) {
-  const opts = q.options ?? []
-  if (q.format === "mcq" && opts.length) {
-    return (
-      <FieldSet>
-        <FieldLegend variant="label">{FORMAT_WORDS.mcq}</FieldLegend>
-        <RadioGroup
-          value={typeof value === "number" ? String(value) : ""}
-          onValueChange={(v) => onChange(Number(v))}
-          disabled={disabled}
-        >
-          {opts.map((o, i) => (
-            <FieldLabel key={i} htmlFor={`${q.item_id}-o${i}`}>
-              <Field orientation="horizontal">
-                <RadioGroupItem value={String(i)} id={`${q.item_id}-o${i}`} />
-                <FieldContent>
-                  <FieldTitle className="font-normal">
-                    <span className="font-medium text-muted-foreground">{LETTERS[i]}.</span> {o}
-                  </FieldTitle>
-                </FieldContent>
-              </Field>
-            </FieldLabel>
-          ))}
-        </RadioGroup>
-      </FieldSet>
-    )
-  }
-  if (q.format === "msq" && opts.length) {
-    const sel = Array.isArray(value) ? value : []
-    return (
-      <FieldSet>
-        <FieldLegend variant="label">{FORMAT_WORDS.msq}</FieldLegend>
-        <FieldGroup data-slot="checkbox-group" className="gap-3">
-          {opts.map((o, i) => (
-            <FieldLabel key={i} htmlFor={`${q.item_id}-c${i}`}>
-              <Field orientation="horizontal">
-                <Checkbox
-                  id={`${q.item_id}-c${i}`}
-                  checked={sel.includes(i)}
-                  disabled={disabled}
-                  onCheckedChange={(c) => onChange(c ? [...sel, i].sort() : sel.filter((x) => x !== i))}
-                />
-                <FieldContent>
-                  <FieldTitle className="font-normal">
-                    <span className="font-medium text-muted-foreground">{LETTERS[i]}.</span> {o}
-                  </FieldTitle>
-                </FieldContent>
-              </Field>
-            </FieldLabel>
-          ))}
-        </FieldGroup>
-      </FieldSet>
-    )
-  }
-  if (q.format === "numeric") {
-    return (
-      <Field>
-        <FieldLabel htmlFor={`${q.item_id}-n`}>{FORMAT_WORDS.numeric}</FieldLabel>
-        <Input
-          id={`${q.item_id}-n`}
-          inputMode="decimal"
-          className="num max-w-xs"
-          value={typeof value === "string" ? value : ""}
-          onChange={(e) => onChange(e.target.value)}
-          disabled={disabled}
-          autoComplete="off"
-        />
-        <FieldDescription>Units are fine to include. Close answers count, within the key&apos;s precision.</FieldDescription>
-      </Field>
-    )
-  }
-  return (
-    <Field>
-      <FieldLabel htmlFor={`${q.item_id}-t`}>Your answer</FieldLabel>
-      <Textarea
-        id={`${q.item_id}-t`}
-        value={typeof value === "string" ? value : ""}
-        onChange={(e) => onChange(e.target.value)}
-        disabled={disabled}
-        rows={4}
-      />
-      <FieldDescription>
-        The app can&apos;t grade written answers yet, so this one won&apos;t count as evidence. Write it out, then
-        compare with the worked answer.
-      </FieldDescription>
-    </Field>
   )
 }
 
@@ -481,8 +366,8 @@ export default function PractisePage() {
             Question {idx + 1} of {open.length}
           </CardDescription>
           <CardTitle className="text-base leading-relaxed font-normal whitespace-pre-line">
-            {q.stem && <span className="mb-2 block text-muted-foreground">{q.stem}</span>}
-            {q.text}
+            {q.stem && <MathText text={q.stem} className="mb-2 block text-muted-foreground" />}
+            <MathText text={q.text} />
           </CardTitle>
           <CardAction className="flex flex-col items-end gap-1">
             <Badge variant="outline">{q.source === "pyq" ? "Past paper" : "Practice question"}</Badge>

@@ -487,7 +487,7 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str) -> tuple[dic
     tm = facts["time"]["value"]
     passed = facts.get("passed", {}).get("value") or []
     claims = ((facts.get("claims") or {}).get("value") or {}).get("levels", {})
-    subs, _ = _state(w, facts, cs)
+    subs, cs = _state(w, facts, cs)
     sm = {r["code"]: r for r in summary(subs, cs)}
     goal_targets = w.kg.goals[goal].targets
     declared: dict[str, float] = {}

@@ -33,6 +33,10 @@ PRIOR_MEAN = {  # what we know before asking, in logits (0 = an average question
 }
 PER_SUBJECT_MAX = 3
 PER_SUBJECT_MIN = 2
+# Cap swept over all 63 synthetic students (python -m evals.p2 --cap N, 16 Nov): on the topics it asked, belief RMSE
+# with the check vs none was 4: 0.262/0.261, 6: 0.265/0.264, 8: 0.240/0.252. Only 8 moved belief toward truth, so
+# 8 it is (median 8 questions, about 2 minutes). The gain is small because the simulated claims are already close
+# to truth; real claims are noisier. A proposal for tech-2 (trail 5), not a settled number.
 STAGE_A_CAP = 8
 MAX_SUBJECTS = 4
 STRONG_AT = 0.70  # chance of solving an average question; at or above: "strong"

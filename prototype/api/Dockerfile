@@ -23,6 +23,10 @@ COPY kg ./kg
 COPY kb/migrations ./kb/migrations
 COPY prototype/__init__.py ./prototype/__init__.py
 COPY prototype/api ./prototype/api
+# the seed students: the visible synthetic profiles only. Their hidden truth (evals/students/hidden) is for the
+# eval harness and never goes into the image.
+COPY evals/students/profiles ./evals/students/profiles
+COPY evals/students/named ./evals/students/named
 
 RUN useradd -m funda && mkdir -p /data && chown funda /data
 USER funda
