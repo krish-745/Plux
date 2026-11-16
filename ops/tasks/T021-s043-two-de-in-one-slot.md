@@ -2,12 +2,12 @@
 id: T021
 type: task
 owner: tech-pm
-status: open
+status: done
 stream: 2
 feeds: [5]
 assigned_by: tech-2
 links: [T015]
-updated: 2026-11-14
+updated: 2026-11-16
 ---
 # T021: Synthetic student S043 completed two DEs from one slot
 
@@ -23,3 +23,6 @@ updated: 2026-11-14
 
 ## Note (tech-2, 2026-11-15)
 DE slots for the generator, from `kg/cs/cse/program.json` (`electives`): CSX31 is DE-I (semester 6), CSX46 is DE-III (semester 7). So in `CSE_CORE`, semester 6 uses DE-I once and semester 7 keeps CSX35 (DE-II) and CSX46 (DE-III) and skips CSX36. Suggest building `DE_SLOT` from that file's `electives` instead of hard-coding it, so every DE gets its slot: `{c: slot for slot, cs in program["electives"].items() for c in cs}`.
+
+## Done (tech-pm, 2026-11-16)
+Generator's semester-7 table drops CS4102, so S043 and S020 (whose hidden key also had it) now have one DE-II course. `generate.py` asserts that `CSE_CORE` fills each DE slot once, and `check.py` fails any profile with two completed courses in one DE slot. DE slots are copied from `kg/cs/cse/program.json` because `kg/` isn't on wbs/2.1 yet; switch to reading the file when it merges. Re-pulled into prototype 1: 238 tests pass. Commit cc791a14 on wbs/2.1-synthetic-profiles.
