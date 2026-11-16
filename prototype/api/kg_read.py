@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-from prototype.api import db
+from prototype.api import db, sources
 from prototype.api.grading import Key, answer_text, parse_key
 
 def question_id(item_id: str) -> str:
@@ -50,6 +50,11 @@ def key_for(qid: str) -> tuple[Key, dict] | None:
     return parse_key(r["format"], r["answer"], r["options"]), r
 
 
+@lru_cache(maxsize=8192)
+def _sources(qid: str) -> tuple:
+    return (sources.source_of(qid),)
+
+
 def item_public(item_id: str) -> dict | None:
     """What the browser may see before answering."""
     qid = question_id(item_id)
@@ -67,6 +72,7 @@ def item_public(item_id: str) -> dict | None:
         "difficulty": r["difficulty"],
         "source": r["source"],  # pyq | derived | tutorial | assignment
         "gradable": bool(k and k[0].gradable),
+        "sources": list(_sources(qid)),  # R4: where the question came from (never the answer)
     }
 
 
@@ -75,9 +81,10 @@ def item_reveal(item_id: str) -> dict:
     qid = question_id(item_id)
     k = key_for(qid)
     if k is None:
-        return {"answer": None, "solution": None}
+        return {"answer": None, "solution": None, "sources": list(_sources(qid))}
     key, r = k
-    return {"answer": answer_text(key, r["options"], r["answer"]), "solution": r["solution"]}
+    return {"answer": answer_text(key, r["options"], r["answer"]), "solution": r["solution"],
+            "sources": list(_sources(qid))}
 
 
 def solution_steps(item_id: str) -> list[str]:
@@ -102,43 +109,4 @@ def skill_name(skill_id: str) -> str:
     return r["name"] if r else skill_id.replace("_", " ")
 
 
-def skill_notes(skill_id: str, limit: int = 2, max_chars: int = 1800) -> list[dict]:
-    """Lecture notes that cover a skill (covers edges), strongest first. Notes may go into a prompt (decision E)."""
-    with db.cursor() as cur:
-        cur.execute(
-            """SELECT n.id, n.name, left(n.note_text, %s) AS text, e.w
-               FROM kg_edges e JOIN kg_notes n ON n.id = e.src
-               WHERE e.type = 'covers' AND e.dst = %s AND n.note_text IS NOT NULL
-               ORDER BY e.w DESC NULLS LAST, n.id LIMIT %s""",
-            (max_chars, skill_id, limit),
-        )
-        return [dict(r) for r in cur.fetchall()]
-
-
-def skill_courses(skill_id: str) -> list[str]:
-    """Course codes whose topic tree holds the skill (part_of, walked up with recursive SQL, D013)."""
-    with db.cursor() as cur:
-        cur.execute(
-            """WITH RECURSIVE up(id) AS (
-                 SELECT dst FROM kg_edges WHERE src = %s AND type = 'part_of'
-                 UNION SELECT e.dst FROM kg_edges e JOIN up ON e.src = up.id WHERE e.type = 'part_of')
-               SELECT DISTINCT coalesce(c.course_code, c.id) AS code FROM up JOIN kg_courses c ON c.id = up.id
-               ORDER BY 1""",
-            (skill_id,),
-        )
-        return [r["code"] for r in cur.fetchall()]
-
-
-def find_skill(text: str) -> str | None:
-    """The longest skill name (at least 5 letters) that appears in the text, from the whole graph."""
-    if not text:
-        return None
-    with db.cursor() as cur:
-        cur.execute(
-            """SELECT id FROM kg_skills
-               WHERE length(name) >= 5 AND position(lower(split_part(name, ':', 1)) IN lower(%s)) > 0
-               ORDER BY length(split_part(name, ':', 1)) DESC LIMIT 1""",
-            (text,),
-        )
-        r = cur.fetchone()
-    return r["id"] if r else None
+# skill_notes, skill_courses and find_skill moved to retrieve.py (R3, L7): they take a graph now.

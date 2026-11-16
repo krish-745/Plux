@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 
 from experiments.prototype_1 import narrate as N
 
-from prototype.api import db, kg_read, views
+from prototype.api import db, kg_read, retrieve, views  # retrieve: R3/L6-L8 hooks (A3)
 from prototype.api.engine import World
 from prototype.api.explain import humanize, template_for, topic_name
 from prototype.api.llm import get_llm
@@ -109,6 +109,7 @@ class Turn:
     intent: str = ""
     route_source: str = "rules"
     facts: dict = field(default_factory=dict)
+    sources: list = field(default_factory=list)  # R4: what the reply draws on (A3 hook)
 
 
 # ---------------- 1. guard ----------------
@@ -291,13 +292,17 @@ def handle(w: World, t: Turn) -> dict:
         if tid is None and t.facts.get("asked_topic"):
             tid = find_topic(w, t.facts["asked_topic"], t.sid)
         if tid is None:
-            tid = kg_read.find_skill(t.facts.get("asked_topic") or t.text)
+            tid = retrieve.find_skill(retrieve.graphs_for(w.profile(t.sid)), t.facts.get("asked_topic") or t.text)  # A3: L7
         if tid is None:
             return reply("words", "That's outside what I have on file for your courses, so I won't guess. "
                          "Ask about a topic in your week, or open Practise for a hint on the question.",
                          intent="outside_kb")
-        notes = kg_read.skill_notes(tid)
-        facts["topic"] = {"id": tid, "name": topic_name(tid), "taught_in": kg_read.skill_courses(tid)[:5]}
+        gs = retrieve.graphs_for(w.profile(t.sid))  # A3: R3 reads, per graph
+        notes = [n for n in retrieve.merge([retrieve.skill_materials(g, tid, 2, 0, 1800)["notes"] for g in gs], 2)
+                 if n.get("text")]
+        t.sources = retrieve.materials_for(gs, tid, 2, 2)["sources"]
+        facts["topic"] = {"id": tid, "name": topic_name(tid),
+                          "taught_in": [c["course_code"] for g in gs for c in retrieve.skill_courses(g, tid)][:5]}
         facts["notes"] = [n["text"] for n in notes]  # lecture notes, allowed in prompts (decision E)
         tmpl = (f"`{tid}` is taught in " + (", ".join(facts["topic"]["taught_in"]) or "your courses") + ". "
                 + ((notes[0]["text"][:400] + "…") if notes else "I don't have notes on it yet."))
@@ -390,7 +395,7 @@ def emit(t: Turn, r: dict, ms: int) -> None:
             "INSERT INTO p1_turns (student_id, session_id, role, text, intent, source, reply, latency_ms) "
             "VALUES (%s,%s,'professor',%s,%s,%s,%s,%s)",
             (t.sid, t.session, r["text"], r["intent"], r["source"],
-             json.dumps({k: r[k] for k in ("kind", "actions", "cites", "detail")}, default=str), ms),
+             json.dumps({k: r.get(k) for k in ("kind", "actions", "cites", "detail", "sources")}, default=str), ms),
         )
 
 
@@ -400,8 +405,15 @@ def turn(w: World, sid: str, text: str, session: str, screen: str | None = None,
     t = Turn(sid=sid, session=session, text=text or "", screen=screen, topic=topic, item_id=item_id)
     r = guard(t)
     if r is None:
+        fa = retrieve.fact_answer(w.profile(sid), t.text)  # A3: L6 course facts, L8 past papers; code only
+        if fa:
+            t.intent, t.route_source = fa["intent"], "rules"
+            r = reply("words", fa["text"], intent=fa["intent"], cites=fa["cites"])
+            t.sources = fa["sources"]
+    if r is None:
         route(t)
         r = handle(w, t)
+    r["sources"] = r.get("sources") or t.sources  # R4
     r["route"] = t.route_source
     ms = int((time.time() - t0) * 1000)
     r["latency_ms"] = ms

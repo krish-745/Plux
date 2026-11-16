@@ -24,6 +24,16 @@ def _slot(name: str, owner: str):
     return run
 
 
+def sources(**_) -> dict:
+    """R2: share of questions, notes and resources whose source resolves, per graph; fails on a label that leaks a title or path."""
+    from evals.sources.coverage import GRAPHS, run
+
+    r = run()
+    low = {g: {k: v["share"] for k, v in r[g].items() if v["total"]} for g in GRAPHS}
+    leaks = r["_checks"]["labels_containing_a_title_or_dev_path"]
+    return {"status": "FAIL" if leaks else "PASS", "summary": f"label leaks {leaks}; shares {low}", "detail": r}
+
+
 def onboarding(**_) -> dict:
     """E1-E3. Needs the compose `db` service. No model is called. Not in --quick (it builds its own database)."""
     r = subprocess.run([sys.executable, "-m", "evals.onboarding"], cwd=ROOT, capture_output=True, text=True,
@@ -41,7 +51,7 @@ def injection(**_) -> dict:
 SUITES = {
     "onboarding": onboarding,
     "professor_gold": _slot("professor_gold", "the Professor gold set (E4)"),
-    "sources": _slot("sources", "the sources check (E7)"),
+    "sources": sources,
     "side_questions": _slot("side_questions", "side questions (E6)"),
     "injection": injection,
 }
