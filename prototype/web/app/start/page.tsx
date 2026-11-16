@@ -26,9 +26,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { AnswerControl, answered, type AnswerValue } from "@/components/funda/answer-control"
+import { SourceChips } from "@/components/funda/source-chip"
 import { MathText } from "@/components/funda/math-text"
 import { ErrorState, Loading } from "@/components/funda/states"
-import { api, post } from "@/lib/api"
+import { api, post, type Source } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
 // Onboarding, Stage A (docs/product/systems.md 8.6). The server validates and saves every step with its source,
@@ -65,7 +66,7 @@ type CheckQ = {
   done: boolean
   subject?: { code: string; name: string }
   progress: { asked: number; cap: number; subjects: CheckSubject[] }
-  question?: { item_id: string; format: string | null; text: string; stem: string | null; options: string[] | null }
+  question?: { item_id: string; format: string | null; text: string; stem: string | null; options: string[] | null; sources?: Source[] }
   summary?: Checked[]
 }
 type Checked = { code: string; name: string; asked: number; right: number; level: string; words: string; basis: string }
@@ -868,6 +869,7 @@ function Check({ id, cap, onDone }: { id: string; cap: number; onDone: () => voi
             {it.stem && <MathText text={it.stem} className="mb-2 block text-muted-foreground" />}
             <MathText text={it.text} />
           </CardTitle>
+          <SourceChips sources={it.sources} className="mt-2" />
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <AnswerControl q={it} value={value} onChange={setValue} disabled={!!result || busy} />

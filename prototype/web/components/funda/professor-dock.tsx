@@ -19,12 +19,13 @@ import {
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
-import { post, type Action, type ConvRow, type Turn } from "@/lib/api"
+import { post, type Action, type ConvRow, type Source, type Turn } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
+import { SourceChips } from "@/components/funda/source-chip"
 import { useRunAction } from "@/components/funda/actions"
 import { useStudent } from "@/components/funda/student-context"
 
-type Row = { id: string; role: "student" | "professor"; text: string; source?: string | null; actions?: Action[] }
+type Row = { id: string; role: "student" | "professor"; text: string; source?: string | null; sources?: Source[]; actions?: Action[] }
 
 const STARTERS = ["Why did my plan change?", "What should I do next?", "Am I ready for my goal?", "What do I know?"]
 
@@ -73,7 +74,7 @@ export function ProfessorDock() {
         })
         setRows((r) => [
           ...r,
-          { id: `p${Date.now()}`, role: "professor", text: out.text, source: out.source, actions: out.actions },
+          { id: `p${Date.now()}`, role: "professor", text: out.text, source: out.source, sources: out.sources, actions: out.actions },
         ])
       } catch (e) {
         setRows((r) => [
@@ -157,6 +158,7 @@ export function ProfessorDock() {
                             })}
                           </div>
                         )}
+                        {m.role === "professor" && <SourceChips sources={m.sources} />}
                         {m.role === "professor" && sourceWord(m.source) && (
                           <MessageFooter>{sourceWord(m.source)}</MessageFooter>
                         )}

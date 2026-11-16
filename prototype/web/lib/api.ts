@@ -35,6 +35,21 @@ export type Student = {
 
 export type Goal = { id: string; name: string; mapped: boolean }
 
+export type Source = {
+  kind: "pyq" | "tutorial" | "assignment" | "derived" | "note" | "resource" | string
+  label: string
+  course_code: string | null
+  exam: string | null
+  year: number | null
+  number: string | null
+  pages: number[]
+  url: string | null
+  licence: string | null
+  graph: string | null
+  recorded: boolean
+  from: Source[]
+}
+
 export type Resource = { title: string; url: string; role: string; licence: string }
 
 export type PlanItem = {
@@ -44,6 +59,7 @@ export type PlanItem = {
   format: string | null
   gradable: boolean
   source: "pyq" | "derived" | null
+  sources?: Source[]
   done?: boolean
 }
 
@@ -57,6 +73,7 @@ export type Block = {
   assessed: number
   recommended: Resource[]
   checks_left: number | null
+  sources?: Source[]
   done?: boolean
 }
 
@@ -181,6 +198,7 @@ export type Question = {
   difficulty: number | null
   source: "pyq" | "derived"
   gradable: boolean
+  sources?: Source[]
   minutes: number
   done: boolean
 }
@@ -202,6 +220,7 @@ export type Result = {
   answer_text?: string | null
   solution?: string | null
   steps?: string[]
+  sources?: Source[]
 }
 
 export type SubmitOut = {
@@ -228,6 +247,7 @@ export type Turn = {
   source: string | null
   actions: Action[]
   cites: string[]
+  sources?: Source[]
   detail: unknown
   route?: string
   latency_ms?: number
