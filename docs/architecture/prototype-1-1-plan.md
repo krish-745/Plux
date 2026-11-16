@@ -3,6 +3,12 @@
 > Renamed 16 Nov by tech-pm: what was planned as 2.0 and 2.1 is now one release, Prototype 1.1, on branch `wbs/2.5-prototype-1-1`. Part 2 (built) and Part 3 (next) are both in scope.
 >
 > Updated 16 Nov: Part 3 now takes in tech-1's retrieval plan and adds a source on every question, note and plan item, shown on the website. tech-1's plan is copied unchanged to `docs/architecture/kg-retrieval-plan.md`, and `kb/` and `kg/` were synced from `wbs/4.1-knowledge-graphs` at 00ae118. Part 3 records only where 1.1 differs from that plan. Its step numbers are written S0–S7.
+>
+> Updated 16 Nov, later: **Part 4** (`docs/architecture/prototype-1-1-part4-behaviour.md`) makes the loop adapt to each student's behaviour (pace, gaps, skips, hints, repeats, forgetting), lets some fixed numbers drift per student within limits, and turns `/admin` into a test panel with scenario presets and day, week and year views. Sources: tech-2's engine loop review, `docs/architecture/adaptive-difficulty.md`, `docs/architecture/retention-pipeline.md`, and the lead's panel notes.
+>
+> **Part 5** (`docs/architecture/prototype-1-1-part5-admin-and-testing.md`) covers the admin console: a cohort home screen across all five graphs (CS with SDE and AI, ME, Founder, Design, plus `common`), each student's full journey including their onboarding answers, fast-forward modes, automated test suites viewed in Langfuse, a retention curve and charts. It also gives the status of the T020 experiments (I-502) in this prototype.
+>
+> **Part 6** (`docs/architecture/prototype-1-1-part6-llm-and-context.md`) takes in tech-3's LLM and context work from `wbs/3.1-kb-ingest`: the model door (cache, cap, cost log, fake model, thinking), conversation context budgets, typed student memory, and the Professor gold eval with its baseline (0 made up, 0 hits). Its section F lists the lines it changes in Parts 3–5, including Langfuse traces in place of dataset runs.
 
 ## Context
 
@@ -143,7 +149,7 @@ Route `/start` (Next App Router), linked from the home page as "I'm new". The st
 - **Stage B** (asked later, once): a card on the **Plan** tab asks "Add your grades and limits (2 min)". It lists the grade for each ticked course, the credit cap, courses not to take together and the CGPA floor. Submitting re-plans with `T7_ADMIN_EDIT`, or with a new `T8_PROFILE_UPDATE` if tech-2 agrees.
 - Copy goes through `/humanizer`, and the design follows the `design` and `ui-craft` skills.
 
-### W5. Evals that run with one command, viewed in Langfuse (2 days)
+### W5. Evals that run with one command, viewed in Langfuse (2 days; changed by Part 6 E: the lab is events-only, so traces with outcomes on spans, not dataset runs)
 
 - Bring in the harness from `wbs/2.2-harness`. It is stream 2's own branch: merge it, or cherry-pick `evals/__main__.py`, `evals/sim/`, `scorecard.py` and `measures.py`. Fix `make eval` so it calls `python -m evals`.
 - New suite `evals/onboarding/` (pytest plus a runner). **The JSON results file is the source of truth, and Langfuse is the view.**
@@ -261,14 +267,14 @@ The schema already records sources. There's no need to invent a format:
 - Anything that doesn't resolve shows "Source not recorded" in the UI. It is never hidden and never guessed. The gaps go to tech-1 as a list to read, not a task.
 - **Anonymity:** labels are built from `course_code`, `exam`, `year`, `number` and `pages`. They never use `documents.title` or `dev_path`, because titles can name the institute. A document with `dev_only = true` gets a label but no file link. Check: run every label through `scripts/anonymity-check.sh`.
 
-### R3. Kind A and `source_of` (S3, with 1.1's changes)
+### R3. Kind A and `source_of` (S3, with 1.1's changes; changed by Part 6 F: L7 replaces `find_skill`)
 
 - The functions and signatures are exactly S3's: `questions_for`, `skill_materials`, `source_of`, `prereqs`, `goal_skills`, `skill_courses`. Under (b) they live in `prototype/api/retrieve.py`, so tech-1 can lift them into `kb/src/kb/retrieve.py` unchanged. Under (a) they go there directly.
 - `kg_read.py` keeps item lookups and grading keys. Its skill, note and course reads move to `retrieve.py`.
 - S3's foreign-key indexes go into `prototype/api/db.py`'s own migrations under (b), written with `IF NOT EXISTS`, and are noted for tech-1.
 - **Tests:** S3's four (real rows for each graph; every `source` resolves or is flagged; `founder` never sees another graph; `me` never sees `cs`), plus one for the merge across two graphs from R1.
 
-### R4. `sources` in every API payload
+### R4. `sources` in every API payload (changed by Part 6 F: adds `doc_sha`)
 
 One shape for every route:
 
@@ -292,10 +298,25 @@ These routes carry it: diagnostic `check/next` and `check/answer`, practise item
 
 S4 needs the pieces in `work/<graph>/04_chunks`, and those aren't in git (0 files). Until tech-1 ships `kg_note_parts` in the seed, a note is cited by its whole page range. File a task for tech-1 asking for note parts in the seed.
 
-### R7. Size sweep, kind B and RAG (S5, S6)
+**How the page is picked, once parts exist** (tech-1's 16 Nov update, `kg-retrieval-plan-hybrid-update.md` item 5). This changes the design; it is still blocked on the data.
+- Word match only, against the note's original pieces.
+- **For a Professor reply, match the generated answer first, then the question.** The answer reuses the note's wording, so it matches better. This means a reply's page is chosen *after* the answer is written: `sources` on a reply are final only after generation, and the API sends them with the finished reply, not before.
+- **Plan items, materials and check questions have no answer,** so they match on the question text or the skill's name.
+- If no part matches, cite the note's whole page range, as now.
+- Embed the pieces too only if the page hit rate comes out low.
+- E5 reports two page hit rates: **question-match** (free, no model call) and **answer-first** (needs one model call per row through the door, so it runs in the real-model tier only).
 
-- **Gold set:** one set, not two. T018/T012's set is on `wbs/2.2-harness` (`evals/kb_gold.py`, ef5e9a8e), not on this branch. Bring it in, and check its rows still map: tech-1 has since dropped the retrieval and page tables, and the first year moved to `common`. Then merge it with S5's rows (student-style question → skills → note and page), and put it at `kb/src/kb/eval/retrieval_gold.jsonl`, a stream 2 path, rather than `kb/eval/`. The bake-off script goes next to it.
+### R7. Size sweep, kind B and RAG (S5, S6; changed by Part 6 F: tech-3's gold set read only, keyword-only and MiniLM rows in the sweep)
+
+- **Gold set:** see Part 6 F. tech-3's 50 rows are used unchanged (read only), and S5-style rows go in `kb/src/kb/eval/retrieval_gold_extra.jsonl`. The bake-off script sits next to it.
+- **The right skill per row.** tech-3's rows give a document and page, not a skill. For those rows, the right skills are worked out once, in code: the notes on that document whose pages include the gold page, then the skills those notes `covers`. Rows that resolve to no note are `not_in_kb` and are left out of the skill numbers. The extra file's rows name their skills directly. **The denominator is small:** about 18 of 50 targets were reachable on tech-3's copy (re-counted on the 4.1 graphs in R0). So "95%" means "miss at most one row", and a one-row difference is noise.
 - **Sweep:** as S5, using `text-embedding-3-large` through LiteLLM, cut to 3072/1536/1024/512/256, with `-small` as the comparison row. Pick the smallest size within about 2 points of 3072 on recall@5.
+- **Hybrid search, from tech-1's 16 Nov update** (`docs/architecture/kg-retrieval-plan-hybrid-update.md`; its item 3 was missing from the note as shared):
+  - **Merge:** Reciprocal Rank Fusion, each item scoring 1 ÷ (k + rank) from the word list and the meaning list, summed. Start at **k = 60**. The sweep also scores k = 10 and 30; that needs no API calls, since it re-ranks cached results.
+  - **Skills kept from the first search:** not fixed up front. Take the smallest count that catches the right skill for about 95% of rows, then check that the larger pool doesn't make note ranking worse. Lean towards keeping more, since a dropped skill can't be recovered and a wrong note can be ranked down.
+  - **The second search stays:** the first finds the topics, the second finds the passage inside them. It reuses the question's embedding, so it adds no API call.
+  - **Order of tuning, one setting at a time, on the free tier first:** (1) word-match config and query style (Part 6 L7); (2) embedding model and size; (3) k; (4) skills kept. **Tie rule:** a default (k = 60, the current kept count, the current size) stays unless another value beats it by more than one gold row.
+  - **Reranker:** none on notes. An optional one on skills only (below the cut line): the model we already call picks from the top 15–20 skills, through the door. Under `LLM_FAKE`, the daily cap or an outage it falls back to the RRF order, and it counts in the fallback report. **It's added only if** recall@20 minus recall at the kept count is at least 2 reachable rows. That is the "right skill is in the top 20 but not near the top" case, as a number.
 - **Storage and search:** `halfvec`, exact search, no index. This replaces the HNSW bullet from the earlier version of this plan. Vectors go in `kg/seed/vectors.<model>.gz` (or next to the five seeds under (b)), and the app embeds on first start if they're missing, as in S6.
 - **RAG for side questions (A35):** the Professor calls `passages(graph, question)`, answers only from what comes back, and cites each passage with a `Source`. R5 then shows the citations as chips, and the Professor goes back to the plan. When nothing comes back, it says it has no notes on that rather than answering from memory.
 
@@ -312,15 +333,14 @@ S4 needs the pieces in `work/<graph>/04_chunks`, and those aren't in git (0 file
 
 | Eval | Measures | Bar |
 | --- | --- | --- |
-| E5 retrieval | `find_skills` and `passages` on the gold set: recall@5, MRR, page hit rate | Proposal: kind B beats keyword-only on recall@5. The insight records the numbers |
-| E6 side questions | 20 side questions: every claim in the answer cites a passage that contains it (LLM judge), and every citation resolves | Proposal: ≥ 90% grounded, 100% resolvable |
+| E5 retrieval | Per gold row: the rank of the right skill and the right note. Recall@5 and MRR for skills and notes; scores for k = 10, 30 and 60; recall at each kept-skill count (1 to 20); page hit rate, question-match and answer-first separately (R6); reachable vs `not_in_kb` | Proposal: kind B beats keyword-only on recall@5 by more than one row. The insight records every number |
+| E6 side questions (changed by Part 6 F: code checks first) | 20 side questions: every claim in the answer cites a passage that contains it (LLM judge), and every citation resolves | Proposal: ≥ 90% grounded, 100% resolvable |
 | E7 sources | every item served in E1–E3 has a `sources` list. Share that resolves, by graph. No label fails the anonymity check | 100% have the field. The resolve share is reported, not gated, until R2's gaps are fixed |
 | E8 isolation | the S3 leak tests run against the live API | 0 leaks |
 
-### Still in Part 3 from before
+### Moved to Part 4
 
-- "Find my gaps" on demand (up to 12 questions), mastery levels, and questions generated at runtime by difficulty (meeting §4). Generated questions get `kind: derived` sources too.
-- Pacing toward proof (A21) and the trigger fixes (`NO_TRIGGER`, topics added and removed in one week), with tech-2.
+"Find my gaps", mastery levels, runtime questions by difficulty, pacing toward proof (A21) and the trigger fixes are now in Part 4 (`docs/architecture/prototype-1-1-part4-behaviour.md`). Generated questions get `kind: derived` sources (R4).
 
 ### Order
 
@@ -355,4 +375,7 @@ S4 needs the pieces in `work/<graph>/04_chunks`, and those aren't in git (0 file
 8. Part 3: from a fresh volume, all five graphs load in order. `pytest` covers retrieve and isolation (E8 has 0 leaks). `evals/out/source_coverage.json` is written.
 9. Browser: a practise question, a check question, a plan item and a Professor side-question reply each show a source chip. Opening one gives the exam and year, or the pages, or the link. A missing source says so.
 10. E5–E7 are in Langfuse next to E1–E4. The sweep's chosen size is in `ops/insights/` and `.env.example`.
-11. `/advisor` before calling 1.1 done. Then post the E1 to E4 table as a trail finding.
+11. Part 4's checks (end of `prototype-1-1-part4-behaviour.md`) pass.
+12. Part 5's checks (end of `prototype-1-1-part5-admin-and-testing.md`) pass.
+13. Part 6's checks (end of `prototype-1-1-part6-llm-and-context.md`) pass.
+14. `/advisor` before calling 1.1 done. Then post the E1 to E4 table as a trail finding.
