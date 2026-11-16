@@ -2,12 +2,12 @@
 id: T027
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 feeds: [1, 4, 5, 6, 7]
 assigned_by: tech-pm
 links: [T022, T023, T024, T025, T026]
-updated: 2026-11-15
+updated: 2026-11-16
 ---
 # T027: Review prototype 1 against the PS, requirement by requirement
 
@@ -35,3 +35,4 @@ Scope, in order:
   - **Part 2, agent gathers evidence, tech-pm confirms:** the six journey steps for 2 to 3 dissimilar goals, sensible adaptation, mastered not re-taught and completed vs proficient on screen, interest vs evidence and goal change, explanation quality, multi-turn chat, side questions and memory, off-topic and injection replies, cost per session, LLM vs code split and context per call, video covers the journey, product screens (incl. phone width), data and KB write-up, technical write-up.
   - **Part 3, people judge (open items for the leads):** student feel, demo persuasiveness, survey truth and summary (no agent reads raw responses), institute data accuracy, product rationale, design choices, rubric judgement rows, trust in explanations.
   - Next: back up and reset demo state, run Part 1 and collect Part 2 evidence in the same pass.
+- 2026-11-16 (tech-pm): Part 1 and most of Part 2 done in `ops/insights/I-503-prototype-1-vs-ps.md` (54 checks: 28 Yes, 15 Partly, 8 No). Open: browser pass (B3, B6), gap tasks to owners, both leads read it.
