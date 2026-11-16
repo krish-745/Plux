@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Engine Fishbone</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: title, the fish (scrolls inside its own frame on phones), a detail strip for the clicked point, then a meeting script with one block per bone */
+:root {
+  --bg: #f5f6f8; --paper: #ffffff; --ink: #172331; --muted: #5a6776; --line: #d5dbe3;
+  --fish: #7b7f86; --fish-soft: #eceef1; --title: #0f3a4a; --head: #d81b60;
+  --c1: #d4880f; --c2: #9b5de5; --c3: #ef476f; --c4: #2bb3e6; --c5: #b8293d; --c6: #4caf50;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+/* Light only, by request: the page is shared as a PDF and printed */
+:root { color-scheme: light; }
+.points { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 22px; padding-top: 12px; border-top: 1px solid var(--line); }
+.points h3 { grid-column: 1 / -1; font: 600 13px/1.2 var(--body); margin: 0; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.pt { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 2px 10px; font-size: 14px; }
+.pt i { width: 12px; height: 12px; margin-top: 5px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.pt b { font-weight: 600; }
+.pt span { grid-column: 2; color: var(--muted); }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+header { text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(28px, 4.4vw, 44px)/1.1 var(--display); margin: 0; color: var(--title); text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; }
+.frame { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+.frame svg { display: block; min-width: 1100px; width: 100%; height: auto; }
+
+.detail { background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--dc, var(--head)); border-radius: 10px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; min-height: 84px; }
+.detail .lbl { font: 500 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dc, var(--head)); }
+.detail .t { font: 700 17px/1.3 var(--display); }
+.detail .d { margin: 0; color: var(--ink); max-width: 90ch; }
+.hint { font-size: 13px; color: var(--muted); text-align: center; }
+
+h2.sec { font: 700 26px/1.2 var(--display); margin: 14px 0 0; color: var(--title); }
+.intro { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.intro p { margin: 0; max-width: 80ch; }
+.say { font-size: 16.5px; }
+.bones { display: flex; flex-direction: column; gap: 16px; }
+.bone-card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px 28px; scroll-margin-top: 16px; }
+@media (max-width: 820px) { .bone-card { grid-template-columns: minmax(0, 1fr); } }
+.bone-card .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hex { color: #fff; font: 700 13px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 9px 22px; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); }
+.status { font: 500 11px/1 var(--mono); padding: 4px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+.script { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.script p { margin: 0; }
+.mic { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.side h3 { font: 600 13px/1.2 var(--body); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.side ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+.ask li { font-weight: 500; }
+code { font-family: var(--mono); font-size: 12.5px; }
+.close { background: var(--fish-soft); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.close p { margin: 0; max-width: 80ch; }
+.src { font-size: 12.5px; color: var(--muted); }
+
+/* SVG */
+.fish { fill: var(--fish); }
+.spine { stroke: var(--fish); stroke-width: 5; }
+.bone { stroke: var(--fish); stroke-width: 3; stroke-linecap: round; }
+.sub { font: 500 13px var(--body); fill: var(--ink); }
+.node { cursor: pointer; }
+.node polygon { stroke: var(--paper); stroke-width: 2; transition: transform .15s; transform-box: fill-box; transform-origin: center; }
+.node:hover polygon, .node.on polygon { transform: scale(1.35); }
+.node:focus { outline: none; }
+.node:focus-visible polygon { stroke: var(--ink); stroke-width: 3; }
+.node.on text { font-weight: 700; }
+.catlbl text { fill: #fff; font: 700 15px var(--body); letter-spacing: .05em; }
+.catlbl .n { font: 500 12px var(--mono); opacity: .85; }
+.headbox rect { fill: var(--head); }
+.headbox text { fill: #fff; font-family: var(--display); font-weight: 700; }
+.eye { fill: var(--paper); }
+@media (prefers-reduced-motion: reduce) { .node polygon { transition: none; } }
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  body { padding: 0; background: #fff; font-size: 12px; }
+  .wrap { max-width: none; gap: 10px; }
+  header { gap: 2px; }
+  h1 { font-size: 26px; }
+  .lede { font-size: 12px; }
+  .hint, .detail { display: none !important; }
+  .frame { border: none; overflow: visible; break-inside: avoid; }
+  .frame svg { min-width: 0; width: auto; height: 150mm; margin: 0 auto; }
+  .say { font-size: 13px; }
+  .bone-card { padding: 12px 14px; gap: 10px 22px; break-before: page; }
+  .bone-card:first-child { break-before: auto; }
+  .side ul, .pt { font-size: 12px; }
+  .intro, .close, .pt, .side { break-inside: avoid; }
+  h2.sec { break-before: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Stream 5 engine · prototype 1 · for the pipeline meeting</span>
+    <h1>Engine Fishbone</h1>
+    <p class="lede">Everything that has to go right for a student to get a plan that is personal, keeps adapting, and only calls a topic done once it's proven. Bones run in the order a student meets them: 1 to 6.</p>
+  </header>
+
+  <div class="frame"><svg id="fb" viewBox="0 0 1600 900" role="img" aria-label="Fishbone diagram: six bones (onboarding, plan building, evidence to mastery, micro triggers, macro triggers, checks and explanation) feeding the head: a personalised plan that adapts and proves mastery"></svg></div>
+
+  <div class="detail" id="detail" aria-live="polite">
+    <span class="lbl" id="dl">The head of the fish</span>
+    <span class="t" id="dt">A personalised plan that adapts and proves mastery</span>
+    <p class="d" id="dd">Semester plan plus this week's plan, built for one student, changed by evidence, and checked by an independent verifier before the student sees it.</p>
+  </div>
+  <p class="hint">Click any hexagon to see what it means. Click a bone's label to jump to its script.</p>
+
+  <h2 class="sec">Meeting script</h2>
+  <div class="intro">
+    <span class="mic">Opening · say this</span>
+    <p class="say">"Okay, so this is the whole engine on one page. The head of the fish is what we're promising the student: a plan that's made for them, that changes when their results change, and that never says 'you know this' unless they've actually shown it. Each bone is one part that has to work for that to be true. We'll go left to right, which is also the order a student goes through it. One onboarding, two the first plan, three how results turn into mastery, four and five the triggers that change the plan, and six the checks before anything reaches the student. At each bone I'll say what it does, what numbers we're using, and what we still need to decide."</p>
+  </div>
+
+  <div class="bones" id="bones"></div>
+
+  <div class="close">
+    <span class="mic">Closing · say this</span>
+    <p class="say">"So if you remember one thing: the solver builds the plan, the evidence moves the mastery, the triggers decide what changes, and the verifier decides what's allowed out. The LLM never decides any of that. It only reads what the student types and puts our facts into nice words. The plan-building part and the checks are built and tested. The mastery model and the triggers are still a prototype, and the numbers in them aren't tuned yet. That's the main thing we need to agree on today: which of the open questions on each bone we answer now, and who takes them."</p>
+    <p class="say">"One small naming thing. In the knowledge graph we've been saying 'T3 node' for the bottom-level topics, and we also have a trigger called T3. I'd suggest we call graph nodes 'leaf topics' so nobody mixes them up."</p>
+  </div>
+  <p class="src">Sources: <code>experiments/prototype_1/full_pipeline_detailed.md</code> sections 4, 6, 7, 8; <code>docs/PS.md</code> section 5 (data control); <code>ops/insights/I-503-prototype-1-vs-ps.md</code>.</p>
+</div>
+
+<script>
+(function () {
+  const B = [
+    { id: "onboarding", name: "Onboarding", c: "--c1", top: true, x: 600, status: "PROTOTYPE",
+      subs: [
+        ["Transcript grades → strong prior", "A verified course grade seeds the topic's starting belief with weight 3. Starting mastery is the grade, clipped between 0.30 and 0.80. It never makes a topic Proven on its own."],
+        ["Self-claim → weak prior, capped", "\"I know arrays\" seeds a starting belief with weight 2 and is capped. A claim can never make a topic Proven."],
+        ["Starter quiz: ≤ 3 items, rising", "Placement asks at most 3 questions, getting harder, and stops at the first miss. Elo per topic picks the next item."],
+        ["Not everything on day one", "Checking every claim during onboarding would be slow and annoying, so we check a few and leave the rest for later."],
+        ["Unchecked → \"You said so\"", "Topics the student claimed but we haven't checked show as \"You said so\". Trigger T3 picks them up later with quick checks."],
+        ["Semester + goals; course known", "The student gives their semester and goals. The course comes from their programme, so we don't ask for it."]
+      ],
+      say: [
+        "\"So the first bone is onboarding. We start from two things. First, the student's transcript, their real grades. We trust those more, so they become a strong starting guess for each topic in that course. Second, what the student tells us they already know. We treat that as a weak guess. It's capped, and on its own it can never make a topic count as proven.\"",
+        "\"Then we check. We give a few starter questions, at most three per area, getting harder, and we stop at the first miss. But we don't check everything at onboarding, because a forty-question first session is the fastest way to lose a student. So anything they claimed that we haven't checked yet gets marked 'You said so', and we check it later, inside the plan, using trigger T3.\"",
+        "\"We also take their semester and their goals. The course is already known from their programme, so we don't ask.\""
+      ],
+      facts: ["Prior weight: grade 3.0, claim 2.0", "Prior from grade: clip(grade, 0.30, 0.80)", "Placement: ≤ 3 items, stop at first miss", "Priors are set once and never enter the evidence log"],
+      ask: ["How many starter questions before it feels like an exam?", "Which topics must be checked on day one, and which can wait?"] },
+
+    { id: "planning", name: "Plan building", c: "--c2", top: false, x: 600, status: "BUILT",
+      subs: [
+        ["CP-SAT over remaining semesters", "One yes/no choice per course and semester. The solver picks courses that cover the goal's skills, with penalties for risk, delay and filler courses."],
+        ["≤ 28 credits, ≤ 32 contact hrs", "Ordinance caps per semester. First-year courses must be passed before third-year ones. The 16-credit minimum is reported, not enforced."],
+        ["Prereqs, CGPA cut-off, mutex", "Prerequisite courses in earlier semesters, CGPA cut-offs respected, and course pairs that can't go together never land in one semester."],
+        ["No plan? Smallest clash + fixes", "If no valid plan exists, QuickXPlain finds the smallest set of clashing rules. Each suggested fix is re-solved before it's shown."],
+        ["compose(): semester + week", "One function builds every plan. A live event, an admin edit and a replay all go through it and give the same plan."],
+        ["Week: ≤ 35% read, ≥ 50% practice", "Each topic gets a bundle: one lesson (at most 35% of time), one exercise (at least 50%), one checkpoint quiz (about 15%), fitted to the student's weekly hours."]
+      ],
+      say: [
+        "\"Second bone: building the plan. After onboarding, we run CP-SAT. Think of it as a puzzle solver. It looks at every course and every remaining semester and picks the combination that covers the student's goal best while following every rule. Max 28 credits a semester, max 32 contact hours a week, prerequisites before the course that needs them, CGPA cut-offs, and courses that can't be taken together.\"",
+        "\"If there's no valid plan, it doesn't just say 'error'. It finds the smallest set of rules that clash, like 'this course needs CGPA 7.5 and you're at 6.8', and it suggests fixes it has already tested.\"",
+        "\"Then a function called compose builds both the semester plan and the weekly plan in one go. That's important: whether the change came from a quiz, an admin edit or a replay, it goes through the same compose, so we always get the same answer. The week is made of bundles: short reading, mostly hands-on practice, and a small quiz at the end.\""
+      ],
+      facts: ["Same input → byte-identical plan (seed 0, one worker)", "CP-SAT re-solve ≈ 1.4 ms", "Half credits fixed in solver; schema still needs them (T014)"],
+      ask: ["Should the 16-credit minimum be enforced, or just warned?", "Is 35 / 50 / 15 the right split for a week?"] },
+
+    { id: "mastery", name: "Evidence → mastery", c: "--c3", top: true, x: 900, status: "PROTOTYPE",
+      subs: [
+        ["Quiz 1.2 · exercise 1.8 · exam 5", "Each kind of evidence has a base weight. Project is 3.3. Module completion alone grants no mastery."],
+        ["Less weight: retries, slow, guess", "Weight drops with extra attempts and very slow answers. Too fast and under 50% counts only 30% (rapid guess)."],
+        ["Per leaf topic: P(L) + buckets", "Each leaf topic keeps a count of hits and misses plus a probability of mastery, P(L), updated after every result."],
+        ["Forgetting fades idle topics", "Belief decays slowly with time since the last result. Today the decay is applied only when a new result arrives."],
+        ["Routine: P(L) ≥ 0.85, N ≥ 3", "The first gate. Dependents can open once the student is at least 85% likely to have mastered it, with 3 or more checks."],
+        ["Proven: lcb₂₅ ≥ 0.70", "The second gate. Routine, plus a cautious lower estimate of at least 0.70. Leaf topics then roll up into the cards the student sees."]
+      ],
+      say: [
+        "\"Third bone is the heart of it: how results become mastery. Every quiz, exercise, project or exam is evidence, but they don't all count the same. A quiz counts 1.2, an exercise 1.8, a project 3.3, a final exam 5. We also lower the weight if the student needed lots of attempts, took way too long, or answered so fast they were obviously guessing.\"",
+        "\"Every leaf topic in the knowledge graph keeps its own score, basically a running count of hits and misses, and from that a probability that the student has really got it. If they don't touch a topic for a while, that belief fades a little, because people forget.\"",
+        "\"There are two gates. 'Routine' means we're 85% sure, with at least three checks; that's enough to move on. 'Proven' is stricter: even our cautious estimate has to be above 0.70. Only Proven shows as proven to the student. Then the leaf topics roll up into the cards they see on screen.\""
+      ],
+      facts: ["≈ 8% of \"proven\" topics are truly below 0.70", "One weak quiz after good practice barely moves P(L)", "Four weak results take ≈ 7 strong ones to undo", "Constants come from the notes, not fitted (T010 A1)"],
+      ask: ["Is 8% false-proven acceptable for the demo, or do we tighten?", "Should the proven bar and the goal level be set together?"] },
+
+    { id: "micro", name: "Micro triggers", c: "--c4", top: false, x: 900, status: "PROTOTYPE",
+      subs: [
+        ["T1: proven → drop its lessons", "Fast-forward. When a topic becomes Proven, its remaining lessons and basic exercises leave the week."],
+        ["T1: pull next topics forward", "The freed hours go to the next unlocked topics, the ones that depended on it."],
+        ["T2: 2 misses or P(L) < 0.60", "Micro-struggle. Two misses in a row, or a weak result while mastery is under 0.60."],
+        ["T2: RA4KT picks weak prereqs", "RA4KT walks back through the graph and picks the weakest prerequisite topics, foundations first. A plain baseline stays as fallback."],
+        ["T3: claimed done → 2–3 checks", "Completed but unverified. A passed course or a module marked done gets a 15-minute check (three quick items) instead of a lesson."],
+        ["T3: dependents wait for check", "Lessons that build on it are held until the check passes. A failed check brings the lesson back."]
+      ],
+      say: [
+        "\"Bones four and five are the triggers. After every quiz or exercise, we check seven triggers. The first three are 'micro': they only change this week's plan, never the semester.\"",
+        "\"T1 is fast-forward. If the student proves they already know a topic, we take its lessons and questions out of the week and pull the next topics forward into that time.\"",
+        "\"T2 is micro-struggle. Two misses in a row, or mastery dropping under 60%. Then RA4KT walks back through the knowledge graph and finds which prerequisite topics are weak, and adds those to the week, basics first. Just to be clear: it adds prerequisite topics, not new courses.\"",
+        "\"T3 is completed-but-unverified. The student says they've done it, or passed the course, but we haven't seen proof. So instead of a lesson, we give two or three quick checks, about fifteen minutes. Anything that builds on that topic waits until they pass.\""
+      ],
+      facts: ["T2 fires on ≈ 40% of events on real data", "RA4KT mostly picks the same prereqs as the baseline", "T3 unlock rule \"routine\" awaits the tech lead", "T3 cut one test week from 480 to 115 planned minutes"],
+      ask: ["Is T2 firing on 40% of events too noisy?", "Keep RA4KT, or ship the simpler baseline?"] },
+
+    { id: "macro", name: "Macro triggers", c: "--c5", top: true, x: 1200, status: "PROTOTYPE",
+      subs: [
+        ["T4: < 20% chance of goal level", "Interest–evidence divergence. After 4 or more results on a goal topic, the chance of reaching the goal level is under 20%."],
+        ["T4: A close gap · B switch goal", "Option A: extra work on weak prerequisites until the estimate reaches 0.75. Option B: the goal the evidence fits best, with a preview. Nothing changes until the student picks."],
+        ["T5: core course can't be dropped", "Student override. Rejecting a compulsory course is refused; the engine offers to request an exception instead."],
+        ["T5: elective → best replacement", "Dropping an elective, department elective or IDE removes it and the solver picks the best valid replacement."],
+        ["T6: new goal → CP-SAT re-solve", "Goal switch. The semester plan is solved again for the new goal. Skill states are kept."],
+        ["T7: admin edit → replay history", "PS: admin can edit profiles, scores and course data, and the buddy must reflect it at once. We replay the student's evidence log with the edit."]
+      ],
+      say: [
+        "\"The other four triggers are 'macro'. They can change the semester plan, so CP-SAT runs again.\"",
+        "\"T4 is when interest and evidence disagree. The student wants, say, an ML goal, but after at least four results the chance of reaching the level that goal needs is under 20%. We give them two options. Option A: put in extra work on the weak basics to close the gap, and we tell them honestly how much work. Option B: switch to the goal their results fit best, with a preview of what changes. We don't change anything until they choose.\"",
+        "\"T5 is student override. If they try to drop a compulsory course, we say no and explain why; they can only request an exception. If it's an elective, a department elective or an IDE, we drop it and suggest the best replacement.\"",
+        "\"T6 is goal switch: new goal, so we run the solver again for a new semester plan. And T7 is admin edit. The PS says an admin must be able to edit student profiles, scores and course data, and the buddy has to reflect it immediately. We do that by replaying the student's history with the edit applied. If two triggers fire together, the order is T7, T6, T5, T2, T3, T1, and T4 last.\""
+      ],
+      facts: ["Priority: T7 › T6 › T5 › T2 › T3 › T1 › T4", "Admin edit + replay of 400 events ≈ 43 ms", "In the app, Adminer edits don't reach the planner yet (I-503 A13)"],
+      ask: ["Is 20% the right threshold for the T4 offer?", "Who fixes the planner reading graph.json instead of Postgres?"] },
+
+    { id: "checks", name: "Checks & explanation", c: "--c6", top: false, x: 1200, status: "BUILT",
+      subs: [
+        ["Verifier shares no code w/ solver", "A second, separate check. A test fails if it imports the solver or OR-Tools."],
+        ["Fails → never saved or shown", "Credit, prerequisite, CGPA, mutex, ordinance caps, the 60% practice ratio, no invented course codes, and the coverage statement."],
+        ["Every change → new plan version", "A plan is saved only when it actually changes, with the trigger that caused it."],
+        ["PlanDelta: what changed and why", "Courses added, removed or moved, topics gained or lost, and any open T4 offer."],
+        ["Evidence log = source of truth", "Mastery state is only a cache; replaying the log rebuilds it exactly."],
+        ["Template text; LLM polishes only", "Explanations are built from facts. The LLM only rewrites the wording, and any invented course code falls back to the template."]
+      ],
+      say: [
+        "\"Last bone: checks. Every plan, new or changed, goes through a verifier that shares no code with the solver. It's like having a second person check the maths. If the plan breaks any rule, wrong credits, missing prerequisite, made-up course code, too little practice, it's never saved and the student never sees it.\"",
+        "\"If it passes, we save it as a new version and record exactly what changed and which trigger caused it. Then we explain it in plain words. The explanation is built from facts in a template; the LLM is only allowed to polish the wording. And the student's evidence history is the source of truth, so we can always rebuild everything from it.\""
+      ],
+      facts: ["Property test: 40 random requests all validate clean", "360 random walks, 6,393 plan versions, 0 failures", "Narration check misses wrong numbers; no timeout yet"],
+      ask: ["Do we need the LLM polish at all for the demo, or just the template?"] }
+  ];
+
+  // ---------- diagram ----------
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("fb");
+  const mk = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  const cv = v => `var(${v})`;
+  const SY = 450, LT = 128, LB = 772, DX = 270;
+  const dl = document.getElementById("dl"), dt = document.getElementById("dt"), dd = document.getElementById("dd"), box = document.getElementById("detail");
+
+  // tail
+  mk("path", { d: "M30,292 L232,428 L232,472 L30,608 L118,450 Z", class: "fish" });
+  // spine
+  mk("line", { x1: 225, y1: SY, x2: 1300, y2: SY, class: "spine" });
+  // head
+  mk("path", { d: "M1288,262 C1420,272 1530,350 1580,446 L1478,470 L1536,520 C1470,612 1390,660 1288,668 Q1318,450 1288,262 Z", class: "fish" });
+  mk("circle", { cx: 1400, cy: 330, r: 11, class: "eye" });
+  const hb = mk("g", { class: "headbox" });
+  mk("rect", { x: 1300, y: 386, width: 200, height: 118, rx: 10 }, hb);
+  [["PERSONALISED PLAN", 418, 15], ["that adapts and", 446, 17], ["proves mastery", 470, 17], ["semester + week", 492, 12]]
+    .forEach(([t, y, s]) => { const tx = mk("text", { x: 1400, y, "font-size": s, "text-anchor": "middle" }, hb); tx.textContent = t; });
+
+  const hexPts = (cx, cy, r) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 3 * i; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(" ");
+  const nodes = [];
+  function show(lbl, t, d, color, el) {
+    nodes.forEach(n => n.classList.remove("on"));
+    if (el) el.classList.add("on");
+    box.style.setProperty("--dc", color); dl.textContent = lbl; dt.textContent = t; dd.textContent = d;
+  }
+
+  B.forEach((b, bi) => {
+    const yEnd = b.top ? LT : LB, xEnd = b.x - DX;
+    mk("line", { x1: b.x, y1: SY, x2: xEnd, y2: yEnd, class: "bone" });
+
+    // label: elongated hexagon, linked to its script
+    const w = Math.max(212, b.name.length * 10 + 64), h = 40;
+    const ly = b.top ? yEnd - h : yEnd;
+    const a = mk("a", { href: "#" + b.id, class: "catlbl" });
+    mk("polygon", { points: `${xEnd - w / 2},${ly + h / 2} ${xEnd - w / 2 + 14},${ly} ${xEnd + w / 2 - 14},${ly} ${xEnd + w / 2},${ly + h / 2} ${xEnd + w / 2 - 14},${ly + h} ${xEnd - w / 2 + 14},${ly + h}`, fill: cv(b.c) }, a);
+    const tx = mk("text", { x: xEnd, y: ly + 26, "text-anchor": "middle" }, a);
+    const n = mk("tspan", { class: "n" }, tx); n.textContent = (bi + 1) + "  ";
+    const nm = mk("tspan", {}, tx); nm.textContent = b.name.toUpperCase();
+
+    b.subs.forEach(([s, d], i) => {
+      const f = 0.17 + 0.71 * i / (b.subs.length - 1);
+      const y = yEnd + (SY - yEnd) * f, x = xEnd + (b.x - xEnd) * f;
+      const g = mk("g", { class: "node", tabindex: 0, role: "button", "aria-label": s });
+      mk("polygon", { points: hexPts(x, y, 10), fill: cv(b.c) }, g);
+      const t = mk("text", { x: x - 18, y: y + 4.5, "text-anchor": "end", class: "sub" }, g); t.textContent = s;
+      const go = () => show(`${bi + 1} · ${b.name}`, s, d, cv(b.c), g);
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      nodes.push(g);
+    });
+  });
+
+  // ---------- script cards ----------
+  const wrap = document.getElementById("bones");
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  B.forEach((b, bi) => {
+    const sec = document.createElement("section");
+    sec.className = "bone-card"; sec.id = b.id;
+    sec.innerHTML = `
+      <div class="top"><span class="hex" style="background:${cv(b.c)}">${bi + 1} · ${esc(b.name)}</span><span class="status">${b.status}</span></div>
+      <div class="script"><span class="mic">Say this</span>${b.say.map(p => `<p class="say">${esc(p)}</p>`).join("")}</div>
+      <div class="side">
+        <div><h3>Numbers behind it</h3><ul>${b.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
+        <div class="ask"><h3>Ask the room</h3><ul>${b.ask.map(q => `<li>${esc(q)}</li>`).join("")}</ul></div>
+      </div>
+      <div class="points"><h3>The six points on this bone</h3>${b.subs.map(([s, d]) => `<div class="pt"><i style="background:${cv(b.c)}"></i><b>${esc(s)}</b><span>${esc(d)}</span></div>`).join("")}</div>`;
+    wrap.appendChild(sec);
+  });
+})();
+</script>
+
+</head>
+</html>
