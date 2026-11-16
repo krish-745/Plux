@@ -157,11 +157,7 @@ def test_seeds_share_a_database(test_dsn, monkeypatch):
         # every link, with its weight where graph.json has one (requires, covers, tests, needs, derived_from, part_of)
         bad = [(e["from"], e["to"]) for e in g["edges"] if (e["from"], e["to"], e["type"]) not in edges
                or "w" in e and float(edges[e["from"], e["to"], e["type"]]) != e["w"]]
-        # shortcut: one row can't hold two weights. These kg/common questions also test a cs-only skill, so the common
-        # load scales their common link to 1.0 (build.py prune_shared) while cs reads 0.5 and 0.3. Upgrade to a
-        # per-graph weight if more appear.
-        assert set(bad) <= {("q_csx03_quiz2011_434010_a40_e", "splay_trees"),
-                            ("q_csx03_ese2014_024187_1h", "step_counting")}, (out, len(bad), bad[:3])
+        assert not bad, (out, len(bad), bad[:3])
         want = {n["id"]: (n["format"], n.get("marks")) for n in g["nodes"] if n.get("type") == "question"}
         got = {i: qs.get(i) and (qs[i][0], None if qs[i][1] is None else float(qs[i][1])) for i in want}
         assert got == want, (out, [i for i in want if got[i] != want[i]][:3])

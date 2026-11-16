@@ -3,8 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
-from kg.build import (build, check_items, check_questions, graph_files, level_cycles, level_sizes, levels, load_items,
-                      module_for, program_view, prune_shared)
+from kg.build import (build, check_items, check_questions, check_weights, graph_files, level_cycles, level_sizes, levels,
+                      load_items, module_for, program_view, prune_shared)
 
 HERE = Path(__file__).parent / "cs"  # the CSE graph (D014); load_items() reads it too, FUNDA_GRAPH defaults to cs
 COMMON = Path(__file__).parent / "common"  # the first year and the IDE/HSS pool, read by both cs and me
@@ -111,10 +111,13 @@ class TwoGraphs(unittest.TestCase):
         import kg.build as b
         root, b.ROOT = b.ROOT, self.ME
         try:
-            self.assertEqual(prune_shared(qfiles, nfiles, {"a"}), 2)
+            self.assertEqual(prune_shared(qfiles, nfiles, {"a"}), (2, {"q1"}))
         finally:
             b.ROOT = root
-        self.assertEqual(qfiles[key]["questions"], [{"id": "q1", "tests": [{"skill": "a", "w": 1.0}]}])
+        self.assertEqual(qfiles[key]["questions"], [{"id": "q1", "tests": [{"skill": "a", "w": 0.5}]}])  # as tagged
+        where = f"{key}: q1"
+        self.assertEqual(check_weights(where, qfiles[key]["questions"][0]["tests"], False), [])
+        self.assertTrue(check_weights(where, qfiles[key]["questions"][0]["tests"], True))  # an unpruned one must sum to 1
 
 
 class Rules(unittest.TestCase):
