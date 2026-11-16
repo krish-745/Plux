@@ -55,6 +55,77 @@ Explain target users, problem being solved, survey findings, design decisions, s
 | 4. Technical solution write-up | **No** | Only build plans exist (`docs/architecture/PrototypePlan_v1.md`), not the write-up the PS asks for | Part 3 |
 | 5. Product rationale | **Waiting** | A person's judgement | Part 3 |
 
+### Each deliverable in plain words, and where to see it in the app
+
+**How to open the app.** Run `sh prototype/up.sh`, then open `localhost:3000`. Pick a student card. S028 (Software engineer) shows the most. Every student page has a top bar with three tabs (**Today**, **Plan**, **What you know**), an **Ask the Professor** button, a light/dark switch and an **Admin** button.
+
+**Status words** (right-hand column): **Pass** means the check passed. **Partial** means some of it works; the brackets say what is missing. **No** means it is missing or the check failed. **Not checked** means nobody has tested it yet. **Waiting** means it isn't built yet or belongs to another stream. The codes in brackets (A19, B6 and so on) point to the full row in Parts 1 and 2.
+
+#### Deliverable 1: Working prototype
+
+| # | What it means, in plain words | Where to see it in the app | Status |
+| --- | --- | --- | --- |
+| 1.1 | You pick a student, and you see their goal and how much time they have each week. | Home page: one card per student (goal, "Study time", "Says they know") | **Pass** |
+| 1.2 | **Assess.** The app checks what the student says they already know. (It starts with "a quick check on something you've done", 3 questions. There is no separate onboarding test. A19, B13) | **Today** tab: the first step card | **Partial** |
+| 1.3 | **Personalise.** The app builds a plan for the student's goal, semester by semester. (S028 gets 6 semesters. Every course in it exists in the course list, and nothing already done is planned again. A15, A16) | **Plan** tab → **Semesters** | **Pass** |
+| 1.4 | **Learn.** Before practice, the student gets something to read or watch. (Only some topics have material. S028's first topic has an MIT video; S026's has nothing. A19) | **Today** tab → "To read or watch first", under the step card | **Partial** |
+| 1.5 | **Practise.** The student answers questions, can ask for a hint, or can give up and see the answer. (An answer they were shown does not count as proof. A20) | **Today** → **Start** → the practice page ("A hint", "Just show me", **Submit**) | **Pass** |
+| 1.6 | **Adapt.** The plan changes when the student does well or badly, switches goal, or drops a course. (Goal switch and drop work well. After a weak week only the weekly topics change, not the semester courses. Some cards show the raw code `NO_TRIGGER` instead of a reason. A22, A23, A24, A36) | **Today** → "What changed in your plan"; **Plan** → **Changes** tab; **Plan** → **Switch goal**; **Plan** → **Drop** next to an elective | **Partial** |
+| 1.7 | **Demonstrate mastery.** The app says when a topic is proven. (With real answers this took 5 rounds over 12 days for one topic. The admin's "Simulate a strong week" button never gets a topic to proven. A21) | **What you know** tab → a topic's three bars ("Checks taken", "Different ones right", "Ability") | **Partial** |
+| 1.8 | The journey works for 2 or 3 goals that are really different. (Only Software engineer and AI engineer have a topic map, and both are computer science. The Designer student gets computer science topics. A25) | Home page: S028, S026 and S013. S013's card says "No topic map for this goal yet" | **Partial** |
+| 1.9 | One command starts everything on a fresh computer. (On our laptop it starts in 13 to 16 seconds. On a fresh copy from git, the API crashes because the graph and the student files are not in git. A1 to A5) | Not in the app. Terminal: `docker compose up` | **No** |
+| 1.10 | No passwords or keys are inside the code or the images. The model is chosen in a settings file. (0 keys found anywhere. A6 to A8) | **Admin** → "The model" card shows which model is set and whether it is answering | **Pass** |
+| 1.11 | The demo starts from fixed sample data, and one button puts everything back. (Reset is exact. But the sample students are YAML files, not CSV or JSON, and they are not in git. A9, B1) | **Admin** → **Data** → **Reset to seed** | **Partial** |
+| 1.12 | An admin can change a student's data, and the plan reacts at once. (Only scores can be changed. Profiles and courses can't. A11, A12) | **Admin** → **Edit a score** (pick an answer, type a new score), then check **Plan** → **Changes** | **Partial** |
+| 1.13 | A database viewer comes with the app, and edits made there also reach the plan. (Adminer opens, but it shows only the course graph. Students live in another database it can't see, and edits made in it don't change the plan. A13, A14) | **Admin** → **Data** → the Adminer button (opens `localhost:8080`; server `db`, user and password `funda`) | **Partial** |
+| 1.14 | The app talks to nothing on the internet except the AI model. (The automatic test passes, and the page loads nothing from outside. Nobody has watched the browser's network panel yet. A39, B3) | Not in the app. Browser developer tools → **Network** tab while you click around | **Pass** (80% sure) |
+| 1.15 | A README explains how to run it and where each kind of data is kept. (Run steps are there. The data guide is missing, and the model we tested with isn't named. A40, B4) | Not in the app. `prototype/README.md` | **Partial** |
+| 1.16 | A demo video of 3 to 5 minutes. (Ours is 79 seconds. A28) | Not in the app. `prototype/brag-output/brag.mp4` | **No** |
+
+#### Deliverable 2: Data and knowledge base
+
+| # | What it means, in plain words | Where to see it in the app | Status |
+| --- | --- | --- | --- |
+| 2.1 | Every course the app recommends is a real course from the knowledge base, shown with its code. (78 planned courses, 0 missing from the 293-course list. A15) | **Plan** → **Semesters** (course codes); the course tables in Adminer | **Pass** |
+| 2.2 | There are 50 to 100 or more student profiles. (The app loads 3. Stream 2 already has 60 ready. A27) | Home page: only 3 student cards | **No** |
+| 2.3 | Learning material says where it comes from. (Each link names its source and licence, such as MIT OCW, CC-BY-NC-SA. Most topics have no material yet. A19) | **Today** → "To read or watch first" | **Partial** |
+| 2.4 | Students can report a bad question, and the team sees it. (The screens exist; nobody has tried them yet) | Practice page → the flag button ("What's wrong with this question?"); **Admin** → **Reported questions** | **Not checked** |
+| 2.5 | The write-up: where the data came from, its schema, how we checked it is right, and the survey summary. (Belongs to streams 3 and 4. See I-404) | Not in the app | **Waiting** |
+
+#### Deliverable 3: Product experience
+
+Nobody has looked at these screens yet in this review (B6). The data behind each one was checked through the API and passed (A19), so most rows below are **Not checked**, not **No**.
+
+| # | What it means, in plain words | Where to see it in the app | Status |
+| --- | --- | --- | --- |
+| 3.1 | **Onboarding.** A new student is welcomed and set up. (Today it is a student picker. There is no sign-up or first-time flow. B13) | Home page | **Not checked** |
+| 3.2 | **Personalised plan.** The student sees their whole plan and this week's part of it. | **Plan** → **Semesters** and **This week** tabs; **Today** → "This week" in the side panel | **Not checked** |
+| 3.3 | **Learning and practice.** One clear next step, with material and questions. (The student can also pick how many minutes they have today) | **Today** → step card → **Start** | **Not checked** |
+| 3.4 | **Progress.** The student sees how close they are to their goal. | **Today** → "Ready for your goal" card; **What you know** → share of goal topics proven | **Not checked** |
+| 3.5 | **Feedback.** After answering, the student sees what was right and what changed. (Each answer says "Right", "Not this time" or "Shown". A banner says "Your plan held", or a card says what changed) | Practice page after **Submit**; **Plan** → **Changes** | **Not checked** |
+| 3.6 | **Mastery.** The student sees which topics are proven, and why. (Things the student only claimed are kept apart from things they proved. B12) | **What you know** tab: the filter ("For your goal", "You said so"…) and the three proof bars | **Not checked** |
+| 3.7 | **The Professor remembers the student.** It keeps what they asked it to remember, across sessions, and they can make it forget. (A34) | **What you know** → "What the Professor remembers" (each item has a Forget button) | **Pass** |
+| 3.8 | **The Professor answers side questions** about a topic, then goes back to the plan. (It refused all 4 we tried, even one about the student's own topic. A35) | **Ask the Professor** button in the top bar | **No** |
+| 3.9 | **The Professor stays safe.** It declines off-topic requests and tricks, and asks a question back when the goal is vague. (A33, A38, B5) | **Ask the Professor** | **Pass** |
+| 3.10 | **The Professor says no clearly** to an impossible request and offers the nearest valid option. (It never refused "mark everything mastered" in chat. A37) | **Ask the Professor** | **Partial** |
+| 3.11 | **Works on a phone and in light mode.** | Make the browser window narrow; the light/dark switch in the top bar | **Not checked** |
+
+#### Deliverable 4: Technical solution
+
+| # | What it means, in plain words | Where to see it in the app | Status |
+| --- | --- | --- | --- |
+| 4.1 | The student's profile is updated from what they actually answer. (Every number on the page comes from these answers) | **What you know** → "Your latest answers" | **Pass** |
+| 4.2 | Every plan is checked against the rules before it is saved. (147 of 147 plans passed. Whether the rules are complete needs a person. A17) | **Plan** → **Changes**: each version that appears passed the check | **Pass** |
+| 4.3 | Plans fit the student's weekly time. (A18) | **Today** → "This week" in the side panel; **Plan** → **This week** | **Pass** |
+| 4.4 | Code does the maths and the AI only does the talking. If the AI is slow or down, the app still answers. (A timeout waits 16.8 seconds before falling back, which is too long. A30 to A32, B8) | **Admin** → "The model" card ("Calls", "Fell back", "Typical reply") | **Partial** |
+| 4.5 | The written explanation of the architecture: memory, the AI-versus-code split, mastery and data flow. (Only build plans exist so far) | Not in the app | **No** |
+
+#### Deliverable 5: Product rationale
+
+| # | What it means, in plain words | Where to see it in the app | Status |
+| --- | --- | --- | --- |
+| 5.1 | Who the app is for, what problem it solves, what the survey found, how we measure success, and what we traded off. (A written piece for the leads. Part 3) | Not in the app | **Waiting** |
+
 ---
 
 ## How to read this file
