@@ -25,7 +25,7 @@ from experiments.prototype_1.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, mak
 from experiments.prototype_1.rules import REAL_RULES
 from experiments.prototype_1.schemas import Calibration, EvidenceEvent, StudentProfile
 
-from prototype.api import db
+from prototype.api import db, pg_graph
 from prototype.api.config import get_p1_settings
 
 BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
@@ -77,7 +77,7 @@ class World:
         self._stack = ExitStack()
         engine_settings.use(s.preset)
         self._stack.enter_context(V.installed(V.VARIANTS[BELIEF_VARIANT]))
-        self.kg, self.c2l = make_world()
+        self.kg, self.c2l = pg_graph.make_world() if s.kg_from_pg else make_world()  # R8: the graph from Postgres
         s.data_dir.mkdir(parents=True, exist_ok=True)
         self.path = Path(s.data_dir) / "engine.sqlite"
         self.store = P1Store(self.kg, Calibration(), path=self.path)
