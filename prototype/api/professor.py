@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 
 from experiments.prototype_1 import narrate as N
 
-from prototype.api import db, kg_read, retrieve, views  # retrieve: R3/L6-L8 hooks (A3)
+from prototype.api import db, kg_read, rag, retrieve, views  # retrieve: R3/L6-L8 hooks (A3); rag: R7a (A4)
 from prototype.api.engine import World
 from prototype.api.explain import humanize, template_for, topic_name
 from prototype.api.llm import get_llm
@@ -288,6 +288,15 @@ def handle(w: World, t: Turn) -> dict:
             tmpl = f"`{s['topic']}` is in your week because it's {s['reason_words']}." if s else \
                 "Ask me about a course code or a topic and I'll say why it's there."
     elif i == "explain_topic":
+        if not (t.screen == "practise" and t.topic and t.topic.replace("_", " ") in t.text.lower()):
+            r7 = rag.answer(w.profile(t.sid), t.text, practise=t.screen == "practise" and bool(t.topic))  # A4: R7a
+            if t.item_id and r7["cites"] and leak(r7["text"], t.item_id):  # never give away the open question's answer
+                r7 = {**r7, "text": "I can't help with that one while you're on the question, but I can explain the "
+                      "idea behind it from your notes.", "cites": [], "sources": [], "source": "rules",
+                      "detail": {**r7["detail"], "leak_blocked": True}}
+            t.sources, t.intent = r7.pop("sources"), "side_question"  # passages answer it, or "I have no notes on that"
+            t.facts = {"intent": "side_question", "passages": r7["detail"]["passages"]}
+            return r7
         tid = (t.topic if t.topic and t.topic.replace("_", " ") in t.text.lower() else None) or find_topic(w, t.text, t.sid)
         if tid is None and t.facts.get("asked_topic"):
             tid = find_topic(w, t.facts["asked_topic"], t.sid)
