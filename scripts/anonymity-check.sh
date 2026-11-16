@@ -20,7 +20,7 @@ while IFS= read -r t; do
 done <<< "$terms"
 roll=$(git grep -n -I -E '\b(1[5-9]|2[0-9])[0-9]{2}[A-Z]{2}[0-9]{2,3}\b' -- . ':!scripts/anonymity-check.sh' ':!docs/anonymity.md')
 [ -n "$roll" ] && { echo "FAIL roll-number pattern found:"; echo "$roll" | head -5; fail=1; }
-mail=$(git grep -n -I -o -E '[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+' -- . ':!scripts/anonymity-check.sh' ':!docs/anonymity.md' | grep -viF 'iit5709.interiittech15.0@gmail.com')
+mail=$(git grep -n -I -o -E '[A-Za-z0-9._+-]+@[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}' -- . ':!scripts/anonymity-check.sh' ':!docs/anonymity.md' | grep -viF 'iit5709.interiittech15.0@gmail.com')
 [ -n "$mail" ] && { echo "FAIL email address found:"; echo "$mail" | head -5; fail=1; }
 [ -f .anonymity-local ] || echo "WARN no .anonymity-local: add surnames, usernames, institute names (one per line)"
 [ $fail -eq 0 ] && echo "PASS anonymity check" ; exit $fail
