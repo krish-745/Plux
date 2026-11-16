@@ -120,3 +120,19 @@ def test_question_stem_source_and_note(conn):
     # deleting a node removes its row and its edges (what --reset relies on)
     conn.execute("DELETE FROM kg_nodes WHERE id = 'n1'")
     assert conn.execute("SELECT count(*) FROM kg_notes WHERE id = 'n1'").fetchone()[0] == 0
+
+
+def test_programme_slots(conn):
+    """Migration 009: a programme's elective slots; deleting a course drops it from its slots."""
+    tree(conn)
+    conn.execute("UPDATE kg_courses SET ltpc = '3-0-2-4' WHERE id = 'CS2101'")
+    conn.execute("INSERT INTO kg_programme_slots (programme, slot, course_id, graph) VALUES"
+                 " ('cse', 'DE-I', 'CS1201', 'cs'), ('cse', 'DE-I', 'CS2101', 'cs')")
+    assert conn.execute("SELECT course_id FROM kg_programme_slots s JOIN kg_courses k ON k.id = s.course_id"
+                        " WHERE slot = 'DE-I' AND k.ltpc IS NOT NULL").fetchall() == [("CS2101",)]
+    conn.execute("SAVEPOINT s")
+    with pytest.raises(psycopg.errors.ForeignKeyViolation):
+        conn.execute("INSERT INTO kg_programme_slots VALUES ('cse', 'DE-I', 'nope', 'cs')")
+    conn.execute("ROLLBACK TO SAVEPOINT s")
+    conn.execute("DELETE FROM kg_nodes WHERE id = 'CS1201'")
+    assert conn.execute("SELECT count(*) FROM kg_programme_slots").fetchone()[0] == 1
