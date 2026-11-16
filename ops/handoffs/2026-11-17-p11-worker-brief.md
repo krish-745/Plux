@@ -23,6 +23,9 @@ Read this first. Then read only the plan sections your task names.
 
 ## Running things (Windows, Git Bash)
 
+- **First step in a new worktree:** it may be cut from `main`. Run `git reset --hard wbs/2.5-prototype-1-1` (the local branch). Then copy the git-ignored files tests need from the main checkout (`D:/Professional Work/Business/Adobe_interiit/funda-interiit`): `experiments/prototype_1/data/real/course_alias.json` and the folder `experiments/kg/base/`.
+- **Tests:** set `P1_TEST_DB=funda_test_<your step, e.g. b2>` so parallel runs don't share a database.
+
 - Python: `V=/c/Users/Predator/AppData/Local/Temp/claude/12c1109fc1cb0443/00d9ec75-9fdd-430e-862c-aa2a3e9f00a7/scratchpad/venv/Scripts/python.exe`, run from the repo root (your worktree) with `PYTHONPATH=.`. Host python has a starlette mismatch, so don't use it.
 - Unit tests: `PYTHONPATH=. $V -m pytest prototype/api/tests -q`.
 - The Docker stack (`funda-p1`, ports 5433, 8000, 3000, 8080) is **shared and owned by the integrator**. Don't run `up.sh`, `docker compose up` or `reset`. Tests that need Postgres may read it at `postgresql://funda:funda@localhost:5433/funda`, read only. If your check needs your own API, run it on the host: `PYTHONPATH=. DATABASE_URL=postgresql://funda:funda@localhost:5433/funda $V -m uvicorn prototype.api.main:app --port <8100 + your number>`.
