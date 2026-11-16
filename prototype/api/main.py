@@ -24,7 +24,11 @@ from prototype.api import (
     grading,
     kg_read,
     onboarding,
+    feedback,
+    flags,
     professor,
+    reasons,
+    strength,
     views,
 )
 from prototype.api.engine import world
@@ -43,6 +47,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
 app.include_router(onboarding.router)
+app.include_router(strength.router)  # B3 S2
+app.include_router(feedback.router)  # B3 S5
+app.include_router(flags.router)  # B3 S6 (the flag route moved here)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -208,6 +215,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         raise HTTPException(422, f"this block has {len(items)} items; got {len(body.answers)} answers")
     results, graded = [], []
     shown_before = views.shown_this_week(w, sid)
+    held_now = flags.held_questions(sid)  # S6: flagged generated questions
+    moved_before = strength.snapshot(w, sid, topic)  # S4
     seen_q: set[str] = set()
     for a in body.answers:
         it = items.get(a.item_id)
@@ -225,15 +234,18 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         was_shown = a.shown or qid in shown_before
         k = kg_read.key_for(qid)
         correct = None if (k is None or was_shown) else grading.grade(k[0], a.response)
-        results.append({"item_id": a.item_id, "correct": correct, "shown": was_shown, **kg_read.item_reveal(a.item_id)})
+        results.append({"item_id": a.item_id, "correct": correct, "shown": was_shown, "held": qid in held_now,
+                        **kg_read.item_reveal(a.item_id)})
         if correct is not None:
             graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
                            "minutes": round(a.seconds / 60.0, 2)})
     out = w.submit_block(sid, topic, graded)
     card = views.change_card(w, sid, out["version"]) if out.get("changed") else None
-    return {"results": results, "recorded": len(graded), "changed": out.get("changed", False),
-            "version": out["version"], "triggers": out.get("triggers", []), "invalid": out.get("invalid"),
-            "change": card}
+    n_held = sum(1 for r in results if r["held"] and r["correct"] is not None)
+    return {"results": results, "recorded": len(graded) - n_held, "changed": out.get("changed", False),
+            "version": out["version"], "triggers": [reasons.slug(t) for t in out.get("triggers", [])],
+            "invalid": out.get("invalid"), "change": card,
+            "moved": strength.moved(topic, moved_before, strength.snapshot(w, sid, topic), n_held) if graded else None}
 
 
 class HintReq(BaseModel):
@@ -273,22 +285,6 @@ def hint(item_id: str, body: HintReq) -> dict:
     return {"rung": 3, "text": " ".join(steps) or "No worked solution is stored for this one.", "source": "stored"}
 
 
-class Flag(BaseModel):
-    student_id: str | None = None
-    reason: str
-    note: str | None = None
-
-
-@app.post("/api/items/{item_id}/flag")
-def flag(item_id: str, body: Flag) -> dict:
-    if kg_read.item_public(item_id) is None:
-        raise HTTPException(404, "no such question")
-    with db.cursor() as cur:
-        cur.execute("INSERT INTO p1_flags (student_id, question_id, reason, note) VALUES (%s,%s,%s,%s)",
-                    (body.student_id, kg_read.question_id(item_id), body.reason[:40], (body.note or "")[:500]))
-    return {"ok": True}
-
-
 # ---------------- commands ----------------
 
 class Code(BaseModel):
@@ -304,7 +300,7 @@ def reject_course(sid: str, body: Code) -> dict:
         out = world().command(_sid(sid), "reject_course", body.code)
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
-    return {**out, "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
+    return {**reasons.scrub(out), "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
 
 
 class GoalReq(BaseModel):
@@ -317,7 +313,7 @@ def change_goal(sid: str, body: GoalReq) -> dict:
         out = world().command(_sid(sid), "change_goal", body.goal_id)
     except KeyError as e:
         raise HTTPException(422, f"unknown goal {e}") from e
-    return {**out, "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
+    return {**reasons.scrub(out), "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
 
 
 @app.get("/api/students/{sid}/options")
@@ -337,7 +333,7 @@ def choose(sid: str, body: Choice) -> dict:
         out = world().command(_sid(sid), "choose_option", body.choice, body.topic)
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
-    return {**out, "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
+    return {**reasons.scrub(out), "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
 
 
 @app.post("/api/students/{sid}/profile")
@@ -345,7 +341,7 @@ def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
     """Stage B of onboarding: grades for passed courses and limits, asked later from the Plan tab."""
     w = world()
     out = onboarding.profile_update(w, _sid(sid), body)
-    return {**out, "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
+    return {**reasons.scrub(out), "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 
 @app.get("/api/goals")
@@ -400,7 +396,7 @@ class Sim(BaseModel):
 @app.post("/api/sim/{sid}/week")
 def sim_week(sid: str, body: Sim) -> dict:
     w = world()
-    out = w.simulate_week(_sid(sid), body.quality)
+    out = reasons.scrub(w.simulate_week(_sid(sid), body.quality))
     out["change"] = views.change_card(w, sid, out["version_to"]) if out["version_to"] != out["version_from"] else None
     out["day"] = w.clock(sid)
     return out

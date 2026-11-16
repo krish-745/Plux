@@ -52,6 +52,7 @@ export type Block = {
   topic_name: string
   reason: string
   reason_words: string
+  why: string
   minutes: number
   items: PlanItem[]
   assessed: number
@@ -60,9 +61,40 @@ export type Block = {
   done?: boolean
 }
 
+export type ChangeFeedback = { verdict: "yes" | "not_this"; reason: string | null }
+
+export type StrengthBar = {
+  value: number
+  at_last_check: number
+  faded: boolean
+  band: string
+  words: string
+}
+
+export type ReadyNext = {
+  topics: { topic: string; name: string; in_week: boolean; for_goal: boolean }[]
+  total: number
+  title: string
+  note: string
+  empty: string
+}
+
+export type Moved = {
+  topic: string
+  name: string
+  words: string
+  gained: number
+  note: string | null
+  before: { checks: number; checks_needed: number }
+  after: { checks: number; checks_needed: number }
+}
+
 export type Change = {
   version: number
   trigger: string
+  initial: boolean
+  why: string
+  feedback: ChangeFeedback | null
   trigger_words: string
   reason: string
   added: string[]
@@ -148,6 +180,7 @@ export type TopicRow = {
   claimed_level: number | null
   evidence_source: string | null
   strength: "strong" | "medium" | "weak" | null
+  bar: StrengthBar | null
 }
 
 export type Evidence = {
@@ -169,6 +202,7 @@ export type Model = {
   completed_courses: { code: string; grade: number }[]
   evidence: Evidence[]
   memory: Memory[]
+  strength_note: string
 }
 
 export type Question = {
@@ -198,6 +232,7 @@ export type Result = {
   item_id: string
   correct: boolean | null
   shown: boolean
+  held?: boolean
   answer: string | null
   answer_text?: string | null
   solution?: string | null
@@ -212,6 +247,7 @@ export type SubmitOut = {
   triggers: string[]
   invalid: string | null
   change: Change | null
+  moved?: Moved | null
 }
 
 export type Action = {

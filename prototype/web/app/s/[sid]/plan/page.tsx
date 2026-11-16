@@ -165,7 +165,7 @@ function WeekTab({ sid }: { sid: string }) {
                 {b.topic_name}
               </ItemTitle>
               <ItemDescription>
-                {b.reason_words}
+                {b.why}
                 {b.assessed ? "" : " · reading only"}
               </ItemDescription>
             </ItemContent>

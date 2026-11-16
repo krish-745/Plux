@@ -13,6 +13,8 @@ import { Progress } from "@/components/ui/progress"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { PROOF, ProofBadge } from "@/components/funda/proof"
+import { ReadyNextGroup } from "@/components/funda/ready-next"
+import { StrengthBar } from "@/components/funda/strength-bar"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
 import { dayLabel, del, pct, type Model, type TopicRow } from "@/lib/api"
@@ -69,6 +71,11 @@ function TopicCard({ t }: { t: TopicRow }) {
           </CardAction>
         )}
       </CardHeader>
+      {t.bar && (
+        <CardContent>
+          <StrengthBar bar={t.bar} />
+        </CardContent>
+      )}
       {(t.state === "practising" || t.state === "proven" || t.state === "review_due") && (
         <CardContent className="grid gap-2 sm:grid-cols-3">
           <Bar label="Checks taken" have={p.checks} need={p.checks_needed} />
@@ -122,6 +129,7 @@ export default function YouPage() {
             </div>
           ))}
         </dl>
+        <ReadyNextGroup sid={sid} />
         <ToggleGroup
           aria-label="Filter topics"
           variant="outline"

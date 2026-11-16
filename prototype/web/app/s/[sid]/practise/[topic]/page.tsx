@@ -40,6 +40,7 @@ import { ChangeCard } from "@/components/funda/change-card"
 import { MathText } from "@/components/funda/math-text"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
+import { COPY } from "@/lib/copy"
 import { post, type BlockDetail, type Question, type Result, type SubmitOut } from "@/lib/api"
 import { refreshAll, useApi } from "@/lib/use-api"
 import { cn } from "@/lib/utils"
@@ -70,7 +71,7 @@ function FlagDialog({ q, sid }: { q: Question; sid: string }) {
         <DialogHeader>
           <DialogTitle>What&apos;s wrong with this question?</DialogTitle>
           <DialogDescription>
-            Answer keys in this build haven&apos;t all been checked by a person. Your report goes to the admin list.
+            Answer keys in this build haven&apos;t all been checked by a person. If this is a practice question, it won&apos;t count for you, right or wrong, until we&apos;ve looked.
           </DialogDescription>
         </DialogHeader>
         <FieldGroup>
@@ -99,8 +100,8 @@ function FlagDialog({ q, sid }: { q: Question; sid: string }) {
           <Button
             onClick={async () => {
               try {
-                await post(`items/${q.item_id}/flag`, { student_id: sid, reason, note })
-                toast.success("Thanks. It's on the admin list.")
+                const r = await post<{ message?: string }>(`items/${q.item_id}/flag`, { student_id: sid, reason, note })
+                toast.success(r.message ?? "Thanks. It's on the review list.")
                 setOpen(false)
               } catch (e) {
                 toast.error((e as Error).message)
@@ -162,6 +163,13 @@ function Results({
         </p>
       </header>
 
+      {out.moved && (
+        <div className="rounded-lg border p-3 text-sm" role="status">
+          <p className="num font-medium">{out.moved.words}</p>
+          {out.moved.note && <p className="mt-1 text-xs text-muted-foreground">{out.moved.note}</p>}
+        </div>
+      )}
+
       {out.change ? (
         <ChangeCard change={out.change} />
       ) : out.recorded > 0 ? (
@@ -179,7 +187,7 @@ function Results({
         {out.results.map((r, i) => {
           const q = byId[r.item_id]
           const Icon = r.correct === true ? CheckIcon : r.correct === false ? XIcon : MinusCircleIcon
-          const word = r.correct === true ? "Right" : r.correct === false ? "Not this time" : r.shown ? "Shown" : "Not graded"
+          const word = r.held ? COPY.flag.held : r.correct === true ? "Right" : r.correct === false ? "Not this time" : r.shown ? "Shown" : "Not graded"
           return (
             <li key={r.item_id}>
               <Card size="sm">

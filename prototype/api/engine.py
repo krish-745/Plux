@@ -25,7 +25,7 @@ from experiments.prototype_1.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, mak
 from experiments.prototype_1.rules import REAL_RULES
 from experiments.prototype_1.schemas import Calibration, EvidenceEvent, StudentProfile
 
-from prototype.api import db, pg_graph
+from prototype.api import db, kg_read, pg_graph
 from prototype.api.config import get_p1_settings
 
 BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
@@ -61,6 +61,42 @@ class P1Store(Store):
         self._keep = False
         self.db.close()
         self.db = _ThreadConn(Path(path))
+
+    # ---- S6: answers on a flagged generated question are held out of the evidence (flags.py) ----
+
+    def _held(self, sid: str) -> set[str]:
+        from prototype.api import flags
+
+        return flags.held_questions(sid)
+
+    def _rebuild(self, sid: str, skip: set[str]) -> dict:
+        states = self.priors(self.profile(sid))
+        for e in self.events(sid):
+            if skip and kg_read.question_id(e.item_id) in skip:
+                continue
+            states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
+        return states
+
+    def replay(self, student_id: str) -> dict:
+        """The engine's replay, minus held answers, plus one guard: a topic with a held answer is Proven only if it
+        is Proven with the held answers counted too, so flagging a miss can't earn proof."""
+        held = self._held(student_id)
+        states = self._rebuild(student_id, held)
+        if held:
+            full = self._rebuild(student_id, set())
+            for t in {e.node_id for e in self.events(student_id) if kg_read.question_id(e.item_id) in held}:
+                if states[t].proficiency_demonstrated and not full[t].proficiency_demonstrated:
+                    states[t] = states[t].model_copy(
+                        update={"proficiency_demonstrated": False, "next_review_day": None, "review_k": 0})
+        self._write_states(student_id, states)
+        self.db.commit()
+        return states
+
+    def append_event(self, e):
+        e, prev, new = super().append_event(e)
+        if self._held(e.student_id):  # a held answer must not move beliefs; rebuild so the next answer builds on that
+            new = self.replay(e.student_id)[e.node_id]
+        return e, prev, new
 
     def _create(self) -> None:
         if self._keep:
