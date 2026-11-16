@@ -161,7 +161,10 @@ def resolve_topic(w, text: str, sid: str) -> tuple[str | None, str]:
     tid = professor.find_topic(w, text, sid)
     if tid:
         return tid, "find_topic"
-    tid = kg_read.find_skill(text)
+    from prototype.api import retrieve
+
+    graphs = retrieve.graphs_for(w.profile(sid)) if hasattr(w, "profile") else ["cs"]  # gold rows are a CS student's
+    tid = retrieve.find_skill(graphs, text)
     return (tid, "find_skill") if tid else (None, "none")
 
 
@@ -181,6 +184,16 @@ def note_sources(note_ids: list[str]) -> list[dict]:
 
 
 # ---------------- layer 1: lookup, no model ----------------
+
+def _skill_notes(tid: str, limit: int = 3) -> list[dict]:
+    """A skill's notes in its own graph (A3 moved kg_read.skill_notes into retrieve.skill_materials)."""
+    from prototype.api import db, retrieve
+
+    with db.cursor() as cur:
+        cur.execute("SELECT graph FROM kg_nodes WHERE id = %s", (tid,))
+        row = cur.fetchone()
+    return retrieve.skill_materials(row["graph"], tid, notes=limit, resources=0)["notes"] if row else []
+
 
 def layer1_row(w, kb: KB, row: dict, sid: str) -> dict:
     from prototype.api import db, kg_read
@@ -228,8 +241,8 @@ def layer1_row(w, kb: KB, row: dict, sid: str) -> dict:
     if tid is None:
         out["outcome"] = "no_skill"
         return out
-    top2 = note_sources([n["id"] for n in kg_read.skill_notes(tid)])  # what goes into the prompt
-    top10 = note_sources([n["id"] for n in kg_read.skill_notes(tid, limit=10)])
+    top2 = note_sources([n["id"] for n in _skill_notes(tid)])  # what goes into the prompt
+    top10 = note_sources([n["id"] for n in _skill_notes(tid, limit=10)])
     out["sources"] = top2
     if covered(need, alt, found_pages(top2)):
         out["outcome"] = "hit"
@@ -267,7 +280,7 @@ def layer2_row(client, w, kb: KB, row: dict, l1: dict, sid: str, effort: str) ->
         if tid:
             from prototype.api import kg_read
 
-            sources, sources_from = note_sources([n["id"] for n in kg_read.skill_notes(tid)]), "replay"
+            sources, sources_from = note_sources([n["id"] for n in _skill_notes(tid)]), "replay"
     out = {"kind": kind, "query": row["query"], "intent": r.get("intent"), "route": r.get("route"),
            "source": r.get("source"), "ms": int((time.time() - t0) * 1000), "reply": text[:400],
            "sources": sources, "sources_from": sources_from}
