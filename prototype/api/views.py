@@ -59,12 +59,23 @@ def readiness(w: World, sid: str) -> dict:
     }
 
 
+def onboarding_name(sid: str) -> str | None:
+    """The display name a student gave in onboarding (no roll number, no surname asked)."""
+    with db.cursor() as cur:
+        cur.execute("SELECT facts->'who'->'value'->>'name' AS name FROM p1_onboarding WHERE student_id = %s", (sid,))
+        r = cur.fetchone()
+    return (r["name"] or None) if r else None
+
+
 def student_card(w: World, sid: str) -> dict:
     p = w.profile(sid)
-    raw, _ = w.raw[sid]
+    raw = w.raw.get(sid)
+    joined = None if raw is not None else onboarding_name(sid)
     return {
         "id": sid,
-        "synthetic": True,
+        "synthetic": raw is not None,
+        "joined": joined is not None,
+        "name": joined,
         "programme": p.programme,
         "year": p.year,
         "semester": p.current_semester,

@@ -11,11 +11,12 @@ def _first_block(client, sid):
     return client.get(f"/api/students/{sid}/blocks/{t['step']['topic']}").json()
 
 
-def test_students_are_the_three_synthetic_cse_students(client):
+def test_the_seed_is_every_synthetic_profile_with_the_walkthrough_three_first(client):
     s = client.get("/api/students").json()
-    assert [x["id"] for x in s] == ["S028", "S026", "S013"]
-    assert all(x["synthetic"] for x in s)
-    assert {x["goal_id"] for x in s[:2]} == {"GOAL_SDE", "GOAL_AI"}
+    seed = [x for x in s if x["synthetic"]]
+    assert [x["id"] for x in seed[:3]] == ["S028", "S026", "S013"]
+    assert len(seed) >= 60  # PS section 4: 50 to 100 or more profiles
+    assert {x["goal_id"] for x in seed[:2]} == {"GOAL_SDE", "GOAL_AI"}
 
 
 def test_semester_plan_names_courses_by_code_with_credits(client):

@@ -59,6 +59,15 @@ CREATE TABLE IF NOT EXISTS p1_memory (
   source text NOT NULL DEFAULT 'you said',
   created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS p1_onboarding (
+  id text PRIMARY KEY,            -- the draft id the browser keeps, so a refresh resumes
+  student_id text UNIQUE,         -- set when onboarding finishes (U0001, U0002 ...)
+  facts jsonb NOT NULL DEFAULT '{}'::jsonb,   -- each answer with its source: you_said | assumed | default | tested
+  check_state jsonb NOT NULL DEFAULT '{}'::jsonb,  -- the onboarding check: subjects, questions asked, answers
+  reveal jsonb,                   -- what the reveal screen showed, kept so the student can see it again
+  created_at timestamptz NOT NULL DEFAULT now(),
+  finished_at timestamptz
+);
 CREATE TABLE IF NOT EXISTS p1_flags (
   id bigserial PRIMARY KEY,
   student_id text,
@@ -69,7 +78,7 @@ CREATE TABLE IF NOT EXISTS p1_flags (
 );
 """
 
-P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown")
+P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding")
 
 
 def connect(autocommit: bool = True) -> psycopg.Connection:

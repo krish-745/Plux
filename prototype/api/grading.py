@@ -31,7 +31,9 @@ def parse_key(fmt: str, answer: str, options: list[str] | None) -> Key:
     a = (answer or "").strip()
     opts = options or []
     if fmt == "mcq":
-        if re.fullmatch(r"[A-H]", a) and LETTERS.index(a) < max(len(opts), 1):
+        if len(opts) < 2:  # an MCQ stored without its options can't be answered on screen (48 such in the seed)
+            return Key(fmt, False, None)
+        if re.fullmatch(r"[A-H]", a) and LETTERS.index(a) < len(opts):
             return Key(fmt, True, frozenset({LETTERS.index(a)}))
         hits = [i for i, o in enumerate(opts) if _norm(o) == _norm(a)]
         return Key(fmt, len(hits) == 1, frozenset(hits) if len(hits) == 1 else None)

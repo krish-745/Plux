@@ -23,6 +23,7 @@ from prototype.api import (
     explain,
     grading,
     kg_read,
+    onboarding,
     professor,
     views,
 )
@@ -40,7 +41,8 @@ async def lifespan(app: FastAPI):
     tracing.flush()
 
 
-app = FastAPI(title="Funda prototype 1", lifespan=lifespan)
+app = FastAPI(title="Funda prototype 2", lifespan=lifespan)
+app.include_router(onboarding.router)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -336,6 +338,14 @@ def choose(sid: str, body: Choice) -> dict:
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     return {**out, "change": views.change_card(world(), sid, out["version"]) if out.get("changed") else None}
+
+
+@app.post("/api/students/{sid}/profile")
+def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
+    """Stage B of onboarding: grades for passed courses and limits, asked later from the Plan tab."""
+    w = world()
+    out = onboarding.profile_update(w, _sid(sid), body)
+    return {**out, "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 
 @app.get("/api/goals")

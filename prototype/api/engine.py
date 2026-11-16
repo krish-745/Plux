@@ -23,12 +23,13 @@ from experiments.prototype_1.event_store import TABLES, Store
 from experiments.prototype_1.orchestrator import Buddy, PlanInvalid
 from experiments.prototype_1.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, make_world
 from experiments.prototype_1.rules import REAL_RULES
-from experiments.prototype_1.schemas import Calibration, EvidenceEvent
+from experiments.prototype_1.schemas import Calibration, EvidenceEvent, StudentProfile
 
 from prototype.api import db
 from prototype.api.config import get_p1_settings
 
 BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
+DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
 
 
 class _ThreadConn:
@@ -81,12 +82,17 @@ class World:
         self.path = Path(s.data_dir) / "engine.sqlite"
         self.store = P1Store(self.kg, Calibration(), path=self.path)
         self.buddy = Buddy(self.store, rules=dict(REAL_RULES), llm=None)
-        self.student_ids = list(s.students)
-        self.raw = {sid: R.read_student(sid) for sid in self.student_ids}
-        self.profiles = {sid: R.profile_dict(p, self.kg, self.c2l) for sid, (p, _h) in self.raw.items()}
+        # Seed students: the synthetic profiles in git (evals/students, stream 2). Only the visible profile is read;
+        # the hidden truth next to it is for the eval harness and never enters the app.
+        root = s.students_dir
+        ids = list(s.students) if s.students else R.student_ids(root)
+        # the three walk-through students first (README), then the rest in id order
+        self.seed_ids = sorted(ids, key=lambda x: (DEMO.index(x) if x in DEMO else len(DEMO), x))
+        self.raw = {sid: _read_profile(root, sid) for sid in self.seed_ids}
+        self.profiles = {sid: R.profile_dict(p, self.kg, self.c2l) for sid, p in self.raw.items()}
         # A student past semester 1 with courses on record but none mapped means the course-code map is missing:
         # every earlier course would turn into a backlog and squeeze the programme out of the plan. Fail loudly.
-        lost = [sid for sid, (p, _h) in self.raw.items()
+        lost = [sid for sid, p in self.raw.items()
                 if p["semester"] > 1 and p["courses_completed"] and not self.profiles[sid]["completed_courses"]]
         if lost:
             raise RuntimeError(f"completed courses did not map to the graph for {lost[:5]}...: build "
@@ -99,11 +105,55 @@ class World:
         else:
             self._event_id = self._max_event_id()
 
+    @property
+    def student_ids(self) -> list[str]:
+        """Seed students first (in seed order), then students who joined through onboarding, oldest first."""
+        return self.seed_ids + [sid for sid in self._joined() if sid not in self.raw]
+
+    def _joined(self) -> list[str]:
+        """Onboarded students that exist in both stores (the onboarding record in Postgres and the engine store)."""
+        with db.cursor() as cur:
+            cur.execute("SELECT student_id FROM p1_onboarding WHERE student_id IS NOT NULL ORDER BY finished_at, id")
+            ids = [r["student_id"] for r in cur.fetchall()]
+        if not ids:
+            return []
+        have = {r[0] for r in self.store.db.execute("SELECT student_id FROM students").fetchall()}
+        return [sid for sid in ids if sid in have]
+
+    def is_seed(self, sid: str) -> bool:
+        return sid in self.raw
+
+    def add_student(self, profile: dict, diagnostic: list[dict]) -> int:
+        """A student who joined through onboarding: store the profile, write the onboarding check's graded answers
+        as evidence (diagnostic_quiz, before the first plan, so the plan already uses them), then the first plan.
+
+        diagnostic: [{item_id, micro, correct, minutes}], in the order asked. Returns the first plan's version."""
+        with self.lock:
+            p = StudentProfile(**profile)
+            if p.student_id in self.raw or p.student_id in set(self._joined()):
+                raise ValueError(f"{p.student_id} already exists")
+            self.set_clock(p.student_id, 0.0)
+            self._at(p.student_id)
+            self.store.add_student(p)
+            self.store.db.commit()
+            for k, a in enumerate(diagnostic):
+                self.store.append_event(EvidenceEvent(
+                    event_id=0, student_id=p.student_id, node_id=a["micro"], item_id=a["item_id"],
+                    signal_type="diagnostic_quiz", raw_score=100.0 if a["correct"] else 0.0, attempts=1,
+                    time_spent_mins=max(0.0, float(a.get("minutes") or 0.0)),
+                    expected_time_mins=float(a.get("expected_minutes") or 5.0), timestamp_days=0.001 * (k + 1)))
+            if diagnostic:
+                self.set_clock(p.student_id, 0.001 * (len(diagnostic) + 1))
+                self._at(p.student_id)
+            self.buddy.initial_plan(p.student_id)
+            return self.latest(p.student_id)[0]
+
     # ---- state ----
 
     def _has_students(self) -> bool:
+        """The store holds every seed student (onboarded students may sit beside them): keep it. Otherwise reset."""
         rows = self.store.db.execute("SELECT student_id FROM students").fetchall()
-        return {r[0] for r in rows} == set(self.student_ids)
+        return set(self.seed_ids) <= {r[0] for r in rows}
 
     def _max_event_id(self) -> int:
         try:
@@ -122,10 +172,12 @@ class World:
                 self.resetting = False
 
     def _reset(self) -> None:
-        self.buddy.reset_all([self.profiles[s] for s in self.student_ids])
+        # back to the seed: the engine drops every student (onboarded ones too) and our tables are emptied,
+        # p1_onboarding included, so a reset restores exactly the original state (PS 6.1)
+        self.buddy.reset_all([self.profiles[s] for s in self.seed_ids])
         db.reset_p1_tables()
         self._event_id = 0
-        for sid in self.student_ids:
+        for sid in self.seed_ids:
             self.set_clock(sid, 0.0)
             self._at(sid)
             self.buddy.initial_plan(sid)
@@ -252,6 +304,12 @@ class World:
         with self.lock:
             self._at(sid)
             return _plain(self.buddy.admin_edit_score(sid, event_id, score))
+
+
+def _read_profile(root: Path, sid: str) -> dict:
+    """The visible profile only (realdata.read_student also opens the hidden truth, which the app must not read)."""
+    sub = "named" if sid.startswith("N") else "profiles"
+    return R.load_yaml(root / sub / f"{sid}.yaml")
 
 
 def _plain(out: dict) -> dict:

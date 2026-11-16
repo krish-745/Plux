@@ -30,3 +30,11 @@ def test_multipart_numeric_is_not_graded_by_code():
     assert not parse_key("numeric", "q = 0; w = −3.53 kJ; ΔU = −3.53 kJ", None).gradable
     assert not parse_key("numeric", "K = 2.08 × 10⁻³", None).gradable
     assert grade(parse_key("short", "anything", None), "x") is None
+
+
+def test_an_mcq_without_options_is_not_gradable():
+    from prototype.api.grading import parse_key
+
+    assert not parse_key("mcq", "A", []).gradable
+    assert not parse_key("mcq", "A", None).gradable
+    assert parse_key("mcq", "B", ["x", "y"]).gradable
