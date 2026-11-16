@@ -1,4 +1,4 @@
-"""Onboarding Stage A and the onboarding check (prototype 2.0, W2 and W3), against the real engine and graph."""
+"""Onboarding Stage A and the onboarding check (prototype 1.1, W2 and W3), against the real engine and graph."""
 
 from __future__ import annotations
 

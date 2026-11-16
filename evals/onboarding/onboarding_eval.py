@@ -1,4 +1,4 @@
-"""E1 and E2: the onboarding check and the first plan, on every synthetic student (prototype 2.0, W5).
+"""E1 and E2: the onboarding check and the first plan, on every synthetic student (prototype 1.1, W5).
 
 Each synthetic student goes through the real onboarding routes (in-process, a separate database), answering the
 check the way a simulated student with that student's hidden mastery would. Then:

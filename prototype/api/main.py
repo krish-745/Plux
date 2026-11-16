@@ -41,7 +41,7 @@ async def lifespan(app: FastAPI):
     tracing.flush()
 
 
-app = FastAPI(title="Funda prototype 2", lifespan=lifespan)
+app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
 app.include_router(onboarding.router)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB

@@ -1,14 +1,14 @@
-"""Prototype 2.0 evals, one command:  python -m evals.p2 [--upload] [--tests] [--only S028,S026]
+"""Prototype 1.1 evals, one command:  python -m evals.onboarding [--upload] [--tests] [--only S028,S026]
 
-  E1  the onboarding check reads students better than no check  (evals/p2/onboarding_eval.py)
+  E1  the onboarding check reads students better than no check  (evals/onboarding/onboarding_eval.py)
   E2  every onboarded student gets a sound first plan              (same run)
   E3  the onboarding and API contract tests                        (--tests: pytest prototype/api/tests)
 
 Needs the compose `db` service (docker compose -f prototype/compose.yaml up -d db). Runs in its own database
 (funda_eval) and a temporary engine store, so it never touches the demo data. No model is called.
 
-Results: evals/out/p2_results.json is the record. With --upload and Langfuse keys set (dev only, D015), the run is
-also sent to Langfuse as a dataset run of `p2-onboarding-diagnostic` (one item per synthetic student, ids and
+Results: evals/out/onboarding_results.json is the record. With --upload and Langfuse keys set (dev only, D015), the run is
+also sent to Langfuse as a dataset run of `onboarding-diagnostic` (one item per synthetic student, ids and
 numbers only). Without keys, --upload says so and does nothing else.
 """
 
@@ -25,8 +25,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "evals" / "out" / "p2_results.json"
-DATASET = "p2-onboarding-diagnostic"
+OUT = ROOT / "evals" / "out" / "onboarding_results.json"
+DATASET = "onboarding-diagnostic"
 
 
 def _git_sha() -> str:
@@ -58,7 +58,7 @@ def run(only: list[str] | None, seed: int = 0) -> dict:
     from experiments.prototype_1 import realdata as R
     from prototype.api.main import app
 
-    from evals.p2 import onboarding_eval as E
+    from evals.onboarding import onboarding_eval as E
 
     ids = only or R.student_ids(E.STUDENTS)
     rows, t0 = [], time.time()
@@ -71,7 +71,7 @@ def run(only: list[str] | None, seed: int = 0) -> dict:
                 rows.append({"sid": sid, "finished": False, "mapped": True, "questions": 0, "error": str(e)[:300]})
         client.post("/api/admin/reset")  # leave funda_eval as the seed
     summary = E.summarise(rows)
-    return {"suite": "p2", "git": _git_sha(), "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    return {"suite": "onboarding", "git": _git_sha(), "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "seconds": round(time.time() - t0, 1), "summary": summary, "students": rows}
 
 
@@ -89,8 +89,8 @@ def upload(result: dict) -> str:
     from langfuse import Evaluation
 
     rows = {r["sid"]: r for r in result["students"]}
-    lf.create_dataset(name=DATASET, description="Prototype 2 onboarding check and first plan, per synthetic student "
-                      "(evals/p2). Ids and numbers only.", metadata={"source": "evals/students"})
+    lf.create_dataset(name=DATASET, description="Prototype 1.1 onboarding check and first plan, per synthetic student "
+                      "(evals/onboarding). Ids and numbers only.", metadata={"source": "evals/students"})
     for sid, r in rows.items():
         lf.create_dataset_item(dataset_name=DATASET, id=f"p2-{sid}",
                                input={"student": sid, "semester": r.get("semester"), "goal": r.get("goal")},
@@ -122,7 +122,7 @@ def upload(result: dict) -> str:
         return out
 
     res = lf.get_dataset(DATASET).run_experiment(
-        name="p2-onboarding", run_name=f"{result['git']}-{result['at'][:16]}", task=task, evaluators=[scores],
+        name="onboarding", run_name=f"{result['git']}-{result['at'][:16]}", task=task, evaluators=[scores],
         run_evaluators=[run_scores], max_concurrency=4, metadata={"git": result["git"]})
     lf.flush()
     return f"uploaded: {DATASET} run {result['git']} {getattr(res, 'dataset_run_url', '') or ''}".strip()
@@ -142,7 +142,7 @@ def _dotenv() -> dict:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(prog="python -m evals.p2")
+    ap = argparse.ArgumentParser(prog="python -m evals.onboarding")
     ap.add_argument("--upload", action="store_true", help="send the run to Langfuse (dev only)")
     ap.add_argument("--tests", action="store_true", help="also run the API contract tests (E3)")
     ap.add_argument("--only", help="comma-separated student ids")
@@ -167,7 +167,7 @@ def main(argv: list[str]) -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2), encoding="utf-8")
     s = result["summary"]
-    print(f"p2 evals at {result['git']}: {s['finished']}/{s['students']} students, {result['seconds']} s")
+    print(f"onboarding evals at {result['git']}: {s['finished']}/{s['students']} students, {result['seconds']} s")
     for k, v in s.items():
         if k not in ("bars", "note"):
             print(f"  {k:42} {v}")

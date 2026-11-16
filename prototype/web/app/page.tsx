@@ -33,7 +33,7 @@ export default function Home() {
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-5xl flex-col gap-12 px-4 py-12 sm:py-16">
       <header className="flex flex-col gap-4">
-        <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">Funda, prototype 2</p>
+        <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">Funda, prototype 1.1</p>
         <h1 className="max-w-2xl font-heading text-4xl font-semibold text-balance sm:text-5xl">
           A study plan that changes when your answers do, and tells you why.
         </h1>

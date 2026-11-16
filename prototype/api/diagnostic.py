@@ -13,7 +13,7 @@ How it works, per subject (a course in the catalogue, such as CSX03 Data Structu
   so two or three questions sample different parts of it (the 16 Nov meeting's proposal).
 - Stop after 2 if both agree (both right or both wrong), otherwise after 3. At most 8 questions in all.
 
-The numbers below are proposals, not decisions. evals/p2 E1 measures them against the synthetic students' hidden
+The numbers below are proposals, not decisions. evals/onboarding E1 measures them against the synthetic students' hidden
 truth; a number changes only with that result behind it (meeting notes, 16 Nov: "a reason behind every number").
 """
 
@@ -33,7 +33,7 @@ PRIOR_MEAN = {  # what we know before asking, in logits (0 = an average question
 }
 PER_SUBJECT_MAX = 3
 PER_SUBJECT_MIN = 2
-# Swept over all 63 synthetic students, 3 seeds each (python -m evals.p2 --subjects S --cap N --seed K, 16 Nov).
+# Swept over all 63 synthetic students, 3 seeds each (python -m evals.onboarding --subjects S --cap N --seed K, 16 Nov).
 # Belief RMSE on the asked topics, check vs no check, mean gain: 2 subjects x 6 questions 1.5%, 3x6 3.0%, 3x8 2.7%,
 # 4x8 4.1% (2.5 to 5.3% across seeds, the only setting positive on every seed). So 4 subjects and 8 questions.
 # The gain is far below the plan's 20% bar. Likely cause, not yet checked: two or three diagnostic_quiz answers move

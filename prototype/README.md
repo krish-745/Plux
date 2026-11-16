@@ -1,4 +1,4 @@
-# Prototype 2
+# Prototype 1.1
 
 A study plan that re-plans on what a student has shown, and says why. It joins three parts that were built apart:
 
@@ -35,7 +35,7 @@ Tests: `pytest prototype/api/tests` (needs the `db` service up). They include an
 
 Dev tracing (D015, never in the submission): put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` in `prototype/.env`, then `docker compose -f compose.yaml -f compose.tracing.yaml up --build` from `prototype/`. Each API request becomes one trace with its model calls nested inside, with sizes and token counts but no prompt text. `/api/admin/status` says whether tracing is on and why. Tests always run with tracing off.
 
-## New in prototype 2: onboarding, the check, and evals
+## New in prototype 1.1: onboarding, the check, and evals
 
 **Onboarding.** On the home page, press "I'm new". Eight short steps: consent, a first name, your semester (earlier core courses come pre-ticked; untick any you haven't passed), your goal, what you've already learned, a short adaptive check, your time, and the Professor's tone. Then the reveal shows what your answers showed, what you said that isn't checked yet, and your first plan. A refresh resumes where you were.
 
@@ -47,14 +47,14 @@ Dev tracing (D015, never in the submission): put `LANGFUSE_PUBLIC_KEY`, `LANGFUS
 
 ```sh
 docker compose -f prototype/compose.yaml up -d db
-python -m evals.p2              # E1 and E2 on all 63 synthetic students
-python -m evals.p2 --tests      # also E3, the API contract tests
-python -m evals.p2 --upload     # also send the run to Langfuse (dev only)
+python -m evals.onboarding              # E1 and E2 on all 63 synthetic students
+python -m evals.onboarding --tests      # also E3, the API contract tests
+python -m evals.onboarding --upload     # also send the run to Langfuse (dev only)
 ```
 
-It prints a pass or fail line per bar and writes `evals/out/p2_results.json`, which is the record. E1 asks whether the check moves belief toward each student's hidden truth on the topics it asked. E2 asks whether every onboarded student gets a sound first plan.
+It prints a pass or fail line per bar and writes `evals/out/onboarding_results.json`, which is the record. E1 asks whether the check moves belief toward each student's hidden truth on the topics it asked. E2 asks whether every onboarded student gets a sound first plan.
 
-**Seeing runs in Langfuse.** With the `LANGFUSE_*` keys in `prototype/.env`, `--upload` creates the dataset `p2-onboarding-diagnostic` (one item per synthetic student, ids and numbers only) and records the run under it, named by commit and time. Open your `LANGFUSE_HOST`, project `funda-dev`, then Datasets, `p2-onboarding-diagnostic`, Runs. Each run has a score per student and run-level scores for every bar, so runs can be compared side by side. Without keys, `--upload` says so and sends nothing.
+**Seeing runs in Langfuse.** With the `LANGFUSE_*` keys in `prototype/.env`, `--upload` creates the dataset `onboarding-diagnostic` (one item per synthetic student, ids and numbers only) and records the run under it, named by commit and time. Open your `LANGFUSE_HOST`, project `funda-dev`, then Datasets, `onboarding-diagnostic`, Runs. Each run has a score per student and run-level scores for every bar, so runs can be compared side by side. Without keys, `--upload` says so and sends nothing.
 
 ## A 3-minute walk-through
 
