@@ -37,10 +37,13 @@ import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { AnswerControl } from "@/components/funda/answer-control"
 import { ChangeCard } from "@/components/funda/change-card"
+import { PastPapers } from "@/components/funda/past-papers"
+import { SourceChips } from "@/components/funda/source-chip"
 import { MathText } from "@/components/funda/math-text"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
-import { post, type BlockDetail, type Question, type Result, type SubmitOut } from "@/lib/api"
+import { post, type BlockDetail,
+  type Source, type Question, type Result, type SubmitOut } from "@/lib/api"
 import { refreshAll, useApi } from "@/lib/use-api"
 import { cn } from "@/lib/utils"
 
@@ -115,9 +118,10 @@ function FlagDialog({ q, sid }: { q: Question; sid: string }) {
   )
 }
 
-function Reveal({ r }: { r: Result }) {
+function Reveal({ r, sources }: { r: Result; sources?: Source[] }) {
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-muted p-3 text-sm">
+      <SourceChips sources={r.sources ?? sources} />
       {r.answer && (
         <p>
           <span className="font-medium">Answer: </span>
@@ -194,7 +198,7 @@ function Results({
                   </CardAction>
                 </CardHeader>
                 <CardContent>
-                  <Reveal r={r} />
+                  <Reveal r={r} sources={q?.sources} />
                 </CardContent>
               </Card>
             </li>
@@ -363,6 +367,7 @@ export default function PractisePage() {
           </span>
         </div>
         <Progress value={(doneCount / open.length) * 100} aria-label="Questions answered" />
+        <PastPapers sid={sid} topic={topic} />
       </div>
 
       <Card key={q.item_id} className="animate-in fade-in-0 slide-in-from-bottom-1 duration-200">
@@ -374,6 +379,7 @@ export default function PractisePage() {
             {q.stem && <MathText text={q.stem} className="mb-2 block text-muted-foreground" />}
             <MathText text={q.text} />
           </CardTitle>
+          <SourceChips sources={q.sources} className="mt-2" />
           <CardAction className="flex flex-col items-end gap-1">
             <Badge variant="outline">{q.source === "pyq" ? "Past paper" : "Practice question"}</Badge>
           </CardAction>
@@ -403,7 +409,7 @@ export default function PractisePage() {
           {d?.shown && (
             <div className="flex flex-col gap-2">
               <p className="text-xs font-medium text-muted-foreground">Shown. This one won&apos;t count as evidence.</p>
-              <Reveal r={d.shown} />
+              <Reveal r={d.shown} sources={q.sources} />
             </div>
           )}
         </CardContent>

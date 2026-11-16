@@ -25,6 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useRunAction } from "@/components/funda/actions"
 import { ChangeCard } from "@/components/funda/change-card"
+import { SourceChips } from "@/components/funda/source-chip"
 import { StageBCard } from "@/components/funda/stage-b-card"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
@@ -168,6 +169,7 @@ function WeekTab({ sid }: { sid: string }) {
                 {b.reason_words}
                 {b.assessed ? "" : " · reading only"}
               </ItemDescription>
+              <SourceChips sources={b.sources?.filter((s) => s.kind === "note" || s.kind === "resource")} prefix="Read:" max={3} className="mt-1" />
             </ItemContent>
             <ItemActions>
               {b.done ? (
