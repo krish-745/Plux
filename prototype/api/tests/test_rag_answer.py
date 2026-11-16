@@ -57,6 +57,18 @@ def test_a_valid_citation_keeps_the_model_text_and_strips_the_ids(monkeypatch):
     assert r["source"] == "llm" and "P1" not in r["text"] and len(r["cites"]) == 1 and r["sources"]
 
 
+def test_a_side_answer_that_gives_away_the_open_question_is_blocked(monkeypatch):
+    from prototype.api import engine, professor
+
+    canned = {"kind": "words", "text": "The answer is B.", "intent": "side_question", "source": "llm", "actions": [],
+              "cites": ["n_x#0"], "detail": {"passages": ["n_x#0"]}, "sources": [{"label": "CSX06 notes", "recorded": True}]}
+    monkeypatch.setattr(professor.rag, "answer", lambda *a, **k: dict(canned))
+    monkeypatch.setattr(professor, "leak", lambda text, item_id: ["answer leak"])
+    r = professor.turn(engine.world(), "S026", "What is a stack?", "leak-test", screen="practise", item_id="q1")
+    assert "answer is B" not in r["text"] and r["cites"] == [] and r["sources"] == []
+    assert r["detail"]["leak_blocked"]
+
+
 def test_the_model_saying_unanswerable_gives_the_no_notes_reply(monkeypatch):
     import prototype.api.llm as llm
 
