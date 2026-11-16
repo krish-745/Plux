@@ -1,12 +1,13 @@
-"""The prototype's door to the model: a subclass of the app's LiteLLM wrapper (app/llm/client.py, stream 6, unchanged).
+"""The prototype's door to the model: a thin shim over the 6.1 model door (`prototype/api/modeldoor`).
 
-What it adds, all from env vars (PS section 5; PrototypePlan_v1 section 4.4):
-- no `temperature` unless LLM_SEND_TEMPERATURE is set (GPT-6 Luna doesn't accept it), with litellm.drop_params on
-  as a backstop;
-- a timeout, a token cap and a reasoning effort on every call; retries that honour Retry-After;
-- a preflight that asserts a non-empty, uncut reply, so a wrong key or slug shows at once instead of hiding behind
-  template fallbacks;
-- counts per call kind and of fallbacks, for the admin page.
+Callers (explain, professor, the hint route) keep the interface they had: `text()` and `json()` return the reply text
+and raise when there is none, so their template fallbacks still fire. Everything else lives in the door, all from env
+vars (PS section 5; PrototypePlan_v1 section 4.4):
+- cache, daily cap, retries that honour Retry-After, a call log with tokens, reasoning tokens and cost;
+- a reasoning effort per request (the chat's low/medium/high switch), per call type (LLM_EFFORT_BY_CALL) or default;
+- the model's thinking on every result (`last()`), for the chat to show on medium and high;
+- no `temperature` unless LLM_SEND_TEMPERATURE is set (GPT-6 Luna doesn't accept it);
+- a preflight that asserts a non-empty, uncut reply, so a wrong key or slug shows at once.
 """
 
 from __future__ import annotations
@@ -16,81 +17,94 @@ import time
 from collections import Counter
 from typing import Any
 
-from prototype.api.config import get_p1_settings  # sets LITELLM_LOCAL_MODEL_COST_MAP before litellm loads
+from prototype.api.config import get_door_settings, get_p1_settings  # sets LITELLM_LOCAL_MODEL_COST_MAP first
+from prototype.api.modeldoor import CallResult, ModelDoor
+from prototype.api.modeldoor.store import Store
 
-from app.config import get_settings
-from app.llm.client import LiteLLMClient
+
+class LLMUnavailable(RuntimeError):
+    """The door returned no usable reply (provider down, cap, cut off, not JSON). Callers fall back."""
 
 
-class P1LLM(LiteLLMClient):
-    def __init__(self) -> None:
-        super().__init__(get_settings())
+class P1LLM:
+    def __init__(self, completion_fn: Any = None) -> None:
         import litellm
 
-        litellm.drop_params = True
-        litellm.num_retries = 2
-        self.p1 = get_p1_settings()
+        litellm.drop_params = True  # backstop: a provider that refuses a parameter drops it instead of failing
+        litellm.num_retries = 0  # the door retries, honouring Retry-After; no second layer
+        self.ds = get_door_settings()
+        self.door = ModelDoor(self.ds, Store(self.ds.data_dir), completion_fn=completion_fn)
         self.counts: Counter = Counter()
         self.fallbacks: Counter = Counter()
         self.latency_ms: list[int] = []
         self._lock = threading.Lock()
         self.last_finish: str | None = None
 
-    def _kw(self) -> dict[str, Any]:
-        kw = super()._kw()
-        if not self.p1.llm_send_temperature:
-            kw.pop("temperature", None)
-        kw["timeout"] = self.p1.llm_timeout_s
-        kw["max_tokens"] = self.p1.llm_max_tokens
-        if self.p1.llm_reasoning_effort:
-            kw["reasoning_effort"] = self.p1.llm_reasoning_effort
-        return kw
+    @property
+    def s(self) -> Any:
+        return self.ds
 
-    def _timed(self, kind: str, fn, **kw) -> str:
-        t = time.time()
-        try:
-            out = fn(**kw)
-        finally:
-            with self._lock:
-                self.counts[kind] += 1
-                self.latency_ms.append(int((time.time() - t) * 1000))
+    def _count(self, kind: str, r: CallResult) -> None:
+        with self._lock:
+            self.counts[kind] += 1
+            if not r.cached:
+                self.latency_ms.append(r.latency_ms)
                 self.latency_ms = self.latency_ms[-200:]
-        return out
+            self.last_finish = r.finish_reason
 
-    def text(self, kind: str, *, system: str, user: str) -> str:
-        return self._timed(kind, super().complete_text, system=system, user=user)
+    def allowed_models(self) -> list[str]:
+        """The models a caller may pass as `model=` (built from LLM_MODEL and LLM_MODELS). Feeds the model dropdown."""
+        return self.door.allowed_models()
 
-    def json(self, kind: str, *, system: str, user: str, schema: dict, name: str) -> str:
-        return self._timed(kind, super().complete_json, system=system, user=user, schema=schema, name=name)
+    def call_text(self, kind: str, *, system: str, user: str, model: str | None = None) -> CallResult:
+        r = self.door.complete_text(call_type=kind, system=system, user=user, model=model)
+        self._count(kind, r)
+        return r
+
+    def text(self, kind: str, *, system: str, user: str, model: str | None = None) -> str:
+        """`model` overrides LLM_MODEL for this call only; it must be in the allowed list or the call fails (falls back)."""
+        r = self.call_text(kind, system=system, user=user, model=model)
+        if not r.ok:
+            raise LLMUnavailable(r.error or "no reply")
+        if r.finish_reason == "length":
+            raise LLMUnavailable("cut off by the token cap")
+        return r.text
+
+    def json(self, kind: str, *, system: str, user: str, schema: dict, name: str, model: str | None = None) -> str:
+        r, parsed = self.door.complete_json(call_type=kind, system=system, user=user, schema=schema, name=name,
+                                            model=model)
+        self._count(kind, r)
+        if not r.ok or parsed is None:
+            raise LLMUnavailable(r.error or "no reply")
+        return r.text
 
     def note_fallback(self, kind: str, why: str) -> None:
         with self._lock:
             self.fallbacks[f"{kind}:{why}"] += 1
 
     def preflight(self) -> dict:
-        """One short call. ok only if text came back and wasn't cut off by the token cap."""
-        import litellm
-
+        """One short call, never cached. ok only if text came back and wasn't cut off by the token cap."""
         t = time.time()
-        try:
-            resp = litellm.completion(
-                messages=[{"role": "user", "content": "Reply with the single word: ready"}], **self._kw()
-            )
-            choice = resp.choices[0]
-            text = (choice.message.content or "").strip()
-            finish = getattr(choice, "finish_reason", None)
-            ok = bool(text) and finish != "length"
-            return {"ok": ok, "model": self.s.llm_model, "reply": text[:40], "finish_reason": finish,
-                    "ms": int((time.time() - t) * 1000)}
-        except Exception as e:  # noqa: BLE001 - reported, never raised: the app runs on templates without a model
-            return {"ok": False, "model": self.s.llm_model, "error": type(e).__name__, "detail": str(e)[:300],
-                    "ms": int((time.time() - t) * 1000)}
+        r = self.door.complete_text(call_type="preflight", system="",
+                                    user="Reply with the single word: ready", use_cache=False)
+        ok = r.ok and bool(r.text.strip()) and r.finish_reason != "length"
+        out = {"ok": ok, "model": r.model, "reply": r.text.strip()[:40], "finish_reason": r.finish_reason,
+               "effort": r.effort or "default", "fake": r.fake, "ms": int((time.time() - t) * 1000)}
+        if not r.ok:
+            out.update(error=(r.error or "").split(":")[0], detail=(r.error or "")[:300])
+        return out
 
     def status(self) -> dict:
         lat = sorted(self.latency_ms)
         p50 = lat[len(lat) // 2] if lat else None
-        return {"model": self.s.llm_model, "calls": dict(self.counts), "fallbacks": dict(self.fallbacks),
-                "latency_p50_ms": p50}
+        return {"model": self.ds.llm_model or ("fake" if self.ds.llm_fake else None), "calls": dict(self.counts),
+                "fallbacks": dict(self.fallbacks), "latency_p50_ms": p50,
+                "door": {"default_effort": self.ds.llm_reasoning_effort or "model default",
+                         "effort_by_call": self.ds.llm_effort_by_call, "cache": self.ds.llm_cache,
+                         "fake": self.ds.llm_fake, "daily_cap": self.ds.llm_daily_cap,
+                         "data_collection": self.ds.openrouter_data_collection,
+                         "today": self.door.store.summary_today(),
+                         "real_calls_today": self.door.store.real_calls_today()}}
 
 
 class NarrateAdapter:
@@ -108,9 +122,12 @@ _preflight: dict | None = None
 
 
 def get_llm() -> P1LLM | None:
+    """The configured door, or None when there is no model and no fake (template fallbacks apply)."""
     global _llm
-    if _llm is None and get_p1_settings().llm_model:
-        _llm = P1LLM()
+    if _llm is None:
+        ds = get_door_settings()
+        if ds.llm_model or ds.llm_fake:
+            _llm = P1LLM()
     return _llm
 
 
@@ -120,3 +137,6 @@ def preflight(force: bool = False) -> dict:
         llm = get_llm()
         _preflight = llm.preflight() if llm else {"ok": False, "error": "LLM_MODEL is not set"}
     return _preflight
+
+
+__all__ = ["LLMUnavailable", "NarrateAdapter", "P1LLM", "get_llm", "get_p1_settings", "preflight"]
