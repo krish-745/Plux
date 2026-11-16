@@ -1,0 +1,79 @@
+# Prototype 1 (T022, docs/architecture/PrototypePlan_v1.md).
+# Start everything: cd prototype && docker compose up --build   (or: sh prototype/up.sh)
+# The only outbound call is the model provider, from the api service, through LiteLLM.
+name: funda-p1
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: funda
+      POSTGRES_PASSWORD: funda
+      POSTGRES_DB: funda
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U funda -d funda"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: prototype/api/Dockerfile
+    # The model is configured by env vars only (PS section 5). Compose reads them from prototype/.env or the shell;
+    # with none set the app still runs and every explanation falls back to wording built from the plan.
+    environment:
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE: ${LLM_API_BASE:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-700}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-low}
+      # The model door (6.1, prototype/api/modeldoor): allowed models, fake mode, cache, daily cap, per-call effort,
+      # and token cap / timeout per effort (reasoning tokens count against max_tokens).
+      LLM_MODELS: ${LLM_MODELS:-}
+      LLM_FAKE: ${LLM_FAKE:-0}
+      LLM_CACHE: ${LLM_CACHE:-1}
+      LLM_DAILY_CAP: ${LLM_DAILY_CAP:-500}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
+      LLM_EFFORT_BY_CALL: ${LLM_EFFORT_BY_CALL:-route=low,chat_summarize=low,memory_extract=low}
+      LLM_MAX_TOKENS_BY_EFFORT: ${LLM_MAX_TOKENS_BY_EFFORT:-low=1200,medium=4000,high=8000}
+      LLM_TIMEOUT_BY_EFFORT: ${LLM_TIMEOUT_BY_EFFORT:-low=20,medium=45,high=90}
+      OPENROUTER_DATA_COLLECTION: ${OPENROUTER_DATA_COLLECTION:-deny}
+      # Conversation memory (6.1 context.py): recent turns word for word, then a running summary.
+      CHAT_RECENT_TOKENS: ${CHAT_RECENT_TOKENS:-3000}
+      CHAT_RECENT_MIN_TURNS: ${CHAT_RECENT_MIN_TURNS:-4}
+      CHAT_SUMMARY_TRIGGER: ${CHAT_SUMMARY_TRIGGER:-6000}
+      FUNDA_TRACING: ${FUNDA_TRACING:-off}
+      DATABASE_URL: postgresql://funda:funda@db:5432/funda
+      P1_DATA_DIR: /data
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes: [engine:/data]
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["8000:8000"]
+
+  web:
+    build:
+      context: web
+    environment:
+      API_URL: http://api:8000
+      NEXT_TELEMETRY_DISABLED: "1"
+    depends_on: [api]
+    ports: ["3000:3000"]
+
+  adminer:
+    image: adminer:4
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on: [db]
+    ports: ["8080:8080"]
+
+volumes:
+  pgdata:
+  engine:

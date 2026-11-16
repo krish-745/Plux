@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_elements_of_ai",
+  "name": "elements_of_ai (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:elements_of_ai"
+ },
+ "resources": [
+  {
+   "id": "r_b1a49faa587d",
+   "title": "Elements of AI",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.elementsofai.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ai_definitions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+01|Most study apps believe whatever you tell them. Funda checks.
+02|It's a study buddy that plans your semester and your week from what you've actually shown. And every time the plan changes, it tells you why.
+03|Pick how long you've got. Fifteen minutes, or a whole evening. You get one next step, sized to fit.
+04|Answer a few questions. The server grades them, not the model. Stuck? Ask for a hint. It nudges you, without giving the answer away.
+05|Every graded answer becomes evidence. Submit, and the engine re-plans once. Version seven becomes version eight.
+06|Then you see exactly what moved. Topics added, topics taken off, and the reason, in plain words. The model writes the words. Code checks every number.
+07|And proven means proven. Enough checks, two different questions right, and an ability estimate past point eight five. Saying you know it isn't proof.
+08|Ask the Professor why your plan changed, or tell it you want a new goal. It proposes. Only your tap on approve changes anything.
+09|Same student. A strong week, then a weak week. Two different plans, and the triggers that caused them.
+10|Funda. A plan that changes when your answers do, and says why.

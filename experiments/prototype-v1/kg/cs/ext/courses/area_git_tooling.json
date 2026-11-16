@@ -1,0 +1,296 @@
+{
+ "course_id": "area_git_tooling",
+ "course_name": "Git tooling",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "git_tooling"
+ ],
+ "topics": [
+  {
+   "id": "x_git_internals_and_embedding",
+   "name": "Git internals and embedding git",
+   "children": [
+    {
+     "id": "x_git_libraries_embedding",
+     "name": "Git libraries for embedding in programs",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_embedding_git_in_apps",
+     "name": "Embedding git in applications",
+     "requires": [
+      "x_git_libraries_embedding"
+     ]
+    },
+    {
+     "id": "x_git_automation_from_programs",
+     "name": "Git automation from programs",
+     "requires": [
+      "x_git_libraries_embedding"
+     ]
+    },
+    {
+     "id": "x_git_fast_import",
+     "name": "Importing history with fast-import",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_git_submodules",
+     "name": "Git submodules and superprojects",
+     "requires": [
+      "version_control_git"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_git_hosting",
+   "name": "Hosting git repositories",
+   "children": [
+    {
+     "id": "x_ssh_keys_for_git",
+     "name": "SSH key setup for git hosting",
+     "requires": [
+      "unix_filesystem_basics"
+     ]
+    },
+    {
+     "id": "x_git_transfer_protocols",
+     "name": "Git transfer protocols and their trade-offs",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_git_daemon_and_smart_http",
+     "name": "Serving git over the git protocol and smart HTTP",
+     "requires": [
+      "x_git_transfer_protocols"
+     ]
+    },
+    {
+     "id": "x_ssh_access_git_server",
+     "name": "Configuring SSH access to a git server",
+     "requires": [
+      "x_ssh_keys_for_git"
+     ]
+    },
+    {
+     "id": "x_self_hosting_git_server",
+     "name": "Self-hosting a git server",
+     "requires": [
+      "x_ssh_access_git_server",
+      "x_git_transfer_protocols"
+     ]
+    },
+    {
+     "id": "x_gitweb_browsing",
+     "name": "Web-based repository browsing with gitweb",
+     "requires": [
+      "x_self_hosting_git_server"
+     ]
+    },
+    {
+     "id": "x_serving_git_access_control",
+     "name": "Serving git with access control",
+     "requires": [
+      "x_self_hosting_git_server"
+     ]
+    },
+    {
+     "id": "x_self_hosting_gitlab",
+     "name": "Self-hosting GitLab",
+     "requires": [
+      "x_self_hosting_git_server"
+     ]
+    },
+    {
+     "id": "x_hosted_git_services",
+     "name": "Choosing a hosted git service",
+     "requires": [
+      "version_control_git"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_github_automation",
+   "name": "Automating GitHub and enforcing policy",
+   "children": [
+    {
+     "id": "x_git_hooks_checks",
+     "name": "Git hooks for automated checks",
+     "requires": [
+      "version_control_git",
+      "shell_control_structures"
+     ]
+    },
+    {
+     "id": "x_commit_policy_hooks",
+     "name": "Enforcing commit policies with hooks",
+     "requires": [
+      "x_git_hooks_checks"
+     ]
+    },
+    {
+     "id": "x_github_hooks_and_api",
+     "name": "Automating GitHub with hooks and the API",
+     "requires": [
+      "x_git_hooks_checks"
+     ]
+    },
+    {
+     "id": "x_github_organizations",
+     "name": "Managing GitHub organizations",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_signing_commits_gpg",
+     "name": "Signing commits with GPG",
+     "requires": [
+      "version_control_git"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_git_interop",
+   "name": "Git with other version control systems and tools",
+   "children": [
+    {
+     "id": "x_git_in_ides_and_tools",
+     "name": "Using git inside IDEs and other tools",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_git_with_mercurial",
+     "name": "Using git with Mercurial repositories",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_git_with_perforce",
+     "name": "Using git with Perforce",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_git_with_subversion",
+     "name": "Using git with Subversion",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_converting_hg_history",
+     "name": "Converting Mercurial history to git",
+     "requires": [
+      "x_git_with_mercurial"
+     ]
+    },
+    {
+     "id": "x_importing_p4_history",
+     "name": "Importing Perforce history into git",
+     "requires": [
+      "x_git_with_perforce"
+     ]
+    },
+    {
+     "id": "x_migrating_svn_history",
+     "name": "Migrating Subversion history to git",
+     "requires": [
+      "x_git_with_subversion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_shell_and_build_tooling",
+   "name": "Command-line tooling and build pipelines",
+   "children": [
+    {
+     "id": "x_shell_job_control_ssh",
+     "name": "Shell job control and SSH",
+     "requires": [
+      "shell_commands_utilities"
+     ]
+    },
+    {
+     "id": "x_vim_text_editing",
+     "name": "Text editing with vim",
+     "requires": [
+      "shell_commands_utilities"
+     ]
+    },
+    {
+     "id": "x_cli_system_utilities",
+     "name": "Command-line tools and system utilities",
+     "requires": [
+      "shell_commands_utilities"
+     ]
+    },
+    {
+     "id": "x_shell_scripting_tool_choice",
+     "name": "Shell scripting and choosing the right tool",
+     "requires": [
+      "first_shell_script"
+     ]
+    },
+    {
+     "id": "x_build_systems_ci",
+     "name": "Build systems and continuous integration",
+     "requires": [
+      "version_control_git"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_licensing_and_sharing_code",
+   "name": "Licensing, citation and sharing code",
+   "children": [
+    {
+     "id": "x_open_source_licences",
+     "name": "Choosing an open source licence",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_citing_software",
+     "name": "Citing software and citation files",
+     "requires": [
+      "x_open_source_licences"
+     ]
+    },
+    {
+     "id": "x_hosting_scientific_code",
+     "name": "Hosting scientific code and data",
+     "requires": [
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_code_review_gerrit",
+     "name": "Code review with Gerrit",
+     "requires": [
+      "version_control_git"
+     ]
+    }
+   ]
+  }
+ ]
+}

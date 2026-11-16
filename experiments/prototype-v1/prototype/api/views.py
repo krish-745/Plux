@@ -1,0 +1,315 @@
+"""Turn the engine's plan and states into what each screen shows. Pure reads, no model calls (NFR-01)."""
+
+from __future__ import annotations
+
+from experiments.prototype_1 import settings as engine_settings
+from experiments.prototype_1.kt_engine import GATE_N
+from experiments.prototype_1.stats import sigmoid
+
+from prototype.api import db, kg_read
+from prototype.api.engine import World
+from prototype.api.explain import TRIGGER_WORDS, cached, goal_name, humanize, template_for, topic_name
+
+ASSESSED = ("quiz_item", "active_exercise")
+
+
+def proof_state(s, has_evidence: bool, claimed: bool, now: float) -> str:
+    """The PRD's proof states (CARD-06..10) from the engine's per-topic state. Proven only on the engine's rule."""
+    if s.proficiency_demonstrated:
+        return "review_due" if s.next_review_day is not None and now >= s.next_review_day else "proven"
+    if s.assessments_taken > 0:
+        return "practising"
+    if claimed:
+        return "you_said_so"
+    return "not_started"
+
+
+def progress(s) -> dict:
+    """Progress toward proof, the D017 bar's own parts (PrototypePlan_v1 section 10)."""
+    ability = sigmoid(s.elo_theta)
+    return {
+        "checks": s.assessments_taken,
+        "checks_needed": GATE_N,
+        "distinct_passes": len(s.passed_items),
+        "passes_needed": 2,
+        "last_missed": s.consecutive_misses > 0,
+        "ability": round(ability, 3),
+        "ability_needed": engine_settings.ELO_PROVEN,
+        "belief": round(s.predicted_mean, 3),
+        "next_review_day": s.next_review_day,
+    }
+
+
+def readiness(w: World, sid: str) -> dict:
+    """Weighted share of the goal's topics that are proven (CARD-13's idea on the engine's topics)."""
+    p = w.profile(sid)
+    g = w.kg.goals[p.goal_id]
+    states = w.states(sid)
+    total = sum(g.weights.get(t, 1.0) for t in g.targets) or 0.0
+    proven = sum(g.weights.get(t, 1.0) for t in g.targets if t in states and states[t].proficiency_demonstrated)
+    practising = sum(1 for t in g.targets if t in states and states[t].assessments_taken > 0)
+    return {
+        "goal_id": p.goal_id,
+        "goal": g.name,
+        "topics": len(g.targets),
+        "proven_share": round(proven / total, 3) if total else 0.0,
+        "proven": sum(1 for t in g.targets if t in states and states[t].proficiency_demonstrated),
+        "practising": practising,
+        "has_topic_map": bool(g.targets),
+    }
+
+
+def student_card(w: World, sid: str) -> dict:
+    p = w.profile(sid)
+    raw, _ = w.raw[sid]
+    return {
+        "id": sid,
+        "synthetic": True,
+        "programme": p.programme,
+        "year": p.year,
+        "semester": p.current_semester,
+        "cgpa": p.cgpa if p.cgpa_known else None,
+        "goal_id": p.goal_id,
+        "goal": goal_name(p.goal_id),
+        "weekly_hours": p.weekly_hours_available,
+        "remaining_open_electives": p.remaining_open_electives,
+        "credit_headroom": p.next_sem_credit_headroom,
+        "preferences": p.preferred_modalities,
+        "completed_courses": len(p.completed_courses),
+        "claims": len(p.self_declared_skills),
+        "persona": (raw.get("persona") or raw.get("summary") or "")[:240] if isinstance(raw, dict) else "",
+    }
+
+
+def _block_view(w: World, b: dict) -> dict:
+    items = []
+    for it in b["items"]:
+        row = {"id": it["id"], "activity": it["activity"], "minutes": it["minutes"], "format": it.get("format")}
+        if it["activity"] in ASSESSED:
+            pub = kg_read.item_public(it["id"])
+            row["gradable"] = bool(pub and pub["gradable"])
+            row["source"] = pub["source"] if pub else None
+        else:
+            r = w.kg.resources.get(it["id"])
+            row["title"] = getattr(r, "source", None) or it["id"]
+        items.append(row)
+    return {
+        "topic": b["micro"],
+        "topic_name": topic_name(b["micro"]),
+        "reason": b["reason"],
+        "reason_words": REASONS.get(b["reason"], b["reason"].replace("_", " ").lower()),
+        "minutes": sum(i["minutes"] for i in b["items"]),
+        "items": items,
+        "assessed": sum(1 for i in b["items"] if i["activity"] in ASSESSED),
+        "recommended": [
+            {"title": r.get("title"), "url": r.get("url"), "role": r.get("role"), "licence": r.get("licence")}
+            for r in (b.get("recommended") or [])
+        ],
+        "checks_left": b.get("checks_left"),
+    }
+
+
+REASONS = {
+    "COURSE_PATH": "next in your courses",
+    "GOAL_GAP": "your goal needs it",
+    "REMEDIATION": "a step back to make this easier",
+    "BRIDGE_VERIFY": "a quick check on something you've done",
+    "REVIEW": "a review, so it sticks",
+    "OPTION_A": "closing a gap you chose to close",
+}
+
+
+def week(w: World, sid: str) -> dict:
+    v, plan = w.latest(sid)
+    wk = plan.get("week", {})
+    blocks = [_block_view(w, b) for b in wk.get("blocks", [])]
+    return {
+        "version": v,
+        "budget_minutes": wk.get("budget_minutes") or wk.get("budget"),
+        "minutes": sum(b["minutes"] for b in blocks),
+        "blocks": blocks,
+        "reviews_due": wk.get("reviews_due", []),
+        "no_material": [{"topic": t, "name": topic_name(t)} for t in (wk.get("no_material") or [])][:50],
+        "no_material_count": len(wk.get("no_material") or []),
+        "deferred": wk.get("deferred", []),
+    }
+
+
+def semester(w: World, sid: str) -> dict:
+    v, plan = w.latest(sid)
+    names = kg_read.course_names()
+    p = w.profile(sid)
+    sems = []
+    for s, codes in sorted(plan["semesters"].items(), key=lambda x: int(x[0])):
+        rows = []
+        for c in codes:
+            course = w.kg.courses.get(c)
+            kc = names.get(c) or {}
+            rows.append({
+                "code": c,
+                "name": kc.get("name") or (course.title if course else c),
+                "credits": float(course.credits) if course else (float(kc["credits"]) if kc.get("credits") else None),
+                "type": course.course_type if course else kc.get("course_type"),
+                "slot": course.elective_slot if course else None,
+                "feeds": [topic_name(t) for t in list((course.teaches if course else {}).keys())[:6]],
+                "compulsory": c in plan.get("programme", {}).get("required", []),
+            })
+        sems.append({"semester": int(s), "courses": rows, "credits": sum(r["credits"] or 0 for r in rows),
+                     "current": int(s) == p.current_semester})
+    cov = plan.get("coverage") or {}
+    return {
+        "version": v,
+        "goal_id": plan.get("goal_id"),
+        "goal": goal_name(plan.get("goal_id", "")),
+        "semesters": sems,
+        "completed": sorted(p.completed_courses),
+        "excluded": plan.get("excluded"),
+        "coverage": {"level": cov.get("level"), "no_topic_map": cov.get("no_topic_map"),
+                     "outside_catalogue": cov.get("outside_catalogue"), "limits": cov.get("limits")},
+        "standing": plan.get("standing"),
+        "options": plan.get("options", {}),
+    }
+
+
+def history(w: World, sid: str) -> list[dict]:
+    out = []
+    for h in w.store.plan_history(sid):
+        d = h["delta"] or {}
+        c = cached(sid, h["version"])
+        out.append({
+            "version": h["version"],
+            "trigger": h["trigger"],
+            "trigger_words": TRIGGER_WORDS.get(h["trigger"], h["trigger"]),
+            "reason": humanize(d.get("trigger_reason", "")),
+            "added": d.get("added_courses", []),
+            "removed": d.get("removed_courses", []),
+            "moved": d.get("moved_courses", []),
+            "inserted": [x.get("micro") for x in d.get("inserted_micro_bundles", [])],
+            "pruned": d.get("pruned_micro_bundles", []),
+            "explanation": c["text"] if c else None,
+            "explanation_source": c["source"] if c else None,
+        })
+        r = out[-1]
+        r["named"] = {  # the same diff, readable, for the change card
+            "added": [_course(x) for x in r["added"]],
+            "removed": [_course(x) for x in r["removed"]],
+            "inserted": [{"id": t, "name": topic_name(t)} for t in r["inserted"] if t],
+            "pruned": [{"id": t, "name": topic_name(t)} for t in (_tid(x) for x in r["pruned"]) if t],
+        }
+    return list(reversed(out))
+
+
+def _course(code) -> dict:
+    code = code if isinstance(code, str) else (code or {}).get("code", str(code))
+    c = kg_read.course_names().get(code) or {}
+    return {"id": code, "name": c.get("name") or code}
+
+
+def _tid(x):
+    """Pruned bundles come as 'topic_id (REASON)' strings or dicts."""
+    t = x if isinstance(x, str) else (x or {}).get("micro")
+    return t.split(" (")[0] if t else t
+
+
+def _card(sid: str, h: dict) -> dict:
+    c = cached(sid, h["version"])
+    return {**h, "text": c["text"] if c else template_for(sid, h["version"]),
+            "source": c["source"] if c else "template", "pending_words": c is None}
+
+
+def change_card(w: World, sid: str, version: int) -> dict | None:
+    h = next((h for h in history(w, sid) if h["version"] == version), None)
+    return _card(sid, h) if h else None
+
+
+def change_cards(w: World, sid: str, limit: int) -> list[dict]:
+    """The newest `limit` versions as cards, history read once (one read per card made /history quadratic)."""
+    return [_card(sid, h) for h in history(w, sid)[:limit]]
+
+
+def model(w: World, sid: str) -> dict:
+    p = w.profile(sid)
+    states = w.states(sid)
+    g = w.kg.goals[p.goal_id]
+    now = w.clock(sid)
+    this_week = {b["micro"] for b in w.latest(sid)[1].get("week", {}).get("blocks", [])}
+    rows = []
+    for t, s in states.items():
+        has = s.assessments_taken > 0
+        claimed = t in p.self_declared_skills
+        if not (has or claimed or t in this_week):
+            continue
+        rows.append({
+            "topic": t,
+            "name": topic_name(t),
+            "state": proof_state(s, has, claimed, now),
+            "for_goal": t in g.targets,
+            "goal_level": g.targets.get(t),
+            "progress": progress(s),
+            "claimed_level": p.self_declared_skills.get(t),
+            "evidence_source": "your checks" if has else ("you said" if claimed else None),
+            "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed else None)),
+        })
+    order = {"proven": 0, "practising": 1, "you_said_so": 2, "not_started": 3}
+    rows.sort(key=lambda r: (order.get(r["state"], 9), not r["for_goal"], r["name"]))
+    return {"topics": rows, "readiness": readiness(w, sid),
+            "goal_topics_untouched": sum(1 for t in g.targets if t in states and states[t].assessments_taken == 0
+                                         and t not in p.self_declared_skills),
+            "completed_courses": [{"code": c, "grade": round(gp, 2)} for c, gp in sorted(p.completed_courses.items())]}
+
+
+def evidence(w: World, sid: str, limit: int = 30) -> list[dict]:
+    evs = w.store.events(sid)[-limit:]
+    return [{"event_id": e.event_id, "topic": e.node_id, "topic_name": topic_name(e.node_id), "item_id": e.item_id,
+             "score": e.raw_score, "attempts": e.attempts, "day": round(e.timestamp_days, 2)} for e in reversed(evs)]
+
+
+def week_start(day: float) -> float:
+    return (day // 7.0) * 7.0
+
+
+def answered_this_week(w: World, sid: str) -> set[str]:
+    """Item ids answered since this week began. The engine may ask the same item again in a later week."""
+    start = week_start(w.clock(sid))
+    ids = {e.item_id for e in w.store.events(sid) if e.timestamp_days >= start}
+    return ids | {"q:" + kg_read.question_id(i) for i in ids} | {"q:" + q for q in shown_this_week(w, sid)}
+
+
+def shown_this_week(w: World, sid: str) -> set[str]:
+    """Question ids whose answer was revealed this week. They count as done but never as evidence."""
+    with db.cursor() as cur:
+        cur.execute("SELECT question_id FROM p1_shown WHERE student_id=%s AND day >= %s",
+                    (sid, week_start(w.clock(sid))))
+        return {r["question_id"] for r in cur.fetchall()}
+
+
+def is_done(item_id: str, done: set[str]) -> bool:
+    """An exercise and a quiz can wrap the same question. Answering it once counts for both, so the student never
+    sees the same question twice in a block; the engine still gets one event, not two."""
+    return item_id in done or "q:" + kg_read.question_id(item_id) in done
+
+
+def today(w: World, sid: str, minutes: int = 30) -> dict:
+    """One next step for the minutes available (HOME-01), the latest changes (HOME-02), readiness (HOME-05)."""
+    wk = week(w, sid)
+    done = answered_this_week(w, sid)
+    blocks = [b for b in wk["blocks"] if b["assessed"]]
+    open_blocks = [b for b in blocks if any(not is_done(i["id"], done) for i in b["items"] if i["activity"] in ASSESSED)]
+    fit = [b for b in open_blocks if b["minutes"] <= minutes] or open_blocks
+    step = fit[0] if fit else None
+    alts = [b for b in fit[1:3]]
+    hist = history(w, sid)
+    changes = [change_card(w, sid, h["version"]) for h in hist[:3] if h["trigger"] != "INIT" or len(hist) == 1]
+    return {
+        "student": student_card(w, sid),
+        "day": round(w.clock(sid), 2),
+        "minutes": minutes,
+        "step": step,
+        "alternatives": alts,
+        "changes": [c for c in changes if c],
+        "readiness": readiness(w, sid),
+        "reviews_due": wk["reviews_due"],
+        "week_minutes": wk["minutes"],
+        "blocks_open": len(open_blocks),
+        "blocks_total": len(blocks),
+    }

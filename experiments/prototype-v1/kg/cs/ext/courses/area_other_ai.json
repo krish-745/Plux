@@ -1,0 +1,64 @@
+{
+ "course_id": "area_other_ai",
+ "course_name": "Other",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "numerical_methods",
+  "probability"
+ ],
+ "topics": [
+  {
+   "id": "x_set_theory",
+   "name": "Set theory and events",
+   "children": [
+    {
+     "id": "x_set_operations",
+     "name": "Set operations and Venn diagrams"
+    }
+   ]
+  },
+  {
+   "id": "x_random_variables",
+   "name": "Random variables",
+   "children": [
+    {
+     "id": "x_joint_distributions",
+     "name": "Joint distributions and independence of random variables",
+     "requires": [
+      "pmf_pdf",
+      "conditional_probability_bayes"
+     ]
+    },
+    {
+     "id": "x_transforming_random_variables",
+     "name": "Transforming random variables and their densities",
+     "requires": [
+      "pmf_pdf",
+      "cdf",
+      "jacobians"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_matlab",
+   "name": "MATLAB programming basics",
+   "children": [
+    {
+     "id": "x_matlab_arrays_indexing",
+     "name": "Arrays, indexing and vectorised operations in MATLAB"
+    },
+    {
+     "id": "x_matlab_scripts_plots",
+     "name": "Scripts, functions and plots in MATLAB",
+     "requires": [
+      "x_matlab_arrays_indexing"
+     ]
+    }
+   ]
+  }
+ ]
+}

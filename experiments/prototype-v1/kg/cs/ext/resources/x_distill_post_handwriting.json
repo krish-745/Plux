@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_handwriting",
+  "name": "Distill: handwriting",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--handwriting"
+ },
+ "resources": [
+  {
+   "id": "r_724395d67aac",
+   "title": "index",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/distillpub/post--handwriting/blob/65862bc4aa572d405f3e3cbd930eb885159aac29/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_724395d67aac",
+   "covers": [
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

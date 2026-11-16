@@ -1,0 +1,397 @@
+{
+ "gold": "queries.jsonl",
+ "student": "S026",
+ "summary": {
+  "course_fact": {
+   "data_ok": 7,
+   "not_in_kb": 1
+  },
+  "multi_page": {
+   "not_in_kb": 3,
+   "no_skill": 2
+  },
+  "pyq_topic": {
+   "not_in_kb": 5,
+   "no_path": 5
+  },
+  "rule": {
+   "not_in_kb": 6
+  },
+  "rule_unanswerable": {
+   "decline_expected": 1
+  },
+  "summarise_module": {
+   "not_in_kb": 5
+  },
+  "topic": {
+   "not_in_kb": 12,
+   "no_skill": 3
+  }
+ },
+ "rows": [
+  {
+   "kind": "course_fact",
+   "query": "how many credits is IT workshop",
+   "alias": "CSX14",
+   "credits": 3.0,
+   "path": "none: the Professor has no course-facts intent",
+   "outcome": "data_ok"
+  },
+  {
+   "kind": "course_fact",
+   "query": "AI concepts course credits?",
+   "alias": "CSX08",
+   "credits": 3.0,
+   "path": "none: the Professor has no course-facts intent",
+   "outcome": "data_ok"
+  },
+  {
+   "kind": "course_fact",
+   "query": "credits for intro to data science",
+   "alias": null,
+   "credits": null,
+   "path": "none: the Professor has no course-facts intent",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "course_fact",
+   "query": "DSA credits",
+   "alias": "CSX03",
+   "credits": 4.5,
+   "path": "none: the Professor has no course-facts intent",
+   "outcome": "data_ok"
+  },
+  {
+   "kind": "course_fact",
+   "query": "how many credits is algo (CS2101)",
+   "alias": "CSX06",
+   "credits": 4.5,
+   "path": "none: the Professor has no course-facts intent",
+   "outcome": "data_ok"
+  },
+  {
+   "kind": "course_fact",
+   "query": "DLCO credits",
+   "alias": "CSX07",
+   "credits": 4.5,
+   "path": "none: the Professor has no course-facts intent",
+   "outcome": "data_ok"
+  },
+  {
+   "kind": "course_fact",
+   "query": "discrete maths how many credits",
+   "alias": "CSX09",
+   "credits": 3.0,
+   "path": "none: the Professor has no course-facts intent",
+   "outcome": "data_ok"
+  },
+  {
+   "kind": "course_fact",
+   "query": "is CS2203 AI 3 or 4.5 credits",
+   "alias": "CSX13",
+   "credits": 4.5,
+   "path": "none: the Professor has no course-facts intent",
+   "outcome": "data_ok"
+  },
+  {
+   "kind": "topic",
+   "query": "avl insert - when do we need two rotations instead of one",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "what happens on the stack when one function calls another in C, like nCr calling factorial",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "examples of data that isnt bell curve shaped",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "verilog how do i test my module in simulation (DLCO)",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "no_skill"
+  },
+  {
+   "kind": "topic",
+   "query": "nlp text generation: creative vs factual sampling tradeoff",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "regex to dfa: why put # at the end and number the positions in the tree",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "insertion sort pseudocode daa",
+   "skill": "insertion_sort",
+   "found_by": "find_topic",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "how did classical economics end after mill",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "who did deep blue beat in 1997",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "no_skill"
+  },
+  {
+   "kind": "topic",
+   "query": "mechanics sample problem: bracket on a vertical pipe, min distance before it slips",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "what stops a message from getting across properly (comm skills)",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "gini index formula, when is it max and when is it 0",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "model based reflex agent vs simple reflex agent",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "dbms on delete cascade vs set null",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "topic",
+   "query": "mistakes people make when sending a crypto transaction",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "no_skill"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "hersey blanchard situational leadership pyq",
+   "skill": null,
+   "found_by": "none",
+   "doc_in_kb": false,
+   "question_path_would_hit": false,
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "intro to programming midsem mcq: computer used for banking and science both, which property",
+   "skill": null,
+   "found_by": "none",
+   "doc_in_kb": false,
+   "question_path_would_hit": false,
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "ME1102 quiz 1 three cables on a bracket find unit vectors",
+   "skill": null,
+   "found_by": "none",
+   "doc_in_kb": false,
+   "question_path_would_hit": false,
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "ds quiz: tail pointer in linked list makes which op faster",
+   "skill": null,
+   "found_by": "none",
+   "doc_in_kb": true,
+   "question_path_would_hit": false,
+   "outcome": "no_path"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "comm skills midsem transactional model of communication",
+   "skill": null,
+   "found_by": "none",
+   "doc_in_kb": true,
+   "question_path_would_hit": false,
+   "outcome": "no_path"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "discrete maths endsem: write 'some real numbers are rational' in logic",
+   "skill": null,
+   "found_by": "none",
+   "doc_in_kb": true,
+   "question_path_would_hit": false,
+   "outcome": "no_path"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "os midsem round robin context switch overhead question",
+   "skill": null,
+   "found_by": "none",
+   "doc_in_kb": false,
+   "question_path_would_hit": false,
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "dlco pyq hamming code with 4 data bits",
+   "skill": "hamming_code",
+   "found_by": "find_topic",
+   "doc_in_kb": true,
+   "question_path_would_hit": false,
+   "outcome": "no_path"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "algo midsem avl insert then delete with rotations",
+   "skill": null,
+   "found_by": "none",
+   "doc_in_kb": false,
+   "question_path_would_hit": false,
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "toc midsem nfa with given number of states",
+   "skill": null,
+   "found_by": "none",
+   "doc_in_kb": true,
+   "question_path_would_hit": false,
+   "outcome": "no_path"
+  },
+  {
+   "kind": "rule",
+   "query": "max credits i can take in one sem",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "rule_unanswerable",
+   "query": "what cgpa do i need for a minor",
+   "outcome": "decline_expected"
+  },
+  {
+   "kind": "rule",
+   "query": "can i do NPTEL for credits, how many max",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "rule",
+   "query": "do i need permission before taking an nptel course",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "rule",
+   "query": "how much can i bunk before they stop me from writing endsem",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "rule",
+   "query": "can i do a 6 month internship instead of sitting in classes",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "rule",
+   "query": "what happens if my cpi drops below 5",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "multi_page",
+   "query": "avl trees come in both DSA and algo, whats the idea and how does insert rebalance",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "multi_page",
+   "query": "bfs in AI search vs bfs in DS graph traversal, same thing?",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "no_skill"
+  },
+  {
+   "kind": "multi_page",
+   "query": "regex in toc vs regex in it workshop and nlp",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "multi_page",
+   "query": "k means clustering explained + any pyq on it",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "no_skill"
+  },
+  {
+   "kind": "multi_page",
+   "query": "how does one step of gradient descent work, nlp slides and the AI tutorial q",
+   "skill": "gradient_descent",
+   "found_by": "find_topic",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "summarise the uninformed search lecture for AI endsem",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "quick summary of decision trees from pattern recognition",
+   "skill": "dav_decision_trees",
+   "found_by": "find_skill",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "dbms chapter 3 relational model in short",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "gist of ch 7 classical to modern economics, need it before quiz",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "mechanics friction chapter summary",
+   "skill": null,
+   "found_by": "none",
+   "outcome": "not_in_kb"
+  }
+ ]
+}

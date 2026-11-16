@@ -1,0 +1,621 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_0002_introduction_to_computational_thinking_and_data_science_fall_2016",
+  "name": "Introduction to Computational Thinking and Data Science",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-0002-introduction-to-computational-thinking-and-data-science-fall-2016"
+ },
+ "resources": [
+  {
+   "id": "r_cf9ac01c099a",
+   "title": "Lecture 1",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cf9ac01c099a",
+   "covers": [
+    {
+     "skill": "x_optimization_problems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9926f586b723",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 1: Introduction and Optimization Problems",
+   "role": "video",
+   "ord": 3,
+   "url": "https://www.youtube.com/watch?v=C1lhuz6pZC0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_optimization_problems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa5edbc4dacf",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 2: Optimization Problems",
+   "role": "video",
+   "ord": 4,
+   "url": "https://www.youtube.com/watch?v=uK5yvoXnkSk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_optimization_problems",
+     "w": 0.6
+    },
+    {
+     "skill": "x_greedy_algorithms_limits",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8c2909733d2",
+   "title": "Lecture 2: Optimization Problems",
+   "role": "practice",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f8c2909733d2",
+   "covers": [
+    {
+     "skill": "x_optimization_problems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9975afd92af7",
+   "title": "Lecture 3: Graph-theoretic Models",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9975afd92af7",
+   "covers": [
+    {
+     "skill": "x_graph_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1b22198e11f",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 3: Graph-theoretic Models",
+   "role": "video",
+   "ord": 7,
+   "url": "https://www.youtube.com/watch?v=V_TulH374hw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_graph_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69a96c2c1771",
+   "title": "Lecture 4: Stochastic Thinking",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_69a96c2c1771",
+   "covers": [
+    {
+     "skill": "x_stochastic_thinking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be8f174c3a1b",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 4: Stochastic Thinking",
+   "role": "video",
+   "ord": 9,
+   "url": "https://www.youtube.com/watch?v=-1BnXEwHUok",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_stochastic_thinking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efd480223904",
+   "title": "Lecture 5: Random Walks",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_efd480223904",
+   "covers": [
+    {
+     "skill": "x_random_walks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f28c254684ec",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 5: Random Walks",
+   "role": "video",
+   "ord": 11,
+   "url": "https://www.youtube.com/watch?v=6wUD_gp5WeE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_random_walks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74730cafc414",
+   "title": "Lecture 6: Monte Carlo Simulation",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74730cafc414",
+   "covers": [
+    {
+     "skill": "x_monte_carlo",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b830aa4c564",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 6: Monte Carlo Simulation",
+   "role": "video",
+   "ord": 13,
+   "url": "https://www.youtube.com/watch?v=OgO1gpXSUzU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_monte_carlo",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d19748cc289",
+   "title": "Lecture 7: Confidence Intervals",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4d19748cc289",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.6
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24ec0fc8b9ef",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 7: Confidence Intervals",
+   "role": "video",
+   "ord": 15,
+   "url": "https://www.youtube.com/watch?v=rUxP7TM8-wo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74fba3af32e6",
+   "title": "Lecture 8: Sampling and Standard Error",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74fba3af32e6",
+   "covers": [
+    {
+     "skill": "sampling_distributions",
+     "w": 0.5
+    },
+    {
+     "skill": "ds_population_sample",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cf126a8db5e",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 8: Sampling and Standard Error",
+   "role": "video",
+   "ord": 17,
+   "url": "https://www.youtube.com/watch?v=soZv_KKax3E",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sampling_distributions",
+     "w": 0.5
+    },
+    {
+     "skill": "ds_population_sample",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e09422fbb14e",
+   "title": "Lecture 9: Understanding Experimental Data",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e09422fbb14e",
+   "covers": [
+    {
+     "skill": "x_validating_model_fits",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7be4177f577c",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 9: Understanding Experimental Data",
+   "role": "video",
+   "ord": 19,
+   "url": "https://www.youtube.com/watch?v=vIFKGFl1Cn8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_validating_model_fits",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4f50eb91bf3",
+   "title": "Lecture 10: Understanding",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c4f50eb91bf3",
+   "covers": [
+    {
+     "skill": "x_validating_model_fits",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f67eec8511d4",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 10: Understanding Experimental Data (cont.)",
+   "role": "video",
+   "ord": 21,
+   "url": "https://www.youtube.com/watch?v=fQvg-hh9dUw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_validating_model_fits",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43bd83b1ec66",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 11: Introduction to Machine Learning",
+   "role": "video",
+   "ord": 23,
+   "url": "https://www.youtube.com/watch?v=h0e2HAPTGF4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_simple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40c1c4a39c5b",
+   "title": "Lecture 12: Clustering",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec12/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_40c1c4a39c5b",
+   "covers": [
+    {
+     "skill": "kmeans_algorithm",
+     "w": 0.5
+    },
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c01bf5ec2e4d",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 12: Clustering",
+   "role": "video",
+   "ord": 25,
+   "url": "https://www.youtube.com/watch?v=esmzYhuFnds",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.4
+    },
+    {
+     "skill": "kmeans_algorithm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55242e42ff80",
+   "title": "Lecture 13: Classification",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_55242e42ff80",
+   "covers": [
+    {
+     "skill": "x_labelled_feature_vectors",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5805e056535",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 13: Classification",
+   "role": "video",
+   "ord": 27,
+   "url": "https://www.youtube.com/watch?v=eg8DJYwdMyg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_labelled_feature_vectors",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_467652eee4e3",
+   "title": "Lecture 14: Classification and Statistical Sins",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec14/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_467652eee4e3",
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.5
+    },
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_261cf074246d",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 14: Classification and Statistical Sins",
+   "role": "video",
+   "ord": 29,
+   "url": "https://www.youtube.com/watch?v=K2SC-WPdT6k",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.4
+    },
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55513aa469f9",
+   "title": "Lecture 15",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec15/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_55513aa469f9",
+   "covers": [
+    {
+     "skill": "x_misleading_statistical_graphs",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a596a4a431da",
+   "title": "Introduction to Computational Thinking and Data Science: Lecture 15: Statistical Sins and Wrap Up",
+   "role": "video",
+   "ord": 31,
+   "url": "https://www.youtube.com/watch?v=iOZVbILaIZc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_misleading_statistical_graphs",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05d9a51e25fe",
+   "title": "Style Guide",
+   "role": "practice",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_styleguide/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_05d9a51e25fe",
+   "covers": [
+    {
+     "skill": "x_style_pitfalls",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1348 @@
+{
+ "stems": [
+  {
+   "id": "q_hsx01_mse_8d7652_si",
+   "from_source": "src_8d76528b7b37",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_sii",
+   "from_source": "src_8d76528b7b37",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_siii",
+   "from_source": "src_8d76528b7b37",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_svii",
+   "from_source": "src_8d76528b7b37",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx01_mse2013_036857_s1",
+   "from_source": "src_036857fbcfc6",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx01_mse2013_036857_s4",
+   "from_source": "src_036857fbcfc6",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_hsx01_mse_8d7652_i_1",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.1",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_2",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.2",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_3",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.3",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_4",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.4",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_5",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.5",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_6",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.6",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "nonverbal_communication",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_7",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.7",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "nonverbal_communication",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_8",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.8",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_9",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.9",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "business_letters",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_10",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.10",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "nonverbal_communication",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_11",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.11",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "persuasion_negotiation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_12",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.12",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "persuasion_negotiation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_13",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.13",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "persuasion_negotiation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_14",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.14",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "persuasion_negotiation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_15",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.15",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "persuasion_negotiation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_16",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.16",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "persuasion_negotiation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_17",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.17",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "nonverbal_communication",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_19",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.19",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "cv_resume",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_i_20",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.20",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "tests": [
+    {
+     "skill": "cv_resume",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_ii_1",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "ii.1",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_sii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_ii_2",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "ii.2",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_sii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_ii_3",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "ii.3",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_sii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_ii_4",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "ii.4",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_sii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_ii_5",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "ii.5",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_sii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_iii_1",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "iii.1",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_siii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_iii_2",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "iii.2",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_siii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_iii_3",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "iii.3",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_siii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_iii_4",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "iii.4",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_siii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_iii_5",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "iii.5",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_siii",
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_iv",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "iv",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_vii_1",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "vii.1",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_svii",
+   "tests": [
+    {
+     "skill": "reading_comprehension",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_vii_2",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "vii.2",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_svii",
+   "tests": [
+    {
+     "skill": "reading_comprehension",
+     "w": 0.6
+    },
+    {
+     "skill": "advanced_vocabulary",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_vii_3",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "vii.3",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_svii",
+   "tests": [
+    {
+     "skill": "reading_comprehension",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_vii_4",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "vii.4",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_svii",
+   "tests": [
+    {
+     "skill": "reading_comprehension",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_vii_5",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "vii.5",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_svii",
+   "tests": [
+    {
+     "skill": "reading_comprehension",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse2013_036857_2",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_036857fbcfc6",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "summarisation_precis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse2013_036857_3",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_036857fbcfc6",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx01_mse2013_036857_5",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_036857fbcfc6",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "5",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "advanced_vocabulary",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "n_hsx01_36ac20_c7e8f9f4_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_c7e8f9f4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 0.5
+    },
+    {
+     "skill": "communication_types_forms",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_14aea571_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_14aea571",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_2b918fc5_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_2b918fc5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_eb32a27b_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_eb32a27b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_f07b6953_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_f07b6953",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_36d76c56_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_36d76c56",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_types_forms",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_ad1ef389_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_ad1ef389",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_30822e90_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_30822e90",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_8ae4d60e_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_8ae4d60e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_472bae71_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_472bae71",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_182e11cc_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_182e11cc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_cbf3003e_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_cbf3003e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "active_listening",
+     "w": 0.5
+    },
+    {
+     "skill": "communication_barriers",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_78235bbc_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_78235bbc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "intercultural_neutral_language",
+     "w": 0.5
+    },
+    {
+     "skill": "communication_barriers",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_43c09c4c_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_43c09c4c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_a28ad01c_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_a28ad01c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_0d9ae8ba_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_0d9ae8ba",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_193b9310_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_193b9310",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_hsx01_36ac20_7efdb7b3_d1",
+   "course_id": "HSX01",
+   "source_kind": "derived",
+   "from_source": "src_36ac2077a6cf",
+   "derived_from": "n_hsx01_36ac20_7efdb7b3",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "communication_barriers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_hsx01_mse_8d7652_i_18",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "i.18",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse_8d7652_si",
+   "missing": "ideation / idea generation"
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_v",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "v",
+   "marks": 2.5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "essay / persuasive passage writing"
+  },
+  {
+   "id": "q_hsx01_mse_8d7652_vi",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_8d76528b7b37",
+   "exam": "MSE",
+   "year": null,
+   "number": "vi",
+   "marks": 2.5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "creative writing"
+  },
+  {
+   "id": "q_hsx01_mse2013_036857_1_a",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_036857fbcfc6",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "1(a)",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse2013_036857_s1",
+   "missing": "charts and graphs: definition and advantages"
+  },
+  {
+   "id": "q_hsx01_mse2013_036857_1_b",
+   "course_id": "HSX01",
+   "source_kind": "pyq",
+   "from_source": "src_036857fbcfc6",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx01_mse2013_036857_s1",
+   "missing": "presenting survey counts as a graph"
+  }
+ ]
+}
