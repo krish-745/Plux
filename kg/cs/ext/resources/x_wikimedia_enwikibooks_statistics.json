@@ -371,7 +371,7 @@
    "from_source": "xsrc_91ca94ac894b",
    "covers": [
     {
-     "skill": "x_z_test_proportions",
+     "skill": "x_hypothesis_testing",
      "w": 0.9
     }
    ],
@@ -409,7 +409,7 @@
    "from_source": "xsrc_a23f85cd12b6",
    "covers": [
     {
-     "skill": "x_two_sample_z_test_means",
+     "skill": "x_hypothesis_testing",
      "w": 0.9
     }
    ],
@@ -729,46 +729,8 @@
    "from_source": "xsrc_df52530aaf2b",
    "covers": [
     {
-     "skill": "x_gradient_descent_condition",
+     "skill": "x_gradient_descent",
      "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_3df1fa8d0753",
-   "title": "Statistics/Numerical Methods/Numerical Comparison of Statistical Software",
-   "role": "teach",
-   "ord": 50,
-   "url": "https://en.wikibooks.org/wiki/Statistics/Numerical_Methods/Numerical_Comparison_of_Statistical_Software",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_3df1fa8d0753",
-   "covers": [
-    {
-     "skill": "x_numerical_accuracy",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_cde01940647e",
-   "title": "Statistics/Numerical Methods/Numerics in Excel",
-   "role": "teach",
-   "ord": 51,
-   "url": "https://en.wikibooks.org/wiki/Statistics/Numerical_Methods/Numerics_in_Excel",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_cde01940647e",
-   "covers": [
-    {
-     "skill": "x_numerical_accuracy",
-     "w": 0.8
     }
    ],
    "review": {
@@ -984,7 +946,7 @@
    "from_source": "xsrc_4eb5a10299e0",
    "covers": [
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.6
     }
    ],
@@ -1003,7 +965,7 @@
    "from_source": "xsrc_2a45bf445891",
    "covers": [
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.8
     }
    ],
@@ -1159,7 +1121,7 @@
    "from_source": "xsrc_fdbf3c89ed62",
    "covers": [
     {
-     "skill": "x_student_t_f_distributions",
+     "skill": "x_hypothesis_testing",
      "w": 0.9
     }
    ],
@@ -1216,7 +1178,7 @@
    "from_source": "xsrc_84b215266c0d",
    "covers": [
     {
-     "skill": "x_z_test_proportions",
+     "skill": "x_hypothesis_testing",
      "w": 0.9
     }
    ],
@@ -1254,7 +1216,7 @@
    "from_source": "xsrc_c945da3dc025",
    "covers": [
     {
-     "skill": "x_hypergeometric_distributions",
+     "skill": "x_distributions_normal_bernoulli_poisson",
      "w": 0.9
     }
    ],

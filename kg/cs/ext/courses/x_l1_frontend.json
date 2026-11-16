@@ -1,0 +1,152 @@
+{
+ "course_id": "x_l1_frontend",
+ "course_name": "Frontend",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_web_fundamentals",
+   "name": "Web Fundamentals",
+   "children": [
+    {
+     "id": "x_html_semantics",
+     "name": "HTML semantics",
+     "requires": [
+      "x_performance_and_a11y_aria"
+     ]
+    },
+    {
+     "id": "x_css_flexbox_grid",
+     "name": "CSS Flexbox/Grid",
+     "requires": [
+      "x_html_semantics"
+     ]
+    },
+    {
+     "id": "x_responsive_design",
+     "name": "Responsive design",
+     "requires": [
+      "x_css_flexbox_grid",
+      "x_html_semantics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_javascript_and_dom",
+   "name": "JavaScript & DOM",
+   "children": [
+    {
+     "id": "x_javascript_and_dom_events",
+     "name": "Events",
+     "requires": [
+      "x_dom_manipulation",
+      "x_javascript_typescript_closures"
+     ]
+    },
+    {
+     "id": "x_dom_manipulation",
+     "name": "DOM manipulation",
+     "requires": [
+      "x_css_flexbox_grid",
+      "x_html_semantics"
+     ]
+    },
+    {
+     "id": "x_browser_rendering",
+     "name": "Browser rendering",
+     "requires": [
+      "x_javascript_and_dom_events"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_react_next_js",
+   "name": "React / Next.js",
+   "children": [
+    {
+     "id": "x_react_next_js_hooks",
+     "name": "Hooks",
+     "requires": [
+      "x_component_lifecycle",
+      "x_javascript_and_dom_events"
+     ]
+    },
+    {
+     "id": "x_component_lifecycle",
+     "name": "Component lifecycle"
+    },
+    {
+     "id": "x_ssr_ssg",
+     "name": "SSR/SSG"
+    },
+    {
+     "id": "x_react_next_js_routing",
+     "name": "Routing",
+     "requires": [
+      "x_component_lifecycle",
+      "x_dom_manipulation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_state_management",
+   "name": "State Management",
+   "children": [
+    {
+     "id": "x_state_management_redux",
+     "name": "Redux",
+     "requires": [
+      "x_react_next_js_hooks"
+     ]
+    },
+    {
+     "id": "x_context_api",
+     "name": "Context API",
+     "requires": [
+      "x_react_next_js_hooks"
+     ]
+    },
+    {
+     "id": "x_state_management_zustand",
+     "name": "Zustand"
+    },
+    {
+     "id": "x_react_query",
+     "name": "React Query",
+     "requires": [
+      "x_promises_async_await",
+      "x_react_next_js_hooks"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_performance_and_a11y",
+   "name": "Performance & a11y",
+   "children": [
+    {
+     "id": "x_lazy_loading",
+     "name": "Lazy loading"
+    },
+    {
+     "id": "x_core_web_vitals",
+     "name": "Core Web Vitals"
+    },
+    {
+     "id": "x_performance_and_a11y_aria",
+     "name": "ARIA"
+    },
+    {
+     "id": "x_code_splitting",
+     "name": "Code splitting"
+    }
+   ]
+  }
+ ]
+}

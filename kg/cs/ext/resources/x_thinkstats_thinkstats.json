@@ -545,25 +545,6 @@
    }
   },
   {
-   "id": "r_0453123b4f3d",
-   "title": "chap13",
-   "role": "teach",
-   "ord": 36,
-   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap13.ipynb",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_0453123b4f3d",
-   "covers": [
-    {
-     "skill": "x_survival_analysis",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_cf9dbab446b9",
    "title": "chap01",
    "role": "teach",
@@ -1140,44 +1121,6 @@
    }
   },
   {
-   "id": "r_ff6210d1cc43",
-   "title": "chap13",
-   "role": "teach",
-   "ord": 65,
-   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap13.ipynb",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_ff6210d1cc43",
-   "covers": [
-    {
-     "skill": "x_survival_analysis",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ff9f2a32f3af",
-   "title": "chap13",
-   "role": "teach",
-   "ord": 66,
-   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap13.md",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_ff9f2a32f3af",
-   "covers": [
-    {
-     "skill": "x_survival_analysis",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_8196fdc3ea5b",
    "title": "clean elec",
    "role": "teach",
@@ -1216,25 +1159,6 @@
     {
      "skill": "ts_components_stationarity",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_24309baf40f1",
-   "title": "light bulb",
-   "role": "teach",
-   "ord": 74,
-   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/light_bulb.ipynb",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_24309baf40f1",
-   "covers": [
-    {
-     "skill": "x_survival_analysis",
-     "w": 0.9
     }
    ],
    "review": {

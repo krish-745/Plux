@@ -1,0 +1,59 @@
+{
+ "course_id": "fnd_l1_launch",
+ "course_name": "Launch",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "fnd_l2_a_first_version",
+   "name": "A first version",
+   "children": [
+    {
+     "id": "fnd_scoping_an_mvp",
+     "name": "Scoping an MVP"
+    },
+    {
+     "id": "fnd_shipping_fast",
+     "name": "Shipping fast"
+    },
+    {
+     "id": "fnd_a_first_version_onboarding",
+     "name": "Onboarding"
+    },
+    {
+     "id": "fnd_collecting_feedback",
+     "name": "Collecting feedback"
+    },
+    {
+     "id": "fnd_a_first_version_iterating",
+     "name": "Iterating"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_mock_investor_round",
+   "name": "Mock investor round",
+   "children": [
+    {
+     "id": "fnd_pitching_to_a_panel",
+     "name": "Pitching to a panel"
+    },
+    {
+     "id": "fnd_common_investor_questions",
+     "name": "Common investor questions"
+    },
+    {
+     "id": "fnd_traction_story",
+     "name": "Traction story"
+    },
+    {
+     "id": "fnd_follow_ups",
+     "name": "Follow-ups"
+    }
+   ]
+  }
+ ]
+}

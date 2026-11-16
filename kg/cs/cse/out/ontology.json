@@ -62,7 +62,8 @@
   "c_programming_basics": [
     "c_data_types",
     "c_formatted_io",
-    "c_program_structure"
+    "c_program_structure",
+    "programming_paradigms_overview"
   ],
   "c_expressions": [
     "c_arithmetic_operators",
@@ -131,12 +132,6 @@
     "c_error_handling",
     "c_runtime_debugging"
   ],
-  "contemporary_languages": [
-    "programming_paradigms_overview"
-  ],
-  "ds_introduction": [
-    "ds_classification"
-  ],
   "complexity_basics": [
     "big_o",
     "big_omega",
@@ -147,20 +142,25 @@
     "step_counting"
   ],
   "abstract_data_types": [
-    "adt_interface_vs_implementation"
+    "adt_interface_vs_implementation",
+    "ds_classification"
   ],
-  "linear_ds": [
+  "linked_lists": [
     "array_vs_linked_list",
     "circular_linked_list",
-    "circular_queue",
-    "deque",
     "doubly_linked_list",
-    "linked_queue",
-    "queue_operations",
-    "singly_linked_list",
+    "singly_linked_list"
+  ],
+  "stacks": [
     "stack_applications",
     "stack_implementations",
     "stack_operations"
+  ],
+  "queues": [
+    "circular_queue",
+    "deque",
+    "linked_queue",
+    "queue_operations"
   ],
   "recursion_unfolding": [
     "recursion_tracing",
@@ -169,22 +169,24 @@
   "trees": [
     "binary_heap",
     "binary_tree_representation",
-    "bst_delete",
-    "bst_search_insert",
+    "priority_queue_adt",
+    "tree_terminology"
+  ],
+  "tree_traversals": [
     "inorder_traversal",
     "level_order_traversal",
     "postorder_traversal",
     "preorder_traversal",
-    "priority_queue_adt",
-    "tree_from_traversals",
-    "tree_terminology"
+    "tree_from_traversals"
   ],
-  "searching_sorting": [
+  "searching": [
     "binary_search",
+    "linear_search"
+  ],
+  "sorting": [
     "bubble_sort",
     "heap_sort",
     "insertion_sort",
-    "linear_search",
     "merge_sort",
     "quick_sort",
     "selection_sort",
@@ -193,21 +195,29 @@
   "graphs": [
     "adjacency_list",
     "adjacency_matrix",
-    "bellman_ford",
+    "graph_terminology"
+  ],
+  "graph_traversal": [
     "bfs",
-    "bfs_unweighted_shortest_path",
     "dfs",
-    "dijkstra",
-    "disjoint_set_union",
-    "graph_terminology",
-    "kruskal_mst",
-    "prim_mst",
     "topological_sort"
+  ],
+  "minimum_spanning_tree": [
+    "disjoint_set_union",
+    "kruskal_mst",
+    "prim_mst"
+  ],
+  "shortest_paths": [
+    "bellman_ford",
+    "bfs_unweighted_shortest_path",
+    "dijkstra"
   ],
   "balanced_trees": [
     "avl_insert_delete",
     "avl_rotations",
     "b_trees",
+    "bst_delete",
+    "bst_search_insert",
     "red_black_trees",
     "splay_trees"
   ],
@@ -226,30 +236,36 @@
     "rlc_resonance"
   ],
   "electronic_devices": [
-    "active_filters_oscillators",
-    "bjt_operation_biasing",
     "clippers_clampers",
-    "instrumentation_amplifier",
-    "mosfet",
-    "multistage_amplifiers",
-    "opamp_ideal_model",
-    "opamp_integrator_differentiator",
-    "opamp_linear_circuits",
     "pn_diode_zener",
     "rectifiers",
-    "semiconductor_carriers",
+    "semiconductor_carriers"
+  ],
+  "transistors": [
+    "bjt_operation_biasing",
+    "mosfet",
+    "multistage_amplifiers",
     "small_signal_amplifiers",
     "ujt"
   ],
+  "op_amps": [
+    "active_filters_oscillators",
+    "instrumentation_amplifier",
+    "opamp_ideal_model",
+    "opamp_integrator_differentiator",
+    "opamp_linear_circuits"
+  ],
   "digital_basics_ee": [
     "base_conversion",
-    "boolean_algebra_laws",
     "combinational_design_process",
     "encoders_decoders",
+    "mux_demux",
+    "sequential_intro_ee"
+  ],
+  "boolean_logic": [
+    "boolean_algebra_laws",
     "kmap_minimization",
     "logic_gates",
-    "mux_demux",
-    "sequential_intro_ee",
     "sop_pos_forms"
   ],
   "magnetics_machines": [
@@ -275,14 +291,12 @@
     "intercultural_neutral_language",
     "nonverbal_communication"
   ],
-  "listening_reading": [
-    "active_listening",
-    "reading_comprehension"
-  ],
   "comprehension_composition": [
+    "active_listening",
     "business_letters",
     "cv_resume",
     "e_communication",
+    "reading_comprehension",
     "summarisation_precis"
   ],
   "academic_professional_writing": [
@@ -295,10 +309,12 @@
   ],
   "differential_calculus": [
     "continuity_one_var",
+    "limit_epsilon_delta"
+  ],
+  "two_variable_functions": [
     "critical_points_hessian_test",
     "jacobians",
     "lagrange_multipliers",
-    "limit_epsilon_delta",
     "limits_two_var",
     "multivariable_chain_rule",
     "partial_derivatives",
@@ -322,32 +338,40 @@
     "vector_space_axioms"
   ],
   "matrix_algebra": [
-    "cayley_hamilton",
     "determinants",
-    "diagonalization",
-    "eigenvalues_eigenvectors",
     "elementary_row_operations",
-    "gram_schmidt_qr",
-    "least_squares",
     "linear_systems",
     "matrix_inverse",
     "matrix_operations",
     "matrix_rank",
-    "orthogonal_subspaces_projection",
     "special_matrices"
   ],
-  "probability": [
-    "beta_gamma",
-    "binomial_distribution",
+  "eigen": [
+    "cayley_hamilton",
+    "diagonalization",
+    "eigenvalues_eigenvectors"
+  ],
+  "orthogonality": [
+    "gram_schmidt_qr",
+    "least_squares",
+    "orthogonal_subspaces_projection"
+  ],
+  "random_variables": [
     "cdf",
     "conditional_probability_bayes",
     "expectation_variance",
-    "geometric_negative_binomial",
-    "normal_distribution",
     "pmf_pdf",
-    "poisson_distribution",
     "probability_axioms",
-    "probability_inequalities",
+    "probability_inequalities"
+  ],
+  "discrete_distributions": [
+    "binomial_distribution",
+    "geometric_negative_binomial",
+    "poisson_distribution"
+  ],
+  "continuous_distributions": [
+    "beta_gamma",
+    "normal_distribution",
     "uniform_exponential"
   ],
   "statistics": [
@@ -360,25 +384,27 @@
     "test_normal_mean"
   ],
   "ordinary_differential_equations": [
-    "bessel_functions",
-    "euler_cauchy_reduction_of_order",
     "exact_equations_integrating_factor",
-    "homogeneous_constant_coeff",
-    "legendre_polynomials",
-    "ode_systems",
     "picard_iteration",
-    "power_series_method",
-    "separable_linear_first_order",
+    "separable_linear_first_order"
+  ],
+  "higher_order_linear_odes": [
+    "euler_cauchy_reduction_of_order",
+    "homogeneous_constant_coeff",
+    "ode_systems",
     "variation_of_parameters"
   ],
-  "sheet_metal_working": [
-    "sheet_development_cutting",
-    "soldering"
+  "power_series_solutions": [
+    "bessel_functions",
+    "legendre_polynomials",
+    "power_series_method"
   ],
   "pattern_making_foundry": [
     "casting_defects",
     "melting_pouring_solidification",
     "sand_moulding",
+    "sheet_development_cutting",
+    "soldering",
     "wood_pattern_making"
   ],
   "joining_welding": [
@@ -386,20 +412,16 @@
     "gmaw",
     "weld_joint_types"
   ],
-  "conventional_machining": [
-    "lathe_operations",
-    "milling_indexing"
-  ],
   "cnc_machining": [
     "cnc_g_m_codes",
     "cnc_profile_job",
-    "cnc_setup_offsets"
+    "cnc_setup_offsets",
+    "lathe_operations",
+    "milling_indexing"
   ],
   "additive_manufacturing": [
     "fff_modelling_slicing",
-    "fff_printing"
-  ],
-  "fabrication_assembly": [
+    "fff_printing",
     "process_selection_assembly"
   ],
   "rigid_body_statics": [
@@ -416,23 +438,19 @@
     "truss_method_of_sections"
   ],
   "friction": [
+    "area_moment_of_inertia",
     "belt_friction",
+    "centroids",
     "disk_bearing_friction",
     "dry_friction",
     "rolling_resistance",
     "wedge_screw_friction"
   ],
-  "centroid_inertia": [
-    "area_moment_of_inertia",
-    "centroids"
-  ],
   "stress_strain": [
+    "axially_loaded_members",
     "cauchy_formula",
     "normal_shear_stress",
-    "stress_strain_relation"
-  ],
-  "axial_torsion": [
-    "axially_loaded_members",
+    "stress_strain_relation",
     "torsion_circular_shafts"
   ],
   "math_preliminaries_physics": [
@@ -482,27 +500,16 @@
     "de_broglie_wave_particle",
     "wavefunction_expectation"
   ],
-  "algorithms_role": [
-    "algorithm_specification",
-    "array_vs_linked_list",
-    "circular_linked_list",
-    "circular_queue",
-    "deque",
-    "doubly_linked_list",
-    "linked_queue",
-    "loop_invariants",
-    "queue_operations",
-    "singly_linked_list",
-    "stack_applications",
-    "stack_implementations",
-    "stack_operations"
-  ],
   "analysis_framework": [
+    "algorithm_specification",
     "amortized_analysis",
     "big_o",
     "big_omega",
     "big_theta",
     "growth_rate_ordering",
+    "loop_invariants"
+  ],
+  "recurrences": [
     "master_theorem",
     "recurrence_from_code",
     "recursion_tree_method",
@@ -510,68 +517,69 @@
   ],
   "recursion_applications": [
     "binary_search",
-    "bloom_filter",
     "bst_delete",
     "bst_search_insert",
-    "bubble_sort",
-    "bucket_sort",
-    "comparison_sort_lower_bound",
-    "counting_sort",
-    "finite_automaton_matching",
-    "hash_functions",
-    "heap_sort",
     "huffman_encoding",
-    "insertion_sort",
-    "kmp",
     "linear_search",
     "linear_time_selection",
     "m_way_search_trees",
-    "merge_sort",
-    "naive_string_matching",
-    "open_addressing",
-    "quick_sort",
-    "rabin_karp",
-    "radix_sort",
-    "selection_sort",
-    "separate_chaining",
-    "sort_properties",
     "subset_sum_recursive"
+  ],
+  "string_matching": [
+    "finite_automaton_matching",
+    "kmp",
+    "naive_string_matching",
+    "rabin_karp"
+  ],
+  "hashing": [
+    "bloom_filter",
+    "hash_functions",
+    "open_addressing",
+    "separate_chaining"
+  ],
+  "linear_time_sorting": [
+    "bucket_sort",
+    "comparison_sort_lower_bound",
+    "counting_sort",
+    "radix_sort"
   ],
   "design_paradigms": [
     "activity_selection",
-    "assembly_line_scheduling",
     "branch_and_bound",
     "brute_force",
+    "fractional_knapsack",
+    "greedy_choice_property"
+  ],
+  "divide_and_conquer": [
     "closest_pair_of_points",
     "divide_and_conquer_pattern",
-    "dp_principles",
-    "fractional_knapsack",
-    "greedy_choice_property",
+    "maximum_subarray",
+    "strassen_matrix_multiplication"
+  ],
+  "backtracking": [
     "hamiltonian_cycle",
+    "n_queens",
+    "state_space_tree"
+  ],
+  "dynamic_programming": [
+    "assembly_line_scheduling",
+    "dp_principles",
     "knapsack_01",
     "longest_common_subsequence",
     "matrix_chain_multiplication",
-    "maximum_subarray",
-    "memoization_vs_tabulation",
-    "n_queens",
-    "state_space_tree",
-    "strassen_matrix_multiplication"
+    "memoization_vs_tabulation"
   ],
   "graph_algorithms": [
-    "bellman_ford",
-    "bfs_unweighted_shortest_path",
-    "dijkstra",
-    "disjoint_set_union",
-    "flow_networks",
     "floyd_warshall",
-    "ford_fulkerson_edmonds_karp",
     "graph_colouring",
-    "kruskal_mst",
-    "max_flow_min_cut",
-    "prim_mst",
     "relation_closures",
     "travelling_salesman",
     "vertex_cover"
+  ],
+  "network_flow": [
+    "flow_networks",
+    "ford_fulkerson_edmonds_karp",
+    "max_flow_min_cut"
   ],
   "complexity_classes": [
     "class_np",
@@ -599,18 +607,14 @@
     "hamming_code",
     "signed_number_representation"
   ],
-  "boolean_logic": [
-    "boolean_algebra_laws",
-    "kmap_minimization",
-    "logic_gates",
-    "sop_pos_forms"
-  ],
   "combinational_circuits": [
     "adders_subtractors",
     "bcd_adder_multiplier",
     "carry_lookahead_adder",
     "combinational_analysis_procedure",
-    "comparators",
+    "comparators"
+  ],
+  "msi_components": [
     "encoders_decoders",
     "gate_delay_simulation",
     "mux_demux",
@@ -629,16 +633,18 @@
     "moore_mealy"
   ],
   "basic_computer_organization": [
-    "addressing_modes",
-    "assembly_basics",
     "byte_ordering_endianness",
     "computer_registers",
     "cpu_performance_power",
     "instruction_codes_formats",
     "instruction_cycle",
-    "mips_arithmetic_memory",
-    "mips_branches_procedures",
     "von_neumann_components"
+  ],
+  "isa_assembly": [
+    "addressing_modes",
+    "assembly_basics",
+    "mips_arithmetic_memory",
+    "mips_branches_procedures"
   ],
   "memory_organization": [
     "cache_memory",
@@ -699,13 +705,15 @@
   ],
   "logic_and_proofs": [
     "connectives_truth_tables",
-    "direct_contrapositive_proof",
     "logical_equivalence",
-    "mathematical_induction",
     "nested_quantifiers",
-    "proof_by_contradiction",
     "quantifiers",
-    "rules_of_inference",
+    "rules_of_inference"
+  ],
+  "proof_techniques": [
+    "direct_contrapositive_proof",
+    "mathematical_induction",
+    "proof_by_contradiction",
     "structural_induction_recursion"
   ],
   "sets_relations_functions": [
@@ -736,17 +744,11 @@
     "modular_inverse_crt"
   ],
   "discrete_graph_theory": [
-    "bellman_ford",
-    "bfs_unweighted_shortest_path",
-    "dijkstra",
-    "disjoint_set_union",
     "euler_hamilton_paths",
     "graph_isomorphism",
     "graph_terminology",
     "handshaking_degree",
-    "kruskal_mst",
     "planar_graphs",
-    "prim_mst",
     "trees_properties"
   ],
   "algebraic_structures": [
@@ -819,11 +821,9 @@
     "pda_cfg_equivalence",
     "pumping_lemma_cfl"
   ],
-  "context_sensitive_languages": [
-    "csg",
-    "linear_bounded_automata"
-  ],
   "turing_machines": [
+    "csg",
+    "linear_bounded_automata",
     "primitive_recursive_functions",
     "recognizable_decidable",
     "tm_enumerators",
@@ -854,28 +854,34 @@
     "db_architecture",
     "dbms_vs_files"
   ],
-  "data_modeling": [
-    "bcnf",
-    "denormalization",
+  "er_modeling": [
     "er_entities_attributes",
     "er_relationships_cardinality",
+    "er_weak_entities_specialization"
+  ],
+  "relational_model": [
     "er_to_relational",
-    "er_weak_entities_specialization",
-    "functional_dependencies",
-    "normal_forms_1nf_3nf",
     "relational_algebra",
     "relational_calculus",
     "relations_keys"
   ],
-  "sql": [
-    "extendible_hashing",
+  "normalization": [
+    "bcnf",
+    "denormalization",
+    "functional_dependencies",
+    "normal_forms_1nf_3nf"
+  ],
+  "sql_basic": [
     "sql_aggregation",
     "sql_ddl",
     "sql_dml",
+    "sql_select_where"
+  ],
+  "sql_advanced": [
+    "extendible_hashing",
     "sql_functions_procedures",
     "sql_indexing",
     "sql_joins",
-    "sql_select_where",
     "sql_subqueries",
     "sql_views"
   ],
@@ -892,41 +898,40 @@
     "serializability"
   ],
   "data_warehousing": [
+    "data_cleaning_integration",
     "dw_architecture",
+    "etl_pipeline",
     "fact_dimension_tables",
     "olap_operations",
     "oltp_vs_olap",
     "star_snowflake_schema"
   ],
-  "etl": [
-    "data_cleaning_integration",
-    "etl_pipeline"
-  ],
-  "db_data_mining": [
-    "association_rules_intro",
-    "data_mining_overview"
-  ],
   "dw_advanced": [
+    "association_rules_intro",
     "big_data_warehousing",
     "cloud_data_warehouse",
-    "data_governance_quality"
+    "data_governance_quality",
+    "data_mining_overview"
   ],
   "intelligent_agents": [
     "agent_types",
+    "ai_application_case_studies",
     "ai_definitions",
     "environment_properties"
   ],
-  "search_problem_solving": [
-    "a_star_search",
-    "alpha_beta_pruning",
+  "uninformed_search": [
     "bfs_search_ai",
     "dfs_iterative_deepening",
+    "problem_formulation",
+    "uniform_cost_search"
+  ],
+  "informed_search": [
+    "a_star_search",
+    "alpha_beta_pruning",
     "greedy_best_first",
     "heuristic_design",
     "hill_climbing",
-    "minimax",
-    "problem_formulation",
-    "uniform_cost_search"
+    "minimax"
   ],
   "csp": [
     "constraint_propagation",
@@ -946,9 +951,6 @@
     "decision_tree_id3",
     "least_squares_normal_equation",
     "naive_bayes_ai"
-  ],
-  "ai_applications_course": [
-    "ai_application_case_studies"
   ],
   "shell_intro": [
     "first_shell_script",
@@ -976,12 +978,10 @@
     "intents_data_passing"
   ],
   "android_advanced": [
+    "android_app_deployment",
     "android_databases_content_providers",
     "android_networking",
-    "android_shell_integration"
-  ],
-  "android_project": [
-    "android_app_deployment",
+    "android_shell_integration",
     "android_testing_debugging"
   ],
   "arch_foundations": [
@@ -1011,9 +1011,7 @@
     "cache_basics",
     "cache_mapping",
     "cache_replacement",
-    "cache_write_policy"
-  ],
-  "arch_io": [
+    "cache_write_policy",
     "io_subsystem_design"
   ],
   "advanced_architectures": [
@@ -1106,17 +1104,21 @@
     "udp"
   ],
   "network_layer": [
+    "icmp",
+    "ip_forwarding_datagram",
+    "mpls"
+  ],
+  "ip_addressing": [
+    "ipv4_subnetting_cidr",
+    "ipv6",
+    "nat_dhcp"
+  ],
+  "routing": [
     "adhoc_routing",
     "bgp",
     "distance_vector_routing",
-    "icmp",
-    "ip_forwarding_datagram",
-    "ipv4_subnetting_cidr",
-    "ipv6",
     "link_state_routing",
-    "mpls",
-    "multicast_routing",
-    "nat_dhcp"
+    "multicast_routing"
   ],
   "link_layer": [
     "error_detection",
@@ -1139,19 +1141,15 @@
   "network_qos": [
     "intserv_diffserv",
     "leaky_token_bucket",
+    "public_key_basics",
     "qos_service_classes"
-  ],
-  "cn_security": [
-    "public_key_basics"
-  ],
-  "ml_fundamentals": [
-    "ml_definition_tasks",
-    "semi_supervised_learning"
   ],
   "generalization": [
     "bias_variance_decomposition",
+    "ml_definition_tasks",
     "overfitting_underfitting",
-    "regularization_l1_l2"
+    "regularization_l1_l2",
+    "semi_supervised_learning"
   ],
   "regression": [
     "least_squares_normal_equation",
@@ -1185,25 +1183,25 @@
     "pca",
     "stacking_voting"
   ],
-  "compiler_intro": [
-    "compiler_phases",
-    "compiler_vs_interpreter"
-  ],
   "lexical_analysis": [
+    "compiler_phases",
+    "compiler_vs_interpreter",
     "lex_flex",
     "lexer_conflict_resolution",
     "lexer_from_automata",
     "tokens_lexemes_patterns"
   ],
-  "syntax_analysis": [
-    "clr_lalr",
-    "cyk_parsing",
+  "top_down_parsing": [
     "first_follow_sets",
     "grammar_transformations",
     "ll1_parsing",
+    "recursive_descent"
+  ],
+  "bottom_up_parsing": [
+    "clr_lalr",
+    "cyk_parsing",
     "lr0_slr",
     "parser_conflicts",
-    "recursive_descent",
     "shift_reduce",
     "yacc_bison"
   ],
@@ -1260,24 +1258,20 @@
   "network_security": [
     "email_security",
     "firewalls_ids",
+    "hardware_security",
+    "mobile_security",
     "network_attacks",
     "social_network_security",
     "tls_vpn"
   ],
-  "cyber_system_security": [
-    "hardware_security",
-    "mobile_security"
-  ],
-  "dl_introduction": [
-    "big_data_motivation",
-    "tensors_vectorization"
-  ],
   "dl_ml_basics": [
+    "big_data_motivation",
     "feature_engineering",
     "least_squares_normal_equation",
     "linear_regression_gradient_descent",
     "sigmoid_log_loss",
-    "softmax_multiclass"
+    "softmax_multiclass",
+    "tensors_vectorization"
   ],
   "feedforward_networks": [
     "activation_functions",
@@ -1325,13 +1319,11 @@
     "self_attention",
     "transformer_blocks"
   ],
-  "iot_intro": [
-    "iot_architecture_layers",
-    "iot_predecessors"
-  ],
   "iot_hardware": [
     "actuator_types",
+    "iot_architecture_layers",
     "iot_boards",
+    "iot_predecessors",
     "iot_processing_topologies",
     "sensor_types"
   ],
@@ -1361,22 +1353,18 @@
     "iot_challenges",
     "vehicular_iot"
   ],
-  "oop_intro": [
-    "classes_objects_methods",
-    "procedural_vs_oop"
-  ],
   "oop_classes_objects": [
+    "classes_objects_methods",
     "constructors_destructors",
     "defining_classes",
     "object_lifecycle_memory",
+    "procedural_vs_oop",
     "static_members"
   ],
-  "encapsulation": [
-    "access_modifiers",
-    "getters_setters_invariants"
-  ],
   "inheritance_polymorphism": [
+    "access_modifiers",
     "dynamic_binding",
+    "getters_setters_invariants",
     "inheritance_basics",
     "method_overloading",
     "method_overriding"
@@ -1403,26 +1391,23 @@
     "oop_multithreading",
     "reflection_metadata"
   ],
-  "agile_intro": [
-    "agile_manifesto",
-    "agile_vs_waterfall"
-  ],
   "scrum": [
+    "agile_manifesto",
+    "agile_vs_waterfall",
     "scrum_artifacts",
     "scrum_events",
     "scrum_roles"
   ],
-  "lean_kanban": [
-    "kanban_boards_wip",
-    "lean_principles"
-  ],
   "extreme_programming": [
     "continuous_integration_refactoring",
+    "kanban_boards_wip",
+    "lean_principles",
     "pair_programming",
     "tdd"
   ],
   "agile_estimation_planning": [
     "release_sprint_planning",
+    "scaling_frameworks",
     "story_points_estimation",
     "user_stories"
   ],
@@ -1430,16 +1415,11 @@
     "agile_testing_quadrants",
     "bdd_acceptance_testing"
   ],
-  "scaling_agile": [
-    "scaling_frameworks"
-  ],
   "agile_leadership_metrics": [
     "agile_metrics",
+    "agile_tools_case_studies",
     "continuous_improvement",
     "servant_leadership"
-  ],
-  "agile_applications": [
-    "agile_tools_case_studies"
   ],
   "software_lifecycle": [
     "process_models",
@@ -1494,15 +1474,13 @@
     "normal_unknown_mean_variance"
   ],
   "bayesian_computation": [
+    "bayes_in_r",
     "gibbs_sampling",
     "grid_approximation",
     "hamiltonian_monte_carlo",
     "markov_chains_basics",
     "mcmc_diagnostics",
-    "metropolis_hastings"
-  ],
-  "bayesian_programming": [
-    "bayes_in_r",
+    "metropolis_hastings",
     "stan_programming"
   ],
   "hierarchical_models": [
@@ -1546,24 +1524,20 @@
     "kmeans_init_choosing_k",
     "kmedoids"
   ],
-  "outlier_analysis": [
-    "distance_density_outliers",
-    "statistical_outliers"
-  ],
   "dm_advanced": [
+    "distance_density_outliers",
     "privacy_preserving_dm",
     "spatial_temporal_mining",
+    "statistical_outliers",
     "text_mining_intro",
     "web_mining"
-  ],
-  "ir_intro": [
-    "ir_terminology",
-    "ir_vs_ie"
   ],
   "ir_indexing": [
     "boolean_query_processing",
     "index_compression",
     "inverted_index",
+    "ir_terminology",
+    "ir_vs_ie",
     "tokenization_normalization",
     "zipf_heaps_laws"
   ],
@@ -1581,14 +1555,12 @@
     "ranked_evaluation"
   ],
   "text_classification_ir": [
+    "hierarchical_document_clustering",
+    "kmeans_documents",
     "knn_text",
     "naive_bayes_text",
     "rocchio_classification",
     "svm_text"
-  ],
-  "text_clustering_ir": [
-    "hierarchical_document_clustering",
-    "kmeans_documents"
   ],
   "ir_advanced": [
     "query_expansion",
@@ -1599,11 +1571,9 @@
   "pr_intro": [
     "decision_boundaries",
     "distance_metrics",
-    "pr_system_design"
-  ],
-  "pr_preprocessing": [
     "pattern_representation",
-    "pr_normalization_noise"
+    "pr_normalization_noise",
+    "pr_system_design"
   ],
   "pr_classification": [
     "bayes_decision_theory",
@@ -1624,7 +1594,6 @@
   ],
   "pr_recent_advances": [
     "neuro_fuzzy",
-    "pr_applications",
     "structural_pr"
   ],
   "pl_intro": [
@@ -1633,27 +1602,31 @@
     "pl_history_evolution"
   ],
   "pl_paradigms": [
-    "higher_order_functions",
-    "immutability_purity",
     "imperative_paradigm",
-    "lambda_calculus",
-    "lazy_evaluation",
     "multiparadigm_languages",
     "oop_paradigm_pl",
-    "pattern_matching_adts",
     "prolog_facts_rules",
     "prolog_unification_backtracking"
+  ],
+  "functional_paradigm": [
+    "higher_order_functions",
+    "immutability_purity",
+    "lambda_calculus",
+    "lazy_evaluation",
+    "pattern_matching_adts"
   ],
   "pl_concepts": [
     "binding_lifetime",
     "block_structure_scope",
-    "parameter_passing_modes",
-    "pl_concurrency",
-    "pl_memory_management",
-    "procedural_data_abstraction",
     "static_dynamic_scoping",
     "static_dynamic_typing",
     "values_types"
+  ],
+  "pl_abstraction_runtime": [
+    "parameter_passing_modes",
+    "pl_concurrency",
+    "pl_memory_management",
+    "procedural_data_abstraction"
   ],
   "pl_semantics_case_study": [
     "bnf_syntax",
@@ -1694,21 +1667,17 @@
     "influence_maximization",
     "outbreak_detection"
   ],
-  "opinion_dynamics": [
+  "social_dynamics": [
     "contagion_opinion_formation",
-    "coordination_cooperation"
-  ],
-  "dynamic_networks": [
+    "coordination_cooperation",
     "link_prediction",
     "social_learning"
-  ],
-  "mm_intro": [
-    "mm_data_types",
-    "mm_system_components"
   ],
   "mm_representation": [
     "audio_representation",
     "image_representation",
+    "mm_data_types",
+    "mm_system_components",
     "video_representation"
   ],
   "mm_compression": [
@@ -1720,20 +1689,14 @@
     "run_length_lzw",
     "video_compression_mpeg"
   ],
-  "mm_storage_retrieval": [
+  "mm_delivery": [
     "content_based_retrieval",
-    "mm_storage_media"
-  ],
-  "mm_networking": [
-    "mm_qos",
-    "streaming_protocols"
-  ],
-  "mm_sync_interactivity": [
     "hypermedia_interactive",
-    "timecodes_sync"
-  ],
-  "mm_trends": [
+    "mm_qos",
     "mm_security",
+    "mm_storage_media",
+    "streaming_protocols",
+    "timecodes_sync",
     "vr_ar_basics"
   ],
   "pav_intro": [
@@ -1769,12 +1732,10 @@
   ],
   "spectral_graph_analysis": [
     "graph_laplacian",
+    "graph_ml_tasks",
+    "handcrafted_graph_features",
     "spectral_clustering",
     "spectral_partitioning"
-  ],
-  "gml_tasks": [
-    "graph_ml_tasks",
-    "handcrafted_graph_features"
   ],
   "graph_representation_learning": [
     "gat",
@@ -1814,19 +1775,14 @@
   ],
   "phylogenetics_genomics": [
     "genome_context_methods",
+    "ms_basics",
     "phylogenetic_trees",
     "rna_seq_analysis"
-  ],
-  "mass_spectrometry": [
-    "ms_basics"
   ],
   "structural_simulation": [
     "bio_big_data_algorithms",
     "molecular_dynamics",
     "protein_docking"
-  ],
-  "bio_applications": [
-    "bio_case_studies"
   ],
   "ts_statistics_review": [
     "anova",
@@ -1861,11 +1817,9 @@
     "ts_feature_windows",
     "ts_neural_models"
   ],
-  "cda_data_formation": [
-    "acquisition_challenges",
-    "acquisition_systems"
-  ],
   "cda_models": [
+    "acquisition_challenges",
+    "acquisition_systems",
     "l1_l2_regularized_inversion",
     "linear_inverse_problems",
     "multiscale_cascade_models",
@@ -1884,19 +1838,16 @@
     "learned_compression"
   ],
   "cda_statistical_signal": [
-    "cda_domain_applications",
     "feature_scaling_encoding",
     "fourier_transform_basics",
     "missing_values_outliers"
   ],
-  "blockchain_intro": [
-    "blockchain_history",
-    "decentralization_trust"
-  ],
   "blockchain_foundations": [
     "bft_consensus",
+    "blockchain_history",
     "blocks_chaining",
     "crypto_hash_properties",
+    "decentralization_trust",
     "merkle_trees",
     "proof_of_stake",
     "proof_of_work"
@@ -1947,17 +1898,21 @@
     "kuratowski_wagner",
     "planar_graphs"
   ],
-  "gt_algorithms": [
+  "gt_shortest_paths": [
     "bellman_ford",
     "bfs_unweighted_shortest_path",
-    "bipartite_matching",
     "dijkstra",
+    "floyd_warshall"
+  ],
+  "max_flow": [
     "flow_networks",
-    "floyd_warshall",
     "ford_fulkerson_edmonds_karp",
-    "hungarian_algorithm",
     "max_flow_min_cut",
-    "push_relabel",
+    "push_relabel"
+  ],
+  "matching": [
+    "bipartite_matching",
+    "hungarian_algorithm",
     "stable_matching"
   ],
   "gt_random_graphs": [
@@ -1991,25 +1946,20 @@
     "correlation_sampling",
     "hotelling_t2",
     "mean_vector_sampling",
+    "mv_probability_inequalities",
     "sum_of_squares_partition",
     "wishart_distribution"
   ],
-  "mv_inequalities": [
-    "mv_probability_inequalities"
-  ],
-  "mv_estimation": [
-    "confidence_regions",
-    "mv_mle"
-  ],
   "mv_hypothesis_testing": [
+    "confidence_regions",
     "covariance_tests",
     "hotelling_test",
-    "manova"
+    "manova",
+    "mv_mle"
   ],
   "mv_discriminant": [
     "lda_qda_gaussian",
-    "misclassification_cost",
-    "mv_applications"
+    "misclassification_cost"
   ],
   "genai_intro": [
     "genai_history_scope",
@@ -2041,13 +1991,11 @@
     "tokenization_bpe"
   ],
   "prompt_multimodal": [
+    "bias_fairness_accountability",
+    "genai_privacy_security",
     "multimodal_models",
     "prompt_engineering",
     "retrieval_augmented_generation"
-  ],
-  "genai_ethics": [
-    "bias_fairness_accountability",
-    "genai_privacy_security"
   ],
   "statistical_theory": [
     "bayes_minimax_estimators",
@@ -2090,12 +2038,10 @@
     "rl_foundations_sml",
     "semi_supervised_learning"
   ],
-  "tm_intro": [
-    "text_mining_challenges"
-  ],
   "tm_data_collection": [
     "text_cleaning",
-    "text_data_collection"
+    "text_data_collection",
+    "text_mining_challenges"
   ],
   "text_preprocessing": [
     "stemming_lemmatization",
@@ -2118,11 +2064,9 @@
     "word_embeddings"
   ],
   "text_clustering_classification": [
+    "sentiment_analysis",
     "text_classification_methods",
     "text_clustering_methods"
-  ],
-  "tm_applications": [
-    "sentiment_analysis"
   ],
   "cloud_intro": [
     "client_server_p2p",
@@ -2188,14 +2132,12 @@
     "quantum_phase_estimation",
     "shor_factoring"
   ],
-  "uas_intro": [
-    "drone_types_missions",
-    "uas_history_components"
-  ],
   "drone_design_comms": [
     "drone_data_links",
     "drone_flight_dynamics",
-    "drone_sensors_payloads"
+    "drone_sensors_payloads",
+    "drone_types_missions",
+    "uas_history_components"
   ],
   "conops_risk": [
     "conops",
@@ -2211,30 +2153,24 @@
   ],
   "drone_mission_planning": [
     "area_study_route_design",
+    "drone_application_domains",
+    "drone_challenges",
     "flight_operations",
     "sensor_calibration"
   ],
-  "drone_applications": [
-    "drone_application_domains",
-    "drone_challenges"
-  ],
-  "cloud_to_edge_motivation": [
-    "cloud_latency_rtt_limits",
-    "edge_innovation_waves"
-  ],
   "edge_architectures": [
+    "cloud_latency_rtt_limits",
     "edge_architecture_models",
+    "edge_innovation_waves",
     "edge_user_applications",
     "mobile_edge_computing"
   ],
   "edge_distributed_concepts": [
     "clock_synchronization",
     "distributed_snapshots",
-    "logical_clocks"
-  ],
-  "edge_infrastructure": [
     "edge_data_centers",
-    "lightweight_edge_clouds"
+    "lightweight_edge_clouds",
+    "logical_clocks"
   ],
   "edge_platforms": [
     "containers_docker",
@@ -2256,21 +2192,17 @@
     "wlan_topologies"
   ],
   "wlan_architecture": [
-    "hidden_terminal_rts_cts",
-    "scanning_association",
-    "ssid_channels_beacons"
-  ],
-  "wireless_phy": [
     "cdma_ofdm",
-    "spread_spectrum"
+    "scanning_association",
+    "spread_spectrum",
+    "ssid_channels_beacons"
   ],
   "wireless_mac": [
     "collision_free_protocols",
     "dcf_pcf",
+    "hidden_terminal_rts_cts",
     "mac_management_power",
-    "mac_protocols"
-  ],
-  "wlan_frames_services": [
+    "mac_protocols",
     "wifi_frame_structure",
     "wlan_services"
   ],
@@ -2295,12 +2227,10 @@
   "os_security": [
     "access_control_lists_capabilities",
     "access_control_models",
+    "firewalls_ids",
+    "network_attacks",
     "password_authentication",
     "protection_mechanisms"
-  ],
-  "csec_network_security": [
-    "firewalls_ids",
-    "network_attacks"
   ],
   "application_security_privacy": [
     "hashes_macs_signatures",
@@ -2343,20 +2273,16 @@
     "rsa_details"
   ],
   "digital_signatures": [
+    "authenticated_key_agreement",
+    "diffie_hellman",
     "dsa_ecdsa",
     "pki_certificates",
     "rsa_signatures"
   ],
-  "key_exchange": [
-    "authenticated_key_agreement",
-    "diffie_hellman"
-  ],
-  "bigdata_intro": [
-    "bigdata_vs_traditional",
-    "five_vs"
-  ],
   "bigdata_architecture": [
     "bigdata_stack_components",
+    "bigdata_vs_traditional",
+    "five_vs",
     "flink_storm_overview",
     "hdfs_yarn"
   ],
@@ -2365,11 +2291,9 @@
     "hive",
     "ingestion_tools"
   ],
-  "hadoop_processing": [
-    "mapreduce_jobs",
-    "pig_workflows"
-  ],
   "spark_processing": [
+    "mapreduce_jobs",
+    "pig_workflows",
     "spark_core_rdds",
     "spark_sql_dataframes",
     "spark_streaming"
@@ -2401,11 +2325,9 @@
   "data_acquisition": [
     "acquisition_methods_tools",
     "acquisition_validation_hashing",
-    "storage_formats"
-  ],
-  "crime_scene_processing": [
     "identifying_digital_evidence",
-    "seizing_storing_evidence"
+    "seizing_storing_evidence",
+    "storage_formats"
   ],
   "forensic_file_systems": [
     "ext4_forensics",
@@ -2414,13 +2336,11 @@
     "windows_registry"
   ],
   "forensics_tools": [
+    "file_signatures_carving",
+    "graphics_recovery_copyright",
     "password_recovery",
     "software_hardware_tools",
     "tool_validation"
-  ],
-  "file_format_graphics": [
-    "file_signatures_carving",
-    "graphics_recovery_copyright"
   ],
   "forensics_analysis_validation": [
     "data_collection_scope",

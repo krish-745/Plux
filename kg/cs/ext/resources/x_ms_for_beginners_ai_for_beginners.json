@@ -88,82 +88,6 @@
    }
   },
   {
-   "id": "r_bb8631367fdb",
-   "title": "FamilyOntology",
-   "role": "teach",
-   "ord": 22,
-   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/2-Symbolic/FamilyOntology.ipynb",
-   "licence": "MIT",
-   "from_source": "xsrc_bb8631367fdb",
-   "covers": [
-    {
-     "skill": "x_ontology_relationship_inference",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0027bbf858e6",
-   "title": "MSConceptGraph",
-   "role": "teach",
-   "ord": 23,
-   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/2-Symbolic/MSConceptGraph.ipynb",
-   "licence": "MIT",
-   "from_source": "xsrc_0027bbf858e6",
-   "covers": [
-    {
-     "skill": "x_knowledge_graph_queries",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1b4275891605",
-   "title": "README",
-   "role": "teach",
-   "ord": 24,
-   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/2-Symbolic/README.md",
-   "licence": "MIT",
-   "from_source": "xsrc_1b4275891605",
-   "covers": [
-    {
-     "skill": "x_frames_knowledge_representation",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_994b2c83c2d9",
-   "title": "assignment",
-   "role": "teach",
-   "ord": 25,
-   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/2-Symbolic/assignment.md",
-   "licence": "MIT",
-   "from_source": "xsrc_994b2c83c2d9",
-   "covers": [
-    {
-     "skill": "x_ontology_building",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_570b284b4ce6",
    "title": "Perceptron",
    "role": "teach",
@@ -341,7 +265,7 @@
    "from_source": "xsrc_5e562cc514f4",
    "covers": [
     {
-     "skill": "x_keras_neural_networks",
+     "skill": "x_tensorflow_keras",
      "w": 0.9
     }
    ],
@@ -521,45 +445,7 @@
    "from_source": "xsrc_7b8ed77817f0",
    "covers": [
     {
-     "skill": "x_cv_tasks_overview",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c48d729f7138",
-   "title": "MovementDetection",
-   "role": "teach",
-   "ord": 43,
-   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/06-IntroCV/lab/MovementDetection.ipynb",
-   "licence": "MIT",
-   "from_source": "xsrc_c48d729f7138",
-   "covers": [
-    {
-     "skill": "x_optical_flow_motion",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_56fa6817795f",
-   "title": "README",
-   "role": "teach",
-   "ord": 44,
-   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/06-IntroCV/lab/README.md",
-   "licence": "MIT",
-   "from_source": "xsrc_56fa6817795f",
-   "covers": [
-    {
-     "skill": "x_optical_flow_motion",
+     "skill": "x_image_classification",
      "w": 0.8
     }
    ],
@@ -700,11 +586,7 @@
    "from_source": "xsrc_60d76ec776c8",
    "covers": [
     {
-     "skill": "x_visualising_cnn_features",
-     "w": 0.6
-    },
-    {
-     "skill": "x_adversarial_examples",
+     "skill": "x_model_security",
      "w": 0.3
     }
    ],
@@ -981,44 +863,6 @@
    }
   },
   {
-   "id": "r_7fb7aa38ecaa",
-   "title": "StyleTransfer",
-   "role": "teach",
-   "ord": 65,
-   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/10-GANs/StyleTransfer.ipynb",
-   "licence": "MIT",
-   "from_source": "xsrc_7fb7aa38ecaa",
-   "covers": [
-    {
-     "skill": "x_neural_style_transfer",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_7cb615ca897d",
-   "title": "StyleTransfer Keras",
-   "role": "teach",
-   "ord": 66,
-   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/10-GANs/StyleTransfer_Keras.ipynb",
-   "licence": "MIT",
-   "from_source": "xsrc_7cb615ca897d",
-   "covers": [
-    {
-     "skill": "x_neural_style_transfer",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_994f98ae6c43",
    "title": "ObjectDetection",
    "role": "teach",
@@ -1104,7 +948,7 @@
    "from_source": "xsrc_f8395262d25c",
    "covers": [
     {
-     "skill": "x_semantic_instance_segmentation",
+     "skill": "x_segmentation_u_net_mask_r_cnn",
      "w": 0.9
     }
    ],
@@ -1123,7 +967,7 @@
    "from_source": "xsrc_c8b1940ebe18",
    "covers": [
     {
-     "skill": "x_semantic_instance_segmentation",
+     "skill": "x_segmentation_u_net_mask_r_cnn",
      "w": 0.9
     }
    ],
@@ -1142,7 +986,7 @@
    "from_source": "xsrc_8d027d178a00",
    "covers": [
     {
-     "skill": "x_semantic_instance_segmentation",
+     "skill": "x_segmentation_u_net_mask_r_cnn",
      "w": 0.9
     }
    ],
@@ -1161,7 +1005,7 @@
    "from_source": "xsrc_a989c99661fb",
    "covers": [
     {
-     "skill": "x_semantic_instance_segmentation",
+     "skill": "x_segmentation_u_net_mask_r_cnn",
      "w": 0.8
     }
    ],
@@ -1180,7 +1024,7 @@
    "from_source": "xsrc_c0c361e2bb87",
    "covers": [
     {
-     "skill": "x_semantic_instance_segmentation",
+     "skill": "x_segmentation_u_net_mask_r_cnn",
      "w": 0.8
     }
    ],
@@ -1199,7 +1043,7 @@
    "from_source": "xsrc_7592c411c612",
    "covers": [
     {
-     "skill": "x_bag_of_words",
+     "skill": "x_tf_idf",
      "w": 0.9
     }
    ],
@@ -1898,7 +1742,7 @@
    "from_source": "xsrc_466f8c01b585",
    "covers": [
     {
-     "skill": "x_policy_gradient_reinforce",
+     "skill": "x_policy_gradients",
      "w": 0.9
     }
    ],
@@ -1917,7 +1761,7 @@
    "from_source": "xsrc_226bab82cd6a",
    "covers": [
     {
-     "skill": "x_policy_gradient_reinforce",
+     "skill": "x_policy_gradients",
      "w": 0.9
     }
    ],
@@ -2012,7 +1856,7 @@
    "from_source": "xsrc_7a8c782d4f32",
    "covers": [
     {
-     "skill": "x_policy_gradient_reinforce",
+     "skill": "x_policy_gradients",
      "w": 0.8
     }
    ],
@@ -2032,25 +1876,6 @@
    "covers": [
     {
      "skill": "x_multi_agent_systems",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_702d3b26cb58",
-   "title": "assignment",
-   "role": "teach",
-   "ord": 118,
-   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/23-MultiagentSystems/assignment.md",
-   "licence": "MIT",
-   "from_source": "xsrc_702d3b26cb58",
-   "covers": [
-    {
-     "skill": "x_agent_based_simulation",
      "w": 0.9
     }
    ],

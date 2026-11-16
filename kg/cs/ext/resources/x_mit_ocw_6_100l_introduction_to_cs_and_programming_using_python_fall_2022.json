@@ -24,7 +24,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2726
   },
   {
    "id": "r_1115c1ac94b5",
@@ -47,7 +48,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4396
   },
   {
    "id": "r_151c6f5f12a4",
@@ -70,7 +72,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4673
   },
   {
    "id": "r_1b4d76cd12e0",
@@ -82,18 +85,19 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 0.6
     },
     {
-     "skill": "x_hash_tables_lookup",
+     "skill": "x_hashmap_hashset",
      "w": 0.4
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4685
   },
   {
    "id": "r_1da4140bd5e3",
@@ -112,26 +116,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_355fa84c2cd0",
-   "title": "Introduction to CS and Programming using Python: Lecture 5: Floats and Approximation Methods",
-   "role": "video",
-   "ord": 0,
-   "url": "https://www.youtube.com/watch?v=OF2sr5e7PrY",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_float_precision",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4466
   },
   {
    "id": "r_41f7a52bd302",
@@ -150,7 +136,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2718
   },
   {
    "id": "r_4e7619d2f30c",
@@ -173,7 +160,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2859
   },
   {
    "id": "r_5d73370d2e95",
@@ -196,7 +184,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4835
   },
   {
    "id": "r_700214ab3600",
@@ -219,7 +208,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2801
   },
   {
    "id": "r_72b7eaecaeb7",
@@ -242,7 +232,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4545
   },
   {
    "id": "r_909d9f3aa9e0",
@@ -269,7 +260,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4738
   },
   {
    "id": "r_b4af49cc552d",
@@ -281,14 +273,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_list_aliasing_cloning",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2776
   },
   {
    "id": "r_ba450b0bd27c",
@@ -307,7 +300,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4674
   },
   {
    "id": "r_bc0207d63e8c",
@@ -326,7 +320,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3810
   },
   {
    "id": "r_d617857436c0",
@@ -349,7 +344,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4744
   },
   {
    "id": "r_d9277957ad72",
@@ -361,14 +357,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_list_aliasing_cloning",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4513
   },
   {
    "id": "r_d93e5f0460e9",
@@ -391,7 +388,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4646
   },
   {
    "id": "r_dba9ab62b39b",
@@ -410,7 +408,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4615
   },
   {
    "id": "r_dfbe6e14cf5c",
@@ -433,7 +432,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4877
   },
   {
    "id": "r_e358eb6cfbc6",
@@ -452,7 +452,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4665
   },
   {
    "id": "r_f112971a6bcc",
@@ -471,7 +472,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2575
   },
   {
    "id": "r_f32249432299",
@@ -483,14 +485,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_hash_tables_lookup",
+     "skill": "x_hashmap_hashset",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4351
   },
   {
    "id": "r_f42b84abe1f4",
@@ -509,7 +512,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2753
   },
   {
    "id": "r_f771f4b672ea",
@@ -532,7 +536,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2867
   },
   {
    "id": "r_f9e748482641",
@@ -555,7 +560,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 1932
   },
   {
    "id": "r_701a1c166f40",
@@ -918,63 +924,6 @@
     {
      "skill": "c_while_do_while",
      "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_7bf13e435c6e",
-   "title": "Lecture 5: Floats and Approximation Methods",
-   "role": "teach",
-   "ord": 20,
-   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-5-floats-and-approximation-methods/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_7bf13e435c6e",
-   "covers": [
-    {
-     "skill": "x_float_precision",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_14f5954353cb",
-   "title": "Lecture 5: Floats and Approximation Methods",
-   "role": "teach",
-   "ord": 21,
-   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec05_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_14f5954353cb",
-   "covers": [
-    {
-     "skill": "x_binary_integers_floats",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_10301c451ae0",
-   "title": "Lecture 5: Floats and Approximation Methods transcript",
-   "role": "teach",
-   "ord": 22,
-   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-5-multi_transcript_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_10301c451ae0",
-   "covers": [
-    {
-     "skill": "x_binary_integers_floats",
-     "w": 1
     }
    ],
    "review": {
@@ -1359,7 +1308,7 @@
    "from_source": "xsrc_b8dcdda6e879",
    "covers": [
     {
-     "skill": "x_list_aliasing_cloning",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -1397,12 +1346,8 @@
    "from_source": "xsrc_aed4b2257f28",
    "covers": [
     {
-     "skill": "x_tuples_immutability",
-     "w": 0.5
-    },
-    {
-     "skill": "x_list_aliasing_cloning",
-     "w": 0.4
+     "skill": "x_data_structures",
+     "w": 0.9
     }
    ],
    "review": {
@@ -1443,12 +1388,8 @@
    "from_source": "xsrc_682151cdf757",
    "covers": [
     {
-     "skill": "x_list_aliasing_cloning",
-     "w": 0.6
-    },
-    {
-     "skill": "x_list_comprehensions",
-     "w": 0.3
+     "skill": "x_data_structures",
+     "w": 0.9
     }
    ],
    "review": {
@@ -1466,7 +1407,7 @@
    "from_source": "xsrc_8ec68387484c",
    "covers": [
     {
-     "skill": "x_list_aliasing_cloning",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -1485,7 +1426,7 @@
    "from_source": "xsrc_4f5fb87ab26e",
    "covers": [
     {
-     "skill": "x_list_aliasing_cloning",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -1554,7 +1495,7 @@
    "from_source": "xsrc_d69b28b6828a",
    "covers": [
     {
-     "skill": "x_list_comprehensions",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -1691,7 +1632,7 @@
    "from_source": "xsrc_5df9b58d2547",
    "covers": [
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -1710,7 +1651,7 @@
    "from_source": "xsrc_03ce4642a923",
    "covers": [
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -1729,7 +1670,7 @@
    "from_source": "xsrc_b63a0998653f",
    "covers": [
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -1748,7 +1689,7 @@
    "from_source": "xsrc_a7c11c96b897",
    "covers": [
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -2035,7 +1976,7 @@
    "from_source": "xsrc_c06bb991b3d4",
    "covers": [
     {
-     "skill": "x_special_methods",
+     "skill": "x_oop_principles_polymorphism",
      "w": 1
     }
    ],
@@ -2100,7 +2041,7 @@
    "from_source": "xsrc_549bb4fad579",
    "covers": [
     {
-     "skill": "x_special_methods",
+     "skill": "x_oop_principles_polymorphism",
      "w": 1
     }
    ],
@@ -2699,7 +2640,7 @@
    "from_source": "xsrc_aa510bd12730",
    "covers": [
     {
-     "skill": "x_hash_tables_lookup",
+     "skill": "x_hashmap_hashset",
      "w": 0.6
     }
    ],
@@ -2841,7 +2782,7 @@
    "from_source": "xsrc_6d8455ae0ead",
    "covers": [
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 0.8
     }
    ],
@@ -2870,29 +2811,6 @@
     {
      "skill": "c_string_char_arrays",
      "w": 0.2
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_eb043b7ee3ca",
-   "title": "Problem Set 5",
-   "role": "practice",
-   "ord": 114,
-   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ps5_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_eb043b7ee3ca",
-   "covers": [
-    {
-     "skill": "x_third_party_libraries",
-     "w": 0.6
-    },
-    {
-     "skill": "x_modules_imports",
-     "w": 0.3
     }
    ],
    "review": {

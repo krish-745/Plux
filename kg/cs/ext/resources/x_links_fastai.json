@@ -17,7 +17,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.5
     }
    ],

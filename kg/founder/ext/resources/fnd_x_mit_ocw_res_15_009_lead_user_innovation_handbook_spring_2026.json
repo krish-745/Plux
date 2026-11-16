@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_res_15_009_lead_user_innovation_handbook_spring_2026",
+  "name": "Lead User Innovation Handbook ",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:res-15-009-lead-user-innovation-handbook-spring-2026"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_4f966ec39937",
+   "title": "MIT RES.15-009 Lead User Innovation Handbook",
+   "role": "practice",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/res-15-009-lead-user-innovation-handbook-spring-2026/resources/mitres_15_009_s26_handbook_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f966ec39937",
+   "covers": [
+    {
+     "skill": "fnd_early_adopters",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

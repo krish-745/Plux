@@ -1,0 +1,786 @@
+[
+ {
+  "id": "xsrc_00083aeaa884",
+  "sha256": "00083aeaa884e98d757957a77109679cb785e4de46d84626cbabd28c667b3382",
+  "kind": "exam",
+  "course_id": null,
+  "label": "Sample Assignment 1 - Design Project Proposal III",
+  "pages": null
+ },
+ {
+  "id": "xsrc_02385a6981e7",
+  "sha256": "02385a6981e74af6a5bd2f93f221a0114d8883cec25ab540ad36f98e817732e0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "headings",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0f4c681c87fb",
+  "sha256": "0f4c681c87fbfd728831045566247245f9ee6b7d10f9f8d7e08e875d2e2a25bf",
+  "kind": "guide",
+  "course_id": null,
+  "label": "ui design workshop",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0fc0e1c11744",
+  "sha256": "0fc0e1c11744dc72c856e475b8e4eeb5fd7dfe63ed0e863ab2eda1cdda275cd3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "accessibility",
+  "pages": null
+ },
+ {
+  "id": "xsrc_163a7416d728",
+  "sha256": "163a7416d728a05c2214281af9cf3463ef4129b7424edd36587bbf9a1f31e7f1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability testing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_17975e990be6",
+  "sha256": "17975e990be654459ad6c93c7980c841bb620f0bed083b0a05122d0a2af7fd01",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Making your service more inclusive",
+  "pages": null
+ },
+ {
+  "id": "xsrc_17c64e9401b9",
+  "sha256": "17c64e9401b9d3192f6366a1a3812f9aa0976c1b74d604eae136f7266f770c9a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "User research in alpha",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1ac86ba2074d",
+  "sha256": "1ac86ba2074d135af14b78fd6c0f9baa8cb3fac65bab7df4e49f09cefd04694f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "checklist",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1b641cc12e93",
+  "sha256": "1b641cc12e93e75d845e410e507788b964ba635b79df395904846703a949571e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "structure the content",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1c148f6f0eec",
+  "sha256": "1c148f6f0eec5642cf8339fd67b878d76c3e65592abd3424f032e943418279d1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "qualitative data analysis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1df80cdd12df",
+  "sha256": "1df80cdd12df671f5eb87aadeab6073abbf14fc6fcd0922b9fae1947a1f2aff1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "images",
+  "pages": null
+ },
+ {
+  "id": "xsrc_212d80e1517d",
+  "sha256": "212d80e1517db4990dc536ee1e9641c58e61df6eee54b480cdda29bcceaf7b1a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "alternativeversions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_24499cbc287c",
+  "sha256": "24499cbc287cb3f14c2783187a1d5a2d899d29fc0934a861c694ca122aca57ad",
+  "kind": "guide",
+  "course_id": null,
+  "label": "hmw",
+  "pages": null
+ },
+ {
+  "id": "xsrc_25bfd8e2359a",
+  "sha256": "25bfd8e2359a94c3dd006171c3667a8718129f93229e13598b81f282db403ce2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "typography",
+  "pages": null
+ },
+ {
+  "id": "xsrc_266881115d4f",
+  "sha256": "266881115d4ffd195f785598370c89f286ea94fbd8662042cc6d149e92159cfc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Using in-depth interviews",
+  "pages": null
+ },
+ {
+  "id": "xsrc_26b35a0d228b",
+  "sha256": "26b35a0d228b0c4f5a085a894bf72f845627a3a629d3850109c4633efc8c3839",
+  "kind": "guide",
+  "course_id": null,
+  "label": "storytelling framework",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2f33cc64e6cd",
+  "sha256": "2f33cc64e6cd1d7fa0cf97b1ca7eea5715c19ff542c0f1b78e72d422023aeefd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "is is not does does not",
+  "pages": null
+ },
+ {
+  "id": "xsrc_322369747ff6",
+  "sha256": "322369747ff63dc46e36bc9b4a01e37e035c0f8194009ae01e348e4fc713fd15",
+  "kind": "guide",
+  "course_id": null,
+  "label": "keep refining",
+  "pages": null
+ },
+ {
+  "id": "xsrc_35307b70f807",
+  "sha256": "35307b70f807333055a4ba61ea419cd2d6c4506c03161bf9c614abec67a095e3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "links",
+  "pages": null
+ },
+ {
+  "id": "xsrc_35975569b124",
+  "sha256": "35975569b124c5306a85ac046e18ac62087444ad226852079c7b8ad3142d1340",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Understanding users who do not use digital services",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3652442b6887",
+  "sha256": "3652442b6887a9add617e318bf6ce40b2107c6ca96592569f5c1f05b1133293f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "stakeholder and user interviews",
+  "pages": null
+ },
+ {
+  "id": "xsrc_38bdb8c183de",
+  "sha256": "38bdb8c183defff776b99542e03bc9bb58463c42e29b5c21f847e63adc09fb4c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "abstraction ladder",
+  "pages": null
+ },
+ {
+  "id": "xsrc_39302f2b1acd",
+  "sha256": "39302f2b1acdf3b218ffffc58f4eb882a94f0cb178f3b77e9cf40be56c4b2c4b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Using CAPTCHAs",
+  "pages": null
+ },
+ {
+  "id": "xsrc_396dd2aa6954",
+  "sha256": "396dd2aa6954c274320c4662f1e24fb5acfed79a85ceffba679b0c72275c74fb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "make research actionable",
+  "pages": null
+ },
+ {
+  "id": "xsrc_39e52509cf81",
+  "sha256": "39e52509cf81756b289477372d59c34b96157e39f062382959145f2437c9d051",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Understanding WCAG 2.2",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3ac507b32f54",
+  "sha256": "3ac507b32f54e23a0e5d06f4c45190cdd3576ca5971e0aab0c5e0a8ed9013a05",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Getting an accessibility audit",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3b22bacee321",
+  "sha256": "3b22bacee32120a1f8f62d41796ce1807a13c565f517460291ae6b747ab50beb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "interface audit",
+  "pages": null
+ },
+ {
+  "id": "xsrc_421aef14c722",
+  "sha256": "421aef14c72218accc7e5de02ec4ebb1ab286e17cb6d4e0e8bf9a9415f53030b",
+  "kind": "exam",
+  "course_id": null,
+  "label": "Sample Assignment 1 - Design Project Proposal IV",
+  "pages": null
+ },
+ {
+  "id": "xsrc_42fa46029375",
+  "sha256": "42fa46029375195b5a40a61f79781254a43b864f0929c03da0a6f1512b57037c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Map and understand a user's whole problem",
+  "pages": null
+ },
+ {
+  "id": "xsrc_44bb135edd20",
+  "sha256": "44bb135edd20f7d2bbcb450e1a1b2664987ea78c1a5b0fb8928c17aa0ff6fbdd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "keyboard",
+  "pages": null
+ },
+ {
+  "id": "xsrc_468f5c748736",
+  "sha256": "468f5c748736e99182f7038eeb8fdc180da5ff2f359b441c901086012e662de5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "double diamond",
+  "pages": null
+ },
+ {
+  "id": "xsrc_55a427ef1638",
+  "sha256": "55a427ef1638022d58072365e9e81c6f61eac01bce1cac3f218ce82d7536b6dd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "color",
+  "pages": null
+ },
+ {
+  "id": "xsrc_59d7017d0055",
+  "sha256": "59d7017d00556a99314497506e1e41b3eafdfa54e08e3cfc00948bc9864f8557",
+  "kind": "guide",
+  "course_id": null,
+  "label": "interview reminders",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5cc8a3651bd3",
+  "sha256": "5cc8a3651bd3a740de3c6053c439d9f2a619d98f1fa9f6e07705c6e031f6724d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "design pattern library",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5ce32bfc545f",
+  "sha256": "5ce32bfc545f99549ceabcab1c7b29b31a9617f36818e16bda58e5e640d9a494",
+  "kind": "guide",
+  "course_id": null,
+  "label": "inclusive language",
+  "pages": null
+ },
+ {
+  "id": "xsrc_60bfaeb5286b",
+  "sha256": "60bfaeb5286b1ef3e502e6085dca53b4197dfc924644b5a0cba602154d6fe02f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "2. Solve a whole problem for users",
+  "pages": null
+ },
+ {
+  "id": "xsrc_62e19cf2d530",
+  "sha256": "62e19cf2d530ba877b00748e897865b6cccd99f2220c31a1fdbb4931c3f01471",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Analyse a research session",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6cb82991947e",
+  "sha256": "6cb82991947e347440861bd40364a742ed23499e112ea48596acf10b0a383f1d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "language",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6ce310e4e99b",
+  "sha256": "6ce310e4e99b1b0c31dcacf32fdf310c907a4ccd8ecfc9266e0eed8450d0a27b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "kj method",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6e1d63ae3ff2",
+  "sha256": "6e1d63ae3ff2976fe2f714cb6b1412e5ab9a4e4279ce120e5a9cf32cc4302db6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "task flow analysis",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6f8108998fa5",
+  "sha256": "6f8108998fa5931c5fec54e8d2a6070e96d54f2b44f38039a7004b9375ae89cd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "4. Make the service simple to use",
+  "pages": null
+ },
+ {
+  "id": "xsrc_72c3b470c316",
+  "sha256": "72c3b470c316259cdc30f2005df06ca3dd1d38b657320bc1dce60994a888711a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Using moderated usability testing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_750c65254cfe",
+  "sha256": "750c65254cfed66732afae59a45d5ea5810d50aa7013ed7263dc4ad3a7afbcc3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "wireframing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7aa0b3f296a8",
+  "sha256": "7aa0b3f296a8160f7361db7d8988cdaa5423c985370fc40efb545ca1d762350b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability test guide",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7ca0994a80bc",
+  "sha256": "7ca0994a80bc30f3a4f353a400b3a282ebadb52c55730a5cc24bc3886510a8ff",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Testing for accessibility",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7ed93e007c15",
+  "sha256": "7ed93e007c157d5cad002279fa9f2f627d5eb53b3c7601ebc25291a14c96e0ff",
+  "kind": "guide",
+  "course_id": null,
+  "label": "affinity mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_81aa0c181508",
+  "sha256": "81aa0c1815088fbb64d16952493f28265c453d673d8ec1686b893ac2c70c9408",
+  "kind": "guide",
+  "course_id": null,
+  "label": "5. Make sure everyone can use the service",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8218c9ffcb15",
+  "sha256": "8218c9ffcb1574665116187d2e725ebe3c8ef710a2e3ca5fe0f15a7175386fae",
+  "kind": "guide",
+  "course_id": null,
+  "label": "start at the end",
+  "pages": null
+ },
+ {
+  "id": "xsrc_82c10098a23d",
+  "sha256": "82c10098a23d849202411fbd18708e7c2260c9c6cb910a410212a3973fd92075",
+  "kind": "guide",
+  "course_id": null,
+  "label": "User research in beta",
+  "pages": null
+ },
+ {
+  "id": "xsrc_845bb67eccb0",
+  "sha256": "845bb67eccb0fb47b8dcee4029d26d393386c51b66febbd6f61f8a8ce53369f5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_85bf16482ec6",
+  "sha256": "85bf16482ec6536fc28bbf2e611503a0440fe886122f8ef5ead872c6f7e0ef3a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "css",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8d9e367732da",
+  "sha256": "8d9e367732da4f2e442774ef8844847078e79c2c088ee3b6830737e507dfd71d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "affinity mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_92d7aca725ec",
+  "sha256": "92d7aca725ec773d925ee293b69c64e947073ec846870cd1b9055ce4c808dd49",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Making your frontend accessible",
+  "pages": null
+ },
+ {
+  "id": "xsrc_93a035efc540",
+  "sha256": "93a035efc540856e469d9e562097135233c6a147d6add8eb214ad255bc8dc117",
+  "kind": "guide",
+  "course_id": null,
+  "label": "affinity mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9c052447e434",
+  "sha256": "9c052447e434f6e66fb645136d20c62856039d4dc04cdda69c85a723f0bb7fa6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "use a design system",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9e5b2333236a",
+  "sha256": "9e5b2333236af1e17c02b383a6018ce1be56e033823a0542459ca016c83981d8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "hiddencontent",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9ef3bf46786d",
+  "sha256": "9ef3bf46786d74edfafffef8296a225b8a459ada5a866d5579b22684f8a5d63a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Writing for user interfaces",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a74527611e28",
+  "sha256": "a74527611e2843fe2a0b90ae3ee49a8f87300c09e8c6d4c597f537d15bc30fee",
+  "kind": "guide",
+  "course_id": null,
+  "label": "interview checklist",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a93c853d9d2c",
+  "sha256": "a93c853d9d2c7672c436ed8bca524abb4bd8a52549b8120dd9400c2923b7d50d",
+  "kind": "exam",
+  "course_id": null,
+  "label": "Sample Assignment 1 - Design Project Proposal II",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a944dc174dba",
+  "sha256": "a944dc174dbae14e574d93ee82fb318a8eb545166f902c7c996db4afcc55df0c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "problem",
+  "pages": null
+ },
+ {
+  "id": "xsrc_aee573f69084",
+  "sha256": "aee573f69084c53432b5b1608e6e66c61b3a492654f665b8f35e07880f5631b9",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Usability benchmarking a website or whole service",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b06fc254fa52",
+  "sha256": "b06fc254fa52eae69a3c52f2b698973b07d4595b6da1b08336e8534cbc087a04",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Making your service look like GOV.UK",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b0b1d1683129",
+  "sha256": "b0b1d1683129f3fe6dbf4c25829dd096f598d022479cf105ab93d435e9bc8d43",
+  "kind": "guide",
+  "course_id": null,
+  "label": "prototyping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b204b4a6fa71",
+  "sha256": "b204b4a6fa713d6df2e126824b4817de2fbf6ca7ad70d81264b3c9451c9407b6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "site mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b47c89f5d5d5",
+  "sha256": "b47c89f5d5d515aec923e3a50d2c6c43e1cf63a79f8caef874168f220a3d8dba",
+  "kind": "guide",
+  "course_id": null,
+  "label": "interview guide",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b6db8f7a510b",
+  "sha256": "b6db8f7a510b849c526189630482db8fb5f688d40e30682d62a4a2af0807cc89",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Making prototypes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b6f634c5c67c",
+  "sha256": "b6f634c5c67c9307008620be6ed6f2f58324e939d60238d906804336ccd1c2f0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "1. Understand users and their needs",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c58ce2d7db88",
+  "sha256": "c58ce2d7db881daa5b53daddc16ff9c4b8fbbc146725de8a38245f93a34b40db",
+  "kind": "guide",
+  "course_id": null,
+  "label": "gather feedback",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c7db87ce2ba6",
+  "sha256": "c7db87ce2ba6eeacab8392db6e7193c664431c354a1be3a81ad9a45c56633f2b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "tables",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c97ad5391a79",
+  "sha256": "c97ad5391a79446afc09ca5de37189710ff2efe6e692c0693c7d0edfd3c21c34",
+  "kind": "guide",
+  "course_id": null,
+  "label": "design sprint",
+  "pages": null
+ },
+ {
+  "id": "xsrc_cc366031dc35",
+  "sha256": "cc366031dc352b5f807944d5458b432f22a346858e591131bb2c56a895e173aa",
+  "kind": "guide",
+  "course_id": null,
+  "label": "13. Use and contribute to open standards, common components and patterns",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ce6013521966",
+  "sha256": "ce6013521966c4f1ab0d10a5fce7888f32a919ca628dd5964787bedc9620c96f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "news headlines aka cover story",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d03b1c69f054",
+  "sha256": "d03b1c69f054e8c197bfa5a271129599dfc7694b32d9dfa773fb524259c844a8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "design actions",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d0763388e656",
+  "sha256": "d0763388e6567d4ccb3d566903c71f5ab8062469fdca0ce377830b21e9934a2f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability testing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d239f8ade8b6",
+  "sha256": "d239f8ade8b6f92643893cafa78e55af7013b43e892b994e8b95e034670520d0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "flashing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d74de3db14ad",
+  "sha256": "d74de3db14adf418edbaa34f0977d6af135bee0620823334ce24fb7101e4955d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "tools",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d827b244c2d7",
+  "sha256": "d827b244c2d7c0c55482d6ba5930ae2c5097c12b755650558b5220818a023c38",
+  "kind": "guide",
+  "course_id": null,
+  "label": "timeouts",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d8dbced40820",
+  "sha256": "d8dbced40820d4f2c356ad69bdd9d784d06d4be89571b6998ee8b2fb8b91e6bd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "forms",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d9cb5a525795",
+  "sha256": "d9cb5a5257956de3d1370c7752c518dde09527641dc13651710c72c844bbcfd6",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e13fdcadafda",
+  "sha256": "e13fdcadafda0dd685c122e098a22b7831bef4eda779bd91a24188f126cc28a5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "color palette",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e1a4d7b401eb",
+  "sha256": "e1a4d7b401eb933799738c679b207ff4c846efb1a2b5765000956c6ff6c9c30b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "multimedia",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e45cf5f6fd8d",
+  "sha256": "e45cf5f6fd8d0ddf935dd2ce3e5b617d36d8bcc09cdb34e1e3c18facee0b6b37",
+  "kind": "exam",
+  "course_id": null,
+  "label": "Sample Assignment 5",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e942281a1b24",
+  "sha256": "e942281a1b247ff362284cbda3d6e5ef3f0424ddbd2e7aec0b13a7c245086b9f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "iframes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e99321ddfb6e",
+  "sha256": "e99321ddfb6ea2000a1e712211c8eca32971b9d907c7b21441d2a0bfc7f2f79e",
+  "kind": "exam",
+  "course_id": null,
+  "label": "Sample Assignment 1 - Design Project Proposal I",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e9bd2b6935ca",
+  "sha256": "e9bd2b6935caca681f5ea84f03b841d3b618b19f5599014d806060f4b0d064fa",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Designing for different browsers and devices",
+  "pages": null
+ },
+ {
+  "id": "xsrc_eac31820e0a5",
+  "sha256": "eac31820e0a59ac977a38f8ba3bdb72a15ac089a924a16e43a4e6d484d7f243a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "How the alpha phase works",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ec0d0f139dc0",
+  "sha256": "ec0d0f139dc0d5678feff5e090b9fc9937983596743e2c937b2f1ea976c4a118",
+  "kind": "guide",
+  "course_id": null,
+  "label": "interview debrief guide",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ecce3b5fb9a4",
+  "sha256": "ecce3b5fb9a4a8c3d5309902c12da840815179de00de071bf113631e94b9f26d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Testing with assistive technologies",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ed51044e1990",
+  "sha256": "ed51044e1990f0ec2b11486d88b227e8da469c464f1de0a54c809bbdaee7a215",
+  "kind": "guide",
+  "course_id": null,
+  "label": "card sorting",
+  "pages": null
+ },
+ {
+  "id": "xsrc_eda520174697",
+  "sha256": "eda5201746978962c3ccefd3b48d75e0036c875c270bcdd4938c805b07f9fad5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "build a prototype",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ee8e3b3a748c",
+  "sha256": "ee8e3b3a748c762230718601024cd0a513ee517fa35c7ef537fa69f0dfe03b5b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Running research sessions with disabled people",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f0cc4cd8fcec",
+  "sha256": "f0cc4cd8fceca43cb9022d647cbf513770632e5fc4cbf6443a7040f4adf98c61",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Using, adapting and creating patterns",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f0ccb8d2cb5b",
+  "sha256": "f0ccb8d2cb5b6ba7439de5b822689762f88999968ddc8e2d8ad9c92ea23ce860",
+  "kind": "guide",
+  "course_id": null,
+  "label": "do",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f5d507943983",
+  "sha256": "f5d507943983536746a2efccb822d72fbe7e1e741a5ffd699732a9ca8a2f9689",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Making your service accessible: an introduction",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f71ddf706b4d",
+  "sha256": "f71ddf706b4d162d0af42e187b924ae6995d5b113674cd83cea2657fcb8bf54e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "landmarks",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fcbf29e5b9db",
+  "sha256": "fcbf29e5b9db1f406451c27530fcffd56c245524dd70081616bdc8a0710218b5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "Making sure your service works well on mobile",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fe00cd616694",
+  "sha256": "fe00cd6166940e22368cf81ba0be37c6425f909968ca33964e4df315e702bbe5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "crazy 8s",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fe96f357ccac",
+  "sha256": "fe96f357ccac1652849a59fc07e4942ed6b7ff90bad93ebce172958b2e10b9ab",
+  "kind": "guide",
+  "course_id": null,
+  "label": "about",
+  "pages": null
+ }
+]

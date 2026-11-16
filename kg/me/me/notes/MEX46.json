@@ -1,0 +1,268 @@
+[
+ {
+  "id": "n_mex46_757314_9805ee01",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "Cooling, refrigeration and cryogenics definitions",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "cryogenic_temperature_applications",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_3a09839c",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "Heat engine, refrigerator and COP definitions",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "carnot_refrigeration_cop",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_d4efeb75",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "Vapour compression cycle and its COP",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "vapour_compression_cop",
+    "w": 0.6
+   },
+   {
+    "skill": "air_refrigeration_reversed_brayton",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_c8f6f3f1",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "P-h diagram of ammonia",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "refrigerant_properties",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_bf9febb3",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "Household fridge and heat pump operation",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "vapour_compression_cop",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_7e31f2db",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "VARS basics and comparison with VCRS",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "vapour_absorption_refrigeration",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_fa23b565",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "VARS working principle and maximum COP",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "vapour_absorption_refrigeration",
+    "w": 0.6
+   },
+   {
+    "skill": "second_law_closed_open_systems",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_c71b9a1b",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "Linde-Hampson liquefaction system",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "linde_hampson_liquefier",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_1d282ea3",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "Peltier thermoelectric refrigeration",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "thermoelectric_refrigeration_peltier",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_96514b39",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "Refrigerant classification, nomenclature and properties",
+  "pages": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "refrigerant_classification_nomenclature",
+    "w": 0.5
+   },
+   {
+    "skill": "refrigerant_properties",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_19010e23",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "Tutorial: vapour compression problems",
+  "pages": [
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "vapour_compression_cop",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex46_757314_a9166242",
+  "course_id": "MEX46",
+  "from_source": "src_757314e79058",
+  "title": "Tutorial: ammonia absorption cycle COP",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "vapour_absorption_refrigeration",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

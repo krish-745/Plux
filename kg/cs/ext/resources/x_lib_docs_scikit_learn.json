@@ -8,25 +8,6 @@
  },
  "resources": [
   {
-   "id": "r_5f3da22fab89",
-   "title": "biclustering",
-   "role": "teach",
-   "ord": 2,
-   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/biclustering.rst",
-   "licence": "BSD-3-Clause",
-   "from_source": "xsrc_5f3da22fab89",
-   "covers": [
-    {
-     "skill": "x_biclustering",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_486e92440c8f",
    "title": "calibration",
    "role": "teach",
@@ -36,7 +17,7 @@
    "from_source": "xsrc_486e92440c8f",
    "covers": [
     {
-     "skill": "x_probability_calibration",
+     "skill": "loss_functions",
      "w": 1
     }
    ],
@@ -55,7 +36,7 @@
    "from_source": "xsrc_dda1917be5be",
    "covers": [
     {
-     "skill": "x_threshold_tuning",
+     "skill": "x_precision_recall",
      "w": 1
     }
    ],
@@ -101,45 +82,7 @@
    "from_source": "xsrc_12b5d5838898",
    "covers": [
     {
-     "skill": "x_pipelines_composite_estimators",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_a1c7551c9c80",
-   "title": "covariance",
-   "role": "teach",
-   "ord": 7,
-   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/covariance.rst",
-   "licence": "BSD-3-Clause",
-   "from_source": "xsrc_a1c7551c9c80",
-   "covers": [
-    {
-     "skill": "x_covariance_estimation",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_9237aab13454",
-   "title": "cross decomposition",
-   "role": "teach",
-   "ord": 8,
-   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/cross_decomposition.rst",
-   "licence": "BSD-3-Clause",
-   "from_source": "xsrc_9237aab13454",
-   "covers": [
-    {
-     "skill": "x_pls_regression",
+     "skill": "x_scikit_learn",
      "w": 1
     }
    ],
@@ -296,7 +239,7 @@
    "from_source": "xsrc_d4df61b865c4",
    "covers": [
     {
-     "skill": "x_grid_search_tuning",
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
      "w": 1
     }
    ],
@@ -315,26 +258,7 @@
    "from_source": "xsrc_82d555884d0b",
    "covers": [
     {
-     "skill": "x_imputation_missing_values",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_cc6d89d8e015",
-   "title": "isotonic",
-   "role": "teach",
-   "ord": 19,
-   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/isotonic.rst",
-   "licence": "BSD-3-Clause",
-   "from_source": "xsrc_cc6d89d8e015",
-   "covers": [
-    {
-     "skill": "x_isotonic_regression",
+     "skill": "x_missing_values",
      "w": 1
     }
    ],
@@ -529,7 +453,7 @@
    "from_source": "xsrc_4301ba7093c1",
    "covers": [
     {
-     "skill": "x_scoring_metrics",
+     "skill": "x_precision_recall",
      "w": 1
     }
    ],
@@ -548,7 +472,7 @@
    "from_source": "xsrc_e04ca186d658",
    "covers": [
     {
-     "skill": "x_multiclass_strategies",
+     "skill": "da_logistic_classification",
      "w": 1
     }
    ],
@@ -613,27 +537,8 @@
    "from_source": "xsrc_063cde3085bc",
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_37656fef8a26",
-   "title": "neural networks unsupervised",
-   "role": "teach",
-   "ord": 33,
-   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/neural_networks_unsupervised.rst",
-   "licence": "BSD-3-Clause",
-   "from_source": "xsrc_37656fef8a26",
-   "covers": [
-    {
-     "skill": "x_restricted_boltzmann_machines",
-     "w": 1
     }
    ],
    "review": {
@@ -674,7 +579,7 @@
    "from_source": "xsrc_22aed0bd54e5",
    "covers": [
     {
-     "skill": "x_partial_dependence_ice",
+     "skill": "x_feature_importance",
      "w": 1
     }
    ],
@@ -693,7 +598,7 @@
    "from_source": "xsrc_cfecc5258aed",
    "covers": [
     {
-     "skill": "x_permutation_importance",
+     "skill": "x_feature_importance",
      "w": 1
     }
    ],

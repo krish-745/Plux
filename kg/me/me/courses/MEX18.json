@@ -1,0 +1,376 @@
+{
+ "course_id": "MEX18",
+ "course_name": "Heat and Mass Transfer",
+ "course_type": "Core",
+ "semester": 4,
+ "ltpc": "3-1-2-5",
+ "credits": 5,
+ "topics": [
+  {
+   "id": "conduction",
+   "name": "Conduction",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "conduction_fourier_law_1d",
+     "name": "Fourier's law and one-dimensional steady heat flux",
+     "source": "syllabus"
+    },
+    {
+     "id": "conduction_resistance_network",
+     "name": "Resistance network analogy for series walls",
+     "source": "syllabus",
+     "requires": [
+      "conduction_fourier_law_1d"
+     ]
+    },
+    {
+     "id": "fin_temperature_heat_loss",
+     "name": "Temperature profile and heat loss of a straight fin",
+     "source": "syllabus",
+     "requires": [
+      "homogeneous_constant_coeff"
+     ]
+    },
+    {
+     "id": "fin_efficiency_effectiveness",
+     "name": "Fin efficiency and fin effectiveness",
+     "source": "syllabus",
+     "requires": [
+      "fin_temperature_heat_loss"
+     ]
+    },
+    {
+     "id": "conduction_shape_factor_2d3d",
+     "name": "Shape factors for two- and three-dimensional steady conduction",
+     "source": "syllabus",
+     "requires": [
+      "conduction_resistance_network"
+     ]
+    },
+    {
+     "id": "lumped_capacitance_biot",
+     "name": "Lumped capacitance method and the Biot number",
+     "source": "inferred",
+     "requires": [
+      "conduction_fourier_law_1d"
+     ]
+    },
+    {
+     "id": "transient_conduction_plane_wall",
+     "name": "Transient temperature in a plane wall",
+     "source": "syllabus",
+     "requires": [
+      "lumped_capacitance_biot"
+     ]
+    },
+    {
+     "id": "semi_infinite_solid_surface_heating",
+     "name": "Surface heating of a semi-infinite solid and penetration depth",
+     "source": "syllabus",
+     "requires": [
+      "transient_conduction_plane_wall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convection",
+   "name": "Convection",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "convection_newton_cooling",
+     "name": "Newton's law of cooling and the convection coefficient",
+     "source": "syllabus"
+    },
+    {
+     "ref": "prandtl_boundary_layer_equations"
+    },
+    {
+     "id": "hydrodynamic_boundary_layer",
+     "name": "Hydrodynamic boundary layer thickness and growth over a surface",
+     "source": "syllabus",
+     "requires": [
+      "prandtl_boundary_layer_equations"
+     ]
+    },
+    {
+     "id": "thermal_boundary_layer",
+     "name": "Thermal boundary layer and its growth relative to the velocity layer",
+     "source": "syllabus",
+     "requires": [
+      "hydrodynamic_boundary_layer"
+     ]
+    },
+    {
+     "id": "convection_dimensionless_groups",
+     "name": "Nusselt, Prandtl and Reynolds numbers in convection correlations",
+     "source": "syllabus",
+     "requires": [
+      "similitude_geometric_kinematic_dynamic"
+     ]
+    },
+    {
+     "id": "forced_convection_external",
+     "name": "Forced convection over external flows",
+     "source": "syllabus",
+     "requires": [
+      "thermal_boundary_layer",
+      "convection_dimensionless_groups"
+     ]
+    },
+    {
+     "id": "forced_convection_internal",
+     "name": "Forced convection in pipes and internal flows, including entry length",
+     "source": "syllabus",
+     "requires": [
+      "hagen_poiseuille_flow"
+     ]
+    },
+    {
+     "id": "free_convection_grashof",
+     "name": "Free convection and the Grashof number",
+     "source": "syllabus",
+     "requires": [
+      "convection_dimensionless_groups"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heat_exchangers",
+   "name": "Heat exchangers",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hx_overall_heat_transfer_coefficient",
+     "name": "Overall heat transfer coefficient and wall resistance in exchangers",
+     "source": "inferred",
+     "requires": [
+      "convection_newton_cooling"
+     ]
+    },
+    {
+     "id": "hx_lmtd_method",
+     "name": "Log-mean temperature difference method",
+     "source": "syllabus",
+     "requires": [
+      "hx_overall_heat_transfer_coefficient",
+      "integral_energy_equation"
+     ]
+    },
+    {
+     "id": "hx_effectiveness_ntu",
+     "name": "Effectiveness-NTU method",
+     "source": "syllabus",
+     "requires": [
+      "hx_overall_heat_transfer_coefficient"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radiation",
+   "name": "Radiation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "planck_spectral_emission",
+     "name": "Planck's law of blackbody spectral emission",
+     "source": "syllabus"
+    },
+    {
+     "id": "stefan_boltzmann_law",
+     "name": "Stefan-Boltzmann law for total emissive power",
+     "source": "syllabus",
+     "requires": [
+      "planck_spectral_emission"
+     ]
+    },
+    {
+     "id": "emissivity_absorptivity",
+     "name": "Emissivity and absorptivity of real surfaces",
+     "source": "syllabus",
+     "requires": [
+      "stefan_boltzmann_law"
+     ]
+    },
+    {
+     "id": "kirchhoff_law_radiation",
+     "name": "Kirchhoff's law: emissivity equals absorptivity at equilibrium",
+     "source": "inferred",
+     "requires": [
+      "emissivity_absorptivity"
+     ]
+    },
+    {
+     "id": "radiant_exchange_black_surfaces",
+     "name": "Radiant exchange between black surfaces",
+     "source": "syllabus",
+     "requires": [
+      "stefan_boltzmann_law"
+     ]
+    },
+    {
+     "id": "view_factor",
+     "name": "View factor definition, reciprocity and summation",
+     "source": "syllabus",
+     "requires": [
+      "radiant_exchange_black_surfaces"
+     ]
+    },
+    {
+     "id": "radiation_network_analysis",
+     "name": "Radiation network analysis for grey enclosures",
+     "source": "syllabus",
+     "requires": [
+      "view_factor",
+      "emissivity_absorptivity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase_change",
+   "name": "Phase change heat transfer",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "pool_boiling_regimes",
+     "name": "Pool boiling regimes and the boiling curve",
+     "source": "syllabus",
+     "requires": [
+      "saturation_phase_change"
+     ]
+    },
+    {
+     "id": "critical_heat_flux",
+     "name": "Critical heat flux and the transition to film boiling",
+     "source": "inferred",
+     "requires": [
+      "pool_boiling_regimes"
+     ]
+    },
+    {
+     "id": "filmwise_condensation",
+     "name": "Filmwise condensation on a vertical surface",
+     "source": "syllabus",
+     "requires": [
+      "saturation_phase_change"
+     ]
+    },
+    {
+     "id": "dropwise_condensation",
+     "name": "Dropwise condensation and its higher heat transfer",
+     "source": "inferred",
+     "requires": [
+      "filmwise_condensation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mass_transfer",
+   "name": "Mass transfer",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "molecular_diffusion_mechanism",
+     "name": "Molecular diffusion in gases and liquids",
+     "source": "syllabus"
+    },
+    {
+     "id": "ficks_law_diffusion",
+     "name": "Fick's law and the diffusion coefficient",
+     "source": "syllabus",
+     "requires": [
+      "molecular_diffusion_mechanism"
+     ]
+    },
+    {
+     "id": "binary_species_composition",
+     "name": "Binary mixtures: mass and mole fractions of two species",
+     "source": "syllabus",
+     "requires": [
+      "mixture_composition_fractions"
+     ]
+    },
+    {
+     "id": "species_diffusion_stagnant_film",
+     "name": "Steady diffusion through a stagnant film",
+     "source": "inferred",
+     "requires": [
+      "ficks_law_diffusion",
+      "binary_species_composition"
+     ]
+    },
+    {
+     "id": "heat_mass_transfer_analogy",
+     "name": "Analogy between heat and mass transfer",
+     "source": "inferred",
+     "requires": [
+      "species_diffusion_stagnant_film",
+      "convection_newton_cooling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heat_transfer_lab",
+   "name": "Heat transfer laboratory experiments",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "lab_conductivity_solids_liquids",
+     "name": "Measuring thermal conductivity of solids and liquids",
+     "source": "syllabus",
+     "requires": [
+      "conduction_fourier_law_1d"
+     ]
+    },
+    {
+     "id": "lab_convection_coefficients",
+     "name": "Measuring forced and natural convection coefficients",
+     "source": "syllabus",
+     "requires": [
+      "convection_newton_cooling"
+     ]
+    },
+    {
+     "id": "lab_boiling_condensation",
+     "name": "Measuring pool boiling and condensation heat transfer",
+     "source": "syllabus",
+     "requires": [
+      "pool_boiling_regimes",
+      "filmwise_condensation"
+     ]
+    },
+    {
+     "id": "lab_double_pipe_exchanger",
+     "name": "Double-pipe exchanger performance in parallel and counter flow",
+     "source": "syllabus",
+     "requires": [
+      "hx_lmtd_method"
+     ]
+    },
+    {
+     "id": "lab_shell_tube_exchanger",
+     "name": "Shell-and-tube exchanger performance evaluation",
+     "source": "syllabus",
+     "requires": [
+      "hx_effectiveness_ntu"
+     ]
+    },
+    {
+     "id": "lab_emissivity_measurement",
+     "name": "Measuring surface emissivity",
+     "source": "syllabus",
+     "requires": [
+      "emissivity_absorptivity"
+     ]
+    }
+   ]
+  }
+ ]
+}

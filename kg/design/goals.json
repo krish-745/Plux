@@ -1,0 +1,296 @@
+[
+ {
+  "id": "goal_designer",
+  "name": "Designer",
+  "skills": [
+   {
+    "skill": "des_8pt_spacing_system",
+    "w": 1.0
+   },
+   {
+    "skill": "des_a_case_study_outcome",
+    "w": 1.0
+   },
+   {
+    "skill": "des_a_case_study_problem",
+    "w": 1.0
+   },
+   {
+    "skill": "des_a_case_study_process",
+    "w": 1.0
+   },
+   {
+    "skill": "des_a_case_study_storytelling",
+    "w": 1.0
+   },
+   {
+    "skill": "des_aesthetic_usability_effect",
+    "w": 1.0
+   },
+   {
+    "skill": "des_avoiding_leading_questions",
+    "w": 1.0
+   },
+   {
+    "skill": "des_building_palettes",
+    "w": 1.0
+   },
+   {
+    "skill": "des_colour_theory",
+    "w": 1.0
+   },
+   {
+    "skill": "des_content_first_design",
+    "w": 1.0
+   },
+   {
+    "skill": "des_dark_mode",
+    "w": 1.0
+   },
+   {
+    "skill": "des_decisions_and_trade_offs",
+    "w": 1.0
+   },
+   {
+    "skill": "des_defending_decisions",
+    "w": 1.0
+   },
+   {
+    "skill": "des_design_critique_round_iterating",
+    "w": 1.0
+   },
+   {
+    "skill": "des_doherty_threshold",
+    "w": 1.0
+   },
+   {
+    "skill": "des_f_and_z_reading_patterns",
+    "w": 1.0
+   },
+   {
+    "skill": "des_fitts_s_law",
+    "w": 1.0
+   },
+   {
+    "skill": "des_gestalt_principles",
+    "w": 1.0
+   },
+   {
+    "skill": "des_giving_and_receiving_feedback",
+    "w": 1.0
+   },
+   {
+    "skill": "des_hick_s_law",
+    "w": 1.0
+   },
+   {
+    "skill": "des_information_architecture",
+    "w": 1.0
+   },
+   {
+    "skill": "des_interactive_prototypes",
+    "w": 1.0
+   },
+   {
+    "skill": "des_jakob_s_law",
+    "w": 1.0
+   },
+   {
+    "skill": "des_layout_and_spacing_alignment",
+    "w": 1.0
+   },
+   {
+    "skill": "des_layout_and_spacing_grids",
+    "w": 1.0
+   },
+   {
+    "skill": "des_layout_and_spacing_whitespace",
+    "w": 1.0
+   },
+   {
+    "skill": "des_low_fidelity_sketches",
+    "w": 1.0
+   },
+   {
+    "skill": "des_micro_interactions",
+    "w": 1.0
+   },
+   {
+    "skill": "des_miller_s_law",
+    "w": 1.0
+   },
+   {
+    "skill": "des_open_ended_questions",
+    "w": 1.0
+   },
+   {
+    "skill": "des_presenting_work",
+    "w": 1.0
+   },
+   {
+    "skill": "des_prototyping_transitions",
+    "w": 1.0
+   },
+   {
+    "skill": "des_responsive_layouts",
+    "w": 1.0
+   },
+   {
+    "skill": "des_semantic_colours",
+    "w": 1.0
+   },
+   {
+    "skill": "des_size_and_weight",
+    "w": 1.0
+   },
+   {
+    "skill": "des_synthesis_and_affinity_mapping",
+    "w": 1.0
+   },
+   {
+    "skill": "des_testing_with_prototypes",
+    "w": 1.0
+   },
+   {
+    "skill": "des_the_mom_test",
+    "w": 1.0
+   },
+   {
+    "skill": "des_user_flows",
+    "w": 1.0
+   },
+   {
+    "skill": "des_visual_hierarchy_contrast",
+    "w": 1.0
+   },
+   {
+    "skill": "des_visual_hierarchy_proximity",
+    "w": 1.0
+   },
+   {
+    "skill": "des_wcag_contrast_ratios",
+    "w": 1.0
+   },
+   {
+    "skill": "des_assumption_mapping",
+    "w": 0.7
+   },
+   {
+    "skill": "des_auto_layout",
+    "w": 0.7
+   },
+   {
+    "skill": "des_components_and_variants",
+    "w": 0.7
+   },
+   {
+    "skill": "des_design_thinking",
+    "w": 0.7
+   },
+   {
+    "skill": "des_developer_handoff",
+    "w": 0.7
+   },
+   {
+    "skill": "des_figma_frames",
+    "w": 0.7
+   },
+   {
+    "skill": "des_how_might_we_questions",
+    "w": 0.7
+   },
+   {
+    "skill": "des_moderated_vs_unmoderated",
+    "w": 0.7
+   },
+   {
+    "skill": "des_problem_statements",
+    "w": 0.7
+   },
+   {
+    "skill": "des_sus_score",
+    "w": 0.7
+   },
+   {
+    "skill": "des_synthesising_findings",
+    "w": 0.7
+   },
+   {
+    "skill": "des_task_success_rate",
+    "w": 0.7
+   },
+   {
+    "skill": "des_test_scripts",
+    "w": 0.7
+   },
+   {
+    "skill": "des_think_aloud",
+    "w": 0.7
+   },
+   {
+    "skill": "des_working_in_a_design_tool_styles",
+    "w": 0.7
+   },
+   {
+    "skill": "des_alt_text",
+    "w": 0.4
+   },
+   {
+    "skill": "des_component_libraries",
+    "w": 0.4
+   },
+   {
+    "skill": "des_design_systems_documentation",
+    "w": 0.4
+   },
+   {
+    "skill": "des_design_tokens",
+    "w": 0.4
+   },
+   {
+    "skill": "des_font_pairing",
+    "w": 0.4
+   },
+   {
+    "skill": "des_hierarchy_with_type",
+    "w": 0.4
+   },
+   {
+    "skill": "des_inclusive_design",
+    "w": 0.4
+   },
+   {
+    "skill": "des_keyboard_navigation",
+    "w": 0.4
+   },
+   {
+    "skill": "des_line_height_and_line_length",
+    "w": 0.4
+   },
+   {
+    "skill": "des_material_design_and_apple_hig",
+    "w": 0.4
+   },
+   {
+    "skill": "des_screen_readers",
+    "w": 0.4
+   },
+   {
+    "skill": "des_type_scale",
+    "w": 0.4
+   },
+   {
+    "skill": "des_typography_readability",
+    "w": 0.4
+   },
+   {
+    "skill": "des_wcag_guidelines",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "skill-map"
+  }
+ }
+]

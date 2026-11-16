@@ -1,0 +1,5631 @@
+[
+ {
+  "id": "n_mex32_07e351_cde2475e",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Proportional control and feedback block diagram",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.6
+   },
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_9cc07934",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Integral control action and steady-state error",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.7
+   },
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_4aca8da7",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Derivative control and effect on damping",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_eb9ebccc",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Derivative control ramp steady-state error",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.5
+   },
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_144ed7be",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "PID control combining P, I and D",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "pid_controller_introduction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_ad98a654",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Stability definitions and characteristic roots",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_4099d071",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Hurwitz determinants for higher-order polynomials",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_3a54c78d",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Routh array construction and sign changes",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_dc1fac5b",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Routh array zero-element special cases",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_fa886f16",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Routh array zero rows and auxiliary equation",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_febecb09",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Nyquist criterion and its three cases",
+  "pages": [
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "nyquist_stability_criterion",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_f239f8f6",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Nyquist contour mapping and margins",
+  "pages": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "nyquist_stability_criterion",
+    "w": 0.7
+   },
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07e351_86298bc3",
+  "course_id": "MEX32",
+  "from_source": "src_07e3512da16f",
+  "title": "Polar and gain-phase plots for margins",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "nyquist_stability_criterion",
+    "w": 0.5
+   },
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_858b49ba",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Bode plot logarithmic form and decibel terms",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_8952d380",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Bode graphs for integral and first-order terms",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_54e06feb",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Bode graphs for first-order lead and lag",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_3d0747df",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Asymptotic error at corner frequency",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_0a4cb503",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Initial slope set by system type",
+  "pages": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_057027b7",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Bode graphs for second-order term",
+  "pages": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.7
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_960a9f2d",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Resonant frequency and resonant peak",
+  "pages": [
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.6
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_ffe22919",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Second-order Bode curves and worked example",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.7
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_d16802d6",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Root locus conditions and salient features",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "root_locus_construction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_0e0898_755796aa",
+  "course_id": "MEX32",
+  "from_source": "src_0e0898989bf5",
+  "title": "Root locus construction steps and examples",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "root_locus_construction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_19299f_99cdefcc",
+  "course_id": "MEX32",
+  "from_source": "src_19299f4856ae",
+  "title": "Impulse-sampled signal spectra",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dft_sampled_signal",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_846b2d28",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Base excitation of a damped spring-mass",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.6
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_3a9001a6",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Amplitude and phase of base-excited response",
+  "pages": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.6
+   },
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_73691c31",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Relative motion between mass and base",
+  "pages": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_1e5a48c5",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Vibrometer operating range and response",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_2dfcf4bb",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Accelerometer response and calibration constant",
+  "pages": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_ff5fa23b",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Accelerometer error and damping",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_00749395",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Velocity pickup response",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_d671c470",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Force transmitted and transmissibility",
+  "pages": [
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_09eb5f47",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Course outline and rotor whirling intro",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "shaft_whirling_critical_speed",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_fa332798",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Equations of motion of a whirling rotor",
+  "pages": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "shaft_whirling_critical_speed",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_219879_a10cfc87",
+  "course_id": "MEX32",
+  "from_source": "src_21987902e673",
+  "title": "Whirl amplitude, phase and critical speed",
+  "pages": [
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "shaft_whirling_critical_speed",
+    "w": 0.5
+   },
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_282e3e_0dea22c4",
+  "course_id": "MEX32",
+  "from_source": "src_282e3e18e964",
+  "title": "Energy invariant and damping cases",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.7
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_282e3e_14cf880a",
+  "course_id": "MEX32",
+  "from_source": "src_282e3e18e964",
+  "title": "Log decrement and speed bump question",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_282e3e_87f33624",
+  "course_id": "MEX32",
+  "from_source": "src_282e3e18e964",
+  "title": "Forced response by Laplace transform",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_282e3e_67c4cbe5",
+  "course_id": "MEX32",
+  "from_source": "src_282e3e18e964",
+  "title": "Forced amplitude and phase angle",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.7
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_282e3e_602ec9eb",
+  "course_id": "MEX32",
+  "from_source": "src_282e3e18e964",
+  "title": "Frequency response and impulse response",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.5
+   },
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_282e3e_ba72b8a7",
+  "course_id": "MEX32",
+  "from_source": "src_282e3e18e964",
+  "title": "Transfer function with displacement and velocity sensors",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.5
+   },
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_de1d3d4c",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Observability definition and proof",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "observability_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_cfcfa11e",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "State space form and canonical forms",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_78960f03",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Controllable canonical form derivation",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_e169dcac",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Output equation and block diagram",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_e6b80552",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Observable canonical form derivation",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_4cf1b0e2",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Controllability example with two coupled masses",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "controllability_test",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_d599bc31",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Free two-mass system and rigid-body mode",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.6
+   },
+   {
+    "skill": "coupled_oscillations_normal_modes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_7f9ae9d1",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Impulse response of free two-mass system",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_ba03c21d",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Modal coordinates and decoupled equations",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_7fb83cb9",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Initial velocity impulse response in modes",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_8e26367e",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Forced two-mass system frequency relation",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "coupled_oscillations_normal_modes",
+    "w": 0.5
+   },
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_3cccd397",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Exam: modes and orthogonality check",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.5
+   },
+   {
+    "skill": "mode_shape_orthogonality",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_d33f494d",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Exam: free response from initial conditions",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_2b81960b",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Exam: modal force sharing between modes",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_0eb31fe0",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Exam: force applied at trunk or branch",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_3470f4ba",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Exam: physical meaning and absorber setup",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "vibration_absorber_tuned",
+    "w": 0.5
+   },
+   {
+    "skill": "multi_dof_forced_harmonic",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_b1df44ee",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Absorber response amplitude X1",
+  "pages": [
+   32
+  ],
+  "covers": [
+   {
+    "skill": "multi_dof_forced_harmonic",
+    "w": 0.6
+   },
+   {
+    "skill": "vibration_absorber_tuned",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_89d86830",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Absorber special case and frequency splitting",
+  "pages": [
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "vibration_absorber_tuned",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_ba901bb9",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Flexible multibody and deformable body DOF",
+  "pages": [
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_8dba48ed",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Positive definiteness rules and eigen check",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.4
+   },
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_8dc4a65a",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Energy method for natural frequencies",
+  "pages": [
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_e91272c7",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Orthogonality of modes worked example",
+  "pages": [
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "mode_shape_orthogonality",
+    "w": 0.7
+   },
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_bafde51e",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Modal coefficients from initial displacement",
+  "pages": [
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_974f367d",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Symbolic proof of mode orthogonality",
+  "pages": [
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "mode_shape_orthogonality",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_1ab669a2",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Modal transformation and modal equations",
+  "pages": [
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_1e7e56da",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Modal transform worked example",
+  "pages": [
+   52
+  ],
+  "covers": [
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_2bd45e91",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Two-mass example in modal coordinates",
+  "pages": [
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.6
+   },
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_0c7453f9",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Modal equation decoupling worked example",
+  "pages": [
+   55
+  ],
+  "covers": [
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_f7ce437d",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "PID steady-state error via final value theorem",
+  "pages": [
+   56,
+   57,
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_ef0c230b",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Bode plot on a log scale",
+  "pages": [
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_e40a87f6",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Bode plot corners and asymptotic slopes",
+  "pages": [
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_e80d4d01",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Integral action effect on stability",
+  "pages": [
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "pi_pd_controller_design",
+    "w": 0.6
+   },
+   {
+    "skill": "root_locus_construction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_7c25992f",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Lead network frequency response phase",
+  "pages": [
+   67
+  ],
+  "covers": [
+   {
+    "skill": "lead_lag_compensator_design",
+    "w": 0.6
+   },
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_34fe0e_c1d18e86",
+  "course_id": "MEX32",
+  "from_source": "src_34fe0e001e9f",
+  "title": "Root locus and the magnitude angle conditions",
+  "pages": [
+   68
+  ],
+  "covers": [
+   {
+    "skill": "root_locus_construction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_6a44593a",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Transient and steady-state response with test inputs",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "step_response_instrument",
+    "w": 0.4
+   },
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.3
+   },
+   {
+    "skill": "impulse_response_instrument",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_c4805cf5",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "First-order step, ramp and impulse response",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.4
+   },
+   {
+    "skill": "step_response_instrument",
+    "w": 0.3
+   },
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_68a9bbd4",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Second-order transfer function block diagram",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_3138cc60",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Second-order unit step response derivation",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "step_response_instrument",
+    "w": 0.5
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_ed07c04d",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Undamped and underdamped step response",
+  "pages": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.6
+   },
+   {
+    "skill": "step_response_instrument",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_a3cffd78",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Overdamped second-order step response",
+  "pages": [
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "step_response_instrument",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_18cb8158",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Characteristic equation and pole locations",
+  "pages": [
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_0c8dd47a",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Peak overshoot and peak time",
+  "pages": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "step_response_instrument",
+    "w": 0.6
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_f1f69e11",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Percent overshoot and settling time",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "step_response_instrument",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_315fec87",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Second-order ramp response error",
+  "pages": [
+   36,
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.7
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_558cb288",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Second-order impulse response by damping",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "impulse_response_instrument",
+    "w": 0.6
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_390ba1_aff9cacc",
+  "course_id": "MEX32",
+  "from_source": "src_390ba1d2290f",
+  "title": "Steady-state error and system type",
+  "pages": [
+   42,
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_4f083e_ad91ec7f",
+  "course_id": "MEX32",
+  "from_source": "src_4f083e2342db",
+  "title": "Linearity and natural frequency of spring-mass",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_4f083e_6fe1b69c",
+  "course_id": "MEX32",
+  "from_source": "src_4f083e2342db",
+  "title": "Free response from initial conditions and energy",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "simple_harmonic_oscillator",
+    "w": 0.6
+   },
+   {
+    "skill": "potential_energy_conservation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_4f083e_248e93dc",
+  "course_id": "MEX32",
+  "from_source": "src_4f083e2342db",
+  "title": "Critical, under and over damping cases",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.7
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_4f083e_8e04d58f",
+  "course_id": "MEX32",
+  "from_source": "src_4f083e2342db",
+  "title": "Forced undamped response at resonance",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.4
+   },
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_4f083e_1865f73f",
+  "course_id": "MEX32",
+  "from_source": "src_4f083e2342db",
+  "title": "Forced response amplitude and phase",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.7
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_4f083e_d6ab87b5",
+  "course_id": "MEX32",
+  "from_source": "src_4f083e2342db",
+  "title": "Transfer function of forced mass-spring",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.6
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_4f083e_3f89a40d",
+  "course_id": "MEX32",
+  "from_source": "src_4f083e2342db",
+  "title": "Convolution integral and impulse response",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_4f083e_977170e4",
+  "course_id": "MEX32",
+  "from_source": "src_4f083e2342db",
+  "title": "Base-excited transfer function and isolation",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.5
+   },
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_68bcc4_3837987e",
+  "course_id": "MEX32",
+  "from_source": "src_68bcc4a73717",
+  "title": "LTI course scope and Lagrange equations",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "lagrange_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "generalised_coordinates_phase_space",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_68bcc4_7126f37e",
+  "course_id": "MEX32",
+  "from_source": "src_68bcc4a73717",
+  "title": "Coordinate transformation of pendulum equation",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "generalised_coordinates_phase_space",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_68bcc4_16427981",
+  "course_id": "MEX32",
+  "from_source": "src_68bcc4a73717",
+  "title": "Simple harmonic motion from energy",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "simple_harmonic_oscillator",
+    "w": 0.6
+   },
+   {
+    "skill": "linear_stability_equilibrium",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_68bcc4_be016d56",
+  "course_id": "MEX32",
+  "from_source": "src_68bcc4a73717",
+  "title": "Spherical pendulum Lagrangian and cyclic coordinate",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "lagrange_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "spherical_space_curvilinear_motion",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6dd6e8_ea6e1992",
+  "course_id": "MEX32",
+  "from_source": "src_6dd6e8c7d1db",
+  "title": "Fourier spectra of sampled periodic waveforms",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dft_sampled_signal",
+    "w": 0.5
+   },
+   {
+    "skill": "sampling_rate_nyquist",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_571706d4",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Transfer function from a linear ODE",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_bcdfd561",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Transfer function of damped single-DOF system",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_55621d54",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Block diagram definition and overall ratio",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_d879db07",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Block diagram rules one to four",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_6bea4929",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Block diagram rules five to nine",
+  "pages": [
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_b92e29e5",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Block diagram rules ten to twelve",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_61b28bab",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Superposition and first block diagram problems",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_73df566c",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "RC circuit block diagram application",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.8
+   },
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_a053bc7f",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "DC motor torque and back-EMF block diagram",
+  "pages": [
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_d6982b8c",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "DC motor overall transfer function",
+  "pages": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.5
+   },
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_f71e5977",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Signal flow graph basics and drawing rules",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_0e4449e6",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Signal flow graph examples and Mason formula",
+  "pages": [
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_72f43773",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Problem one: block diagram to signal flow graph",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_f936f77e",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Mason formula on first block diagram",
+  "pages": [
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6f87c6_ace07bb5",
+  "course_id": "MEX32",
+  "from_source": "src_6f87c6a02229",
+  "title": "Problem two solved with Mason formula",
+  "pages": [
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_02627e24",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Undamped forcing setup and free body diagram",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_f68ba63f",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Undamped forced response: homogeneous and particular",
+  "pages": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_5ac6265b",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Steady-state amplitude and dynamic magnification",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.6
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_6bc51da4",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Response phase relative to forcing",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_f7fcaa01",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Resonance response and base excitation",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.5
+   },
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_52fb53cc",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Transmissibility of undamped systems",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_950dca87",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Damped forced equation of motion",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.7
+   },
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_36d42e91",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Damped steady-state response amplitude",
+  "pages": [
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.5
+   },
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_0c3e7f67",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Damped amplitude ratio and phase angle",
+  "pages": [
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.6
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_fd5b7930",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Damped phase and frequency response plots",
+  "pages": [
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7803a9_9611465e",
+  "course_id": "MEX32",
+  "from_source": "src_7803a91dda8b",
+  "title": "Damped transmissibility and force transmission",
+  "pages": [
+   43,
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_7ebbecfd",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Free vibration equation and stability",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.6
+   },
+   {
+    "skill": "linear_stability_equilibrium",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_9077b990",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Damped free response cases and log decrement",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "free_decay_damping_natural_frequency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_f1fb6417",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Forced response via Laplace and base undulation",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.4
+   },
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_76f61e3e",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Steady-state forced damped response via Laplace",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.6
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_46b62600",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Accelerometer, speed breaker and isolation questions",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.5
+   },
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.2
+   },
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_505c0615",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Filter transfer functions and state-space start",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.4
+   },
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.3
+   },
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_63ff751e",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Two-DOF network transfer function and causality",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.4
+   },
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_aaad3088",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Op-amp inverting amplifier and integrator",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_d28a9ca0",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Magnetic levitation model and linearisation",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "magnetic_levitation_control",
+    "w": 0.5
+   },
+   {
+    "skill": "taylor_two_var",
+    "w": 0.3
+   },
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_f3311114",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "PID analogy and bounded-input stability",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "pid_application_control_system",
+    "w": 0.4
+   },
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_f3f386a9",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Pole location and asymptotic stability",
+  "pages": [
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_420b24de",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Routh table and relative stability",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_140524ac",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Root locus angle condition",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "root_locus_construction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_c30bf020",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Root locus branches and gain at a point",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "root_locus_construction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_b3372654",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Integral and derivative effects on stability",
+  "pages": [
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "pi_pd_controller_design",
+    "w": 0.7
+   },
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_9aec1445",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "PID steady-state error and Bode start",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.5
+   },
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_8ad0c935",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Bode plots of simple and corner-frequency TFs",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_39f4a373",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Two-DOF spring-mass natural modes",
+  "pages": [
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.5
+   },
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_acbde1eb",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Mode shapes and energy per mode",
+  "pages": [
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.4
+   },
+   {
+    "skill": "mode_shape_orthogonality",
+    "w": 0.3
+   },
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_b86de6e5",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Eigenvalue route and mode orthogonality",
+  "pages": [
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.4
+   },
+   {
+    "skill": "mode_shape_orthogonality",
+    "w": 0.3
+   },
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_9a342ce7",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Eigenvalues and decoupling a spring chain",
+  "pages": [
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.5
+   },
+   {
+    "skill": "coordinate_coupling_two_dof",
+    "w": 0.3
+   },
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_0ea09057",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Two-DOF forced response in modal coordinates",
+  "pages": [
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "multi_dof_forced_harmonic",
+    "w": 0.5
+   },
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_50c9410e",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Free-free two-mass system and rigid mode",
+  "pages": [
+   54
+  ],
+  "covers": [
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.4
+   },
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_12ad117e",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Free-free response to initial velocity",
+  "pages": [
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_0a2d3958",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Modal impulse response and transfer functions",
+  "pages": [
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.4
+   },
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_922888a7",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "State-space form with inputs and outputs",
+  "pages": [
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.6
+   },
+   {
+    "skill": "controllability_test",
+    "w": 0.2
+   },
+   {
+    "skill": "observability_test",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_443966af",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Controllable canonical form derivation",
+  "pages": [
+   62,
+   63
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_e4326dac",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Observable canonical form for two masses",
+  "pages": [
+   64
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.6
+   },
+   {
+    "skill": "observability_test",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_c4530987",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Cayley-Hamilton theorem and modal state form",
+  "pages": [
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "cayley_hamilton",
+    "w": 0.4
+   },
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.3
+   },
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7a5a82_5b83375f",
+  "course_id": "MEX32",
+  "from_source": "src_7a5a8209237a",
+  "title": "Course recap of TFs, feedback and PID",
+  "pages": [
+   67,
+   68
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.3
+   },
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.3
+   },
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_d547d8a2",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Course outline and first and second order systems",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.4
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   },
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_de4825a7",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Underdamped, critical and overdamped responses",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "free_decay_damping_natural_frequency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_9f07802f",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Cantilever stiffness and drop-impact vibration",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "simple_harmonic_oscillator",
+    "w": 0.4
+   },
+   {
+    "skill": "impulse_momentum_particle",
+    "w": 0.3
+   },
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_d9db2f8b",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Undamped forced vibration particular solution",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "forced_harmonic_response",
+    "w": 0.5
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_3f224b37",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Underdamped envelope and log decrement",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "free_decay_damping_natural_frequency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_e0453686",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Damped forced response amplitude and phase",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "damped_forced_oscillations",
+    "w": 0.7
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_ed9c7fc5",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Transmissibility and forging hammer impact",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.4
+   },
+   {
+    "skill": "impact_restitution",
+    "w": 0.3
+   },
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_df16ebb4",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Base excitation and phase angle",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.4
+   },
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_98849d7c",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Relative motion, vibrometer and accelerometer",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.6
+   },
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_65488257",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Whirling, Laplace transform and damped TF",
+  "pages": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.4
+   },
+   {
+    "skill": "shaft_whirling_critical_speed",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_69f15a8c",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Poles, zeros and RC circuit transfer function",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_7bf43b73",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Block diagram reduction rules",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_82d4523b",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Multi-loop block diagram reduction",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_afcfd1a2",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "DC motor transfer function from block diagram",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_0ea3bf07",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Signal flow graphs and Mason gain formula",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_329d3c78",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Mason gain with touching loops and state start",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.5
+   },
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_0cb8408f",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "State-space realisations and transfer function",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_810fcf3d",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Controllability, observability and step response",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "controllability_test",
+    "w": 0.35
+   },
+   {
+    "skill": "observability_test",
+    "w": 0.2
+   },
+   {
+    "skill": "step_response_instrument",
+    "w": 0.45
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_6d3389d3",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "Mason gain and accelerometer design problem",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.5
+   },
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.3
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_91baf8_39d1a571",
+  "course_id": "MEX32",
+  "from_source": "src_91baf8981258",
+  "title": "State equations of a cart-pendulum",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.6
+   },
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_964017_7cca489c",
+  "course_id": "MEX32",
+  "from_source": "src_964017bd388e",
+  "title": "Energy method for nonlinear oscillator",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_964017_c68c0a8c",
+  "course_id": "MEX32",
+  "from_source": "src_964017bd388e",
+  "title": "Damping cases: critical, under, over",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.8
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_964017_495e4a21",
+  "course_id": "MEX32",
+  "from_source": "src_964017bd388e",
+  "title": "Resonance and Laplace transform method",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.4
+   },
+   {
+    "skill": "damped_forced_oscillations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_db92d5c8",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Two-DOF systems and normal modes intro",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "coupled_oscillations_normal_modes",
+    "w": 0.5
+   },
+   {
+    "skill": "coordinate_coupling_two_dof",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_f316df22",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Matrix equations of forced vibration",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "multi_dof_forced_harmonic",
+    "w": 0.6
+   },
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_caadf1fe",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Frequency equation of undamped free vibration",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.7
+   },
+   {
+    "skill": "coupled_oscillations_normal_modes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_354b072d",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Modal ratios and the two mode shapes",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_41809ce5",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Constants from initial conditions",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_4c4bcd1a",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Coordinate coupling and principal coordinates",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "coordinate_coupling_two_dof",
+    "w": 0.6
+   },
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_1bb827a2",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Forced 2-DOF response via impedance matrix",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "multi_dof_forced_harmonic",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_fe22d886",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Semidefinite systems with zero frequency",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_f5f902e7",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Stiffness influence coefficients",
+  "pages": [
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.7
+   },
+   {
+    "skill": "flexibility_matrix_multi_dof",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_80a67d6e",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Flexibility influence coefficients",
+  "pages": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "flexibility_matrix_multi_dof",
+    "w": 0.8
+   },
+   {
+    "skill": "reciprocity_theorem_flexibility",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_49b743b5",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Deriving motion with Lagrange's equations",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "lagrange_equations",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_89245f88",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Eigenvalue problem for natural frequencies",
+  "pages": [
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_6c2f52a1",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Eigenvalue solution and mode orthogonality",
+  "pages": [
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "mode_shape_orthogonality",
+    "w": 0.5
+   },
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_538e1786",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Modal matrix and repeated eigenvalues",
+  "pages": [
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "modal_matrix_decoupling",
+    "w": 0.6
+   },
+   {
+    "skill": "mode_shape_orthogonality",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9e0ad6_d2fca1f6",
+  "course_id": "MEX32",
+  "from_source": "src_9e0ad66e0353",
+  "title": "Expansion theorem for modal coefficients",
+  "pages": [
+   52
+  ],
+  "covers": [
+   {
+    "skill": "normal_mode_summation",
+    "w": 0.7
+   },
+   {
+    "skill": "mode_shape_orthogonality",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_edcee51d",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Why state-space and second-order form",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_71408518",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Concept of state and state vector",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_dc331aa9",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "nth-order ODE to state equations",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_69573491",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Block diagram of state equations",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.6
+   },
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_beebd9e3",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Mass-spring-damper state-space example",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.7
+   },
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_62a4af16",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Direct decomposition of transfer function",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.5
+   },
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_e45ad62f",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Cascade decomposition and derivative input",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.5
+   },
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_b0157f4f",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Parallel decomposition by partial fractions",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.5
+   },
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_032ae1f6",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Jordan canonical form of state matrix",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_a91d87af",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Transfer matrix from state-space model",
+  "pages": [
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.8
+   },
+   {
+    "skill": "state_space_stability_eigenvalues",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_61089020",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Controllability definition and block diagram",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "controllability_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_1d666c10",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Controllability test and state equations",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "controllability_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_18b73890",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Observability from measured output",
+  "pages": [
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "observability_test",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_b96634dc",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Observability test matrix worked example",
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "observability_test",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b07010_623a9b7e",
+  "course_id": "MEX32",
+  "from_source": "src_b07010589092",
+  "title": "Numerical problems on state-space models",
+  "pages": [
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.4
+   },
+   {
+    "skill": "controllability_test",
+    "w": 0.2
+   },
+   {
+    "skill": "observability_test",
+    "w": 0.2
+   },
+   {
+    "skill": "lagrange_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_8dfd2dac",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "Free vibration types and spring-damper system",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_c52d1a55",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "Zero-order system static gain",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "zero_order_static_gain",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_0bf13806",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "First-order natural motion and time constant",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_acf2fa96",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "First-order spring-damper example response",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_9df540ef",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "Undamped SDOF system setup figures",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_f974389b",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "Undamped SDOF equation and natural frequency",
+  "pages": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_3c55312c",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "Undamped response form and energy method",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_ef1be3b5",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "Damped SDOF equation and characteristic roots",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_a2ae8645",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "Under, critical and overdamped regimes",
+  "pages": [
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_9203ff85",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "Logarithmic decrement for damping ratio",
+  "pages": [
+   38,
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bd0ee1_eb5c4e8b",
+  "course_id": "MEX32",
+  "from_source": "src_bd0ee17ce371",
+  "title": "Critically and overdamped responses",
+  "pages": [
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_c4fda4_fc4d2bd8",
+  "course_id": "MEX32",
+  "from_source": "src_c4fda4947b66",
+  "title": "RC low-pass filter and Maxwell model",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.7
+   },
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_c4fda4_77f0b233",
+  "course_id": "MEX32",
+  "from_source": "src_c4fda4947b66",
+  "title": "High-pass filter and pressure transfer",
+  "pages": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.5
+   },
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_c4fda4_0659027a",
+  "course_id": "MEX32",
+  "from_source": "src_c4fda4947b66",
+  "title": "Fluid tank step response first order",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.6
+   },
+   {
+    "skill": "step_response_instrument",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_c4fda4_b04663de",
+  "course_id": "MEX32",
+  "from_source": "src_c4fda4947b66",
+  "title": "Two-DOF transfer function by force balance",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_c4fda4_4c05ec5e",
+  "course_id": "MEX32",
+  "from_source": "src_c4fda4947b66",
+  "title": "State-space form definition and example",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_c4fda4_7b958fa4",
+  "course_id": "MEX32",
+  "from_source": "src_c4fda4947b66",
+  "title": "State equations from block diagram",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_c4fda4_e75e5757",
+  "course_id": "MEX32",
+  "from_source": "src_c4fda4947b66",
+  "title": "State space with input derivatives",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_d78ed5_236ed861",
+  "course_id": "MEX32",
+  "from_source": "src_d78ed57abaf4",
+  "title": "Converting state equations with input derivatives",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_d78ed5_6488b5fc",
+  "course_id": "MEX32",
+  "from_source": "src_d78ed57abaf4",
+  "title": "State space model of a two-loop circuit",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "state_space_model_representation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_d78ed5_4ea1eece",
+  "course_id": "MEX32",
+  "from_source": "src_d78ed57abaf4",
+  "title": "Realizable transfer functions and pole-zero form",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_d78ed5_71235ecf",
+  "course_id": "MEX32",
+  "from_source": "src_d78ed57abaf4",
+  "title": "Op-amp low-pass and integrator circuits",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_e85f50_d50a7bf4",
+  "course_id": "MEX32",
+  "from_source": "src_e85f5048a743",
+  "title": "Superposition and undamped free vibration",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.6
+   },
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_e85f50_3a51176d",
+  "course_id": "MEX32",
+  "from_source": "src_e85f5048a743",
+  "title": "Damped free vibration and damping cases",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.7
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_e85f50_2dc40daa",
+  "course_id": "MEX32",
+  "from_source": "src_e85f5048a743",
+  "title": "Underdamped decay and forced response",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.6
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_e85f50_9dd398fd",
+  "course_id": "MEX32",
+  "from_source": "src_e85f5048a743",
+  "title": "Resonance response by Laplace transform",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.7
+   },
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

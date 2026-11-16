@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_links_stripe_atlas",
+  "name": "stripe_atlas (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:stripe_atlas"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_26c122dc2cc5",
+   "title": "Stripe Atlas guides",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://stripe.com/in/guides/atlas-guides",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_cap_tables",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_term_sheets_vesting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

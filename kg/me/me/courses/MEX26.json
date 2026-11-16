@@ -1,0 +1,286 @@
+{
+ "course_id": "MEX26",
+ "course_name": "Numerical Methods for Engineers",
+ "course_type": "Core",
+ "semester": 5,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "approximation_and_errors",
+   "name": "Introduction and approximation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "truncation_error_series",
+     "name": "Truncation error from approximating with a finite series",
+     "source": "syllabus"
+    },
+    {
+     "id": "round_off_error_binary",
+     "name": "Round-off error from binary floating-point representation",
+     "source": "syllabus"
+    },
+    {
+     "id": "error_propagation_arithmetic",
+     "name": "Propagation of errors through arithmetic operations",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "direct_linear_systems",
+   "name": "Linear systems: direct methods",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cramers_rule_small_systems",
+     "name": "Cramer's rule and its cost for small systems",
+     "source": "syllabus",
+     "requires": [
+      "determinants"
+     ]
+    },
+    {
+     "id": "gauss_elimination_pivoting",
+     "name": "Gauss elimination with partial pivoting",
+     "source": "syllabus",
+     "requires": [
+      "elementary_row_operations"
+     ]
+    },
+    {
+     "id": "lu_decomposition_inversion",
+     "name": "LU decomposition for solving systems and inverting matrices",
+     "source": "syllabus",
+     "requires": [
+      "gauss_elimination_pivoting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iterative_linear_systems",
+   "name": "Linear systems: indirect methods",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "jacobi_gauss_seidel_iteration",
+     "name": "Jacobi and Gauss-Seidel iteration",
+     "source": "syllabus",
+     "requires": [
+      "linear_systems"
+     ]
+    },
+    {
+     "id": "sor_relaxation_factor",
+     "name": "Relaxation methods and the relaxation factor",
+     "source": "syllabus",
+     "requires": [
+      "jacobi_gauss_seidel_iteration"
+     ]
+    },
+    {
+     "id": "eigenvalues_power_method",
+     "name": "Dominant eigenvalue by the power method",
+     "source": "inferred",
+     "requires": [
+      "eigenvalues_eigenvectors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "algebraic_equations_roots",
+   "name": "Algebraic equations",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "bisection_method",
+     "name": "Bisection on a bracketed root",
+     "source": "syllabus",
+     "requires": [
+      "continuity_one_var"
+     ]
+    },
+    {
+     "id": "regula_falsi_method",
+     "name": "Regula falsi (false position) method",
+     "source": "syllabus",
+     "requires": [
+      "bisection_method"
+     ]
+    },
+    {
+     "id": "fixed_point_iteration",
+     "name": "Fixed-point iteration for x = g(x)",
+     "source": "syllabus"
+    },
+    {
+     "id": "secant_method",
+     "name": "Secant method from two previous iterates",
+     "source": "syllabus"
+    },
+    {
+     "id": "newton_raphson_method",
+     "name": "Newton-Raphson for one equation and for systems",
+     "source": "syllabus",
+     "requires": [
+      "fixed_point_iteration",
+      "jacobians"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "numerical_differentiation_integration",
+   "name": "Numerical differentiation and integration",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "finite_difference_formulae",
+     "name": "Forward, backward and central difference formulae",
+     "source": "syllabus",
+     "requires": [
+      "limit_epsilon_delta"
+     ]
+    },
+    {
+     "id": "difference_error_analysis",
+     "name": "Truncation error and higher-order difference formulae",
+     "source": "syllabus",
+     "requires": [
+      "finite_difference_formulae"
+     ]
+    },
+    {
+     "id": "composite_trapezoid_simpson",
+     "name": "Composite trapezoidal and Simpson's rules",
+     "source": "syllabus",
+     "requires": [
+      "riemann_integral"
+     ]
+    },
+    {
+     "id": "gauss_quadrature",
+     "name": "Gauss quadrature with optimally placed nodes",
+     "source": "syllabus",
+     "requires": [
+      "riemann_integral"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regression_interpolation",
+   "name": "Regression, interpolation and curve fitting",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "linear_regression_least_squares",
+     "name": "Fitting a straight line by least squares regression",
+     "source": "syllabus",
+     "requires": [
+      "least_squares"
+     ]
+    },
+    {
+     "id": "total_least_squares",
+     "name": "Total least squares with errors in both variables",
+     "source": "syllabus",
+     "requires": [
+      "linear_regression_least_squares",
+      "eigenvalues_eigenvectors"
+     ]
+    },
+    {
+     "id": "newton_difference_interpolation",
+     "name": "Newton's forward and backward difference interpolation",
+     "source": "syllabus"
+    },
+    {
+     "id": "cubic_spline_interpolation",
+     "name": "Cubic spline interpolation with continuous second derivatives",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "ode_initial_value_problems",
+   "name": "ODEs: initial value problems",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "euler_forward_method",
+     "name": "Euler's method for a first-order initial value problem",
+     "source": "syllabus",
+     "requires": [
+      "separable_linear_first_order"
+     ]
+    },
+    {
+     "id": "runge_kutta_fourth_order",
+     "name": "Classical fourth-order Runge-Kutta method",
+     "source": "syllabus",
+     "requires": [
+      "euler_forward_method"
+     ]
+    },
+    {
+     "id": "predictor_corrector_method",
+     "name": "Predictor-corrector methods for ODE-IVPs",
+     "source": "syllabus",
+     "requires": [
+      "euler_forward_method"
+     ]
+    },
+    {
+     "id": "ivp_systems_multivariable",
+     "name": "Extending ODE solvers to systems of equations",
+     "source": "syllabus",
+     "requires": [
+      "ode_systems",
+      "runge_kutta_fourth_order"
+     ]
+    },
+    {
+     "id": "stiff_odes_stability",
+     "name": "Stiff ODEs and the step-size limit set by stability",
+     "source": "syllabus",
+     "requires": [
+      "euler_forward_method"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ode_boundary_value_problems",
+   "name": "ODEs: boundary value problems",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "shooting_method",
+     "name": "Shooting method for two-point boundary conditions",
+     "source": "syllabus",
+     "requires": [
+      "runge_kutta_fourth_order"
+     ]
+    },
+    {
+     "id": "finite_difference_bvp",
+     "name": "Finite-difference discretisation of a boundary value problem",
+     "source": "syllabus"
+    },
+    {
+     "id": "sor_boundary_value",
+     "name": "Over- and under-relaxation for boundary value systems",
+     "source": "syllabus",
+     "requires": [
+      "sor_relaxation_factor",
+      "finite_difference_bvp"
+     ]
+    }
+   ]
+  }
+ ]
+}

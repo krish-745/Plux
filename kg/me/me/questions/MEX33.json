@@ -1,0 +1,4166 @@
+{
+ "stems": [
+  {
+   "id": "q_mex33_tutorial_29b823_s1",
+   "from_source": "src_29b82321febe",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_s7",
+   "from_source": "src_35b1baf74104",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_s2",
+   "from_source": "src_35b1baf74104",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_s4",
+   "from_source": "src_35b1baf74104",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_tutorial_4fcc1f_s2",
+   "from_source": "src_4fcc1f8ce62e",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_other_546d6d_s1",
+   "from_source": "src_546d6da00a79",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_other_546d6d_s6",
+   "from_source": "src_546d6da00a79",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_other_b22237_s1",
+   "from_source": "src_b222376743dd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_other_b22237_s2",
+   "from_source": "src_b222376743dd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_other_b22237_s3",
+   "from_source": "src_b222376743dd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_other_9aa990_s6",
+   "from_source": "src_9aa990caf6e2",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex33_mse2022_cef47a_s2",
+   "from_source": "src_cef47af04ef7",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex33_other_021f57_example",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_021f57bb224a",
+   "exam": "Other",
+   "year": null,
+   "number": "example",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_021f57_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_021f57bb224a",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_021f57_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_021f57bb224a",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_021f57_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_021f57bb224a",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_0a73dc_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_0a73dc9c4db4",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_1a425c_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_1a425c1f209f",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_1a425c_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_1a425c1f209f",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_219540_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_219540a23ab6",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.5
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_219540_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_219540a23ab6",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.7
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_219540_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_219540a23ab6",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cutting_temperature_causes_control",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_219540_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_219540a23ab6",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 20,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz_28c290_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_28c2908eec69",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cutting_temperature_causes_control",
+     "w": 0.7
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz_28c290_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_28c2908eec69",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 3,
+   "paper_marks": 10,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz_28c290_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_28c2908eec69",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3",
+   "marks": 3,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_setting_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "milling_setting_operations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_29b823_1_a",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_29b82321febe",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_tutorial_29b823_s1",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_29b823_1_b",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_29b82321febe",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_tutorial_29b823_s1",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_29b823_1_c",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_29b82321febe",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_tutorial_29b823_s1",
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_29b823_2",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_29b82321febe",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_29b823_3",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_29b82321febe",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_29b823_4",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_29b82321febe",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_29b823_5",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_29b82321febe",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tool_geometry_ors_asa",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_317f97_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_317f97fb5297",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_317f97_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_317f97fb5297",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_7_1",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7.1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s7",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_7_2",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7.2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s7",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_7_3",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7.3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s7",
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_2_a",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2(a)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s2",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_2_b",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s2",
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_2_c",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2(c)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s2",
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_2_d",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2(d)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s2",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.5
+    },
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_2_e",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2(e)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s2",
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_4_a",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4(a)",
+   "marks": 8,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s4",
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_4_b",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4(b)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s4",
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_4_c",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4(c)",
+   "marks": 8,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_assignment_35b1ba_s4",
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_1",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_2",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_3",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_4",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_5",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_6",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_7",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_8",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_9",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_10",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.5
+    },
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_11",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_t",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "T",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_c",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "c",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cutting_tool_materials",
+     "w": 0.4
+    },
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_d",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "d",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cutting_temperature_causes_control",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_e",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "e",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_f",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "f",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_38",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "38",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "primary_secondary_motions",
+     "w": 0.5
+    },
+    {
+     "skill": "generatrix_directrix_surface_generation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_39",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "39",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tool_geometry_ors_asa",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_40",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "40",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_3b376a_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_3b376a408732",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_setting_operations",
+     "w": 0.7
+    },
+    {
+     "skill": "drilling_setting_operations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_3b376a_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_3b376a408732",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_3b376a_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_3b376a408732",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_3b376a_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_3b376a408732",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "drilling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_3b376a_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_3b376a408732",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_4fcc1f_1",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_4fcc1f8ce62e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "usm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_4fcc1f_2_a",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_4fcc1f8ce62e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_tutorial_4fcc1f_s2",
+   "tests": [
+    {
+     "skill": "usm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_4fcc1f_2_b",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_4fcc1f8ce62e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_tutorial_4fcc1f_s2",
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_4fcc1f_3",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_4fcc1f8ce62e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_tutorial_4fcc1f_4",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_4fcc1f8ce62e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "abrasive_jet_awj_machining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_1_a",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_546d6d_s1",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_1_ii",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "1(ii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_546d6d_s1",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_1_iii",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "1(iii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_546d6d_s1",
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_1_iv",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "1(iv)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_546d6d_s1",
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.5
+    },
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.6
+    },
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cutting_temperature_causes_control",
+     "w": 0.7
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_6_a",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "6(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_546d6d_s6",
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_6_b",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "6(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_546d6d_s6",
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_6_c",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "6(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_546d6d_s6",
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_546d6d_6_d",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_546d6da00a79",
+   "exam": "Other",
+   "year": null,
+   "number": "6(d)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_546d6d_s6",
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_1_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "1(2)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s1",
+   "tests": [
+    {
+     "skill": "drilling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_2_a",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s2",
+   "tests": [
+    {
+     "skill": "usm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_2_b",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s2",
+   "tests": [
+    {
+     "skill": "usm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_2_c",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "2(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s2",
+   "tests": [
+    {
+     "skill": "abrasive_jet_awj_machining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_2_d",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "2(d)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s2",
+   "tests": [
+    {
+     "skill": "abrasive_jet_awj_machining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_2_e",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "2(e)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s2",
+   "tests": [
+    {
+     "skill": "abrasive_jet_awj_machining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_3_a",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "3(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s3",
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_3_b",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "3(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s3",
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_3_c",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "3(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s3",
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fff_printing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_b22237_6",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fff_printing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "abrasive_jet_awj_machining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "abrasive_jet_awj_machining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "usm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_6",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_7",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_8",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_9",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_10",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_5be5b7_11",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_5be5b7bfa45d",
+   "exam": "Other",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_6",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_7",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_8",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_9",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_10",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 0.6
+    },
+    {
+     "skill": "usm_edm_parameter_experiments",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_6b8cdd_11",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_6b8cdd3e216d",
+   "exam": "Other",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 0.6
+    },
+    {
+     "skill": "usm_edm_parameter_experiments",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_708d6d_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_708d6dfd3fea",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "1",
+   "marks": 6,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_708d6d_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_708d6dfd3fea",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "2",
+   "marks": 8,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_708d6d_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_708d6dfd3fea",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "3",
+   "marks": 6,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "drilling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_75938b_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_75938bd5fd9a",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "grinding_setting_operations",
+     "w": 0.7
+    },
+    {
+     "skill": "milling_setting_operations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_75938b_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_75938bd5fd9a",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_75938b_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_75938bd5fd9a",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "3",
+   "marks": 6,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "grinding_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_mse2022_7f8d56_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_7f8d56452663",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 25,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tool_geometry_ors_asa",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_mse2022_7f8d56_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_7f8d56452663",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 25,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.7
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_mse2022_7f8d56_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_7f8d56452663",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 25,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_mse2022_7f8d56_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_7f8d56452663",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 25,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_mse2022_7f8d56_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_7f8d56452663",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "5",
+   "marks": 5,
+   "paper_marks": 25,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reciprocating_shaper_planer_broaching",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_880779_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_880779067861",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 90,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.6
+    },
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_880779_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_880779067861",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 25,
+   "paper_marks": 90,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_880779_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_880779067861",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 90,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_880779_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_880779067861",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 15,
+   "paper_marks": 90,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cutting_temperature_causes_control",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_880779_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_880779067861",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": 15,
+   "paper_marks": 90,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_880779_6",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_880779067861",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": 20,
+   "paper_marks": 90,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 12,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.7
+    },
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_6_i",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "6(i)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_9aa990_s6",
+   "tests": [
+    {
+     "skill": "lathe_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_6_ii",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "6(ii)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_9aa990_s6",
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_6_iii",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "6(iii)",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_9aa990_s6",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_6_iv",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "6(iv)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_9aa990_s6",
+   "tests": [
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.5
+    },
+    {
+     "skill": "tool_geometry_ors_asa",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9aa990_6_v",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9aa990caf6e2",
+   "exam": "Other",
+   "year": null,
+   "number": "6(v)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_9aa990_s6",
+   "tests": [
+    {
+     "skill": "tool_geometry_ors_asa",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9e5a68_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9e5a686d593d",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 12,
+   "paper_marks": 110,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9e5a68_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9e5a686d593d",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 110,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9e5a68_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9e5a686d593d",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 22,
+   "paper_marks": 110,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "usm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9e5a68_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9e5a686d593d",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 8,
+   "paper_marks": 110,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "usm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9e5a68_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9e5a686d593d",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": 18,
+   "paper_marks": 110,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "laser_electron_beam_machining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9e5a68_6",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9e5a686d593d",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 110,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "laser_electron_beam_machining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9e5a68_7",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9e5a686d593d",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": 13,
+   "paper_marks": 110,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_9e5a68_8",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_9e5a686d593d",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": 17,
+   "paper_marks": 110,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_ese2025_c755e9_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_c755e9f5ac2a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 12,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "drilling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_ese2025_c755e9_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_c755e9f5ac2a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 12,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "usm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_ese2025_c755e9_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_c755e9f5ac2a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 9,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "abrasive_jet_awj_machining",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_ese2025_c755e9_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_c755e9f5ac2a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 12,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_ese2025_c755e9_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_c755e9f5ac2a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5",
+   "marks": 7,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_ese2025_c755e9_6",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_c755e9f5ac2a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fff_printing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_ese2025_c755e9_7",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_c755e9f5ac2a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7",
+   "marks": 11,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fff_printing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_bc5b0a_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_bc5b0a0aee3e",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "1",
+   "marks": 6,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merchant_circle_cutting_forces",
+     "w": 0.6
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_bc5b0a_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_bc5b0a0aee3e",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tool_geometry_ors_asa",
+     "w": 0.7
+    },
+    {
+     "skill": "orthogonal_cutting_chip_formation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_bc5b0a_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_bc5b0a0aee3e",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "3",
+   "marks": 4,
+   "paper_marks": 20,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tool_geometry_ors_asa",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_quiz2022_bc5b0a_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_bc5b0a0aee3e",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "4",
+   "marks": 4,
+   "paper_marks": 20,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cutting_temperature_causes_control",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_mse2022_cef47a_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_cef47af04ef7",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tool_geometry_ors_asa",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_mse2022_cef47a_2_a",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_cef47af04ef7",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_mse2022_cef47a_s2",
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 0.6
+    },
+    {
+     "skill": "lathe_setting_operations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_mse2022_cef47a_2_b",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_cef47af04ef7",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_mse2022_cef47a_s2",
+   "tests": [
+    {
+     "skill": "lathe_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_mse2022_cef47a_2_c",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_cef47af04ef7",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "2(c)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_mse2022_cef47a_s2",
+   "tests": [
+    {
+     "skill": "taylor_tool_life_economics",
+     "w": 0.7
+    },
+    {
+     "skill": "lathe_setting_operations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_d01632_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d01632024023",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_d01632_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d01632024023",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_d01632_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d01632024023",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_d01632_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d01632024023",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_setting_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_d272fc_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d272fcdde2d7",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_d272fc_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d272fcdde2d7",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_d272fc_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d272fcdde2d7",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_d272fc_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d272fcdde2d7",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_d272fc_5",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d272fcdde2d7",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "edm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_fd0bf8_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_fd0bf8e3c973",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_fd0bf8_2",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_fd0bf8e3c973",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex33_other_fd0bf8_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_fd0bf8e3c973",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ecm_principle_parameters_mrr",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex33_other_1a425c_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_1a425c1f209f",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "electrolytic dissociation and Debye-Huckel ion atmosphere"
+  },
+  {
+   "id": "q_mex33_other_1a425c_4",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_1a425c1f209f",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "electrical double layer, Helmholtz plane and zeta potential"
+  },
+  {
+   "id": "q_mex33_tutorial_29b823_1_d",
+   "course_id": "MEX33",
+   "source_kind": "tutorial",
+   "from_source": "src_29b82321febe",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(d)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_tutorial_29b823_s1",
+   "missing": "cutting power and specific energy in machining"
+  },
+  {
+   "id": "q_mex33_other_317f97_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_317f97fb5297",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Joule heating of electrolyte and temperature rise in ECM"
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_a",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "a",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "material removal rate in a conventional cut"
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_b",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "machining time for a cutting pass"
+  },
+  {
+   "id": "q_mex33_assignment_35b1ba_41",
+   "course_id": "MEX33",
+   "source_kind": "assignment",
+   "from_source": "src_35b1baf74104",
+   "exam": "Assignment",
+   "year": null,
+   "number": "41",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "applications of the distribution curve"
+  },
+  {
+   "id": "q_mex33_other_b22237_1_1",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_b222376743dd",
+   "exam": "Other",
+   "year": null,
+   "number": "1(1)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex33_other_b22237_s1",
+   "missing": "conventional vs unconventional machining: comparison of process traits"
+  },
+  {
+   "id": "q_mex33_other_d01632_3",
+   "course_id": "MEX33",
+   "source_kind": "pyq",
+   "from_source": "src_d01632024023",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "maximum undeformed chip thickness in milling"
+  }
+ ]
+}

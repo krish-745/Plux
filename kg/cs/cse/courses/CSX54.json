@@ -6,11 +6,11 @@
   "ltpc": "3-0-0-3",
   "credits": 3,
   "topics": [
-    {"id": "uas_intro", "name": "Introduction to unmanned aerial systems", "source": "syllabus", "children": [
-      {"id": "uas_history_components", "name": "UAS history and components: air vehicle, data links, command and control, payload, launch and recovery", "source": "syllabus"},
-      {"id": "drone_types_missions", "name": "Types, categories and missions of drones", "source": "syllabus", "requires": ["uas_history_components"]}
-    ]},
     {"id": "drone_design_comms", "name": "Drone design and communication systems", "source": "syllabus", "children": [
+      {"id": "uas_intro", "name": "Introduction to unmanned aerial systems", "source": "syllabus", "children": [
+        {"id": "uas_history_components", "name": "UAS history and components: air vehicle, data links, command and control, payload, launch and recovery", "source": "syllabus"},
+        {"id": "drone_types_missions", "name": "Types, categories and missions of drones", "source": "syllabus", "requires": ["uas_history_components"]}
+      ]},
       {"id": "drone_flight_dynamics", "name": "Airframes, propulsion and flight control basics", "source": "syllabus", "requires": ["uas_history_components"]},
       {"id": "drone_data_links", "name": "Command and data links", "source": "syllabus", "requires": ["data_communication_basics"]},
       {"id": "drone_sensors_payloads", "name": "Sensors and payloads: RGB, multispectral, LiDAR", "source": "syllabus", "requires": ["sensor_types"]}
@@ -30,11 +30,11 @@
     {"id": "drone_mission_planning", "name": "Mission planning and control", "source": "syllabus", "children": [
       {"id": "area_study_route_design", "name": "Studying area maps and designing flight routes", "source": "syllabus", "requires": ["gis_analysis", "photogrammetry_basics"]},
       {"id": "sensor_calibration", "name": "Sensor selection and calibration", "source": "syllabus", "requires": ["drone_sensors_payloads"]},
-      {"id": "flight_operations", "name": "Operational fundamentals of flight execution", "source": "syllabus", "requires": ["area_study_route_design", "drone_risk_assessment"]}
-    ]},
-    {"id": "drone_applications", "name": "Applications and challenges", "source": "syllabus", "children": [
-      {"id": "drone_application_domains", "name": "Drones in agriculture, construction, environment and disaster response", "source": "syllabus", "requires": ["orthomosaic_dem"]},
-      {"id": "drone_challenges", "name": "Operational and data-processing challenges", "source": "syllabus", "requires": ["flight_operations"]}
+      {"id": "flight_operations", "name": "Operational fundamentals of flight execution", "source": "syllabus", "requires": ["area_study_route_design", "drone_risk_assessment"]},
+      {"id": "drone_applications", "name": "Applications and challenges", "source": "syllabus", "children": [
+        {"id": "drone_application_domains", "name": "Drones in agriculture, construction, environment and disaster response", "source": "syllabus", "requires": ["orthomosaic_dem"]},
+        {"id": "drone_challenges", "name": "Operational and data-processing challenges", "source": "syllabus", "requires": ["flight_operations"]}
+      ]}
     ]}
   ]
 }

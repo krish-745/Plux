@@ -22,11 +22,11 @@
       {"id": "protection_mechanisms", "name": "Memory and object protection, rings and isolation", "source": "syllabus", "requires": ["system_calls_dual_mode", "paging"]},
       {"ref": "access_control_models"},
       {"id": "access_control_lists_capabilities", "name": "Access control lists and capabilities", "source": "syllabus", "requires": ["access_control_models"]},
-      {"ref": "password_authentication"}
-    ]},
-    {"id": "csec_network_security", "name": "Network security", "source": "syllabus", "children": [
-      {"ref": "network_attacks"},
-      {"ref": "firewalls_ids"}
+      {"ref": "password_authentication"},
+      {"id": "csec_network_security", "name": "Network security", "source": "syllabus", "children": [
+        {"ref": "network_attacks"},
+        {"ref": "firewalls_ids"}
+      ]}
     ]},
     {"id": "application_security_privacy", "name": "Application security and privacy", "source": "syllabus", "children": [
       {"ref": "crypto_basics"},

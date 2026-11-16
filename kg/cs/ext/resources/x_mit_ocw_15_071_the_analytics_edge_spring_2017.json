@@ -24,7 +24,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 222
   },
   {
    "id": "r_3f5fd621789e",
@@ -47,7 +48,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 387
   },
   {
    "id": "r_52586b6632f7",
@@ -66,7 +68,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 250
   },
   {
    "id": "r_9a13004eb7e4",
@@ -89,7 +92,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 461
   },
   {
    "id": "r_a2b023bfbca6",
@@ -108,7 +112,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 289
   },
   {
    "id": "r_b512c65ae01e",
@@ -127,7 +132,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 233
   },
   {
    "id": "r_d704a3bbb112",
@@ -150,7 +156,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 48
   },
   {
    "id": "r_fbd14ce3e7f7",
@@ -169,7 +176,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 465
   },
   {
    "id": "r_3315042dea2e",
@@ -192,7 +200,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 27
   },
   {
    "id": "r_e23df668acc3",
@@ -211,7 +220,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 22
   },
   {
    "id": "r_9262951a4f45",
@@ -230,7 +240,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 25
   },
   {
    "id": "r_657480f0f5a5",
@@ -253,7 +264,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 20
   },
   {
    "id": "r_3f36e51dbd01",
@@ -272,7 +284,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 27
   },
   {
    "id": "r_5ce2f360824f",
@@ -295,7 +308,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 27
   },
   {
    "id": "r_d4399bf55d9d",
@@ -318,49 +332,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1df5d5ae72d2",
-   "title": "The Analytics Edge: Welcome to Recitation 8",
-   "role": "video",
-   "ord": 9,
-   "url": "https://www.youtube.com/watch?v=kntypWFmyyM",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_sensitivity_shadow_prices",
-     "w": 0.5
-    },
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_670a76b6eba4",
-   "title": "The Analytics Edge: Welcome to Recitation 9",
-   "role": "video",
-   "ord": 10,
-   "url": "https://www.youtube.com/watch?v=X3dLfxatijE",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_integer_scheduling_districting",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 26
   },
   {
    "id": "r_478a3fc2ff39",
@@ -933,25 +906,6 @@
    }
   },
   {
-   "id": "r_851cb367b977",
-   "title": "2.3 Moneyball: The Power of Sports Analytics",
-   "role": "teach",
-   "ord": 61,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/moneyball-the-power-of-sports-analytics/quick-question-119/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_851cb367b977",
-   "covers": [
-    {
-     "skill": "x_budget_constrained_selection",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_b21e5d0e7ad8",
    "title": "2.5 Assignment 2",
    "role": "teach",
@@ -1189,63 +1143,6 @@
    }
   },
   {
-   "id": "r_af29aab325cc",
-   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
-   "role": "teach",
-   "ord": 91,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_af29aab325cc",
-   "covers": [
-    {
-     "skill": "x_cohort_study_design",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_6b7af74b4fdb",
-   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
-   "role": "teach",
-   "ord": 92,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/quick-question-220/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_6b7af74b4fdb",
-   "covers": [
-    {
-     "skill": "x_study_population_choice",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_9991d822714b",
-   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
-   "role": "teach",
-   "ord": 93,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/quick-question-225/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_9991d822714b",
-   "covers": [
-    {
-     "skill": "x_risk_factor_variables",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_a7e4e33a50e7",
    "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
    "role": "teach",
@@ -1269,44 +1166,6 @@
    }
   },
   {
-   "id": "r_2500e8a958d0",
-   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
-   "role": "teach",
-   "ord": 95,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/quick-question-243/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_2500e8a958d0",
-   "covers": [
-    {
-     "skill": "x_external_validation_populations",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d2b59934e49e",
-   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
-   "role": "teach",
-   "ord": 96,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/quick-question-248/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_d2b59934e49e",
-   "covers": [
-    {
-     "skill": "x_modifiable_risk_factors",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_fbab725066ee",
    "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
    "role": "teach",
@@ -1317,44 +1176,6 @@
    "covers": [
     {
      "skill": "da_logistic_classification",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_68e48a842410",
-   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
-   "role": "teach",
-   "ord": 99,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/video-4-validating-the-model/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_68e48a842410",
-   "covers": [
-    {
-     "skill": "x_cox_proportional_hazards",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_bb638a5bde33",
-   "title": "3.4 Election Forecasting: Predicting the Winner Before any Votes are Cast  (Recitation)",
-   "role": "teach",
-   "ord": 102,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/election-forecasting-predicting-the-winner-before-any-votes-are-cast-recitation/video-1-election-prediction/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_bb638a5bde33",
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
      "w": 0.8
     }
    ],
@@ -1396,7 +1217,7 @@
    "from_source": "xsrc_ffeaa4c6718c",
    "covers": [
     {
-     "skill": "x_baseline_prediction_model",
+     "skill": "x_model_choice",
      "w": 0.8
     }
    ],
@@ -1491,7 +1312,7 @@
    "from_source": "xsrc_8089512f0aac",
    "covers": [
     {
-     "skill": "x_classification_trees_cases",
+     "skill": "ds_decision_trees",
      "w": 0.8
     }
    ],
@@ -1510,7 +1331,7 @@
    "from_source": "xsrc_98255cc720eb",
    "covers": [
     {
-     "skill": "x_relevant_training_data",
+     "skill": "x_data_collection",
      "w": 0.8
     }
    ],
@@ -1693,12 +1514,12 @@
    "from_source": "xsrc_de57bc5f6e4a",
    "covers": [
     {
-     "skill": "random_forest",
-     "w": 0.4
-    },
-    {
      "skill": "model_selection_criteria",
      "w": 0.5
+    },
+    {
+     "skill": "random_forest",
+     "w": 0.4
     }
    ],
    "review": {
@@ -1716,45 +1537,7 @@
    "from_source": "xsrc_fae089f6e71d",
    "covers": [
     {
-     "skill": "x_model_interpretability",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_9f6265f22b0d",
-   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
-   "role": "teach",
-   "ord": 123,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-316/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_9f6265f22b0d",
-   "covers": [
-    {
-     "skill": "x_claims_data_limits",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4cf0db7c0ec0",
-   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
-   "role": "teach",
-   "ord": 124,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-321/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_4cf0db7c0ec0",
-   "covers": [
-    {
-     "skill": "x_claims_feature_engineering",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -1773,7 +1556,7 @@
    "from_source": "xsrc_960e2d7a52dd",
    "covers": [
     {
-     "skill": "x_asymmetric_error_costs",
+     "skill": "x_precision_recall",
      "w": 0.8
     }
    ],
@@ -1849,7 +1632,7 @@
    "from_source": "xsrc_b2f56e689c3d",
    "covers": [
     {
-     "skill": "x_asymmetric_error_costs",
+     "skill": "x_precision_recall",
      "w": 0.8
     }
    ],
@@ -1887,7 +1670,7 @@
    "from_source": "xsrc_02b53107f1f7",
    "covers": [
     {
-     "skill": "x_asymmetric_error_costs",
+     "skill": "x_precision_recall",
      "w": 0.8
     }
    ],
@@ -1925,7 +1708,7 @@
    "from_source": "xsrc_0f1addd3217c",
    "covers": [
     {
-     "skill": "x_regression_trees",
+     "skill": "ds_decision_trees",
      "w": 0.8
     }
    ],
@@ -2378,7 +2161,7 @@
    "from_source": "xsrc_2bfc32da24c3",
    "covers": [
     {
-     "skill": "x_lexical_answer_types",
+     "skill": "question_answering",
      "w": 0.8
     }
    ],
@@ -2443,7 +2226,7 @@
    "from_source": "xsrc_818d96a55870",
    "covers": [
     {
-     "skill": "x_question_analysis_candidates",
+     "skill": "question_answering",
      "w": 0.8
     }
    ],
@@ -2483,25 +2266,6 @@
     {
      "skill": "ai_application_case_studies",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2838562ae325",
-   "title": "5.4 Predictive Coding: Bringing Text Analytics to the Courtroom  (Recitation)",
-   "role": "teach",
-   "ord": 173,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/predictive-coding-bringing-text-analytics-to-the-courtroom-recitation/video-1-the-story-of-enron/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_2838562ae325",
-   "covers": [
-    {
-     "skill": "x_predictive_coding_legal",
-     "w": 0.8
     }
    ],
    "review": {
@@ -2660,7 +2424,7 @@
    "from_source": "xsrc_57d5ee258fbd",
    "covers": [
     {
-     "skill": "x_recommender_tradeoffs",
+     "skill": "x_collaborative_filtering",
      "w": 0.8
     }
    ],
@@ -3386,481 +3150,6 @@
    }
   },
   {
-   "id": "r_50997e9e02a0",
-   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
-   "role": "teach",
-   "ord": 252,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-581/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_50997e9e02a0",
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ea8a53225581",
-   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
-   "role": "teach",
-   "ord": 253,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-590/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_ea8a53225581",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1cf449969961",
-   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
-   "role": "teach",
-   "ord": 254,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-598/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_1cf449969961",
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4cf71ffb244f",
-   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
-   "role": "teach",
-   "ord": 255,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-606/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_4cf71ffb244f",
-   "covers": [
-    {
-     "skill": "x_sensitivity_shadow_prices",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2bc2695b3169",
-   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
-   "role": "teach",
-   "ord": 256,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-614/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_2bc2695b3169",
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4b5bfdd0b6a9",
-   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
-   "role": "teach",
-   "ord": 257,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-620/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_4b5bfdd0b6a9",
-   "covers": [
-    {
-     "skill": "x_sensitivity_shadow_prices",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_76c6bd16791b",
-   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
-   "role": "teach",
-   "ord": 259,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/video-4-solving-the-problem/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_76c6bd16791b",
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_08a89cb5b696",
-   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
-   "role": "teach",
-   "ord": 262,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/video-7-connecting-flights/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_08a89cb5b696",
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8f2c9f576976",
-   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
-   "role": "teach",
-   "ord": 264,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-630/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_8f2c9f576976",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_5c35f9f5159f",
-   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
-   "role": "teach",
-   "ord": 265,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-635/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_5c35f9f5159f",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_6ec0ec7d27be",
-   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
-   "role": "teach",
-   "ord": 266,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-643/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_6ec0ec7d27be",
-   "covers": [
-    {
-     "skill": "x_sensitivity_shadow_prices",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f6c2bcde939a",
-   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
-   "role": "teach",
-   "ord": 267,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-648/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_f6c2bcde939a",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_6772184985ad",
-   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
-   "role": "teach",
-   "ord": 268,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-654/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_6772184985ad",
-   "covers": [
-    {
-     "skill": "x_sensitivity_shadow_prices",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_43b0310edc54",
-   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
-   "role": "teach",
-   "ord": 269,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/video-2-an-optimization-problem/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_43b0310edc54",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_07585c349cc8",
-   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
-   "role": "teach",
-   "ord": 270,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/video-3-solving-the-problem/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_07585c349cc8",
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d58f44287705",
-   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
-   "role": "teach",
-   "ord": 275,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-2-how-online-advertising-works/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_d58f44287705",
-   "covers": [
-    {
-     "skill": "x_ad_auctions",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d5296a464e63",
-   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
-   "role": "teach",
-   "ord": 277,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-4-modeling-the-problem/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_d5296a464e63",
-   "covers": [
-    {
-     "skill": "x_linear_ad_allocation",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4a28e31d54be",
-   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
-   "role": "teach",
-   "ord": 278,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-5-solving-the-problem/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_4a28e31d54be",
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_7f099ea29877",
-   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
-   "role": "teach",
-   "ord": 279,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-6-a-greedy-approach/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_7f099ea29877",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_574a6f9d8b8f",
-   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
-   "role": "teach",
-   "ord": 280,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-7-sensitivity-analysis/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_574a6f9d8b8f",
-   "covers": [
-    {
-     "skill": "x_sensitivity_shadow_prices",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_65d2cc7edb19",
-   "title": "8.5 Assignment 8",
-   "role": "teach",
-   "ord": 282,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/assignment-8/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_65d2cc7edb19",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8baadce6a571",
-   "title": "9.2 Sports Scheduling: An Introduction to Integer Optimization",
-   "role": "teach",
-   "ord": 286,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/sports-scheduling-an-introduction-to-integer-optimization/quick-question-665/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_8baadce6a571",
-   "covers": [
-    {
-     "skill": "x_integer_scheduling_districting",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d2eb9e47fdcf",
-   "title": "9.2 Sports Scheduling: An Introduction to Integer Optimization",
-   "role": "teach",
-   "ord": 287,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/sports-scheduling-an-introduction-to-integer-optimization/quick-question-673/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_d2eb9e47fdcf",
-   "covers": [
-    {
-     "skill": "x_binary_integer_variables",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2ae9f2e557e0",
-   "title": "9.3 eHarmony: Maximizing the Probability of Love",
-   "role": "teach",
-   "ord": 294,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/eharmony-maximizing-the-probability-of-love/quick-question-698/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_2ae9f2e557e0",
-   "covers": [
-    {
-     "skill": "x_optimisation_matchmaking",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_46d19a683556",
-   "title": "9.3 eHarmony: Maximizing the Probability of Love",
-   "role": "teach",
-   "ord": 295,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/eharmony-maximizing-the-probability-of-love/quick-question-703/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_46d19a683556",
-   "covers": [
-    {
-     "skill": "x_assignment_problems_ip",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_6057949e59e6",
    "title": "9.3 eHarmony: Maximizing the Probability of Love",
    "role": "teach",
@@ -3871,44 +3160,6 @@
    "covers": [
     {
      "skill": "dav_evaluation",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_81ccc1e77b37",
-   "title": "9.5 Assignment 9",
-   "role": "teach",
-   "ord": 303,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/assignment-9/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_81ccc1e77b37",
-   "covers": [
-    {
-     "skill": "x_fixed_cost_ip",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_a78357937ea3",
-   "title": "9.5 Assignment 9",
-   "role": "teach",
-   "ord": 304,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/assignment-9/gerrymandering-new-mexico/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_a78357937ea3",
-   "covers": [
-    {
-     "skill": "x_integer_scheduling_districting",
      "w": 0.8
     }
    ],
@@ -3937,44 +3188,6 @@
    }
   },
   {
-   "id": "r_d1eb408f8757",
-   "title": "Week 1 Recitation Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 311,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit1_recitation/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_d1eb408f8757",
-   "covers": [
-    {
-     "skill": "x_geographic_trend_maps",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2ae50efbd892",
-   "title": "Week 2 Moneyball Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 312,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit2_moneyball/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_2ae50efbd892",
-   "covers": [
-    {
-     "skill": "x_sports_team_performance",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_2b0a24f8cb9c",
    "title": "Week 2 Wine Regression Video 1 - 15.071 Spring 2017",
    "role": "teach",
@@ -3994,25 +3207,6 @@
    }
   },
   {
-   "id": "r_7f04542f52c2",
-   "title": "Week 3 Framingham Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 314,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit3_framingham/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_7f04542f52c2",
-   "covers": [
-    {
-     "skill": "x_risk_factor_analysis",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_c9b1d758767f",
    "title": "Week 3 Modeling Expert Video 1",
    "role": "teach",
@@ -4023,25 +3217,6 @@
    "covers": [
     {
      "skill": "da_logistic_classification",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_153477b63990",
-   "title": "Week 3 Recitation Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 316,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit3_recitation/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_153477b63990",
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
      "w": 0.8
     }
    ],
@@ -4174,7 +3349,7 @@
    "from_source": "xsrc_9a074fff26af",
    "covers": [
     {
-     "skill": "x_image_segmentation_clustering",
+     "skill": "kmeans_intro",
      "w": 0.8
     }
    ],
@@ -4212,7 +3387,7 @@
    "from_source": "xsrc_5bc30fc81304",
    "covers": [
     {
-     "skill": "x_qa_challenges",
+     "skill": "question_answering",
      "w": 0.8
     }
    ],
@@ -4275,120 +3450,6 @@
     {
      "skill": "chart_choice_principles",
      "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0fbf8a5a77df",
-   "title": "Week 8 Radiation Therapy Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 329,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit8_radiationtherapy/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_0fbf8a5a77df",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_e6c2836499c4",
-   "title": "Week 8 Recitation Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 330,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit8_recitation/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_e6c2836499c4",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_68473afdc78c",
-   "title": "Week 9 eHarmony Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 331,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit9_eharmony/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_68473afdc78c",
-   "covers": [
-    {
-     "skill": "x_optimisation_matchmaking",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f8f0daa3a842",
-   "title": "Week 9 Recitation Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 332,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit9_recitation/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_f8f0daa3a842",
-   "covers": [
-    {
-     "skill": "x_integer_scheduling_districting",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ebc3c177dbdd",
-   "title": "Week 9 Revenue Management Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 333,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit8_revenuemanagement/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_ebc3c177dbdd",
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1b37f9b74f81",
-   "title": "Week 9 Sports Scheduling Video 1 - 15.071 Spring 2017",
-   "role": "teach",
-   "ord": 334,
-   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit9_sportsscheduling/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_1b37f9b74f81",
-   "covers": [
-    {
-     "skill": "x_integer_scheduling_districting",
-     "w": 0.8
     }
    ],
    "review": {
@@ -4486,7 +3547,7 @@
    "from_source": "xsrc_d1042c28f954",
    "covers": [
     {
-     "skill": "x_qa_challenges",
+     "skill": "question_answering",
      "w": 0.8
     }
    ],
@@ -4573,26 +3634,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f415ffa8c381",
-   "title": "The Analytics Edge: Video 1: Election Prediction",
-   "role": "video",
-   "ord": 345,
-   "url": "https://www.youtube.com/watch?v=9i1sOSIccgw",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_forecasting_from_polls",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 285
   },
   {
    "id": "r_777708dc1ff9",
@@ -4611,7 +3654,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 152
   },
   {
    "id": "r_3953edad3b52",
@@ -4623,14 +3667,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_qa_challenges",
+     "skill": "question_answering",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 330
   },
   {
    "id": "r_723bc6e76144",
@@ -4642,71 +3687,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_image_segmentation_clustering",
+     "skill": "kmeans_intro",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_56b8a3e733ec",
-   "title": "The Analytics Edge: Video 1: Introduction",
-   "role": "video",
-   "ord": 349,
-   "url": "https://www.youtube.com/watch?v=8p_4qP03AM0",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_cad3790001d1",
-   "title": "The Analytics Edge: Video 1: Introduction",
-   "role": "video",
-   "ord": 350,
-   "url": "https://www.youtube.com/watch?v=9aKidJvppF0",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_integer_scheduling_districting",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8d0e882bafa5",
-   "title": "The Analytics Edge: Video 1: Introduction",
-   "role": "video",
-   "ord": 351,
-   "url": "https://www.youtube.com/watch?v=AByfsx3Dkek",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 239
   },
   {
    "id": "r_909410c1d5fa",
@@ -4725,26 +3714,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b0bf6f2d2196",
-   "title": "The Analytics Edge: Video 1: Introduction",
-   "role": "video",
-   "ord": 353,
-   "url": "https://www.youtube.com/watch?v=UA3QA3KE4sw",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 132
   },
   {
    "id": "r_f9e0fbc01297",
@@ -4763,7 +3734,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 268
   },
   {
    "id": "r_4c8029b4eba0",
@@ -4782,7 +3754,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 245
   },
   {
    "id": "r_087908f26e96",
@@ -4801,7 +3774,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 263
   },
   {
    "id": "r_63e5eaa96919",
@@ -4820,7 +3794,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 244
   },
   {
    "id": "r_15d40454f46e",
@@ -4843,26 +3818,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_96a87c4e6b23",
-   "title": "The Analytics Edge: Video 1: The Framingham Heart Study",
-   "role": "video",
-   "ord": 360,
-   "url": "https://www.youtube.com/watch?v=O7AoQhYEdLA",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_risk_factor_analysis",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 261
   },
   {
    "id": "r_038fee673661",
@@ -4885,26 +3842,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_bb31dbb51f2d",
-   "title": "The Analytics Edge: Video 1: The Problem",
-   "role": "video",
-   "ord": 363,
-   "url": "https://www.youtube.com/watch?v=SSzcvj2biAQ",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_integer_scheduling_districting",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 196
   },
   {
    "id": "r_0ece5b15a568",
@@ -4923,7 +3862,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 244
   },
   {
    "id": "r_a841aead0094",
@@ -4942,7 +3882,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 210
   },
   {
    "id": "r_1d7b878670de",
@@ -4961,7 +3902,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 450
   },
   {
    "id": "r_4d433ce586bf",
@@ -4980,7 +3922,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 351
   },
   {
    "id": "r_3e5356ae74a3",
@@ -4999,7 +3942,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 141
   },
   {
    "id": "r_aba92c1eab84",
@@ -5018,45 +3962,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d4da58be5e14",
-   "title": "The Analytics Edge: Video 2: A Single Flight",
-   "role": "video",
-   "ord": 370,
-   "url": "https://www.youtube.com/watch?v=MK3DduTjcrA",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_fare_pricing_revenue_management",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c401cb56a039",
-   "title": "The Analytics Edge: Video 2: An Optimization Problem",
-   "role": "video",
-   "ord": 372,
-   "url": "https://www.youtube.com/watch?v=EXYgISgOw0g",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 199
   },
   {
    "id": "r_fcbaf384626c",
@@ -5075,7 +3982,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 220
   },
   {
    "id": "r_c27530b22361",
@@ -5094,7 +4002,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 423
   },
   {
    "id": "r_a9b08ba39196",
@@ -5113,7 +4022,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 246
   },
   {
    "id": "r_483d045b516b",
@@ -5132,7 +4042,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 461
   },
   {
    "id": "r_98421dd6abff",
@@ -5151,7 +4062,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 434
   },
   {
    "id": "r_48aada90a4f0",
@@ -5170,7 +4082,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 397
   },
   {
    "id": "r_a693e54ce833",
@@ -5189,26 +4102,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b0704157a368",
-   "title": "The Analytics Edge: Video 2: How Online Advertising Works",
-   "role": "video",
-   "ord": 380,
-   "url": "https://www.youtube.com/watch?v=zasCvIWLyRA",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_ad_auctions",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 488
   },
   {
    "id": "r_e16540e842d0",
@@ -5227,7 +4122,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 444
   },
   {
    "id": "r_2393ec8b6eb7",
@@ -5246,7 +4142,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 526
   },
   {
    "id": "r_76b0dd9f08c3",
@@ -5265,7 +4162,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 415
   },
   {
    "id": "r_34f8c6bd64da",
@@ -5284,7 +4182,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 287
   },
   {
    "id": "r_0b06e8954a71",
@@ -5303,7 +4202,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 247
   },
   {
    "id": "r_c39c0936548c",
@@ -5322,7 +4222,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 157
   },
   {
    "id": "r_0fa11d522ac8",
@@ -5341,7 +4242,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 236
   },
   {
    "id": "r_bd79fa416d02",
@@ -5360,7 +4262,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 346
   },
   {
    "id": "r_3c0d25eee918",
@@ -5383,26 +4286,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_09ec689fe2c7",
-   "title": "The Analytics Edge: Video 2: The Optimization Problem",
-   "role": "video",
-   "ord": 391,
-   "url": "https://www.youtube.com/watch?v=dgjhoPD1FA0",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_integer_scheduling_districting",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 565
   },
   {
    "id": "r_b6a6d72ded03",
@@ -5421,26 +4306,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_7264a388a38d",
-   "title": "The Analytics Edge: Video 2: Using Integer Optimization",
-   "role": "video",
-   "ord": 393,
-   "url": "https://www.youtube.com/watch?v=AlDhA-NY5IA",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_optimisation_matchmaking",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 86
   },
   {
    "id": "r_e9b40198cf72",
@@ -5459,7 +4326,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 257
   },
   {
    "id": "r_3abe656ae424",
@@ -5478,7 +4346,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 487
   },
   {
    "id": "r_7e6c7d77eff6",
@@ -5497,7 +4366,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 623
   },
   {
    "id": "r_04937b12948d",
@@ -5516,7 +4386,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 346
   },
   {
    "id": "r_b72d6d2eaf0f",
@@ -5535,7 +4406,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 449
   },
   {
    "id": "r_41c4f454904c",
@@ -5554,7 +4426,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 266
   },
   {
    "id": "r_414ad8f40c10",
@@ -5577,7 +4450,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 321
   },
   {
    "id": "r_c3f081dbfaa6",
@@ -5596,7 +4470,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 462
   },
   {
    "id": "r_9a3127b2a3f0",
@@ -5615,7 +4490,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 243
   },
   {
    "id": "r_9c54abb22a6c",
@@ -5638,7 +4514,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 206
   },
   {
    "id": "r_a961a75133c5",
@@ -5657,7 +4534,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 232
   },
   {
    "id": "r_28fd1b7fb927",
@@ -5680,7 +4558,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 615
   },
   {
    "id": "r_2e841a222a85",
@@ -5699,7 +4578,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 155
   },
   {
    "id": "r_e8b5afac13a2",
@@ -5718,7 +4598,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 225
   },
   {
    "id": "r_3e55fcac5860",
@@ -5737,7 +4618,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 321
   },
   {
    "id": "r_3b1cee04742b",
@@ -5756,64 +4638,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1308751fbe93",
-   "title": "The Analytics Edge: Video 3: Solving the Problem",
-   "role": "video",
-   "ord": 412,
-   "url": "https://www.youtube.com/watch?v=UjbutTp3z3I",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b3de57eccf24",
-   "title": "The Analytics Edge: Video 3: Solving the Problem",
-   "role": "video",
-   "ord": 413,
-   "url": "https://www.youtube.com/watch?v=ayrdDJPAD5M",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d280728a2f1a",
-   "title": "The Analytics Edge: Video 3: Solving the Problem",
-   "role": "video",
-   "ord": 414,
-   "url": "https://www.youtube.com/watch?v=cT3KA-QLEI0",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_binary_integer_variables",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 348
   },
   {
    "id": "r_f1cb62312892",
@@ -5836,45 +4662,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_72a0cb5ee6bd",
-   "title": "The Analytics Edge: Video 3: The Problem Formulation",
-   "role": "video",
-   "ord": 416,
-   "url": "https://www.youtube.com/watch?v=6m4l2k9hBZw",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_fare_pricing_revenue_management",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_643cb4f55df6",
-   "title": "The Analytics Edge: Video 3: The Variables",
-   "role": "video",
-   "ord": 417,
-   "url": "https://www.youtube.com/watch?v=HIIclMih_zQ",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_claims_feature_engineering",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 160
   },
   {
    "id": "r_bccdc5a9ca77",
@@ -5893,7 +4682,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 568
   },
   {
    "id": "r_b5c430754727",
@@ -5905,14 +4695,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_qa_challenges",
+     "skill": "question_answering",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 263
   },
   {
    "id": "r_37a902119701",
@@ -5935,7 +4726,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 299
   },
   {
    "id": "r_53fa86f446fd",
@@ -5958,26 +4750,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0c6400a8ca3d",
-   "title": "The Analytics Edge: Video 4: A Head and Neck Case",
-   "role": "video",
-   "ord": 422,
-   "url": "https://www.youtube.com/watch?v=98cyATFdwIk",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 96
   },
   {
    "id": "r_6f7222401691",
@@ -5996,7 +4770,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 545
   },
   {
    "id": "r_ed336cadac55",
@@ -6015,7 +4790,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 148
   },
   {
    "id": "r_69f7806bbf1c",
@@ -6034,7 +4810,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 378
   },
   {
    "id": "r_b0107e264ba1",
@@ -6057,7 +4834,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 504
   },
   {
    "id": "r_abfd2a66ae14",
@@ -6076,7 +4854,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 728
   },
   {
    "id": "r_dc35c742df67",
@@ -6095,7 +4874,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 379
   },
   {
    "id": "r_1264d286c767",
@@ -6114,7 +4894,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 140
   },
   {
    "id": "r_e9d7c1c1f83d",
@@ -6133,7 +4914,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 161
   },
   {
    "id": "r_68d053c76311",
@@ -6156,7 +4938,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 506
   },
   {
    "id": "r_9e9ba2e656b0",
@@ -6175,26 +4958,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2ace1fbdc942",
-   "title": "The Analytics Edge: Video 4: Logical Constraints",
-   "role": "video",
-   "ord": 433,
-   "url": "https://www.youtube.com/watch?v=05DWB1NzozM",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_logical_constraints_ip",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 501
   },
   {
    "id": "r_23071240ec01",
@@ -6213,7 +4978,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 720
   },
   {
    "id": "r_1ef84e1cc216",
@@ -6232,7 +4998,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 479
   },
   {
    "id": "r_a19fd4015a8a",
@@ -6255,26 +5022,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c3aa89cb1014",
-   "title": "The Analytics Edge: Video 4: Modeling the Problem",
-   "role": "video",
-   "ord": 437,
-   "url": "https://www.youtube.com/watch?v=BvZlP1ZyToo",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_linear_ad_allocation",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 213
   },
   {
    "id": "r_97a7945bc7ec",
@@ -6293,7 +5042,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 334
   },
   {
    "id": "r_86a0bc2dd0eb",
@@ -6312,45 +5062,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_874c37e7aabf",
-   "title": "The Analytics Edge: Video 4: Solving the Problem",
-   "role": "video",
-   "ord": 440,
-   "url": "https://www.youtube.com/watch?v=wQvjFfMvXrk",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8947e0b32c66",
-   "title": "The Analytics Edge: Video 4: The Solution",
-   "role": "video",
-   "ord": 442,
-   "url": "https://www.youtube.com/watch?v=lkrsGRNsoEU",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_solver_results_interpretation",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 396
   },
   {
    "id": "r_6b244df5d636",
@@ -6369,26 +5082,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1c723f17053b",
-   "title": "The Analytics Edge: Video 4: Validating the Model",
-   "role": "video",
-   "ord": 445,
-   "url": "https://www.youtube.com/watch?v=n80gFc12u60",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_external_validation_populations",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 257
   },
   {
    "id": "r_80fbb2e08c1c",
@@ -6407,7 +5102,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 504
   },
   {
    "id": "r_8a57ea37fdd3",
@@ -6426,7 +5122,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 434
   },
   {
    "id": "r_eadee7a88889",
@@ -6449,7 +5146,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 187
   },
   {
    "id": "r_250d70903163",
@@ -6468,7 +5166,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 235
   },
   {
    "id": "r_2d1cbada55f4",
@@ -6491,7 +5190,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 476
   },
   {
    "id": "r_7f1da6b52df4",
@@ -6510,7 +5210,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 122
   },
   {
    "id": "r_79d3a2172149",
@@ -6529,7 +5230,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 252
   },
   {
    "id": "r_6c3fbfc26112",
@@ -6541,33 +5243,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_answer_confidence_scoring",
+     "skill": "question_answering",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4b62ce6bdf32",
-   "title": "The Analytics Edge: Video 5: Interventions",
-   "role": "video",
-   "ord": 454,
-   "url": "https://www.youtube.com/watch?v=mi-pl3_fIfc",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_observational_health_evidence",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 343
   },
   {
    "id": "r_40f9042ada7c",
@@ -6590,7 +5274,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 395
   },
   {
    "id": "r_1d74e52ebe51",
@@ -6609,7 +5294,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 478
   },
   {
    "id": "r_b319dca2ad50",
@@ -6636,7 +5322,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 397
   },
   {
    "id": "r_606fa1f2e10b",
@@ -6659,45 +5346,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c3acd6e27c08",
-   "title": "The Analytics Edge: Video 5: Sensitivity Analysis",
-   "role": "video",
-   "ord": 459,
-   "url": "https://www.youtube.com/watch?v=8T248H2ax8c",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_weighted_objectives",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b1e34d8bfd28",
-   "title": "The Analytics Edge: Video 5: Solving the Problem",
-   "role": "video",
-   "ord": 460,
-   "url": "https://www.youtube.com/watch?v=akNw8CEHC_c",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_linear_spreadsheet_solver",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 461
   },
   {
    "id": "r_c3e7f8984d8b",
@@ -6720,26 +5370,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0b5e5d63a12e",
-   "title": "The Analytics Edge: Video 5: The Edge",
-   "role": "video",
-   "ord": 463,
-   "url": "https://www.youtube.com/watch?v=EOWyWHTA_vQ",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_solver_heuristics_integer",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 265
   },
   {
    "id": "r_12dedc36f62b",
@@ -6762,7 +5394,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 482
   },
   {
    "id": "r_84e427e6c532",
@@ -6785,26 +5418,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ce7d02b4e57d",
-   "title": "The Analytics Edge: Video 5: Visualizing the Problem",
-   "role": "video",
-   "ord": 466,
-   "url": "https://www.youtube.com/watch?v=0RaZe62Rg2A",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_graphical_linear_solution",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 752
   },
   {
    "id": "r_41fc4b7c908f",
@@ -6823,7 +5438,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 115
   },
   {
    "id": "r_8031061b28de",
@@ -6846,26 +5462,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_7ecb4b60dbe0",
-   "title": "The Analytics Edge: Video 6: A Greedy Approach",
-   "role": "video",
-   "ord": 469,
-   "url": "https://www.youtube.com/watch?v=0fWDzzMSk8I",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_greedy_budget_allocation",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 698
   },
   {
    "id": "r_8967d60cf873",
@@ -6884,7 +5482,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 565
   },
   {
    "id": "r_def588251c74",
@@ -6903,7 +5502,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 406
   },
   {
    "id": "r_daa5c418d10d",
@@ -6926,7 +5526,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 346
   },
   {
    "id": "r_1d304ae3e9b3",
@@ -6945,7 +5546,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 446
   },
   {
    "id": "r_24c5e15dfe63",
@@ -6968,7 +5570,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 647
   },
   {
    "id": "r_c1646cbeab3c",
@@ -6991,7 +5594,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 439
   },
   {
    "id": "r_9ff56af00729",
@@ -7010,7 +5614,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 447
   },
   {
    "id": "r_a3f0394b2b2a",
@@ -7033,7 +5638,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 249
   },
   {
    "id": "r_813f04dc62a0",
@@ -7052,7 +5658,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 407
   },
   {
    "id": "r_6dd36387cdf9",
@@ -7075,7 +5682,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 479
   },
   {
    "id": "r_f661e200417b",
@@ -7098,45 +5706,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f037f34e439c",
-   "title": "The Analytics Edge: Video 6: Sensitivity Analysis",
-   "role": "video",
-   "ord": 482,
-   "url": "https://www.youtube.com/watch?v=aDdkt8rRWGs",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_sensitivity_shadow_prices",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_5a3590e7bb1b",
-   "title": "The Analytics Edge: Video 6: The Analytics Edge",
-   "role": "video",
-   "ord": 483,
-   "url": "https://www.youtube.com/watch?v=7QJyMB9qGQg",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_formulate_linear_models",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 292
   },
   {
    "id": "r_2bbef2bc1734",
@@ -7155,7 +5726,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 275
   },
   {
    "id": "r_6f7e09ef0966",
@@ -7174,7 +5746,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 197
   },
   {
    "id": "r_285e739e5c96",
@@ -7186,14 +5759,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_precision_coverage_tradeoff",
+     "skill": "x_precision_recall",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 512
   },
   {
    "id": "r_e2442824ad4c",
@@ -7216,7 +5790,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 319
   },
   {
    "id": "r_599b92a60985",
@@ -7243,26 +5818,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_a7d947bbf0dc",
-   "title": "The Analytics Edge: Video 7: Connecting Flights",
-   "role": "video",
-   "ord": 490,
-   "url": "https://www.youtube.com/watch?v=DCcPG4aS5I0",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_network_flow_revenue",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 221
   },
   {
    "id": "r_99e1e840566a",
@@ -7285,7 +5842,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 420
   },
   {
    "id": "r_98a19e33968a",
@@ -7304,7 +5862,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 517
   },
   {
    "id": "r_c77c545223ae",
@@ -7327,7 +5886,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 512
   },
   {
    "id": "r_56932939d2d9",
@@ -7346,7 +5906,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 377
   },
   {
    "id": "r_a7133a5c99c5",
@@ -7369,26 +5930,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1310183fc788",
-   "title": "The Analytics Edge: Video 7: Sensitivity Analysis",
-   "role": "video",
-   "ord": 497,
-   "url": "https://www.youtube.com/watch?v=1i5TDkri78Y",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_sensitivity_shadow_prices",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 401
   },
   {
    "id": "r_f57902091be5",
@@ -7407,7 +5950,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 66
   },
   {
    "id": "r_393ae7e75864",
@@ -7426,7 +5970,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 335
   },
   {
    "id": "r_a5faf72504cb",
@@ -7445,7 +5990,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 200
   },
   {
    "id": "r_0b09955ecf1e",
@@ -7468,7 +6014,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 347
   },
   {
    "id": "r_670d7fc3834a",
@@ -7487,7 +6034,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 108
   },
   {
    "id": "r_e7d9b28f4fa4",
@@ -7510,7 +6058,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 101
   },
   {
    "id": "r_b9ea62e54c5d",
@@ -7522,14 +6071,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_click_through_slates",
+     "skill": "x_ad_click_prediction",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 366
   },
   {
    "id": "r_ebb9971b510e",
@@ -7552,7 +6102,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 566
   },
   {
    "id": "r_1ced3037dafc",
@@ -7571,7 +6122,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 175
   },
   {
    "id": "r_260cb72a8688",
@@ -7583,33 +6135,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_recommender_tradeoffs",
+     "skill": "x_collaborative_filtering",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_3c2c347f9938",
-   "title": "The Analytics Edge: Video 8: The Edge of Revenue Management",
-   "role": "video",
-   "ord": 508,
-   "url": "https://www.youtube.com/watch?v=S0g0ad4zX7A",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_fare_pricing_revenue_management",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 202
   },
   {
    "id": "r_13bc0c91acbf",
@@ -7632,7 +6166,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 184
   },
   {
    "id": "r_0744a2b4fa40",

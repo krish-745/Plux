@@ -8,25 +8,6 @@
  },
  "resources": [
   {
-   "id": "r_4e49e693d1a3",
-   "title": "ActivationVecVis",
-   "role": "teach",
-   "ord": 7,
-   "url": "https://github.com/distillpub/post--building-blocks/blob/101b566dc08510535059a9b458c75f107daece27/src/diagrams/ActivationVecVis.html",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_4e49e693d1a3",
-   "covers": [
-    {
-     "skill": "x_feature_visualisation",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_1f1c929b3afd",
    "title": "AttributionSpatial",
    "role": "teach",
@@ -36,7 +17,7 @@
    "from_source": "xsrc_1f1c929b3afd",
    "covers": [
     {
-     "skill": "x_saliency_attribution",
+     "skill": "x_feature_importance",
      "w": 0.6
     }
    ],

@@ -28,7 +28,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4403
   },
   {
    "id": "r_0b047cef2667",
@@ -47,7 +48,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4247
   },
   {
    "id": "r_0b4aab57ebba",
@@ -70,7 +72,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4514
   },
   {
    "id": "r_147fd1718039",
@@ -89,7 +92,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4844
   },
   {
    "id": "r_16a364e93adf",
@@ -101,14 +105,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_asymptotic_notation",
+     "skill": "x_big_o",
      "w": 0.6
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4705
   },
   {
    "id": "r_1b3efd26e05e",
@@ -131,7 +136,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4079
   },
   {
    "id": "r_24c8e6cc0ee3",
@@ -150,26 +156,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2f35e7b10512",
-   "title": "Mathematics for Computer Science: Lecture 5: Sums",
-   "role": "video",
-   "ord": 0,
-   "url": "https://www.youtube.com/watch?v=nqOPy2d6ihY",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_summation_techniques",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4739
   },
   {
    "id": "r_381fed9dee7f",
@@ -192,30 +180,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4bfed8d90ee5",
-   "title": "Mathematics for Computer Science: Lecture 4: State Machines",
-   "role": "video",
-   "ord": 0,
-   "url": "https://www.youtube.com/watch?v=gVdrFsnOo_s",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_state_machine_invariants",
-     "w": 0.6
-    },
-    {
-     "skill": "x_state_machine_models",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4741
   },
   {
    "id": "r_71221b11c2c6",
@@ -238,7 +204,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4778
   },
   {
    "id": "r_76c2fabbf616",
@@ -261,7 +228,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4875
   },
   {
    "id": "r_90c1259977b1",
@@ -284,7 +252,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4869
   },
   {
    "id": "r_982e41c1a1bc",
@@ -303,7 +272,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4831
   },
   {
    "id": "r_a7619f562c81",
@@ -322,7 +292,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4969
   },
   {
    "id": "r_ad3f5151b194",
@@ -341,7 +312,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4697
   },
   {
    "id": "r_baa36e57655b",
@@ -364,7 +336,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4922
   },
   {
    "id": "r_bafa25b79e8f",
@@ -387,7 +360,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4726
   },
   {
    "id": "r_c607aa1ca7c0",
@@ -406,7 +380,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4785
   },
   {
    "id": "r_c88abcff2f43",
@@ -429,7 +404,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 5050
   },
   {
    "id": "r_cb378823cf56",
@@ -452,7 +428,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4727
   },
   {
    "id": "r_e85142e88f38",
@@ -471,7 +448,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4857
   },
   {
    "id": "r_e9a35d2f63ef",
@@ -490,7 +468,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4923
   },
   {
    "id": "r_f5fe50887fe2",
@@ -513,7 +492,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4903
   },
   {
    "id": "r_8c4d13ee845f",
@@ -627,90 +607,6 @@
    }
   },
   {
-   "id": "r_8e90eb31572a",
-   "title": "Lecture 04: State Machines, Lecture Notes",
-   "role": "teach",
-   "ord": 8,
-   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec04_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_8e90eb31572a",
-   "covers": [
-    {
-     "skill": "x_state_machine_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_state_machine_invariants",
-     "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_35a35ee0b4f6",
-   "title": "Lecture 61200 transcript",
-   "role": "teach",
-   "ord": 9,
-   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture04-2024feb15_v4_transcript_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_35a35ee0b4f6",
-   "covers": [
-    {
-     "skill": "x_state_machine_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_state_machine_invariants",
-     "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f4e00c820d9a",
-   "title": "Lecture 05: Sums, Lecture Notes",
-   "role": "teach",
-   "ord": 10,
-   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec05_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_f4e00c820d9a",
-   "covers": [
-    {
-     "skill": "x_summation_techniques",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_94d5a1c861d7",
-   "title": "Lecture 5: Sums (transcript)",
-   "role": "teach",
-   "ord": 11,
-   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture05-2024feb22_mp4/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_94d5a1c861d7",
-   "covers": [
-    {
-     "skill": "x_summation_techniques",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_fee591c38d59",
    "title": "Lecture 06: Asymptotics, Lecture Notes",
    "role": "teach",
@@ -720,7 +616,7 @@
    "from_source": "xsrc_fee591c38d59",
    "covers": [
     {
-     "skill": "x_asymptotic_notation",
+     "skill": "x_big_o",
      "w": 0.6
     }
    ],
@@ -739,7 +635,7 @@
    "from_source": "xsrc_b5f9dfcc8adc",
    "covers": [
     {
-     "skill": "x_asymptotic_notation",
+     "skill": "x_big_o",
      "w": 0.6
     }
    ],
@@ -1552,29 +1448,6 @@
    }
   },
   {
-   "id": "r_2288de1cbdc3",
-   "title": "Problem Set 03",
-   "role": "practice",
-   "ord": 52,
-   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset03_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_2288de1cbdc3",
-   "covers": [
-    {
-     "skill": "x_state_machine_invariants",
-     "w": 0.5
-    },
-    {
-     "skill": "x_state_machine_models",
-     "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_80ea0d284421",
    "title": "Problem Set 04",
    "role": "practice",
@@ -1584,12 +1457,8 @@
    "from_source": "xsrc_80ea0d284421",
    "covers": [
     {
-     "skill": "x_asymptotic_notation",
-     "w": 0.6
-    },
-    {
-     "skill": "x_growth_rates",
-     "w": 0.3
+     "skill": "x_big_o",
+     "w": 0.9
     }
    ],
    "review": {
@@ -1774,44 +1643,6 @@
    }
   },
   {
-   "id": "r_99dda8426269",
-   "title": "Warm Up 04 Problems",
-   "role": "practice",
-   "ord": 63,
-   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_wu04-probs_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_99dda8426269",
-   "covers": [
-    {
-     "skill": "x_state_machine_invariants",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_647d1facd2bc",
-   "title": "Warm Up 05 Problems",
-   "role": "practice",
-   "ord": 64,
-   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_wu05-probs_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_647d1facd2bc",
-   "covers": [
-    {
-     "skill": "x_present_value_annuities",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_aa7f4b64728f",
    "title": "Warm Up 06 Problems",
    "role": "practice",
@@ -1821,7 +1652,7 @@
    "from_source": "xsrc_aa7f4b64728f",
    "covers": [
     {
-     "skill": "x_asymptotic_notation",
+     "skill": "x_big_o",
      "w": 0.6
     }
    ],
@@ -1840,12 +1671,8 @@
    "from_source": "xsrc_0337fb5d24a8",
    "covers": [
     {
-     "skill": "x_dc_recurrence_modelling",
-     "w": 0.6
-    },
-    {
-     "skill": "x_master_theorem",
-     "w": 0.3
+     "skill": "x_big_o",
+     "w": 0.9
     }
    ],
    "review": {

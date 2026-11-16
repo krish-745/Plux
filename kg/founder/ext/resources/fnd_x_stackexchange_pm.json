@@ -1,0 +1,451 @@
+{
+ "course": {
+  "id": "fnd_x_stackexchange_pm",
+  "name": "pm.stackexchange.com",
+  "url": "https://pm.stackexchange.com",
+  "licence": "CC-BY-SA",
+  "item": "stackexchange:pm"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_se_pm_q_16372",
+   "title": "How do you schedule delivery dates in Scrum?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/16372",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 34,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_7954",
+   "title": "How do you manage technical debt?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/7954",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 21,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_11226",
+   "title": "What are some good definitions for High, Medium and Low priorities?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/11226",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 15,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_16165",
+   "title": "How can I make unit testing a priority?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/16165",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 15,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_16948",
+   "title": "Who truly prioritizes the product backlog? The Product Owner or Team?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/16948",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_7937",
+   "title": "How frequently can a release happen within a Scrum Sprint?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/7937",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_8622",
+   "title": "Can somebody be his/her own Scrum Master in a programming company?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/8622",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_10271",
+   "title": "Is it OK for a Scrum Master to allow a developer to work on a story not prioritized by the Product Owner, if it is on own time?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/10271",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_8171",
+   "title": "How to improve and facilitate prioritization of bug fixes?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/8171",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_24475",
+   "title": "Software Dev Team; Managing Task Across Multiple Projects in a Manufacturing Plant with no Deadlines or Set Features?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/24475",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_6180",
+   "title": "Can bug trackers be used for tracking tasks other than programming?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/6180",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_16247",
+   "title": "Customer seems to be too busy to do regular meetings",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/16247",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "fnd_impact_vs_effort",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_prioritising_moscow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_17051",
+   "title": "How to make Release Planning more accurate?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/17051",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_2288",
+   "title": "Managing Product Releases",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/2288",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_9572",
+   "title": "Why does our Sprint Planning not align with our original Release Plan?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/9572",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_26094",
+   "title": "How to increase the deployment frequency having to cope with a lot of processes?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/26094",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_2557",
+   "title": "Prioritizing Features",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/2557",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_29770",
+   "title": "Decision making between alternatives: methods and tools?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/29770",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_31440",
+   "title": "How should you do long term releases with Kanban?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/31440",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "fnd_r_se_pm_q_13965",
+   "title": "Agile. Release planning. Why do I need stories instead of themes/epics",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://pm.stackexchange.com/q/13965",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  }
+ ]
+}

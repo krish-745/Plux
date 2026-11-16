@@ -38,11 +38,11 @@
     {"id": "digital_signatures", "name": "Digital signatures and PKI", "source": "syllabus", "children": [
       {"id": "rsa_signatures", "name": "RSA signatures", "source": "syllabus", "requires": ["rsa_details", "md5_sha"]},
       {"id": "dsa_ecdsa", "name": "DSA and ECDSA", "source": "syllabus", "requires": ["discrete_log_elgamal", "ecc_encryption"]},
-      {"ref": "pki_certificates"}
-    ]},
-    {"id": "key_exchange", "name": "Key exchange", "source": "syllabus", "children": [
-      {"id": "diffie_hellman", "name": "Diffie-Hellman key exchange and man-in-the-middle", "source": "syllabus", "requires": ["discrete_log_elgamal"]},
-      {"id": "authenticated_key_agreement", "name": "Authenticated key agreement: station-to-station, MQV", "source": "syllabus", "requires": ["diffie_hellman", "rsa_signatures"]}
+      {"ref": "pki_certificates"},
+      {"id": "key_exchange", "name": "Key exchange", "source": "syllabus", "children": [
+        {"id": "diffie_hellman", "name": "Diffie-Hellman key exchange and man-in-the-middle", "source": "syllabus", "requires": ["discrete_log_elgamal"]},
+        {"id": "authenticated_key_agreement", "name": "Authenticated key agreement: station-to-station, MQV", "source": "syllabus", "requires": ["diffie_hellman", "rsa_signatures"]}
+      ]}
     ]}
   ]
 }

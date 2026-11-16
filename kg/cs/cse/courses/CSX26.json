@@ -6,11 +6,11 @@
   "ltpc": "3-0-3-4.5",
   "credits": 4.5,
   "topics": [
-    {"id": "dl_introduction", "name": "Introduction: the big-data problem and linear algebra review", "source": "syllabus", "children": [
-      {"id": "big_data_motivation", "name": "Why deep learning: data scale and representation learning", "source": "syllabus"},
-      {"id": "tensors_vectorization", "name": "Vectors, matrices and tensors in deep learning", "source": "syllabus", "requires": ["matrix_operations"]}
-    ]},
     {"id": "dl_ml_basics", "name": "Feature engineering and ML basics", "source": "syllabus", "children": [
+      {"id": "dl_introduction", "name": "Introduction: the big-data problem and linear algebra review", "source": "syllabus", "children": [
+        {"id": "big_data_motivation", "name": "Why deep learning: data scale and representation learning", "source": "syllabus"},
+        {"id": "tensors_vectorization", "name": "Vectors, matrices and tensors in deep learning", "source": "syllabus", "requires": ["matrix_operations"]}
+      ]},
       {"ref": "linear_regression"},
       {"ref": "logistic_regression"},
       {"id": "feature_engineering", "name": "Hand-crafted features vs. learned representations", "source": "syllabus", "requires": ["feature_selection"]}

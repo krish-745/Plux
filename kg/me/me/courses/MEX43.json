@@ -1,0 +1,242 @@
+{
+ "course_id": "MEX43",
+ "course_name": "Mathematical Modelling of Computer Aided Design",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "introduction_math_modelling_cad",
+   "name": "Introduction to Mathematical Modelling in CAD",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cad_overview_applications",
+     "name": "Role of CAD in design, analysis and manufacturing",
+     "source": "syllabus"
+    },
+    {
+     "id": "math_modelling_importance",
+     "name": "Why geometry needs mathematical models",
+     "source": "syllabus"
+    },
+    {
+     "id": "geometric_model_types",
+     "name": "Wireframe, surface and solid geometric models",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "coordinate_systems_transformations",
+   "name": "Coordinate Systems and Transformations",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "homogeneous_point_coordinates",
+     "name": "Cartesian, polar and homogeneous coordinates",
+     "source": "syllabus"
+    },
+    {
+     "ref": "cad_2d_3d_transformations"
+    },
+    {
+     "id": "composite_transformations",
+     "name": "Composite transformations by matrix multiplication",
+     "source": "syllabus",
+     "requires": [
+      "cad_2d_3d_transformations",
+      "matrix_operations"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curves_in_cad",
+   "name": "Curves in CAD",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "parametric_polynomial_curves",
+     "name": "Parametric polynomial curves and their coefficient form",
+     "source": "syllabus"
+    },
+    {
+     "ref": "cad_bezier_curves"
+    },
+    {
+     "ref": "cad_bspline_curves"
+    },
+    {
+     "id": "nurbs_curves",
+     "name": "NURBS curves and rational weights",
+     "source": "syllabus",
+     "requires": [
+      "cad_bspline_curves"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "me_surface_modelling",
+   "name": "Surface Modelling",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "parametric_surface_representation",
+     "name": "Parametric representation of surfaces in two parameters",
+     "source": "syllabus",
+     "requires": [
+      "parametric_polynomial_curves"
+     ]
+    },
+    {
+     "ref": "cad_surface_patches"
+    },
+    {
+     "id": "surface_surface_intersection",
+     "name": "Surface-surface intersection curves",
+     "source": "syllabus",
+     "requires": [
+      "parametric_surface_representation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "me_solid_modelling",
+   "name": "Solid Modelling",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "csg_boolean_operations",
+     "name": "Constructive solid geometry trees and Boolean operations",
+     "source": "syllabus"
+    },
+    {
+     "id": "brep_representation",
+     "name": "Boundary representation: faces, edges and vertices",
+     "source": "syllabus"
+    },
+    {
+     "id": "euler_operators",
+     "name": "Euler operators and the Euler-Poincare formula",
+     "source": "syllabus",
+     "requires": [
+      "brep_representation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geometric_interrogation",
+   "name": "Geometric Interrogation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "curve_surface_fitting",
+     "name": "Fitting curves and surfaces to measured points",
+     "source": "syllabus",
+     "requires": [
+      "linear_regression_least_squares"
+     ]
+    },
+    {
+     "id": "intersection_algorithms",
+     "name": "Intersection algorithms for curves and surfaces",
+     "source": "syllabus",
+     "requires": [
+      "newton_raphson_method"
+     ]
+    },
+    {
+     "id": "distance_angle_surface_evaluation",
+     "name": "Distance and angle calculations, including surface normals",
+     "source": "syllabus",
+     "requires": [
+      "vector_algebra",
+      "parametric_surface_representation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "numerical_methods_cad",
+   "name": "Numerical Methods in CAD",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "finite_difference_formulae"
+    },
+    {
+     "ref": "composite_trapezoid_simpson"
+    },
+    {
+     "ref": "newton_raphson_method"
+    },
+    {
+     "ref": "gauss_elimination_pivoting"
+    },
+    {
+     "id": "gradient_optimisation",
+     "name": "Gradient-based optimisation of smooth objective functions",
+     "source": "syllabus",
+     "requires": [
+      "critical_points_hessian_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "advanced_curve_surface_modelling",
+   "name": "Advanced Topics in Curve and Surface Modelling",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "subdivision_surfaces",
+     "name": "Subdivision surfaces by refining a control mesh",
+     "source": "syllabus"
+    },
+    {
+     "id": "implicit_surfaces",
+     "name": "Implicit surfaces defined by f(x, y, z) = 0",
+     "source": "syllabus"
+    },
+    {
+     "id": "mesh_generation_smoothing",
+     "name": "Triangle mesh generation and surface smoothing",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "computer_graphics_cad",
+   "name": "Computer Graphics in CAD",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "raster_scan_conversion",
+     "name": "Scan conversion of lines and polygons",
+     "source": "syllabus"
+    },
+    {
+     "id": "lighting_shading_models",
+     "name": "Lambert and Phong shading and lighting models",
+     "source": "syllabus",
+     "requires": [
+      "vector_algebra"
+     ]
+    },
+    {
+     "id": "projection_hidden_surface_removal",
+     "name": "Perspective projection and hidden-surface removal",
+     "source": "inferred",
+     "requires": [
+      "homogeneous_point_coordinates"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -17,7 +17,7 @@
    "from_source": "xsrc_27407ce11e40",
    "covers": [
     {
-     "skill": "x_saliency_attribution",
+     "skill": "x_feature_importance",
      "w": 0.6
     }
    ],

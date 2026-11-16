@@ -17,7 +17,7 @@
    "from_source": "xsrc_5870112481c8",
    "covers": [
     {
-     "skill": "x_convolution_equivariance",
+     "skill": "x_cnns_convolutions",
      "w": 0.8
     }
    ],
@@ -36,7 +36,7 @@
    "from_source": "xsrc_1d83bec9b490",
    "covers": [
     {
-     "skill": "x_convolution_equivariance",
+     "skill": "x_cnns_convolutions",
      "w": 0.8
     }
    ],

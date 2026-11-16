@@ -1,0 +1,2733 @@
+{
+ "stems": [
+  {
+   "id": "q_mex34_mse2025_917f1c_s4",
+   "from_source": "src_917f1c54ad6c",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_s7",
+   "from_source": "src_917f1c54ad6c",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_s15",
+   "from_source": "src_9b9107b77f9f",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_s18",
+   "from_source": "src_9b9107b77f9f",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_s4",
+   "from_source": "src_0c22316c5529",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_s5",
+   "from_source": "src_0c22316c5529",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_s8",
+   "from_source": "src_0c22316c5529",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_quiz_378d3b_s4",
+   "from_source": "src_378d3b8fd51f",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_quiz_378d3b_s5",
+   "from_source": "src_378d3b8fd51f",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_quiz_3c3bec_s4",
+   "from_source": "src_3c3bec028ada",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_assignment_4e1208_s1",
+   "from_source": "src_4e1208f0222e",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_assignment_95a8c6_s1",
+   "from_source": "src_95a8c633aa4a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_quiz_f771be_s1",
+   "from_source": "src_f771bea84c40",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_quiz_f771be_s2",
+   "from_source": "src_f771bea84c40",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_quiz_f771be_s3",
+   "from_source": "src_f771bea84c40",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex34_quiz_f771be_s4",
+   "from_source": "src_f771bea84c40",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex34_ese2025_0401a5_1",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_3",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 8,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "eoq_epq_quantity_discounts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_4_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4(a)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "eoq_epq_quantity_discounts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_4_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4(b)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "eoq_epq_quantity_discounts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_5_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_5_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_5_c",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(c)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_5_d",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(d)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_5_e",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(e)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_5_f",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(f)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_6",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6",
+   "marks": 12,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_7",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7",
+   "marks": 8,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_8_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_8_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_9",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "9",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transportation_assignment",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0401a5_10",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "10",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transportation_assignment",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_1",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plant_layout_process_charts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_2",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "product_life_cycle",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_4_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4(a)",
+   "marks": 8,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_mse2025_917f1c_s4",
+   "tests": [
+    {
+     "skill": "forecast_causal_time_series",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_4_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4(b)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_mse2025_917f1c_s4",
+   "tests": [
+    {
+     "skill": "forecast_causal_time_series",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_4_c",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4(c)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_mse2025_917f1c_s4",
+   "tests": [
+    {
+     "skill": "forecast_causal_time_series",
+     "w": 0.6
+    },
+    {
+     "skill": "forecast_smoothing_trend_seasonality",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_5_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mrp_mrp2_erp_cim",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_5_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": 6,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mrp_mrp2_erp_cim",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_6",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "6",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "quality_dimensions_costs_loss",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_7_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7(a)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_mse2025_917f1c_s7",
+   "tests": [
+    {
+     "skill": "break_even_elasticity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_7_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7(b)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_mse2025_917f1c_s7",
+   "tests": [
+    {
+     "skill": "break_even_elasticity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_7_c",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7(c)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_mse2025_917f1c_s7",
+   "tests": [
+    {
+     "skill": "break_even_elasticity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_7_d",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7(d)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_mse2025_917f1c_s7",
+   "tests": [
+    {
+     "skill": "break_even_elasticity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_7_e",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7(e)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_mse2025_917f1c_s7",
+   "tests": [
+    {
+     "skill": "break_even_elasticity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_7_f",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7(f)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_mse2025_917f1c_s7",
+   "tests": [
+    {
+     "skill": "break_even_elasticity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_8_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8(a)",
+   "marks": 8,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "control_charts_capability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_8_b_i",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8(b)(i)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "control_charts_capability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_8_b_ii",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8(b)(ii)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "control_charts_capability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_8_b_iii",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8(b)(iii)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "control_charts_capability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_8_b_iv",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8(b)(iv)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "control_charts_capability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_8_b_v",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8(b)(v)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "control_charts_capability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_1",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_2",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_3",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_4",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_5",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_6",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "aggregate_master_scheduling",
+     "w": 0.5
+    },
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_7",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "aggregate_master_scheduling",
+     "w": 0.5
+    },
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_8",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "aggregate_master_scheduling",
+     "w": 0.5
+    },
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_9",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_10",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_11",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_12",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_13",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "13",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_14",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "14",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 0.5
+    },
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_15_a",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "15(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_9b9107_s15",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_15_b",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "15(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_9b9107_s15",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_15_c",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "15(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_9b9107_s15",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_15_d",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "15(d)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_9b9107_s15",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_15_e",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "15(e)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_9b9107_s15",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_16",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "16",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_17",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "17",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_18_a",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "18(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_9b9107_s18",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_18_b_i",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "18(b)(i)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_9b9107_s18",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_18_b_ii",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "18(b)(ii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_9b9107_s18",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_9b9107_18_b_iii",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_9b9107b77f9f",
+   "exam": "Assignment",
+   "year": null,
+   "number": "18(b)(iii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_9b9107_s18",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_1",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_2",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "binomial_distribution",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_3",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 8,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "eoq_epq_quantity_discounts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_4_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4(a)",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s4",
+   "tests": [
+    {
+     "skill": "eoq_epq_quantity_discounts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_4_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4(b)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s4",
+   "tests": [
+    {
+     "skill": "eoq_epq_quantity_discounts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_5_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s5",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_5_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s5",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_5_c",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(c)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s5",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_5_d",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(d)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s5",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_5_e",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(e)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s5",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_5_f",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(f)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s5",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_6",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6",
+   "marks": 12,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_7",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7",
+   "marks": 8,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 0.5
+    },
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_8_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8(a)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s8",
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 0.5
+    },
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_8_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8(b)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_ese2025_0c2231_s8",
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 0.5
+    },
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_9",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "9",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transportation_assignment",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_ese2025_0c2231_10",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0c22316c5529",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "10",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transportation_assignment",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_2f77b3_1",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_2f77b32a764e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "product_design_principles_tolerance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_378d3b_1",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_378d3b8fd51f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "inventory_functions_costs_abc_ved",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_378d3b_2",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_378d3b8fd51f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_378d3b_3",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_378d3b8fd51f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_formulation_graphical",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_378d3b_4_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_378d3b8fd51f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4(a)",
+   "marks": 7,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_378d3b_s4",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_378d3b_4_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_378d3b8fd51f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4(b)",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_378d3b_s4",
+   "tests": [
+    {
+     "skill": "simplex_dual_simplex_sensitivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_378d3b_5_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_378d3b8fd51f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "5(a)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_378d3b_s5",
+   "tests": [
+    {
+     "skill": "transportation_assignment",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_378d3b_5_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_378d3b8fd51f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "5(b)",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_378d3b_s5",
+   "tests": [
+    {
+     "skill": "transportation_assignment",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_3c3bec_1",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_3c3bec028ada",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "product_design_principles_tolerance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_3c3bec_2",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_3c3bec028ada",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "facility_location_evaluation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_3c3bec_3",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_3c3bec028ada",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3",
+   "marks": 8,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "break_even_elasticity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_3c3bec_4_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_3c3bec028ada",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_3c3bec_s4",
+   "tests": [
+    {
+     "skill": "forecast_smoothing_trend_seasonality",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_3c3bec_4_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_3c3bec028ada",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4(b)",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_3c3bec_s4",
+   "tests": [
+    {
+     "skill": "forecast_smoothing_trend_seasonality",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_3c3bec_4_c",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_3c3bec028ada",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4(c)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_3c3bec_s4",
+   "tests": [
+    {
+     "skill": "forecast_smoothing_trend_seasonality",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_4e1208_1_a",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_4e1208f0222e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_4e1208_s1",
+   "tests": [
+    {
+     "skill": "facility_location_evaluation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_4e1208_1_c",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_4e1208f0222e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_4e1208_s1",
+   "tests": [
+    {
+     "skill": "break_even_elasticity",
+     "w": 0.5
+    },
+    {
+     "skill": "facility_location_evaluation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_95a8c6_1_a",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_95a8c633aa4a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_95a8c6_s1",
+   "tests": [
+    {
+     "skill": "forecast_smoothing_trend_seasonality",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_95a8c6_1_b",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_95a8c633aa4a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_95a8c6_s1",
+   "tests": [
+    {
+     "skill": "forecast_smoothing_trend_seasonality",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_95a8c6_1_c",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_95a8c633aa4a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_95a8c6_s1",
+   "tests": [
+    {
+     "skill": "forecast_causal_time_series",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_95a8c6_1_d",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_95a8c633aa4a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(d)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_95a8c6_s1",
+   "tests": [
+    {
+     "skill": "forecast_smoothing_trend_seasonality",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_95a8c6_1_e",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_95a8c633aa4a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(e)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_95a8c6_s1",
+   "tests": [
+    {
+     "skill": "forecast_smoothing_trend_seasonality",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_assignment_95a8c6_1_f",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_95a8c633aa4a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(f)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_95a8c6_s1",
+   "tests": [
+    {
+     "skill": "forecast_smoothing_trend_seasonality",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_f771be_1_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(a)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s1",
+   "tests": [
+    {
+     "skill": "binomial_distribution",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_f771be_1_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s1",
+   "tests": [
+    {
+     "skill": "binomial_distribution",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_f771be_1_c",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(c)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s1",
+   "tests": [
+    {
+     "skill": "binomial_distribution",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_f771be_2_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(a)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s2",
+   "tests": [
+    {
+     "skill": "expectation_variance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_f771be_2_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s2",
+   "tests": [
+    {
+     "skill": "expectation_variance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_f771be_2_c",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(c)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s2",
+   "tests": [
+    {
+     "skill": "control_charts_capability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_f771be_2_d",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2(d)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s2",
+   "tests": [
+    {
+     "skill": "control_charts_capability",
+     "w": 0.5
+    },
+    {
+     "skill": "six_sigma_tqm_iso",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_f771be_4_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4(a)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s4",
+   "tests": [
+    {
+     "skill": "eoq_epq_quantity_discounts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex34_quiz_f771be_4_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4(b)",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s4",
+   "tests": [
+    {
+     "skill": "eoq_epq_quantity_discounts",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex34_ese2025_0401a5_2",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_0401a5ac7d31",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "acceptance sampling: producer and consumer risk"
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_3_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(a)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "value engineering: function analysis"
+  },
+  {
+   "id": "q_mex34_mse2025_917f1c_3_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_917f1c54ad6c",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(b)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "value engineering: use and esteem value"
+  },
+  {
+   "id": "q_mex34_assignment_4e1208_1_b",
+   "course_id": "MEX34",
+   "source_kind": "assignment",
+   "from_source": "src_4e1208f0222e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_assignment_4e1208_s1",
+   "missing": "centroid method for warehouse location"
+  },
+  {
+   "id": "q_mex34_quiz_f771be_3_a",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3(a)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s3",
+   "missing": "purpose of acceptance sampling"
+  },
+  {
+   "id": "q_mex34_quiz_f771be_3_b",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3(b)",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s3",
+   "missing": "types of acceptance sampling plans (single, double, sequential)"
+  },
+  {
+   "id": "q_mex34_quiz_f771be_3_c",
+   "course_id": "MEX34",
+   "source_kind": "pyq",
+   "from_source": "src_f771bea84c40",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3(c)",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex34_quiz_f771be_s3",
+   "missing": "AQL, LQL, LTPD and producer and consumer risk"
+  }
+ ]
+}

@@ -9,11 +9,11 @@
     {"id": "pr_intro", "name": "Introduction to pattern recognition", "source": "syllabus", "children": [
       {"id": "pr_system_design", "name": "Pattern recognition systems, learning types and approaches", "source": "syllabus", "requires": ["ml_definition_tasks"]},
       {"id": "decision_boundaries", "name": "Decision boundaries and discriminant functions", "source": "syllabus", "requires": ["pr_system_design"]},
-      {"id": "distance_metrics", "name": "Distance metrics: Euclidean, Manhattan, Mahalanobis, cosine", "source": "syllabus", "requires": ["matrix_inverse"]}
-    ]},
-    {"id": "pr_preprocessing", "name": "Pattern extraction and preprocessing", "source": "syllabus", "children": [
-      {"id": "pattern_representation", "name": "Representing patterns as feature vectors, strings and graphs", "source": "syllabus", "requires": ["pr_system_design"]},
-      {"id": "pr_normalization_noise", "name": "Normalisation and noise handling", "source": "syllabus", "requires": ["feature_scaling_encoding"]}
+      {"id": "distance_metrics", "name": "Distance metrics: Euclidean, Manhattan, Mahalanobis, cosine", "source": "syllabus", "requires": ["matrix_inverse"]},
+      {"id": "pr_preprocessing", "name": "Pattern extraction and preprocessing", "source": "syllabus", "children": [
+        {"id": "pattern_representation", "name": "Representing patterns as feature vectors, strings and graphs", "source": "syllabus", "requires": ["pr_system_design"]},
+        {"id": "pr_normalization_noise", "name": "Normalisation and noise handling", "source": "syllabus", "requires": ["feature_scaling_encoding"]}
+      ]}
     ]},
     {"id": "pr_classification", "name": "Pattern classification", "source": "syllabus", "children": [
       {"id": "bayes_decision_theory", "name": "Bayesian decision theory and minimum-risk classification", "requires": ["bayes_classifier", "decision_boundaries"]},
@@ -34,8 +34,7 @@
     ]},
     {"id": "pr_recent_advances", "name": "Recent advances", "source": "syllabus", "children": [
       {"id": "structural_pr", "name": "Structural and syntactic pattern recognition", "source": "syllabus", "requires": ["pattern_representation", "grammars_derivations"]},
-      {"id": "neuro_fuzzy", "name": "Fuzzy sets and neuro-fuzzy systems", "source": "syllabus", "requires": ["linear_discriminants_perceptron", "fuzzy_cmeans"]},
-      {"id": "pr_applications", "name": "Applications in image processing, speech recognition and data mining", "source": "syllabus", "requires": ["bayes_decision_theory"]}
+      {"id": "neuro_fuzzy", "name": "Fuzzy sets and neuro-fuzzy systems", "source": "syllabus", "requires": ["linear_discriminants_perceptron", "fuzzy_cmeans"]}
     ]}
   ]
 }

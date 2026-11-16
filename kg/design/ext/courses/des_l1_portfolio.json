@@ -1,0 +1,59 @@
+{
+ "course_id": "des_l1_portfolio",
+ "course_name": "Portfolio",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "des_l2_a_case_study",
+   "name": "A case study",
+   "children": [
+    {
+     "id": "des_a_case_study_problem",
+     "name": "Problem"
+    },
+    {
+     "id": "des_a_case_study_process",
+     "name": "Process"
+    },
+    {
+     "id": "des_decisions_and_trade_offs",
+     "name": "Decisions & trade-offs"
+    },
+    {
+     "id": "des_a_case_study_outcome",
+     "name": "Outcome"
+    },
+    {
+     "id": "des_a_case_study_storytelling",
+     "name": "Storytelling"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_design_critique_round",
+   "name": "Design critique round",
+   "children": [
+    {
+     "id": "des_presenting_work",
+     "name": "Presenting work"
+    },
+    {
+     "id": "des_giving_and_receiving_feedback",
+     "name": "Giving & receiving feedback"
+    },
+    {
+     "id": "des_defending_decisions",
+     "name": "Defending decisions"
+    },
+    {
+     "id": "des_design_critique_round_iterating",
+     "name": "Iterating"
+    }
+   ]
+  }
+ ]
+}

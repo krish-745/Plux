@@ -1,0 +1,94 @@
+{
+ "course_id": "x_l1_ml_system_design",
+ "course_name": "ML System Design",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_design_framework",
+   "name": "Design Framework",
+   "children": [
+    {
+     "ref": "lifecycle_discovery"
+    },
+    {
+     "id": "x_data_collection",
+     "name": "Data collection",
+     "requires": [
+      "ds_model_evaluation"
+     ]
+    },
+    {
+     "id": "x_feature_pipeline",
+     "name": "Feature pipeline"
+    },
+    {
+     "id": "x_model_choice",
+     "name": "Model choice",
+     "requires": [
+      "ds_model_evaluation",
+      "ml_definition_tasks"
+     ]
+    },
+    {
+     "id": "x_online_offline_evaluation",
+     "name": "Online/offline evaluation"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_scaling",
+   "name": "Scaling",
+   "children": [
+    {
+     "id": "x_latency_vs_accuracy",
+     "name": "Latency vs accuracy"
+    },
+    {
+     "id": "x_caching_predictions",
+     "name": "Caching predictions"
+    },
+    {
+     "id": "x_gpu_utilization",
+     "name": "GPU utilization"
+    },
+    {
+     "id": "x_cost_optimization",
+     "name": "Cost optimization"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_ml_system_design_design_problems",
+   "name": "Design Problems",
+   "children": [
+    {
+     "id": "x_recommendation_feed",
+     "name": "Recommendation feed"
+    },
+    {
+     "id": "x_search_ranking",
+     "name": "Search ranking"
+    },
+    {
+     "id": "x_fraud_detection",
+     "name": "Fraud detection"
+    },
+    {
+     "id": "x_ad_click_prediction",
+     "name": "Ad click prediction",
+     "requires": [
+      "dav_logistic_regression"
+     ]
+    },
+    {
+     "id": "x_rag_chatbot",
+     "name": "RAG chatbot"
+    }
+   ]
+  }
+ ]
+}

@@ -1,9 +1,13 @@
-"""kg/cs/seed/kg.seed.gz: the whole CSE graph in one file (kg/load_pg.py export_seed and load_seed).
+"""kg/<graph>/seed/kg.seed.gz: one whole graph in one file (kg/load_pg.py export_seed and load_seed).
+kg/common/seed holds the first year and the IDE/HSS pool, loaded once; the cs and me seeds load on top of it.
 
 - It is anonymous: no private term (.anonymity-local, substring match like scripts/anonymity-check.sh, which skips this
   binary file), no real course code, no email.
-- It is fresh: its row counts match what the current kg/ JSON loads, so a seed not re-exported after a change fails.
-- It loads into an empty database, refuses a second load, and reloads with reset (dev database; skipped when down).
+- It is fresh: the cs and common seeds together hold what the current kg/cs JSON loads, so a seed not re-exported after
+  a change fails.
+- common, cs and me load into one database with no key clash; cs and me refuse to load without common; a cs reset leaves
+  common; common refuses a reset under cs; an ME student's courses reach ME and first-year skills (test database
+  kb_test, tests/conftest.py; skipped when down).
 """
 import gzip
 import json
@@ -20,12 +24,17 @@ sys.path.insert(0, str(REPO / "kg"))
 pytestmark = pytest.mark.skipif(not SEED.exists(), reason="no seed exported")
 
 
-def seed_text():
-    return gzip.decompress(SEED.read_bytes()).decode("utf-8")
+def seed_path(graph):
+    return REPO / "kg" / graph / "seed" / "kg.seed.gz"
 
 
-def test_seed_is_anonymous():
-    text = seed_text()
+def seed_text(graph="cs"):
+    return gzip.decompress(seed_path(graph).read_bytes()).decode("utf-8")
+
+
+@pytest.mark.parametrize("graph", ["cs", "me", "common"])
+def test_seed_is_anonymous(graph):
+    text = seed_text(graph)
     local = REPO / ".anonymity-local"
     if local.exists():
         terms = [t.strip() for t in local.read_text(encoding="utf-8").splitlines() if t.strip() and not t.startswith("#")]
@@ -37,10 +46,10 @@ def test_seed_is_anonymous():
 
 
 def json_counts():
-    from build import build, load_items
+    from build import build, graph_files, load_items
     from load_pg import rows
     kg = REPO / "kg" / "cs"
-    courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(kg.glob("*/courses/*.json"))]
+    courses = [json.loads(p.read_text(encoding="utf-8")) for p in graph_files("*/courses/*.json", kg).values()]  # with kg/common
     graph, _, _, errors = build(courses)
     assert not errors
     programs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(kg.glob("*/program.json"))]
@@ -51,9 +60,9 @@ def json_counts():
             "kg_questions": len(d["questions"]), "kg_notes": len(d["notes"]), "kg_goals": len(d["goals"])}
 
 
-def seed_counts():
+def seed_counts(graph="cs"):
     counts, table = {}, None
-    for line in seed_text().splitlines():
+    for line in seed_text(graph).splitlines():
         if line.startswith("\\. "):
             table = line.split()[1]
             counts[table] = 0
@@ -63,31 +72,63 @@ def seed_counts():
 
 
 def test_seed_matches_the_json():
-    s = seed_counts()
+    cs, common = seed_counts("cs"), seed_counts("common")  # cs leaves out what common holds, so together they are kg/cs
     for table, n in json_counts().items():
-        assert s[table] == n, f"{table}: seed has {s[table]}, kg/ JSON has {n}: re-run build.py --load --reset --export-seed"
+        got = cs[table] + common[table]
+        assert got == n, f"{table}: seeds hold {got}, kg/ JSON has {n}: re-export common, then cs (build.py --load --reset --export-seed)"
 
 
-def test_seed_loads_refuses_and_resets():
+def test_seeds_share_a_database(test_dsn, monkeypatch):
     psycopg = pytest.importorskip("psycopg")
     from kb.db import migrate
+    import load_pg
     from load_pg import load_seed
-    try:
-        c = psycopg.connect("host=127.0.0.1 port=5432 dbname=kb user=kb password=kb", connect_timeout=3)
-    except Exception:
-        pytest.skip("database not running")
+
+    def load(graph, **kw):
+        monkeypatch.setattr(load_pg, "GRAPH", graph)
+        return load_seed(c, seed_path(graph), **kw)
+
+    def count(graph):
+        return c.execute("SELECT count(*) FROM kg_nodes WHERE graph = %s", (graph,)).fetchone()[0]
+
+    c = psycopg.connect(test_dsn)
     c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
     migrate(c)
-    counts = load_seed(c)
-    for table, n in counts.items():
-        got = c.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
-        assert got == n, (table, got, n)
-    assert c.execute("SELECT count(*) FROM kg_nodes").fetchone()[0] == counts["kg_nodes"]
+    with pytest.raises(SystemExit):  # cs sits on common
+        load("cs")
+    c.rollback()
+    counts = {g: load(g) for g in ("common", "cs", "me")}  # no key clash
+    for g, n in counts.items():
+        assert count(g) == n["kg_nodes"], g
     assert c.execute("SELECT count(*) FROM kg_notes WHERE document_id IS NULL").fetchone()[0] == 0
     assert c.execute("SELECT count(*) FROM kg_question_sources WHERE document_id IS NULL").fetchone()[0] == 0
-    assert c.execute("SELECT count(*) FROM kg_questions WHERE question_text IS NOT NULL").fetchone()[0] > 3000
-    with pytest.raises(SystemExit):
-        load_seed(c)
+    texts = "SELECT count(*) FROM kg_questions q JOIN kg_nodes n USING (id) WHERE n.graph = %s AND q.question_text IS NOT NULL"
+    assert c.execute(texts, ("cs",)).fetchone()[0] > 1000 and c.execute(texts, ("common",)).fetchone()[0] > 1000
+    with pytest.raises(SystemExit):  # a second load would overwrite admin edits
+        load("cs")
     c.rollback()
-    assert load_seed(c, reset=True)["kg_nodes"] == counts["kg_nodes"]
+    assert load("cs", reset=True)["kg_nodes"] == count("cs") and count("common") == counts["common"]["kg_nodes"]
+    with pytest.raises(SystemExit):  # emptying common would cascade away cs and me edges into it
+        load("common", reset=True)
+    c.rollback()
+    # an ME student: skills under the courses of the me programme, up the part_of edges
+    reach = c.execute("""WITH RECURSIVE up(skill, node) AS (
+                             SELECT n.id, n.id FROM kg_nodes n WHERE n.kind = 'skill'
+                             UNION SELECT up.skill, e.dst FROM up JOIN kg_edges e ON e.src = up.node AND e.type = 'part_of')
+                         SELECT n.graph, count(DISTINCT up.skill) FROM up JOIN kg_courses k ON k.id = up.node
+                         JOIN kg_nodes n ON n.id = up.skill WHERE 'me' = ANY(k.programmes) GROUP BY 1""").fetchall()
+    assert {g for g, n in reach if n} == {"me", "common"}, reach
     c.close()
+
+
+@pytest.mark.parametrize("graph", ["cs", "me", "common", "founder", "design"])
+def test_seed_holds_only_its_graph(graph):
+    """Graphs share one database (kb/migrations/007): every node in a graph's seed is tagged with that graph."""
+    path = seed_path(graph)
+    lines, table = [], None
+    for line in gzip.decompress(path.read_bytes()).decode("utf-8").splitlines():
+        if line.startswith(r"\. "):
+            table = line.split()[1]
+        elif table == "kg_nodes":
+            lines.append(line)
+    assert lines and {l.split("\t")[-1] for l in lines} == {graph}

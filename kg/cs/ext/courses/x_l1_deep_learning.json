@@ -1,0 +1,174 @@
+{
+ "course_id": "x_l1_deep_learning",
+ "course_name": "Deep Learning",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_neural_network_basics",
+   "name": "Neural Network Basics",
+   "children": [
+    {
+     "id": "x_neural_network_basics_perceptron",
+     "name": "Perceptron"
+    },
+    {
+     "ref": "mlp_architecture"
+    },
+    {
+     "id": "x_activation_functions",
+     "name": "Activation functions"
+    },
+    {
+     "ref": "backpropagation"
+    },
+    {
+     "id": "x_loss_functions",
+     "name": "Loss functions"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_training_techniques",
+   "name": "Training Techniques",
+   "children": [
+    {
+     "id": "x_weight_initialization",
+     "name": "Weight initialization",
+     "requires": [
+      "vanishing_exploding_gradients",
+      "x_dl_frameworks_pytorch"
+     ]
+    },
+    {
+     "id": "x_batch_norm",
+     "name": "Batch norm"
+    },
+    {
+     "id": "x_layer_norm",
+     "name": "Layer norm"
+    },
+    {
+     "ref": "dropout"
+    },
+    {
+     "id": "x_lr_scheduling",
+     "name": "LR scheduling"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_cnns",
+   "name": "CNNs",
+   "children": [
+    {
+     "id": "x_cnns_convolutions",
+     "name": "Convolutions",
+     "requires": [
+      "backpropagation",
+      "convolution_operation"
+     ]
+    },
+    {
+     "id": "x_cnns_pooling",
+     "name": "Pooling"
+    },
+    {
+     "id": "x_cnns_resnet",
+     "name": "ResNet"
+    },
+    {
+     "id": "x_cnns_vgg",
+     "name": "VGG"
+    },
+    {
+     "id": "x_cnns_efficientnet",
+     "name": "EfficientNet"
+    },
+    {
+     "id": "x_transfer_learning",
+     "name": "Transfer learning"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_rnns_and_sequence_models",
+   "name": "RNNs & Sequence Models",
+   "children": [
+    {
+     "ref": "rnn_bptt"
+    },
+    {
+     "ref": "lstm"
+    },
+    {
+     "ref": "gru"
+    },
+    {
+     "ref": "rnn_nlp_applications"
+    },
+    {
+     "id": "x_vanishing_gradients",
+     "name": "Vanishing gradients"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_transformers",
+   "name": "Transformers",
+   "children": [
+    {
+     "id": "x_self_attention",
+     "name": "Self-attention",
+     "requires": [
+      "backpropagation",
+      "self_attention"
+     ]
+    },
+    {
+     "id": "x_multi_head_attention",
+     "name": "Multi-head attention"
+    },
+    {
+     "ref": "positional_encoding"
+    },
+    {
+     "id": "x_encoder_decoder",
+     "name": "Encoder/decoder"
+    },
+    {
+     "id": "x_transformers_vit",
+     "name": "ViT"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_generative_models",
+   "name": "Generative Models",
+   "children": [
+    {
+     "ref": "autoencoders"
+    },
+    {
+     "id": "x_generative_models_vaes",
+     "name": "VAEs"
+    },
+    {
+     "id": "x_generative_models_gans",
+     "name": "GANs",
+     "requires": [
+      "generative_vs_discriminative",
+      "vae_variants"
+     ]
+    },
+    {
+     "id": "x_diffusion_models",
+     "name": "Diffusion models"
+    }
+   ]
+  }
+ ]
+}

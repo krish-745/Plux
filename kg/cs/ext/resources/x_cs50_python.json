@@ -31,25 +31,6 @@
    }
   },
   {
-   "id": "r_135243fa4092",
-   "title": "Week 4 Libraries - CS50's Introduction to Programming with Python",
-   "role": "teach",
-   "ord": 3,
-   "url": "https://cs50.harvard.edu/python/weeks/4/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_135243fa4092",
-   "covers": [
-    {
-     "skill": "x_modules_imports",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_af71ae6f5b6f",
    "title": "Week 8 Object-Oriented Programming - CS50's Introduction to Programming with Python",
    "role": "teach",
@@ -86,31 +67,12 @@
    "from_source": "xsrc_867f2d0e22fa",
    "covers": [
     {
-     "skill": "x_iterators_generators",
+     "skill": "x_python_generators",
      "w": 0.5
     },
     {
-     "skill": "x_list_comprehensions",
+     "skill": "x_data_structures",
      "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_bcd064509d53",
-   "title": "Lecture 0 - CS50's Introduction to Programming with Python",
-   "role": "teach",
-   "ord": 8,
-   "url": "https://cs50.harvard.edu/python/notes/0/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_bcd064509d53",
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 1
     }
    ],
    "review": {
@@ -188,25 +150,6 @@
    }
   },
   {
-   "id": "r_b8f331ac358b",
-   "title": "Lecture 4 - CS50's Introduction to Programming with Python",
-   "role": "teach",
-   "ord": 16,
-   "url": "https://cs50.harvard.edu/python/notes/4/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_b8f331ac358b",
-   "covers": [
-    {
-     "skill": "x_modules_imports",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_cc2c6ae3ffff",
    "title": "Lecture 5 - CS50's Introduction to Programming with Python",
    "role": "teach",
@@ -216,7 +159,7 @@
    "from_source": "xsrc_cc2c6ae3ffff",
    "covers": [
     {
-     "skill": "x_unit_tests",
+     "skill": "x_testing_unit",
      "w": 1
     }
    ],
@@ -235,7 +178,7 @@
    "from_source": "xsrc_2b2cba721d69",
    "covers": [
     {
-     "skill": "x_unit_tests",
+     "skill": "x_testing_unit",
      "w": 1
     }
    ],
@@ -260,25 +203,6 @@
     {
      "skill": "c_file_open_close",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2723b5757cc9",
-   "title": "Lecture 7 - CS50's Introduction to Programming with Python",
-   "role": "teach",
-   "ord": 22,
-   "url": "https://cs50.harvard.edu/python/notes/7/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_2723b5757cc9",
-   "covers": [
-    {
-     "skill": "x_regex_patterns",
-     "w": 1
     }
    ],
    "review": {
@@ -319,7 +243,7 @@
    "from_source": "xsrc_6e0fce193891",
    "covers": [
     {
-     "skill": "x_iterators_generators",
+     "skill": "x_python_generators",
      "w": 1
     }
    ],
@@ -668,7 +592,7 @@
    "from_source": "xsrc_3f5692887de6",
    "covers": [
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -714,7 +638,7 @@
    "from_source": "xsrc_af1b3e32898a",
    "covers": [
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -733,7 +657,7 @@
    "from_source": "xsrc_76037412f89f",
    "covers": [
     {
-     "skill": "x_dictionaries_key_value",
+     "skill": "x_data_structures",
      "w": 1
     }
    ],
@@ -781,25 +705,6 @@
     {
      "skill": "c_string_library",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_67e217c2cb7c",
-   "title": "Frank, Ian and Glenâs Letters - CS50's Introduction to Programming with Python",
-   "role": "teach",
-   "ord": 47,
-   "url": "https://cs50.harvard.edu/python/psets/4/figlet/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_67e217c2cb7c",
-   "covers": [
-    {
-     "skill": "x_third_party_libraries",
-     "w": 1
     }
    ],
    "review": {
@@ -894,7 +799,7 @@
    "from_source": "xsrc_b3774fcb428f",
    "covers": [
     {
-     "skill": "x_web_apis_json",
+     "skill": "x_apis_rest",
      "w": 1
     }
    ],
@@ -913,7 +818,7 @@
    "from_source": "xsrc_bea6cd0e67e5",
    "covers": [
     {
-     "skill": "x_unit_tests",
+     "skill": "x_testing_unit",
      "w": 1
     }
    ],
@@ -955,7 +860,7 @@
    "from_source": "xsrc_c6da92528203",
    "covers": [
     {
-     "skill": "x_unit_tests",
+     "skill": "x_testing_unit",
      "w": 1
     }
    ],
@@ -1057,25 +962,6 @@
    }
   },
   {
-   "id": "r_88d7b73f8338",
-   "title": "CS50 P-Shirt - CS50's Introduction to Programming with Python",
-   "role": "teach",
-   "ord": 59,
-   "url": "https://cs50.harvard.edu/python/psets/6/shirt/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_88d7b73f8338",
-   "covers": [
-    {
-     "skill": "x_command_line_args",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_c6f8a7b00b7e",
    "title": "NUMB3RS - CS50's Introduction to Programming with Python",
    "role": "teach",
@@ -1118,44 +1004,6 @@
     {
      "skill": "c_if_else",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_468aae04c65d",
-   "title": "Regular, um, Expressions - CS50's Introduction to Programming with Python",
-   "role": "teach",
-   "ord": 63,
-   "url": "https://cs50.harvard.edu/python/psets/7/um/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_468aae04c65d",
-   "covers": [
-    {
-     "skill": "x_regex_patterns",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_652abc9ed5da",
-   "title": "Response Validation - CS50's Introduction to Programming with Python",
-   "role": "teach",
-   "ord": 64,
-   "url": "https://cs50.harvard.edu/python/psets/7/response/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_652abc9ed5da",
-   "covers": [
-    {
-     "skill": "x_regex_patterns",
-     "w": 1
     }
    ],
    "review": {

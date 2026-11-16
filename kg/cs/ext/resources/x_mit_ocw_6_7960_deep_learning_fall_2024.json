@@ -28,26 +28,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_167cc91231fb",
-   "title": "Deep Learning: Lec 24. Inference Methods for Deep Learning captions",
-   "role": "video",
-   "ord": 0,
-   "url": "https://www.youtube.com/watch?v=mbgFTqKxR7A",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_approximate_inference_deep_learning",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4774
   },
   {
    "id": "r_1a7bec0b9a61",
@@ -66,7 +48,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3651
   },
   {
    "id": "r_22cba0df10f4",
@@ -89,7 +72,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4475
   },
   {
    "id": "r_252f55ea7d9a",
@@ -112,7 +96,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4878
   },
   {
    "id": "r_2b10804b3e8e",
@@ -135,7 +120,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4839
   },
   {
    "id": "r_3287f3395a24",
@@ -154,7 +140,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4864
   },
   {
    "id": "r_38644ae9c7d8",
@@ -177,7 +164,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4643
   },
   {
    "id": "r_41ddc6fa7ae8",
@@ -200,26 +188,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4698634c5e5d",
-   "title": "Deep Learning: Lec 12. Representation Learning: Similarity-Based captions",
-   "role": "video",
-   "ord": 0,
-   "url": "https://www.youtube.com/watch?v=yUh1fEGGdl4",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_contrastive_representation_learning",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 1739
   },
   {
    "id": "r_4a82630edaf9",
@@ -238,7 +208,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4830
   },
   {
    "id": "r_4f3323801da6",
@@ -257,7 +228,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4543
   },
   {
    "id": "r_51139dcb0a21",
@@ -269,33 +241,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_conditional_generative_models",
+     "skill": "x_generative_models_gans",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_6d9e74d01bd8",
-   "title": "Deep Learning: Lec 05. Architectures: Graphs captions",
-   "role": "video",
-   "ord": 0,
-   "url": "https://www.youtube.com/watch?v=0niIwb37nF0",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_gnn_message_passing",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4891
   },
   {
    "id": "r_71f4dc5a08f8",
@@ -318,7 +272,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 5036
   },
   {
    "id": "r_8aff27f9414f",
@@ -341,7 +296,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4855
   },
   {
    "id": "r_9c5f4f7de059",
@@ -353,14 +309,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_neural_scaling_laws",
+     "skill": "x_scaling_laws",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2302
   },
   {
    "id": "r_b19e1e96cdc1",
@@ -383,7 +340,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 5141
   },
   {
    "id": "r_b1cab5163c89",
@@ -406,7 +364,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4408
   },
   {
    "id": "r_b822064cff47",
@@ -425,7 +384,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 4961
   },
   {
    "id": "r_c346a011d84f",
@@ -437,14 +397,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_out_of_distribution_generalisation",
+     "skill": "x_data_drift",
      "w": 0.8
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3881
   },
   {
    "id": "r_e46f8dc9547f",
@@ -539,25 +500,6 @@
     {
      "skill": "positional_encoding",
      "w": 0.1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_3b5ab40fdbd4",
-   "title": "Lecture 5: Graph Neural Networks",
-   "role": "teach",
-   "ord": 6,
-   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec5_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_3b5ab40fdbd4",
-   "covers": [
-    {
-     "skill": "x_gnn_message_passing",
-     "w": 0.8
     }
    ],
    "review": {
@@ -681,25 +623,6 @@
    }
   },
   {
-   "id": "r_11bdb827080e",
-   "title": "Lecture 12: Similarity-Based Representation Learning",
-   "role": "teach",
-   "ord": 13,
-   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec12_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_11bdb827080e",
-   "covers": [
-    {
-     "skill": "x_contrastive_representation_learning",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_cdb640b02e8f",
    "title": "Lecture 14: Deep Generative Models I",
    "role": "teach",
@@ -782,7 +705,7 @@
    "from_source": "xsrc_44d46a8cc80b",
    "covers": [
     {
-     "skill": "x_out_of_distribution_generalisation",
+     "skill": "x_data_drift",
      "w": 0.8
     }
    ],
@@ -828,7 +751,7 @@
    "from_source": "xsrc_f025e970d572",
    "covers": [
     {
-     "skill": "x_neural_scaling_laws",
+     "skill": "x_scaling_laws",
      "w": 0.8
     }
    ],
@@ -853,25 +776,6 @@
     {
      "skill": "llm_finetuning",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_64cb81754528",
-   "title": "Lecture 24: Inference Methods for Deep Learning",
-   "role": "teach",
-   "ord": 24,
-   "url": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/resources/mit6_7960_f24_lec24_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_64cb81754528",
-   "covers": [
-    {
-     "skill": "x_approximate_inference_deep_learning",
-     "w": 0.8
     }
    ],
    "review": {

@@ -6,44 +6,5 @@
   "licence": null,
   "item": "distill:post--circuits-curve-circuits"
  },
- "resources": [
-  {
-   "id": "r_db15e9a10712",
-   "title": "article",
-   "role": "teach",
-   "ord": 2,
-   "url": "https://github.com/distillpub/post--circuits-curve-circuits/blob/225a57f76627c7962d1276139c061e92298decff/pages/article.md",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_db15e9a10712",
-   "covers": [
-    {
-     "skill": "x_circuits_reverse_engineering",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_87e705982d36",
-   "title": "index",
-   "role": "teach",
-   "ord": 4,
-   "url": "https://github.com/distillpub/post--circuits-curve-circuits/blob/225a57f76627c7962d1276139c061e92298decff/public/index.html",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_87e705982d36",
-   "covers": [
-    {
-     "skill": "x_circuits_reverse_engineering",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  }
- ]
+ "resources": []
 }

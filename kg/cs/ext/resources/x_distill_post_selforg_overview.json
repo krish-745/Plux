@@ -6,25 +6,5 @@
   "licence": null,
   "item": "distill:post--selforg-overview"
  },
- "resources": [
-  {
-   "id": "r_5d463a6827ea",
-   "title": "index",
-   "role": "teach",
-   "ord": 2,
-   "url": "https://github.com/distillpub/post--selforg-overview/blob/d865a1662bfd8013655cdbb4e3e0435ce0a09a7a/public/index.html",
-   "licence": "CC-BY-4.0",
-   "from_source": "xsrc_5d463a6827ea",
-   "covers": [
-    {
-     "skill": "x_ca_local_update_rules",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  }
- ]
+ "resources": []
 }

@@ -309,11 +309,7 @@
    "from_source": "xsrc_f6eb1a2b11ed",
    "covers": [
     {
-     "skill": "x_performance_improvement_techniques",
-     "w": 0.8
-    },
-    {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 0.2
     }
    ],
@@ -495,25 +491,6 @@
     {
      "skill": "reliable_data_transfer",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d422a3d33319",
-   "title": "Computer System Engineering, Lecture 12 In-Network Resource Management",
-   "role": "teach",
-   "ord": 27,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec12/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_d422a3d33319",
-   "covers": [
-    {
-     "skill": "x_router_queue_management",
-     "w": 0.8
     }
    ],
    "review": {
@@ -837,7 +814,7 @@
    "from_source": "xsrc_4f6f2eeaa289",
    "covers": [
     {
-     "skill": "x_security_threat_models",
+     "skill": "x_owasp_top_10",
      "w": 0.8
     }
    ],
@@ -856,7 +833,7 @@
    "from_source": "xsrc_15acbe88af1c",
    "covers": [
     {
-     "skill": "x_principal_authentication",
+     "skill": "x_password_hashing",
      "w": 0.8
     }
    ],
@@ -904,48 +881,6 @@
    }
   },
   {
-   "id": "r_bd71a1ac4e0c",
-   "title": "Computer System Engineering, Lecture 23 Network Security and Distributed Denial of Service (DDoS) Attacks",
-   "role": "teach",
-   "ord": 49,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec23/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_bd71a1ac4e0c",
-   "covers": [
-    {
-     "skill": "x_ddos_attacks",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ac0399c0dfd3",
-   "title": "Computer System Engineering, Lecture 24 Bitcoin",
-   "role": "teach",
-   "ord": 51,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec24/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_ac0399c0dfd3",
-   "covers": [
-    {
-     "skill": "x_digital_currency_bitcoin",
-     "w": 0.7
-    },
-    {
-     "skill": "x_tor_anonymity",
-     "w": 0.2
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_8feeb020d24f",
    "title": "Lecture 25 Outline",
    "role": "teach",
@@ -976,44 +911,6 @@
     {
      "skill": "public_key_basics",
      "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_44f251142bd9",
-   "title": "Computer System Engineering, Lecture 26 Policy vs. Mechanism",
-   "role": "teach",
-   "ord": 54,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec26/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_44f251142bd9",
-   "covers": [
-    {
-     "skill": "x_policy_vs_mechanism",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_3464b75ac791",
-   "title": "Botnets Assignment",
-   "role": "teach",
-   "ord": 55,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-13/botnets-assignment/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_3464b75ac791",
-   "covers": [
-    {
-     "skill": "x_botnets_domain_flux",
-     "w": 0.9
     }
    ],
    "review": {
@@ -1056,25 +953,6 @@
     {
      "skill": "replication_consistency_models",
      "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8137fba3ee84",
-   "title": "DARPA Assignment",
-   "role": "teach",
-   "ord": 60,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-5/darpa-assignment/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_8137fba3ee84",
-   "covers": [
-    {
-     "skill": "x_internet_design_survivability",
-     "w": 0.9
     }
    ],
    "review": {
@@ -1209,44 +1087,6 @@
    }
   },
   {
-   "id": "r_aaa26eb5b8b6",
-   "title": "Landmark Routing Assignment",
-   "role": "teach",
-   "ord": 69,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-5/landmark-routing-assignment/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_aaa26eb5b8b6",
-   "covers": [
-    {
-     "skill": "x_hierarchical_landmark_routing",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_75c4971c43da",
-   "title": "Log-Structured File System (LFS) Assignment",
-   "role": "teach",
-   "ord": 70,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-9/log-structured-file-system-lfs-assignment/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_75c4971c43da",
-   "covers": [
-    {
-     "skill": "x_log_structured_file_system",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_835c70369fe0",
    "title": "MapReduce Assignment",
    "role": "teach",
@@ -1266,44 +1106,6 @@
    }
   },
   {
-   "id": "r_cfe2d367ef5d",
-   "title": "Meltdown Assignment",
-   "role": "teach",
-   "ord": 72,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-14/meltdown-assignment/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_cfe2d367ef5d",
-   "covers": [
-    {
-     "skill": "x_speculative_side_channels",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b9c76b9f3e7f",
-   "title": "Memory Corruption Assignment",
-   "role": "teach",
-   "ord": 73,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-13/memory-corruption-assignment/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_b9c76b9f3e7f",
-   "covers": [
-    {
-     "skill": "x_memory_corruption_defences",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_dcec9c74d5e8",
    "title": "Raft Assignment",
    "role": "teach",
@@ -1315,44 +1117,6 @@
     {
      "skill": "consensus_paxos_raft",
      "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_31e89bfb7d66",
-   "title": "RON Assignment",
-   "role": "teach",
-   "ord": 76,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-6/ron-assignment/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_31e89bfb7d66",
-   "covers": [
-    {
-     "skill": "x_overlay_resilient_routing",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_6507bd4996d6",
-   "title": "Trusting Trust Assignment",
-   "role": "teach",
-   "ord": 77,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-14/trusting-trust-assignment/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_6507bd4996d6",
-   "covers": [
-    {
-     "skill": "x_trusting_software_provenance",
-     "w": 0.9
     }
    ],
    "review": {
@@ -1491,52 +1255,6 @@
     {
      "skill": "public_key_basics",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_22ad751719a3",
-   "title": "Week 13: Security Part III",
-   "role": "teach",
-   "ord": 84,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-13/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_22ad751719a3",
-   "covers": [
-    {
-     "skill": "x_botnets_domain_flux",
-     "w": 0.5
-    },
-    {
-     "skill": "x_ddos_attacks",
-     "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b0a3e731257d",
-   "title": "Week 14: Security Part IV",
-   "role": "teach",
-   "ord": 85,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-14/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_b0a3e731257d",
-   "covers": [
-    {
-     "skill": "x_tor_anonymity",
-     "w": 0.5
-    },
-    {
-     "skill": "x_speculative_side_channels",
-     "w": 0.4
     }
    ],
    "review": {
@@ -1687,25 +1405,6 @@
    }
   },
   {
-   "id": "r_dd639c987283",
-   "title": "Week 7: Networking Part III",
-   "role": "teach",
-   "ord": 92,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-7/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_dd639c987283",
-   "covers": [
-    {
-     "skill": "x_router_queue_management",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_a5c19d1ee253",
    "title": "Week 8: Distributed Systems Part I",
    "role": "teach",
@@ -1756,25 +1455,6 @@
    }
   },
   {
-   "id": "r_bb7568053cd1",
-   "title": "Why Cryptosystems Fail Assignment",
-   "role": "teach",
-   "ord": 95,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-12/why-cryptosystems-fail-assignment/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_bb7568053cd1",
-   "covers": [
-    {
-     "skill": "x_security_engineering_failures",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_f08b0695eccd",
    "title": "Computer System Engineering, BGP Routing",
    "role": "teach",
@@ -1803,64 +1483,7 @@
    "from_source": "xsrc_d87fc7f87f5f",
    "covers": [
     {
-     "skill": "x_design_trade_offs",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ce0a2a4bef1f",
-   "title": "Computer System Engineering, Design Project Preliminary Report",
-   "role": "teach",
-   "ord": 100,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18dppr/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_ce0a2a4bef1f",
-   "covers": [
-    {
-     "skill": "x_writing_design_reports",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2e2c34ca9a03",
-   "title": "Computer System Engineering, Design Project Preliminary Report Guidelines",
-   "role": "teach",
-   "ord": 101,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18dppr_writing/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_2e2c34ca9a03",
-   "covers": [
-    {
-     "skill": "x_writing_design_reports",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_254bab139bce",
-   "title": "Computer System Engineering, Design Project Presentation",
-   "role": "teach",
-   "ord": 102,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18dp_pres/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_254bab139bce",
-   "covers": [
-    {
-     "skill": "x_presenting_designs",
+     "skill": "x_trade_offs",
      "w": 0.9
     }
    ],
@@ -1908,25 +1531,6 @@
    }
   },
   {
-   "id": "r_24a484fc081b",
-   "title": "6.033S18 DP Peer Review",
-   "role": "practice",
-   "ord": 105,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18_dp_peerreview/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_24a484fc081b",
-   "covers": [
-    {
-     "skill": "x_peer_design_review",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_3d6a7504aad5",
    "title": "6.033S18 MapReduce Critique Worksheet 2017",
    "role": "practice",
@@ -1946,25 +1550,6 @@
    }
   },
   {
-   "id": "r_c11e48440edd",
-   "title": "6.033S18 Rubric for Critique 2017",
-   "role": "practice",
-   "ord": 107,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18_crit2rubric/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_c11e48440edd",
-   "covers": [
-    {
-     "skill": "x_critiquing_design_papers",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_0b5adfa363d3",
    "title": "Computer System Engineering, Networking Guide",
    "role": "practice",
@@ -1976,124 +1561,6 @@
     {
      "skill": "network_topologies",
      "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d1dd3d00edba",
-   "title": "Computer System Engineering, Quick Guide",
-   "role": "practice",
-   "ord": 109,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/guide/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_d1dd3d00edba",
-   "covers": [
-    {
-     "skill": "x_memory_corruption_defences",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4df5a66b3872",
-   "title": "Computer System Engineering, Tutorial 11 Peer Review",
-   "role": "practice",
-   "ord": 110,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18tut11/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_4df5a66b3872",
-   "covers": [
-    {
-     "skill": "x_peer_design_review",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2b69e8b8d2f5",
-   "title": "Computer System Engineering, Design Project Final Report",
-   "role": "practice",
-   "ord": 111,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18dpr/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_2b69e8b8d2f5",
-   "covers": [
-    {
-     "skill": "x_writing_final_design_report",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_6d96fc9f9460",
-   "title": "Computer System Engineering, Design Project Final Rubric",
-   "role": "practice",
-   "ord": 112,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18dpr_rubric/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_6d96fc9f9460",
-   "covers": [
-    {
-     "skill": "x_grading_design_reports",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_cfe8cf3dbb2a",
-   "title": "Computer System Engineering, Example Design Project Preliminary Report MASSRTTC",
-   "role": "practice",
-   "ord": 113,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18massrttc_dppr/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_cfe8cf3dbb2a",
-   "covers": [
-    {
-     "skill": "x_realtime_transit_design",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_08b016c8b7a0",
-   "title": "Computer System Engineering, Example Final Design Project Report MASSTTC",
-   "role": "practice",
-   "ord": 115,
-   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18massrttc_dpr/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_08b016c8b7a0",
-   "covers": [
-    {
-     "skill": "x_realtime_transit_design",
-     "w": 0.6
-    },
-    {
-     "skill": "x_writing_final_design_report",
-     "w": 0.3
     }
    ],
    "review": {

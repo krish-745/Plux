@@ -30,11 +30,11 @@
         {"id": "gibbs_sampling", "name": "Gibbs sampling", "requires": ["metropolis_hastings"]},
         {"id": "hamiltonian_monte_carlo", "name": "Efficient simulation: Hamiltonian Monte Carlo and NUTS", "source": "syllabus", "requires": ["metropolis_hastings", "gradient_descent"]},
         {"id": "mcmc_diagnostics", "name": "Convergence diagnostics: R-hat, effective sample size, trace plots", "requires": ["metropolis_hastings"]}
+      ]},
+      {"id": "bayesian_programming", "name": "Programming Bayesian models in R and Stan", "source": "syllabus", "children": [
+        {"id": "bayes_in_r", "name": "Programming Bayesian models in R", "source": "syllabus", "requires": ["grid_approximation"]},
+        {"id": "stan_programming", "name": "Writing Stan models and running them from R", "source": "syllabus", "requires": ["bayes_in_r", "hamiltonian_monte_carlo"]}
       ]}
-    ]},
-    {"id": "bayesian_programming", "name": "Programming Bayesian models in R and Stan", "source": "syllabus", "children": [
-      {"id": "bayes_in_r", "name": "Programming Bayesian models in R", "source": "syllabus", "requires": ["grid_approximation"]},
-      {"id": "stan_programming", "name": "Writing Stan models and running them from R", "source": "syllabus", "requires": ["bayes_in_r", "hamiltonian_monte_carlo"]}
     ]},
     {"id": "hierarchical_models", "name": "Hierarchical models", "source": "syllabus", "children": [
       {"id": "partial_pooling", "name": "Complete, no and partial pooling", "requires": ["normal_unknown_mean_variance"]},
@@ -43,7 +43,7 @@
     {"id": "model_checking_evaluation", "name": "Model checking and evaluation", "source": "syllabus", "children": [
       {"id": "posterior_predictive_checks", "name": "Posterior predictive checks", "source": "syllabus", "requires": ["posterior_predictive"]},
       {"id": "model_comparison_waic_loo", "name": "Model comparison with WAIC and LOO-CV", "source": "syllabus", "requires": ["posterior_predictive_checks", "train_test_split_cv"]},
-      {"id": "bayesian_case_studies", "name": "Case studies", "source": "syllabus", "requires": ["hierarchical_normal_model", "posterior_predictive_checks"]}
+      {"id": "bayesian_case_studies", "name": "Bayesian workflow on a real problem: model, fit, check and compare", "source": "inferred", "requires": ["hierarchical_normal_model", "posterior_predictive_checks"]}
     ]}
   ]
 }

@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_431_entrepreneurial_finance_spring_2011",
+  "name": "Entrepreneurial Finance",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-431-entrepreneurial-finance-spring-2011"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_77b8d1644bb6",
+   "title": "Lecture 15 notes",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/15-431-entrepreneurial-finance-spring-2011/resources/mit15_431s11_lec10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_77b8d1644bb6",
+   "covers": [
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

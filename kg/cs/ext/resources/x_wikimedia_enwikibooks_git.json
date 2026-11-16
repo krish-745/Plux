@@ -27,25 +27,6 @@
    }
   },
   {
-   "id": "r_3567ef334716",
-   "title": "Git/Submodules and Superprojects",
-   "role": "teach",
-   "ord": 2,
-   "url": "https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_3567ef334716",
-   "covers": [
-    {
-     "skill": "x_git_submodules",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_f3b58828324a",
    "title": "Git/Obtaining Git",
    "role": "teach",
@@ -236,25 +217,6 @@
    }
   },
   {
-   "id": "r_b5e15133902d",
-   "title": "Git/Gitosis",
-   "role": "teach",
-   "ord": 14,
-   "url": "https://en.wikibooks.org/wiki/Git/Gitosis",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_b5e15133902d",
-   "covers": [
-    {
-     "skill": "x_serving_git_access_control",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_07b14ac3ce1e",
    "title": "Git/Advanced",
    "role": "teach",
@@ -283,26 +245,7 @@
    "from_source": "xsrc_6f0c3c98be4f",
    "covers": [
     {
-     "skill": "x_code_review_gerrit",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_fc8306699203",
-   "title": "Git/git-daemon",
-   "role": "teach",
-   "ord": 18,
-   "url": "https://en.wikibooks.org/wiki/Git/git-daemon",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_fc8306699203",
-   "covers": [
-    {
-     "skill": "x_git_daemon_and_smart_http",
+     "skill": "coding_standards_reviews",
      "w": 0.9
     }
    ],

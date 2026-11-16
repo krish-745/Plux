@@ -17,7 +17,7 @@
    "from_source": "xsrc_b394961f6540",
    "covers": [
     {
-     "skill": "x_integrated_gradients",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -36,7 +36,7 @@
    "from_source": "xsrc_12fda56f869f",
    "covers": [
     {
-     "skill": "x_integrated_gradients",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -55,7 +55,7 @@
    "from_source": "xsrc_9d157d0af37c",
    "covers": [
     {
-     "skill": "x_integrated_gradients",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -74,7 +74,7 @@
    "from_source": "xsrc_1f906531a91d",
    "covers": [
     {
-     "skill": "x_integrated_gradients",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -93,7 +93,7 @@
    "from_source": "xsrc_5f9de74a5bd7",
    "covers": [
     {
-     "skill": "x_integrated_gradients",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -112,12 +112,8 @@
    "from_source": "xsrc_49abec6cbb20",
    "covers": [
     {
-     "skill": "x_saliency_attribution",
-     "w": 0.6
-    },
-    {
-     "skill": "x_saliency_sanity_checks",
-     "w": 0.3
+     "skill": "x_feature_importance",
+     "w": 0.9
     }
    ],
    "review": {
@@ -135,7 +131,7 @@
    "from_source": "xsrc_faf123f7948c",
    "covers": [
     {
-     "skill": "x_saliency_sanity_checks",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -154,7 +150,7 @@
    "from_source": "xsrc_c57bc76bdf16",
    "covers": [
     {
-     "skill": "x_integrated_gradients",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -173,7 +169,7 @@
    "from_source": "xsrc_5058a04e7401",
    "covers": [
     {
-     "skill": "x_saliency_sanity_checks",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -192,7 +188,7 @@
    "from_source": "xsrc_4a46afea3ffb",
    "covers": [
     {
-     "skill": "x_integrated_gradients",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -211,7 +207,7 @@
    "from_source": "xsrc_f46ca12d55a1",
    "covers": [
     {
-     "skill": "x_saliency_sanity_checks",
+     "skill": "x_feature_importance",
      "w": 0.8
     }
    ],
@@ -230,12 +226,8 @@
    "from_source": "xsrc_dead9815ac73",
    "covers": [
     {
-     "skill": "x_integrated_gradients",
-     "w": 0.6
-    },
-    {
-     "skill": "x_saliency_attribution",
-     "w": 0.3
+     "skill": "x_feature_importance",
+     "w": 0.9
     }
    ],
    "review": {
@@ -253,12 +245,8 @@
    "from_source": "xsrc_2a66510de335",
    "covers": [
     {
-     "skill": "x_integrated_gradients",
-     "w": 0.5
-    },
-    {
-     "skill": "x_saliency_attribution",
-     "w": 0.4
+     "skill": "x_feature_importance",
+     "w": 0.9
     }
    ],
    "review": {

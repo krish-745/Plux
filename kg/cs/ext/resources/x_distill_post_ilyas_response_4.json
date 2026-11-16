@@ -17,7 +17,7 @@
    "from_source": "xsrc_492307482e33",
    "covers": [
     {
-     "skill": "x_adversarial_examples",
+     "skill": "x_model_security",
      "w": 0.8
     }
    ],

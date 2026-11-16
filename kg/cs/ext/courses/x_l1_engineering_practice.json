@@ -1,0 +1,116 @@
+{
+ "course_id": "x_l1_engineering_practice",
+ "course_name": "Engineering Practice",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_version_control",
+   "name": "Version Control",
+   "children": [
+    {
+     "id": "x_git_branching",
+     "name": "Git branching"
+    },
+    {
+     "id": "x_rebase_vs_merge",
+     "name": "Rebase vs merge"
+    },
+    {
+     "id": "x_pr_workflow",
+     "name": "PR workflow"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_testing",
+   "name": "Testing",
+   "children": [
+    {
+     "id": "x_testing_unit",
+     "name": "Unit",
+     "requires": [
+      "x_component_lifecycle",
+      "x_testing_tdd"
+     ]
+    },
+    {
+     "id": "x_testing_integration",
+     "name": "Integration",
+     "requires": [
+      "testing_levels",
+      "x_node_js_express"
+     ]
+    },
+    {
+     "id": "x_testing_e2e",
+     "name": "E2E",
+     "requires": [
+      "testing_levels",
+      "x_testing_unit"
+     ]
+    },
+    {
+     "id": "x_testing_tdd",
+     "name": "TDD",
+     "requires": [
+      "testing_levels"
+     ]
+    },
+    {
+     "id": "x_testing_mocking",
+     "name": "Mocking",
+     "requires": [
+      "x_testing_unit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_debugging",
+   "name": "Debugging",
+   "children": [
+    {
+     "id": "x_debugging_profilers",
+     "name": "Profilers"
+    },
+    {
+     "id": "x_debugging_debuggers",
+     "name": "Debuggers",
+     "requires": [
+      "x_dom_manipulation"
+     ]
+    },
+    {
+     "id": "x_log_analysis",
+     "name": "Log analysis"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_process",
+   "name": "Process",
+   "children": [
+    {
+     "ref": "coding_standards_reviews"
+    },
+    {
+     "id": "x_agile_scrum",
+     "name": "Agile/Scrum"
+    },
+    {
+     "id": "x_process_documentation",
+     "name": "Documentation",
+     "requires": [
+      "software_architecture_styles",
+      "sqa",
+      "version_control_git"
+     ]
+    }
+   ]
+  }
+ ]
+}

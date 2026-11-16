@@ -919,7 +919,7 @@
    "from_source": "xsrc_c674bdf06552",
    "covers": [
     {
-     "skill": "x_interactive_web_visualisation",
+     "skill": "x_visualization_plotly",
      "w": 1
     }
    ],
@@ -1349,44 +1349,6 @@
    }
   },
   {
-   "id": "r_25669f79d32a",
-   "title": "README",
-   "role": "teach",
-   "ord": 77,
-   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/5-Data-Science-In-Cloud/18-Low-Code/README.md",
-   "licence": "MIT",
-   "from_source": "xsrc_25669f79d32a",
-   "covers": [
-    {
-     "skill": "x_low_code_automl",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_cfdc12b70ace",
-   "title": "assignment",
-   "role": "teach",
-   "ord": 78,
-   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/5-Data-Science-In-Cloud/18-Low-Code/assignment.md",
-   "licence": "MIT",
-   "from_source": "xsrc_cfdc12b70ace",
-   "covers": [
-    {
-     "skill": "x_low_code_automl",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_3664268fcba9",
    "title": "README",
    "role": "teach",
@@ -1396,7 +1358,7 @@
    "from_source": "xsrc_3664268fcba9",
    "covers": [
     {
-     "skill": "x_azure_ml_training",
+     "skill": "x_azure_ml",
      "w": 1
     }
    ],
@@ -1415,7 +1377,7 @@
    "from_source": "xsrc_bf430c8d50d7",
    "covers": [
     {
-     "skill": "x_azure_ml_training",
+     "skill": "x_azure_ml",
      "w": 1
     }
    ],
@@ -1434,7 +1396,7 @@
    "from_source": "xsrc_f32f81bb7da2",
    "covers": [
     {
-     "skill": "x_azure_ml_training",
+     "skill": "x_azure_ml",
      "w": 1
     }
    ],

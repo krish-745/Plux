@@ -40,7 +40,7 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_llm_benchmark_evaluation",
+     "skill": "x_llm_evaluation_benchmarks",
      "w": 0.6
     }
    ],

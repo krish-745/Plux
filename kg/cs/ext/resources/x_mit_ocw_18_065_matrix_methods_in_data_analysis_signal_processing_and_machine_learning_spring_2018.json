@@ -24,7 +24,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3134
   },
   {
    "id": "r_32235bf2fa3a",
@@ -47,7 +48,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2905
   },
   {
    "id": "r_ec514c4ddf7c",
@@ -66,7 +68,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2964
   },
   {
    "id": "r_f558f21a1f61",
@@ -89,7 +92,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2935
   },
   {
    "id": "r_a204e2f03c9f",
@@ -112,7 +116,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2727
   },
   {
    "id": "r_907a268a1884",
@@ -124,14 +129,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_svd",
+     "skill": "x_linear_algebra_svd",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3213
   },
   {
    "id": "r_092abed6910a",
@@ -154,7 +160,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2836
   },
   {
    "id": "r_ae74f26811d9",
@@ -166,14 +173,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_matrix_norms",
+     "skill": "x_vectors_and_matrices",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2961
   },
   {
    "id": "r_1923b051600c",
@@ -196,7 +204,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2991
   },
   {
    "id": "r_273961315867",
@@ -219,7 +228,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2976
   },
   {
    "id": "r_07c82d789cec",
@@ -242,7 +252,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3022
   },
   {
    "id": "r_1f7a4b00f7c0",
@@ -265,7 +276,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2967
   },
   {
    "id": "r_245734771c28",
@@ -277,14 +289,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_randomized_matrix_multiplication",
+     "skill": "x_matrix_multiplication",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3144
   },
   {
    "id": "r_9cec263c1efc",
@@ -307,7 +320,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3034
   },
   {
    "id": "r_df7dc92127a9",
@@ -319,14 +333,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_derivatives_matrix_functions",
+     "skill": "x_jacobian_hessian",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3051
   },
   {
    "id": "r_28f477902af1",
@@ -338,14 +353,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_derivatives_matrix_functions",
+     "skill": "x_jacobian_hessian",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2588
   },
   {
    "id": "r_6fa180b39b75",
@@ -357,14 +373,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_low_rank_approximation",
+     "skill": "x_linear_algebra_svd",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3033
   },
   {
    "id": "r_9e2e4bdfc419",
@@ -387,7 +404,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2940
   },
   {
    "id": "r_c73ec8abb437",
@@ -406,7 +424,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3133
   },
   {
    "id": "r_f4c5ce65c78a",
@@ -425,7 +444,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3224
   },
   {
    "id": "r_bbdc80a7e5ff",
@@ -437,14 +457,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_gradient_descent_condition",
+     "skill": "x_gradient_descent",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3163
   },
   {
    "id": "r_45ee910e397f",
@@ -467,26 +488,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0b2f8089c13a",
-   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 24: Linear Programming and Two-Person Games",
-   "role": "video",
-   "ord": 26,
-   "url": "https://www.youtube.com/watch?v=feb9j65Iz4w",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_linear_programming",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2941
   },
   {
    "id": "r_c2e7c8afafec",
@@ -505,7 +508,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3182
   },
   {
    "id": "r_a411feff7922",
@@ -524,7 +528,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3196
   },
   {
    "id": "r_dca3075130d4",
@@ -547,7 +552,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3158
   },
   {
    "id": "r_371a3758b2ec",
@@ -566,26 +572,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_8780514dbac5",
-   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 31: Eigenvectors of Circulant Matrices: Fourier Matrix",
-   "role": "video",
-   "ord": 31,
-   "url": "https://www.youtube.com/watch?v=1pFv7e9xtHo",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_fourier_matrix_circulant",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2992
   },
   {
    "id": "r_42f15794efea",
@@ -608,7 +596,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2838
   },
   {
    "id": "r_af08f556d564",
@@ -635,45 +624,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_fb5f374b0607",
-   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 34: Distance Matrices, Procrustes Problem",
-   "role": "video",
-   "ord": 34,
-   "url": "https://www.youtube.com/watch?v=0Qws8BuK3RQ",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_procrustes_distance",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1a0ced39ec13",
-   "title": "Matrix Methods in Data Analysis, Signal Processing, and Machine Learning: Lecture 35: Finding Clusters in Graphs",
-   "role": "video",
-   "ord": 35,
-   "url": "https://www.youtube.com/watch?v=cxTmmasBiC8",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_spectral_graph_clustering",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3367
   },
   {
    "id": "r_4865923c70f5",
@@ -696,7 +648,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 424
   },
   {
    "id": "r_344a2a761256",

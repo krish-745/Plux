@@ -6,11 +6,11 @@
   "ltpc": "3-0-0-3",
   "credits": 3,
   "topics": [
-    {"id": "blockchain_intro", "name": "Introduction and history", "source": "syllabus", "children": [
-      {"id": "blockchain_history", "name": "History: digital cash to Bitcoin", "source": "syllabus"},
-      {"id": "decentralization_trust", "name": "Decentralisation and trust without intermediaries", "requires": ["blockchain_history"]}
-    ]},
     {"id": "blockchain_foundations", "name": "Blockchain foundations", "source": "syllabus", "children": [
+      {"id": "blockchain_intro", "name": "Introduction and history", "source": "syllabus", "children": [
+        {"id": "blockchain_history", "name": "Digital cash before Bitcoin and the double-spending problem", "source": "inferred"},
+        {"id": "decentralization_trust", "name": "Decentralisation and trust without intermediaries", "requires": ["blockchain_history"]}
+      ]},
       {"id": "crypto_hash_properties", "name": "Cryptographic hash properties for blockchains", "requires": ["hashes_macs_signatures"]},
       {"id": "merkle_trees", "name": "Merkle trees", "requires": ["crypto_hash_properties", "binary_tree_representation"]},
       {"id": "blocks_chaining", "name": "Blocks, headers and hash chaining", "source": "syllabus", "requires": ["crypto_hash_properties"]},
@@ -23,7 +23,7 @@
     {"id": "blockchain_elements", "name": "Generic elements, features and types of blockchain", "source": "syllabus", "children": [
       {"id": "blockchain_elements_features", "name": "Elements and features: ledger, nodes, transactions, immutability", "source": "syllabus", "requires": ["blocks_chaining"]},
       {"id": "blockchain_types", "name": "Public, private and consortium blockchains", "source": "syllabus", "requires": ["blockchain_elements_features"]},
-      {"id": "blockchain_applications", "name": "Applications of blockchain technology", "source": "syllabus", "requires": ["blockchain_types"]}
+      {"id": "blockchain_applications", "name": "Blockchain use cases: when a blockchain beats a database", "source": "inferred", "requires": ["blockchain_types"]}
     ]},
     {"id": "bitcoin", "name": "Cryptocurrency and Bitcoin", "source": "syllabus", "children": [
       {"id": "bitcoin_transactions_utxo", "name": "Bitcoin transactions, UTXOs and scripts", "source": "syllabus", "requires": ["blocks_chaining", "hashes_macs_signatures"]},
@@ -42,7 +42,7 @@
       {"id": "blockchain_attacks", "name": "Attacks: 51%, double spending, selfish mining", "source": "syllabus", "requires": ["bitcoin_network_mining"]},
       {"id": "smart_contract_vulnerabilities", "name": "Smart-contract vulnerabilities: re-entrancy, overflow", "source": "syllabus", "requires": ["smart_contracts_solidity"]},
       {"id": "blockchain_privacy", "name": "Privacy: pseudonymity, mixing, zero-knowledge proofs", "source": "syllabus", "requires": ["bitcoin_transactions_utxo"]},
-      {"id": "blockchain_research_topics", "name": "Ongoing research: scalability, layer-2, interoperability", "source": "syllabus", "requires": ["proof_of_stake"]}
+      {"id": "blockchain_research_topics", "name": "Blockchain scalability: block size, layer-2 and interoperability", "source": "inferred", "requires": ["proof_of_stake"]}
     ]}
   ]
 }

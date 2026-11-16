@@ -19,11 +19,13 @@
     {"id": "combinational_circuits", "name": "Combinational logic circuits", "source": "syllabus", "children": [
       {"id": "adders_subtractors", "name": "Half and full adders, ripple-carry adder and subtractor", "requires": ["logic_gates", "binary_arithmetic"]},
       {"id": "carry_lookahead_adder", "name": "Carry-lookahead adder", "requires": ["adders_subtractors"]},
-      {"ref": "mux_demux"},
-      {"ref": "encoders_decoders"},
       {"id": "comparators", "name": "Magnitude comparators", "requires": ["logic_gates"]},
       {"id": "combinational_analysis_procedure", "name": "Analysing a combinational circuit: from gates to Boolean functions"},
-      {"id": "bcd_adder_multiplier", "name": "BCD adder, serial adder and binary multiplier"},
+      {"id": "bcd_adder_multiplier", "name": "BCD adder, serial adder and binary multiplier"}
+    ]},
+    {"id": "msi_components", "name": "Multiplexers, decoders and programmable logic", "children": [
+      {"ref": "mux_demux"},
+      {"ref": "encoders_decoders"},
       {"id": "programmable_logic_devices", "name": "Programmable logic: ROM, PLA and PAL"},
       {"id": "gate_delay_simulation", "name": "Gate delay models and timing simulation"}
     ]},
@@ -40,16 +42,18 @@
       {"id": "fsm_state_reduction", "name": "State reduction and state assignment", "requires": ["fsm_design"]}
     ]},
     {"id": "basic_computer_organization", "name": "Basic computer organisation and design", "source": "syllabus", "children": [
-      {"ref": "mips_arithmetic_memory"},
-      {"ref": "mips_branches_procedures"},
       {"id": "von_neumann_components", "name": "CPU, memory, I/O and the stored-program concept", "source": "syllabus"},
       {"id": "instruction_codes_formats", "name": "Instruction codes and formats", "source": "syllabus", "requires": ["von_neumann_components"]},
       {"id": "computer_registers", "name": "Computer registers: PC, IR, AC, MAR, MDR", "source": "syllabus", "requires": ["von_neumann_components", "registers_shift_registers"]},
-      {"id": "addressing_modes", "name": "Addressing modes", "requires": ["instruction_codes_formats"]},
       {"id": "instruction_cycle", "name": "Fetch-decode-execute: executing a complete instruction", "source": "syllabus", "requires": ["computer_registers", "instruction_codes_formats"]},
-      {"id": "assembly_basics", "name": "Assembly language programming basics", "source": "syllabus", "requires": ["addressing_modes"]},
       {"id": "cpu_performance_power", "name": "CPU performance: execution time, CPI, benchmarks and power"},
       {"id": "byte_ordering_endianness", "name": "Byte ordering: big- and little-endian"}
+    ]},
+    {"id": "isa_assembly", "name": "Instructions, addressing modes and assembly", "children": [
+      {"ref": "mips_arithmetic_memory"},
+      {"ref": "mips_branches_procedures"},
+      {"id": "addressing_modes", "name": "Addressing modes", "requires": ["instruction_codes_formats"]},
+      {"id": "assembly_basics", "name": "Assembly language programming basics", "source": "syllabus", "requires": ["addressing_modes"]}
     ]},
     {"id": "memory_organization", "name": "Memory organisation", "source": "syllabus", "children": [
       {"id": "memory_hierarchy", "name": "Memory hierarchy and locality", "source": "syllabus"},

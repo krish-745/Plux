@@ -17,11 +17,11 @@
    "from_source": "xsrc_61e845ddeeef",
    "covers": [
     {
-     "skill": "x_css_responsive_layout",
+     "skill": "x_responsive_design",
      "w": 0.5
     },
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.3
     }
    ],
@@ -59,7 +59,7 @@
    "from_source": "xsrc_cbae00d46b90",
    "covers": [
     {
-     "skill": "x_django_views_templates",
+     "skill": "x_django_fastapi",
      "w": 0.6
     }
    ],
@@ -101,11 +101,11 @@
    "from_source": "xsrc_d634c80c66e5",
    "covers": [
     {
-     "skill": "x_dom_events",
+     "skill": "x_javascript_and_dom_events",
      "w": 0.4
     },
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.4
     }
    ],
@@ -124,7 +124,7 @@
    "from_source": "xsrc_8a3caa27b43a",
    "covers": [
     {
-     "skill": "x_react_components_props",
+     "skill": "x_component_lifecycle",
      "w": 0.6
     }
    ],
@@ -185,16 +185,12 @@
    "from_source": "xsrc_4d6891465e27",
    "covers": [
     {
-     "skill": "x_html_document_structure",
+     "skill": "x_html_semantics",
      "w": 0.4
     },
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.3
-    },
-    {
-     "skill": "x_css_tooling",
-     "w": 0.2
     }
    ],
    "review": {
@@ -250,7 +246,7 @@
    "from_source": "xsrc_296136a8d1d3",
    "covers": [
     {
-     "skill": "x_django_views_templates",
+     "skill": "x_django_fastapi",
      "w": 0.6
     }
    ],
@@ -292,11 +288,11 @@
    "from_source": "xsrc_4d6bd5d7d29f",
    "covers": [
     {
-     "skill": "x_dom_events",
+     "skill": "x_javascript_and_dom_events",
      "w": 0.4
     },
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 0.4
     }
    ],
@@ -315,7 +311,7 @@
    "from_source": "xsrc_b20778ecc36a",
    "covers": [
     {
-     "skill": "x_react_components_props",
+     "skill": "x_component_lifecycle",
      "w": 0.6
     }
    ],
@@ -357,12 +353,8 @@
    "from_source": "xsrc_e146f3c2d6fa",
    "covers": [
     {
-     "skill": "x_html_form_submission",
-     "w": 0.6
-    },
-    {
-     "skill": "x_html_form_controls",
-     "w": 0.2
+     "skill": "x_html_semantics",
+     "w": 0.8
     }
    ],
    "review": {
@@ -380,7 +372,7 @@
    "from_source": "xsrc_fe1fd99000e0",
    "covers": [
     {
-     "skill": "x_django_views_templates",
+     "skill": "x_django_fastapi",
      "w": 0.6
     }
    ],
@@ -399,7 +391,7 @@
    "from_source": "xsrc_69f3f0c8fa20",
    "covers": [
     {
-     "skill": "x_django_models_forms",
+     "skill": "x_django_fastapi",
      "w": 0.8
     }
    ],
@@ -418,7 +410,7 @@
    "from_source": "xsrc_fcaded1ba900",
    "covers": [
     {
-     "skill": "x_fetch_api",
+     "skill": "x_promises_async_await",
      "w": 0.6
     }
    ],
@@ -437,11 +429,11 @@
    "from_source": "xsrc_1dcc923e00b4",
    "covers": [
     {
-     "skill": "x_django_views_templates",
+     "skill": "x_django_fastapi",
      "w": 0.4
     },
     {
-     "skill": "x_fetch_api",
+     "skill": "x_promises_async_await",
      "w": 0.4
     }
    ],

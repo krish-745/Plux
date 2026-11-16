@@ -1,0 +1,1938 @@
+{
+ "stems": [
+  {
+   "id": "q_mex24_assignment_278702_s10",
+   "from_source": "src_2787028cec12",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_s5",
+   "from_source": "src_65b7e078fd32",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex24_other_c10fd2_s10",
+   "from_source": "src_c10fd267a277",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_s5",
+   "from_source": "src_e3a652f451a0",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex24_other_0af276_11",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coring_segregation",
+     "w": 0.6
+    },
+    {
+     "skill": "grain_growth_solidification",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_2",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "grain_growth_solidification",
+     "w": 0.6
+    },
+    {
+     "skill": "coring_segregation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_3",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_4",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_5",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 0.6
+    },
+    {
+     "skill": "grain_growth_solidification",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_6",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coring_segregation",
+     "w": 0.6
+    },
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_7",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "electron_beam_welding",
+     "w": 0.5
+    },
+    {
+     "skill": "grain_growth_solidification",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_8",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coring_segregation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_9",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "grain_growth_solidification",
+     "w": 0.6
+    },
+    {
+     "skill": "coring_segregation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_10",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_11b",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "11b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "arc_welding_power_characteristics",
+     "w": 0.6
+    },
+    {
+     "skill": "mig_tig_principles",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_12",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "joining_process_selection",
+     "w": 0.5
+    },
+    {
+     "skill": "mmaw_saw_principles",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_18",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "18",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "resistance_seam_spot_projection_welding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_14",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "14",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "arc_welding_power_characteristics",
+     "w": 0.5
+    },
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_15",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "15",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_a16",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "A16",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_0af276_14b",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_0af27691ee91",
+   "exam": "Other",
+   "year": null,
+   "number": "14b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "arc_welding_power_characteristics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_1",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nucleation_undercooling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_2",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_3",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_4",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 0.7
+    },
+    {
+     "skill": "fluidity_risers_chills_chaplets",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_5",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 0.6
+    },
+    {
+     "skill": "fluidity_risers_chills_chaplets",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_5b",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 0.7
+    },
+    {
+     "skill": "fluidity_risers_chills_chaplets",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_7",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_8",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_9",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_10_i",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "10(i)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_assignment_278702_s10",
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_10_ii",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "10(ii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_assignment_278702_s10",
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_11",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_12",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fluidity_risers_chills_chaplets",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_assignment_278702_13",
+   "course_id": "MEX24",
+   "source_kind": "assignment",
+   "from_source": "src_2787028cec12",
+   "exam": "Assignment",
+   "year": null,
+   "number": "13",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 0.5
+    },
+    {
+     "skill": "fluidity_risers_chills_chaplets",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_1a",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "1a",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plastic_deformation_flow_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_1b",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "1b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "drawing_extrusion_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_2",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sheet_metal_load_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_3",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "drawing_extrusion_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_4",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "drawing_extrusion_processes",
+     "w": 0.6
+    },
+    {
+     "skill": "plastic_deformation_flow_stress",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_5a",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "5a",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "drawing_extrusion_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_5b",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "5b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plastic_deformation_flow_stress",
+     "w": 0.5
+    },
+    {
+     "skill": "drawing_extrusion_processes",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_6",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_forging_rolling_swaging",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_7",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_forging_rolling_swaging",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_8",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_forging_rolling_swaging",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_9",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_forging_rolling_swaging",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_11",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_load_slab_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_12",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_load_slab_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_13",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "13",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_load_slab_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_10",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_forging_rolling_swaging",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_420e29_14",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_420e291373b5",
+   "exam": "Other",
+   "year": null,
+   "number": "14",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_load_slab_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_1",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_65b7e078fd32",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nucleation_undercooling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_2",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_65b7e078fd32",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_3",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_65b7e078fd32",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_4",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_65b7e078fd32",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fluidity_risers_chills_chaplets",
+     "w": 0.5
+    },
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_5_a",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_65b7e078fd32",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_mse2025_65b7e0_s5",
+   "tests": [
+    {
+     "skill": "grain_growth_solidification",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_5_b",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_65b7e078fd32",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_mse2025_65b7e0_s5",
+   "tests": [
+    {
+     "skill": "gas_shrinkage_defects",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_5_c",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_65b7e078fd32",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(c)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_mse2025_65b7e0_s5",
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_5_d",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_65b7e078fd32",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(d)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_mse2025_65b7e0_s5",
+   "tests": [
+    {
+     "skill": "coring_segregation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_mse2025_65b7e0_5_e",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_65b7e078fd32",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(e)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_mse2025_65b7e0_s5",
+   "tests": [
+    {
+     "skill": "fluidity_risers_chills_chaplets",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_quiz2025_88521e_1",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_88521e4b0a14",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_quiz2025_88521e_2",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_88521e4b0a14",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_1",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nucleation_undercooling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_2",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_3",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_4",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_6",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_7",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_8",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sprue_runner_gate_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_8b",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "8b",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_9",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "9",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_10_i",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "10(i)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_other_c10fd2_s10",
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_10_ii",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "10(ii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_other_c10fd2_s10",
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_11",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "11",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_12",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "12",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fluidity_risers_chills_chaplets",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_other_c10fd2_13",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_c10fd267a277",
+   "exam": "Other",
+   "year": null,
+   "number": "13",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fluidity_risers_chills_chaplets",
+     "w": 0.5
+    },
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_1",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 16,
+   "paper_marks": 88,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_2",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 16,
+   "paper_marks": 88,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "solidification_heat_transfer_phase_change",
+     "w": 0.6
+    },
+    {
+     "skill": "arc_welding_power_characteristics",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_3",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 16,
+   "paper_marks": 88,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "drawing_extrusion_processes",
+     "w": 0.5
+    },
+    {
+     "skill": "bulk_load_slab_method",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_4",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 16,
+   "paper_marks": 88,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bulk_forging_rolling_swaging",
+     "w": 0.7
+    },
+    {
+     "skill": "bulk_load_slab_method",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_5_a",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": 6,
+   "paper_marks": 88,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_ese2025_e3a652_s5",
+   "tests": [
+    {
+     "skill": "sheet_bending_deep_drawing_spinning",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_5_b",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": 6,
+   "paper_marks": 88,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_ese2025_e3a652_s5",
+   "tests": [
+    {
+     "skill": "sheet_bending_deep_drawing_spinning",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_5_c",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(c)",
+   "marks": 6,
+   "paper_marks": 88,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_ese2025_e3a652_s5",
+   "tests": [
+    {
+     "skill": "powder_metallurgy_applications",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_5_d",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(d)",
+   "marks": 6,
+   "paper_marks": 88,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_ese2025_e3a652_s5",
+   "tests": [
+    {
+     "skill": "metal_powder_production_properties",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_5_e",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(e)",
+   "marks": 6,
+   "paper_marks": 88,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_ese2025_e3a652_s5",
+   "tests": [
+    {
+     "skill": "joining_process_selection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex24_ese2025_e3a652_5_f",
+   "course_id": "MEX24",
+   "source_kind": "pyq",
+   "from_source": "src_e3a652f451a0",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(f)",
+   "marks": 6,
+   "paper_marks": 88,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex24_ese2025_e3a652_s5",
+   "tests": [
+    {
+     "skill": "brazing_soldering_filler_metals",
+     "w": 0.5
+    },
+    {
+     "skill": "joining_process_selection",
+     "w": 0.5
+    }
+   ]
+  }
+ ],
+ "unmatched": []
+}

@@ -38,7 +38,7 @@
       {"id": "online_randomized_lp", "name": "Randomised and online algorithms for LPs", "source": "syllabus", "requires": ["las_vegas_monte_carlo", "weak_strong_duality"]},
       {"id": "matroids", "name": "Matroids and the greedy algorithm", "source": "syllabus", "requires": ["greedy_choice_property", "span_linear_independence"]},
       {"id": "t_joins", "name": "T-joins", "source": "syllabus", "requires": ["min_cost_perfect_matching"]},
-      {"id": "co_game_theory", "name": "Applications to game theory", "source": "syllabus", "requires": ["game_as_lp", "weak_strong_duality"]}
+      {"id": "co_game_theory", "name": "Zero-sum games and the minimax theorem via LP duality", "source": "inferred", "requires": ["game_as_lp", "weak_strong_duality"]}
     ]}
   ]
 }

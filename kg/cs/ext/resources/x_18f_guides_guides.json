@@ -8,44 +8,6 @@
  },
  "resources": [
   {
-   "id": "r_59d7017d0055",
-   "title": "interview reminders",
-   "role": "teach",
-   "ord": 6,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/_includes/eng-hiring/interview-reminders.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_59d7017d0055",
-   "covers": [
-    {
-     "skill": "x_moderated_interviews",
-     "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_7ed93e007c15",
-   "title": "affinity mapping",
-   "role": "teach",
-   "ord": 7,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/_includes/methods/markdown/affinity-mapping.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_7ed93e007c15",
-   "covers": [
-    {
-     "skill": "x_affinity_mapping",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_1ac86ba2074d",
    "title": "checklist",
    "role": "teach",
@@ -55,7 +17,7 @@
    "from_source": "xsrc_1ac86ba2074d",
    "covers": [
     {
-     "skill": "x_accessibility_testing",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.8
     }
    ],
@@ -74,7 +36,7 @@
    "from_source": "xsrc_55a427ef1638",
    "covers": [
     {
-     "skill": "x_color_contrast",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -93,7 +55,7 @@
    "from_source": "xsrc_d8dbced40820",
    "covers": [
     {
-     "skill": "x_accessible_forms",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -112,7 +74,7 @@
    "from_source": "xsrc_02385a6981e7",
    "covers": [
     {
-     "skill": "x_semantic_heading_structure",
+     "skill": "x_html_semantics",
      "w": 1
     }
    ],
@@ -131,7 +93,7 @@
    "from_source": "xsrc_1df80cdd12df",
    "covers": [
     {
-     "skill": "x_image_alt_text",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -150,7 +112,7 @@
    "from_source": "xsrc_44bb135edd20",
    "covers": [
     {
-     "skill": "x_keyboard_accessibility",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -169,7 +131,7 @@
    "from_source": "xsrc_f71ddf706b4d",
    "covers": [
     {
-     "skill": "x_a11y_semantic_aria",
+     "skill": "x_performance_and_a11y_aria",
      "w": 0.8
     }
    ],
@@ -188,7 +150,7 @@
    "from_source": "xsrc_c7db87ce2ba6",
    "covers": [
     {
-     "skill": "x_accessible_data_tables",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -343,120 +305,6 @@
    }
   },
   {
-   "id": "r_6d7bf6e87fab",
-   "title": "be concise",
-   "role": "teach",
-   "ord": 54,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-approach/be-concise.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_6d7bf6e87fab",
-   "covers": [
-    {
-     "skill": "x_plain_language",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_94a36529bdd6",
-   "title": "plain language",
-   "role": "teach",
-   "ord": 59,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-approach/plain-language.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_94a36529bdd6",
-   "covers": [
-    {
-     "skill": "x_plain_language",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_93d8c51b4c49",
-   "title": "active voice",
-   "role": "teach",
-   "ord": 62,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-style/active-voice.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_93d8c51b4c49",
-   "covers": [
-    {
-     "skill": "x_active_voice",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_5ce32bfc545f",
-   "title": "inclusive language",
-   "role": "teach",
-   "ord": 64,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-style/inclusive-language.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_5ce32bfc545f",
-   "covers": [
-    {
-     "skill": "x_inclusive_language",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_abe6437e46d9",
-   "title": "style guides",
-   "role": "teach",
-   "ord": 70,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-style/style-guides.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_abe6437e46d9",
-   "covers": [
-    {
-     "skill": "x_project_style_guides",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_e47ee07e1983",
-   "title": "technical and interface writing",
-   "role": "teach",
-   "ord": 71,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-style/technical-and-interface-writing.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_e47ee07e1983",
-   "covers": [
-    {
-     "skill": "x_interface_text",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_dbbfc0d66c40",
    "title": "introduction",
    "role": "teach",
@@ -503,63 +351,6 @@
    }
   },
   {
-   "id": "r_63421aa6f89e",
-   "title": "software solutions",
-   "role": "teach",
-   "ord": 80,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/derisking-government-tech/home/software-solutions.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_63421aa6f89e",
-   "covers": [
-    {
-     "skill": "x_build_vs_buy",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_df0acf88ed29",
-   "title": "vendor management",
-   "role": "teach",
-   "ord": 81,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/derisking-government-tech/home/vendor-management.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_df0acf88ed29",
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_e730a6f1c260",
-   "title": "evaluate bids",
-   "role": "teach",
-   "ord": 82,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/derisking-government-tech/resources/evaluate-bids.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_e730a6f1c260",
-   "covers": [
-    {
-     "skill": "x_vendor_proposal_evaluation",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_9f8a061fb180",
    "title": "quality indicators",
    "role": "teach",
@@ -579,44 +370,6 @@
    }
   },
   {
-   "id": "r_356ab33e5435",
-   "title": "6 appendix",
-   "role": "teach",
-   "ord": 95,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/derisking/federal-field-guide/6-appendix.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_356ab33e5435",
-   "covers": [
-    {
-     "skill": "x_vendor_proposal_evaluation",
-     "w": 0.4
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1debb7d5d6e0",
-   "title": "qasp",
-   "role": "teach",
-   "ord": 96,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/derisking/qasp.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_1debb7d5d6e0",
-   "covers": [
-    {
-     "skill": "x_vendor_performance_monitoring",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_d820692d6db8",
    "title": "code review",
    "role": "teach",
@@ -626,7 +379,7 @@
    "from_source": "xsrc_d820692d6db8",
    "covers": [
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 0.6
     }
    ],
@@ -645,7 +398,7 @@
    "from_source": "xsrc_6ef70c86bce0",
    "covers": [
     {
-     "skill": "x_css_selectors_cascade",
+     "skill": "x_css_flexbox_grid",
      "w": 0.6
     }
    ],
@@ -683,7 +436,7 @@
    "from_source": "xsrc_ddda1702c91f",
    "covers": [
     {
-     "skill": "x_node_runtime",
+     "skill": "x_node_js_express",
      "w": 0.5
     }
    ],
@@ -702,7 +455,7 @@
    "from_source": "xsrc_0437a23733e2",
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.7
     }
    ],
@@ -740,7 +493,7 @@
    "from_source": "xsrc_0561111533b2",
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1
     }
    ],
@@ -759,45 +512,7 @@
    "from_source": "xsrc_70955562f1c3",
    "covers": [
     {
-     "skill": "x_incident_reports",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0c85cfdc0935",
-   "title": "on call",
-   "role": "teach",
-   "ord": 129,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/our-approach/on-call.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_0c85cfdc0935",
-   "covers": [
-    {
-     "skill": "x_on_call_support",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_ae0fc8409318",
-   "title": "release checklist",
-   "role": "teach",
-   "ord": 132,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/our-approach/release-checklist.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_ae0fc8409318",
-   "covers": [
-    {
-     "skill": "x_launch_checklist",
+     "skill": "x_process_documentation",
      "w": 1
     }
    ],
@@ -858,7 +573,7 @@
    "from_source": "xsrc_90705108b2b8",
    "covers": [
     {
-     "skill": "x_content_security_policy",
+     "skill": "x_web_security_xss",
      "w": 1
     }
    ],
@@ -877,26 +592,7 @@
    "from_source": "xsrc_4a0521adba03",
    "covers": [
     {
-     "skill": "x_dependency_vulnerabilities",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_bb913a10521c",
-   "title": "incident response drills",
-   "role": "teach",
-   "ord": 138,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/security/incident-response-drills.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_bb913a10521c",
-   "covers": [
-    {
-     "skill": "x_incident_response_drills",
+     "skill": "x_owasp_top_10",
      "w": 1
     }
    ],
@@ -915,7 +611,7 @@
    "from_source": "xsrc_483443318219",
    "covers": [
     {
-     "skill": "x_output_encoding_xss",
+     "skill": "x_web_security_xss",
      "w": 1
     }
    ],
@@ -934,7 +630,7 @@
    "from_source": "xsrc_e7a2a0e895d7",
    "covers": [
     {
-     "skill": "x_secrets_management",
+     "skill": "x_token_security",
      "w": 1
     }
    ],
@@ -953,7 +649,7 @@
    "from_source": "xsrc_a1db12c9c36e",
    "covers": [
     {
-     "skill": "x_accessibility_testing",
+     "skill": "x_performance_and_a11y_aria",
      "w": 1
     }
    ],
@@ -972,7 +668,7 @@
    "from_source": "xsrc_be9e8e16ae54",
    "covers": [
     {
-     "skill": "x_cross_browser_testing",
+     "skill": "x_testing_e2e",
      "w": 1
     }
    ],
@@ -991,7 +687,7 @@
    "from_source": "xsrc_59fdae082b1e",
    "covers": [
     {
-     "skill": "x_continuous_deployment",
+     "skill": "x_github_actions",
      "w": 1
     }
    ],
@@ -1010,7 +706,7 @@
    "from_source": "xsrc_a4af48ef3eb1",
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 0.5
     }
    ],
@@ -1081,44 +777,6 @@
    }
   },
   {
-   "id": "r_8d9e367732da",
-   "title": "affinity mapping",
-   "role": "teach",
-   "ord": 156,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/affinity-mapping.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_8d9e367732da",
-   "covers": [
-    {
-     "skill": "x_affinity_mapping",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_a35b4754cf3d",
-   "title": "journey mapping",
-   "role": "teach",
-   "ord": 164,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/journey-mapping.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_a35b4754cf3d",
-   "covers": [
-    {
-     "skill": "x_user_journey_mapping",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_ad9ee15b0200",
    "title": "user stories",
    "role": "teach",
@@ -1130,63 +788,6 @@
     {
      "skill": "user_stories",
      "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_9d8a1711b612",
-   "title": "cognitive walkthrough",
-   "role": "teach",
-   "ord": 175,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/discover/cognitive-walkthrough.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_9d8a1711b612",
-   "covers": [
-    {
-     "skill": "x_heuristic_evaluation",
-     "w": 0.7
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_381c1c00d8af",
-   "title": "heuristic evaluation",
-   "role": "teach",
-   "ord": 180,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/discover/heuristic-evaluation.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_381c1c00d8af",
-   "covers": [
-    {
-     "skill": "x_heuristic_evaluation",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_6ce310e4e99b",
-   "title": "kj method",
-   "role": "teach",
-   "ord": 183,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/discover/kj-method.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_6ce310e4e99b",
-   "covers": [
-    {
-     "skill": "x_affinity_mapping",
-     "w": 0.7
     }
    ],
    "review": {
@@ -1214,367 +815,6 @@
    }
   },
   {
-   "id": "r_e70db4c16687",
-   "title": "privacy",
-   "role": "teach",
-   "ord": 190,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/fundamentals/privacy.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_e70db4c16687",
-   "covers": [
-    {
-     "skill": "x_research_ethics_privacy",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b0b1d1683129",
-   "title": "prototyping",
-   "role": "teach",
-   "ord": 195,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/make/prototyping.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_b0b1d1683129",
-   "covers": [
-    {
-     "skill": "x_prototyping",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_750c65254cfe",
-   "title": "wireframing",
-   "role": "teach",
-   "ord": 196,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/make/wireframing.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_750c65254cfe",
-   "covers": [
-    {
-     "skill": "x_wireframing",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c04d6b6a3c83",
-   "title": "metrics",
-   "role": "teach",
-   "ord": 202,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/validate/metrics.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_c04d6b6a3c83",
-   "covers": [
-    {
-     "skill": "x_success_metrics",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d0763388e656",
-   "title": "usability testing",
-   "role": "teach",
-   "ord": 204,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/validate/usability-testing.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_d0763388e656",
-   "covers": [
-    {
-     "skill": "x_usability_testing",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_db0c147f069a",
-   "title": "measure",
-   "role": "teach",
-   "ord": 217,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/product/deliver/measure.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_db0c147f069a",
-   "covers": [
-    {
-     "skill": "x_success_metrics",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c2cea3d8f9bc",
-   "title": "vendor",
-   "role": "teach",
-   "ord": 227,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/product/partners/vendor.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_c2cea3d8f9bc",
-   "covers": [
-    {
-     "skill": "x_vendor_performance_monitoring",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_eda520174697",
-   "title": "build a prototype",
-   "role": "teach",
-   "ord": 229,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/design/build-a-prototype.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_eda520174697",
-   "covers": [
-    {
-     "skill": "x_prototyping",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f0ccb8d2cb5b",
-   "title": "do",
-   "role": "teach",
-   "ord": 241,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/research/do.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_f0ccb8d2cb5b",
-   "covers": [
-    {
-     "skill": "x_usability_testing",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_fa35cb10e7a2",
-   "title": "ethics",
-   "role": "teach",
-   "ord": 242,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/research/ethics.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_fa35cb10e7a2",
-   "covers": [
-    {
-     "skill": "x_research_ethics_privacy",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b272d96c2905",
-   "title": "legal",
-   "role": "teach",
-   "ord": 244,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/research/legal.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_b272d96c2905",
-   "covers": [
-    {
-     "skill": "x_research_ethics_privacy",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b1d38b2aa0c1",
-   "title": "plan",
-   "role": "teach",
-   "ord": 246,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/research/plan.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_b1d38b2aa0c1",
-   "covers": [
-    {
-     "skill": "x_research_planning",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_2d51aefa6213",
-   "title": "privacy",
-   "role": "teach",
-   "ord": 247,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/research/privacy.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_2d51aefa6213",
-   "covers": [
-    {
-     "skill": "x_research_ethics_privacy",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_a74527611e28",
-   "title": "interview checklist",
-   "role": "teach",
-   "ord": 254,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/interview-checklist.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_a74527611e28",
-   "covers": [
-    {
-     "skill": "x_moderated_interviews",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_b47c89f5d5d5",
-   "title": "interview guide",
-   "role": "teach",
-   "ord": 256,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/interview-guide.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_b47c89f5d5d5",
-   "covers": [
-    {
-     "skill": "x_interview_scripts",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d4597cd5f360",
-   "title": "privacy act notice",
-   "role": "teach",
-   "ord": 259,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/privacy-act-notice.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_d4597cd5f360",
-   "covers": [
-    {
-     "skill": "x_research_ethics_privacy",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1c46b0c56692",
-   "title": "research plan",
-   "role": "teach",
-   "ord": 261,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/research-plan.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_1c46b0c56692",
-   "covers": [
-    {
-     "skill": "x_research_planning",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_7aa0b3f296a8",
-   "title": "usability test guide",
-   "role": "teach",
-   "ord": 262,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/usability-test-guide.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_7aa0b3f296a8",
-   "covers": [
-    {
-     "skill": "x_usability_testing",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0d4e388ad8d7",
-   "title": "usability test quality heuristics",
-   "role": "teach",
-   "ord": 263,
-   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/usability-test-quality-heuristics.md",
-   "licence": "CC0-1.0",
-   "from_source": "xsrc_0d4e388ad8d7",
-   "covers": [
-    {
-     "skill": "x_usability_testing",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_9018ff8461fc",
    "title": "README",
    "role": "teach",
@@ -1584,7 +824,7 @@
    "from_source": "xsrc_9018ff8461fc",
    "covers": [
     {
-     "skill": "x_architecture_decision_records",
+     "skill": "x_process_documentation",
      "w": 0.6
     }
    ],

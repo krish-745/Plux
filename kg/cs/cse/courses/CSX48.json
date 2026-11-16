@@ -22,24 +22,21 @@
       {"id": "correlation_sampling", "name": "Sampling distributions of correlation coefficients", "source": "syllabus", "requires": ["simple_partial_multiple_correlation"]},
       {"id": "sum_of_squares_partition", "name": "Partitioning sums of squares", "source": "syllabus", "requires": ["mvn_quadratic_forms"]},
       {"id": "wishart_distribution", "name": "Wishart distribution", "source": "syllabus", "requires": ["mvn_quadratic_forms"]},
-      {"id": "hotelling_t2", "name": "Hotelling's T-squared distribution", "source": "syllabus", "requires": ["wishart_distribution", "mean_vector_sampling"]}
-    ]},
-    {"id": "mv_inequalities", "name": "Multivariate probability inequalities via dependence and heterogeneity", "source": "syllabus", "children": [
+      {"id": "hotelling_t2", "name": "Hotelling's T-squared distribution", "source": "syllabus", "requires": ["wishart_distribution", "mean_vector_sampling"]},
       {"id": "mv_probability_inequalities", "name": "Multivariate probability inequalities", "source": "syllabus", "requires": ["probability_inequalities", "random_vectors_covariance"]}
     ]},
-    {"id": "mv_estimation", "name": "Estimation of parameter vectors", "source": "syllabus", "children": [
-      {"id": "mv_mle", "name": "Maximum likelihood for the mean vector and covariance", "requires": ["maximum_likelihood", "mvn_joint_marginal_conditional"]},
-      {"id": "confidence_regions", "name": "Elliptical and rectangular confidence regions", "source": "syllabus", "requires": ["hotelling_t2", "mv_probability_inequalities"]}
-    ]},
     {"id": "mv_hypothesis_testing", "name": "Hypothesis testing for parameter vectors", "source": "syllabus", "children": [
+      {"id": "mv_estimation", "name": "Estimation of parameter vectors", "source": "syllabus", "children": [
+        {"id": "mv_mle", "name": "Maximum likelihood for the mean vector and covariance", "requires": ["maximum_likelihood", "mvn_joint_marginal_conditional"]},
+        {"id": "confidence_regions", "name": "Elliptical and rectangular confidence regions", "source": "syllabus", "requires": ["hotelling_t2", "mv_probability_inequalities"]}
+      ]},
       {"id": "hotelling_test", "name": "Testing mean vectors with Hotelling's T-squared", "source": "syllabus", "requires": ["hotelling_t2", "test_normal_mean"]},
       {"id": "manova", "name": "MANOVA", "requires": ["hotelling_test", "sum_of_squares_partition"]},
       {"id": "covariance_tests", "name": "Testing covariance structure", "requires": ["wishart_distribution", "hypotheses_errors"]}
     ]},
     {"id": "mv_discriminant", "name": "Discriminant analysis and classification theory", "source": "syllabus", "children": [
       {"id": "lda_qda_gaussian", "name": "Linear and quadratic discriminant analysis under Gaussian assumptions", "source": "syllabus", "requires": ["mvn_joint_marginal_conditional", "bayes_classifier"]},
-      {"id": "misclassification_cost", "name": "Misclassification probabilities and costs", "source": "syllabus", "requires": ["lda_qda_gaussian"]},
-      {"id": "mv_applications", "name": "Applications in medicine and pattern recognition", "source": "syllabus", "requires": ["misclassification_cost"]}
+      {"id": "misclassification_cost", "name": "Misclassification probabilities and costs", "source": "syllabus", "requires": ["lda_qda_gaussian"]}
     ]}
   ]
 }

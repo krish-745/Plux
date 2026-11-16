@@ -15,13 +15,13 @@
       {"id": "predicate_logic", "name": "Predicates and quantifiers", "source": "syllabus", "children": [
         {"id": "quantifiers", "name": "Universal and existential quantifiers, negating them", "source": "syllabus", "requires": ["logical_equivalence"]},
         {"id": "nested_quantifiers", "name": "Nested quantifiers", "requires": ["quantifiers"]}
-      ]},
-      {"id": "proof_techniques", "name": "Proof techniques", "source": "syllabus", "children": [
-        {"id": "direct_contrapositive_proof", "name": "Direct proof and proof by contrapositive", "requires": ["rules_of_inference"]},
-        {"id": "proof_by_contradiction", "name": "Proof by contradiction", "requires": ["rules_of_inference"]},
-        {"id": "mathematical_induction", "name": "Mathematical and strong induction", "source": "syllabus", "requires": ["direct_contrapositive_proof"]},
-        {"id": "structural_induction_recursion", "name": "Recursive definitions and structural induction", "source": "syllabus", "requires": ["mathematical_induction"]}
       ]}
+    ]},
+    {"id": "proof_techniques", "name": "Proof techniques", "source": "syllabus", "children": [
+      {"id": "direct_contrapositive_proof", "name": "Direct proof and proof by contrapositive", "requires": ["rules_of_inference"]},
+      {"id": "proof_by_contradiction", "name": "Proof by contradiction", "requires": ["rules_of_inference"]},
+      {"id": "mathematical_induction", "name": "Mathematical and strong induction", "source": "syllabus", "requires": ["direct_contrapositive_proof"]},
+      {"id": "structural_induction_recursion", "name": "Recursive definitions and structural induction", "source": "syllabus", "requires": ["mathematical_induction"]}
     ]},
     {"id": "sets_relations_functions", "name": "Sets, relations and functions", "source": "syllabus", "children": [
       {"id": "set_operations", "name": "Sets, set operations and Venn diagrams", "source": "syllabus"},
@@ -58,10 +58,10 @@
       {"id": "graph_isomorphism", "name": "Graph isomorphism", "requires": ["graph_terminology", "functions_discrete"]},
       {"id": "euler_hamilton_paths", "name": "Euler and Hamilton paths and circuits", "requires": ["handshaking_degree"]},
       {"id": "trees_properties", "name": "Properties of trees", "requires": ["graph_terminology", "mathematical_induction"]},
-      {"id": "planar_graphs", "name": "Planar graphs and Euler's formula", "requires": ["graph_terminology"]},
-      {"ref": "shortest_paths"},
-      {"ref": "minimum_spanning_tree"}
+      {"id": "planar_graphs", "name": "Planar graphs and Euler's formula", "requires": ["graph_terminology"]}
     ]},
+    {"ref": "shortest_paths"},
+    {"ref": "minimum_spanning_tree"},
     {"id": "algebraic_structures", "name": "Monoids and groups", "source": "syllabus", "children": [
       {"id": "semigroups_monoids", "name": "Semigroups and monoids", "source": "syllabus", "requires": ["functions_discrete"]},
       {"id": "groups", "name": "Groups, subgroups and Lagrange's theorem", "source": "syllabus", "requires": ["semigroups_monoids"]},

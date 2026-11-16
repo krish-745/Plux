@@ -27,25 +27,6 @@
    }
   },
   {
-   "id": "r_55dfebe55943",
-   "title": "Python Programming/Modules",
-   "role": "teach",
-   "ord": 5,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Modules",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_55dfebe55943",
-   "covers": [
-    {
-     "skill": "x_modules_imports",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_bedbeb942b65",
    "title": "Python Programming/Control Flow",
    "role": "teach",
@@ -80,44 +61,6 @@
     {
      "skill": "python_basics",
      "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_3bfd5abf4c09",
-   "title": "Python Programming/Strings",
-   "role": "teach",
-   "ord": 8,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Strings",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_3bfd5abf4c09",
-   "covers": [
-    {
-     "skill": "x_string_indexing_slicing",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_505930f73427",
-   "title": "Python Programming/Exceptions",
-   "role": "teach",
-   "ord": 9,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Exceptions",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_505930f73427",
-   "covers": [
-    {
-     "skill": "x_exceptions_tracebacks",
-     "w": 0.9
     }
    ],
    "review": {
@@ -219,7 +162,7 @@
    "from_source": "xsrc_ecbc8dc51cd1",
    "covers": [
     {
-     "skill": "x_classes_attributes",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.9
     }
    ],
@@ -240,44 +183,6 @@
     {
      "skill": "python_basics",
      "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_30c0db7284a0",
-   "title": "Python Programming/Interactive mode",
-   "role": "teach",
-   "ord": 16,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Interactive_mode",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_30c0db7284a0",
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_67797555feb6",
-   "title": "Python Programming/Creating Python Programs",
-   "role": "teach",
-   "ord": 17,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Creating_Python_Programs",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_67797555feb6",
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 0.6
     }
    ],
    "review": {
@@ -362,25 +267,6 @@
    }
   },
   {
-   "id": "r_1bced1401cb9",
-   "title": "Python Programming/Standard Library",
-   "role": "teach",
-   "ord": 25,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Standard_Library",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_1bced1401cb9",
-   "covers": [
-    {
-     "skill": "x_stdlib_modules",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_1d16077ce0fd",
    "title": "Python Programming/Sets",
    "role": "teach",
@@ -392,44 +278,6 @@
     {
      "skill": "python_basics",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_0cb326919924",
-   "title": "Python Programming/Regular Expression",
-   "role": "teach",
-   "ord": 28,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Regular_Expression",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_0cb326919924",
-   "covers": [
-    {
-     "skill": "x_regex_patterns",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_95bffb72beb7",
-   "title": "Python Programming/Files",
-   "role": "teach",
-   "ord": 33,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Files",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_95bffb72beb7",
-   "covers": [
-    {
-     "skill": "x_file_seek_tell",
-     "w": 0.9
     }
    ],
    "review": {
@@ -491,25 +339,6 @@
     {
      "skill": "c_if_else",
      "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_914a11f275b3",
-   "title": "Python Programming/Errors",
-   "role": "teach",
-   "ord": 42,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Errors",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_914a11f275b3",
-   "covers": [
-    {
-     "skill": "x_exceptions_tracebacks",
-     "w": 0.6
     }
    ],
    "review": {
@@ -629,25 +458,6 @@
    }
   },
   {
-   "id": "r_53ce38d87fcc",
-   "title": "Python Programming/Self Help",
-   "role": "teach",
-   "ord": 55,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Self_Help",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_53ce38d87fcc",
-   "covers": [
-    {
-     "skill": "x_introspection",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_f825a51dd282",
    "title": "Python Programming/Decision Control/Solutions",
    "role": "teach",
@@ -728,25 +538,6 @@
    }
   },
   {
-   "id": "r_0409df1e83e2",
-   "title": "Python Programming/Reflection",
-   "role": "teach",
-   "ord": 68,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Reflection",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_0409df1e83e2",
-   "covers": [
-    {
-     "skill": "x_introspection",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_50064e824c7e",
    "title": "Python Programming/Natural Language Toolkit",
    "role": "teach",
@@ -756,92 +547,8 @@
    "from_source": "xsrc_50064e824c7e",
    "covers": [
     {
-     "skill": "x_nlp_basics",
+     "skill": "x_stemming_lemmatization",
      "w": 0.6
-    },
-    {
-     "skill": "x_third_party_libraries",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_43235e456420",
-   "title": "Python Programming/Editing and Running Python Code",
-   "role": "teach",
-   "ord": 70,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Editing_and_Running_Python_Code",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_43235e456420",
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d7fec1cae69e",
-   "title": "Python Programming/Context Managers",
-   "role": "teach",
-   "ord": 71,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Context_Managers",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_d7fec1cae69e",
-   "covers": [
-    {
-     "skill": "x_context_managers",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_d5e7fb126b89",
-   "title": "Python Programming/Idioms",
-   "role": "teach",
-   "ord": 72,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Idioms",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_d5e7fb126b89",
-   "covers": [
-    {
-     "skill": "x_style_pitfalls",
-     "w": 0.6
-    },
-    {
-     "skill": "x_exceptions_tracebacks",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_1fe7297785c5",
-   "title": "Python Programming/External commands",
-   "role": "teach",
-   "ord": 77,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/External_commands",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_1fe7297785c5",
-   "covers": [
-    {
-     "skill": "x_command_line_args",
-     "w": 0.8
     }
    ],
    "review": {
@@ -920,73 +627,8 @@
    "from_source": "xsrc_f1ab9cf6fba6",
    "covers": [
     {
-     "skill": "x_web_apis_json",
+     "skill": "x_apis_rest",
      "w": 0.7
-    },
-    {
-     "skill": "x_third_party_libraries",
-     "w": 0.3
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_c0aec53f651e",
-   "title": "Python Programming/Progress Bars",
-   "role": "teach",
-   "ord": 86,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Progress_Bars",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_c0aec53f651e",
-   "covers": [
-    {
-     "skill": "x_third_party_libraries",
-     "w": 0.6
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_af0464288c2d",
-   "title": "Python Programming/Naming conventions",
-   "role": "teach",
-   "ord": 88,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Naming_conventions",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_af0464288c2d",
-   "covers": [
-    {
-     "skill": "x_style_pitfalls",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_a8a3a91670de",
-   "title": "Python Programming/Package management",
-   "role": "teach",
-   "ord": 89,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Package_management",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": "xsrc_a8a3a91670de",
-   "covers": [
-    {
-     "skill": "x_third_party_libraries",
-     "w": 0.6
-    },
-    {
-     "skill": "x_virtual_environments",
-     "w": 0.3
     }
    ],
    "review": {
@@ -1006,29 +648,6 @@
     {
      "skill": "programming_paradigms_overview",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_24abbd76015d",
-   "title": "Python Programming/Command-line one-liners",
-   "role": "teach",
-   "ord": 92,
-   "url": "https://en.wikibooks.org/wiki/Python_Programming/Command-line_one-liners",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": "xsrc_24abbd76015d",
-   "covers": [
-    {
-     "skill": "x_running_scripts",
-     "w": 0.7
-    },
-    {
-     "skill": "x_command_line_args",
-     "w": 0.3
     }
    ],
    "review": {

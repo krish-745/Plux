@@ -1,0 +1,3029 @@
+{
+ "stems": [
+  {
+   "id": "q_mex22_tutorial2025_00da3f_s1",
+   "from_source": "src_00da3fb1e60b",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_sa",
+   "from_source": "src_2826dfe82416",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_sb",
+   "from_source": "src_2826dfe82416",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_sc",
+   "from_source": "src_2826dfe82416",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_sd",
+   "from_source": "src_2826dfe82416",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_s1",
+   "from_source": "src_28b3c2b111df",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_s2",
+   "from_source": "src_28b3c2b111df",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_s3",
+   "from_source": "src_28b3c2b111df",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_s1",
+   "from_source": "src_29d9411b38b2",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_s2",
+   "from_source": "src_29d9411b38b2",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_s4",
+   "from_source": "src_29d9411b38b2",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_other_32392a_s1",
+   "from_source": "src_32392af47423",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_other_32392a_s2",
+   "from_source": "src_32392af47423",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_other_32392a_s3",
+   "from_source": "src_32392af47423",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_other_32392a_s4",
+   "from_source": "src_32392af47423",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_other_32392a_s5",
+   "from_source": "src_32392af47423",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_sa",
+   "from_source": "src_3d0b21380521",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_sb",
+   "from_source": "src_3d0b21380521",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_sc",
+   "from_source": "src_3d0b21380521",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_sd",
+   "from_source": "src_3d0b21380521",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_s1",
+   "from_source": "src_3d9c153b351a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_s2",
+   "from_source": "src_3d9c153b351a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_s3",
+   "from_source": "src_3d9c153b351a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_4205aa_s1",
+   "from_source": "src_4205aa56a8d8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_4205aa_s2",
+   "from_source": "src_4205aa56a8d8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_s1",
+   "from_source": "src_9e0f40de4a84",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_s2",
+   "from_source": "src_9e0f40de4a84",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex22_tutorial_f42e6f_s1",
+   "from_source": "src_f42e6f1f5549",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex22_tutorial2025_00da3f_1_a",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_00da3fb1e60b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1(a)",
+   "marks": 16,
+   "paper_marks": 50,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_00da3f_s1",
+   "tests": [
+    {
+     "skill": "optimisation_objective_constraints",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_00da3f_1_b",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_00da3fb1e60b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1(b)",
+   "marks": 16,
+   "paper_marks": 50,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_00da3f_s1",
+   "tests": [
+    {
+     "skill": "optimisation_methods_local_global",
+     "w": 0.5
+    },
+    {
+     "skill": "optimisation_result_evaluation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_00da3f_1_c",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_00da3fb1e60b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1(c)",
+   "marks": 8,
+   "paper_marks": 50,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_00da3f_s1",
+   "tests": [
+    {
+     "skill": "optimisation_objective_constraints",
+     "w": 0.6
+    },
+    {
+     "skill": "optimisation_result_evaluation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_00da3f_1_d",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_00da3fb1e60b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1(d)",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_00da3f_s1",
+   "tests": [
+    {
+     "skill": "optimisation_result_evaluation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_05aa77_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_05aa7786384f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnn_deep_learning",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_05aa77_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_05aa7786384f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_05aa77_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_05aa7786384f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 0.6
+    },
+    {
+     "skill": "array_data_management",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_05aa77_4",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_05aa7786384f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 0.6
+    },
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_05aa77_5",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_05aa7786384f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "5",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnn_deep_learning",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_05aa77_6",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_05aa7786384f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_a1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "A1",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sa",
+   "tests": [
+    {
+     "skill": "cnn_deep_learning",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_a2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "A2",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sa",
+   "tests": [
+    {
+     "skill": "artificial_neuron_network",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_b1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "B1",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sb",
+   "tests": [
+    {
+     "skill": "summary_statistics_central_dispersion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_b3",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "B3",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sb",
+   "tests": [
+    {
+     "skill": "kmeans_clustering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_c1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "C1",
+   "marks": 2.5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sc",
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_c2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "C2",
+   "marks": 7.5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sc",
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_c3",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "C3",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sc",
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_d1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "D1",
+   "marks": 7.5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sd",
+   "tests": [
+    {
+     "skill": "overfitting_confronting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_d2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "D2",
+   "marks": 7.5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sd",
+   "tests": [
+    {
+     "skill": "overfitting_confronting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_1_a",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1(a)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s1",
+   "tests": [
+    {
+     "skill": "pseudorandom_number_generation",
+     "w": 0.6
+    },
+    {
+     "skill": "weibull_distribution",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_1_b",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1(b)",
+   "marks": 7,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s1",
+   "tests": [
+    {
+     "skill": "linear_regression_model",
+     "w": 0.6
+    },
+    {
+     "skill": "linear_fit_evaluation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_1_c",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1(c)",
+   "marks": 9,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s1",
+   "tests": [
+    {
+     "skill": "weibull_distribution",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_regression_model",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_fit_evaluation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_2_a",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2(a)",
+   "marks": 7,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s2",
+   "tests": [
+    {
+     "skill": "optimisation_methods_local_global",
+     "w": 0.6
+    },
+    {
+     "skill": "optimisation_objective_constraints",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_2_b",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2(b)",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s2",
+   "tests": [
+    {
+     "skill": "optimisation_methods_local_global",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_3_a",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(A)",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s3",
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_3_f",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(F)",
+   "marks": 7,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s3",
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_regression_model",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_1_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_29d9411b38b2",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.1",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_29d941_s1",
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_1_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_29d9411b38b2",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.2",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_29d941_s1",
+   "tests": [
+    {
+     "skill": "summary_statistics_central_dispersion",
+     "w": 0.5
+    },
+    {
+     "skill": "array_data_management",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_1_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_29d9411b38b2",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.3",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_29d941_s1",
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_2_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_29d9411b38b2",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2.2",
+   "marks": 6,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_29d941_s2",
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_29d9411b38b2",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_4_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_29d9411b38b2",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4.1",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_29d941_s4",
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_4_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_29d9411b38b2",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4.2",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_29d941_s4",
+   "tests": [
+    {
+     "skill": "statistical_visualisation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_4_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_29d9411b38b2",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4.3",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_29d941_s4",
+   "tests": [
+    {
+     "skill": "summary_statistics_central_dispersion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other_32392a_2_a",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s2",
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 0.5
+    },
+    {
+     "skill": "kmeans_clustering",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other_32392a_2_b",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s2",
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other_32392a_2_c",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "2(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s2",
+   "tests": [
+    {
+     "skill": "kmeans_clustering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other_32392a_4_a",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "4(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s4",
+   "tests": [
+    {
+     "skill": "overfitting_confronting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other_32392a_4_b",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "4(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s4",
+   "tests": [
+    {
+     "skill": "overfitting_confronting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other_32392a_4_c",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "4(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s4",
+   "tests": [
+    {
+     "skill": "overfitting_confronting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_a1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "A1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sa",
+   "tests": [
+    {
+     "skill": "cnn_deep_learning",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_a2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "A2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sa",
+   "tests": [
+    {
+     "skill": "artificial_neuron_network",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_b1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "B1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sb",
+   "tests": [
+    {
+     "skill": "summary_statistics_central_dispersion",
+     "w": 0.5
+    },
+    {
+     "skill": "kmeans_clustering",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_b3",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "B3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sb",
+   "tests": [
+    {
+     "skill": "kmeans_clustering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_c1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "C1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sc",
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_c2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "C2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sc",
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_c3",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "C3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sc",
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_d1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "D1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sd",
+   "tests": [
+    {
+     "skill": "overfitting_confronting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_d2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "D2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sd",
+   "tests": [
+    {
+     "skill": "overfitting_confronting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_4205aa_1_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_4205aa56a8d8",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_4205aa_s1",
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_4205aa_1_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_4205aa56a8d8",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_4205aa_s1",
+   "tests": [
+    {
+     "skill": "summary_statistics_central_dispersion",
+     "w": 0.5
+    },
+    {
+     "skill": "array_data_management",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_4205aa_1_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_4205aa56a8d8",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_4205aa_s1",
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_4205aa_2_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_4205aa56a8d8",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2.2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_4205aa_s2",
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_4205aa_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_4205aa56a8d8",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_4205aa_4",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_4205aa56a8d8",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "array_data_management",
+     "w": 0.4
+    },
+    {
+     "skill": "statistical_visualisation",
+     "w": 0.3
+    },
+    {
+     "skill": "summary_statistics_central_dispersion",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_other1997_52a097_3",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_52a097be0de9",
+   "exam": "Other",
+   "year": 1997,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_5d13fc_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_5d13fcebfe6b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pseudorandom_number_generation",
+     "w": 0.4
+    },
+    {
+     "skill": "weibull_distribution",
+     "w": 0.3
+    },
+    {
+     "skill": "distribution_fitting_to_data",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_5d13fc_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_5d13fcebfe6b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "linear_regression_model",
+     "w": 0.6
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_5d13fc_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_5d13fcebfe6b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "linear_fit_evaluation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_5d13fc_4",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_5d13fcebfe6b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "linear_regression_model",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_fit_evaluation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_5d13fc_5",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_5d13fcebfe6b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "5",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "least_squares",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_fit_evaluation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_5d13fc_6",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_5d13fcebfe6b",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "linear_regression_model",
+     "w": 0.6
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_8e8a47_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_8e8a471167d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_8e8a47_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_8e8a471167d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_8e8a47_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_8e8a471167d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "artificial_neuron_network",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_8e8a47_4",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_8e8a471167d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 0.6
+    },
+    {
+     "skill": "array_data_management",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_8e8a47_5",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_8e8a471167d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "artificial_neuron_network",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_1_a",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e0f40de4a84",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1(a)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_9e0f40_s1",
+   "tests": [
+    {
+     "skill": "normal_distribution",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_1_b",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e0f40de4a84",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1(b)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_9e0f40_s1",
+   "tests": [
+    {
+     "skill": "linear_regression_model",
+     "w": 0.5
+    },
+    {
+     "skill": "optimisation_methods_local_global",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_1_c",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e0f40de4a84",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1(c)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_9e0f40_s1",
+   "tests": [
+    {
+     "skill": "linear_fit_evaluation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_1_d",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e0f40de4a84",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1(d)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_9e0f40_s1",
+   "tests": [
+    {
+     "skill": "linear_regression_model",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_2_a",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e0f40de4a84",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2(a)",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_9e0f40_s2",
+   "tests": [
+    {
+     "skill": "optimisation_methods_local_global",
+     "w": 0.6
+    },
+    {
+     "skill": "optimisation_objective_constraints",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_2_b",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e0f40de4a84",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2(b)",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_9e0f40_s2",
+   "tests": [
+    {
+     "skill": "optimisation_objective_constraints",
+     "w": 0.7
+    },
+    {
+     "skill": "optimisation_methods_local_global",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_2_c",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e0f40de4a84",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2(c)",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_9e0f40_s2",
+   "tests": [
+    {
+     "skill": "optimisation_objective_constraints",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial2025_9e0f40_2_d",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e0f40de4a84",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2(d)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_9e0f40_s2",
+   "tests": [
+    {
+     "skill": "optimisation_result_evaluation",
+     "w": 0.5
+    },
+    {
+     "skill": "optimisation_objective_constraints",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_9e6e3c_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e6e3c10226d",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 0.5
+    },
+    {
+     "skill": "artificial_neuron_network",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_9e6e3c_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e6e3c10226d",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "linear_regression_model",
+     "w": 0.6
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_9e6e3c_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_9e6e3c10226d",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "artificial_neuron_network",
+     "w": 0.6
+    },
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_assignment_e03272_1",
+   "course_id": "MEX22",
+   "source_kind": "assignment",
+   "from_source": "src_e032723703ae",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnn_deep_learning",
+     "w": 0.6
+    },
+    {
+     "skill": "array_data_management",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_assignment_e03272_2",
+   "course_id": "MEX22",
+   "source_kind": "assignment",
+   "from_source": "src_e032723703ae",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnn_deep_learning",
+     "w": 0.6
+    },
+    {
+     "skill": "array_data_management",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_f42e6f_1_a",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_f42e6f1f5549",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial_f42e6f_s1",
+   "tests": [
+    {
+     "skill": "artificial_neuron_network",
+     "w": 0.6
+    },
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_f42e6f_1_b",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_f42e6f1f5549",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial_f42e6f_s1",
+   "tests": [
+    {
+     "skill": "artificial_neuron_network",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_f42e6f_1_c",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_f42e6f1f5549",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial_f42e6f_s1",
+   "tests": [
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "artificial_neuron_network",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_f42e6f_1_d",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_f42e6f1f5549",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(d)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial_f42e6f_s1",
+   "tests": [
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 0.6
+    },
+    {
+     "skill": "supervised_learning_tasks",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_f42e6f_1_e",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_f42e6f1f5549",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(e)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial_f42e6f_s1",
+   "tests": [
+    {
+     "skill": "artificial_neuron_network",
+     "w": 0.6
+    },
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_f42e6f_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_f42e6f1f5549",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "artificial_neuron_network",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_training_backpropagation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex22_tutorial_f42e6f_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_f42e6f1f5549",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnn_deep_learning",
+     "w": 0.7
+    },
+    {
+     "skill": "array_data_management",
+     "w": 0.3
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex22_tutorial2025_0a58ad_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_0a58ad5434d1",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1",
+   "marks": 15,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "FFT magnitude spectrum, peak picking and inverse FFT of audio"
+  },
+  {
+   "id": "q_mex22_tutorial2025_0a58ad_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_0a58ad5434d1",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2",
+   "marks": 15,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "frequency-domain filtering of audio with FFT"
+  },
+  {
+   "id": "q_mex22_tutorial2025_0a58ad_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_0a58ad5434d1",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "spectrogram and short-time Fourier transform"
+  },
+  {
+   "id": "q_mex22_ese2025_2826df_b2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_2826dfe82416",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "B2",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_ese2025_2826df_sb",
+   "missing": "PCA component selection with a scree plot"
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_3_b",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(B)",
+   "marks": 7,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s3",
+   "missing": "FFT magnitude spectrum of a signal"
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_3_c",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(C)",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s3",
+   "missing": "FFT of a short segment and frequency resolution"
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_3_d",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(D)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s3",
+   "missing": "comparing spectra and frequency resolution"
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_3_e1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(E1)",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s3",
+   "missing": "spectrogram and short-time Fourier transform"
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_3_e2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(E2)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s3",
+   "missing": "thresholding spectrogram intensity to detect events"
+  },
+  {
+   "id": "q_mex22_mse2025_28b3c2_3_g1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_28b3c2b111df",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(G1)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_mse2025_28b3c2_s3",
+   "missing": "high-pass filtering of a signal in the frequency domain"
+  },
+  {
+   "id": "q_mex22_tutorial2025_29d941_2_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_29d9411b38b2",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2.1",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_29d941_s2",
+   "missing": "image upsampling and digital zoom"
+  },
+  {
+   "id": "q_mex22_other_32392a_1_a",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s1",
+   "missing": "Mitchell's ML definition: experience, task and performance"
+  },
+  {
+   "id": "q_mex22_other_32392a_1_b",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s1",
+   "missing": "training data quality for ML models"
+  },
+  {
+   "id": "q_mex22_other_32392a_1_c",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "1(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s1",
+   "missing": "performance measure design and metric choice"
+  },
+  {
+   "id": "q_mex22_other_32392a_3_a",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "3(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s3",
+   "missing": "feature engineering with polynomial, interaction and log transforms"
+  },
+  {
+   "id": "q_mex22_other_32392a_3_b",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "3(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s3",
+   "missing": "feature engineering and reliance on domain knowledge"
+  },
+  {
+   "id": "q_mex22_other_32392a_5_a",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s5",
+   "missing": "reinforcement learning: reward, states and actions"
+  },
+  {
+   "id": "q_mex22_other_32392a_5_b",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s5",
+   "missing": "reinforcement learning reward design"
+  },
+  {
+   "id": "q_mex22_other_32392a_5_c",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_32392af47423",
+   "exam": "Other",
+   "year": null,
+   "number": "5(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other_32392a_s5",
+   "missing": "reinforcement learning reward design"
+  },
+  {
+   "id": "q_mex22_other2025_3d0b21_b2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_3d0b21380521",
+   "exam": "Other",
+   "year": 2025,
+   "number": "B2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_other2025_3d0b21_sb",
+   "missing": "PCA component selection with a scree plot"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_1_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.1",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s1",
+   "missing": "loading audio and stereo-to-mono normalisation"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_1_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.2",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s1",
+   "missing": "sampling frequency, sample count and duration of audio"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_1_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.3",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s1",
+   "missing": "time-domain waveform plots"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_1_4",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.4",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s1",
+   "missing": "FFT single-sided magnitude spectrum"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_1_5",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.5",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s1",
+   "missing": "spectral peak identification"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_1_6",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1.6",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s1",
+   "missing": "inverse FFT and reconstruction error"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_2_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2.1",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s2",
+   "missing": "audio import and magnitude spectrum"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_2_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2.2",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s2",
+   "missing": "low-pass filtering in the frequency domain"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_2_3",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2.3",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s2",
+   "missing": "high-pass filtering in the frequency domain"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_3_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3.1",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s3",
+   "missing": "spectrogram computation (short-time Fourier transform)"
+  },
+  {
+   "id": "q_mex22_tutorial2025_3d9c15_3_2",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_3d9c153b351a",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "3.2",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_3d9c15_s3",
+   "missing": "spectrogram plotting in dB"
+  },
+  {
+   "id": "q_mex22_tutorial2025_4205aa_2_1",
+   "course_id": "MEX22",
+   "source_kind": "tutorial",
+   "from_source": "src_4205aa56a8d8",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "2.1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex22_tutorial2025_4205aa_s2",
+   "missing": "image upsampling and digital zoom"
+  },
+  {
+   "id": "q_mex22_other1997_52a097_4",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_52a097be0de9",
+   "exam": "Other",
+   "year": 1997,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "LSTM memory cells and gate units"
+  },
+  {
+   "id": "q_mex22_other1997_52a097_5_1",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_52a097be0de9",
+   "exam": "Other",
+   "year": 1997,
+   "number": "5.1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "embedded Reber grammar sequence prediction"
+  },
+  {
+   "id": "q_mex22_other1997_52a097_5_2",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_52a097be0de9",
+   "exam": "Other",
+   "year": 1997,
+   "number": "5.2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "long time-lag sequence tasks"
+  },
+  {
+   "id": "q_mex22_other1997_52a097_5_3",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_52a097be0de9",
+   "exam": "Other",
+   "year": 1997,
+   "number": "5.3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "noise on the same input channel as the signal"
+  },
+  {
+   "id": "q_mex22_other1997_52a097_5_4",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_52a097be0de9",
+   "exam": "Other",
+   "year": 1997,
+   "number": "5.4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "learning sums of continuous values over long time lags"
+  },
+  {
+   "id": "q_mex22_other1997_52a097_5_5",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_52a097be0de9",
+   "exam": "Other",
+   "year": 1997,
+   "number": "5.5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "learning products of continuous values"
+  },
+  {
+   "id": "q_mex22_other1997_52a097_5_6",
+   "course_id": "MEX22",
+   "source_kind": "pyq",
+   "from_source": "src_52a097be0de9",
+   "exam": "Other",
+   "year": 1997,
+   "number": "5.6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "order-dependent sequence classification"
+  }
+ ]
+}

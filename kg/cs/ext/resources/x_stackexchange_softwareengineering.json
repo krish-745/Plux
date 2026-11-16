@@ -106,11 +106,7 @@
    "score": 583,
    "covers": [
     {
-     "skill": "x_http_request_response",
-     "w": 0.5
-    },
-    {
-     "skill": "x_text_encodings_utf8",
+     "skill": "x_http_https",
      "w": 0.5
     }
    ],
@@ -176,10 +172,6 @@
     {
      "skill": "sdlc_phases",
      "w": 0.33
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.33
     }
    ],
    "review": {
@@ -199,26 +191,6 @@
    "covers": [
     {
      "skill": "software_architecture_styles",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_102205",
-   "title": "Should UTF-16 be considered harmful?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/102205",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 432,
-   "covers": [
-    {
-     "skill": "x_text_encodings_utf8",
      "w": 1.0
     }
    ],
@@ -272,26 +244,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_152464",
-   "title": "I'm doing 90% maintenance and 10% development, is this normal?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/152464",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 367,
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_141005",
    "title": "How would you know if you've written readable and easily maintainable code?",
    "role": "discussion",
@@ -303,30 +255,6 @@
    "covers": [
     {
      "skill": "coding_standards_reviews",
-     "w": 0.5
-    },
-    {
-     "skill": "x_code_review_practice",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_197650",
-   "title": "How should I behave as a developer in a project that's headed for failure?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/197650",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 351,
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
      "w": 1.0
     }
    ],
@@ -514,7 +442,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 0.5
     }
    ],
@@ -558,7 +486,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.5
     }
    ],
@@ -684,10 +612,6 @@
     {
      "skill": "static_dynamic_typing",
      "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.5
     }
    ],
    "review": {
@@ -707,26 +631,6 @@
    "covers": [
     {
      "skill": "coding_standards_reviews",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_249892",
-   "title": "Project is nearly done, but procedural spaghetti code. Do I rewrite or just keep trying to ship it?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/249892",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 246,
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
      "w": 1.0
     }
    ],
@@ -766,7 +670,7 @@
    "score": 240,
    "covers": [
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 1.0
     }
    ],
@@ -894,7 +798,7 @@
    "score": 233,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -938,7 +842,7 @@
    "score": 225,
    "covers": [
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 1.0
     }
    ],
@@ -1112,26 +1016,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_184464",
-   "title": "What is an Anti-Corruption layer, and how is it used?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/184464",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 203,
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_233164",
    "title": "How do searches fit into a RESTful interface?",
    "role": "discussion",
@@ -1142,11 +1026,11 @@
    "score": 202,
    "covers": [
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -1186,7 +1070,7 @@
    "score": 195,
    "covers": [
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 1.0
     }
    ],
@@ -1206,7 +1090,7 @@
    "score": 194,
    "covers": [
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 1.0
     }
    ],
@@ -1226,7 +1110,7 @@
    "score": 192,
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 1.0
     }
    ],
@@ -1264,26 +1148,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_87757",
-   "title": "How to convince my boss that quality is a good thing to have in code?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/87757",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 191,
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_139321",
    "title": "How do I review my own code?",
    "role": "discussion",
@@ -1294,7 +1158,7 @@
    "score": 189,
    "covers": [
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 1.0
     }
    ],
@@ -1382,7 +1246,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -1480,26 +1344,6 @@
     {
      "skill": "coding_standards_reviews",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_43948",
-   "title": "How can I convince management to deal with technical debt?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/43948",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 176,
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
-     "w": 1.0
     }
    ],
    "review": {
@@ -1692,26 +1536,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_187169",
-   "title": "How to detect the encoding of a file?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/187169",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 165,
-   "covers": [
-    {
-     "skill": "x_text_encodings_utf8",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_348295",
    "title": "Is there such a thing as having too many unit tests?",
    "role": "discussion",
@@ -1766,7 +1590,7 @@
    "score": 161,
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 1.0
     }
    ],
@@ -1854,7 +1678,7 @@
    "score": 158,
    "covers": [
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 1.0
     }
    ],
@@ -1878,7 +1702,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -1942,7 +1766,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.5
     }
    ],
@@ -2082,7 +1906,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 0.5
     }
    ],
@@ -2103,10 +1927,6 @@
    "covers": [
     {
      "skill": "continuous_integration_refactoring",
-     "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
      "w": 0.5
     }
    ],
@@ -2150,7 +1970,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_continuous_deployment",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -2292,26 +2112,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_6395",
-   "title": "How do you dive into large code bases?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/6395",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 144,
-   "covers": [
-    {
-     "skill": "x_software_maintenance",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_86636",
    "title": "TDD vs. Productivity",
    "role": "discussion",
@@ -2398,7 +2198,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.33
     }
    ],
@@ -2418,7 +2218,7 @@
    "score": 140,
    "covers": [
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 1.0
     }
    ],
@@ -2518,12 +2318,8 @@
    "score": 137,
    "covers": [
     {
-     "skill": "x_http_request_response",
-     "w": 0.5
-    },
-    {
-     "skill": "x_web_basics_http",
-     "w": 0.5
+     "skill": "x_http_https",
+     "w": 1.0
     }
    ],
    "review": {
@@ -2586,7 +2382,7 @@
    "score": 134,
    "covers": [
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 1.0
     }
    ],
@@ -2607,26 +2403,6 @@
    "covers": [
     {
      "skill": "pl_design_criteria",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_194286",
-   "title": "How do you store \"fuzzy dates\" into a database?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/194286",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 133,
-   "covers": [
-    {
-     "skill": "x_date_parsing",
      "w": 1.0
     }
    ],
@@ -2760,26 +2536,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_378931",
-   "title": "Is there any technical reason why, in programming, the default date format is YYYYMMDD and not something else?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/378931",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 129,
-   "covers": [
-    {
-     "skill": "x_date_parsing",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_333799",
    "title": "When does bugfixing become overkill, if ever?",
    "role": "discussion",
@@ -2882,7 +2638,7 @@
    "score": 127,
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 1.0
     }
    ],
@@ -2943,10 +2699,6 @@
    "covers": [
     {
      "skill": "continuous_integration_refactoring",
-     "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
      "w": 0.5
     }
    ],
@@ -3018,28 +2770,8 @@
      "w": 0.5
     },
     {
-     "skill": "x_continuous_deployment",
+     "skill": "x_github_actions",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_338665",
-   "title": "When to use a Parser Combinator? When to use a Parser Generator?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/338665",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 123,
-   "covers": [
-    {
-     "skill": "x_text_tokenizing",
-     "w": 1.0
     }
    ],
    "review": {
@@ -3078,11 +2810,11 @@
    "score": 122,
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     },
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.5
     }
    ],
@@ -3112,46 +2844,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_29513",
-   "title": "Is reinventing the wheel really all that bad?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/29513",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 121,
-   "covers": [
-    {
-     "skill": "x_build_vs_buy",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_97247",
-   "title": "What is the advantage of choosing ASCII encoding over UTF-8?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/97247",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 120,
-   "covers": [
-    {
-     "skill": "x_text_encodings_utf8",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_338219",
    "title": "What to do when code submitted for code review appears to be too complicated?",
    "role": "discussion",
@@ -3162,7 +2854,7 @@
    "score": 119,
    "covers": [
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 1.0
     }
    ],
@@ -3306,7 +2998,7 @@
    "score": 116,
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 1.0
     }
    ],
@@ -3330,7 +3022,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -3398,7 +3090,7 @@
    "score": 114,
    "covers": [
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 1.0
     }
    ],
@@ -3446,7 +3138,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 0.5
     }
    ],
@@ -3466,7 +3158,7 @@
    "score": 113,
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 1.0
     }
    ],
@@ -3534,7 +3226,7 @@
    "score": 112,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -3878,7 +3570,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -3918,7 +3610,7 @@
    "score": 103,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -4010,7 +3702,7 @@
    "score": 103,
    "covers": [
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 1.0
     }
    ],
@@ -4176,10 +3868,6 @@
     {
      "skill": "continuous_integration_refactoring",
      "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.5
     }
    ],
    "review": {
@@ -4198,7 +3886,7 @@
    "score": 99,
    "covers": [
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 1.0
     }
    ],
@@ -4238,7 +3926,7 @@
    "score": 99,
    "covers": [
     {
-     "skill": "x_js_async_promises",
+     "skill": "x_promises_async_await",
      "w": 1.0
     }
    ],
@@ -4258,7 +3946,7 @@
    "score": 98,
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 1.0
     }
    ],
@@ -4410,7 +4098,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.33
     }
    ],
@@ -4450,12 +4138,8 @@
    "score": 94,
    "covers": [
     {
-     "skill": "x_http_request_response",
-     "w": 0.5
-    },
-    {
-     "skill": "x_web_basics_http",
-     "w": 0.5
+     "skill": "x_http_https",
+     "w": 1.0
     }
    ],
    "review": {
@@ -4502,7 +4186,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.33
     }
    ],
@@ -4640,26 +4324,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_319621",
-   "title": "How to modify the output of a program for which you don't have the source code",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/319621",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 92,
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_107884",
    "title": "To branch or not to branch?",
    "role": "discussion",
@@ -4674,7 +4338,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -4734,27 +4398,7 @@
    "score": 91,
    "covers": [
     {
-     "skill": "x_encapsulation",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_303438",
-   "title": "Would UTF-8 be able to support the inclusion of a vast alien language with millions of new characters?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/303438",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 90,
-   "covers": [
-    {
-     "skill": "x_text_encodings_utf8",
+     "skill": "x_oop_principles_encapsulation",
      "w": 1.0
     }
    ],
@@ -4794,7 +4438,7 @@
    "score": 90,
    "covers": [
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 1.0
     }
    ],
@@ -4840,30 +4484,6 @@
     {
      "skill": "software_estimation",
      "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_16010",
-   "title": "Is it bad to use Unicode characters in variable names?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/16010",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 89,
-   "covers": [
-    {
-     "skill": "x_text_encodings_utf8",
-     "w": 1.0
     }
    ],
    "review": {
@@ -4926,7 +4546,7 @@
    "score": 87,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -4986,11 +4606,11 @@
    "score": 87,
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     },
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.5
     }
    ],
@@ -5078,7 +4698,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.5
     }
    ],
@@ -5098,7 +4718,7 @@
    "score": 83,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -5224,10 +4844,6 @@
     {
      "skill": "software_estimation",
      "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.5
     }
    ],
    "review": {
@@ -5334,7 +4950,7 @@
    "score": 80,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -5434,11 +5050,11 @@
    "score": 79,
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     },
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.5
     }
    ],
@@ -5466,28 +5082,8 @@
      "w": 0.33
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.33
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_245219",
-   "title": "Why do so many hashed and encrypted strings end in an equals sign?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/245219",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 77,
-   "covers": [
-    {
-     "skill": "x_text_encodings_utf8",
-     "w": 1.0
     }
    ],
    "review": {
@@ -5566,7 +5162,7 @@
    "score": 75,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -5606,12 +5202,8 @@
    "score": 75,
    "covers": [
     {
-     "skill": "x_http_request_response",
-     "w": 0.5
-    },
-    {
-     "skill": "x_web_basics_http",
-     "w": 0.5
+     "skill": "x_http_https",
+     "w": 1.0
     }
    ],
    "review": {
@@ -5650,7 +5242,7 @@
    "score": 74,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -5782,7 +5374,7 @@
    "score": 73,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -5843,10 +5435,6 @@
    "covers": [
     {
      "skill": "complexity_metrics",
-     "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
      "w": 0.5
     }
    ],
@@ -6006,15 +5594,11 @@
    "score": 71,
    "covers": [
     {
-     "skill": "x_http_request_response",
-     "w": 0.33
+     "skill": "x_http_https",
+     "w": 0.66
     },
     {
-     "skill": "x_rest_api_json",
-     "w": 0.33
-    },
-    {
-     "skill": "x_web_basics_http",
+     "skill": "x_apis_rest",
      "w": 0.33
     }
    ],
@@ -6138,11 +5722,11 @@
    "score": 70,
    "covers": [
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -6162,7 +5746,7 @@
    "score": 70,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 1.0
     }
    ],
@@ -6182,7 +5766,7 @@
    "score": 69,
    "covers": [
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 1.0
     }
    ],
@@ -6223,26 +5807,6 @@
    "covers": [
     {
      "skill": "solid_principles",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_271676",
-   "title": "Should Latin-1 be used over UTF-8 when it comes to database configuration?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/271676",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 69,
-   "covers": [
-    {
-     "skill": "x_text_encodings_utf8",
      "w": 1.0
     }
    ],
@@ -6454,7 +6018,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.5
     }
    ],
@@ -6538,11 +6102,7 @@
    "score": 66,
    "covers": [
     {
-     "skill": "x_orm_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.5
     }
    ],
@@ -6726,7 +6286,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -6918,7 +6478,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.25
     }
    ],
@@ -6962,7 +6522,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.5
     }
    ],
@@ -7432,10 +6992,6 @@
     {
      "skill": "scrum_roles",
      "w": 0.25
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.25
     }
    ],
    "review": {
@@ -7530,7 +7086,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -7602,7 +7158,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.33
     }
    ],
@@ -7756,26 +7312,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_448125",
-   "title": "Is our outsourced software vendor \"Agile\" or do they just not want to plan things?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/448125",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 56,
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_216443",
    "title": "What is meant by, \"A user shouldn't decide whether it is an Admin or not. The Privileges or Security system should.\"",
    "role": "discussion",
@@ -7790,7 +7326,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.5
     }
    ],
@@ -7814,7 +7350,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_http_request_response",
+     "skill": "x_http_https",
      "w": 0.5
     }
    ],
@@ -7886,7 +7422,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 0.5
     }
    ],
@@ -8254,7 +7790,7 @@
    "score": 53,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 1.0
     }
    ],
@@ -8296,10 +7832,6 @@
     {
      "skill": "software_architecture_styles",
      "w": 0.5
-    },
-    {
-     "skill": "x_js_pubsub_messaging",
-     "w": 0.5
     }
    ],
    "review": {
@@ -8318,12 +7850,8 @@
    "score": 52,
    "covers": [
     {
-     "skill": "x_ci_github_actions",
-     "w": 0.5
-    },
-    {
-     "skill": "x_continuous_deployment",
-     "w": 0.5
+     "skill": "x_github_actions",
+     "w": 1.0
     }
    ],
    "review": {
@@ -8342,7 +7870,7 @@
    "score": 52,
    "covers": [
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 1.0
     }
    ],
@@ -8362,11 +7890,7 @@
    "score": 52,
    "covers": [
     {
-     "skill": "x_orm_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.5
     }
    ],
@@ -8386,11 +7910,7 @@
    "score": 52,
    "covers": [
     {
-     "skill": "x_orm_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.5
     }
    ],
@@ -8662,7 +8182,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -8682,12 +8202,8 @@
    "score": 50,
    "covers": [
     {
-     "skill": "x_ci_github_actions",
-     "w": 0.5
-    },
-    {
-     "skill": "x_continuous_deployment",
-     "w": 0.5
+     "skill": "x_github_actions",
+     "w": 1.0
     }
    ],
    "review": {
@@ -8710,28 +8226,8 @@
      "w": 0.5
     },
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_407008",
-   "title": "Company outsourced testing; how can we encourage programmers to stop overly relying on testers?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/407008",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 50,
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
-     "w": 1.0
     }
    ],
    "review": {
@@ -8850,7 +8346,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.5
     }
    ],
@@ -8928,26 +8424,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_179285",
-   "title": "Why does Javascript treat days and months differently?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/179285",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 50,
-   "covers": [
-    {
-     "skill": "x_date_parsing",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_297162",
    "title": "Why should I use \"functional operations\" instead of a for loop?",
    "role": "discussion",
@@ -8978,7 +8454,7 @@
    "score": 49,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -9192,10 +8668,6 @@
     {
      "skill": "coding_standards_reviews",
      "w": 0.5
-    },
-    {
-     "skill": "x_text_encodings_utf8",
-     "w": 0.5
     }
    ],
    "review": {
@@ -9364,26 +8836,6 @@
     {
      "skill": "static_members",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_81083",
-   "title": "Prototyping vs. Clean Code at the early stages",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/81083",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 46,
-   "covers": [
-    {
-     "skill": "x_prototyping",
-     "w": 1.0
     }
    ],
    "review": {
@@ -9618,7 +9070,7 @@
    "score": 45,
    "covers": [
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 1.0
     }
    ],
@@ -10076,26 +9528,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_77758",
-   "title": "Why are there multiple Unicode encodings?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/77758",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 42,
-   "covers": [
-    {
-     "skill": "x_text_encodings_utf8",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_179554",
    "title": "What is the difference between technical specifications and design documents?",
    "role": "discussion",
@@ -10150,7 +9582,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.5
     }
    ],
@@ -10278,7 +9710,7 @@
    "score": 41,
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 1.0
     }
    ],
@@ -10302,7 +9734,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 0.5
     }
    ],
@@ -10382,7 +9814,7 @@
    "score": 41,
    "covers": [
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 1.0
     }
    ],
@@ -10426,7 +9858,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -10766,15 +10198,15 @@
    "score": 39,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.33
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.33
     },
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.33
     }
    ],
@@ -10918,7 +10350,7 @@
    "score": 39,
    "covers": [
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 1.0
     }
    ],
@@ -11058,7 +10490,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.5
     }
    ],
@@ -11136,26 +10568,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_411757",
-   "title": "How do app developers protect their app when a user decompiles it?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/411757",
-   "licence": "CC-BY-SA-4.0",
-   "from_source": null,
-   "score": 38,
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_290232",
    "title": "Should I initialize C structs via parameter, or by return value?",
    "role": "discussion",
@@ -11210,7 +10622,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -11250,11 +10662,7 @@
    "score": 37,
    "covers": [
     {
-     "skill": "x_orm_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.5
     }
    ],
@@ -11322,7 +10730,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.33
     }
    ],
@@ -11410,7 +10818,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.5
     }
    ],
@@ -11494,7 +10902,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -11514,7 +10922,7 @@
    "score": 37,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 1.0
     }
    ],
@@ -11750,7 +11158,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.5
     }
    ],
@@ -12042,15 +11450,11 @@
    "score": 34,
    "covers": [
     {
-     "skill": "x_orm_models",
+     "skill": "x_er_modelling",
      "w": 0.33
     },
     {
-     "skill": "x_orm_queries",
-     "w": 0.33
-    },
-    {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.33
     }
    ],
@@ -12070,7 +11474,7 @@
    "score": 34,
    "covers": [
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 1.0
     }
    ],
@@ -12090,7 +11494,7 @@
    "score": 34,
    "covers": [
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 1.0
     }
    ],
@@ -12218,11 +11622,7 @@
    "score": 33,
    "covers": [
     {
-     "skill": "x_orm_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.5
     }
    ],
@@ -12246,7 +11646,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.5
     }
    ],
@@ -12568,26 +11968,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_204623",
-   "title": "How to implement a message queue over Redis?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/204623",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 33,
-   "covers": [
-    {
-     "skill": "x_js_pubsub_messaging",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_284412",
    "title": "Why does C++ not have a \"pure\" keyword for virtual functions?",
    "role": "discussion",
@@ -12622,11 +12002,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_orm_models",
-     "w": 0.33
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.33
     }
    ],
@@ -12730,7 +12106,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.33
     }
    ],
@@ -12830,7 +12206,7 @@
    "score": 32,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 1.0
     }
    ],
@@ -12874,11 +12250,7 @@
    "score": 31,
    "covers": [
     {
-     "skill": "x_orm_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.5
     }
    ],
@@ -12898,11 +12270,7 @@
    "score": 31,
    "covers": [
     {
-     "skill": "x_orm_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.5
     }
    ],
@@ -12962,7 +12330,7 @@
    "score": 31,
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 1.0
     }
    ],
@@ -13282,11 +12650,7 @@
    "score": 30,
    "covers": [
     {
-     "skill": "x_orm_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.5
     }
    ],
@@ -13326,7 +12690,7 @@
    "score": 30,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -13374,7 +12738,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 0.33
     }
    ],
@@ -13462,7 +12826,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.5
     }
    ],
@@ -13482,27 +12846,7 @@
    "score": 30,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_75061",
-   "title": "isn't number localization just unnecessary?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/75061",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 30,
-   "covers": [
-    {
-     "skill": "x_date_parsing",
+     "skill": "x_auth_security_rbac",
      "w": 1.0
     }
    ],
@@ -13526,7 +12870,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 0.5
     }
    ],
@@ -13658,7 +13002,7 @@
    "score": 29,
    "covers": [
     {
-     "skill": "x_continuous_deployment",
+     "skill": "x_github_actions",
      "w": 1.0
     }
    ],
@@ -14090,7 +13434,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.25
     }
    ],
@@ -14114,7 +13458,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_continuous_deployment",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -14134,7 +13478,7 @@
    "score": 28,
    "covers": [
     {
-     "skill": "x_continuous_deployment",
+     "skill": "x_github_actions",
      "w": 1.0
     }
    ],
@@ -14239,10 +13583,6 @@
    "covers": [
     {
      "skill": "process_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_managing_outsourced_teams",
      "w": 0.5
     }
    ],
@@ -14378,7 +13718,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.33
     }
    ],
@@ -14422,7 +13762,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.5
     }
    ],
@@ -14442,11 +13782,11 @@
    "score": 27,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -14812,26 +14152,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_257757",
-   "title": "Why implement a lexer as a 2d array and a giant switch?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/257757",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 26,
-   "covers": [
-    {
-     "skill": "x_text_tokenizing",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_189476",
    "title": "Implementing the Visitor Pattern for an Abstract Syntax Tree",
    "role": "discussion",
@@ -14866,11 +14186,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.33
     },
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.33
     }
    ],
@@ -14894,11 +14214,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_orm_models",
-     "w": 0.33
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.33
     }
    ],
@@ -14943,10 +14259,6 @@
     },
     {
      "skill": "srs_specification",
-     "w": 0.33
-    },
-    {
-     "skill": "x_managing_outsourced_teams",
      "w": 0.33
     }
    ],
@@ -15006,7 +14318,7 @@
    "score": 25,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -15026,7 +14338,7 @@
    "score": 25,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -15310,7 +14622,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -15394,11 +14706,11 @@
    "score": 24,
    "covers": [
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     },
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.5
     }
    ],
@@ -15418,11 +14730,11 @@
    "score": 24,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.5
     },
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.5
     }
    ],
@@ -15522,7 +14834,7 @@
    "score": 24,
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 1.0
     }
    ],
@@ -15542,12 +14854,8 @@
    "score": 24,
    "covers": [
     {
-     "skill": "x_ci_github_actions",
-     "w": 0.5
-    },
-    {
-     "skill": "x_continuous_deployment",
-     "w": 0.5
+     "skill": "x_github_actions",
+     "w": 1.0
     }
    ],
    "review": {
@@ -15566,15 +14874,11 @@
    "score": 24,
    "covers": [
     {
+     "skill": "x_github_actions",
+     "w": 0.66
+    },
+    {
      "skill": "version_control_git",
-     "w": 0.33
-    },
-    {
-     "skill": "x_ci_github_actions",
-     "w": 0.33
-    },
-    {
-     "skill": "x_continuous_deployment",
      "w": 0.33
     }
    ],
@@ -15600,26 +14904,6 @@
     {
      "skill": "stack_operations",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_128888",
-   "title": "Are separate parsing and lexing passes good practice with parser combinators?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/128888",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 24,
-   "covers": [
-    {
-     "skill": "x_text_tokenizing",
-     "w": 1.0
     }
    ],
    "review": {
@@ -15748,26 +15032,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_4200",
-   "title": "Why would you hire in-house software developers instead of outsourcing them to develop a product for your company?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/4200",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 23,
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_159885",
    "title": "Does multiple inheritance violate Single Responsibility Principle?",
    "role": "discussion",
@@ -15862,7 +15126,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.5
     }
    ],
@@ -16000,10 +15264,6 @@
     {
      "skill": "kanban_boards_wip",
      "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.5
     }
    ],
    "review": {
@@ -16063,10 +15323,6 @@
    "covers": [
     {
      "skill": "values_types",
-     "w": 0.5
-    },
-    {
-     "skill": "x_text_tokenizing",
      "w": 0.5
     }
    ],
@@ -16191,10 +15447,6 @@
     },
     {
      "skill": "testing_levels",
-     "w": 0.33
-    },
-    {
-     "skill": "x_software_maintenance",
      "w": 0.33
     }
    ],
@@ -16450,11 +15702,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_orm_models",
-     "w": 0.33
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.33
     }
    ],
@@ -16502,7 +15750,7 @@
    "score": 22,
    "covers": [
     {
-     "skill": "x_trie_insert_search",
+     "skill": "x_advanced_trie",
      "w": 1.0
     }
    ],
@@ -16542,15 +15790,15 @@
    "score": 21,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.33
     },
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.33
     },
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.33
     }
    ],
@@ -16746,7 +15994,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_continuous_deployment",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -16926,11 +16174,11 @@
    "score": 20,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.5
     },
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.5
     }
    ],
@@ -17284,26 +16532,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_127889",
-   "title": "Writing a lexer in C++",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/127889",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 20,
-   "covers": [
-    {
-     "skill": "x_text_tokenizing",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_146692",
    "title": "Why do popular websites store very complicated session-related data in cookies -- and what does it all mean?",
    "role": "discussion",
@@ -17314,7 +16542,7 @@
    "score": 20,
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 1.0
     }
    ],
@@ -17399,26 +16627,6 @@
    "covers": [
     {
      "skill": "load_balancing",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_214119",
-   "title": "Old programmer disappeared. About to hire another programmer. How do I approach this?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/214119",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 19,
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
      "w": 1.0
     }
    ],
@@ -17670,7 +16878,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 0.5
     }
    ],
@@ -17690,12 +16898,8 @@
    "score": 19,
    "covers": [
     {
-     "skill": "x_dp_memoization",
-     "w": 0.5
-    },
-    {
-     "skill": "x_dp_tabulation",
-     "w": 0.5
+     "skill": "x_memoization_vs_tabulation",
+     "w": 1.0
     }
    ],
    "review": {
@@ -17828,26 +17032,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_88145",
-   "title": "Is it common to prototype in a higher level language?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/88145",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 18,
-   "covers": [
-    {
-     "skill": "x_prototyping",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_205077",
    "title": "Why Aren't Rule Engines Written In Prolog?",
    "role": "discussion",
@@ -17938,7 +17122,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.33
     }
    ],
@@ -18080,26 +17264,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_229761",
-   "title": "Why can't native machine code be easily decompiled?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/229761",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 18,
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_128520",
    "title": "What are concrete rules for using a linked list instead of an array?",
    "role": "discussion",
@@ -18130,7 +17294,7 @@
    "score": 18,
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 1.0
     }
    ],
@@ -18150,7 +17314,7 @@
    "score": 18,
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 1.0
     }
    ],
@@ -18191,26 +17355,6 @@
    "covers": [
     {
      "skill": "replication_consistency_models",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_90848",
-   "title": "Is outsourcing (offshoring) disloyal?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/90848",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 17,
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
      "w": 1.0
     }
    ],
@@ -18322,7 +17466,7 @@
    "score": 17,
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 1.0
     }
    ],
@@ -18395,10 +17539,6 @@
    "covers": [
     {
      "skill": "pl_design_criteria",
-     "w": 0.5
-    },
-    {
-     "skill": "x_prototyping",
      "w": 0.5
     }
    ],
@@ -18578,7 +17718,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.5
     }
    ],
@@ -18676,26 +17816,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_28110",
-   "title": "Is outsourcing code more expensive in the long term? Does it harm code quality?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/28110",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 16,
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_180459",
    "title": "Proper workaround for multiple inheritence in Java (Android)",
    "role": "discussion",
@@ -18732,10 +17852,6 @@
     {
      "skill": "process_models",
      "w": 0.33
-    },
-    {
-     "skill": "x_text_tokenizing",
-     "w": 0.33
     }
    ],
    "review": {
@@ -18764,26 +17880,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_104320",
-   "title": "Why is extending the DOM/built-in object prototypes a bad idea?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/104320",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 16,
-   "covers": [
-    {
-     "skill": "x_prototyping",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_39865",
    "title": "How do you convince management to throw away a prototype?",
    "role": "discussion",
@@ -18795,10 +17891,6 @@
    "covers": [
     {
      "skill": "process_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_prototyping",
      "w": 0.5
     }
    ],
@@ -19056,26 +18148,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_234961",
-   "title": "How to document a file format specification",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/234961",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 16,
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_96630",
    "title": "If a fluent coder disregards good practices, doesn't his fluency work against him?",
    "role": "discussion",
@@ -19087,10 +18159,6 @@
    "covers": [
     {
      "skill": "continuous_integration_refactoring",
-     "w": 0.5
-    },
-    {
-     "skill": "x_build_vs_buy",
      "w": 0.5
     }
    ],
@@ -19111,26 +18179,6 @@
    "covers": [
     {
      "skill": "gdpr_ccpa",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_136430",
-   "title": "Coming up with tokens for a lexer",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/136430",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 16,
-   "covers": [
-    {
-     "skill": "x_text_tokenizing",
      "w": 1.0
     }
    ],
@@ -19194,11 +18242,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_orm_models",
-     "w": 0.33
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.33
     }
    ],
@@ -19242,7 +18286,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -19266,11 +18310,11 @@
      "w": 0.33
     },
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.33
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.33
     }
    ],
@@ -19318,7 +18362,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.33
     }
    ],
@@ -19362,7 +18406,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 0.5
     }
    ],
@@ -19386,28 +18430,8 @@
      "w": 0.5
     },
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_273169",
-   "title": "When to use prototypical programming in JavaScript",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/273169",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 15,
-   "covers": [
-    {
-     "skill": "x_prototyping",
-     "w": 1.0
     }
    ],
    "review": {
@@ -19622,7 +18646,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_code_review_practice",
+     "skill": "coding_standards_reviews",
      "w": 0.5
     }
    ],
@@ -19698,7 +18722,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_composition_over_inheritance",
+     "skill": "x_oop_principles_inheritance",
      "w": 0.33
     }
    ],
@@ -19812,26 +18836,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_160985",
-   "title": "Reverse engineering: what is it really good for?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/160985",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 15,
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_276893",
    "title": "Is CORBA outdated?",
    "role": "discussion",
@@ -19863,10 +18867,6 @@
    "covers": [
     {
      "skill": "testing_levels",
-     "w": 0.5
-    },
-    {
-     "skill": "x_text_tokenizing",
      "w": 0.5
     }
    ],
@@ -19907,26 +18907,6 @@
    "covers": [
     {
      "skill": "concurrency_control_locking",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_164843",
-   "title": "Is there a constant for \"end of time\"?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/164843",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 15,
-   "covers": [
-    {
-     "skill": "x_date_parsing",
      "w": 1.0
     }
    ],
@@ -20192,10 +19172,6 @@
     {
      "skill": "sdlc_phases",
      "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.5
     }
    ],
    "review": {
@@ -20382,11 +19358,7 @@
    "score": 14,
    "covers": [
     {
-     "skill": "x_text_encodings_utf8",
-     "w": 0.5
-    },
-    {
-     "skill": "x_trie_insert_search",
+     "skill": "x_advanced_trie",
      "w": 0.5
     }
    ],
@@ -21006,7 +19978,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.5
     }
    ],
@@ -21050,7 +20022,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.5
     }
    ],
@@ -21072,10 +20044,6 @@
     {
      "skill": "values_types",
      "w": 0.5
-    },
-    {
-     "skill": "x_date_parsing",
-     "w": 0.5
     }
    ],
    "review": {
@@ -21095,10 +20063,6 @@
    "covers": [
     {
      "skill": "coding_standards_reviews",
-     "w": 0.5
-    },
-    {
-     "skill": "x_date_parsing",
      "w": 0.5
     }
    ],
@@ -21210,27 +20174,7 @@
    "score": 13,
    "covers": [
     {
-     "skill": "x_js_async_promises",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_67168",
-   "title": "Off-shore bug fixing",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/67168",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 12,
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
+     "skill": "x_promises_async_await",
      "w": 1.0
     }
    ],
@@ -21342,7 +20286,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -21364,30 +20308,6 @@
     {
      "skill": "srs_specification",
      "w": 0.5
-    },
-    {
-     "skill": "x_prototyping",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_218568",
-   "title": "How does rapid prototyping fit into an agile methodology?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/218568",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 12,
-   "covers": [
-    {
-     "skill": "x_prototyping",
-     "w": 1.0
     }
    ],
    "review": {
@@ -21586,19 +20506,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_orm_models",
-     "w": 0.25
-    },
-    {
-     "skill": "x_orm_queries",
-     "w": 0.25
-    },
-    {
-     "skill": "x_reverse_engineering",
-     "w": 0.25
-    },
-    {
-     "skill": "x_software_maintenance",
+     "skill": "x_er_modelling",
      "w": 0.25
     }
    ],
@@ -21698,7 +20606,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 1.0
     }
    ],
@@ -21718,7 +20626,7 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 1.0
     }
    ],
@@ -21738,15 +20646,15 @@
    "score": 12,
    "covers": [
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.33
     },
     {
-     "skill": "x_http_cookies_sessions",
+     "skill": "x_sessions_and_cookies",
      "w": 0.33
     },
     {
-     "skill": "x_token_authentication",
+     "skill": "x_auth_jwt",
      "w": 0.33
     }
    ],
@@ -21932,26 +20840,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_137794",
-   "title": "Offshoring a Software Project -- Conflict Resolution",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/137794",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 11,
-   "covers": [
-    {
-     "skill": "x_managing_outsourced_teams",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_236743",
    "title": "Eventual consistency in Banking systems",
    "role": "discussion",
@@ -21982,7 +20870,7 @@
    "score": 11,
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 1.0
     }
    ],
@@ -22006,7 +20894,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 0.5
     }
    ],
@@ -22102,7 +20990,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 0.5
     }
    ],
@@ -22170,7 +21058,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 0.5
     }
    ],
@@ -22358,11 +21246,7 @@
    "score": 11,
    "covers": [
     {
-     "skill": "x_date_parsing",
-     "w": 0.5
-    },
-    {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -22403,10 +21287,6 @@
    "covers": [
     {
      "skill": "gui_event_handling",
-     "w": 0.5
-    },
-    {
-     "skill": "x_js_pubsub_messaging",
      "w": 0.5
     }
    ],
@@ -22514,7 +21394,7 @@
    "score": 10,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -22534,7 +21414,7 @@
    "score": 10,
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 1.0
     }
    ],
@@ -22564,26 +21444,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_106142",
-   "title": "What is the point of the prototype method?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/106142",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 10,
-   "covers": [
-    {
-     "skill": "x_prototyping",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_253574",
    "title": "Why we need Throw-away Prototyping?",
    "role": "discussion",
@@ -22595,10 +21455,6 @@
    "covers": [
     {
      "skill": "process_models",
-     "w": 0.5
-    },
-    {
-     "skill": "x_prototyping",
      "w": 0.5
     }
    ],
@@ -22826,7 +21682,7 @@
    "score": 10,
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 1.0
     }
    ],
@@ -22974,27 +21830,7 @@
    "score": 10,
    "covers": [
     {
-     "skill": "x_http_cookies_sessions",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_209181",
-   "title": "Diagramming messages on a service bus",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/209181",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 10,
-   "covers": [
-    {
-     "skill": "x_js_pubsub_messaging",
+     "skill": "x_sessions_and_cookies",
      "w": 1.0
     }
    ],
@@ -23018,7 +21854,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_trie_insert_search",
+     "skill": "x_advanced_trie",
      "w": 0.5
     }
    ],
@@ -23130,7 +21966,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_continuous_deployment",
+     "skill": "x_github_actions",
      "w": 0.5
     }
    ],
@@ -23194,7 +22030,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -23322,7 +22158,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 1.0
     }
    ],
@@ -23346,7 +22182,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 0.5
     }
    ],
@@ -23438,7 +22274,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_web_basics_http",
+     "skill": "x_http_https",
      "w": 0.5
     }
    ],
@@ -23542,7 +22378,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 1.0
     }
    ],
@@ -23562,7 +22398,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 1.0
     }
    ],
@@ -23638,12 +22474,8 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_dp_memoization",
-     "w": 0.5
-    },
-    {
-     "skill": "x_dp_tabulation",
-     "w": 0.5
+     "skill": "x_memoization_vs_tabulation",
+     "w": 1.0
     }
    ],
    "review": {
@@ -23662,12 +22494,8 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_dp_memoization",
-     "w": 0.5
-    },
-    {
-     "skill": "x_dp_tabulation",
-     "w": 0.5
+     "skill": "x_memoization_vs_tabulation",
+     "w": 1.0
     }
    ],
    "review": {
@@ -23686,31 +22514,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_dp_memoization",
-     "w": 0.5
-    },
-    {
-     "skill": "x_dp_tabulation",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_134359",
-   "title": "Lexical Analysis without regular expressions",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/134359",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 9,
-   "covers": [
-    {
-     "skill": "x_text_tokenizing",
+     "skill": "x_memoization_vs_tabulation",
      "w": 1.0
     }
    ],
@@ -23735,10 +22539,6 @@
     },
     {
      "skill": "pl_design_criteria",
-     "w": 0.33
-    },
-    {
-     "skill": "x_text_tokenizing",
      "w": 0.33
     }
    ],
@@ -23832,26 +22632,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_299247",
-   "title": "What is the difference between \"kk\" and \"HH\"+1 in ISO-8601?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/299247",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 9,
-   "covers": [
-    {
-     "skill": "x_date_parsing",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_61394",
    "title": "Do you see an use for \"Spreadsheet programming\"?",
    "role": "discussion",
@@ -23886,11 +22666,7 @@
    "score": 9,
    "covers": [
     {
-     "skill": "x_js_pubsub_messaging",
-     "w": 0.5
-    },
-    {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -24066,7 +22842,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -24170,7 +22946,7 @@
    "score": 8,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -24190,7 +22966,7 @@
    "score": 8,
    "covers": [
     {
-     "skill": "x_js_functions_closures",
+     "skill": "x_javascript_typescript_closures",
      "w": 1.0
     }
    ],
@@ -24390,7 +23166,7 @@
    "score": 8,
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 1.0
     }
    ],
@@ -24410,7 +23186,7 @@
    "score": 8,
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 1.0
     }
    ],
@@ -24434,7 +23210,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 0.5
     }
    ],
@@ -24502,48 +23278,8 @@
      "w": 0.33
     },
     {
-     "skill": "x_encapsulation",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.33
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_15251",
-   "title": "Legality of collaborative reverse-engineering",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/15251",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 8,
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_54648",
-   "title": "Decompilers - Myth or Fact?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/54648",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 8,
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 1.0
     }
    ],
    "review": {
@@ -24562,51 +23298,7 @@
    "score": 8,
    "covers": [
     {
-     "skill": "x_dp_memoization",
-     "w": 0.5
-    },
-    {
-     "skill": "x_dp_tabulation",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_126061",
-   "title": "Advice/Approach for distilling homogenous code and building common code for a team",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/126061",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 8,
-   "covers": [
-    {
-     "skill": "x_build_vs_buy",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_55378",
-   "title": "What counts as reinventing the wheel?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/55378",
-   "licence": "CC-BY-SA-2.5",
-   "from_source": null,
-   "score": 8,
-   "covers": [
-    {
-     "skill": "x_build_vs_buy",
+     "skill": "x_memoization_vs_tabulation",
      "w": 1.0
     }
    ],
@@ -24630,7 +23322,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_authorization_access_rules",
+     "skill": "x_auth_security_rbac",
      "w": 0.5
     }
    ],
@@ -24714,7 +23406,7 @@
    "score": 8,
    "covers": [
     {
-     "skill": "x_trie_insert_search",
+     "skill": "x_advanced_trie",
      "w": 1.0
     }
    ],
@@ -24842,7 +23534,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_rest_api_json",
+     "skill": "x_apis_rest",
      "w": 0.5
     }
    ],
@@ -24862,7 +23554,7 @@
    "score": 7,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -24978,7 +23670,7 @@
    "score": 7,
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 1.0
     }
    ],
@@ -25040,26 +23732,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_124015",
-   "title": "Reverse Engineering PHP application without reading the (ugly) Code",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/124015",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_273017",
    "title": "Number of strings containing a specific substring",
    "role": "discussion",
@@ -25070,12 +23742,8 @@
    "score": 7,
    "covers": [
     {
-     "skill": "x_dp_memoization",
-     "w": 0.5
-    },
-    {
-     "skill": "x_dp_tabulation",
-     "w": 0.5
+     "skill": "x_memoization_vs_tabulation",
+     "w": 1.0
     }
    ],
    "review": {
@@ -25094,15 +23762,11 @@
    "score": 7,
    "covers": [
     {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.66
+    },
+    {
      "skill": "sort_properties",
-     "w": 0.33
-    },
-    {
-     "skill": "x_dp_memoization",
-     "w": 0.33
-    },
-    {
-     "skill": "x_dp_tabulation",
      "w": 0.33
     }
    ],
@@ -25122,15 +23786,11 @@
    "score": 7,
    "covers": [
     {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.66
+    },
+    {
      "skill": "recursion_base_and_recursive_case",
-     "w": 0.33
-    },
-    {
-     "skill": "x_dp_memoization",
-     "w": 0.33
-    },
-    {
-     "skill": "x_dp_tabulation",
      "w": 0.33
     }
    ],
@@ -25332,46 +23992,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_180919",
-   "title": "Is a day really 24 hours long?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/180919",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_date_parsing",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_223042",
-   "title": "Best way to notify the client in real time that their queue (e.g. SQS) job has finished?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/223042",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 7,
-   "covers": [
-    {
-     "skill": "x_js_pubsub_messaging",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_347238",
    "title": "How should I weigh the cost of rapidly testing for customer signal versus proper upfront design?",
    "role": "discussion",
@@ -25530,7 +24150,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_ci_github_actions",
+     "skill": "x_github_actions",
      "w": 0.25
     }
    ],
@@ -25658,7 +24278,7 @@
    "score": 6,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -25682,7 +24302,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_reproducible_dev_environments",
+     "skill": "containers_docker",
      "w": 0.5
     }
    ],
@@ -25770,7 +24390,7 @@
    "score": 6,
    "covers": [
     {
-     "skill": "x_profiling",
+     "skill": "x_debugging_profilers",
      "w": 1.0
     }
    ],
@@ -25824,26 +24444,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_185602",
-   "title": "How is C/C++ more difficult to decompile than C#?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/185602",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 6,
-   "covers": [
-    {
-     "skill": "x_reverse_engineering",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_219748",
    "title": "Help/suggestions for Parallel assembly line scheduling (Dynamic programming)",
    "role": "discussion",
@@ -25854,12 +24454,8 @@
    "score": 6,
    "covers": [
     {
-     "skill": "x_dp_memoization",
-     "w": 0.5
-    },
-    {
-     "skill": "x_dp_tabulation",
-     "w": 0.5
+     "skill": "x_memoization_vs_tabulation",
+     "w": 1.0
     }
    ],
    "review": {
@@ -25878,15 +24474,11 @@
    "score": 6,
    "covers": [
     {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.66
+    },
+    {
      "skill": "testing_levels",
-     "w": 0.33
-    },
-    {
-     "skill": "x_dp_memoization",
-     "w": 0.33
-    },
-    {
-     "skill": "x_dp_tabulation",
      "w": 0.33
     }
    ],
@@ -25914,11 +24506,7 @@
      "w": 0.25
     },
     {
-     "skill": "x_orm_models",
-     "w": 0.25
-    },
-    {
-     "skill": "x_orm_queries",
+     "skill": "x_er_modelling",
      "w": 0.25
     }
    ],
@@ -26200,10 +24788,6 @@
     {
      "skill": "text_processing_tools",
      "w": 0.5
-    },
-    {
-     "skill": "x_prototyping",
-     "w": 0.5
     }
    ],
    "review": {
@@ -26272,26 +24856,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_77767",
-   "title": "Simple, permanent queue system with pub/sub for Node.js?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/77767",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 6,
-   "covers": [
-    {
-     "skill": "x_js_pubsub_messaging",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_74946",
    "title": "What is the best way to lead a team of 4-5 students for a summer project?",
    "role": "discussion",
@@ -26322,7 +24886,7 @@
    "score": 6,
    "covers": [
     {
-     "skill": "x_trie_insert_search",
+     "skill": "x_advanced_trie",
      "w": 1.0
     }
    ],
@@ -26350,7 +24914,7 @@
      "w": 0.33
     },
     {
-     "skill": "x_trie_insert_search",
+     "skill": "x_advanced_trie",
      "w": 0.33
     }
    ],
@@ -26692,10 +25256,6 @@
     {
      "skill": "integrity_constraints",
      "w": 0.5
-    },
-    {
-     "skill": "x_software_maintenance",
-     "w": 0.5
     }
    ],
    "review": {
@@ -26762,7 +25322,7 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_dom_selecting_manipulation",
+     "skill": "x_dom_manipulation",
      "w": 1.0
     }
    ],
@@ -27024,26 +25584,6 @@
    }
   },
   {
-   "id": "r_se_softwareengineering_q_251675",
-   "title": "How to avoid reinventing the wheel when using complex frameworks?",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/251675",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 5,
-   "covers": [
-    {
-     "skill": "x_build_vs_buy",
-     "w": 1.0
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
    "id": "r_se_softwareengineering_q_157452",
    "title": "Understanding comparison using Big O notation",
    "role": "discussion",
@@ -27224,10 +25764,6 @@
     {
      "skill": "software_architecture_styles",
      "w": 0.33
-    },
-    {
-     "skill": "x_js_pubsub_messaging",
-     "w": 0.33
     }
    ],
    "review": {
@@ -27248,30 +25784,6 @@
     {
      "skill": "gui_event_handling",
      "w": 0.5
-    },
-    {
-     "skill": "x_js_pubsub_messaging",
-     "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "tag-map"
-   }
-  },
-  {
-   "id": "r_se_softwareengineering_q_354400",
-   "title": "pubsub with multiple instances of each consumer",
-   "role": "discussion",
-   "ord": 0,
-   "url": "https://softwareengineering.stackexchange.com/q/354400",
-   "licence": "CC-BY-SA-3.0",
-   "from_source": null,
-   "score": 5,
-   "covers": [
-    {
-     "skill": "x_js_pubsub_messaging",
-     "w": 1.0
     }
    ],
    "review": {
@@ -27294,7 +25806,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_trie_insert_search",
+     "skill": "x_advanced_trie",
      "w": 0.5
     }
    ],
@@ -27574,7 +26086,7 @@
      "w": 0.5
     },
     {
-     "skill": "x_js_async_promises",
+     "skill": "x_promises_async_await",
      "w": 0.5
     }
    ],
@@ -27594,7 +26106,7 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_js_async_promises",
+     "skill": "x_promises_async_await",
      "w": 1.0
     }
    ],
@@ -27614,7 +26126,7 @@
    "score": 5,
    "covers": [
     {
-     "skill": "x_js_async_promises",
+     "skill": "x_promises_async_await",
      "w": 1.0
     }
    ],

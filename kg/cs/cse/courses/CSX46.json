@@ -27,27 +27,25 @@
       {"id": "graph_embedding_surfaces", "name": "Graph embedding and applications in maps and circuits", "source": "syllabus", "requires": ["planar_graphs"]},
       {"id": "graph_minors_wqo", "name": "Graph minors, the minor theorem and well-quasi-ordering", "source": "syllabus", "requires": ["kuratowski_wagner", "partial_orders"]}
     ]},
-    {"id": "gt_algorithms", "name": "Graph algorithms", "source": "syllabus", "children": [
-      {"id": "gt_shortest_paths", "name": "Shortest paths", "source": "syllabus", "children": [
-        {"ref": "shortest_paths"},
-        {"ref": "floyd_warshall"}
-      ]},
-      {"id": "max_flow", "name": "Maximum flow", "source": "syllabus", "children": [
-        {"ref": "flow_networks"},
-        {"ref": "ford_fulkerson_edmonds_karp"},
-        {"ref": "max_flow_min_cut"},
-        {"id": "push_relabel", "name": "Push-relabel", "source": "syllabus", "requires": ["flow_networks"]}
-      ]},
-      {"id": "matching", "name": "Matching", "source": "syllabus", "children": [
-        {"id": "bipartite_matching", "name": "Bipartite matching and Hall's theorem", "source": "syllabus", "requires": ["max_flow_min_cut"]},
-        {"id": "hungarian_algorithm", "name": "Hungarian algorithm", "source": "syllabus", "requires": ["bipartite_matching", "assignment_problem"]},
-        {"id": "stable_matching", "name": "Stable matching: Gale-Shapley", "source": "syllabus", "requires": ["greedy_choice_property"]}
-      ]}
+    {"id": "gt_shortest_paths", "name": "Shortest paths", "source": "syllabus", "children": [
+      {"ref": "shortest_paths"},
+      {"ref": "floyd_warshall"}
+    ]},
+    {"id": "max_flow", "name": "Maximum flow", "source": "syllabus", "children": [
+      {"ref": "flow_networks"},
+      {"ref": "ford_fulkerson_edmonds_karp"},
+      {"ref": "max_flow_min_cut"},
+      {"id": "push_relabel", "name": "Push-relabel", "source": "syllabus", "requires": ["flow_networks"]}
+    ]},
+    {"id": "matching", "name": "Matching", "source": "syllabus", "children": [
+      {"id": "bipartite_matching", "name": "Bipartite matching and Hall's theorem", "source": "syllabus", "requires": ["max_flow_min_cut"]},
+      {"id": "hungarian_algorithm", "name": "Hungarian algorithm", "source": "syllabus", "requires": ["bipartite_matching", "assignment_problem"]},
+      {"id": "stable_matching", "name": "Stable matching: Gale-Shapley", "source": "syllabus", "requires": ["greedy_choice_property"]}
     ]},
     {"id": "gt_random_graphs", "name": "Random graphs", "source": "syllabus", "children": [
       {"ref": "erdos_renyi"},
       {"id": "random_graph_properties", "name": "Connectivity, diameter and phase transitions in random graphs", "source": "syllabus", "requires": ["erdos_renyi", "poisson_distribution"]},
-      {"id": "random_graph_applications", "name": "Applications in network theory and epidemiology", "source": "syllabus", "requires": ["random_graph_properties"]}
+      {"id": "random_graph_applications", "name": "Random-graph models of real networks and epidemic spread", "source": "inferred", "requires": ["random_graph_properties"]}
     ]},
     {"id": "spectral_graph_theory", "name": "Spectral graph theory and complex networks", "source": "syllabus", "children": [
       {"id": "graph_eigenvalues", "name": "Eigenvalues and eigenvectors of graphs", "source": "syllabus", "requires": ["adjacency_matrix", "eigenvalues_eigenvectors"]},

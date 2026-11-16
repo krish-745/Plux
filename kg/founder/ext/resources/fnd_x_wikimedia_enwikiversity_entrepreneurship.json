@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_wikimedia_enwikiversity_entrepreneurship",
+  "name": "Wikiversity: Entrepreneurship",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikiversity/Entrepreneurship"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_659ec4af778f",
+   "title": "Entrepreneurship",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikiversity.org/wiki/Entrepreneurship",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_659ec4af778f",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1299,7 +1299,7 @@
    "from_source": "xsrc_fdece387ebb2",
    "covers": [
     {
-     "skill": "x_bayes_factors_odds",
+     "skill": "prior_likelihood_posterior",
      "w": 0.8
     }
    ],
@@ -1834,7 +1834,7 @@
    "from_source": "xsrc_87a4e8770d70",
    "covers": [
     {
-     "skill": "x_limit_theorems",
+     "skill": "expectation_variance",
      "w": 0.8
     }
    ],
@@ -1853,7 +1853,7 @@
    "from_source": "xsrc_12cf136bbcbe",
    "covers": [
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.8
     }
    ],
@@ -2024,7 +2024,7 @@
    "from_source": "xsrc_0bda9edc8e4c",
    "covers": [
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.8
     }
    ],
@@ -2432,7 +2432,7 @@
    "from_source": "xsrc_bbba81851b44",
    "covers": [
     {
-     "skill": "x_joint_distributions",
+     "skill": "x_random_variables",
      "w": 0.8
     }
    ],
@@ -2813,25 +2813,6 @@
     "tagged_by": "claude-haiku"
    },
    "solution_sha256": "15da062b231e281c6b4e08456840ecf93f3a2ea76a1e945e705ce7a1cec9fd16"
-  },
-  {
-   "id": "r_238ce1c8b88e",
-   "title": "R Studio 1",
-   "role": "practice",
-   "ord": 196,
-   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_studio1-instructions_pdf/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_238ce1c8b88e",
-   "covers": [
-    {
-     "skill": "x_monte_carlo",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
   },
   {
    "id": "r_b05141ab0c30",

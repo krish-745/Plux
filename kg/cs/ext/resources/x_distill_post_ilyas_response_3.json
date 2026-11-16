@@ -17,7 +17,7 @@
    "from_source": "xsrc_afdac2ac876e",
    "covers": [
     {
-     "skill": "x_non_robust_features",
+     "skill": "x_model_security",
      "w": 0.8
     }
    ],

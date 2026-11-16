@@ -141,11 +141,11 @@
    "from_source": "xsrc_63868054cca6",
    "covers": [
     {
-     "skill": "x_class_responsibilities",
+     "skill": "x_solid_srp",
      "w": 0.6
     },
     {
-     "skill": "x_classes_attributes",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.3
     }
    ],
@@ -164,11 +164,11 @@
    "from_source": "xsrc_7811560f5be0",
    "covers": [
     {
-     "skill": "x_class_responsibilities",
+     "skill": "x_solid_srp",
      "w": 0.6
     },
     {
-     "skill": "x_classes_attributes",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.3
     }
    ],
@@ -229,11 +229,11 @@
    "from_source": "xsrc_498497ff64e0",
    "covers": [
     {
-     "skill": "x_class_responsibilities",
+     "skill": "x_solid_srp",
      "w": 0.6
     },
     {
-     "skill": "x_classes_attributes",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.3
     }
    ],
@@ -252,11 +252,11 @@
    "from_source": "xsrc_f8a38f493fa0",
    "covers": [
     {
-     "skill": "x_class_responsibilities",
+     "skill": "x_solid_srp",
      "w": 0.6
     },
     {
-     "skill": "x_classes_attributes",
+     "skill": "x_oop_principles_encapsulation",
      "w": 0.3
     }
    ],

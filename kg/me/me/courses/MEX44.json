@@ -1,0 +1,236 @@
+{
+ "course_id": "MEX44",
+ "course_name": "Energy Engineering",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "hydel_power_plants",
+   "name": "Hydel power plants",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hydel_plant_layout",
+     "name": "Layout and components of a hydel plant: dam, reservoir, penstock, surge tank and powerhouse",
+     "source": "syllabus"
+    },
+    {
+     "id": "hydel_power_output",
+     "name": "Power output of a hydel plant from head, flow and efficiency",
+     "source": "syllabus",
+     "requires": [
+      "pelton_wheel_work"
+     ]
+    },
+    {
+     "ref": "turbine_specific_speed"
+    }
+   ]
+  },
+  {
+   "id": "steam_nuclear_power_plants",
+   "name": "Steam and nuclear power plants",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "steam_plant_layout",
+     "name": "Layout of a steam plant: boiler, superheater, turbine, condenser and feed pump",
+     "source": "syllabus"
+    },
+    {
+     "ref": "rankine_cycle_efficiency"
+    },
+    {
+     "id": "fission_chain_reaction",
+     "name": "Nuclear fission and the chain reaction",
+     "source": "syllabus"
+    },
+    {
+     "id": "reactor_moderator_coolant_control",
+     "name": "Role of fuel, moderator, coolant and control rods in a reactor",
+     "source": "syllabus"
+    },
+    {
+     "id": "reactor_types_water_cooled",
+     "name": "Reactor types: pressurised water, boiling water and pressurised heavy water",
+     "source": "syllabus"
+    },
+    {
+     "id": "nuclear_plant_steam_cycle",
+     "name": "Nuclear plant as a steam cycle heated by fission",
+     "source": "syllabus",
+     "requires": [
+      "rankine_cycle_efficiency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gas_diesel_power_plants",
+   "name": "Gas turbine and diesel power plants",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "gas_turbine_plant_layout",
+     "name": "Layout of a gas turbine plant: compressor, combustor, turbine and generator",
+     "source": "syllabus"
+    },
+    {
+     "ref": "brayton_cycle_efficiency"
+    },
+    {
+     "id": "diesel_plant_layout",
+     "name": "Layout of a diesel plant: engine, fuel, air, cooling and exhaust systems",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "plant_energy_exergy_economics",
+   "name": "Energy and exergy analyses of power plants, and power plant economics",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "exergy_destruction"
+    },
+    {
+     "id": "load_capacity_factors",
+     "name": "Load factor, capacity factor and demand factor of a plant",
+     "source": "syllabus"
+    },
+    {
+     "id": "plant_cost_of_generation",
+     "name": "Fixed and running costs and the cost per unit of electricity",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "solar_energy_applications",
+   "name": "Solar energy and its application",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "solar_radiation_daily_seasonal",
+     "name": "Solar radiation on a surface and its daily and seasonal variation",
+     "source": "syllabus"
+    },
+    {
+     "id": "flat_plate_collector_water_heating",
+     "name": "Flat-plate collectors for water heating: energy balance and efficiency",
+     "source": "syllabus",
+     "requires": [
+      "convection_newton_cooling"
+     ]
+    },
+    {
+     "id": "solar_pv_cell_operation",
+     "name": "Photovoltaic cell operation as a solar-to-electric converter",
+     "source": "syllabus",
+     "requires": [
+      "pn_diode_zener"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wind_ocean_geothermal_biomass",
+   "name": "Wind, ocean, geothermal and biomass energy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wind_power_betz_limit",
+     "name": "Power in the wind and the Betz limit",
+     "source": "syllabus",
+     "requires": [
+      "fluid_density_specific_weight"
+     ]
+    },
+    {
+     "id": "tidal_wave_energy",
+     "name": "Tidal and wave energy converters",
+     "source": "syllabus",
+     "requires": [
+      "wave_equation"
+     ]
+    },
+    {
+     "id": "ocean_thermal_energy_conversion",
+     "name": "Ocean thermal energy conversion as a Rankine cycle on a temperature difference",
+     "source": "syllabus",
+     "requires": [
+      "rankine_cycle_efficiency"
+     ]
+    },
+    {
+     "id": "geothermal_flash_steam_plant",
+     "name": "Geothermal resources and flash-steam power plants",
+     "source": "syllabus",
+     "requires": [
+      "steam_quality_wetness"
+     ]
+    },
+    {
+     "id": "biomass_fuel_conversion",
+     "name": "Biomass as a fuel: calorific value, moisture and conversion routes",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "energy_conversion_principles_types",
+   "name": "Energy conversion principles and types",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "energy_conversion_chain_limits",
+     "name": "Energy conversion chains and the efficiency limits set by the second law",
+     "source": "inferred",
+     "requires": [
+      "carnot_cycle_efficiency"
+     ]
+    },
+    {
+     "id": "direct_indirect_energy_conversion",
+     "name": "Direct versus indirect energy conversion: thermal, chemical, electrical and mechanical routes",
+     "source": "syllabus"
+    },
+    {
+     "id": "generator_electromechanical_conversion",
+     "name": "Generator action: converting shaft work to electrical energy",
+     "source": "inferred",
+     "requires": [
+      "electromechanical_conversion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "renewable_exergy_carbon_footprint",
+   "name": "Energy and exergy analyses of renewable units, and carbon footprint",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "solar_collector_exergy",
+     "name": "Exergy of solar radiation and exergy efficiency of a collector",
+     "source": "syllabus",
+     "requires": [
+      "exergy_destruction"
+     ]
+    },
+    {
+     "id": "carbon_emissions_per_kwh",
+     "name": "Carbon emissions per kilowatt-hour from each energy source",
+     "source": "syllabus"
+    },
+    {
+     "id": "life_cycle_carbon_footprint",
+     "name": "Life-cycle carbon footprint of a power plant",
+     "source": "inferred"
+    }
+   ]
+  }
+ ]
+}

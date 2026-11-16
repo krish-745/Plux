@@ -1,0 +1,169 @@
+{
+ "course_id": "x_l1_interview_prep",
+ "course_name": "Interview Prep",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_coding_round",
+   "name": "Coding Round",
+   "children": [
+    {
+     "id": "x_timed_dsa",
+     "name": "Timed DSA"
+    },
+    {
+     "id": "x_pattern_recognition",
+     "name": "Pattern recognition",
+     "requires": [
+      "brute_force"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_lld_round",
+   "name": "LLD Round",
+   "children": [
+    {
+     "id": "x_machine_coding",
+     "name": "Machine coding"
+    },
+    {
+     "id": "x_class_design",
+     "name": "Class design"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_hld_round",
+   "name": "HLD Round",
+   "children": [
+    {
+     "id": "x_requirement_gathering",
+     "name": "Requirement gathering",
+     "requires": [
+      "scalability_patterns",
+      "x_trade_offs"
+     ]
+    },
+    {
+     "id": "x_capacity_estimation",
+     "name": "Capacity estimation"
+    },
+    {
+     "id": "x_trade_offs",
+     "name": "Trade-offs",
+     "requires": [
+      "amat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_behavioural",
+   "name": "Behavioural",
+   "children": [
+    {
+     "id": "x_star_method",
+     "name": "STAR method"
+    },
+    {
+     "id": "x_leadership_principles",
+     "name": "Leadership principles"
+    },
+    {
+     "id": "x_project_deep_dives",
+     "name": "Project deep dives"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_coding_round_ai",
+   "name": "Coding Round",
+   "children": [
+    {
+     "id": "x_coding_round_dsa",
+     "name": "DSA"
+    },
+    {
+     "id": "x_implement_ml_from_scratch_linear_regression_k_means_attention",
+     "name": "Implement ML from scratch (linear regression, K-means, attention)"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_ml_theory_round",
+   "name": "ML Theory Round",
+   "children": [
+    {
+     "id": "x_ml_fundamentals",
+     "name": "ML fundamentals"
+    },
+    {
+     "id": "x_deep_learning_concepts",
+     "name": "Deep learning concepts"
+    },
+    {
+     "id": "x_statistics_questions",
+     "name": "Statistics questions"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_ml_system_design_round",
+   "name": "ML System Design Round",
+   "children": [
+    {
+     "id": "x_end_to_end_ml_design",
+     "name": "End-to-end ML design"
+    },
+    {
+     "ref": "x_trade_offs"
+    },
+    {
+     "id": "x_ml_system_design_round_metrics",
+     "name": "Metrics"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_project_deep_dive",
+   "name": "Project Deep Dive",
+   "children": [
+    {
+     "id": "x_past_ml_projects",
+     "name": "Past ML projects"
+    },
+    {
+     "id": "x_model_choices",
+     "name": "Model choices"
+    },
+    {
+     "id": "x_impact_and_metrics",
+     "name": "Impact & metrics"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_behavioural_ai",
+   "name": "Behavioural",
+   "children": [
+    {
+     "ref": "x_star_method"
+    },
+    {
+     "id": "x_behavioural_collaboration",
+     "name": "Collaboration"
+    },
+    {
+     "id": "x_handling_ambiguity",
+     "name": "Handling ambiguity"
+    }
+   ]
+  }
+ ]
+}

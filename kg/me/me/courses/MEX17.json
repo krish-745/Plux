@@ -1,0 +1,341 @@
+{
+ "course_id": "MEX17",
+ "course_name": "Kinematics and Dynamics of Machines",
+ "course_type": "Core",
+ "semester": 4,
+ "ltpc": "3-1-2-5",
+ "credits": 5,
+ "topics": [
+  {
+   "id": "kinematic_chains_mobility",
+   "name": "Kinematic chains and mobility of planar mechanisms",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "kinematic_pair_types",
+     "name": "Links, lower and higher kinematic pairs",
+     "source": "syllabus"
+    },
+    {
+     "id": "mobility_kutzbach_gruebler",
+     "name": "Kutzbach and Gruebler mobility equations",
+     "source": "syllabus",
+     "requires": [
+      "kinematic_pair_types"
+     ]
+    },
+    {
+     "id": "grashof_criterion_four_bar",
+     "name": "Grashof's criterion for four-bar linkages",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "graphical_kinematic_analysis",
+   "name": "Graphical kinematic analysis of planar mechanisms",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "graphical_displacement_positions",
+     "name": "Plotting linkage positions for displacement analysis",
+     "source": "syllabus"
+    },
+    {
+     "id": "relative_velocity_link_points",
+     "name": "Relative velocity of two points on a rigid link",
+     "source": "syllabus",
+     "requires": [
+      "relative_motion_particles"
+     ]
+    },
+    {
+     "id": "velocity_polygon_method",
+     "name": "Velocity polygons for linkage mechanisms",
+     "source": "syllabus",
+     "requires": [
+      "relative_velocity_link_points"
+     ]
+    },
+    {
+     "id": "instantaneous_centres_kennedy",
+     "name": "Instantaneous centres of rotation and Kennedy's theorem",
+     "source": "inferred",
+     "requires": [
+      "relative_velocity_link_points"
+     ]
+    },
+    {
+     "id": "acceleration_polygon_method",
+     "name": "Acceleration polygons: radial and tangential components",
+     "source": "syllabus",
+     "requires": [
+      "normal_tangential_components"
+     ]
+    },
+    {
+     "id": "coriolis_acceleration_sliding",
+     "name": "Coriolis component of acceleration in sliding joints",
+     "source": "inferred",
+     "requires": [
+      "acceleration_polygon_method"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "analytical_kinematic_analysis",
+   "name": "Analytical and computer-aided kinematic analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "loop_closure_vector_equations",
+     "name": "Vector loop-closure equations for planar linkages",
+     "source": "syllabus"
+    },
+    {
+     "id": "analytical_position_four_bar",
+     "name": "Analytical displacement of a four-bar linkage",
+     "source": "syllabus",
+     "requires": [
+      "loop_closure_vector_equations"
+     ]
+    },
+    {
+     "id": "analytical_velocity_acceleration",
+     "name": "Velocity and acceleration by differentiating loop equations",
+     "source": "inferred",
+     "requires": [
+      "loop_closure_vector_equations"
+     ]
+    },
+    {
+     "id": "spatial_rotation_matrices_links",
+     "name": "Rotation matrices for link orientation in spatial mechanisms",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "synthesis_of_mechanisms",
+   "name": "Synthesis of mechanisms",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "function_generation_synthesis",
+     "name": "Function generation: linkage that maps input angle to output angle",
+     "source": "syllabus"
+    },
+    {
+     "id": "path_generation_coupler_curve",
+     "name": "Path generation and coupler curves",
+     "source": "inferred"
+    },
+    {
+     "id": "motion_generation_precision_positions",
+     "name": "Motion generation from two or three precision positions",
+     "source": "inferred",
+     "requires": [
+      "graphical_displacement_positions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special_mechanisms_steering_hooke",
+   "name": "Special mechanisms: steering, Hooke's joint",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "ackermann_steering_geometry",
+     "name": "Ackermann steering geometry and the turning condition",
+     "source": "syllabus"
+    },
+    {
+     "id": "hookes_joint_velocity_ratio",
+     "name": "Hooke's joint: fluctuating output speed and velocity ratio",
+     "source": "syllabus"
+    },
+    {
+     "id": "double_hookes_joint_uniform_speed",
+     "name": "Double Hooke's joint for uniform output speed",
+     "source": "inferred",
+     "requires": [
+      "hookes_joint_velocity_ratio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cams",
+   "name": "Cams",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cam_classification",
+     "name": "Classifying cams and followers",
+     "source": "syllabus"
+    },
+    {
+     "id": "cam_terminology",
+     "name": "Cam terminology: base circle, pitch curve, lift and prime circle",
+     "source": "syllabus"
+    },
+    {
+     "id": "follower_motion_types",
+     "name": "Follower motion: uniform, simple harmonic and cycloidal",
+     "source": "inferred"
+    },
+    {
+     "id": "graphical_cam_profile",
+     "name": "Graphical construction of a cam profile from displacement",
+     "source": "syllabus",
+     "requires": [
+      "follower_motion_types"
+     ]
+    },
+    {
+     "id": "analytical_cam_profile",
+     "name": "Analytical cam profile equations for a given follower motion",
+     "source": "syllabus",
+     "requires": [
+      "follower_motion_types"
+     ]
+    },
+    {
+     "id": "cam_pressure_angle",
+     "name": "Pressure angle in cam design and its limit",
+     "source": "inferred",
+     "requires": [
+      "graphical_cam_profile"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gear_trains",
+   "name": "Gear trains",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "simple_compound_gear_train_ratio",
+     "name": "Velocity ratio of simple and compound gear trains",
+     "source": "syllabus"
+    },
+    {
+     "id": "reverted_gear_train",
+     "name": "Reverted gear trains with coaxial input and output",
+     "source": "syllabus"
+    },
+    {
+     "id": "epicyclic_gear_train_tabular",
+     "name": "Epicyclic (planetary) gear trains: the tabular method",
+     "source": "syllabus"
+    },
+    {
+     "id": "epicyclic_torque_train_value",
+     "name": "Torque and train value in epicyclic gear trains",
+     "source": "inferred",
+     "requires": [
+      "epicyclic_gear_train_tabular"
+     ]
+    },
+    {
+     "id": "gearbox_speed_ratio_design",
+     "name": "Choosing gear ratios in a gearbox to meet required output speeds",
+     "source": "syllabus",
+     "requires": [
+      "simple_compound_gear_train_ratio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "force_analysis_friction_joints",
+   "name": "Static and dynamic force analysis, friction in joints",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "static_force_analysis_linkage",
+     "name": "Static force analysis of a linkage from free body diagrams",
+     "source": "syllabus",
+     "requires": [
+      "free_body_diagrams",
+      "equilibrium_equations"
+     ]
+    },
+    {
+     "id": "dynamic_force_dalembert",
+     "name": "Dynamic force analysis with inertia forces and D'Alembert's principle",
+     "source": "syllabus",
+     "requires": [
+      "particle_newton_second_law"
+     ]
+    },
+    {
+     "id": "transmission_angle_force",
+     "name": "Transmission angle and force transmission in linkages",
+     "source": "inferred",
+     "requires": [
+      "static_force_analysis_linkage"
+     ]
+    },
+    {
+     "id": "friction_circle_pin_joint",
+     "name": "Friction circle and friction torque in pin joints",
+     "source": "syllabus",
+     "requires": [
+      "dry_friction"
+     ]
+    },
+    {
+     "ref": "disk_bearing_friction"
+    }
+   ]
+  },
+  {
+   "id": "balancing_gyroscope",
+   "name": "Balancing of reciprocating and rotating machines, gyroscope",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "rotating_mass_static_balance",
+     "name": "Static balance of rotating masses in one plane",
+     "source": "syllabus"
+    },
+    {
+     "id": "rotating_mass_dynamic_balance",
+     "name": "Dynamic balance of rotating masses in several planes",
+     "source": "syllabus",
+     "requires": [
+      "rotating_mass_static_balance"
+     ]
+    },
+    {
+     "id": "reciprocating_primary_shaking",
+     "name": "Primary shaking force of a reciprocating mass",
+     "source": "syllabus"
+    },
+    {
+     "id": "reciprocating_secondary_shaking",
+     "name": "Secondary shaking force and its partial balance",
+     "source": "inferred",
+     "requires": [
+      "reciprocating_primary_shaking"
+     ]
+    },
+    {
+     "ref": "gyroscopic_motion"
+    },
+    {
+     "id": "gyroscopic_couple_vehicles",
+     "name": "Gyroscopic couple on ships and vehicles",
+     "source": "syllabus",
+     "requires": [
+      "gyroscopic_motion"
+     ]
+    }
+   ]
+  }
+ ]
+}

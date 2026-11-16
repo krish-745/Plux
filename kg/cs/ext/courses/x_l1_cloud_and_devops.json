@@ -1,0 +1,157 @@
+{
+ "course_id": "x_l1_cloud_and_devops",
+ "course_name": "Cloud & DevOps",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_linux_and_shell",
+   "name": "Linux & Shell",
+   "children": [
+    {
+     "id": "x_bash_scripting",
+     "name": "Bash scripting",
+     "requires": [
+      "first_shell_script",
+      "shell_commands_utilities"
+     ]
+    },
+    {
+     "id": "x_linux_and_shell_processes",
+     "name": "Processes"
+    },
+    {
+     "ref": "unix_filesystem_basics"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_containers",
+   "name": "Containers",
+   "children": [
+    {
+     "ref": "containers_docker"
+    },
+    {
+     "id": "x_containers_dockerfiles",
+     "name": "Dockerfiles"
+    },
+    {
+     "id": "x_docker_compose",
+     "name": "Docker Compose"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_orchestration",
+   "name": "Orchestration",
+   "children": [
+    {
+     "id": "x_orchestration_kubernetes",
+     "name": "Kubernetes"
+    },
+    {
+     "id": "x_orchestration_pods",
+     "name": "Pods"
+    },
+    {
+     "id": "x_orchestration_deployments",
+     "name": "Deployments"
+    },
+    {
+     "id": "x_orchestration_helm",
+     "name": "Helm"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_cloud",
+   "name": "Cloud",
+   "children": [
+    {
+     "id": "x_aws_ec2",
+     "name": "AWS EC2"
+    },
+    {
+     "id": "x_cloud_s3",
+     "name": "S3"
+    },
+    {
+     "id": "x_cloud_lambda",
+     "name": "Lambda"
+    },
+    {
+     "id": "x_cloud_rds",
+     "name": "RDS"
+    },
+    {
+     "id": "x_cloud_iam",
+     "name": "IAM"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_ci_cd",
+   "name": "CI/CD",
+   "children": [
+    {
+     "id": "x_github_actions",
+     "name": "GitHub Actions",
+     "requires": [
+      "continuous_integration_refactoring",
+      "version_control_git"
+     ]
+    },
+    {
+     "id": "x_ci_cd_jenkins",
+     "name": "Jenkins"
+    },
+    {
+     "id": "x_blue_green_deploys",
+     "name": "Blue-green deploys",
+     "requires": [
+      "x_github_actions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_observability",
+   "name": "Observability",
+   "children": [
+    {
+     "id": "x_observability_logging",
+     "name": "Logging"
+    },
+    {
+     "id": "x_monitoring_prometheus_grafana",
+     "name": "Monitoring (Prometheus/Grafana)",
+     "requires": [
+      "x_github_actions"
+     ]
+    },
+    {
+     "id": "x_observability_tracing",
+     "name": "Tracing"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_iac",
+   "name": "IaC",
+   "children": [
+    {
+     "id": "x_iac_terraform",
+     "name": "Terraform"
+    },
+    {
+     "id": "x_iac_cloudformation",
+     "name": "CloudFormation"
+    }
+   ]
+  }
+ ]
+}

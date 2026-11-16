@@ -1,0 +1,221 @@
+{
+ "course_id": "MEX53",
+ "course_name": "Hydraulic Machines",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "hydraulic_machines_introduction",
+   "name": "Introduction to hydraulic machines",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hydraulic_machine_classification",
+     "name": "Classifying hydraulic machines as turbines or pumps",
+     "source": "syllabus"
+    },
+    {
+     "id": "heads_efficiencies_hydraulic",
+     "name": "Heads and efficiencies of hydraulic machines",
+     "source": "syllabus"
+    },
+    {
+     "id": "jet_force_vanes",
+     "name": "Force of a jet on stationary and moving flat and curved vanes",
+     "source": "syllabus",
+     "requires": [
+      "integral_momentum_equation"
+     ]
+    },
+    {
+     "id": "euler_turbomachine_equation",
+     "name": "Fundamental (Euler) equation of hydraulic machines",
+     "source": "syllabus",
+     "requires": [
+      "jet_force_vanes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "impulse_turbines",
+   "name": "Impulse turbines",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "impulse_reaction_turbine_classification",
+     "name": "Classifying turbines as impulse or reaction",
+     "source": "syllabus"
+    },
+    {
+     "id": "pelton_components",
+     "name": "Pelton turbine components: nozzle, runner and buckets",
+     "source": "syllabus"
+    },
+    {
+     "id": "pelton_governing_mechanism",
+     "name": "Governing a Pelton turbine with nozzle needle and deflector",
+     "source": "syllabus",
+     "requires": [
+      "pelton_components"
+     ]
+    },
+    {
+     "id": "pelton_velocity_triangles",
+     "name": "Velocity triangles of a Pelton bucket",
+     "source": "syllabus",
+     "requires": [
+      "euler_turbomachine_equation"
+     ]
+    },
+    {
+     "ref": "pelton_wheel_work"
+    }
+   ]
+  },
+  {
+   "id": "reaction_turbines",
+   "name": "Reaction turbines",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "francis_turbine_design"
+    },
+    {
+     "id": "kaplan_propeller_components",
+     "name": "Kaplan and propeller turbine components",
+     "source": "syllabus"
+    },
+    {
+     "id": "reaction_governing_mechanism",
+     "name": "Governing Francis and Kaplan turbines with guide vanes and blade angle",
+     "source": "syllabus"
+    },
+    {
+     "id": "reaction_velocity_triangles",
+     "name": "Velocity triangles of Francis and Kaplan runners",
+     "source": "syllabus",
+     "requires": [
+      "euler_turbomachine_equation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turbine_performance_characteristics",
+   "name": "Performance characteristics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "turbine_main_characteristics",
+     "name": "Main characteristics: output against speed at fixed head",
+     "source": "syllabus"
+    },
+    {
+     "id": "turbine_operating_characteristics",
+     "name": "Operating characteristics: output against head at fixed speed",
+     "source": "syllabus"
+    },
+    {
+     "id": "muschel_characteristics",
+     "name": "Muschel curves: efficiency over a speed and discharge map",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "rotodynamic_pumps",
+   "name": "Rotodynamic pumps",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "centrifugal_pump_components",
+     "name": "Components of a centrifugal pump: impeller, volute and casing",
+     "source": "syllabus"
+    },
+    {
+     "id": "centrifugal_velocity_triangles",
+     "name": "Velocity triangles at the impeller inlet and outlet",
+     "source": "syllabus",
+     "requires": [
+      "euler_turbomachine_equation"
+     ]
+    },
+    {
+     "ref": "npsh_cavitation_pumps"
+    },
+    {
+     "id": "pump_similitude_scaling",
+     "name": "Scaling pump performance with dimensional analysis and similitude",
+     "source": "syllabus",
+     "requires": [
+      "similitude_geometric_kinematic_dynamic"
+     ]
+    },
+    {
+     "ref": "centrifugal_pump_head_power"
+    },
+    {
+     "id": "pump_main_characteristics",
+     "name": "Main characteristics: head, power and efficiency against discharge at constant speed",
+     "source": "syllabus"
+    },
+    {
+     "ref": "pump_characteristic_curves"
+    }
+   ]
+  },
+  {
+   "id": "positive_displacement_pumps",
+   "name": "Positive displacement pumps",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "reciprocating_pump_components",
+     "name": "Components of a reciprocating pump and the role of air vessels",
+     "source": "syllabus"
+    },
+    {
+     "ref": "reciprocating_pump_slip_power"
+    },
+    {
+     "id": "piston_acceleration_discharge",
+     "name": "Effect of piston acceleration on flow and pressure in the cylinder",
+     "source": "syllabus"
+    },
+    {
+     "id": "friction_reciprocating_pump",
+     "name": "Effect of friction on the working of a reciprocating pump",
+     "source": "syllabus",
+     "requires": [
+      "pipe_head_loss_networks"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "miscellaneous_fluid_machines",
+   "name": "Miscellaneous fluid machines",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hydraulic_crane_working",
+     "name": "Hydraulic crane: lifting heavy loads with a hydraulic ram",
+     "source": "syllabus"
+    },
+    {
+     "id": "hydraulic_ram_working",
+     "name": "Hydraulic ram: raising water from a falling column",
+     "source": "syllabus"
+    },
+    {
+     "id": "fluid_coupling_torque_converter",
+     "name": "Fluid couplings and torque converters: slip and torque multiplication",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

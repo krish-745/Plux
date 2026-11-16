@@ -24,16 +24,16 @@
       {"ref": "distributed_mutual_exclusion"}
     ]},
     {"id": "cloud_platforms", "name": "Industry systems and cloud platforms", "source": "syllabus", "children": [
-      {"id": "zookeeper", "name": "Apache ZooKeeper for coordination", "source": "syllabus", "requires": ["leader_election"]},
-      {"id": "hbase", "name": "HBase", "source": "syllabus", "requires": ["nosql_data_models"]},
-      {"id": "spark", "name": "Apache Spark: RDDs and DataFrames", "source": "syllabus", "requires": ["mapreduce"]},
+      {"id": "zookeeper", "name": "Distributed coordination service (ZooKeeper)", "source": "syllabus", "requires": ["leader_election"]},
+      {"id": "hbase", "name": "Column-family stores on a distributed file system (HBase)", "source": "syllabus", "requires": ["nosql_data_models"]},
+      {"id": "spark", "name": "In-memory cluster computing: RDDs and DataFrames (Spark)", "source": "syllabus", "requires": ["mapreduce"]},
       {"ref": "containers_docker"},
       {"ref": "kubernetes_orchestration"},
       {"id": "public_cloud_services", "name": "Deploying on AWS, Azure and Google Cloud", "source": "syllabus", "requires": ["cloud_deployment_models"]}
     ]},
     {"id": "cloud_advanced", "name": "Advanced topics", "source": "syllabus", "children": [
       {"ref": "mapreduce"},
-      {"id": "cassandra", "name": "Apache Cassandra", "source": "syllabus", "requires": ["nosql_data_models", "hash_functions"]},
+      {"id": "cassandra", "name": "Wide-column stores: partitioning and tunable consistency (Cassandra)", "source": "syllabus", "requires": ["nosql_data_models", "hash_functions"]},
       {"id": "serverless", "name": "Serverless architectures", "source": "syllabus", "requires": ["cloud_principles"]},
       {"id": "cloud_to_edge", "name": "Edge computing as an emerging trend", "source": "syllabus", "requires": ["fog_computing"]},
       {"id": "cloud_security_compliance", "name": "Cloud security, privacy and compliance", "source": "syllabus", "requires": ["access_control_models", "cloud_deployment_models"]}

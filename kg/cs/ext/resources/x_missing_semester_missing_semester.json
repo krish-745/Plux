@@ -17,7 +17,7 @@
    "from_source": "xsrc_d39111e935af",
    "covers": [
     {
-     "skill": "x_shell_job_control_ssh",
+     "skill": "x_bash_scripting",
      "w": 0.8
     }
    ],
@@ -84,25 +84,6 @@
    }
   },
   {
-   "id": "r_06ef17e42ebd",
-   "title": "editors",
-   "role": "teach",
-   "ord": 5,
-   "url": "https://github.com/missing-semester/missing-semester/blob/1d695c94ccafdce3f06d6b9dfe3e6f106097693a/_2020/editors.md",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_06ef17e42ebd",
-   "covers": [
-    {
-     "skill": "x_vim_text_editing",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
    "id": "r_37d0ccb1ecd4",
    "title": "metaprogramming",
    "role": "teach",
@@ -112,7 +93,7 @@
    "from_source": "xsrc_37d0ccb1ecd4",
    "covers": [
     {
-     "skill": "x_build_systems_ci",
+     "skill": "x_github_actions",
      "w": 0.9
     }
    ],
@@ -131,7 +112,7 @@
    "from_source": "xsrc_52c8f3bf7b4d",
    "covers": [
     {
-     "skill": "x_cli_system_utilities",
+     "skill": "x_bash_scripting",
      "w": 0.9
     }
    ],
@@ -150,7 +131,7 @@
    "from_source": "xsrc_a2d5c86cae42",
    "covers": [
     {
-     "skill": "x_shell_scripting_tool_choice",
+     "skill": "x_bash_scripting",
      "w": 0.9
     }
    ],

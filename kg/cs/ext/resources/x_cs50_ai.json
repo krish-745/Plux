@@ -17,7 +17,7 @@
    "from_source": "xsrc_38d9d09956f6",
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.8
     }
    ],
@@ -124,7 +124,7 @@
    "from_source": "xsrc_eee15c74bc1c",
    "covers": [
     {
-     "skill": "x_probability_bayes",
+     "skill": "prior_likelihood_posterior",
      "w": 0.8
     }
    ],
@@ -143,7 +143,7 @@
    "from_source": "xsrc_4de97e90f6ba",
    "covers": [
     {
-     "skill": "x_probability_bayes",
+     "skill": "prior_likelihood_posterior",
      "w": 0.8
     }
    ],
@@ -242,7 +242,7 @@
    "from_source": "xsrc_b7cf71e1902e",
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 0.8
     }
    ],
@@ -280,26 +280,7 @@
    "from_source": "xsrc_fae944666329",
    "covers": [
     {
-     "skill": "x_nlp_basics",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4952e4a689b6",
-   "title": "Quiz 6 - CS50's Introduction to Artificial Intelligence with Python",
-   "role": "teach",
-   "ord": 17,
-   "url": "https://cs50.harvard.edu/ai/quizzes/6/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_4952e4a689b6",
-   "covers": [
-    {
-     "skill": "x_context_free_grammars",
+     "skill": "x_stemming_lemmatization",
      "w": 0.8
     }
    ],
@@ -377,25 +358,6 @@
     {
      "skill": "entailment_model_checking",
      "w": 0.5
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_4a6327e1b09c",
-   "title": "PageRank - CS50's Introduction to Artificial Intelligence with Python",
-   "role": "teach",
-   "ord": 22,
-   "url": "https://cs50.harvard.edu/ai/projects/2/pagerank/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_4a6327e1b09c",
-   "covers": [
-    {
-     "skill": "x_markov_chains_pagerank",
-     "w": 0.8
     }
    ],
    "review": {
@@ -497,7 +459,7 @@
    "from_source": "xsrc_aa122604853b",
    "covers": [
     {
-     "skill": "x_convolutional_networks",
+     "skill": "x_cnns_convolutions",
      "w": 0.8
     }
    ],
@@ -516,26 +478,7 @@
    "from_source": "xsrc_b7ae22afb4f6",
    "covers": [
     {
-     "skill": "x_nlp_basics",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_f89a7ebc10a3",
-   "title": "Parser - CS50's Introduction to Artificial Intelligence with Python",
-   "role": "teach",
-   "ord": 29,
-   "url": "https://cs50.harvard.edu/ai/projects/6/parser/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_f89a7ebc10a3",
-   "covers": [
-    {
-     "skill": "x_context_free_grammars",
+     "skill": "x_stemming_lemmatization",
      "w": 0.8
     }
    ],
@@ -554,7 +497,7 @@
    "from_source": "xsrc_6c2b19251e30",
    "covers": [
     {
-     "skill": "x_attention_transformers",
+     "skill": "x_self_attention",
      "w": 0.8
     }
    ],

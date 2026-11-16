@@ -28,7 +28,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2974
   },
   {
    "id": "r_c27fa360aa30",
@@ -47,7 +48,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2839
   },
   {
    "id": "r_3a07f8ae34c4",
@@ -66,26 +68,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_e40f6e3ca370",
-   "title": "Artificial Intelligence: Lecture 2: Reasoning: Goal Trees and Problem Solving",
-   "role": "video",
-   "ord": 5,
-   "url": "https://www.youtube.com/watch?v=PNKj529yY5c",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_goal_trees",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2818
   },
   {
    "id": "r_e817501adbd5",
@@ -112,7 +96,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3116
   },
   {
    "id": "r_f55911557552",
@@ -131,7 +116,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2996
   },
   {
    "id": "r_6ef089e680a3",
@@ -154,7 +140,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3055
   },
   {
    "id": "r_c6b4dd604ad0",
@@ -177,7 +164,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2922
   },
   {
    "id": "r_998f36b877f9",
@@ -189,14 +177,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3157
   },
   {
    "id": "r_83d5bf2ec6d1",
@@ -219,7 +208,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2917
   },
   {
    "id": "r_13dc0544dfaf",
@@ -242,7 +232,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2992
   },
   {
    "id": "r_af32991bae99",
@@ -265,7 +256,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2896
   },
   {
    "id": "r_5b0e13ad0783",
@@ -284,7 +276,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2995
   },
   {
    "id": "r_51c5d138372c",
@@ -307,26 +300,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_e5feb67ecd95",
-   "title": "Artificial Intelligence: Mega-Recitation 7: Near Misses, Arch Learning",
-   "role": "video",
-   "ord": 16,
-   "url": "https://www.youtube.com/watch?v=J-ocRQCjcwE",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_concept_learning_near_misses",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2952
   },
   {
    "id": "r_4ccb8c29f831",
@@ -349,7 +324,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2706
   },
   {
    "id": "r_f8020fbb5c7d",
@@ -361,14 +337,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_constraint_satisfaction",
+     "skill": "x_recursion_and_backtracking_sudoku",
      "w": 0.7
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3092
   },
   {
    "id": "r_cc43e84aba14",
@@ -387,7 +364,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2995
   },
   {
    "id": "r_1a1a7e80ea41",
@@ -410,7 +388,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2977
   },
   {
    "id": "r_18d0824f0cc5",
@@ -422,14 +401,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3043
   },
   {
    "id": "r_dd8ba99a2b6f",
@@ -448,7 +428,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2836
   },
   {
    "id": "r_69c4b8ca200e",
@@ -460,33 +441,15 @@
    "from_source": null,
    "covers": [
     {
-     "skill": "x_learning_algorithm_choice",
+     "skill": "x_model_choice",
      "w": 0.7
     }
    ],
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_fd40c068ce18",
-   "title": "Artificial Intelligence: Lecture 15: Learning: Near Misses, Felicity Conditions",
-   "role": "video",
-   "ord": 25,
-   "url": "https://www.youtube.com/watch?v=sh3EPjhhd40",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_concept_learning_near_misses",
-     "w": 0.8
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2869
   },
   {
    "id": "r_ee23b034874e",
@@ -505,45 +468,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_22e8cd166a52",
-   "title": "Artificial Intelligence: Lecture 18: Representations: Classes, Trajectories, Transitions",
-   "role": "video",
-   "ord": 27,
-   "url": "https://www.youtube.com/watch?v=bQI0OmJPby4",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_frames_knowledge_representation",
-     "w": 0.9
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_9f5252d083f8",
-   "title": "Artificial Intelligence: Lecture 19: Architectures: GPS, SOAR, Subsumption, Society of Mind",
-   "role": "video",
-   "ord": 28,
-   "url": "https://www.youtube.com/watch?v=PimSbFGrwXM",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": null,
-   "covers": [
-    {
-     "skill": "x_cognitive_architectures",
-     "w": 1
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 3100
   },
   {
    "id": "r_b01bd8ad79ff",
@@ -562,7 +488,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2909
   },
   {
    "id": "r_fc0442e04c72",
@@ -581,7 +508,8 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
-   }
+   },
+   "duration_s": 2926
   },
   {
    "id": "r_911ef62fc70f",
@@ -612,7 +540,7 @@
    "from_source": "xsrc_e092c8202e60",
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1
     }
    ],
@@ -692,7 +620,7 @@
    "from_source": "xsrc_1934083472ba",
    "covers": [
     {
-     "skill": "x_neural_networks_backprop",
+     "skill": "backpropagation",
      "w": 1
     }
    ],
@@ -786,29 +714,6 @@
     {
      "skill": "knn",
      "w": 0.2
-    }
-   ],
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
-  },
-  {
-   "id": "r_40907ba5ba50",
-   "title": "Lab 0",
-   "role": "practice",
-   "ord": 49,
-   "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/mit6_034f10_lab0/",
-   "licence": "CC-BY-NC-SA-4.0",
-   "from_source": "xsrc_40907ba5ba50",
-   "covers": [
-    {
-     "skill": "x_expressions_variables",
-     "w": 0.5
-    },
-    {
-     "skill": "x_python_io_fstrings",
-     "w": 0.3
     }
    ],
    "review": {

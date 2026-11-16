@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "fnd_x_links_carta",
+  "name": "carta (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:carta"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_92c5f34b4af8",
+   "title": "Carta Learn",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://carta.com/learn/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_cap_tables",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_term_sheets_safes",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}
