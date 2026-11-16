@@ -24,7 +24,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "kg"))
-from paths import GRAPH, KG, WORK  # noqa: E402
+from paths import GRAPH, KG, WORK, kg_glob  # noqa: E402
 
 XLSX = REPO / "External Scrapped Data" / "Skill Map.xlsx"
 SHEETS = {"cs": {"SDE Skills": ("sde", "goal_software_engineer"), "AI-ML Engineering": ("ai", "goal_ai_engineer")},
@@ -123,7 +123,7 @@ def internal_names():
                 walk(t["children"])
             else:
                 names[t["id"]] = t["name"]
-    for p in KG.glob("*/courses/*.json"):
+    for p in kg_glob("*/courses/*.json"):
         if p.parent.parent.name != "ext":
             walk(json.loads(p.read_text(encoding="utf-8")).get("topics", []))
     al = KG / "skill_aliases.json"

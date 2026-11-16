@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "kg"))
 from build import build  # noqa: E402
-from paths import GRAPH, KG, WORK  # noqa: E402
+from paths import GRAPH, KG, WORK, kg_glob  # noqa: E402
 from ext_prep import EXT, SE_SITE_GRAPH, long, course_id, resource_id  # noqa: E402
 from ext_apply import scrub, scrub_url  # noqa: E402
 
@@ -47,7 +47,7 @@ def posts():
 
 
 def skill_lines():
-    courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(KG.glob("*/courses/*.json"))]
+    courses = [json.loads(p.read_text(encoding="utf-8")) for p in kg_glob("*/courses/*.json")]
     graph, _, modules, errors = build(courses)
     if errors:
         sys.exit("\n".join(errors[:20]))

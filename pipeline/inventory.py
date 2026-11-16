@@ -12,7 +12,7 @@ finds course codes and course titles in it, and compares them with the code in t
 no_text (scanned and not OCR'd yet: needs a look at the page), unreadable.
 `branch` comes from the programme files: me, cse, aids, cse+aids, common (semesters 1-2), other.
 """
-import csv, hashlib, json, re, sys
+import csv, functools, hashlib, json, re, sys
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -115,9 +115,17 @@ def text_of(path, sha):
     return "", ("no_text" if pages else "unreadable"), pages
 
 
+@functools.cache
+def misc_shas():
+    with (RAW / "catalog.csv").open(encoding="utf-8") as f:
+        return {r["sha256_12"] for r in csv.DictReader(f) if "misc" in (r["type"], r.get("ocr_kind"))}
+
+
 def agrees(row):
     """The file's own text names its folder's course, counting old codes (confirmed map) and first-year pairs
     as the same course. Option 2 of T015 part 7: these keep the catalogue's course and kind without a model check."""
+    if row.get("catalog_sha12") in misc_shas():  # its folder says only "Other": the kind needs a model's look
+        return False
     if row["status"] == "agree":
         return True
     if row["status"] != "mismatch":

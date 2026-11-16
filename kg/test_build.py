@@ -3,10 +3,16 @@ import json
 import unittest
 from pathlib import Path
 
-from kg.build import (build, check_items, check_questions, level_cycles, level_sizes, levels, load_items, module_for,
-                      program_view)
+from kg.build import (build, check_items, check_questions, graph_files, level_cycles, level_sizes, levels, load_items,
+                      module_for, program_view, prune_shared)
 
 HERE = Path(__file__).parent / "cs"  # the CSE graph (D014); load_items() reads it too, FUNDA_GRAPH defaults to cs
+COMMON = Path(__file__).parent / "common"  # the first year and the IDE/HSS pool, read by both cs and me
+
+
+def course_files(root):
+    """A graph's course files: its own folder plus kg/common."""
+    return list(graph_files("*/courses/*.json", root).values())
 
 
 def course(cid, sem, topics):
@@ -16,7 +22,7 @@ def course(cid, sem, topics):
 
 class RealData(unittest.TestCase):
     def test_courses_build_clean(self):
-        courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/courses/*.json"))]
+        courses = [json.loads(p.read_text(encoding="utf-8")) for p in course_files(HERE)]
         graph, ontology, modules, errors = build(courses)
         self.assertEqual(errors, [])
         leaf_ids = {n["id"] for n in graph["nodes"] if n["is_leaf"]}
@@ -49,7 +55,7 @@ class Levels(unittest.TestCase):
         self.assertEqual([(m["id"], m["home_course"]) for m in micro], [("x", "A1"), ("y", "B1")])
 
     def test_real_programmes_every_leaf_in_one_topic_per_course_and_no_empty_topic(self):
-        courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/courses/*.json"))]
+        courses = [json.loads(p.read_text(encoding="utf-8")) for p in course_files(HERE)]
         graph, ontology, modules, errors = build(courses)
         self.assertEqual(errors, [])
         for prog in sorted(HERE.glob("*/program.json")):
@@ -81,22 +87,34 @@ def graph_ids(paths):
 
 
 class TwoGraphs(unittest.TestCase):
-    """D014: kg/me shares the CSE first year as byte-identical copies, and its own ids never reuse a CS id
-    (Postgres is one schema, with the shared first year loaded once)."""
+    """D014: cs and me read one shared copy of the first year and the IDE/HSS pool in kg/common, and ME's own ids
+    never reuse a CS id (Postgres is one schema, with the shared courses loaded once)."""
     ME = Path(__file__).parent / "me"
 
-    def test_me_first_year_is_an_exact_copy(self):
-        for folder in ("common", "ide"):  # ide/: HSS electives and every department's IDEs
-            cs, me = HERE / folder / "courses", self.ME / folder / "courses"
-            self.assertEqual(sorted(p.name for p in me.glob("*.json")), sorted(p.name for p in cs.glob("*.json")))
-            for p in me.glob("*.json"):
-                self.assertEqual(p.read_bytes(), (cs / p.name).read_bytes(), f"{p.name} differs from kg/cs/{folder}")
+    def test_shared_courses_live_only_in_kg_common(self):
+        for root in (HERE, self.ME):
+            for folder in ("common", "ide"):
+                self.assertFalse((root / folder).exists(), f"{root.name}/{folder}: shared courses belong in kg/common")
+        self.assertTrue(list(COMMON.glob("common/courses/*.json")) and list(COMMON.glob("ide/courses/*.json")))
 
     def test_me_ids_do_not_reuse_cs_ids(self):
-        common = sorted(self.ME.glob("common/courses/*.json"))
-        me_only = graph_ids(common + sorted(self.ME.glob("me/courses/*.json"))) - graph_ids(common)
-        clash = me_only & graph_ids(sorted(HERE.glob("*/courses/*.json")))
+        common = sorted(COMMON.glob("*/courses/*.json"))
+        me_only = graph_ids(course_files(self.ME)) - graph_ids(common)
+        clash = me_only & graph_ids(course_files(HERE))
         self.assertEqual(clash, set(), "ME ids that a CS course already uses (name ME skills apart, e.g. me_...)")
+
+    def test_shared_item_links_to_a_skill_the_graph_lacks_are_left_out(self):
+        key = next(iter(graph_files("*/questions/*.json", COMMON)))
+        q = {"id": "q1", "tests": [{"skill": "a", "w": 0.5}, {"skill": "gone", "w": 0.5}]}
+        only = {"id": "q2", "tests": [{"skill": "gone", "w": 1}]}
+        qfiles, nfiles = {key: {"questions": [q, only]}}, {}
+        import kg.build as b
+        root, b.ROOT = b.ROOT, self.ME
+        try:
+            self.assertEqual(prune_shared(qfiles, nfiles, {"a"}), 2)
+        finally:
+            b.ROOT = root
+        self.assertEqual(qfiles[key]["questions"], [{"id": "q1", "tests": [{"skill": "a", "w": 1.0}]}])
 
 
 class Rules(unittest.TestCase):
@@ -270,7 +288,7 @@ class Items(unittest.TestCase):
 
 class RealItems(unittest.TestCase):
     def test_question_and_note_files_pass_every_rule(self):
-        courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/courses/*.json"))]
+        courses = [json.loads(p.read_text(encoding="utf-8")) for p in course_files(HERE)]
         graph, _, _, _ = build(courses)
         leaf_ids = {n["id"] for n in graph["nodes"] if n["is_leaf"]}
         sources, qfiles, nfiles = load_items()

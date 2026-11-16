@@ -1,0 +1,228 @@
+{
+ "course_id": "MEX52",
+ "course_name": "Failure Analysis of Engineering Materials",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "key_sources_of_failure",
+   "name": "Key Sources of Failure",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "design_deficiency_failure",
+     "name": "Design deficiencies that lead to failure",
+     "source": "syllabus"
+    },
+    {
+     "id": "material_processing_faults",
+     "name": "Material and processing faults that lead to failure",
+     "source": "syllabus"
+    },
+    {
+     "id": "improper_service_conditions",
+     "name": "Failures caused by improper service conditions",
+     "source": "syllabus"
+    },
+    {
+     "id": "residual_stress_failure",
+     "name": "Residual stresses and their effect on failure",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "tools_for_failure_analysis",
+   "name": "Tools for Failure Analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fault_tree_gates",
+     "name": "Building a fault tree with AND and OR gates",
+     "source": "syllabus"
+    },
+    {
+     "id": "fmea_failure_modes_rpn",
+     "name": "FMEA: failure modes, effects and risk priority number",
+     "source": "syllabus"
+    },
+    {
+     "ref": "weibull_distribution"
+    },
+    {
+     "id": "pareto_diagram_ranking",
+     "name": "Ranking failure causes with a Pareto diagram",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "common_practices_failure_analysis",
+   "name": "Common Practices in Failure Analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "failure_analysis_objectives_background",
+     "name": "Setting objectives and collecting background data for an analysis",
+     "source": "syllabus"
+    },
+    {
+     "id": "failure_sample_handling",
+     "name": "Selecting, handling and cleaning failed samples without losing evidence",
+     "source": "syllabus"
+    },
+    {
+     "id": "root_cause_determination",
+     "name": "Systematic investigation to determine root causes precisely",
+     "source": "syllabus"
+    },
+    {
+     "id": "failure_report_standards",
+     "name": "Writing a standardised failure analysis report",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "examination_fractured_components",
+   "name": "Examination of Fractured Components",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "initial_fracture_examination",
+     "name": "Initial visual examination of a fractured surface",
+     "source": "syllabus"
+    },
+    {
+     "id": "preliminary_examination_equipment",
+     "name": "Preliminary examination with hand lens and stereo microscope",
+     "source": "syllabus"
+    },
+    {
+     "id": "failure_records_preservation",
+     "name": "Preserving records of a failure for detailed study",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "identification_failure_modes",
+   "name": "Identification of failure modes",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "failure_mode_classification",
+     "name": "Classifying failure modes from their fracture-surface characteristics",
+     "source": "syllabus"
+    },
+    {
+     "ref": "ductile_brittle_fracture_modes"
+    },
+    {
+     "id": "fracture_mode_factors_defects",
+     "name": "Temperature, strain rate, notches and defects that change the fracture mode",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "analysis_failure_causes",
+   "name": "Analysis of Failure Causes",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "physical_chemical_analysis_failed_part",
+     "name": "Physical observation and chemical analysis of a failed part",
+     "source": "syllabus"
+    },
+    {
+     "id": "optical_microscopy_sections",
+     "name": "Reading crack paths and microstructure in polished, etched sections",
+     "source": "syllabus",
+     "requires": [
+      "grain_size_phase_fraction_micrographs"
+     ]
+    },
+    {
+     "id": "sem_fractography",
+     "name": "Fractography in the scanning electron microscope",
+     "source": "syllabus",
+     "requires": [
+      "failure_mode_classification"
+     ]
+    },
+    {
+     "id": "xrd_phase_identification",
+     "name": "Identifying crystalline phases with X-ray diffraction",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "applying_fracture_mechanics",
+   "name": "Applying Fracture Mechanics in Failure Analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fracture_toughness_kic_jic_ctod",
+     "name": "Stress intensity factor and fracture toughness: KIc, JIC and CTOD",
+     "source": "syllabus"
+    },
+    {
+     "ref": "charpy_impact_transition"
+    },
+    {
+     "id": "paris_law_crack_growth",
+     "name": "Fatigue crack growth rate and the Paris law",
+     "source": "syllabus",
+     "requires": [
+      "fracture_toughness_kic_jic_ctod"
+     ]
+    },
+    {
+     "id": "remaining_life_assessment",
+     "name": "Remaining life of a cracked component",
+     "source": "syllabus",
+     "requires": [
+      "paris_law_crack_growth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case_studies",
+   "name": "Case Studies",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "rail_chassis_wheel_failure_case",
+     "name": "Analysing failures of rails, automobile chassis and wheels",
+     "source": "syllabus"
+    },
+    {
+     "id": "spring_failure_case",
+     "name": "Analysing a fatigue failure of a spring",
+     "source": "syllabus",
+     "requires": [
+      "sn_curve_endurance_limit"
+     ]
+    },
+    {
+     "id": "shaft_failure_case",
+     "name": "Analysing a shaft failure at a stress raiser",
+     "source": "syllabus"
+    },
+    {
+     "id": "pressure_vessel_pipeline_failure_case",
+     "name": "Analysing failures of pressure vessels and pipelines",
+     "source": "syllabus",
+     "requires": [
+      "thin_walled_cylinder_stress"
+     ]
+    }
+   ]
+  }
+ ]
+}

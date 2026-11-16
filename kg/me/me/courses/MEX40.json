@@ -1,0 +1,194 @@
+{
+ "course_id": "MEX40",
+ "course_name": "Basics of Computational Fluid Dynamics",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "cfd_concepts_governing_equations",
+   "name": "Concept of Computational Fluid Dynamics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cfd_solution_techniques_tradeoffs",
+     "name": "Analytical, experimental and numerical ways to solve fluid problems: merits and demerits",
+     "source": "syllabus"
+    },
+    {
+     "ref": "differential_mass_momentum"
+    },
+    {
+     "id": "navier_stokes_newtonian_flow",
+     "name": "Navier-Stokes equations for Newtonian viscous flow",
+     "source": "syllabus",
+     "requires": [
+      "differential_mass_momentum"
+     ]
+    },
+    {
+     "id": "cfd_boundary_conditions_flow",
+     "name": "Boundary conditions for flow problems: wall, inlet, outlet and symmetry",
+     "source": "syllabus"
+    },
+    {
+     "id": "pde_classification_elliptic_parabolic_hyperbolic",
+     "name": "Classifying second-order PDEs as elliptic, parabolic or hyperbolic",
+     "source": "syllabus"
+    },
+    {
+     "id": "pde_physical_behaviour",
+     "name": "Physical behaviour of elliptic, parabolic and hyperbolic problems",
+     "source": "syllabus",
+     "requires": [
+      "pde_classification_elliptic_parabolic_hyperbolic"
+     ]
+    },
+    {
+     "id": "cfd_solution_steps",
+     "name": "The steps of a CFD solution: model, discretise, solve and post-process",
+     "source": "syllabus"
+    },
+    {
+     "id": "cfd_method_criteria",
+     "name": "Criteria for a good CFD technique: consistency, stability and convergence",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "fdm_method",
+   "name": "Finite Difference Method (FDM)",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fdm_steady_linear_system",
+     "name": "Discretising a steady one-dimensional diffusion problem into a linear system",
+     "source": "syllabus",
+     "requires": [
+      "finite_difference_formulae"
+     ]
+    },
+    {
+     "id": "fdm_unsteady_discretisation",
+     "name": "Discretising unsteady one-dimensional diffusion in time and space",
+     "source": "syllabus",
+     "requires": [
+      "finite_difference_formulae"
+     ]
+    },
+    {
+     "id": "fdm_explicit_scheme",
+     "name": "Explicit time-marching and its step-size limit",
+     "source": "syllabus",
+     "requires": [
+      "fdm_unsteady_discretisation"
+     ]
+    },
+    {
+     "id": "fdm_implicit_scheme",
+     "name": "Implicit time-marching, where each step solves a linear system",
+     "source": "syllabus",
+     "requires": [
+      "fdm_unsteady_discretisation"
+     ]
+    },
+    {
+     "ref": "difference_error_analysis"
+    },
+    {
+     "id": "fdm_von_neumann_stability",
+     "name": "Von Neumann stability analysis of a difference scheme",
+     "source": "syllabus",
+     "requires": [
+      "fdm_explicit_scheme"
+     ]
+    },
+    {
+     "id": "fdm_thomas_direct_solver",
+     "name": "Thomas algorithm for tridiagonal systems",
+     "source": "inferred",
+     "requires": [
+      "fdm_steady_linear_system"
+     ]
+    },
+    {
+     "ref": "jacobi_gauss_seidel_iteration"
+    }
+   ]
+  },
+  {
+   "id": "fvm_method",
+   "name": "Finite Volume Method (FVM)",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fvm_control_volume_balance",
+     "name": "Balancing fluxes over a control volume around each cell",
+     "source": "inferred",
+     "requires": [
+      "reynolds_transport_mass"
+     ]
+    },
+    {
+     "id": "fvm_diffusion_flux",
+     "name": "Diffusion flux between neighbouring cell centres",
+     "source": "syllabus",
+     "requires": [
+      "fvm_control_volume_balance"
+     ]
+    },
+    {
+     "id": "fvm_convection_peclet",
+     "name": "Convection-diffusion problems and the Peclet number",
+     "source": "syllabus",
+     "requires": [
+      "fvm_diffusion_flux"
+     ]
+    },
+    {
+     "id": "fvm_convection_schemes",
+     "name": "Upwind, central, hybrid and power-law convection schemes",
+     "source": "syllabus",
+     "requires": [
+      "fvm_convection_peclet"
+     ]
+    },
+    {
+     "id": "fvm_unsteady_terms",
+     "name": "Time integration of unsteady finite volume equations",
+     "source": "syllabus",
+     "requires": [
+      "fvm_control_volume_balance",
+      "fdm_implicit_scheme"
+     ]
+    },
+    {
+     "id": "fvm_staggered_grid",
+     "name": "Staggered grid for pressure and velocity",
+     "source": "inferred",
+     "requires": [
+      "navier_stokes_newtonian_flow"
+     ]
+    },
+    {
+     "id": "fvm_simple_algorithm",
+     "name": "The SIMPLE pressure-correction algorithm",
+     "source": "syllabus",
+     "requires": [
+      "fvm_staggered_grid"
+     ]
+    },
+    {
+     "id": "fvm_simple_family_variants",
+     "name": "The SIMPLE family: SIMPLER, SIMPLEC and PISO",
+     "source": "syllabus",
+     "requires": [
+      "fvm_simple_algorithm"
+     ]
+    }
+   ]
+  }
+ ]
+}

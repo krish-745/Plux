@@ -93,6 +93,12 @@ class Plan(unittest.TestCase):
         self.assertEqual((got["alone.md"]["md"].name, got["alone.md"]["pages"]), ("alone.md", 2))
         self.assertNotIn("md", got["repaired.png"])
 
+    def test_misc_is_in_scope_but_dataset_images_and_student_reports_are_not(self):
+        row = lambda p, k: {"path": p, "dept": "ME", "course_code": "ME3101", "type": "ocr", "ocr_kind": k}
+        self.assertTrue(od.in_scope(row("courses/ME/ME3101/ocr/x/Other/Tutorial 3.md", "misc"), "ME"))
+        for name in ("cast_def_0_12.md", "img_7.md", "student-work_3.md"):
+            self.assertFalse(od.in_scope(row("courses/ME/ME3101/ocr/x/Other/" + name, "misc"), "ME"), name)
+
     def test_cs_graph_takes_cs_files_only(self):
         self.assertIn("cs.png", self.plan("cs"))
         self.assertNotIn("me_pyq.png", self.plan("cs"))

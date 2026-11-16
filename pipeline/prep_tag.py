@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "kg"))
 from build import build  # noqa: E402
-from paths import KG  # noqa: E402  kg/<graph>/, see paths.py
+from paths import kg_glob  # noqa: E402  kg/<graph>/, see paths.py
 from codes import to_alias  # noqa: E402
 from link import CHUNK_DIR as CHUNKS, TAG_OUT, TAG_ROOT as TAG, note_tags  # noqa: E402
 
@@ -23,7 +23,7 @@ BATCH_CHUNKS = int(__import__("os").environ.get("FUNDA_BATCH", 70))  # agents gi
 
 
 def main():
-    courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(KG.glob("*/courses/*.json"))]
+    courses = [json.loads(p.read_text(encoding="utf-8")) for p in kg_glob("*/courses/*.json")]
     graph, _, modules, errors = build(courses)
     if errors:
         sys.exit("\n".join(errors))

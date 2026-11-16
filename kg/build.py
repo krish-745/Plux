@@ -15,7 +15,19 @@ from pathlib import Path
 HERE = Path(__file__).parent  # the code; the graphs are in its subfolders
 GRAPHS = ("cs", "me", "founder", "design")  # founder and design: standalone goal graphs (D016)
 ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph; --graph sets it on the command line
+COMMON = HERE / "common"  # the first year and the IDE/HSS pool: one copy that cs and me both read
 ID = re.compile(r"^[a-z0-9_]+$")
+
+
+def roots(root=None):
+    root = root or ROOT
+    return [root, COMMON] if root.name in ("cs", "me") else [root]
+
+
+def graph_files(pattern, root=None):
+    """Files matching pattern in the graph's own folder and kg/common, as {path inside its root: path}, in that order."""
+    found = {p.relative_to(r).as_posix(): p for r in roots(root) for p in r.glob(pattern)}
+    return dict(sorted(found.items()))
 
 
 def build(courses):
@@ -276,12 +288,43 @@ OBJECTIVE = {"mcq", "msq", "numeric"}  # auto-gradable: generated questions must
 STATUSES = {"proposed", "approved"}
 
 
+def prune_shared(qfiles, nfiles, leaf_ids):
+    """kg/common items were tagged in the cs run, so a few link to a later CS skill (a first-year paper that asks
+    about hashing). In a graph without that skill the link is left out, tests weights are scaled back to 1, and an
+    item left with no link is dropped, along with questions derived from a dropped note. Returns the links left out."""
+    shared = set(graph_files("*/questions/*.json", COMMON)) | set(graph_files("*/notes/*.json", COMMON))
+    if ROOT == HERE / "cs" or not shared:
+        return 0
+    n, gone = 0, set()
+    for key in shared & set(nfiles):
+        keep = []
+        for note in nfiles[key]:
+            covers = [c for c in note["covers"] if c["skill"] in leaf_ids]
+            n += len(note["covers"]) - len(covers)
+            (keep.append({**note, "covers": covers}) if covers else gone.add(note["id"]))
+        nfiles[key] = keep
+    for key in shared & set(qfiles):
+        keep = []
+        for q in qfiles[key]["questions"]:
+            tests = [t for t in q["tests"] if t["skill"] in leaf_ids]
+            n += len(q["tests"]) - len(tests)
+            if not tests or q.get("derived_from") in gone:
+                continue
+            if len(tests) < len(q["tests"]):
+                total = sum(t["w"] for t in tests)
+                tests = [{**t, "w": round(t["w"] / total, 3)} for t in tests]
+                tests[-1]["w"] = round(1 - sum(t["w"] for t in tests[:-1]), 3)
+            keep.append({**q, "tests": tests})
+        qfiles[key] = {**qfiles[key], "questions": keep}
+    return n
+
+
 def load_items():
     """Read the active graph's sources.json, */questions/*.json and */notes/*.json (see SCHEMA.md)."""
-    src = ROOT / "sources.json"
-    sources = json.loads(src.read_text(encoding="utf-8")) if src.exists() else []
-    qfiles = {p.relative_to(ROOT).as_posix(): json.loads(p.read_text(encoding="utf-8")) for p in sorted(ROOT.glob("*/questions/*.json"))}
-    nfiles = {p.relative_to(ROOT).as_posix(): json.loads(p.read_text(encoding="utf-8")) for p in sorted(ROOT.glob("*/notes/*.json"))}
+    sources = [s for r in roots() if (r / "sources.json").exists() for s in json.loads((r / "sources.json").read_text(encoding="utf-8"))]
+    sources.sort(key=lambda s: s["id"])
+    qfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/questions/*.json").items()}
+    nfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/notes/*.json").items()}
     return sources, qfiles, nfiles
 
 
@@ -538,7 +581,7 @@ def main(argv):
             counts = load_seed(conn, reset=reset)
         print("loaded seed: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
         return 0
-    courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ROOT.glob("*/courses/*.json"))]
+    courses = [json.loads(p.read_text(encoding="utf-8")) for p in graph_files("*/courses/*.json").values()]
     graph, ontology, modules, errors = build(courses)
     programs = [(p.parent, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(ROOT.glob("*/program.json"))]
     views = []
@@ -547,6 +590,8 @@ def main(argv):
         for path in argv:
             errors += [f"{path}: {e}" for e in check_questions(json.loads(Path(path).read_text(encoding="utf-8")), modules, leaf_ids)]
         sources, qfiles, nfiles = load_items()
+        if pruned := prune_shared(qfiles, nfiles, leaf_ids):
+            print(f"  shared first-year items: {pruned} links to skills this graph lacks left out")
         team = HERE.parent / "team.yaml"
         handles = set(re.findall(r"handle:\s*([\w-]+)", team.read_text(encoding="utf-8"))) if team.exists() else set()
         errors += check_items(sources, qfiles, nfiles, leaf_ids, handles)

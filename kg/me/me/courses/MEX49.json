@@ -1,0 +1,230 @@
+{
+ "course_id": "MEX49",
+ "course_name": "Internal Combustion Engines",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "engine_intro_performance",
+   "name": "Introduction and engine performance parameters",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "ic_engine_classification"
+    },
+    {
+     "ref": "mep_torque_power"
+    },
+    {
+     "ref": "engine_efficiencies_sfc"
+    }
+   ]
+  },
+  {
+   "id": "conventional_alternative_fuels",
+   "name": "Conventional and alternative fuels",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "petroleum_fuel_characteristics",
+     "name": "Petroleum fuels and their characteristics: octane and cetane",
+     "source": "syllabus"
+    },
+    {
+     "id": "biofuels_vegetable_oil_emulsions",
+     "name": "Vegetable oils, biodiesel and emulsified fuels in engines",
+     "source": "syllabus"
+    },
+    {
+     "id": "alcohol_gaseous_alternative_fuels",
+     "name": "Alcohol and gaseous alternative fuels (CNG, LPG, LNG, DME, hydrogen, ammonia)",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "combustion_si_ci_engines",
+   "name": "Combustion in SI and CI engines",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "si_flame_propagation_stages",
+     "name": "Flame propagation and the stages of SI engine combustion",
+     "source": "syllabus"
+    },
+    {
+     "id": "ci_combustion_stages",
+     "name": "Stages of CI engine combustion",
+     "source": "syllabus"
+    },
+    {
+     "id": "knock_si_ci_engines",
+     "name": "Knock in SI and CI engines and the factors that cause it",
+     "source": "syllabus"
+    },
+    {
+     "id": "stoichiometric_adiabatic_flame_temp",
+     "name": "Stoichiometric combustion of fuels and adiabatic flame temperature",
+     "source": "syllabus"
+    },
+    {
+     "id": "combustion_chamber_design",
+     "name": "Combustion chamber design for SI and CI engines",
+     "source": "syllabus"
+    },
+    {
+     "id": "modern_ic_engine_developments",
+     "name": "Modern developments: EGR, MPFI, GDI, HCCI and turbocharging",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "ignition_cooling_lubrication",
+   "name": "Engine ignition, cooling and lubrication system",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "battery_ignition_systems",
+     "name": "Ignition systems and the components of a battery ignition system",
+     "source": "syllabus"
+    },
+    {
+     "id": "engine_heat_transfer_parameters",
+     "name": "Parameters that affect heat transfer from an engine",
+     "source": "syllabus"
+    },
+    {
+     "id": "engine_friction_lubrication",
+     "name": "Engine friction, lubrication mechanism and lubrication systems",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "fuel_injection_systems",
+   "name": "Fuel injection system",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "efi_components_injectors",
+     "name": "Components of an electronic fuel injection (EFI) system and fuel injectors",
+     "source": "syllabus"
+    },
+    {
+     "id": "ecu_engine_control",
+     "name": "Electronic engine control and the role of the ECU",
+     "source": "syllabus",
+     "requires": [
+      "efi_components_injectors"
+     ]
+    },
+    {
+     "id": "diesel_injection_systems",
+     "name": "Diesel injection: requirements, injection system types, fuel pumps and nozzles",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "engine_performance_measurement",
+   "name": "Measurement and testing of engine performance parameters",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "angular_speed_sensing"
+    },
+    {
+     "id": "fuel_air_flow_measurement",
+     "name": "Measuring fuel and air consumption with volumetric flowmeters",
+     "source": "syllabus",
+     "requires": [
+      "venturi_orifice_discharge"
+     ]
+    },
+    {
+     "id": "dynamometer_power_endurance_testing",
+     "name": "Dynamometer tests: brake, frictional and indicated power, and endurance testing",
+     "source": "syllabus",
+     "requires": [
+      "mep_torque_power"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "air_pollution_control",
+   "name": "Air pollution and its control",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "emission_formation_engine_parameters",
+     "name": "Effect of engine parameters on exhaust emissions from SI and CI engines",
+     "source": "syllabus",
+     "requires": [
+      "engine_emissions"
+     ]
+    },
+    {
+     "id": "emission_reduction_technologies",
+     "name": "Working principles of exhaust emission reduction technologies",
+     "source": "syllabus",
+     "requires": [
+      "engine_emissions"
+     ]
+    },
+    {
+     "id": "emission_measurement_standards",
+     "name": "Exhaust gas measurement (NDIR, FID, chemiluminescence, smoke opacimeter) and emission standards",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "optical_diagnostics_ic_engines",
+   "name": "Optical diagnostics in IC engines",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "optical_engine_constant_volume_measurement",
+     "name": "Spray and combustion measurement in optical engines and constant-volume chambers",
+     "source": "syllabus"
+    },
+    {
+     "id": "piv_plif_laser_diagnostics",
+     "name": "PIV and PLIF laser diagnostics of flow and species",
+     "source": "syllabus"
+    },
+    {
+     "id": "optical_imaging_droplet_sizing",
+     "name": "High-speed, schlieren, DBI and luminosity imaging, and phase Doppler droplet sizing",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "hybrid_electric_vehicles",
+   "name": "Hybrid and electric vehicles",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "vehicle_power_plant_transmission",
+     "name": "Power plant and transmission characteristics of vehicles",
+     "source": "syllabus"
+    },
+    {
+     "id": "hybrid_drivetrain_power_flow",
+     "name": "Hybrid drivetrain architectures, power flow and electric drivetrains",
+     "source": "syllabus"
+    },
+    {
+     "id": "energy_storage_battery_thermal",
+     "name": "Energy storage requirements and battery thermal management",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

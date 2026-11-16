@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "kg"))
 from build import build  # noqa: E402
-from paths import GRAPH, KG, WORK  # noqa: E402
+from paths import GRAPH, KG, WORK, kg_glob  # noqa: E402
 
 DIR = WORK / "ext" / "draft"
 PREFIX = {"cs": "x_", "founder": "fnd_", "design": "des_"}[GRAPH]
@@ -22,7 +22,7 @@ MIN_GROUP, MAX_LINES, MAX_SKILLS = 8, 400, 60
 
 
 def existing():
-    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(KG.glob("*/courses/*.json"))]
+    return [json.loads(p.read_text(encoding="utf-8")) for p in kg_glob("*/courses/*.json")]
 
 
 def prep(goal=None):

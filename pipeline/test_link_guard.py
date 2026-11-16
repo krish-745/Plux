@@ -39,6 +39,21 @@ class Guard(unittest.TestCase):
         self.assertIn("cse questions: 11 -> 3", str(e.exception))
         self.assertEqual({p: p.read_bytes() for p in self.cs.rglob("*.json")}, before)
 
+    def test_shared_branches_go_to_kg_common_and_its_drops_are_guarded(self):
+        common = self.tmp / "common"
+        (common / "common" / "questions").mkdir(parents=True)
+        (common / "common" / "questions" / "MAX01.json").write_text(json.dumps(q(10)), encoding="utf-8")
+        with self.assertRaises(SystemExit):  # the shared root counts toward the drop check
+            check_drop(self.cs, {("cse", "AAX01"): q(11), ("common", "MAX01"): q(2)}, {("cse", "AAX01"): [{"id": "n1"}]},
+                       allow=False, shared=common)
+        write_items(self.cs, {("cse", "AAX01"): q(11), ("common", "MAX01"): q(12)}, {("cse", "AAX01"): [{"id": "n1"}]},
+                    shared=common)
+        self.assertEqual(len(json.loads((common / "common" / "questions" / "MAX01.json").read_text())["questions"]), 12)
+        self.assertFalse((self.cs / "common").exists())
+        before = {p: p.read_bytes() for p in common.rglob("*.json")}
+        write_items(self.me, {("cse", "AAX01"): q(11)}, {})  # a run without the shared root never touches kg/common
+        self.assertEqual({p: p.read_bytes() for p in common.rglob("*.json")}, before)
+
     def test_drop_allowed_or_small_passes(self):
         check_drop(self.cs, {("cse", "AAX01"): q(3)}, {("cse", "AAX01"): [{"id": "n1"}]}, allow=True)
         check_drop(self.cs, {("cse", "AAX01"): q(11)}, {("cse", "AAX01"): [{"id": "n1"}]}, allow=False)  # 11 -> 11

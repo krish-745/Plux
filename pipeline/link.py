@@ -17,7 +17,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 from dedupe_notes import find_duplicates  # noqa: E402
 from codes import to_alias  # noqa: E402  kg/ holds course-code aliases; work/ holds real codes
-from paths import KG, KG_CODE, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
+from paths import COMMON, GRAPH, KG, KG_CODE, WORK, kg_glob  # noqa: E402  kg/<graph>/, kg/common/, work/<graph>/; see paths.py
 
 SFX = os.environ.get("FUNDA_SFX", "")  # "_haiku" reads and writes the Haiku run's folders, leaving the first run alone
 TAG_ROOT, CHUNK_DIR = WORK / f"05_tag{SFX}", WORK / f"04_chunks{SFX}"
@@ -25,10 +25,11 @@ TAG_OUT = TAG_ROOT / "out"
 TIERS = [(TAG_ROOT / "out_v1", "title"), (TAG_OUT, "full_text")]  # later wins
 EXAM_KIND = {"Tutorial": "tutorial", "Assignment": "assignment", "Lab": "assignment"}
 FORMATS = {"mcq", "msq", "short", "long", "numeric", "code", "proof"}
+SHARED = {"common", "ide"}  # branches that live in kg/common; only the cs run writes them
 
 
 def branch_of():
-    return {p.stem: p.parent.parent.name for p in KG.glob("*/courses/*.json")}
+    return {p.stem: p.parent.parent.name for p in kg_glob("*/courses/*.json")}
 
 
 def leaf_ids():
@@ -36,7 +37,7 @@ def leaf_ids():
     import sys
     sys.path.insert(0, str(KG_CODE))
     from build import build
-    graph, _, _, errors = build([json.loads(p.read_text(encoding="utf-8")) for p in sorted(KG.glob("*/courses/*.json"))])
+    graph, _, _, errors = build([json.loads(p.read_text(encoding="utf-8")) for p in kg_glob("*/courses/*.json")])
     if errors:
         raise SystemExit("\n".join(errors))
     return {n["id"] for n in graph["nodes"] if n["is_leaf"]}
@@ -247,10 +248,20 @@ def main():
     # write: a run with FUNDA_SFX set writes to work/kg<sfx> and work/06_text<sfx>, never over kg/ or work/06_text
     out_kg = KG if not SFX else WORK / f"kg{SFX}"
     out_text = WORK / f"06_text{SFX}"
-    check_drop(out_kg, qfiles, nfiles, "--allow-drop" in sys.argv)
+    shared = COMMON if GRAPH == "cs" and not SFX else None  # a trial run keeps common/ and ide/ inside work/kg<sfx>
+    if GRAPH != "cs":  # kg/common has one writer: first-year material of any department goes through the cs run
+        for files in (qfiles, nfiles):
+            for k in [k for k in files if k[0] in SHARED]:
+                dropped["shared_items_left_to_cs_run"] += 1
+                del files[k]
+        sources = {k: v for k, v in sources.items() if branches.get(v["course_id"]) not in SHARED}
+    check_drop(out_kg, qfiles, nfiles, "--allow-drop" in sys.argv, shared=shared)
     out_kg.mkdir(parents=True, exist_ok=True)
-    (out_kg / "sources.json").write_text(json.dumps(sorted(sources.values(), key=lambda s: s["id"]), indent=1) + "\n", encoding="utf-8")
-    write_items(out_kg, qfiles, nfiles)
+    for root, keep in ((out_kg, lambda b: shared is None or b not in SHARED), (shared, lambda b: b in SHARED)):
+        if root:
+            rows = sorted((v for v in sources.values() if keep(branches.get(v["course_id"]))), key=lambda s: s["id"])
+            (root / "sources.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
+    write_items(out_kg, qfiles, nfiles, shared=shared)
     out_text.mkdir(exist_ok=True)
     from scrub_text import manual_fixes, walk as scrub  # course codes to aliases, emails, rolls, private terms (pipeline/scrub_text.py)
     qtext, ntext, answers = manual_fixes(scrub(qtext), scrub(ntext), scrub(answers))
@@ -267,14 +278,20 @@ def main():
     print("changed, dropped and counted:", dict(dropped))
 
 
-def counts(out_kg, qfiles=None, nfiles=None):
-    """Questions and notes per branch: on disk under out_kg, or in the qfiles/nfiles about to be written."""
+def place(br, out_kg, shared):
+    """The root a branch's files go to: kg/common for the shared branches when the run writes them, else out_kg."""
+    return shared if shared and br in SHARED else out_kg
+
+
+def counts(out_kg, qfiles=None, nfiles=None, shared=None):
+    """Questions and notes per branch: on disk under out_kg (and shared), or in the qfiles/nfiles about to be written."""
     c = defaultdict(lambda: [0, 0])
     if qfiles is None:
-        for p in out_kg.glob("*/questions/*.json"):
-            c[p.parent.parent.name][0] += len(json.loads(p.read_text(encoding="utf-8"))["questions"])
-        for p in out_kg.glob("*/notes/*.json"):
-            c[p.parent.parent.name][1] += len(json.loads(p.read_text(encoding="utf-8")))
+        for root in filter(None, (out_kg, shared)):
+            for p in root.glob("*/questions/*.json"):
+                c[p.parent.parent.name][0] += len(json.loads(p.read_text(encoding="utf-8"))["questions"])
+            for p in root.glob("*/notes/*.json"):
+                c[p.parent.parent.name][1] += len(json.loads(p.read_text(encoding="utf-8")))
     else:
         for (br, _), f in qfiles.items():
             c[br][0] += len(f["questions"])
@@ -283,9 +300,9 @@ def counts(out_kg, qfiles=None, nfiles=None):
     return c
 
 
-def check_drop(out_kg, qfiles, nfiles, allow, limit=0.05):
+def check_drop(out_kg, qfiles, nfiles, allow, limit=0.05, shared=None):
     """Stop before writing anything if a branch would lose more than 5% of its questions or notes (--allow-drop to accept)."""
-    old, new = counts(out_kg), counts(out_kg, qfiles, nfiles)
+    old, new = counts(out_kg, shared=shared), counts(out_kg, qfiles, nfiles)
     drops = [f"{br} {kind}: {o[i]} -> {new[br][i]}" for br, o in old.items()
              for i, kind in enumerate(("questions", "notes")) if o[i] and new[br][i] < o[i] * (1 - limit)]
     if drops and not allow:
@@ -293,7 +310,7 @@ def check_drop(out_kg, qfiles, nfiles, allow, limit=0.05):
                          + "\n  ".join(drops))
 
 
-def write_items(out_kg, qfiles, nfiles):
+def write_items(out_kg, qfiles, nfiles, shared=None):
     """Write every course file first, then delete only stale ones (a course left with no items) under out_kg.
 
     Writing before deleting means a crash leaves the old files in place, and nothing outside out_kg is touched.
@@ -301,15 +318,16 @@ def write_items(out_kg, qfiles, nfiles):
     written = set()
     for kind, files in (("questions", qfiles), ("notes", nfiles)):
         for (br, cid), data in files.items():
-            p = out_kg / br / kind / f"{cid}.json"
+            p = place(br, out_kg, shared) / br / kind / f"{cid}.json"
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
             written.add(p)
-    stale = [p for kind in ("questions", "notes") for p in out_kg.glob(f"*/{kind}/*.json") if p not in written]
+    stale = [p for root in filter(None, (out_kg, shared)) for kind in ("questions", "notes")
+             for p in root.glob(f"*/{kind}/*.json") if p not in written]
     for p in stale:
         p.unlink()
     if stale:
-        print("removed stale course files:", ", ".join(p.relative_to(out_kg).as_posix() for p in stale))
+        print("removed stale course files:", ", ".join(p.as_posix() for p in stale))
     return stale
 
 

@@ -12,5 +12,18 @@ if GRAPH not in ("cs", "me", "founder", "design"):  # founder, design: standalon
     raise SystemExit(f"FUNDA_GRAPH must be cs, me, founder or design, not {GRAPH!r}")
 KG_CODE = REPO / "kg"
 KG = KG_CODE / GRAPH
+# kg/common: the first year and the IDE/HSS pool, one copy shared by cs and me (written by the cs run's link.py)
+COMMON = KG_CODE / "common"
+ROOTS = (KG, COMMON) if GRAPH in ("cs", "me") else (KG,)
+
+
+def rel(p):
+    """A kg/ file's path inside its root (cse/courses/X.json, common/questions/Y.json)."""
+    return next(p.relative_to(r) for r in ROOTS if p.is_relative_to(r))
+
+
+def kg_glob(pattern):
+    """Files matching pattern in every root of the active graph, in the order of their path inside the root."""
+    return sorted((p for r in ROOTS for p in r.glob(pattern)), key=lambda p: rel(p).as_posix())
 WORK = REPO / "work" / GRAPH
 SFX = os.environ.get("FUNDA_SFX", "")

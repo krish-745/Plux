@@ -1,0 +1,264 @@
+{
+ "course_id": "MEX51",
+ "course_name": "Energy Methods and Variational Principles in Applied Mechanics",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "introduction_mathematical_preliminaries",
+   "name": "Introduction and Mathematical Preliminaries",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "tensor_operations_properties",
+     "name": "Tensor operations and properties of second-order tensors",
+     "source": "syllabus",
+     "requires": [
+      "matrix_operations"
+     ]
+    },
+    {
+     "id": "tensor_invariants_principal_values",
+     "name": "Invariants and principal values of a second-order tensor",
+     "source": "syllabus",
+     "requires": [
+      "eigenvalues_eigenvectors"
+     ]
+    },
+    {
+     "id": "tensor_fields_differentiation_divergence",
+     "name": "Differentiation of tensor fields and the divergence theorem",
+     "source": "syllabus",
+     "requires": [
+      "gradient_divergence_curl"
+     ]
+    },
+    {
+     "id": "displacement_deformation_gradient",
+     "name": "Displacement field and the deformation gradient",
+     "source": "syllabus",
+     "requires": [
+      "strain_tensor_components"
+     ]
+    },
+    {
+     "ref": "strain_tensor_components"
+    },
+    {
+     "ref": "stress_tensor_cauchy"
+    },
+    {
+     "id": "continuum_momentum_balance",
+     "name": "Conservation of linear and angular momentum in a continuum",
+     "source": "syllabus",
+     "requires": [
+      "stress_equilibrium_equations"
+     ]
+    },
+    {
+     "ref": "generalised_hookes_law_isotropic"
+    }
+   ]
+  },
+  {
+   "id": "variational_calculus",
+   "name": "Introduction to Variational Calculus",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "variational_operator_variation",
+     "name": "The variational operator and variations of a function",
+     "source": "syllabus",
+     "requires": [
+      "variational_principle_intro"
+     ]
+    },
+    {
+     "id": "functionals_extremum_principles",
+     "name": "Functionals and extremum principles",
+     "source": "syllabus",
+     "requires": [
+      "variational_operator_variation"
+     ]
+    },
+    {
+     "id": "euler_equation_one_variable",
+     "name": "Euler equation for a functional of one independent variable",
+     "source": "syllabus",
+     "requires": [
+      "functionals_extremum_principles"
+     ]
+    },
+    {
+     "id": "euler_equation_two_variables",
+     "name": "Euler equation for a functional of two independent variables",
+     "source": "syllabus",
+     "requires": [
+      "euler_equation_one_variable",
+      "partial_derivatives"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fundamentals_energy_methods",
+   "name": "Fundamentals of Energy Methods",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "work_and_strain_energy",
+     "name": "Work of forces and strain energy in an elastic body",
+     "source": "syllabus",
+     "requires": [
+      "stress_strain_relation"
+     ]
+    },
+    {
+     "id": "principle_virtual_work",
+     "name": "Principle of virtual work",
+     "source": "syllabus",
+     "requires": [
+      "work_and_strain_energy"
+     ]
+    },
+    {
+     "id": "minimum_total_potential_energy",
+     "name": "Principle of minimum total potential energy",
+     "source": "syllabus",
+     "requires": [
+      "principle_virtual_work"
+     ]
+    },
+    {
+     "id": "minimum_complementary_potential_energy",
+     "name": "Principle of minimum complementary potential energy",
+     "source": "syllabus",
+     "requires": [
+      "minimum_total_potential_energy"
+     ]
+    },
+    {
+     "id": "betti_maxwell_reciprocity",
+     "name": "Betti's and Maxwell's reciprocity theorems",
+     "source": "syllabus",
+     "requires": [
+      "principle_virtual_work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energy_methods_static_analysis",
+   "name": "Energy Methods for the Static Analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "bar_potential_energy_equilibrium",
+     "name": "Potential energy and equilibrium of an axially loaded bar",
+     "source": "syllabus",
+     "requires": [
+      "axially_loaded_members",
+      "minimum_total_potential_energy"
+     ]
+    },
+    {
+     "id": "beam_potential_energy",
+     "name": "Potential energy of an Euler-Bernoulli beam",
+     "source": "syllabus",
+     "requires": [
+      "strain_energy_bending",
+      "minimum_total_potential_energy"
+     ]
+    },
+    {
+     "id": "plate_potential_energy",
+     "name": "Strain and potential energy of a thin plate",
+     "source": "inferred",
+     "requires": [
+      "kirchhoff_plate_assumptions",
+      "plate_moments_curvature"
+     ]
+    },
+    {
+     "id": "natural_essential_boundary_conditions",
+     "name": "Separating natural and essential boundary conditions",
+     "source": "syllabus",
+     "requires": [
+      "minimum_total_potential_energy"
+     ]
+    },
+    {
+     "id": "ritz_method",
+     "name": "Ritz method for static problems",
+     "source": "syllabus",
+     "requires": [
+      "natural_essential_boundary_conditions"
+     ]
+    },
+    {
+     "id": "galerkin_method",
+     "name": "Galerkin method for static problems",
+     "source": "syllabus",
+     "requires": [
+      "natural_essential_boundary_conditions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energy_methods_dynamics",
+   "name": "Energy Methods for the Dynamics Analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "hamilton_principle"
+    },
+    {
+     "id": "hamilton_principle_rigid_bodies",
+     "name": "Hamilton's principle for rigid bodies",
+     "source": "syllabus",
+     "requires": [
+      "hamilton_principle"
+     ]
+    },
+    {
+     "id": "hamilton_principle_continuum",
+     "name": "Hamilton's principle for a continuum",
+     "source": "syllabus",
+     "requires": [
+      "hamilton_principle_rigid_bodies"
+     ]
+    },
+    {
+     "id": "euler_lagrange_equation",
+     "name": "Euler-Lagrange equation for a Lagrangian density",
+     "source": "syllabus",
+     "requires": [
+      "euler_equation_one_variable",
+      "hamilton_principle_continuum"
+     ]
+    },
+    {
+     "id": "longitudinal_vibration_rod",
+     "name": "Longitudinal vibration of a rod",
+     "source": "syllabus",
+     "requires": [
+      "hamilton_principle_continuum",
+      "wave_equation"
+     ]
+    },
+    {
+     "id": "transverse_vibration_string_beam",
+     "name": "Transverse vibration of strings and Euler-Bernoulli beams",
+     "source": "syllabus",
+     "requires": [
+      "hamilton_principle_continuum",
+      "strain_energy_bending"
+     ]
+    }
+   ]
+  }
+ ]
+}
