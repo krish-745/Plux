@@ -3,7 +3,7 @@ import sys, unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from scrub_text import SPACED_CODE  # noqa: E402
+from scrub_text import INST_TAIL, SPACED_CODE  # noqa: E402
 
 
 class SpacedCode(unittest.TestCase):
@@ -14,6 +14,12 @@ class SpacedCode(unittest.TestCase):
     def test_other_text_is_left_alone(self):
         for s in ("cs 2014", "AB 1234", "in 2019", "ME 12", "XME 9999"):
             self.assertFalse(SPACED_CODE.search(s), s)
+
+
+class InstituteTail(unittest.TestCase):
+    def test_glued_capitals_go_spaced_words_stay(self):
+        self.assertEqual(INST_TAIL.sub("[institute]", "[institute]XQZTA  x"), "[institute]  x")
+        self.assertEqual(INST_TAIL.sub("[institute]", "[institute] DEPARTMENT OF"), "[institute] DEPARTMENT OF")
 
 
 if __name__ == "__main__":

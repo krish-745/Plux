@@ -46,13 +46,16 @@ LEFT_CODE = re.compile(r"(?<![0-9A-Za-z])(?:CE|CH|CS|EE|HS|IK|MA|ME|PH)\d{3,4}(?
 SPACED_CODE = re.compile(r"(?<![0-9A-Za-z])(CE|CH|CS|EE|HS|IK|MA|ME|PH)[ _-]{1,2}(\d{3,4})(?![0-9A-Za-z])")  # "ME 3101", "CS-201"
 
 
+INST_TAIL = re.compile(r"\[institute\][A-Z]{3,}")  # OCR leftovers of the name glued to its redaction, too garbled to list
+
+
 def scrub_text(s):
     s = SPACED_CODE.sub(lambda m: m[1] + m[2], s)  # joined first, so the alias and leftover rules below see it
     s = LEFT_CODE.sub("[course]", to_alias(s))  # codes with no alias (old or postgraduate courses) are dropped
     s = EMAIL.sub("[email]", ROLL.sub("[roll]", s))
     if (pt := private_terms()) is not None:
         s = pt.sub("[name]", s)
-    return s
+    return INST_TAIL.sub("[institute]", s)
 
 
 MANUAL_SOLVED = {"q_csx02_ese2024_cf66a9_43"}  # questions manual_fixes rewrites and answers by hand; link.py keeps them even if generation called them unsolvable
