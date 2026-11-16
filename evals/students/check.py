@@ -115,6 +115,9 @@ def main():
 
     for sid, p in allp.items():
         h = hidden.get(sid, {})
+        # one completed course per DE slot (T021)
+        clash = G.de_clashes(c["code"] for c in p["courses_completed"])
+        ok(not clash, f"{sid}: two completed courses in one DE slot: {clash}")
         ok(p.get("synthetic") is True and h.get("synthetic") is True, f"{sid}: not labelled synthetic")
         # hidden truth must not leak into what the app reads
         extra = set(p) - VISIBLE_KEYS

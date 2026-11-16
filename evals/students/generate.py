@@ -58,8 +58,28 @@ CSE_CORE = {
         ("CS3103", "Machine Learning", 4.5), ("CS3104", "Compiler", 4.5)],
     6: [("CS3201", "Cyber Security", 4), ("CS3202", "Deep Learning", 4.5),
         ("CS3203", "Internet of Things", 4.5), ("CS3207", "Software Engineering", 3)],
-    7: [("CS4101", "Pattern Recognition", 3), ("CS4112", "Graph Theory", 3), ("CS4102", "Principles of Programming Languages", 3)],
+    7: [("CS4101", "Pattern Recognition", 3), ("CS4112", "Graph Theory", 3)],
 }
+# One course per departmental-elective slot (T021). Slots come from the CSE programme's `electives`;
+# KB_CODE maps our catalogue codes to the KB's CSX codes (experiments/prototype_1/data/real/course_alias.json).
+KB_CODE = {"CS3207": "CSX31", "CS4101": "CSX35", "CS4102": "CSX36", "CS4112": "CSX46"}
+# DE slots, copied from kg/cs/cse/program.json `electives` (stream 4, not merged here yet). Update with it.
+DE_SLOT = {**{f"CSX{n}": "DE-I" for n in range(29, 35)}, **{f"CSX{n}": "DE-II" for n in range(35, 40)},
+           **{f"CSX{n}": "DE-III" for n in (40, 41, 42, 43, 44, 46)}}
+
+
+def de_clashes(codes) -> dict[str, list[str]]:
+    """DE slots that more than one of these course codes fills."""
+    by_slot: dict[str, list[str]] = {}
+    for c in codes:
+        slot = DE_SLOT.get(KB_CODE.get(c, c))
+        if slot:
+            by_slot.setdefault(slot, []).append(c)
+    return {s: cs for s, cs in by_slot.items() if len(cs) > 1}
+
+
+_core_clash = de_clashes(c for sem in CSE_CORE.values() for c, _, _ in sem)
+assert not _core_clash, f"CSE_CORE fills a DE slot twice: {_core_clash}"
 # Which cards a course grade tells us about (grade is derived from the hidden mastery of these).
 COURSE_CARDS = {
     "CS1101": ["arrays"], "CS1201": ["arrays", "search_trees"], "CS2101": ["recursion", "graphs"],

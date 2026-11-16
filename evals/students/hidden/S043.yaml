@@ -312,15 +312,7 @@ withheld:
     source: transcript
     strength: strong
     as_of: '2026-06-15'
-  - code: CS4102
-    title: Principles of Programming Languages
-    credits: 3
-    semester: 7
-    grade_point: 6
-    source: transcript
-    strength: strong
-    as_of: '2026-06-15'
-  cgpa: 6.54
+  cgpa: 6.56
 goal_weeks_needed: 417.5
 goal_reachable: false
 answer_model: P(correct) = 0.2 + 0.8 / (1 + exp(-8 * (mastery - difficulty)))
