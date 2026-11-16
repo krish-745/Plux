@@ -7,6 +7,7 @@ collide with the graph's.
 from __future__ import annotations
 
 import importlib.util
+import os
 import threading
 from contextlib import contextmanager
 from typing import Iterator
@@ -17,7 +18,11 @@ from psycopg.rows import dict_row
 from prototype.api.config import ROOT, get_p1_settings
 
 MIGRATIONS = ROOT / "kb" / "migrations"
-SEED = ROOT / "kg" / "cs" / "seed" / "kg.seed.gz"
+GRAPHS = ("common", "cs", "me", "founder", "design")  # load order: cs and me sit on common
+
+
+def seed_path(graph: str):
+    return ROOT / "kg" / graph / "seed" / "kg.seed.gz"
 
 P1_SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_shown (
@@ -98,9 +103,11 @@ def cursor() -> Iterator[psycopg.Cursor]:
         yield cur
 
 
-def _load_pg():
-    """tech-1's loader, imported by path (kg/ is data plus scripts, not an installed package)."""
-    spec = importlib.util.spec_from_file_location("kg_load_pg", ROOT / "kg" / "load_pg.py")
+def _load_pg(graph: str = "cs"):
+    """tech-1's loader, imported by path (kg/ is data plus scripts, not an installed package). It reads FUNDA_GRAPH once,
+    at import, so each graph gets a fresh import with the variable set."""
+    os.environ["FUNDA_GRAPH"] = graph
+    spec = importlib.util.spec_from_file_location(f"kg_load_pg_{graph}", ROOT / "kg" / "load_pg.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -114,26 +121,29 @@ def migrate() -> None:
         conn.commit()
 
 
-def graph_loaded() -> bool:
+def graph_loaded(graph: str | None = None) -> bool:
     with cursor() as cur:
-        cur.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes) AS x")
+        if graph is None:
+            cur.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes) AS x")
+        else:
+            cur.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes WHERE graph = %s) AS x", (graph,))
         return bool(cur.fetchone()["x"])
 
 
-def load_graph(reset: bool = False) -> dict:
-    """Fill the kg_* tables from the seed (tech-1's load_seed, one transaction)."""
-    lp = _load_pg()
+def load_graph(graph: str = "cs") -> dict:
+    """Fill one graph's kg_* rows from its seed (tech-1's load_seed, one transaction). A reset drops the volume
+    (`up.sh reset`), since common can't be emptied while cs or me sits on it."""
+    lp = _load_pg(graph)
     with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
-        counts = lp.load_seed(conn, SEED, reset=reset)
+        counts = lp.load_seed(conn, seed_path(graph))
         conn.commit()
     return counts
 
 
 def ensure_ready() -> dict:
+    """Load every graph that isn't in the database yet, in GRAPHS order (common first). Returns {graph: {table: rows}}."""
     migrate()
-    if not graph_loaded():
-        return load_graph()
-    return {}
+    return {g: load_graph(g) for g in GRAPHS if not graph_loaded(g)}
 
 
 def reset_p1_tables() -> None:

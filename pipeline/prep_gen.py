@@ -7,7 +7,7 @@ Items that already have an output line in work/08_gen/out/ are left out, so a re
 import json, sys
 from codes import to_alias  # outputs made before the alias switch name items by real course code
 from pathlib import Path
-from paths import KG, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
+from paths import WORK, kg_glob  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 GEN = WORK / "08_gen"
@@ -33,7 +33,7 @@ def main(courses):
         if not courses or old.name.split("_")[0] in courses:
             old.unlink()
     written = 0
-    for qf in sorted(KG.glob("*/questions/*.json")) + sorted(KG.glob("*/notes/*.json")):
+    for qf in kg_glob("*/questions/*.json") + kg_glob("*/notes/*.json"):
         cid, is_q = qf.stem, qf.parent.name == "questions"
         if courses and cid not in courses:
             continue

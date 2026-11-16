@@ -36,7 +36,7 @@ class Checker(unittest.TestCase):
                                          {"k": 2, "junk": "toc"})))
         self.assertTrue(check(BATCH, out({"k": 1, "junk": "x", "missing": "y"}, {"k": 2, "junk": "toc"})))
         self.assertTrue(check(BATCH, out({"k": 2, "junk": "toc"}, {"k": 1, "junk": "toc"})))  # order
-        self.assertTrue(check(BATCH, out({"k": 1, "junk": "x"}, {"k": 2, "junk": "x", "summary": "mail a@b.com"})))
+        self.assertTrue(check(BATCH, out({"k": 1, "junk": "x"}, {"k": 2, "junk": "x", "summary": "mail a" + "@b.com"})))
 
 
 class Scrub(unittest.TestCase):

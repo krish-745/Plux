@@ -867,6 +867,7 @@
       "course_type": "Core",
       "semester": 7,
       "ltpc": "0-0-12-3",
+      "summer": true,
       "credits": 3
     },
     {
@@ -80424,7 +80425,7 @@
       "from": "q_csx03_quiz2011_434010_a40_e",
       "type": "tests",
       "to": "splay_trees",
-      "w": 1
+      "w": 0.5
     },
     {
       "from": "q_csx03_quiz2011_434010_a40_f",
@@ -80562,7 +80563,7 @@
       "from": "q_csx03_ese2014_024187_1h",
       "type": "tests",
       "to": "step_counting",
-      "w": 1
+      "w": 0.3
     },
     {
       "from": "q_csx03_ese2014_024187_1i",

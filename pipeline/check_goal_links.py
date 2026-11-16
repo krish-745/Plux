@@ -4,10 +4,11 @@ Usage: uv run pipeline/check_goal_links.py <work/09_goals/in/goals_k.md> <work/0
 Prints `ok` or the problems, and exits 1 on problems.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
-GOALS = ("software_engineer", "ai_engineer")
+GOALS = {"founder": ("founder",), "design": ("designer",)}.get(os.environ.get("FUNDA_GRAPH"), ("software_engineer", "ai_engineer"))  # D016: one goal per standalone graph
 VALUES = {0, 0.2, 0.4, 0.7, 1.0}
 
 

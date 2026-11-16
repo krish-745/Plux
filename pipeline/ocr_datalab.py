@@ -27,11 +27,20 @@ OUT = WORK / "02_ocr"
 API = "https://www.datalab.to/api/v1/convert"
 PRICE_PER_PAGE = {"lite": 0.0005, "fast": 0.004, "balanced": 0.004, "accurate": 0.01}  # pricing page, 2026-11-11
 MIME = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}  # API rejects octet-stream
-EXTS = set(MIME)  # pptx is read locally for free
+EXTS = set(MIME)  # uploaded to Datalab
+LOCAL = {".pptx", ".docx"}  # text read locally for free by import_md.py, never uploaded
 
 
 def pages(path):
-    if path.suffix.lower() != ".pdf":
+    if path.suffix.lower() == ".md":  # chandra OCR text from the raw folder: one marker per page
+        return len(re.findall(r"(?m)^<!-- page \d+ -->", path.read_text(encoding="utf-8", errors="ignore")))
+    if path.suffix.lower() == ".pptx":
+        try:
+            from pptx import Presentation
+            return len(Presentation(path).slides)
+        except Exception:  # a damaged deck: import_md.py reports it
+            return 0
+    if path.suffix.lower() != ".pdf":  # images, and docx (one page: shortcut, docx has no fixed pages)
         return 1
     out = subprocess.run(["pdfinfo", str(path)], capture_output=True, text=True, errors="ignore").stdout
     m = re.search(r"Pages:\s+(\d+)", out)
@@ -54,7 +63,9 @@ ASSESS_KINDS = {"pyq", "solution", "tutorial", "assignment", "lab"}
 GRAPHS = {"cs": {"dept": "CS", "branch": r"cse|aids", "skip": {"book"}},
           "me": {"dept": "ME", "branch": r"\bme\b", "skip": {"book", "lab"}}}
 # Catalogue types that must reach the OCR plan when the inventory is new-style (has catalog_sha12).
-SCOPE_TYPES = {"pyq", "notes", "tutorials", "assignments", "solutions", "slides"}
+SCOPE_TYPES = {"pyq", "notes", "tutorials", "assignments", "solutions", "slides", "misc"}  # misc: a model sorts it
+# OCR of dataset images (ME3101 casting-defect set) and students' own reports (names inside): never course material
+JUNK = re.compile(r"/(?:cast_def_\d+_\d+|img_\d+|student-work_\d+)[^/]*\.md$")
 
 
 def old_code_map():
@@ -71,7 +82,8 @@ def in_scope(r, dept):
     """A catalogue row the graph needs: this department's B.Tech course, an original of a kept type
     or an OCR text file of a kept kind (ocr_kind)."""
     kind = r.get("ocr_kind", "") if r["type"] == "ocr" else r["type"]
-    return r["dept"] == dept and r["course_code"][2:3] in ("1", "2", "3", "4") and kind in SCOPE_TYPES
+    return (r["dept"] == dept and r["course_code"][2:3] in ("1", "2", "3", "4") and kind in SCOPE_TYPES
+            and not JUNK.search(r["path"]))
 
 
 def unjoined(catalog_rows, by12, dept):
@@ -110,17 +122,23 @@ def plan():
     for f in sorted(KG.glob("*/program.json")):
         p = json.loads(f.read_text(encoding="utf-8"))
         progs |= {c for cs in [*p["semesters"].values(), *p.get("electives", {}).values()] for c in cs}
-    seen, files = set(), []
-    for row in catalog_rows:
+    # OCR text already in the raw folder (.md, chandra). source_path names the original it was made from:
+    # that original takes the text (f["md"]) and the .md itself is not listed again. Originals come first.
+    md_of = {r["source_path"]: RAW / r["path"] for r in catalog_rows if r["path"].endswith(".md") and r.get("source_path")}
+    seen, files, listed = set(), [], set()
+    for row in sorted(catalog_rows, key=lambda r: r["path"].endswith(".md")):
         p = RAW / row["path"]
         sha = by12.get(row["sha256_12"])
-        if not sha or sha in seen or p.suffix.lower() not in EXTS | {".pptx"}:
+        if not sha or sha in seen or p.suffix.lower() not in EXTS | LOCAL | {".md"}:
+            continue
+        if p.suffix == ".md" and row.get("source_path") in listed:
             continue
         r = inv[sha]
         if sha in done:
             sc, kind = done[sha]["scope"], done[sha]["kind"]
             # files were renamed after the first clean: keep the hint and folder it saw
             hint, folder = (prior[sha]["course_hint"], prior[sha]["folder"]) if sha in prior else (PAIRED.get(r["course"], r["course"]), p.parent.name)
+            hint = old.get(hint, hint)
         else:
             code = PAIRED.get(r["course"], r["course"])
             code = old.get(code, code)
@@ -129,7 +147,11 @@ def plan():
                 continue
             sc, kind, folder, hint = (GRAPH if dept else "common"), ("assessment" if r["kind"] in ASSESS_KINDS else "notes"), p.parent.name, code
         seen.add(sha)
-        files.append({"path": p, "folder": folder, "hint": hint, "sha": sha, "scope": sc, "kind": kind, "pages": pages(p)})
+        listed.add(row["path"])
+        f = {"path": p, "folder": folder, "hint": hint, "sha": sha, "scope": sc, "kind": kind, "pages": pages(p)}
+        if md := (p if p.suffix == ".md" else md_of.get(row["path"])):
+            f["md"] = md  # text exists: import_md.py brings it in, never uploaded
+        files.append(f)
     order = {(GRAPH, "assessment"): 0, (GRAPH, "notes"): 1, ("common", "assessment"): 2, ("common", "notes"): 3}
     return sorted(files, key=lambda f: (order[f["scope"], f["kind"]], f["path"].as_posix()))
 
@@ -209,13 +231,21 @@ def main():
     ap.add_argument("--budget", type=float, default=9.50)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--files", nargs="*", help="only these files (for the spike)")
+    ap.add_argument("--redo", nargs="*", default=[], help="sha prefixes to OCR again from the original (bad imported text)")
     a = ap.parse_args()
 
     files = plan()
     if a.files:
         want = {Path(p).resolve() for p in a.files}
         files = [f for f in files if f["path"].resolve() in want]
-    todo = [f for f in files if not (OUT / f["sha"] / "result.md").exists()][:a.limit]
+    fresh = [f for f in files if not (OUT / f["sha"] / "result.md").exists()]
+    if waiting := sum(1 for f in fresh if "md" in f or f["path"].suffix.lower() in LOCAL):
+        print(f"{waiting} files have text in the raw folder or are docx/pptx: run pipeline/import_md.py (free)")
+    redo = {f["sha"] for f in files if any(f["sha"].startswith(s) for s in a.redo) and f["path"].suffix.lower() in EXTS}
+    if len(redo) != len(a.redo):
+        sys.exit(f"--redo: {len(a.redo)} prefixes but {len(redo)} files with an original to upload")
+    todo = [f for f in files if f["path"].suffix.lower() in EXTS
+            and (f["sha"] in redo or ("md" not in f and not (OUT / f["sha"] / "result.md").exists()))][:a.limit]
 
     groups = {}
     for f in files:
@@ -234,21 +264,6 @@ def main():
     if not a.run:
         print("dry run: nothing uploaded. Add --run to upload.")
         return
-
-    for f in [f for f in todo if f["path"].suffix.lower() == ".pptx"]:  # free, local, never uploaded
-        from pptx import Presentation
-        try:
-            slides = Presentation(f["path"]).slides
-        except Exception as e:  # one damaged deck must not stop the batch
-            print(f"pptx FAIL {f['sha'][:12]}: {e}")
-            continue
-        md = "\n\n".join(f"{{{n}}}" + "-" * 48 + "\n\n" + "\n".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame)
-                         for n, s in enumerate(slides))
-        (OUT / f["sha"]).mkdir(parents=True, exist_ok=True)
-        (OUT / f["sha"] / "result.md").write_text(md, encoding="utf-8")
-        f["pages"] = len(slides)
-        print(f"pptx {f['sha'][:12]} {len(slides)} slides, read locally")
-    todo = [f for f in todo if f["path"].suffix.lower() != ".pptx"]
 
     key = api_key()
     for i, f in enumerate(todo, 1):

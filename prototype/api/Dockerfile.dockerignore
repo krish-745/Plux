@@ -19,3 +19,5 @@ kg/spikes
 experiments/prototype_1/data/real/students/hidden
 experiments/prototype_1/data/real/students/profiles
 experiments/prototype_1/data/real/students/named
+experiments/prototype_1/llm_openrouter.py
+**/*.pyc

@@ -291,12 +291,14 @@ STATUSES = {"proposed", "approved"}
 
 def prune_shared(qfiles, nfiles, leaf_ids):
     """kg/common items were tagged in the cs run, so a few link to a later CS skill (a first-year paper that asks
-    about hashing). In a graph without that skill the link is left out, tests weights are scaled back to 1, and an
-    item left with no link is dropped, along with questions derived from a dropped note. Returns the links left out."""
+    about hashing). In a graph without that skill the link is left out and an item left with no link is dropped, along
+    with questions derived from a dropped note. The other weights stay as tagged, so one database row holds the same
+    weight for every graph; such a question's tests then sum to less than 1 (tech-1, 2026-11-16).
+    Returns (links left out, ids of questions that lost a link)."""
     shared = set(graph_files("*/questions/*.json", COMMON)) | set(graph_files("*/notes/*.json", COMMON))
     if ROOT == HERE / "cs" or not shared:
-        return 0
-    n, gone = 0, set()
+        return 0, set()
+    n, gone, partial = 0, set(), set()
     for key in shared & set(nfiles):
         keep = []
         for note in nfiles[key]:
@@ -312,12 +314,10 @@ def prune_shared(qfiles, nfiles, leaf_ids):
             if not tests or q.get("derived_from") in gone:
                 continue
             if len(tests) < len(q["tests"]):
-                total = sum(t["w"] for t in tests)
-                tests = [{**t, "w": round(t["w"] / total, 3)} for t in tests]
-                tests[-1]["w"] = round(1 - sum(t["w"] for t in tests[:-1]), 3)
+                partial.add(q["id"])
             keep.append({**q, "tests": tests})
         qfiles[key] = {**qfiles[key], "questions": keep}
-    return n
+    return n, partial
 
 
 def load_items():
@@ -338,7 +338,7 @@ def check_weights(where, links, total_is_one):
     if total_is_one and abs(s - 1) > 0.01:
         errors.append(f"{where}: 'tests' weights sum to {s:.2f}, not 1")
     if not total_is_one and s > 1.01:
-        errors.append(f"{where}: 'covers' weights sum to {s:.2f}, more than 1")
+        errors.append(f"{where}: weights sum to {s:.2f}, more than 1")
     return errors
 
 
@@ -362,7 +362,8 @@ def real_course_codes(root, skip=()):
     return errors
 
 
-def check_items(sources, qfiles, nfiles, leaf_ids, handles):
+def check_items(sources, qfiles, nfiles, leaf_ids, handles, partial=frozenset()):
+    """partial: shared questions that lost a link in prune_shared; their tests may sum to less than 1."""
     """Every rule the question and note layers must follow. Returns a list of problems."""
     errors, seen = [], set()
     source_ids = {s["id"] for s in sources}
@@ -395,7 +396,7 @@ def check_items(sources, qfiles, nfiles, leaf_ids, handles):
             for t in tests:
                 if t.get("skill") not in leaf_ids:
                     errors.append(f"{where}: '{t.get('skill')}' is not a leaf skill")
-            errors += check_weights(where, tests, True)
+            errors += check_weights(where, tests, q.get("id") not in partial)
             if q.get("format") not in FORMATS:
                 errors.append(f"{where}: format must be one of {sorted(FORMATS)}")
             if q.get("source_kind") not in SOURCE_KINDS:
@@ -591,11 +592,12 @@ def main(argv):
         for path in argv:
             errors += [f"{path}: {e}" for e in check_questions(json.loads(Path(path).read_text(encoding="utf-8")), modules, leaf_ids)]
         sources, qfiles, nfiles = load_items()
-        if pruned := prune_shared(qfiles, nfiles, leaf_ids):
+        pruned, partial = prune_shared(qfiles, nfiles, leaf_ids)
+        if pruned:
             print(f"  shared first-year items: {pruned} links to skills this graph lacks left out")
         team = HERE.parent / "team.yaml"
         handles = set(re.findall(r"handle:\s*([\w-]+)", team.read_text(encoding="utf-8"))) if team.exists() else set()
-        errors += check_items(sources, qfiles, nfiles, leaf_ids, handles)
+        errors += check_items(sources, qfiles, nfiles, leaf_ids, handles, partial)
         from ext import ext_sources, load_resources, check_resources  # external courses and files (D016, kg/ext.py)
         rfiles, xsources = load_resources(ROOT), ext_sources(ROOT)
         errors += check_resources(rfiles, leaf_ids, {s["id"] for s in sources + xsources}, handles)

@@ -57,7 +57,8 @@ def json_counts():
     goals = json.loads((kg / "goals.json").read_text(encoding="utf-8")) if (kg / "goals.json").exists() else []
     d = rows(courses, graph, programs, sources, qfiles, nfiles, goals)
     return {"kg_nodes": len(d["nodes"]), "kg_edges": len(d["edges"]), "kg_skills": len(d["skills"]),
-            "kg_questions": len(d["questions"]), "kg_notes": len(d["notes"]), "kg_goals": len(d["goals"])}
+            "kg_questions": len(d["questions"]), "kg_notes": len(d["notes"]), "kg_goals": len(d["goals"]),
+            "kg_programme_slots": len(d["slots"])}
 
 
 def seed_counts(graph="cs"):
@@ -76,6 +77,29 @@ def test_seed_matches_the_json():
     for table, n in json_counts().items():
         got = cs[table] + common[table]
         assert got == n, f"{table}: seeds hold {got}, kg/ JSON has {n}: re-export common, then cs (build.py --load --reset --export-seed)"
+
+
+def section(graph, table):
+    """A seed table's rows, as lists of column values."""
+    out, cur = [], None
+    for line in seed_text(graph).splitlines():
+        if line.startswith(r"\. "):
+            cur = line.split()[1]
+        elif cur == table:
+            out.append(line.split("\t"))
+    return out
+
+
+def test_seed_has_slots_and_ltpc():
+    """The planner reads elective slots and L-T-P-C from Postgres (kb/migrations/009), not program.json."""
+    slots = {(p, s, c) for p, s, c, _ in section("cs", "kg_programme_slots")}
+    assert ("cse", "DE-I", "CSX29") in slots and ("aids", "IDE-I", "PHX03") in slots  # PHX03 lives in kg/common
+    every = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(REPO.glob("kg/*/*/program.json"))]
+    want = {(p["program_id"], s, c) for p in every for s, cs in p["electives"].items() for c in cs}
+    assert slots | {(p, s, c) for p, s, c, _ in section("me", "kg_programme_slots")} == want
+    assert not section("common", "kg_programme_slots")
+    ltpc = {r[0]: r[10] for g in ("cs", "me", "common") for r in section(g, "kg_courses")}
+    assert ltpc["CSX29"] == "3-0-0-3" and all(v != r"\N" for k, v in ltpc.items() if not k.startswith(("x_", "des_", "fnd_")))
 
 
 def test_seeds_share_a_database(test_dsn, monkeypatch):
@@ -118,6 +142,33 @@ def test_seeds_share_a_database(test_dsn, monkeypatch):
                          SELECT n.graph, count(DISTINCT up.skill) FROM up JOIN kg_courses k ON k.id = up.node
                          JOIN kg_nodes n ON n.id = up.skill WHERE 'me' = ANY(k.programmes) GROUP BY 1""").fetchall()
     assert {g for g, n in reach if n} == {"me", "common"}, reach
+    # the planner can read from Postgres what it reads from each programme's out/graph.json (realdata.build_seed)
+    skills = {r[0]: r[1:] for r in c.execute("SELECT id, name, course_id, source FROM kg_skills")}
+    courses = {r[0]: r[1:] for r in c.execute("SELECT id, name, course_type, semester, ltpc, credits FROM kg_courses")}
+    edges = {(s, d, t): w for s, d, t, w in c.execute("SELECT src, dst, type, w FROM kg_edges")}
+    qs = {r[0]: r[1:] for r in c.execute("SELECT q.id, q.format, s.marks FROM kg_questions q"
+                                         " LEFT JOIN kg_question_sources s ON s.question_id = q.id WHERE q.kind = 'question'")}
+    for out in ("cs/cse", "cs/aids", "me/me"):
+        g = json.loads((REPO / "kg" / out / "out" / "graph.json").read_text(encoding="utf-8"))
+        leaves = {n["id"]: (n["name"], n["course_id"], n["source"]) for n in g["nodes"] if n.get("is_leaf")}
+        assert {i: skills.get(i) for i in leaves} == leaves, out
+        want = {x["course_id"]: (x["course_name"], x["course_type"], x["semester"], x["ltpc"], x["credits"]) for x in g["courses"]}
+        assert {i: courses.get(i) and (*courses[i][:4], float(courses[i][4])) for i in want} == want, out
+        # every link, with its weight where graph.json has one (requires, covers, tests, needs, derived_from, part_of)
+        bad = [(e["from"], e["to"]) for e in g["edges"] if (e["from"], e["to"], e["type"]) not in edges
+               or "w" in e and float(edges[e["from"], e["to"], e["type"]]) != e["w"]]
+        assert not bad, (out, len(bad), bad[:3])
+        want = {n["id"]: (n["format"], n.get("marks")) for n in g["nodes"] if n.get("type") == "question"}
+        got = {i: qs.get(i) and (qs[i][0], None if qs[i][1] is None else float(qs[i][1])) for i in want}
+        assert got == want, (out, [i for i in want if got[i] != want[i]][:3])
+    # external resources (kg/cs/ext): name, role, url, licence, and the course each belongs to
+    res = {r[0]: r[1:] for r in c.execute("SELECT id, name, role, url, licence FROM kg_resources")}
+    for f in sorted((REPO / "kg" / "cs" / "ext" / "resources").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for r in d["resources"]:
+            assert res.get(r["id"]) == (r["title"], r["role"], r.get("url"), r.get("licence")), r["id"]
+            assert (r["id"], d["course"]["id"], "part_of") in edges, r["id"]
+    assert {r[0] for r in c.execute("SELECT id FROM kg_courses WHERE summer")} == {"CSX65", "MEX59"}
     c.close()
 
 

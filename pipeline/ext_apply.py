@@ -19,6 +19,9 @@ from paths import GRAPH, KG, WORK  # noqa: E402
 from ext_check import check  # noqa: E402
 from ext_prep import course_id, resource_id  # noqa: E402
 
+_dp = Path(__file__).resolve().parent.parent / "work" / "ext" / "video_durations.json"
+DURATIONS = json.loads(_dp.read_text()) if _dp.exists() else {}
+
 LEDGER = REPO / "work" / "ext" / "ledger.jsonl"
 DIR = WORK / "ext"
 CODE = re.compile(r"(?<![0-9A-Za-z])(CE|CH|CS|EE|HS|IK|MA|ME|PH)(\d{3,4})(?![0-9A-Za-z])")
@@ -84,6 +87,9 @@ def main():
                "covers": a["covers"], "review": {"status": "proposed", "tagged_by": "claude-haiku"}}
         if r.get("solution_sha256"):
             res["solution_sha256"] = r["solution_sha256"]
+        m = re.search(r"youtube\.com/watch\?v=([\w-]{11})", res["url"] or "")
+        if m and DURATIONS.get(m.group(1)):  # pipeline/video_durations.py fills the cache
+            res["duration_s"] = DURATIONS[m.group(1)]
         courses[cid].append(res)
         summary = a.get("summary") or r.get("summary_ours")
         if summary and r["role"] in ("video", "platform", "teach") and not r["sha256"]:

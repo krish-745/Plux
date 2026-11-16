@@ -133,11 +133,12 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             continue
         nodes.append((c["course_id"], "course", "internal"))
         courses_r.append((c["course_id"], c["course_name"], c["course_id"], sorted(progs[c["course_id"]]),
-                          c["semester"], c["course_type"], c["credits"], has_lab(c.get("ltpc")), None, None))
+                          c["semester"], c["course_type"], c["credits"], has_lab(c.get("ltpc")), None, None, c.get("ltpc"),
+                          c.get("summer", False)))
     for n in graph["nodes"]:
         if n["is_leaf"]:
             nodes.append((n["id"], "skill", None))
-            skills_r.append((n["id"], n["name"], aliases.get(n["id"]) or []))
+            skills_r.append((n["id"], n["name"], aliases.get(n["id"]) or [], n["course_id"], n["source"]))
         else:
             nodes.append((n["id"], "topic", "external" if n["course_id"] in ext_course else "internal"))
             topics_r.append((n["id"], "topic", n["name"]))
@@ -194,7 +195,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
     for f in load_resources(ROOT).values():
         c = f["course"]
         nodes.append((c["id"], "course", "external"))
-        courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence")))
+        courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence"), None, False))
         for r in f["resources"]:
             nodes.append((r["id"], "resource", "external"))
             resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
@@ -211,11 +212,15 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 if GRAPH != "common" or (d in leaf and canon in leaf):
                     edges[(d, canon, "same_as")] = None
     edges_r = [(s, d, t, w) for (s, d, t), w in edges.items()]
+    # elective slots of this graph's own programmes only (`programs` holds every graph's, for `programmes` above)
+    own = {json.loads(f.read_text(encoding="utf-8"))["program_id"] for f in ROOT.glob("*/program.json")}
+    slots_r = sorted((p["program_id"], slot, c) for p in programs if p["program_id"] in own
+                     for slot, codes in p.get("electives", {}).items() for c in codes)
 
     docs_r = [(s["sha256"], s.get("label"), s.get("kind"), s.get("course_id"), s.get("pages")) for s in sources + xsources]
     return {"nodes": nodes, "courses": courses_r, "topics": topics_r, "skills": skills_r, "goals": goals_r,
             "questions": questions_r, "qsources": qsources_r, "answers": answers_r, "notes": notes_r,
-            "resources": resources_r, "edges": edges_r, "documents": docs_r}
+            "resources": resources_r, "edges": edges_r, "documents": docs_r, "slots": slots_r}
 
 
 def _loaded(conn, *graphs):
@@ -232,6 +237,7 @@ def _clear(conn, reset):
             raise SystemExit(f"the {GRAPH} graph is already loaded: refusing to overwrite admin edits (use --reset to reload)")
         if GRAPH == "common" and _loaded(conn, "cs", "me"):
             raise SystemExit("cs or me is loaded on top of common: delete their nodes first, then reset common and reload them")
+        conn.execute("DELETE FROM kg_programme_slots WHERE graph = %s", (GRAPH,))  # cs's also point at common courses
         conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (GRAPH,))  # cascades to its kg_* rows and edges; other graphs stay
 
 
@@ -242,7 +248,7 @@ def load(conn, data, sources, reset=False):
     _clear(conn, reset)
     if GRAPH in ("cs", "me"):
         have = {r[0] for r in conn.execute("SELECT id FROM kg_nodes WHERE graph = 'common'")}
-        data = {k: v if k == "documents" else [r for r in v if not (r[0] in have and r[1] in have)] if k == "edges"
+        data = {k: v if k in ("documents", "slots") else [r for r in v if not (r[0] in have and r[1] in have)] if k == "edges"
                 else [r for r in v if r[0] not in have] for k, v in data.items()}
     # documents: add only the missing ones, never change an existing row (stream 3 owns the table)
     with conn.cursor() as cur:
@@ -259,9 +265,10 @@ def load(conn, data, sources, reset=False):
 
     copy("kg_nodes", ("id", "kind", "origin", "graph"), [(*r, GRAPH) for r in data["nodes"]])
     copy("kg_courses", ("id", "name", "course_code", "programmes", "semester", "course_type", "credits", "has_lab",
-                        "url", "licence"), data["courses"])
+                        "url", "licence", "ltpc", "summer"), data["courses"])
+    copy("kg_programme_slots", ("programme", "slot", "course_id", "graph"), [(*r, GRAPH) for r in data.get("slots", [])])
     copy("kg_topics", ("id", "kind", "name"), data["topics"])
-    copy("kg_skills", ("id", "name", "aliases"), data["skills"])
+    copy("kg_skills", ("id", "name", "aliases", "course_id", "source"), data["skills"])
     copy("kg_goals", ("id", "name"), data["goals"])
     stems = [r for r in data["questions"] if r[1] == "stem"]
     copy("kg_questions", ("id", "kind", "source", "format", "question_text", "difficulty", "stem_id"),
@@ -293,11 +300,14 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
                   " ORDER BY sha256",
      "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
     ("kg_nodes", "SELECT id, kind, origin, graph FROM kg_nodes WHERE graph = '{g}' ORDER BY id", "id, kind, origin, graph"),
-    ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence"
+    ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"
                    " FROM kg_courses WHERE id IN {own} ORDER BY id",
-     "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence"),
+     "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"),
+    ("kg_programme_slots", "SELECT programme, slot, course_id, graph FROM kg_programme_slots WHERE graph = '{g}' ORDER BY 1, 2, 3",
+     "programme, slot, course_id, graph"),
     ("kg_topics", "SELECT id, kind, name FROM kg_topics WHERE id IN {own} ORDER BY id", "id, kind, name"),
-    ("kg_skills", "SELECT id, name, aliases FROM kg_skills WHERE id IN {own} ORDER BY id", "id, name, aliases"),
+    ("kg_skills", "SELECT id, name, aliases, course_id, source FROM kg_skills WHERE id IN {own} ORDER BY id",
+     "id, name, aliases, course_id, source"),
     ("kg_goals", "SELECT id, name FROM kg_goals WHERE id IN {own} ORDER BY id", "id, name"),
     ("kg_questions", "SELECT id, kind, source, format, question_text, difficulty, stem_id FROM kg_questions"
                      " WHERE id IN {own} ORDER BY kind DESC, id",  # stems first: questions point at them

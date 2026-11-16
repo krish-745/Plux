@@ -7,7 +7,7 @@ The model writes work/10_difficulty/out/diff_<k>.jsonl; then pipeline/check_diff
 """
 import json
 from pathlib import Path
-from paths import KG, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
+from paths import WORK, kg_glob  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = WORK / "10_difficulty"
@@ -25,9 +25,9 @@ def items():
     """[(id, course name, format, stem text or None, question text)] in a stable order."""
     qtext = json.loads((TEXT / "questions.json").read_text(encoding="utf-8"))
     names = {json.loads(p.read_text(encoding="utf-8"))["course_id"]: json.loads(p.read_text(encoding="utf-8"))["course_name"]
-             for p in KG.glob("*/courses/*.json")}
+             for p in kg_glob("*/courses/*.json")}
     out = []
-    for p in sorted(KG.glob("*/questions/*.json")):
+    for p in kg_glob("*/questions/*.json"):
         f = json.loads(p.read_text(encoding="utf-8"))
         stems = {s["id"]: qtext.get(s["id"]) for s in f.get("stems", [])}
         for q in f["questions"]:

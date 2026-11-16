@@ -6,18 +6,19 @@ Columns to fill: primary_ok (y/n: is the first skill right?), boundary_ok (y/n, 
 """
 import csv, json, random, sys
 from pathlib import Path
-from paths import KG, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
+from paths import GRAPH, KG, WORK  # noqa: E402  kg/<graph>/ and work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
+PROG = {"cs": "cse", "me": "me"}[GRAPH]  # the programme folder whose own items are sampled
 
 
 def main(seed):
     rnd = random.Random(seed)
-    names = {n["id"]: n["name"] for n in json.loads((KG / "cse/out/graph.json").read_text(encoding="utf-8"))["nodes"] if "name" in n}
+    names = {n["id"]: n["name"] for n in json.loads((KG / PROG / "out/graph.json").read_text(encoding="utf-8"))["nodes"] if "name" in n}
     ntext = json.loads((WORK / "06_text/notes.json").read_text(encoding="utf-8"))
     qtext = json.loads((WORK / "06_text/questions.json").read_text(encoding="utf-8"))
-    notes = [n for f in sorted(KG.glob("cse/notes/*.json")) for n in json.loads(f.read_text(encoding="utf-8"))]
-    qs = [q for f in sorted(KG.glob("cse/questions/*.json")) for q in json.loads(f.read_text(encoding="utf-8"))["questions"]]
+    notes = [n for f in sorted(KG.glob(f"{PROG}/notes/*.json")) for n in json.loads(f.read_text(encoding="utf-8"))]
+    qs = [q for f in sorted(KG.glob(f"{PROG}/questions/*.json")) for q in json.loads(f.read_text(encoding="utf-8"))["questions"]]
     chunked = {}  # note id -> merged/split flag, from the chunk files
     for f in (WORK / "04_chunks").glob("*.json"):
         d = json.loads(f.read_text(encoding="utf-8"))
