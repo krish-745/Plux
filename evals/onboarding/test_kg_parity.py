@@ -106,6 +106,31 @@ def test_adapter_matches_graph_json(conn, prog):
 
 
 @pytest.mark.parametrize("prog", ["cse", "aids", "me"])
+def test_the_planner_seed_is_identical_in_content_and_order(conn, prog):
+    """What the planner actually consumes: realdata.build_seed over both graphs, byte for byte (key and list order
+    included, since ties in the planner follow dict order), and the card-to-leaf map. A count-and-set match missed
+    that goal targets came out in another order, which moved the E1 numbers."""
+    from experiments.prototype_1 import realdata as R
+
+    disk, pg = _disk(prog), pg_graph.load(prog, conn)
+    cards = R.load_cards()
+    prog_json = json.loads((ROOT / PROGRAM[prog]).read_text(encoding="utf-8")).get("electives", {})
+    slots = {code: slot for slot, codes in prog_json.items() for code in codes}
+    sa = R.build_seed(disk, cards, "kg", slots=slots)
+    sb = R.build_seed(pg, cards, "kg", slots=pg_graph.elective_slots(prog, conn))
+    for k in sa:
+        assert json.dumps(sa[k]) == json.dumps(sb[k]), f"seed part {k!r} differs"
+    assert json.dumps(R.card_leaves(cards, R.GraphIndex(disk))) == json.dumps(R.card_leaves(cards, R.GraphIndex(pg)))
+    # the order of the edge groups the seed reads one by one
+    for t in ("part_of", "requires", "needs"):
+        a = [(e["from"], e["to"]) for e in disk["edges"] if e["type"] == t]
+        b = [(e["from"], e["to"]) for e in pg["edges"] if e["type"] == t]
+        if t == "needs":  # the order of the goals themselves is goals.json's and is not in Postgres; each goal's order is
+            a, b = sorted(a, key=lambda x: x[0]), sorted(b, key=lambda x: x[0])  # (stable sort keeps the inner order)
+        assert a == b, t
+
+
+@pytest.mark.parametrize("prog", ["cse", "aids", "me"])
 def test_twenty_sampled_prerequisite_chains_match(conn, prog):
     disk, pg = _disk(prog), pg_graph.load(prog, conn)
     with_req = sorted({e["from"] for e in disk["edges"] if e["type"] == "requires"})

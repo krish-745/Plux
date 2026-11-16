@@ -72,7 +72,7 @@ def load(programme: str, conn=None) -> dict:
     raw = _rows(
         conn,
         "SELECT e.src, e.dst, e.type, e.w FROM kg_edges e JOIN kg_nodes n ON n.id = e.src "
-        "WHERE n.graph = ANY(%s) AND e.type <> 'same_as'", (graphs,))
+        "WHERE n.graph = ANY(%s) AND e.type <> 'same_as' ORDER BY e.id", (graphs,))
     kids = defaultdict(list)
     for e in raw:
         if e["type"] == "part_of":
@@ -146,7 +146,11 @@ def load(programme: str, conn=None) -> dict:
             if e["type"] in WEIGHTED:
                 d["w"] = round(float(e["w"]), 4)
             edges.append(d)
-    edges.sort(key=lambda e: (e["type"], e["from"], e["to"]))
+    # graph.json's order, which ties in the planner can follow: part_of and requires by (from, to), then the item
+    # edges (stable), then each goal's `needs` by weight, heaviest first, then id
+    rank = {"part_of": 0, "requires": 1, "tests": 2, "derived_from": 2, "covers": 3, "needs": 4}
+    edges.sort(key=lambda e: (rank[e["type"]], e["from"], e["to"]) if e["type"] in ("part_of", "requires")
+               else (rank[e["type"]], e["from"], -e["w"], e["to"]) if e["type"] == "needs" else (rank[e["type"]],))
     return {"program": {"program_id": programme, "program_name": name, "department": dept},
             "courses": out_courses, "nodes": nodes, "edges": edges}
 
