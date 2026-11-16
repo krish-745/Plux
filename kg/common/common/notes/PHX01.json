@@ -1286,5 +1286,333 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_phx01_2288f2_2a7b0434",
+  "course_id": "PHX01",
+  "from_source": "src_2288f22fe573",
+  "title": "Divergence, curl and Laplacian in curvilinear coordinates",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "gradient_divergence_curl",
+    "w": 0.4
+   },
+   {
+    "skill": "laplacian_curvilinear",
+    "w": 0.3
+   },
+   {
+    "skill": "orthogonal_coordinates",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_phx01_2288f2_1b3c5b8d",
+  "course_id": "PHX01",
+  "from_source": "src_2288f22fe573",
+  "title": "General orthogonal coordinates and scale factors",
+  "pages": [
+   15,
+   16,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "orthogonal_coordinates",
+    "w": 0.7
+   },
+   {
+    "skill": "gradient_divergence_curl",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_phx01_563735_3a581962",
+  "course_id": "PHX01",
+  "from_source": "src_563735106c9a",
+  "title": "Position vectors and the gradient theorem",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "gradient_divergence_curl",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_phx01_629c5d_98892698",
+  "course_id": "PHX01",
+  "from_source": "src_629c5d47f10d",
+  "title": "Gradient, divergence and Stokes theorems",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "gradient_divergence_curl",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_phx01_9b377c_cac18c75",
+  "course_id": "PHX01",
+  "from_source": "src_9b377c687861",
+  "title": "Gradient of scalar fields and the del operator",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "gradient_divergence_curl",
+    "w": 0.7
+   },
+   {
+    "skill": "orthogonal_coordinates",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_phx01_9b377c_cca642a9",
+  "course_id": "PHX01",
+  "from_source": "src_9b377c687861",
+  "title": "Gradient in spherical coordinates and vector fields",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "orthogonal_coordinates",
+    "w": 0.5
+   },
+   {
+    "skill": "gradient_divergence_curl",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_phx01_cca94a_04b3b562",
+  "course_id": "PHX01",
+  "from_source": "src_cca94ab8da2a",
+  "title": "Torque and moment of inertia basics",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "moment_of_inertia",
+    "w": 0.5
+   },
+   {
+    "skill": "inertia_tensor_principal_axes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_phx01_d77e3e_f511f90a",
+  "course_id": "PHX01",
+  "from_source": "src_d77e3e355b48",
+  "title": "Interatomic potentials and molecular vibrations",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   17,
+   18,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "potential_equilibrium",
+    "w": 0.5
+   },
+   {
+    "skill": "simple_harmonic_oscillator",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_phx01_eebf29_3c8b7495",
+  "course_id": "PHX01",
+  "from_source": "src_eebf293fa6e3",
+  "title": "Angular momentum and the inertia tensor",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "inertia_tensor_principal_axes",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

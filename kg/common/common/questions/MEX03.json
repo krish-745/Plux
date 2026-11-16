@@ -1,0 +1,1799 @@
+{
+ "stems": [],
+ "questions": [
+  {
+   "id": "q_mex03_quiz_e8bb33_6",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "6",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "melting_pouring_solidification",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_7",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "7",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "wood_pattern_making",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_8",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "8",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sand_moulding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_9",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "9",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sand_moulding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_10",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "10",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "wood_pattern_making",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_11",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "11",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sand_moulding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_12",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "12",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "melting_pouring_solidification",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_13",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "13",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "casting_defects",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_15",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "15",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sand_moulding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_16",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "16",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sand_moulding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_17",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "17",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sand_moulding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_18",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "18",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sand_moulding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_19",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "19",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sand_moulding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_20",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "20",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "wood_pattern_making",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_21",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "21",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "wood_pattern_making",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_22",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "22",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sand_moulding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_24",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "24",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "soldering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_27",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "27",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "soldering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_28",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "28",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "soldering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_29",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "29",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "soldering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_33",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "33",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gmaw",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_36",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "36",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gmaw",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_39",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "39",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "weld_joint_types",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_40",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "40",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "weld_joint_types",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_41",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "41",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "weld_joint_types",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_44",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "44",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sheet_development_cutting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_46",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "46",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sheet_development_cutting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_47",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "47",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sheet_development_cutting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_49",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "49",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "soldering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_7",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "7",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_8",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "8",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_10",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "10",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_11",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "11",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_12",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "12",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_13",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "13",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_14",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "14",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_15",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "15",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_16",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "16",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_17",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "17",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_18",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "18",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_19",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "19",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_20",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "20",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_indexing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_21",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "21",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_indexing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_22",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "22",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "milling_indexing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_23",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "23",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lathe_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_24",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "24",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_selection_assembly",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_25",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "25",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnc_g_m_codes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_26",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "26",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnc_g_m_codes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_30",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "30",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnc_g_m_codes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_33",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "33",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnc_g_m_codes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_34",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "34",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnc_g_m_codes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_35",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "35",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnc_g_m_codes",
+     "w": 0.7
+    },
+    {
+     "skill": "cnc_profile_job",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_36",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "36",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnc_g_m_codes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_40",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "40",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnc_setup_offsets",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex03_quiz_f24281_41",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "41",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cnc_g_m_codes",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex03_quiz_e8bb33_14",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "14",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "foundry tools and equipment identification"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_23",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "23",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "sand casting versus die casting comparison"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_25",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "25",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "DC polarity in arc welding"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_26",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "26",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "coated electrode melting in shielded metal arc welding"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_30",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "30",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "heat input in arc welding"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_31",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "31",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "electrode coating functions"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_32",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "32",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "gas tungsten arc welding"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_34",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "34",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "weld defects and joint strength"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_35",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "35",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "arc welding power sources"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_37",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "37",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "arc welding voltage ranges"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_38",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "38",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "DC polarity heat distribution"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_42",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "42",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "springback in sheet metal bending"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_43",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "43",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "springback in sheet metal bending"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_45",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "45",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "galvanized steel coatings"
+  },
+  {
+   "id": "q_mex03_quiz_e8bb33_48",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_e8bb333478b8",
+   "exam": "Quiz",
+   "year": null,
+   "number": "48",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "sheet metal forming defects"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_6",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "6",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "shop safety and personal protective equipment"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_9",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "9",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "high speed steel tool materials"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_27",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "27",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CNC milling machine axis configuration"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_28",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "28",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "closed-loop CNC motion control"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_29",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "29",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CNC machining centre operations"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_31",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "31",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CNC position feedback sensors"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_32",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "32",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CNC position feedback devices"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_37",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "37",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CNC controller panel operation"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_38",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "38",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CNC controller panel operation"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_39",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "39",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CNC manual axis movement"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_42",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "42",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "carpentry hand tools"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_43",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "43",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "timber joints"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_44",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "44",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "marking and measuring tools"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_45",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "45",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "carpentry hand tools"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_46",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "46",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "timber properties"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_47",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "47",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "carpentry hand tools"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_48",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "48",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "timber joints"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_49",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "49",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "hand files and filing"
+  },
+  {
+   "id": "q_mex03_quiz_f24281_50",
+   "course_id": "MEX03",
+   "source_kind": "pyq",
+   "from_source": "src_f24281aff69a",
+   "exam": "Quiz",
+   "year": null,
+   "number": "50",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "carpentry hand tools"
+  }
+ ]
+}

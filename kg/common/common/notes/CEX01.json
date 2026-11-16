@@ -4171,5 +4171,182 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_cex01_8ec2a1_88ca9a5b",
+  "course_id": "CEX01",
+  "from_source": "src_8ec2a11bee11",
+  "title": "Solid classes: polyhedra and revolution",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_8ec2a1_d45a6435",
+  "course_id": "CEX01",
+  "from_source": "src_8ec2a11bee11",
+  "title": "Solids of revolution, terms and truncation",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.7
+   },
+   {
+    "skill": "sectional_views",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_8ec2a1_a359f283",
+  "course_id": "CEX01",
+  "from_source": "src_8ec2a11bee11",
+  "title": "Projecting solids in inclined positions",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_98d046_7de417d8",
+  "course_id": "CEX01",
+  "from_source": "src_98d0463b2c32",
+  "title": "Definitions and classes of solids",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_98d046_62daceed",
+  "course_id": "CEX01",
+  "from_source": "src_98d0463b2c32",
+  "title": "Simple positions and inclined-plane cases",
+  "pages": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_98d046_3785a5cd",
+  "course_id": "CEX01",
+  "from_source": "src_98d0463b2c32",
+  "title": "Inclined cone projection exercise",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

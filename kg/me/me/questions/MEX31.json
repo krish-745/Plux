@@ -1,0 +1,2269 @@
+{
+ "stems": [
+  {
+   "id": "q_mex31_assignment_7428ad_s9",
+   "from_source": "src_7428ad45d7ce",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_s9",
+   "from_source": "src_a15d9785d08e",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex31_quiz_51c308_1",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_51c3085290b3",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.6
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz_51c308_2",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_51c3085290b3",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.5
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.3
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_618c1d_1",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_618c1df1de19",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": 35,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rankine_cycle_efficiency",
+     "w": 0.6
+    },
+    {
+     "skill": "steam_turbine_efficiency",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_618c1d_2",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_618c1df1de19",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 7,
+   "paper_marks": 35,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cogeneration_fuel_utilisation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_618c1d_3",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_618c1df1de19",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 35,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "air_standard_cycles",
+     "w": 0.6
+    },
+    {
+     "skill": "mep_torque_power",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_618c1d_3_b",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_618c1df1de19",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(b)",
+   "marks": null,
+   "paper_marks": 35,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "air_standard_cycles",
+     "w": 0.5
+    },
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_618c1d_4",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_618c1df1de19",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4",
+   "marks": 3,
+   "paper_marks": 35,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ic_engine_classification",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_618c1d_5",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_618c1df1de19",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5",
+   "marks": 4,
+   "paper_marks": 35,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "engine_combustion_injection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_618c1d_6",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_618c1df1de19",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "6",
+   "marks": 3,
+   "paper_marks": 35,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "engine_combustion_injection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_1",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_2",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_3",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.6
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_4",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.7
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_5",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.7
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_6",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.7
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_7",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.5
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_8",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.4
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.3
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_9_i",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9(i)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex31_assignment_7428ad_s9",
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.5
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_9_ii",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9(ii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex31_assignment_7428ad_s9",
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_9_iii",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9(iii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex31_assignment_7428ad_s9",
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.5
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_7428ad_9_iv",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_7428ad45d7ce",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9(iv)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex31_assignment_7428ad_s9",
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.4
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.3
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz_98d7e4_2",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_98d7e4d6365d",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rankine_cycle_efficiency",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_1",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_2",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_3",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.6
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_4",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.7
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_5",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.7
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_6",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.7
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_7",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.5
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_8",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.4
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.3
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_9_i",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9(i)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex31_assignment_a15d97_s9",
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.5
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_9_ii",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9(ii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex31_assignment_a15d97_s9",
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_9_iii",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9(iii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex31_assignment_a15d97_s9",
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.5
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_a15d97_9_iv",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_a15d9785d08e",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9(iv)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex31_assignment_a15d97_s9",
+   "tests": [
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.4
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.3
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_1",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reciprocating_compressor_work",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_2",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reciprocating_compressor_work",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_3",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vapour_compression_cop",
+     "w": 0.7
+    },
+    {
+     "skill": "refrigerant_properties",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_4",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vapour_compression_cop",
+     "w": 0.6
+    },
+    {
+     "skill": "refrigerant_properties",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_5",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "carnot_refrigeration_cop",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_6",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "psychrometric_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_7",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "psychrometric_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_8",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "psychrometric_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_9",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reciprocating_compressor_work",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_ac9be1_10",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_ac9be1c46c32",
+   "exam": "Assignment",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "refrigerant_properties",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_1",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "steam_velocity_triangles",
+     "w": 0.7
+    },
+    {
+     "skill": "steam_turbine_efficiency",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_2",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "2",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reciprocating_compressor_work",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_3",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "3",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vapour_compression_cop",
+     "w": 0.7
+    },
+    {
+     "skill": "refrigerant_properties",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_4",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "psychrometric_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_5_a",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "5(a)",
+   "marks": 2,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reciprocating_compressor_work",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_5_b",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "5(b)",
+   "marks": 6,
+   "paper_marks": 70,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "carnot_refrigeration_cop",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_6",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.6
+    },
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_7_a",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "7(a)",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.5
+    },
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_7_b",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "7(b)",
+   "marks": 7,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2024_b1684f_8",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b1684fadd83e",
+   "exam": "ESE",
+   "year": 2024,
+   "number": "8",
+   "marks": 5,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pelton_wheel_work",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2024_b4f691_1",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b4f691ce172c",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reheat_rankine_cycle",
+     "w": 0.6
+    },
+    {
+     "skill": "rankine_cycle_efficiency",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2024_b4f691_3",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b4f691ce172c",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    },
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2024_b4f691_4",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b4f691ce172c",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "4",
+   "marks": 8,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "engine_combustion_injection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2024_b4f691_5",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b4f691ce172c",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "5",
+   "marks": 7,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "engine_combustion_injection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz2025_b98ff6_1",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b98ff6bc8550",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 22,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "steam_velocity_triangles",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz2025_b98ff6_2",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b98ff6bc8550",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2",
+   "marks": 2,
+   "paper_marks": 22,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "steam_nozzle_exit_velocity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz2025_b98ff6_3",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b98ff6bc8550",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "3",
+   "marks": 2,
+   "paper_marks": 22,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reciprocating_compressor_work",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz2025_b98ff6_4",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b98ff6bc8550",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4",
+   "marks": 4,
+   "paper_marks": 22,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reciprocating_compressor_work",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz2025_b98ff6_5",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b98ff6bc8550",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "5",
+   "marks": 4,
+   "paper_marks": 22,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 0.6
+    },
+    {
+     "skill": "air_standard_cycles",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz2025_b98ff6_6",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b98ff6bc8550",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "6",
+   "marks": 4,
+   "paper_marks": 22,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    },
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz2025_b98ff6_7",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b98ff6bc8550",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "7",
+   "marks": 1,
+   "paper_marks": 22,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "air_standard_cycles",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_quiz2025_b98ff6_8",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b98ff6bc8550",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "8",
+   "marks": 1,
+   "paper_marks": 22,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "engine_combustion_injection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_e7305f_1",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_e7305f04291c",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    },
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_e7305f_2",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_e7305f04291c",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_e7305f_3",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_e7305f04291c",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    },
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_e7305f_4",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_e7305f04291c",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    },
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_e7305f_5",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_e7305f04291c",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "real_engine_cycles",
+     "w": 0.5
+    },
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_e7305f_6",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_e7305f04291c",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    },
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_e7305f_7",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_e7305f04291c",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "real_engine_cycles",
+     "w": 0.5
+    },
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_assignment_e7305f_8",
+   "course_id": "MEX31",
+   "source_kind": "assignment",
+   "from_source": "src_e7305f04291c",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    },
+    {
+     "skill": "engine_efficiencies_sfc",
+     "w": 0.3
+    },
+    {
+     "skill": "real_engine_cycles",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_1",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "steam_velocity_triangles",
+     "w": 0.5
+    },
+    {
+     "skill": "steam_turbine_efficiency",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_2",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reciprocating_compressor_work",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_3",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vapour_compression_cop",
+     "w": 0.6
+    },
+    {
+     "skill": "refrigerant_properties",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_4_a",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4(a)",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "psychrometric_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_4_b",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4(b)",
+   "marks": 2,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.5
+    },
+    {
+     "skill": "carnot_refrigeration_cop",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_4_c",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4(c)",
+   "marks": 4,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "carnot_refrigeration_cop",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_5_a",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.6
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_5_b",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": 5,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "turbojet_turbofan_thrust",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_6_a",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6(a)",
+   "marks": 7,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_ese2025_eb4184_6_b",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_eb4184003744",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6(b)",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gas_turbine_regeneration",
+     "w": 0.5
+    },
+    {
+     "skill": "brayton_cycle_efficiency",
+     "w": 0.3
+    },
+    {
+     "skill": "gas_turbine_intercooling_reheat",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_f8a207_1",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_f8a2075679b7",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": 35,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rankine_cycle_efficiency",
+     "w": 0.6
+    },
+    {
+     "skill": "steam_turbine_efficiency",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_f8a207_2",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_f8a2075679b7",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 7,
+   "paper_marks": 35,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cogeneration_fuel_utilisation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_f8a207_3_a",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_f8a2075679b7",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(a)",
+   "marks": 10,
+   "paper_marks": 35,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "air_standard_cycles",
+     "w": 0.6
+    },
+    {
+     "skill": "mep_torque_power",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_f8a207_3_b",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_f8a2075679b7",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(b)",
+   "marks": null,
+   "paper_marks": 35,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "air_standard_cycles",
+     "w": 0.5
+    },
+    {
+     "skill": "mep_torque_power",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_f8a207_4",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_f8a2075679b7",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4",
+   "marks": 3,
+   "paper_marks": 35,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ic_engine_classification",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_f8a207_5",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_f8a2075679b7",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5",
+   "marks": 4,
+   "paper_marks": 35,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "engine_combustion_injection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex31_mse2025_f8a207_6",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_f8a2075679b7",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "6",
+   "marks": 3,
+   "paper_marks": 35,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "engine_combustion_injection",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex31_mse2024_b4f691_2",
+   "course_id": "MEX31",
+   "source_kind": "pyq",
+   "from_source": "src_b4f691ce172c",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "binary vapour cycle"
+  }
+ ]
+}

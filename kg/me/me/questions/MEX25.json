@@ -1,0 +1,540 @@
+{
+ "stems": [
+  {
+   "id": "q_mex25_lab_4aab07_s1",
+   "from_source": "src_4aab0715fa08",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex25_tutorial_23cb02_1",
+   "course_id": "MEX25",
+   "source_kind": "tutorial",
+   "from_source": "src_23cb026285e5",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_grid_generation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_tutorial_23cb02_2",
+   "course_id": "MEX25",
+   "source_kind": "tutorial",
+   "from_source": "src_23cb026285e5",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_governing_equations_boundary_conditions",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_tutorial_23cb02_3",
+   "course_id": "MEX25",
+   "source_kind": "tutorial",
+   "from_source": "src_23cb026285e5",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_laminar_turbulent_heat_transfer_codes",
+     "w": 0.6
+    },
+    {
+     "skill": "cfd_governing_equations_boundary_conditions",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_other_2c926f_1",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_2c926f3c8884",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_grid_generation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_lab_4aab07_1_a",
+   "course_id": "MEX25",
+   "source_kind": "assignment",
+   "from_source": "src_4aab0715fa08",
+   "exam": "Lab",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex25_lab_4aab07_s1",
+   "tests": [
+    {
+     "skill": "cfd_laminar_turbulent_heat_transfer_codes",
+     "w": 0.6
+    },
+    {
+     "skill": "cfd_governing_equations_boundary_conditions",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_lab_4aab07_1_b",
+   "course_id": "MEX25",
+   "source_kind": "assignment",
+   "from_source": "src_4aab0715fa08",
+   "exam": "Lab",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex25_lab_4aab07_s1",
+   "tests": [
+    {
+     "skill": "cfd_postprocessing_validation_grid_independence",
+     "w": 0.7
+    },
+    {
+     "skill": "cfd_laminar_turbulent_heat_transfer_codes",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_other_93ddfc_1",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_93ddfc5150bb",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_grid_generation",
+     "w": 0.5
+    },
+    {
+     "skill": "cfd_solution_schemes_solvers",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_other_991a55_1",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_991a55bd2be1",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_grid_generation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_assignment_bc3882_1",
+   "course_id": "MEX25",
+   "source_kind": "assignment",
+   "from_source": "src_bc3882ab04f9",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_grid_generation",
+     "w": 0.7
+    },
+    {
+     "skill": "fem_element_types",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_assignment_bc3882_2",
+   "course_id": "MEX25",
+   "source_kind": "assignment",
+   "from_source": "src_bc3882ab04f9",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_grid_generation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_other_c40996_1",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_c40996a07031",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_grid_generation",
+     "w": 0.7
+    },
+    {
+     "skill": "fem_mesh_quality",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_other_c40996_2",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_c40996a07031",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fem_mesh_quality",
+     "w": 0.6
+    },
+    {
+     "skill": "cfd_grid_generation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_other_c40996_3_2",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_c40996a07031",
+   "exam": "Other",
+   "year": null,
+   "number": "3.2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_grid_generation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_mse2023_d42e20_1",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_d42e20dd77b0",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "1",
+   "marks": 40,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_laminar_turbulent_heat_transfer_codes",
+     "w": 0.6
+    },
+    {
+     "skill": "cfd_postprocessing_validation_grid_independence",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_mse2023_d42e20_2",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_d42e20dd77b0",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "2",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_governing_equations_boundary_conditions",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_mse2023_d42e20_3",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_d42e20dd77b0",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "3",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_discretisation_methods",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_mse2023_d42e20_4",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_d42e20dd77b0",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "4",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_grid_generation",
+     "w": 0.5
+    },
+    {
+     "skill": "fem_mesh_quality",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_mse2023_d42e20_5",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_d42e20dd77b0",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "5",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_discretisation_methods",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_mse2023_d42e20_6",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_d42e20dd77b0",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "6",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_governing_equations_boundary_conditions",
+     "w": 0.7
+    },
+    {
+     "skill": "cfd_grid_generation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_mse2023_d42e20_7",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_d42e20dd77b0",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "7",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_postprocessing_validation_grid_independence",
+     "w": 0.5
+    },
+    {
+     "skill": "cfd_grid_generation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex25_mse2023_d42e20_8",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_d42e20dd77b0",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "8",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cfd_governing_equations_boundary_conditions",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex25_other_843fde_1",
+   "course_id": "MEX25",
+   "source_kind": "pyq",
+   "from_source": "src_843fde313b0d",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "ANSYS Workbench GUI and project schematic"
+  }
+ ]
+}

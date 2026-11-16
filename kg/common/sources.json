@@ -16,6 +16,14 @@
   "pages": 2
  },
  {
+  "id": "src_025cf98f9aa4",
+  "sha256": "025cf98f9aa46ea62d6a9b4965ddbafbc0fac07e4223ff97ea620e828cef4aa2",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 6
+ },
+ {
   "id": "src_036857fbcfc6",
   "sha256": "036857fbcfc6f39cfc06fad6c766c4394da9c0b32108b6ce1c99e57707698d2c",
   "kind": "exam_paper",
@@ -64,6 +72,22 @@
   "pages": 35
  },
  {
+  "id": "src_0ab504732e28",
+  "sha256": "0ab504732e28a07e47e8f00378f31b5f475cd6038edbf925b7648d51c90486f9",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Other",
+  "pages": 12
+ },
+ {
+  "id": "src_0c322497e767",
+  "sha256": "0c322497e7678675f2d5cf03678ac998bfa69c0b4f79fee604e7897a7ee54c22",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 44
+ },
+ {
   "id": "src_0ca2604c6029",
   "sha256": "0ca2604c602944bb4f03e5bf2dcae1a1a08695043c580b81ed9dc285ae013bc5",
   "kind": "notes",
@@ -88,12 +112,28 @@
   "pages": 3
  },
  {
+  "id": "src_0e5dc65a3b0d",
+  "sha256": "0e5dc65a3b0d4272903e82fde2c85b03d72f0abc6ba50f6f6b44bf6de4a4fc77",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 MSE 2024",
+  "pages": 2
+ },
+ {
   "id": "src_104620e9f052",
   "sha256": "104620e9f052b185a0dd6571e78229c4e73081a714b6bf9341acbd8aa5ce8658",
   "kind": "notes",
   "course_id": "MAX01",
   "label": "MAX01 notes",
   "pages": 8
+ },
+ {
+  "id": "src_106cbc72bffc",
+  "sha256": "106cbc72bffc2d1783b10ce979afe42ab2efbf48b4d5d47c2fb12cc371d3f7df",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 42
  },
  {
   "id": "src_10e45b99e885",
@@ -120,12 +160,28 @@
   "pages": 20
  },
  {
+  "id": "src_153d27b4444c",
+  "sha256": "153d27b4444cdc43d3e3dd4e4e377b9832831be9de5427ab2f818bd6403599c1",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 42
+ },
+ {
   "id": "src_19fdfca11798",
   "sha256": "19fdfca11798bcd5d0be404eccb71bd89491fc61ead47292f492af532bc45e10",
   "kind": "exam_paper",
   "course_id": "CHX02",
   "label": "CHX02 ESE 2025",
   "pages": 2
+ },
+ {
+  "id": "src_1aacbccfaa57",
+  "sha256": "1aacbccfaa57ea78acd9e042d0b4c42e8266ff941da57d7153d16206d79919e4",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 3
  },
  {
   "id": "src_1b13df393cf9",
@@ -144,12 +200,44 @@
   "pages": 3
  },
  {
+  "id": "src_2288f22fe573",
+  "sha256": "2288f22fe5734a81d3e0a8dc7ce7ed67a99e3bd6fbd1b0102a35a04407f07a78",
+  "kind": "notes",
+  "course_id": "PHX01",
+  "label": "PHX01 notes",
+  "pages": 0
+ },
+ {
   "id": "src_232e8e218aad",
   "sha256": "232e8e218aad201642aef9462690f9cd48f0552000bbe38144ba1a142156c923",
   "kind": "notes",
   "course_id": "EEX02",
   "label": "EEX02 notes",
   "pages": 31
+ },
+ {
+  "id": "src_2755642e014b",
+  "sha256": "2755642e014ba91026b105c66b67de2eef960105c552cc81e9f0c9298aff70e6",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Quiz",
+  "pages": 1
+ },
+ {
+  "id": "src_2970f1989079",
+  "sha256": "2970f19890790ead040d00127bf348573d61fb24cdc2d5a697b967dec1a383e0",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 15
+ },
+ {
+  "id": "src_29e6b8d24a44",
+  "sha256": "29e6b8d24a440d3f1c239364cc49a1b1d56bb3c8dc782cfe6ae34cb5eb692b69",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Other",
+  "pages": 14
  },
  {
   "id": "src_2ac9385f718a",
@@ -160,12 +248,12 @@
   "pages": 32
  },
  {
-  "id": "src_2bf259b033d5",
-  "sha256": "2bf259b033d59bab09755d42b4c421f94754803cb047655e8a6ac8cec03c5324",
+  "id": "src_2b738b65833f",
+  "sha256": "2b738b65833f9f81416ccd7e70e5ada759eec01948495463756ade07245a4116",
   "kind": "exam_paper",
-  "course_id": "CSX02",
-  "label": "CSX02 ESE",
-  "pages": 6
+  "course_id": "MEX04",
+  "label": "MEX04 Other",
+  "pages": 78
  },
  {
   "id": "src_2c963346192e",
@@ -190,6 +278,14 @@
   "course_id": "EEX02",
   "label": "EEX02 Assignment",
   "pages": 4
+ },
+ {
+  "id": "src_2f671dbf8488",
+  "sha256": "2f671dbf8488226af441363b5e684d0d27bd3f7e65ed93cb543aa792cedb1930",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 34
  },
  {
   "id": "src_2fe3aa6ce2d2",
@@ -264,12 +360,28 @@
   "pages": 25
  },
  {
+  "id": "src_3ecc5d5976df",
+  "sha256": "3ecc5d5976dfe29925805afbb704617c1757207a6d835fab3728c833d5a2237d",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 7
+ },
+ {
   "id": "src_3fbfab624abd",
   "sha256": "3fbfab624abd788c738ed15d8ca350326e9dd6c60cc453623e40cb0de28bbc2a",
   "kind": "exam_paper",
   "course_id": "CSX03",
   "label": "CSX03 Quiz 2026",
   "pages": 2
+ },
+ {
+  "id": "src_4168c6c82d1b",
+  "sha256": "4168c6c82d1b79a3669c75fcf60683b71f33a015ebee6763ef4a3bec1d434759",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Quiz",
+  "pages": 4
  },
  {
   "id": "src_416bc165b549",
@@ -296,6 +408,30 @@
   "pages": 11
  },
  {
+  "id": "src_4440965b4d30",
+  "sha256": "4440965b4d304b4be920fbb5dbe54860c85483f9330fc307258fd541034b90a4",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 45
+ },
+ {
+  "id": "src_44c3be196ea7",
+  "sha256": "44c3be196ea7f4562f48fec3e70d9e11729d32c5a3837b8e7bd8ce8a385ed8a4",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Quiz",
+  "pages": 1
+ },
+ {
+  "id": "src_45057fb774ad",
+  "sha256": "45057fb774ade57f5b1846d9f8d9f0c0bbb98f21367528f32d22d6ba604620fc",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 12
+ },
+ {
   "id": "src_45d21e690f7c",
   "sha256": "45d21e690f7ca5d383b38d3da8ea3d7ee7e7e7d26efd1011ffa7107fd118be59",
   "kind": "notes",
@@ -320,6 +456,22 @@
   "pages": 3
  },
  {
+  "id": "src_491f1620767c",
+  "sha256": "491f1620767cc536952b8399373da5278ca85277d2bad61e5f6d69a95092c9e7",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 ESE 2024",
+  "pages": 2
+ },
+ {
+  "id": "src_4a98a9974c5a",
+  "sha256": "4a98a9974c5abaf411ab046c888723a4242b51151dce144c12eb7276f19375f7",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 8
+ },
+ {
   "id": "src_4aca85373317",
   "sha256": "4aca853733179e53e7abaf04024906c0ab672b28cc9b2f1f60126282440bc9bb",
   "kind": "notes",
@@ -328,12 +480,36 @@
   "pages": 40
  },
  {
+  "id": "src_4bae0f2450a6",
+  "sha256": "4bae0f2450a6dd6387d33a081ce2b222bf101462b3de2adb509b73e1c5be600e",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 6
+ },
+ {
   "id": "src_4ca901408fe8",
   "sha256": "4ca901408fe8afa34279d4880345fe5b847ebf8891308b888ec1d932f57c4d22",
   "kind": "notes",
   "course_id": "PHX01",
   "label": "PHX01 notes",
   "pages": 26
+ },
+ {
+  "id": "src_4cec1a01c95f",
+  "sha256": "4cec1a01c95f2a292db4668c90759bd580bd7ac274e94869fc1958d6b06001dc",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Other",
+  "pages": 5
+ },
+ {
+  "id": "src_4e958ea9ce8a",
+  "sha256": "4e958ea9ce8ab011f4691d7f82ce9720273cde26385860401c1b5e21fa47b5bd",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 34
  },
  {
   "id": "src_512892896a21",
@@ -352,6 +528,14 @@
   "pages": 1
  },
  {
+  "id": "src_53ea1403c948",
+  "sha256": "53ea1403c948296c05f54b46214b126d7fd9acb02c293c40a0ca3872839b9dde",
+  "kind": "assignment",
+  "course_id": "MEX04",
+  "label": "MEX04 Assignment",
+  "pages": 182
+ },
+ {
   "id": "src_53f85b973e68",
   "sha256": "53f85b973e680e2436683741a61099b850c1de6e4feafba8cb22d802c2b04724",
   "kind": "exam_paper",
@@ -368,12 +552,28 @@
   "pages": 2
  },
  {
+  "id": "src_563735106c9a",
+  "sha256": "563735106c9a3e4111669305ff70fa435281d9ee81078e3c83baefb12b387467",
+  "kind": "notes",
+  "course_id": "PHX01",
+  "label": "PHX01 notes",
+  "pages": 0
+ },
+ {
   "id": "src_5ca1061908e0",
   "sha256": "5ca1061908e09cc53121813b0851b9e213caa6950aa798c109c9d0159a42338d",
   "kind": "exam_paper",
   "course_id": "PHX01",
   "label": "PHX01 MSE 2013",
   "pages": 1
+ },
+ {
+  "id": "src_601d5cef910d",
+  "sha256": "601d5cef910dc36480ef073830ac058a420d883669930e53b2f6dc0b47d71195",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 9
  },
  {
   "id": "src_6101645ef4ae",
@@ -390,6 +590,14 @@
   "course_id": "CEX01",
   "label": "CEX01 notes",
   "pages": 10
+ },
+ {
+  "id": "src_629c5d47f10d",
+  "sha256": "629c5d47f10d8553311408443a94baa3987481611843708d7455dcfda609602a",
+  "kind": "notes",
+  "course_id": "PHX01",
+  "label": "PHX01 notes",
+  "pages": 0
  },
  {
   "id": "src_63b95814312d",
@@ -424,12 +632,36 @@
   "pages": 2
  },
  {
+  "id": "src_66da5fb3cf95",
+  "sha256": "66da5fb3cf95091e86debcaec9dca4c575c0cb24fc6b786f143c9490bfe2dc80",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Quiz",
+  "pages": 1
+ },
+ {
   "id": "src_67a548305e74",
   "sha256": "67a548305e74dab1fd248bc26ba4f488c2afa1355d388c08a1b488d3a36addac",
   "kind": "exam_paper",
   "course_id": "MEX04",
   "label": "MEX04 ESE",
   "pages": 12
+ },
+ {
+  "id": "src_694e15661d82",
+  "sha256": "694e15661d82cf3fe93aafb78a20597ab52eda55debebbc085ddea8491ad3bf5",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 33
+ },
+ {
+  "id": "src_698dc79ae920",
+  "sha256": "698dc79ae9200006b1a035b14bed8c1d3657a34ccf2948a24e0fa4950f62eb11",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 MSE 2025",
+  "pages": 2
  },
  {
   "id": "src_699a1f67357f",
@@ -440,6 +672,14 @@
   "pages": 47
  },
  {
+  "id": "src_6b088e18ad95",
+  "sha256": "6b088e18ad9564b9c28d3e1ded5cccd6b6d9679e6a4317eb954ad610b5e6d4df",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial 2026",
+  "pages": 3
+ },
+ {
   "id": "src_6b73735c64ee",
   "sha256": "6b73735c64ee9defb27343db95440afbb35332514c0f911467ad463d764975c4",
   "kind": "notes",
@@ -448,12 +688,28 @@
   "pages": 23
  },
  {
+  "id": "src_6bf49771433c",
+  "sha256": "6bf49771433c3e4b27e66961c3740b82f92abed62d4eedcd261f777df693327b",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 10
+ },
+ {
   "id": "src_6e941a88ffd7",
   "sha256": "6e941a88ffd708d2372e2d39f2e43e0744c80f28ceb4bb1669f44ce1e5c28d47",
   "kind": "notes",
   "course_id": "PHX01",
   "label": "PHX01 notes",
-  "pages": 1
+  "pages": 0
+ },
+ {
+  "id": "src_6f28c40f6d1b",
+  "sha256": "6f28c40f6d1b18c9c49dbd0b2fb6b279e9c27b91946d04a91f7f0ed02bb39ab9",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 ESE 2026",
+  "pages": 2
  },
  {
   "id": "src_6fa07c0ab604",
@@ -486,6 +742,14 @@
   "course_id": "EEX02",
   "label": "EEX02 notes",
   "pages": 33
+ },
+ {
+  "id": "src_75ac63191a0c",
+  "sha256": "75ac63191a0c32513f0e69c2c182555d66837f03bc05553fb88f068998cd6292",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 ESE 2025",
+  "pages": 2
  },
  {
   "id": "src_777739af4c5a",
@@ -544,6 +808,14 @@
   "pages": 9
  },
  {
+  "id": "src_7e1a532ccef9",
+  "sha256": "7e1a532ccef927156eaec1acfde19c4f5a32781549e3b300ce0ac66e444bbc79",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 3
+ },
+ {
   "id": "src_7ef4bb5316bc",
   "sha256": "7ef4bb5316bc1b3e1860f02c50d476d66d7b8482037c04ce76095db9c480beef",
   "kind": "notes",
@@ -558,6 +830,30 @@
   "course_id": "MEX04",
   "label": "MEX04 Tutorial",
   "pages": 3
+ },
+ {
+  "id": "src_7ff209f4046c",
+  "sha256": "7ff209f4046c4e9cf96a3218a6b8920c29477e98a96e4fd14abc2919d38a657a",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 MSE 2025",
+  "pages": 2
+ },
+ {
+  "id": "src_80980924f419",
+  "sha256": "80980924f419e74f7ee7de434b031b64f0caf4b6d0a0fbebcda62f15a43fffdb",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial 2026",
+  "pages": 10
+ },
+ {
+  "id": "src_80dc00aaf9b5",
+  "sha256": "80dc00aaf9b547ffa1c8167320046d9e2c8ee8bcb29210cc9ebb1302c7ba67ec",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 45
  },
  {
   "id": "src_81c621094f68",
@@ -608,6 +904,14 @@
   "pages": 13
  },
  {
+  "id": "src_88b83693b27b",
+  "sha256": "88b83693b27b8ca2bf4ae8a0ed4a3cdc6488ed84cf6a6540dd3ef2a21eedcc1d",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Other",
+  "pages": 2
+ },
+ {
   "id": "src_8bff2281c840",
   "sha256": "8bff2281c84036eea5505d1379d04f2a26759dc4d23428088b10b247a50c97f2",
   "kind": "exam_paper",
@@ -624,12 +928,52 @@
   "pages": 4
  },
  {
+  "id": "src_8ec2a11bee11",
+  "sha256": "8ec2a11bee11c05a1aa4ecd511dbd0f97bdbb9fa57cb2a81dba082962eedfa10",
+  "kind": "notes",
+  "course_id": "CEX01",
+  "label": "CEX01 notes",
+  "pages": 0
+ },
+ {
+  "id": "src_91816f95eb6b",
+  "sha256": "91816f95eb6be2db49a0df96a5cb75b823c55424a72b789f56d29c3e9ad96966",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Other",
+  "pages": 6
+ },
+ {
+  "id": "src_922f4f36b85f",
+  "sha256": "922f4f36b85f148403b14eed871dbf328f37555af367b76f01fa98654a6c9c68",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 11
+ },
+ {
   "id": "src_9531b40c7692",
   "sha256": "9531b40c769225e1c5f1e25216209c709ee30235de98dc5439cfeab80c2b368d",
   "kind": "exam_paper",
   "course_id": "MEX04",
   "label": "MEX04 Quiz",
   "pages": 6
+ },
+ {
+  "id": "src_98d0463b2c32",
+  "sha256": "98d0463b2c32d709df0ba5ec5b3fbbde1e88f54e720d52a4be940c428ce6e602",
+  "kind": "notes",
+  "course_id": "CEX01",
+  "label": "CEX01 notes",
+  "pages": 0
+ },
+ {
+  "id": "src_99c804a86f3b",
+  "sha256": "99c804a86f3b7f531af1063aa5f24bc264648ecd53b1dca9b07057bdb34c47d4",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 MSE 2026",
+  "pages": 2
  },
  {
   "id": "src_9a663af4d4b1",
@@ -648,6 +992,14 @@
   "pages": 1
  },
  {
+  "id": "src_9b377c687861",
+  "sha256": "9b377c6878615ae9e2fe94d94647cdc314a139f72c041005c800a9ae04cf28be",
+  "kind": "notes",
+  "course_id": "PHX01",
+  "label": "PHX01 notes",
+  "pages": 0
+ },
+ {
   "id": "src_9bc2fd8d1d92",
   "sha256": "9bc2fd8d1d923ea74a784ecf651dcd2ee981c0f29dc3f702df0b508f59265039",
   "kind": "exam_paper",
@@ -664,12 +1016,36 @@
   "pages": 27
  },
  {
+  "id": "src_9c53fbce1685",
+  "sha256": "9c53fbce16855fb96520ae8691bdc54843ad6329dda479d423b9ea09ed4db275",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 43
+ },
+ {
+  "id": "src_9d06d8a06c10",
+  "sha256": "9d06d8a06c10153f7dfe83b2122d329e29260abfd31d739f0a703960816267e3",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 3
+ },
+ {
   "id": "src_9d3a8f90e57c",
   "sha256": "9d3a8f90e57c1b34db00a786b667a601fbc247bec1ff70f7071e57f2e6a4c382",
   "kind": "notes",
   "course_id": "CSX02",
   "label": "CSX02 notes",
   "pages": 33
+ },
+ {
+  "id": "src_9ec101e6f5a2",
+  "sha256": "9ec101e6f5a2ad6827a53d3f75b7b1e52d1d91ec88ef9c75ca24a24175759a2b",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 Quiz",
+  "pages": 7
  },
  {
   "id": "src_9fcfe482012b",
@@ -688,12 +1064,36 @@
   "pages": 37
  },
  {
+  "id": "src_a2644e863a00",
+  "sha256": "a2644e863a00c9a4e2c1ccb0278955bec8605d9d471b270f28d373b232b8218c",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 4
+ },
+ {
+  "id": "src_a48e887aff9f",
+  "sha256": "a48e887aff9fe56deac63d7f5eacd341938277037411b81a5389bcedd126fbbe",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 43
+ },
+ {
   "id": "src_a5c18e15cfec",
   "sha256": "a5c18e15cfec023d6e88cd9a39faeebfdd3d218c9e26dfc3ea77cd3bb1b3c123",
   "kind": "tutorial",
   "course_id": "MAX02",
   "label": "MAX02 Tutorial",
   "pages": 2
+ },
+ {
+  "id": "src_a821246c18b3",
+  "sha256": "a821246c18b3221faf9b6a01e7848919ba4903800b3eededfe57ab6a945b8e0e",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 49
  },
  {
   "id": "src_aa7906defc92",
@@ -718,6 +1118,14 @@
   "course_id": "MEX04",
   "label": "MEX04 MSE 2026",
   "pages": 2
+ },
+ {
+  "id": "src_b0574607e42c",
+  "sha256": "b0574607e42c9438e10dab4acd12b78f44a2d1b9e75a8f5a0ff5766735eb46ca",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 16
  },
  {
   "id": "src_b1f4670c3fcc",
@@ -776,6 +1184,14 @@
   "pages": 30
  },
  {
+  "id": "src_b9f5c88c3b2e",
+  "sha256": "b9f5c88c3b2e64c25c4af761c725a34b706152f1c39e9bcb6ef04eeec85a5d53",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 MSE 2026",
+  "pages": 2
+ },
+ {
   "id": "src_bd922207cc2c",
   "sha256": "bd922207cc2cdcfbdf4c5e1beaa9364e756b9a579247037d36975ba8cb5f4fa0",
   "kind": "exam_paper",
@@ -790,6 +1206,14 @@
   "course_id": "PHX01",
   "label": "PHX01 ESE",
   "pages": 2
+ },
+ {
+  "id": "src_bf95aca4d278",
+  "sha256": "bf95aca4d27844d4daec0b2c239fc007101758867c985d3c9e10678205dcc73c",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial 2026",
+  "pages": 10
  },
  {
   "id": "src_c31e316221dc",
@@ -848,6 +1272,14 @@
   "pages": 3
  },
  {
+  "id": "src_cca94ab8da2a",
+  "sha256": "cca94ab8da2aa43a2c15edcd8ea7e367333b8a7a3b8d6c1f655cc9afa0f60d1a",
+  "kind": "notes",
+  "course_id": "PHX01",
+  "label": "PHX01 notes",
+  "pages": 0
+ },
+ {
   "id": "src_cec4cafc7ecb",
   "sha256": "cec4cafc7ecbdacbf7feed41b375927d35b1d2e11ce9b04983e6ec9dda04041a",
   "kind": "notes",
@@ -878,6 +1310,14 @@
   "course_id": "MAX01",
   "label": "MAX01 Quiz 2025",
   "pages": 4
+ },
+ {
+  "id": "src_cfeb2ba30d17",
+  "sha256": "cfeb2ba30d171283e8d78beff307afe13f53d2488d37aa84b3f3ef00990d9601",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 15
  },
  {
   "id": "src_d07da9820a2e",
@@ -936,12 +1376,36 @@
   "pages": 2
  },
  {
+  "id": "src_d77e3e355b48",
+  "sha256": "d77e3e355b4884ae20158545426b7a7a376048744b860f9884614dbf34dc51a8",
+  "kind": "notes",
+  "course_id": "PHX01",
+  "label": "PHX01 notes",
+  "pages": 0
+ },
+ {
+  "id": "src_d7d7d4bf63a7",
+  "sha256": "d7d7d4bf63a78f373d6ba897d1e1fa43f2cf53bdb98f6c4449d630031bb224cb",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
+  "pages": 49
+ },
+ {
   "id": "src_d9193cab6c32",
   "sha256": "d9193cab6c323b2b6bfcd9977518936a909ef6ce2975d93bee0b89c2fb0a281e",
   "kind": "exam_paper",
   "course_id": "MEX04",
   "label": "MEX04 Quiz 2026",
   "pages": 1
+ },
+ {
+  "id": "src_db20ccbe016a",
+  "sha256": "db20ccbe016a2ecf41063ade521ff8705c8631a115045a0385b1eb4370ef0e8d",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 ESE 2025",
+  "pages": 2
  },
  {
   "id": "src_dc11c06314ae",
@@ -1040,6 +1504,22 @@
   "pages": 3
  },
  {
+  "id": "src_e8bb333478b8",
+  "sha256": "e8bb333478b81bce2bab3fc2706b5f35a2442c270bb30b40b55e9ef6d128db34",
+  "kind": "exam_paper",
+  "course_id": "MEX03",
+  "label": "MEX03 Quiz",
+  "pages": 19
+ },
+ {
+  "id": "src_e8dd3c2c5422",
+  "sha256": "e8dd3c2c542298e7ac2a2eb1d37de0ccf4ed9e31bda5b663ec32f5ee11ce567d",
+  "kind": "exam_paper",
+  "course_id": "MEX04",
+  "label": "MEX04 ESE 2024",
+  "pages": 2
+ },
+ {
   "id": "src_ea9bb34001f6",
   "sha256": "ea9bb34001f6f00115f7bb296b3f39eac6d5903869087c9798c0b0fefb4d1d7f",
   "kind": "notes",
@@ -1048,12 +1528,28 @@
   "pages": 3
  },
  {
+  "id": "src_ed5fe83de00d",
+  "sha256": "ed5fe83de00d433eb020fd163e4b70f77b7ec2f19718327729edbb358e1cd0c9",
+  "kind": "tutorial",
+  "course_id": "MEX04",
+  "label": "MEX04 Tutorial",
+  "pages": 6
+ },
+ {
   "id": "src_edfdec7be394",
   "sha256": "edfdec7be39494a1374e4ba705e0f83a9d71f40dc2f907f1606ec6afea4d0e36",
   "kind": "notes",
   "course_id": "CHX02",
   "label": "CHX02 notes",
   "pages": 15
+ },
+ {
+  "id": "src_eebf293fa6e3",
+  "sha256": "eebf293fa6e33d80aa8c8071dd3c11bb2289901999a74557e2612968c6109848",
+  "kind": "notes",
+  "course_id": "PHX01",
+  "label": "PHX01 notes",
+  "pages": 0
  },
  {
   "id": "src_f039a780d5fd",
@@ -1072,11 +1568,27 @@
   "pages": 3
  },
  {
+  "id": "src_f24281aff69a",
+  "sha256": "f24281aff69a188b2de8c40f4dc10f13e70a6d27bae8a652096c8743e91b3c20",
+  "kind": "exam_paper",
+  "course_id": "MEX03",
+  "label": "MEX03 Quiz",
+  "pages": 22
+ },
+ {
   "id": "src_f27422a2cebf",
   "sha256": "f27422a2cebf94840fae312c8e0e2d143829f063e291feb045a4cae5e540ab50",
   "kind": "notes",
   "course_id": "CEX01",
   "label": "CEX01 notes",
+  "pages": 29
+ },
+ {
+  "id": "src_f87f0964bcca",
+  "sha256": "f87f0964bccaab11e824471875a05961b0c0c3b6d8f0373232f3f42b87de3804",
+  "kind": "notes",
+  "course_id": "MEX04",
+  "label": "MEX04 notes",
   "pages": 29
  },
  {
