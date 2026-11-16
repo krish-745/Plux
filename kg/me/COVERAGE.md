@@ -58,7 +58,7 @@ skill right.
 - First pass (Claude, 2026-11-16): 26 of 30, one short of the bar. Misses: a four-stroke walkthrough tagged to engine
   losses, a PCA slide tagged to eigenvalues, a course-admin page, and an isolator question tagged to instruments.
   Boundaries: 19 of 20 notes are one coherent topic (the admin page is not).
-- tech-1's marks: pending.
+- tech-1 skipped the hand check (2026-11-16): Claude's 26 of 30 stands as the result, below the bar.
 
 ## All core courses
 
