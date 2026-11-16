@@ -98,7 +98,16 @@ def run_student(client, sid: str, seed: int = 0) -> dict:
 
     put("consent", {"adult": True, "store_answers": True})
     put("who", {"name": "Student"})
-    put("background", {"programme": w.kg.programme, "semester": sem, "not_passed": not_passed})
+    # grades and CGPA come from the student's own transcript; only v2 reads them (v1 ignores the two fields)
+    core_codes = {x["code"] for x in cores}
+    grades = {}
+    for c in prof["courses_completed"]:
+        code = aliases.get(c["code"], c["code"])
+        if c.get("grade_point") is not None and code in core_codes:
+            grades[code] = float(c["grade_point"])
+    cg = (prof.get("cgpa") or {}).get("value")
+    put("background", {"programme": w.kg.programme, "semester": sem, "not_passed": not_passed, "grades": grades,
+                       "cgpa": float(cg) if cg is not None else None})
     put("goals", {"lead": goal, "others": []})
     plan_goal = goal if mapped else "GOAL_SDE"
     if not mapped:
@@ -153,6 +162,9 @@ def run_student(client, sid: str, seed: int = 0) -> dict:
     facts = draft["facts"]
     base_prof, _ = onboarding.build_profile(w, facts, {}, "BASELINE")
     before = w.store.priors(StudentProfile(**base_prof))
+    # the v1 starting point (no grades read), so a v2 run also shows its total gain over what v1 starts from
+    v1_prof, _ = onboarding.build_profile(w, facts, {}, "BASELINE", version=1)
+    before_v1 = w.store.priors(StudentProfile(**v1_prof))
     tested = sorted({a["micro"] for a in asked})
     subject_topics = sorted({m for s in rv["checked"] for m, dep in w.kg.courses[s["code"]].teaches.items()
                              if dep >= 0.5 and m in targets})
@@ -160,9 +172,11 @@ def run_student(client, sid: str, seed: int = 0) -> dict:
         "tested_n": len(tested),
         "tested_rmse_check": _rmse([(after[m].predicted_mean, truth[m]) for m in tested]),
         "tested_rmse_none": _rmse([(before[m].predicted_mean, truth[m]) for m in tested]),
+        "tested_rmse_none_v1start": _rmse([(before_v1[m].predicted_mean, truth[m]) for m in tested]),
         "subject_n": len(subject_topics),
         "subject_rmse_check": _rmse([(after[m].predicted_mean, truth[m]) for m in subject_topics]),
         "subject_rmse_none": _rmse([(before[m].predicted_mean, truth[m]) for m in subject_topics]),
+        "subject_rmse_none_v1start": _rmse([(before_v1[m].predicted_mean, truth[m]) for m in subject_topics]),
         "subjects": [{"code": s["code"], "chance": s["chance"], "level": s["level"],
                       "truth": round(statistics.fmean(truth[m] for m, dep in w.kg.courses[s["code"]].teaches.items()
                                                       if dep >= 0.5 and m in targets), 4)}
@@ -201,6 +215,8 @@ def summarise(rows: list[dict]) -> dict:
         "e1_tested_rmse_check": mean([a for a, _ in tested_pairs]),
         "e1_tested_rmse_none": mean([b for _, b in tested_pairs]),
         "e1_tested_better_share": round(sum(a < b for a, b in tested_pairs) / len(tested_pairs), 3) if tested_pairs else None,
+        "e1_tested_rmse_none_v1start": mean([x["tested_rmse_none_v1start"] for x in e1 if x["tested_rmse_check"] is not None]),
+        "e1_subject_rmse_none_v1start": mean([x["subject_rmse_none_v1start"] for x in e1 if x["subject_rmse_check"] is not None]),
         "e1_subject_rmse_check": mean([a for a, _ in subj_pairs]),
         "e1_subject_rmse_none": mean([b for _, b in subj_pairs]),
         "e1_subject_chance_vs_truth_spearman": _spearman([s["chance"] for s in subs], [s["truth"] for s in subs]),

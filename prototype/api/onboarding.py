@@ -25,6 +25,7 @@ from experiments.prototype_1 import realdata as R
 from experiments.prototype_1 import triggers
 from experiments.prototype_1.schemas import StudentProfile
 
+from prototype.api.config import get_p1_settings
 from prototype.api import behaviour, db, diagnostic as D, grading, kg_read, views
 from prototype.api.engine import World, world
 from prototype.api.explain import goal_name, topic_name
@@ -223,6 +224,9 @@ class Background(BaseModel):
     programme: str
     semester: int = Field(ge=1, le=8)
     not_passed: list[str] = Field(default_factory=list, max_length=40)  # earlier cores the student unticked
+    # optional, v2 (P1_ONBOARDING_V=2): a grade point (0 to 10) per earlier core, and the CGPA. They set the prior.
+    grades: dict[str, float] = Field(default_factory=dict, max_length=40)
+    cgpa: float | None = Field(default=None, ge=0, le=10)
 
 
 class Goals(BaseModel):
@@ -266,6 +270,9 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
             bad = sorted(set(v.not_passed) - allowed)
             if bad:
                 raise HTTPException(422, f"not an earlier core course: {', '.join(bad)}")
+            bad = sorted(c for c, g in v.grades.items() if c not in allowed or not 0 <= g <= 10)
+            if bad:
+                raise HTTPException(422, f"not an earlier core course, or a grade outside 0 to 10: {', '.join(bad)}")
             return v.model_dump(), "you_said"
         if step == "goals":
             v = Goals(**raw)
@@ -354,14 +361,43 @@ def _subjects_to_check(w: World, facts: dict) -> list[D.Subject]:
     then = [r for r in rows if r["code"] in passed]
     goal_targets = w.kg.goals[goal].targets if goal else {}
     ibm = items_by_micro(w)
+    v2 = _version() == 2
     out = []
     for r in (first + then)[: D.MAX_SUBJECTS]:
         c = w.kg.courses[r["code"]]
         topics = sorted(m for m, d in c.teaches.items() if d >= 0.5 and m in goal_targets)
         basis = "passed" if r["code"] in passed else claims.get(r["code"], "none")
-        out.append(D.Subject(code=r["code"], name=r["name"], basis=basis,
-                             items=[i for m in topics for i in ibm.get(m, [])]))
+        sub = D.Subject(code=r["code"], name=r["name"], basis=basis, items=[i for m in topics for i in ibm.get(m, [])])
+        if v2:
+            sub.prior_mu = _grade_prior_mu(w, facts, r["code"])
+            sub.chain = _chain(w, topics)
+        out.append(sub)
     return out
+
+
+def _version() -> int:
+    return get_p1_settings().onboarding_v
+
+
+def _grade_prior_mu(w: World, facts: dict, code: str) -> float | None:
+    """v2: where we start comes from grades, not claims. A passed course's own grade counts fully; any other subject
+    starts from the student's general level (the mean of their grades, else the CGPA), at half the weight. The blend
+    with the cohort mean is the engine's own (kt_engine.init_skill). No grades and no CGPA: None (the v1 table)."""
+    bg = (facts.get("background") or {}).get("value") or {}
+    grades = {c: g for c, g in (bg.get("grades") or {}).items() if c in set((facts.get("passed") or {}).get("value") or [])}
+    cohort = w.store.calib.cohort_mean
+    if code in grades:
+        return D.grade_prior_mu(0.5 * grades[code] / 10.0 + 0.5 * cohort)
+    general = (sum(grades.values()) / len(grades)) if grades else bg.get("cgpa")
+    if general is None:
+        return None
+    return D.grade_prior_mu(0.25 * general / 10.0 + 0.75 * cohort)
+
+
+def _chain(w: World, topics: list[str]) -> dict[str, tuple[frozenset, frozenset]]:
+    """For each of a subject's goal topics: the subject's topics below it and above it, from the graph's prerequisites."""
+    tset = set(topics)
+    return {m: (frozenset(set(w.kg.prereqs(m)) & tset), frozenset(w.kg.descendants(m) & tset)) for m in topics}
 
 
 def _state(w: World, facts: dict, cs: dict) -> tuple[list[D.Subject], dict]:
@@ -469,7 +505,7 @@ def summary(subs: list[D.Subject], cs: dict) -> list[dict]:
         ans = _answers_for(s, cs)
         if not ans:
             continue
-        chance = D.solve_chance(D.posterior(s.basis, ans))
+        chance = D.solve_chance(D.posterior(s.basis, ans, s.prior_mu))
         missed = [topic_name(i.micro) for i, c, _ in ans if not c]
         right = sum(1 for _, c, _ in ans if c)
         out.append({"code": s.code, "name": s.name, "basis": s.basis, "asked": len(ans), "right": right,
@@ -480,8 +516,10 @@ def summary(subs: list[D.Subject], cs: dict) -> list[dict]:
 
 # ---------------- finish ----------------
 
-def build_profile(w: World, facts: dict, cs: dict, student_id: str) -> tuple[dict, list[dict]]:
-    """The StudentProfile and the graded answers to write as evidence."""
+def build_profile(w: World, facts: dict, cs: dict, student_id: str,
+                  version: int | None = None) -> tuple[dict, list[dict]]:
+    """The StudentProfile and the graded answers to write as evidence. `version` is for the eval; the app reads the setting."""
+    v2 = (version or _version()) == 2
     bg = facts["background"]["value"]
     goal = _plan_goal(facts)
     if goal is None:
@@ -491,6 +529,7 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str) -> tuple[dic
     claims = ((facts.get("claims") or {}).get("value") or {}).get("levels", {})
     subs, cs = _state(w, facts, cs)
     sm = {r["code"]: r for r in summary(subs, cs)}
+    bg_grades = (bg.get("grades") or {}) if v2 else {}
     goal_targets = w.kg.goals[goal].targets
     declared: dict[str, float] = {}
     for code, lv in claims.items():
@@ -501,15 +540,25 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str) -> tuple[dic
         for m, dep in c.teaches.items():
             if dep >= 0.5 and m in goal_targets:
                 declared[m] = max(declared.get(m, 0.0), level)
+    if v2:  # one answer informs both ends of a chain: below a right answer is likely known, above a wrong one unknown
+        for sub in subs:
+            if sub.chain is None or sub.code in passed:
+                continue
+            for item, ok, _ in _answers_for(sub, cs):
+                below, above = sub.chain.get(item.micro, (frozenset(), frozenset()))
+                for m in below if ok else above:
+                    if m in goal_targets:
+                        declared[m] = max(declared.get(m, 0.0), 0.7) if ok else min(declared.get(m, 1.0), 0.25)
     sem = int(bg["semester"])
     profile = StudentProfile(
         student_id=student_id,
         programme=w.kg.programme,
         year=(sem + 1) // 2,
-        cgpa=0.0,
-        cgpa_known=False,  # asked in Stage B
+        cgpa=float(bg["cgpa"]) if v2 and bg.get("cgpa") is not None else 0.0,
+        cgpa_known=bool(v2 and bg.get("cgpa") is not None),  # v1: asked in Stage B
         goal_id=goal,
-        completed_courses={c: R.UNKNOWN_GRADE for c in passed if c in w.kg.courses},
+        completed_courses={c: (round(bg_grades[c] / 10.0, 3) if c in bg_grades else R.UNKNOWN_GRADE)
+                           for c in passed if c in w.kg.courses},
         self_declared_skills=declared,
         weekly_hours_available=float(tm["hours_per_week"]),
         preferred_modalities=[x for x in tm.get("learn_by", []) if x in ("short_video", "reading")] or ["short_video"],
