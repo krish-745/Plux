@@ -21,7 +21,7 @@ except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without
 HERE = Path(__file__).resolve().parent
 GRAPH = os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
 ROOT = HERE / GRAPH
-assert GRAPH in ("cs", "me", "founder", "design"), GRAPH  # also guards the graph name pasted into the seed queries
+assert GRAPH in ("cs", "me", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
 TEXT = WORK / "06_text"
 
 
@@ -79,7 +79,7 @@ def ratings():
 
 def skill_aliases():
     # kg/common skills are aliased once, in kg/cs/skill_aliases.json (tech-1, 2026-11-16)
-    shared = {k: v for k, v in _json(HERE / "cs" / "skill_aliases.json").items() if k != "_review"} if GRAPH == "me" else {}
+    shared = {k: v for k, v in _json(HERE / "cs" / "skill_aliases.json").items() if k != "_review"} if GRAPH in ("me", "common") else {}
     return {**shared, **_json(ROOT / "skill_aliases.json")}
 
 
@@ -203,10 +203,13 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             for cv in r["covers"]:
                 edges[(r["id"], cv["skill"], "covers")] = cv["w"]
     spath = ROOT / "skill_same.json"  # duplicate skill -> its canonical skill, so material on one counts for all
+    if GRAPH == "common":  # pairs of kg/common skills are listed once, in kg/cs/skill_same.json, like aliases
+        spath = HERE / "cs" / "skill_same.json"
     for canon, dups in (json.loads(spath.read_text(encoding="utf-8")) if spath.exists() else {}).items():
         if canon != "_review":
             for d in dups:
-                edges[(d, canon, "same_as")] = None
+                if GRAPH != "common" or (d in leaf and canon in leaf):
+                    edges[(d, canon, "same_as")] = None
     edges_r = [(s, d, t, w) for (s, d, t), w in edges.items()]
 
     docs_r = [(s["sha256"], s.get("label"), s.get("kind"), s.get("course_id"), s.get("pages")) for s in sources + xsources]
@@ -215,12 +218,32 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             "resources": resources_r, "edges": edges_r, "documents": docs_r}
 
 
-def load(conn, data, sources, reset=False):
-    """Insert `data` (from rows()) in one transaction. Returns {table: rows inserted}."""
-    if conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes WHERE graph = %s)", (GRAPH,)).fetchone()[0]:
+def _loaded(conn, *graphs):
+    return conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes WHERE graph = ANY(%s))", (list(graphs),)).fetchone()[0]
+
+
+def _clear(conn, reset):
+    """Refuse or empty this graph before a load. cs and me sit on the common graph (kg/common, loaded once): they need
+    it first, and common is never emptied under them, since that would cascade away their edges into it."""
+    if GRAPH in ("cs", "me") and not _loaded(conn, "common"):
+        raise SystemExit(f"load the common graph first (build.py --graph common --load or --load-seed): {GRAPH} sits on it")
+    if _loaded(conn, GRAPH):
         if not reset:
             raise SystemExit(f"the {GRAPH} graph is already loaded: refusing to overwrite admin edits (use --reset to reload)")
+        if GRAPH == "common" and _loaded(conn, "cs", "me"):
+            raise SystemExit("cs or me is loaded on top of common: delete their nodes first, then reset common and reload them")
         conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (GRAPH,))  # cascades to its kg_* rows and edges; other graphs stay
+
+
+def load(conn, data, sources, reset=False):
+    """Insert `data` (from rows()) in one transaction. Returns {table: rows inserted}.
+    cs and me leave out what the common graph already holds: its nodes, and edges with both ends in it. What stays
+    of a kg/common item is theirs (the few first-year questions that test only a CS skill, links to their own skills)."""
+    _clear(conn, reset)
+    if GRAPH in ("cs", "me"):
+        have = {r[0] for r in conn.execute("SELECT id FROM kg_nodes WHERE graph = 'common'")}
+        data = {k: v if k == "documents" else [r for r in v if not (r[0] in have and r[1] in have)] if k == "edges"
+                else [r for r in v if r[0] not in have] for k, v in data.items()}
     # documents: add only the missing ones, never change an existing row (stream 3 owns the table)
     with conn.cursor() as cur:
         cur.executemany("INSERT INTO documents (sha256, title, doc_type, course_code, page_count, bucket)"
@@ -256,7 +279,8 @@ def load(conn, data, sources, reset=False):
 
 
 # --- The seed: one whole graph in one file (kg/<graph>/seed/), so anyone can fill a database without kg/ JSON, work/ or the
-# pipeline. Each graph exports and reloads only its own nodes (kg_nodes.graph), so cs, founder and design share a database.
+# pipeline. Each graph exports and reloads only its own nodes (kg_nodes.graph), so all graphs share a database; the
+# common seed loads first, cs and me load on top of it.
 # Format: gzip of sections "\. <table> <col,col,...>" followed by that table's rows in Postgres COPY text format.
 # Rows that point at a document carry its sha256, not its uuid, so the seed loads into a database whose documents table
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
@@ -288,7 +312,7 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
     ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s"
                      " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id IN {own} ORDER BY 1",
      "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
-    ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE src IN {own} ORDER BY type, src, dst", "src, dst, type, w"),
+    ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE {edges} ORDER BY type, src, dst", "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
 MARK = "\\. "  # starts a section; a COPY data line can never start with backslash-dot (COPY escapes a backslash)
@@ -301,7 +325,10 @@ def export_seed(conn, path=SEED):
     counts = {}
     with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:  # same graph, same bytes
         for table, query, cols in SEED_TABLES:
-            query = query.format(g=GRAPH, own=f"(SELECT id FROM kg_nodes WHERE graph = '{GRAPH}')")  # this graph only
+            own = f"(SELECT id FROM kg_nodes WHERE graph = '{GRAPH}')"  # this graph only
+            # an edge belongs to the graph of its non-common end; common keeps only edges inside itself
+            edges = f"src IN {own} AND dst IN {own}" if GRAPH == "common" else f"(src IN {own} OR dst IN {own})"
+            query = query.format(g=GRAPH, own=own, edges=edges)
             out.write(f"{MARK}{table} {cols.replace(' ', '')}\n".encode())
             n = 0
             with conn.cursor().copy(f"COPY ({query}) TO STDOUT") as cp:
@@ -315,10 +342,7 @@ def export_seed(conn, path=SEED):
 def load_seed(conn, path=SEED, reset=False):
     """Fill an empty database (or, with reset, replace the graph) from the seed, in one transaction. Returns {table: rows}."""
     import gzip
-    if conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes WHERE graph = %s)", (GRAPH,)).fetchone()[0]:
-        if not reset:
-            raise SystemExit(f"the {GRAPH} graph is already loaded: refusing to overwrite admin edits (use --reset to reload)")
-        conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (GRAPH,))
+    _clear(conn, reset)
     sections, cur = [], None
     with gzip.open(path, "rb") as f:
         for line in f:

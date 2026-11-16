@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent  # the code; the graphs are in its subfolders
-GRAPHS = ("cs", "me", "founder", "design")  # founder and design: standalone goal graphs (D016)
+GRAPHS = ("cs", "me", "founder", "design", "common")  # founder and design: standalone goal graphs (D016)
+# common: kg/common alone, as its own Postgres graph that cs and me load on top of (load it first)
 ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph; --graph sets it on the command line
 COMMON = HERE / "common"  # the first year and the IDE/HSS pool: one copy that cs and me both read
 ID = re.compile(r"^[a-z0-9_]+$")
@@ -616,7 +617,7 @@ def main(argv):
                 errors += [f"{prog['program_id']} questions.json: {e}" for e in
                            check_questions(view["questions"], modules, leaf_ids) if "parent_node_id" not in e]
             views.append((folder, prog, view))
-    errors += real_course_codes(HERE, skip=set(GRAPHS) - {gname})  # the code, docs and this graph; not the other graph
+    errors += real_course_codes(HERE, skip=set(GRAPHS) - {gname, "common"})  # the code, docs and this graph; not the other graph
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
@@ -635,7 +636,9 @@ def main(argv):
               f"{len(z['one_item'])} hold one, {len(z['over'])} hold more than 8")
     if load_db:  # needs psycopg: uv run --project kb python kg/build.py --load
         from load_pg import load, rows
-        data = rows(courses, graph, [p for _, p in programs], sources, qfiles, nfiles, goals)
+        # every graph's programmes, so a common course lists cs and me ones whichever graph loads it
+        every = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/*/program.json"))]
+        data = rows(courses, graph, every, sources, qfiles, nfiles, goals)
         with db_conn() as conn:
             counts = load(conn, data, sources + xsources, reset)
         print("loaded: " + ", ".join(f"{k} {v}" for k, v in counts.items()))

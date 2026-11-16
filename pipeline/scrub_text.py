@@ -43,7 +43,11 @@ def private_terms():
 LEFT_CODE = re.compile(r"(?<![0-9A-Za-z])(?:CE|CH|CS|EE|HS|IK|MA|ME|PH)\d{3,4}(?![0-9A-Za-z])")  # same shape as kg/build.py REAL_CODE
 
 
+SPACED_CODE = re.compile(r"(?<![0-9A-Za-z])(CE|CH|CS|EE|HS|IK|MA|ME|PH)[ _-]{1,2}(\d{3,4})(?![0-9A-Za-z])")  # "ME 3101", "CS-201"
+
+
 def scrub_text(s):
+    s = SPACED_CODE.sub(lambda m: m[1] + m[2], s)  # joined first, so the alias and leftover rules below see it
     s = LEFT_CODE.sub("[course]", to_alias(s))  # codes with no alias (old or postgraduate courses) are dropped
     s = EMAIL.sub("[email]", ROLL.sub("[roll]", s))
     if (pt := private_terms()) is not None:
