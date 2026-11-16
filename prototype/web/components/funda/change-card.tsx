@@ -9,6 +9,7 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 import { Skeleton } from "@/components/ui/skeleton"
 import { api, type Change } from "@/lib/api"
 import { useStudent } from "@/components/funda/student-context"
+import { FeedbackBar } from "@/components/funda/feedback-bar"
 
 type Named = { id: string; name: string }
 type ChangeWithNames = Change & {
@@ -61,14 +62,14 @@ export function ChangeCard({ change, compact = false }: { change: ChangeWithName
   }, [change.version, change.pending_words, change.text, change.source, sid])
 
   const n = change.named
-  const initial = change.trigger === "INIT"
+  const initial = change.initial
   return (
     <Card size={compact ? "sm" : undefined} className="animate-in fade-in-0 slide-in-from-bottom-1 duration-300">
       <CardHeader>
         <CardTitle className="font-heading text-base">
           {initial ? "Your first plan" : `Plan changed: version ${change.version}`}
         </CardTitle>
-        <CardDescription>Because {change.trigger_words}.</CardDescription>
+        <CardDescription>{change.why}</CardDescription>
         <CardAction>
           <Badge variant="outline" className="num">
             v{change.version}
@@ -100,6 +101,7 @@ export function ChangeCard({ change, compact = false }: { change: ChangeWithName
         )}
       </CardContent>
       <CardFooter className="flex flex-wrap items-center justify-between gap-2">
+        {!initial && !compact && <FeedbackBar version={change.version} initial={change.feedback} />}
         <span className="flex items-center gap-1 text-xs text-muted-foreground">
           {source === "llm" ? (
             <>

@@ -29,6 +29,7 @@ import { AnswerControl, answered, type AnswerValue } from "@/components/funda/an
 import { SourceChips } from "@/components/funda/source-chip"
 import { MathText } from "@/components/funda/math-text"
 import { ErrorState, Loading } from "@/components/funda/states"
+import { ReadyNextGroup } from "@/components/funda/ready-next"
 import { api, post, type Source } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -1076,6 +1077,8 @@ function RevealView({ r }: { r: Reveal }) {
           {r.other_goals.length > 0 && <> Also on your mind: {r.other_goals.join(", ")}.</>}
         </p>
       </header>
+
+      <ReadyNextGroup sid={r.student_id} />
 
       <section className="flex flex-col gap-3" aria-labelledby="checked-h">
         <h2 id="checked-h" className="text-sm font-medium">

@@ -6,9 +6,9 @@ from experiments.prototype_1 import settings as engine_settings
 from experiments.prototype_1.kt_engine import GATE_N
 from experiments.prototype_1.stats import sigmoid
 
-from prototype.api import db, kg_read, retrieve, sources
+from prototype.api import db, feedback, kg_read, reasons, retrieve, sources, strength
 from prototype.api.engine import World
-from prototype.api.explain import TRIGGER_WORDS, cached, goal_name, humanize, template_for, topic_name
+from prototype.api.explain import cached, goal_name, humanize, template_for, topic_name
 
 ASSESSED = ("quiz_item", "active_exercise")
 
@@ -110,7 +110,8 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
         "topic": b["micro"],
         "topic_name": topic_name(b["micro"]),
         "reason": b["reason"],
-        "reason_words": REASONS.get(b["reason"], b["reason"].replace("_", " ").lower()),
+        "reason_words": reasons.block_words(b["reason"]),
+        "why": reasons.block_why(b["reason"]),  # S1: the "Why this?" sentence
         "minutes": sum(i["minutes"] for i in b["items"]),
         "items": items,
         "assessed": sum(1 for i in b["items"] if i["activity"] in ASSESSED),
@@ -121,16 +122,6 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
         "checks_left": b.get("checks_left"),
         "sources": retrieve.materials_for(graphs, b["micro"])["sources"],  # R4 hook (A3): what to read for this topic
     }
-
-
-REASONS = {
-    "COURSE_PATH": "next in your courses",
-    "GOAL_GAP": "your goal needs it",
-    "REMEDIATION": "a step back to make this easier",
-    "BRIDGE_VERIFY": "a quick check on something you've done",
-    "REVIEW": "a review, so it sticks",
-    "OPTION_A": "closing a gap you chose to close",
-}
 
 
 def week(w: World, sid: str) -> dict:
@@ -194,15 +185,17 @@ def history(w: World, sid: str) -> list[dict]:
         c = cached(sid, h["version"])
         out.append({
             "version": h["version"],
-            "trigger": h["trigger"],
-            "trigger_words": TRIGGER_WORDS.get(h["trigger"], h["trigger"]),
-            "reason": humanize(d.get("trigger_reason", "")),
+            "trigger": reasons.slug(h["trigger"]),  # never the engine's code (S1)
+            "initial": h["trigger"] == "INIT",
+            "trigger_words": reasons.clause(h["trigger"]),
+            "why": reasons.sentence(h["trigger"]),  # S1: one plain sentence per trigger
+            "reason": reasons.scrub(humanize(d.get("trigger_reason", ""))),
             "added": d.get("added_courses", []),
             "removed": d.get("removed_courses", []),
             "moved": d.get("moved_courses", []),
             "inserted": [x.get("micro") for x in d.get("inserted_micro_bundles", [])],
             "pruned": d.get("pruned_micro_bundles", []),
-            "explanation": c["text"] if c else None,
+            "explanation": reasons.scrub(c["text"]) if c else None,
             "explanation_source": c["source"] if c else None,
         })
         r = out[-1]
@@ -229,8 +222,9 @@ def _tid(x):
 
 def _card(sid: str, h: dict) -> dict:
     c = cached(sid, h["version"])
-    return {**h, "text": c["text"] if c else template_for(sid, h["version"]),
-            "source": c["source"] if c else "template", "pending_words": c is None}
+    return {**h, "text": reasons.scrub(c["text"] if c else template_for(sid, h["version"])),
+            "source": c["source"] if c else "template", "pending_words": c is None,
+            "feedback": feedback.get(sid, h["version"])}  # S5: her tap on "Was this change right?"
 
 
 def change_card(w: World, sid: str, version: int) -> dict | None:
@@ -248,6 +242,7 @@ def model(w: World, sid: str) -> dict:
     states = w.states(sid)
     g = w.kg.goals[p.goal_id]
     now = w.clock(sid)
+    raw = w.store.states(sid)  # before the clock's decay, for the strength bar
     this_week = {b["micro"] for b in w.latest(sid)[1].get("week", {}).get("blocks", [])}
     rows = []
     for t, s in states.items():
@@ -262,21 +257,25 @@ def model(w: World, sid: str) -> dict:
             "for_goal": t in g.targets,
             "goal_level": g.targets.get(t),
             "progress": progress(s),
+            "bar": strength.bar(raw[t], s),  # S3: fades with the clock
             "claimed_level": p.self_declared_skills.get(t),
             "evidence_source": "your checks" if has else ("you said" if claimed else None),
             "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed else None)),
         })
     order = {"proven": 0, "practising": 1, "you_said_so": 2, "not_started": 3}
     rows.sort(key=lambda r: (order.get(r["state"], 9), not r["for_goal"], r["name"]))
-    return {"topics": rows, "readiness": readiness(w, sid),
+    return {"topics": rows, "readiness": readiness(w, sid), "strength_note": strength.COPY["faded_note"],
             "goal_topics_untouched": sum(1 for t in g.targets if t in states and states[t].assessments_taken == 0
                                          and t not in p.self_declared_skills),
             "completed_courses": [{"code": c, "grade": round(gp, 2)} for c, gp in sorted(p.completed_courses.items())]}
 
 
 def evidence(w: World, sid: str, limit: int = 30) -> list[dict]:
+    from prototype.api import flags
+
+    held = flags.held_questions(sid)
     evs = w.store.events(sid)[-limit:]
-    return [{"event_id": e.event_id, "topic": e.node_id, "topic_name": topic_name(e.node_id), "item_id": e.item_id,
+    return [{"held": kg_read.question_id(e.item_id) in held, "event_id": e.event_id, "topic": e.node_id, "topic_name": topic_name(e.node_id), "item_id": e.item_id,
              "score": e.raw_score, "attempts": e.attempts, "day": round(e.timestamp_days, 2)} for e in reversed(evs)]
 
 
@@ -315,7 +314,7 @@ def today(w: World, sid: str, minutes: int = 30) -> dict:
     step = fit[0] if fit else None
     alts = [b for b in fit[1:3]]
     hist = history(w, sid)
-    changes = [change_card(w, sid, h["version"]) for h in hist[:3] if h["trigger"] != "INIT" or len(hist) == 1]
+    changes = [change_card(w, sid, h["version"]) for h in hist[:3] if not h["initial"] or len(hist) == 1]
     return {
         "student": student_card(w, sid),
         "day": round(w.clock(sid), 2),

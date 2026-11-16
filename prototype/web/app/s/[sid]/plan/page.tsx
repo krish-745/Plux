@@ -166,7 +166,7 @@ function WeekTab({ sid }: { sid: string }) {
                 {b.topic_name}
               </ItemTitle>
               <ItemDescription>
-                {b.reason_words}
+                {b.why}
                 {b.assessed ? "" : " · reading only"}
               </ItemDescription>
               <SourceChips sources={b.sources?.filter((s) => s.kind === "note" || s.kind === "resource")} prefix="Read:" max={3} className="mt-1" />

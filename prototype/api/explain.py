@@ -17,7 +17,7 @@ import re
 from experiments.prototype_1 import narrate as N
 from experiments.prototype_1.schemas import PlanDelta
 
-from prototype.api import db, kg_read
+from prototype.api import db, kg_read, reasons
 from prototype.api.engine import world
 from prototype.api.llm import get_llm
 
@@ -34,16 +34,8 @@ SYSTEM = (
     "result of their answers)."
 )
 
-TRIGGER_WORDS = {
-    "INIT": "this is your first plan",
-    "T1_FAST_FORWARD_SKIP": "you showed you already know it",
-    "T2_MICRO_STRUGGLE": "these answers were hard going",
-    "T3_COMPLETED_UNVERIFIED": "a course is done but the skill isn't checked yet",
-    "T4_INTEREST_EVIDENCE_DIVERGENCE": "your answers and your goal point different ways",
-    "T5_STUDENT_OVERRIDE": "you changed something",
-    "T6_GOAL_SWITCH": "your goal changed",
-    "T7_ADMIN_EDIT": "the catalogue changed",
-}
+# the words for each engine trigger live in reasons.py (S1); kept here under the old name for humanize and the prompt
+TRIGGER_WORDS = {code: v[1] for code, v in reasons.TRIGGERS.items()}
 
 
 def _delta(sid: str, version: int) -> PlanDelta | None:
