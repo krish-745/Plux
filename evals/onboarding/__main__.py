@@ -156,6 +156,15 @@ def main(argv: list[str]) -> int:
         diagnostic.STAGE_A_CAP = a.cap
     if a.subjects:
         diagnostic.MAX_SUBJECTS = a.subjects
+    # The check breaks ties between equally useful questions by the draft id, which the app makes at random. Here the
+    # ids follow --seed, so the same command asks the same questions and two runs can be compared (eval only).
+    import random as _random
+    import uuid as _uuid
+
+    from prototype.api import onboarding
+
+    _ids = _random.Random(f"p2-drafts-{a.seed}")
+    onboarding.uuid = type("SeededUuid", (), {"uuid4": staticmethod(lambda: _uuid.UUID(int=_ids.getrandbits(128)))})
     result = run(a.only.split(",") if a.only else None, a.seed)
     result.update(cap=diagnostic.STAGE_A_CAP, subjects=diagnostic.MAX_SUBJECTS, seed=a.seed)
     if a.tests:
