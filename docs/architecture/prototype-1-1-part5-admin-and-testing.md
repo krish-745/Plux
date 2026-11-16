@@ -173,6 +173,8 @@ The cross-check's end-to-end run is the reason for section A. 35 of 63 students 
 
 ## The whole release in one order, with a proposed cut line
 
+> **Superseded by Part 7** (`prototype-1-1-part7-full-retrieval.md`). The cut line below was this session's estimate. Retrieval, hybrid search, RAG and page citations are now core, and the rest is ordered "after core". Kept here for the history.
+
 Parts 3 to 6 add up to about 23.5 working days for one person. The date in tech-2's doc is 6 Dec, about 14 working days away. This is a proposed order for tech-pm to decide. Nothing is cut until tech-pm (and the product lead, for features they asked for) says so.
 
 | # | Step | Days | Running total |

@@ -223,6 +223,8 @@ Each task file's **Done when** is the matching check below.
 
 The sections below record only the changes and the order. The **user-visible sources come first**. The vector work comes after.
 
+> **Superseded by Part 7** (`prototype-1-1-part7-full-retrieval.md`): option (a), full retrieval in core.
+
 ### Open decision (tech-pm): who does S0–S2
 
 S0–S2 remove AGE, add the graph isolation migration and merge the seeds into one file. All of it is in tech-1's loader, seeds and migrations (stream 4 paths), on a branch that isn't merged yet.
@@ -378,4 +380,5 @@ S4 needs the pieces in `work/<graph>/04_chunks`, and those aren't in git (0 file
 11. Part 4's checks (end of `prototype-1-1-part4-behaviour.md`) pass.
 12. Part 5's checks (end of `prototype-1-1-part5-admin-and-testing.md`) pass.
 13. Part 6's checks (end of `prototype-1-1-part6-llm-and-context.md`) pass.
+13b. Part 7's "fully functional" checks (end of `prototype-1-1-part7-full-retrieval.md`) pass.
 14. `/advisor` before calling 1.1 done. Then post the E1 to E4 table as a trail finding.

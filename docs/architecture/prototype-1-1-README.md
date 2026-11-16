@@ -10,6 +10,7 @@ Branch `wbs/2.5-prototype-1-1`, stream 2 (tech-pm). Plan state as of 16 Nov. Not
 | 2 | `prototype-1-1-part4-behaviour.md` | Adapting to each student's behaviour: event capture (P0), the test panel (P1), numbers that adapt per student (P2), triggers (P3), mastery and retention (P4), onboarding v2 (P5) |
 | 3 | `prototype-1-1-part5-admin-and-testing.md` | The admin console: cohort grid across all five graphs, student journeys, fast-forward, automated test suites, T020 status, **the whole release in one order with the proposed cut line** |
 | 4 | `prototype-1-1-part6-llm-and-context.md` | tech-3's model door, context, memory and Professor gold eval; section F lists the lines it changes in Parts 3–5 |
+| 5 | `prototype-1-1-part7-full-retrieval.md` | **Read this before reviewing the order.** Full retrieval (S0–S6, hybrid, RAG, page citations) is core; the 4.1 re-sync (now at 3f11a8f2, new migration 009); fresh-clone rules for vectors; ME scope; the core and after-core lists; slice targets for 23 Nov, 29 Nov and 4 Dec |
 
 ## Source documents (copied unchanged, for reference)
 
@@ -29,8 +30,7 @@ Not in git: tech-2's `Engine-Loop-Improvements.pdf`, which Part 4 summarises wit
 | Test panel before Part 3, or after? | tech-pm |
 | D019: which proof rule (V7, `d017`, fast-K) | tech-pm + tech lead |
 | Move the prototype to tech-2's `i502` preset | tech-pm |
-| Where the cut line goes (about 14.5 days above it, about 14 left) | tech-pm, product lead for their asks |
-| S0–S2 here (option a) or left to tech-1 (b) | tech-pm, with tech-1 |
+| Core is about 19 days for one person against about 14. tech-1 builds S0–S2 and S5–S6 in parallel, or something moves after core (Part 7) | tech-pm, with tech-1 |
 | Nightly scheduled test run (spends tokens with the judge on) | tech-pm |
 | Take tech-3's model door, context and memory now, or wait for 6.1 | tech lead |
 | Embedding model: OpenAI `-large` (tech-1) vs local MiniLM (tech-3's D002) | tech lead |
