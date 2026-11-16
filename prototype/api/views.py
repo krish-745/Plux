@@ -174,6 +174,7 @@ def semester(w: World, sid: str) -> dict:
         "goal": goal_name(plan.get("goal_id", "")),
         "semesters": sems,
         "completed": sorted(p.completed_courses),
+        "completed_named": [{"code": c, "name": _course(c)["name"]} for c in sorted(p.completed_courses)],
         "excluded": plan.get("excluded"),
         "coverage": {"level": cov.get("level"), "no_topic_map": cov.get("no_topic_map"),
                      "outside_catalogue": cov.get("outside_catalogue"), "limits": cov.get("limits")},

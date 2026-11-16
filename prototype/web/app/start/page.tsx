@@ -100,6 +100,8 @@ const LEVEL_WORDS: Record<string, { label: string; tone: string }> = {
   mixed: { label: "Some of it there", tone: "text-proof-practising" },
   needs_work: { label: "Start from the basics", tone: "text-muted-foreground" },
 }
+// A picked choice must read at a glance, not only as a slightly darker fill.
+const PICKED = "aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground hover:aria-pressed:bg-primary/90"
 const CLAIM_WORDS: Record<string, string> = { none: "Not yet", a_little: "A little", comfortable: "Comfortable" }
 
 const patch = (id: string, step: string, value: unknown) =>
@@ -132,7 +134,7 @@ function useStored(): [string | null, (v: string | null) => void, boolean] {
 export default function Start() {
   const [draftId, setDraftId, ready] = useStored()
   const [draft, setDraft] = React.useState<Draft | null>(null)
-  const [opts, setOpts] = React.useState<Options | null>(null)
+  const [loaded, setLoaded] = React.useState<{ key: string; opts: Options } | null>(null)
   const [step, setStep] = React.useState<string>("meet")
   const [error, setError] = React.useState<Error | null>(null)
   const [busy, setBusy] = React.useState(false)
@@ -174,14 +176,23 @@ export default function Start() {
   const planGoal =
     (facts.sharpen?.value?.plan_goal as string | undefined) ?? (lead && lead !== "not_sure" ? lead : undefined)
 
+  // Options depend on the semester and the goal. Until the ones for the current answers arrive, the steps that use
+  // them wait, so Claims never shows the last goal's subjects (or none) with a live Continue.
+  const optsKey = `${semester ?? ""}|${planGoal ?? ""}`
   React.useEffect(() => {
     const q = new URLSearchParams()
     if (semester) q.set("semester", String(semester))
     if (planGoal) q.set("goal_id", planGoal)
+    let live = true
     api<Options>(`onboarding/options${q.size ? `?${q}` : ""}`)
-      .then(setOpts)
-      .catch((e) => setError(e as Error))
-  }, [semester, planGoal])
+      .then((o) => live && setLoaded({ key: optsKey, opts: o }))
+      .catch((e) => live && setError(e as Error))
+    return () => {
+      live = false
+    }
+  }, [semester, planGoal, optsKey])
+  const opts = loaded?.key === optsKey ? loaded.opts : null
+  const needsOpts = ["background", "goals", "sharpen", "claims", "check", "time", "voice"].includes(step)
 
   async function save(stepName: string, value: unknown) {
     setBusy(true)
@@ -230,6 +241,8 @@ export default function Start() {
 
       {error && <ErrorState error={error} />}
 
+      {needsOpts && !opts && !error && <Loading step="Getting the next question ready…" rows={2} />}
+
       <div key={step} className="animate-in fade-in-0 slide-in-from-bottom-1 duration-200">
         {step === "meet" && <Meet busy={busy} onNext={() => save("consent", { adult: true, store_answers: true })} />}
         {step === "consent" && <Meet busy={busy} onNext={() => save("consent", { adult: true, store_answers: true })} />}
@@ -267,8 +280,8 @@ export default function Start() {
         )}
         {step === "check" && draftId && opts && (
           <Check id={draftId} cap={opts.limits.check_cap} onDone={async () => {
-            await load(draftId)
-            setStep(facts.time ? (facts.voice ? "finish" : "voice") : "time")
+            const d = await load(draftId)
+            setStep(d.next_step)
           }} />
         )}
         {step === "time" && opts && (
@@ -283,7 +296,7 @@ export default function Start() {
           <Voice opts={opts} busy={busy} onNext={(voice) => save("voice", { voice })} />
         )}
         {step === "finish" && draftId && <Finish id={draftId} onDone={async () => { await load(draftId); setStep("reveal") }} />}
-        {step === "reveal" && draft?.reveal && <RevealView r={draft.reveal} onDone={() => setDraftId(null)} />}
+        {step === "reveal" && draft?.reveal && <RevealView r={draft.reveal} />}
       </div>
 
       {back && (
@@ -343,7 +356,7 @@ function Meet({ busy, onNext }: { busy: boolean; onNext: () => void }) {
         <CardTitle className="font-heading text-3xl text-balance">Let&apos;s build a plan from what you can do.</CardTitle>
         <CardDescription className="text-pretty">
           A few questions about your degree and your goal, then a short check on what you already know. Your plan
-          starts from what you show, not just what you say. You can change any of it later.
+          starts from your answers, and you can change any of it later.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -361,7 +374,7 @@ function Meet({ busy, onNext }: { busy: boolean; onNext: () => void }) {
               <Checkbox id="keep" checked={keep} onCheckedChange={(c) => setKeep(!!c)} />
               <FieldContent>
                 <FieldTitle className="font-normal">Keep my answers so my plan can use them</FieldTitle>
-                <FieldDescription>We ask for a first name only. No roll number, no email.</FieldDescription>
+                <FieldDescription>We only ask for a first name: no roll number or email.</FieldDescription>
               </FieldContent>
             </Field>
           </FieldLabel>
@@ -445,7 +458,7 @@ function Background({ opts, initial, busy, onNext }: {
             className="flex-wrap"
           >
             {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
-              <ToggleGroupItem key={s} value={String(s)} aria-label={`Semester ${s}`} className="num min-w-11">
+              <ToggleGroupItem key={s} value={String(s)} aria-label={`Semester ${s}`} className={`${PICKED} num min-w-11`}>
                 {s}
               </ToggleGroupItem>
             ))}
@@ -524,7 +537,7 @@ function Goals({ opts, initial, busy, onNext }: {
     <Card>
       <CardHeader>
         <CardTitle className="font-heading text-2xl">What are you working toward?</CardTitle>
-        <CardDescription>Pick the one that matters most now. Goals change; your plan changes with them.</CardDescription>
+        <CardDescription>Pick the one that matters most now. You can switch later.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         <RadioGroup value={lead} onValueChange={(v) => { setLead(String(v)); setOthers((o) => o.filter((x) => x !== v)) }}>
@@ -655,8 +668,8 @@ function Claims({ opts, planGoal, passed, initial, busy, onNext }: {
         <CardTitle className="font-heading text-2xl text-balance">What have you already learned?</CardTitle>
         <CardDescription className="text-pretty">
           These subjects matter most for your goal. Mark the ones you&apos;ve learned, from class or on your own.
-          Next, a short check on up to {opts.limits.subjects_checked} of them: what you show counts more than what
-          you say.
+          Next comes a short check on up to {opts.limits.subjects_checked} of them, and your answers there count
+          for more than these marks.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -697,6 +710,7 @@ function Claims({ opts, planGoal, passed, initial, busy, onNext }: {
                   >
                     {(["none", "a_little", "comfortable"] as const).map((lv) => (
                       <ToggleGroupItem
+                        className={lv === "none" ? undefined : PICKED}
                         key={lv}
                         value={lv}
                         disabled={lv !== "none" && !levels[s.code] && count >= max}
@@ -780,8 +794,8 @@ function Check({ id, cap, onDone }: { id: string; cap: number; onDone: () => voi
         <CardHeader>
           <CardTitle className="font-heading text-2xl">A quick check</CardTitle>
           <CardDescription className="text-pretty">
-            Up to {cap} questions, two or three per subject, each picked from your last answer. About two minutes.
-            &ldquo;Don&apos;t know&rdquo; is a good answer: it helps more than a guess. Nothing here is a grade.
+            Up to {cap} questions, two or three per subject, each picked from your last answer. If you don&apos;t
+            know, say so: a guess tells your plan less. Nothing here is a grade.
           </CardDescription>
         </CardHeader>
         {error && (
@@ -922,7 +936,7 @@ function TimeStep({ opts, initial, busy, onNext }: {
     <Card>
       <CardHeader>
         <CardTitle className="font-heading text-2xl">How much time do you have?</CardTitle>
-        <CardDescription>Outside classes. Your week is sized to this, so be honest: a smaller plan you keep beats a big one you don&apos;t.</CardDescription>
+        <CardDescription>Outside classes. Your week is sized to this number, so pick what you can really keep up.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         <Field data-invalid={!ok || undefined}>
@@ -945,7 +959,7 @@ function TimeStep({ opts, initial, busy, onNext }: {
               [25, "25 min, one focused block"],
               [45, "45 min, a proper session"],
             ].map(([m, label]) => (
-              <ToggleGroupItem key={m} value={String(m)}>
+              <ToggleGroupItem className={PICKED} key={m} value={String(m)}>
                 {label}
               </ToggleGroupItem>
             ))}
@@ -1036,10 +1050,14 @@ function Finish({ id, onDone }: { id: string; onDone: () => void }) {
   return <Loading step="Building your first plan: semesters, then this week…" rows={3} />
 }
 
-function RevealView({ r, onDone }: { r: Reveal; onDone: () => void }) {
+function RevealView({ r }: { r: Reveal }) {
   const router = useRouter()
+  // Forget the draft in storage only: changing state here would send this page back to the first step while the
+  // plan page loads. The next visit to /start starts fresh.
   const open = () => {
-    onDone()
+    try {
+      window.localStorage.removeItem(KEY)
+    } catch {}
     router.push(`/s/${r.student_id}`)
   }
   return (

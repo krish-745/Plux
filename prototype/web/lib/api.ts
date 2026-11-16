@@ -15,10 +15,12 @@ export type Readiness = {
 export type Student = {
   id: string
   synthetic: boolean
+  joined: boolean
+  name: string | null
   programme: string
   year: number
   semester: number
-  cgpa: number
+  cgpa: number | null
   goal_id: string
   goal: string
   weekly_hours: number
@@ -106,7 +108,8 @@ export type SemesterPlan = {
   goal_id: string
   goal: string
   semesters: Semester[]
-  completed: { code: string; name?: string }[]
+  completed: string[]
+  completed_named: { code: string; name: string }[]
   excluded: Record<string, string>
   coverage: { level: string; no_topic_map: boolean; outside_catalogue: string[]; limits: string[] }
   standing: { cpi: number; level: string; line: number }
@@ -298,6 +301,8 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
     try {
       const j = await r.json()
       if (typeof j.detail === "string") msg = j.detail
+      // FastAPI's validation errors: a list of {msg}. Show the first, in its words.
+      else if (Array.isArray(j.detail) && j.detail[0]?.msg) msg = String(j.detail[0].msg).replace(/^Value error, /, "")
     } catch {}
     throw new ApiError(r.status, msg)
   }

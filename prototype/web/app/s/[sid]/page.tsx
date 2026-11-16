@@ -53,8 +53,8 @@ function StepCard({ sid, step }: { sid: string; step: Block }) {
   return (
     <Card className="ring-2 ring-primary/25">
       <CardHeader>
-        <CardDescription>Your next step · {step.reason_words}</CardDescription>
-        <CardTitle className="font-heading text-2xl leading-tight">{step.topic_name}</CardTitle>
+        <CardDescription className="min-w-0 [overflow-wrap:anywhere]">Your next step · {step.reason_words}</CardDescription>
+        <CardTitle className="min-w-0 font-heading text-2xl leading-tight [overflow-wrap:anywhere]">{step.topic_name}</CardTitle>
         <CardAction>
           <Badge variant="secondary" className="num">
             <ClockIcon data-icon="inline-start" />

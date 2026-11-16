@@ -25,6 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useRunAction } from "@/components/funda/actions"
 import { ChangeCard } from "@/components/funda/change-card"
+import { StageBCard } from "@/components/funda/stage-b-card"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
 import { pct, type Change, type Course, type Goal, type OptionRow, type SemesterPlan, type WeekPlan } from "@/lib/api"
@@ -374,6 +375,7 @@ function PlanInner() {
         </Tabs>
       </section>
       <aside className="flex flex-col gap-6" aria-label="Goal and choices">
+        <StageBCard />
         <GoalCard />
         <OptionsCard sid={sid} />
       </aside>

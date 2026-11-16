@@ -81,9 +81,10 @@ function Header({ day }: { day?: number }) {
           <Button variant="ghost" size="icon" aria-label="Admin" render={<Link href={`/admin?from=${sid}`} />}>
             <SettingsIcon />
           </Button>
-          <Button onClick={() => setDockOpen(true)}>
+          <Button onClick={() => setDockOpen(true)} aria-label="Ask the Professor">
             <GraduationCapIcon data-icon="inline-start" />
-            Ask the Professor
+            <span className="hidden sm:inline">Ask the Professor</span>
+            <span className="sm:hidden">Ask</span>
           </Button>
         </div>
       </div>

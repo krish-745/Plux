@@ -51,7 +51,7 @@ def _setup_env() -> None:
     os.environ.setdefault("FUNDA_TRACING", "off")  # the app under test never traces; only --upload talks to Langfuse
 
 
-def run(only: list[str] | None) -> dict:
+def run(only: list[str] | None, seed: int = 0) -> dict:
     _setup_env()
     from fastapi.testclient import TestClient
 
@@ -66,7 +66,7 @@ def run(only: list[str] | None) -> dict:
         client.post("/api/admin/reset")
         for sid in ids:
             try:
-                rows.append(E.run_student(client, sid))
+                rows.append(E.run_student(client, sid, seed))
             except AssertionError as e:
                 rows.append({"sid": sid, "finished": False, "mapped": True, "questions": 0, "error": str(e)[:300]})
         client.post("/api/admin/reset")  # leave funda_eval as the seed
@@ -147,15 +147,17 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--tests", action="store_true", help="also run the API contract tests (E3)")
     ap.add_argument("--only", help="comma-separated student ids")
     ap.add_argument("--cap", type=int, help="try another question cap for the check (a sweep; default: the app's)")
+    ap.add_argument("--subjects", type=int, help="try another number of subjects checked (a sweep; default: the app's)")
+    ap.add_argument("--seed", type=int, default=0, help="seed for the hidden truth and the simulated answers")
     a = ap.parse_args(argv)
-    if a.cap:
-        from prototype.api import diagnostic
-
-        diagnostic.STAGE_A_CAP = a.cap
-    result = run(a.only.split(",") if a.only else None)
     from prototype.api import diagnostic
 
-    result["cap"] = diagnostic.STAGE_A_CAP
+    if a.cap:
+        diagnostic.STAGE_A_CAP = a.cap
+    if a.subjects:
+        diagnostic.MAX_SUBJECTS = a.subjects
+    result = run(a.only.split(",") if a.only else None, a.seed)
+    result.update(cap=diagnostic.STAGE_A_CAP, subjects=diagnostic.MAX_SUBJECTS, seed=a.seed)
     if a.tests:
         t = subprocess.run([sys.executable, "-m", "pytest", "-q", "prototype/api/tests"], cwd=ROOT,
                            capture_output=True, text=True)

@@ -214,6 +214,10 @@ def summarise(rows: list[dict]) -> dict:
     out["bars"] = {
         "E1 the check moves belief toward truth on the topics it asked (RMSE lower than with no check)":
             out["e1_tested_rmse_check"] is not None and out["e1_tested_rmse_check"] < out["e1_tested_rmse_none"],
+        # The bar in the approved plan. Kept even while it fails, so a weaker bar never passes silently.
+        "E1 plan bar: RMSE on the asked topics at least 20% lower than with no check":
+            out["e1_tested_rmse_check"] is not None
+            and out["e1_tested_rmse_check"] <= 0.8 * out["e1_tested_rmse_none"],
         "E1 at most 8 questions for anyone": out["questions_max"] is not None and out["questions_max"] <= 8,
         "E2 every student finishes onboarding with a saved plan": len(ok) == len(rows),
         "E2 no passed course is planned again": out["e2_replanned_passed"] == 0,
