@@ -17,14 +17,15 @@ import pytest  # noqa: E402
 
 # host: the compose db on 5433; inside the api container: its own DATABASE_URL (db:5432), so tests never skip there
 BASE = os.environ.get("P1_TEST_DB_ADMIN") or os.environ.get("DATABASE_URL") or "postgresql://funda:funda@127.0.0.1:5433/funda"
-TEST_URL = BASE.rsplit("/", 1)[0] + "/funda_test"
+TEST_DB = os.environ.get("P1_TEST_DB", "funda_test")  # parallel runs (worktrees) each set their own name
+TEST_URL = BASE.rsplit("/", 1)[0] + "/" + TEST_DB
 
 
 def _db_up() -> bool:
     try:
         with psycopg.connect(BASE, connect_timeout=3, autocommit=True) as c:
-            if not c.execute("SELECT 1 FROM pg_database WHERE datname='funda_test'").fetchone():
-                c.execute("CREATE DATABASE funda_test")
+            if not c.execute("SELECT 1 FROM pg_database WHERE datname=%s", (TEST_DB,)).fetchone():
+                c.execute(f"CREATE DATABASE {TEST_DB}")
         return True
     except Exception:
         return False
