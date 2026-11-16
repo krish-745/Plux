@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 from app import tracing
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    behaviour,
     db,
     explain,
     grading,
@@ -43,6 +44,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
 app.include_router(onboarding.router)
+app.include_router(behaviour.router)  # p1.1 C2
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -188,6 +190,7 @@ class Answer(BaseModel):
     response: int | list[int] | str | None = None
     seconds: float = Field(0, ge=0)
     hints: int = Field(0, ge=0, le=3)
+    session: str | None = None  # p1.1 C2: web session id
     shown: bool = False  # "Just show me": no evidence for this item (decision F)
 
 
@@ -225,6 +228,7 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         was_shown = a.shown or qid in shown_before
         k = kg_read.key_for(qid)
         correct = None if (k is None or was_shown) else grading.grade(k[0], a.response)
+        behaviour.record(sid, "answer_given", a.session, item=a.item_id, correct=correct, seconds=a.seconds, attempts=1, hints=a.hints, dont_know=False, shown=was_shown)  # p1.1 C2
         results.append({"item_id": a.item_id, "correct": correct, "shown": was_shown, **kg_read.item_reveal(a.item_id)})
         if correct is not None:
             graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
@@ -238,6 +242,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
 
 class HintReq(BaseModel):
     rung: int = Field(1, ge=1, le=3)
+    student_id: str | None = None  # p1.1 C2
+    session: str | None = None
 
 
 HINT_SYSTEM = (
@@ -252,6 +258,7 @@ def hint(item_id: str, body: HintReq) -> dict:
     pub = kg_read.item_public(item_id)
     if pub is None:
         raise HTTPException(404, "no such question")
+    behaviour.record(body.student_id, "hint_given", body.session, item=item_id, rung=body.rung)  # p1.1 C2
     steps = kg_read.solution_steps(item_id)
     if body.rung == 1:
         llm = get_llm()

@@ -224,6 +224,10 @@ export default function PractisePage() {
   const [busy, setBusy] = React.useState<null | "hint" | "show" | "submit">(null)
   const [out, setOut] = React.useState<SubmitOut | null>(null)
   const started = React.useRef<number>(0) // set when each question shows
+  const session = React.useRef(`s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`) // p1.1 C2: one id per visit; the server logs the session
+  React.useEffect(() => {
+    post(`students/${sid}/sessions`, { session: session.current }).catch(() => {})
+  }, [sid])
 
   const open = React.useMemo(() => (data?.questions ?? []).filter((q) => !q.done), [data])
   const q = open[idx]
@@ -282,7 +286,7 @@ export default function PractisePage() {
     if (rung > 3) return
     setBusy("hint")
     try {
-      const r = await post<{ text: string }>(`items/${q.item_id}/hint`, { rung })
+      const r = await post<{ text: string }>(`items/${q.item_id}/hint`, { rung, student_id: sid, session: session.current })
       patch(q.item_id, { hints: [...(d?.hints ?? []), r.text] })
     } catch (e) {
       toast.error((e as Error).message)
@@ -295,7 +299,7 @@ export default function PractisePage() {
     setBusy("show")
     try {
       const r = await post<SubmitOut>(`students/${sid}/blocks/${topic}/answers`, {
-        answers: [{ item_id: q.item_id, shown: true }],
+        answers: [{ item_id: q.item_id, shown: true, session: session.current }],
       })
       patch(q.item_id, { shown: r.results[0] })
     } catch (e) {
@@ -317,6 +321,7 @@ export default function PractisePage() {
           response: a.response,
           seconds: Math.round(a.seconds),
           hints: Math.min(3, a.hints.length),
+          session: session.current,
         }
       })
     const shownResults = open.filter((x) => all[x.item_id]?.shown).map((x) => all[x.item_id].shown as Result)

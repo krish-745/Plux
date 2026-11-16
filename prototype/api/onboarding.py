@@ -25,7 +25,7 @@ from experiments.prototype_1 import realdata as R
 from experiments.prototype_1 import triggers
 from experiments.prototype_1.schemas import StudentProfile
 
-from prototype.api import db, diagnostic as D, grading, kg_read, views
+from prototype.api import behaviour, db, diagnostic as D, grading, kg_read, views
 from prototype.api.engine import World, world
 from prototype.api.explain import goal_name, topic_name
 
@@ -445,6 +445,7 @@ def check_answer(draft_id: str, body: CheckAnswer) -> dict:
                         "dont_know": body.dont_know, "minutes": round(body.seconds / 60.0, 2)})
     cs["current"] = None
     _save(draft_id, check_state=cs)
+    behaviour.record(draft_id, "answer_given", None, item=body.item_id, correct=correct, seconds=body.seconds, attempts=1, hints=0, dont_know=body.dont_know, onboarding=True)  # p1.1 C2
     reveal = kg_read.item_reveal(body.item_id)
     return {"correct": correct, "dont_know": body.dont_know, "answer": reveal.get("answer")}
 

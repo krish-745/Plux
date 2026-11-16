@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS p1_flags (
 );
 """
 
-P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding")
+P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events", "p1_sessions")
 
 
 def connect(autocommit: bool = True) -> psycopg.Connection:
@@ -118,6 +118,8 @@ def migrate() -> None:
         for f in sorted(MIGRATIONS.glob("*.sql")):
             conn.execute(f.read_text(encoding="utf-8"))
         conn.execute(P1_SCHEMA)
+        from prototype.api import behaviour  # p1.1 C2 (lazy: behaviour imports db)
+        conn.execute(behaviour.SCHEMA)
         conn.commit()
 
 
