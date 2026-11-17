@@ -58,3 +58,12 @@ If you would rather have these as engine parameters, file a task and I'll move t
 ## First thing next time
 
 Check the full test and `cost_latency` result for 1242a80a; it's in the session notes. Then rebuild the stack at seed.
+
+## Update (end of session, 7da6f52c)
+
+- **Checks.** Full suite: 248 passed and 1 failed. The failure was the admin credit-edit test, which edited a CSE course on S010, a Mechanical student. It's fixed in 7da6f52c and the test file passes now. `cost_latency` passes.
+- **Root compose.** `docker compose up --build` at the repo root starts the stack, and every page answers.
+- **Proof is reachable.** One block of right answers proved both 99% topics on the live stack, and `proven_now` named them.
+- **Mock test is locked on the server too.** It returns 409 until it unlocks, and only the questions it served count. Ungradable questions are never offered; one had been recorded as an exam miss.
+- **Light-mode proof colours** now pass AA as text.
+- **Still not done:** a real phone check (the Chrome extension wasn't connected) and the product lead's /humanizer pass.
