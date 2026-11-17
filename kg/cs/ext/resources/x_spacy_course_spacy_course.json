@@ -1,0 +1,156 @@
+{
+ "course": {
+  "id": "x_spacy_course_spacy_course",
+  "name": "Advanced NLP with spaCy (course)",
+  "url": null,
+  "licence": null,
+  "item": "spacy_course:spacy-course"
+ },
+ "resources": [
+  {
+   "id": "r_565ea43a6478",
+   "title": "chapter1",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/explosion/spacy-course/blob/77d8ee1630788b1fb0df1f80f999f7355941a37f/chapters/en/chapter1.md",
+   "licence": "CC-BY-NC-4.0",
+   "from_source": "xsrc_565ea43a6478",
+   "covers": [
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.4
+    },
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9021ffc5ac8f",
+   "title": "chapter4",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/explosion/spacy-course/blob/77d8ee1630788b1fb0df1f80f999f7355941a37f/chapters/en/chapter4.md",
+   "licence": "CC-BY-NC-4.0",
+   "from_source": "xsrc_9021ffc5ac8f",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9a42b2288b0",
+   "title": "chapter2 02 data structures 2",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/explosion/spacy-course/blob/77d8ee1630788b1fb0df1f80f999f7355941a37f/chapters/en/slides/chapter2_02_data-structures-2.md",
+   "licence": "CC-BY-NC-4.0",
+   "from_source": "xsrc_c9a42b2288b0",
+   "covers": [
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c01481ac590e",
+   "title": "chapter2 03 word vectors similarity",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/explosion/spacy-course/blob/77d8ee1630788b1fb0df1f80f999f7355941a37f/chapters/en/slides/chapter2_03_word-vectors-similarity.md",
+   "licence": "CC-BY-NC-4.0",
+   "from_source": "xsrc_c01481ac590e",
+   "covers": [
+    {
+     "skill": "x_embeddings_word2vec",
+     "w": 0.4
+    },
+    {
+     "skill": "glove",
+     "w": 0.3
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51e1806e275a",
+   "title": "chapter3 04 scaling performance",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/explosion/spacy-course/blob/77d8ee1630788b1fb0df1f80f999f7355941a37f/chapters/en/slides/chapter3_04_scaling-performance.md",
+   "licence": "CC-BY-NC-4.0",
+   "from_source": "xsrc_51e1806e275a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b49addcdc5c9",
+   "title": "chapter4 01 training updating models",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/explosion/spacy-course/blob/77d8ee1630788b1fb0df1f80f999f7355941a37f/chapters/en/slides/chapter4_01_training-updating-models.md",
+   "licence": "CC-BY-NC-4.0",
+   "from_source": "xsrc_b49addcdc5c9",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a4f598ae7b0",
+   "title": "chapter4 03 training best practices",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/explosion/spacy-course/blob/77d8ee1630788b1fb0df1f80f999f7355941a37f/chapters/en/slides/chapter4_03_training-best-practices.md",
+   "licence": "CC-BY-NC-4.0",
+   "from_source": "xsrc_6a4f598ae7b0",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

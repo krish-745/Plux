@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_szeliski",
+  "name": "szeliski (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:szeliski"
+ },
+ "resources": [
+  {
+   "id": "r_4a67cc3a0ce6",
+   "title": "Computer Vision: Algorithms and Applications, 2nd ed. (Szeliski)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://szeliski.org/Book/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.2
+    },
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.2
+    },
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.2
+    },
+    {
+     "skill": "x_color_spaces",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

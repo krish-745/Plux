@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_pinecone",
+  "name": "pinecone (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:pinecone"
+ },
+ "resources": [
+  {
+   "id": "r_8aeb2a90b395",
+   "title": "Pinecone Learn",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.pinecone.io/learn/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.3
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.3
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.2
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

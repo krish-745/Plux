@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_books_perfbook",
+  "name": "Is Parallel Programming Hard, And, If So, What Can You Do About It? (Paul E. McKenney)",
+  "url": null,
+  "licence": null,
+  "item": "books:perfbook"
+ },
+ "resources": [
+  {
+   "id": "r_67c34f6b387d",
+   "title": "Is Parallel Programming Hard, And, If So, What Can You Do About It? (Paul E. McKenney)",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://mirrors.edge.kernel.org/pub/linux/kernel/people/paulmck/perfbook/perfbook.html",
+   "licence": "CC-BY-SA-3.0-US",
+   "from_source": "xsrc_67c34f6b387d",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.3
+    },
+    {
+     "skill": "x_locks_and_mutexes",
+     "w": 0.3
+    },
+    {
+     "skill": "x_race_conditions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

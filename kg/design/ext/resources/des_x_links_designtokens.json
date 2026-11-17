@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "des_x_links_designtokens",
+  "name": "designtokens (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:designtokens"
+ },
+ "resources": [
+  {
+   "id": "des_r_ee0a858e6d94",
+   "title": "Design Tokens Community Group",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.designtokens.org/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_design_tokens",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

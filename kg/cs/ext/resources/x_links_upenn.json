@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_upenn",
+  "name": "upenn (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:upenn"
+ },
+ "resources": [
+  {
+   "id": "r_e67609a951e2",
+   "title": "The Algorithmic Foundations of Differential Privacy (Dwork & Roth)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.cis.upenn.edu/~aaroth/privacybook.html",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

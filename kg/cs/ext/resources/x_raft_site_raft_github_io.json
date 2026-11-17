@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_raft_site_raft_github_io",
+  "name": "The Raft Consensus Algorithm (raft.github.io)",
+  "url": null,
+  "licence": null,
+  "item": "raft_site:raft.github.io"
+ },
+ "resources": [
+  {
+   "id": "r_15706c04a748",
+   "title": "index",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/raft/raft.github.io/blob/de64ee6f303cba3a0b00d68ef44bcca2e0e8e194/index.html",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_15706c04a748",
+   "covers": [
+    {
+     "skill": "consensus_paxos_raft",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,3689 @@
+{
+ "course": {
+  "id": "x_spark_docs_spark",
+  "name": "Apache Spark documentation",
+  "url": null,
+  "licence": null,
+  "item": "spark_docs:spark"
+ },
+ "resources": [
+  {
+   "id": "r_c659919a1303",
+   "title": "cloud integration",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/cloud-integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c659919a1303",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.4
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_721162734268",
+   "title": "cluster overview",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/cluster-overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_721162734268",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9c55b6e262f",
+   "title": "configuration",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/configuration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f9c55b6e262f",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2034c819d3ec",
+   "title": "declarative pipelines programming guide",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/declarative-pipelines-programming-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2034c819d3ec",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_pipelines_airflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f3a786c9a3c",
+   "title": "graphx programming guide",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/graphx-programming-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0f3a786c9a3c",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a136f3bfbd9",
+   "title": "hardware provisioning",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/hardware-provisioning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8a136f3bfbd9",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8686288c8a9",
+   "title": "index",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a8686288c8a9",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae3d703dc31d",
+   "title": "job scheduling",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/job-scheduling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ae3d703dc31d",
+   "covers": [
+    {
+     "skill": "x_operating_systems_scheduling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ec01340fb18",
+   "title": "ml ann",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-ann.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2ec01340fb18",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c99574d3ee23",
+   "title": "ml classification regression",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-classification-regression.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c99574d3ee23",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.4
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2c0420f55be",
+   "title": "ml clustering",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-clustering.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a2c0420f55be",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.5
+    },
+    {
+     "skill": "gmm_em",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0f04adf8dbc",
+   "title": "ml collaborative filtering",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-collaborative-filtering.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e0f04adf8dbc",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_deffc0a97d80",
+   "title": "ml datasource",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-datasource.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_deffc0a97d80",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88884ea71da4",
+   "title": "ml decision tree",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-decision-tree.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_88884ea71da4",
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_430964f2be74",
+   "title": "ml ensembles",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-ensembles.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_430964f2be74",
+   "covers": [
+    {
+     "skill": "x_random_forest",
+     "w": 0.4
+    },
+    {
+     "skill": "boosting",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bb8e97fba92",
+   "title": "ml features",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-features.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8bb8e97fba92",
+   "covers": [
+    {
+     "skill": "feature_selection_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "x_encoding_one_hot_target",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d540137b24db",
+   "title": "ml guide",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d540137b24db",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac47aee5f0fb",
+   "title": "ml linalg guide",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-linalg-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ac47aee5f0fb",
+   "covers": [
+    {
+     "skill": "x_matrix_multiplication",
+     "w": 0.5
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e76e11a9c544",
+   "title": "ml linear methods",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-linear-methods.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e76e11a9c544",
+   "covers": [
+    {
+     "skill": "x_elastic_net",
+     "w": 0.3
+    },
+    {
+     "skill": "x_l1_l2",
+     "w": 0.3
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecc9bbafb87c",
+   "title": "ml pipeline",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-pipeline.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ecc9bbafb87c",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.6
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c9297976d5d",
+   "title": "ml security",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-security.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4c9297976d5d",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ec4b4a3132c",
+   "title": "ml statistics",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-statistics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7ec4b4a3132c",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7dea66880892",
+   "title": "ml tuning",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/ml-tuning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7dea66880892",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.7
+    },
+    {
+     "skill": "x_cross_validation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44c8a3f4d0d7",
+   "title": "mllib classification regression",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-classification-regression.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_44c8a3f4d0d7",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f84b70b5e705",
+   "title": "mllib clustering",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-clustering.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f84b70b5e705",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.6
+    },
+    {
+     "skill": "gmm_em",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b9c1eb9b5ac",
+   "title": "mllib collaborative filtering",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-collaborative-filtering.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6b9c1eb9b5ac",
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.7
+    },
+    {
+     "skill": "matrix_factorization_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_147775503f13",
+   "title": "mllib data types",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-data-types.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_147775503f13",
+   "covers": [
+    {
+     "skill": "x_vectors_and_matrices",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85cb618818d2",
+   "title": "mllib decision tree",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-decision-tree.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_85cb618818d2",
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f71fd251d99c",
+   "title": "mllib dimensionality reduction",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-dimensionality-reduction.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f71fd251d99c",
+   "covers": [
+    {
+     "skill": "pca",
+     "w": 0.6
+    },
+    {
+     "skill": "x_linear_algebra_svd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3bccf6778b2b",
+   "title": "mllib ensembles",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-ensembles.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3bccf6778b2b",
+   "covers": [
+    {
+     "skill": "x_ensemble_methods_bagging",
+     "w": 0.4
+    },
+    {
+     "skill": "boosting",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_461f6f97c42a",
+   "title": "mllib evaluation metrics",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-evaluation-metrics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_461f6f97c42a",
+   "covers": [
+    {
+     "skill": "x_roc_auc",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rmse_mae",
+     "w": 0.3
+    },
+    {
+     "skill": "x_precision_recall",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_771a1e90648c",
+   "title": "mllib feature extraction",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-feature-extraction.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_771a1e90648c",
+   "covers": [
+    {
+     "skill": "x_tf_idf",
+     "w": 0.5
+    },
+    {
+     "skill": "x_encoding_one_hot_target",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d457c614253",
+   "title": "mllib linear methods",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-linear-methods.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3d457c614253",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.5
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8f05ab6b6f7",
+   "title": "mllib naive bayes",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-naive-bayes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e8f05ab6b6f7",
+   "covers": [
+    {
+     "skill": "naive_bayes_ai",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1b6ef1ad7d4",
+   "title": "mllib optimization",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-optimization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a1b6ef1ad7d4",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.4
+    },
+    {
+     "skill": "x_gradient_descent",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5e993573aec",
+   "title": "mllib statistics",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/mllib-statistics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e5e993573aec",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_952ce142f241",
+   "title": "monitoring",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/monitoring.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_952ce142f241",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.4
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a11238f3b10c",
+   "title": "quick start",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/quick-start.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a11238f3b10c",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29e0eb68081a",
+   "title": "rdd programming guide",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/rdd-programming-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_29e0eb68081a",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30c36c447581",
+   "title": "running on kubernetes",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/running-on-kubernetes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_30c36c447581",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06746cfb95cf",
+   "title": "running on yarn",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/running-on-yarn.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_06746cfb95cf",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e31eb646534",
+   "title": "spark connect gotchas",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/spark-connect-gotchas.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8e31eb646534",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79629abc9303",
+   "title": "spark connect overview",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/spark-connect-overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_79629abc9303",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5999edcbf2ff",
+   "title": "spark connect server libs",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/spark-connect-server-libs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5999edcbf2ff",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_037558804cf3",
+   "title": "spark connect setup",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/spark-connect-setup.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_037558804cf3",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65d9702420ab",
+   "title": "spark standalone",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/spark-standalone.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_65d9702420ab",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38740da65950",
+   "title": "sparkr",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sparkr.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_38740da65950",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f2f584b1347",
+   "title": "sql data sources binaryFile",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-data-sources-binaryFile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4f2f584b1347",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_954692257c7e",
+   "title": "sql data sources generic options",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-data-sources-generic-options.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_954692257c7e",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bf41c3aea4c",
+   "title": "sql data sources hive tables",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-data-sources-hive-tables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8bf41c3aea4c",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b2fef276e94",
+   "title": "sql data sources load save functions",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-data-sources-load-save-functions.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6b2fef276e94",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae97fdc1bc77",
+   "title": "sql data sources protobuf",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-data-sources-protobuf.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ae97fdc1bc77",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c3fe1c09d32",
+   "title": "sql distributed sql engine spark sql cli",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-distributed-sql-engine-spark-sql-cli.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2c3fe1c09d32",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da8a0aa8b21e",
+   "title": "sql distributed sql engine",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-distributed-sql-engine.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_da8a0aa8b21e",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91366f10d1cf",
+   "title": "sql getting started",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-getting-started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_91366f10d1cf",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe2af4aef7cc",
+   "title": "sql performance tuning",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-performance-tuning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fe2af4aef7cc",
+   "covers": [
+    {
+     "skill": "x_query_optimization",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74a2425b56d8",
+   "title": "sql pipe syntax",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-pipe-syntax.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_74a2425b56d8",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c08325b89c71",
+   "title": "sql programming guide",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-programming-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c08325b89c71",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.7
+    },
+    {
+     "skill": "x_sql_aggregations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf21a92d691d",
+   "title": "sql pyspark inprocess udf",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-pyspark-inprocess-udf.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cf21a92d691d",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_666dd26b8de0",
+   "title": "sql pyspark pandas with arrow",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-pyspark-pandas-with-arrow.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_666dd26b8de0",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    },
+    {
+     "skill": "x_python_for_ml_pandas",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afd63cbd32cf",
+   "title": "sql ref ansi compliance",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-ansi-compliance.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_afd63cbd32cf",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd9044982448",
+   "title": "sql ref character string types",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-character-string-types.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dd9044982448",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ed5f83d2d7e",
+   "title": "sql ref datatypes",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-datatypes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6ed5f83d2d7e",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_058a06812281",
+   "title": "sql ref function invocation",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-function-invocation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_058a06812281",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b03973fc8558",
+   "title": "sql ref functions builtin",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-functions-builtin.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b03973fc8558",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    },
+    {
+     "skill": "x_sql_aggregations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a0a2b654681",
+   "title": "sql ref functions udf aggregate",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-functions-udf-aggregate.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0a0a2b654681",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02c82eddcae2",
+   "title": "sql ref functions udf hive",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-functions-udf-hive.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_02c82eddcae2",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a276d0f5842",
+   "title": "sql ref functions udf scalar",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-functions-udf-scalar.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3a276d0f5842",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c63f031469fe",
+   "title": "sql ref identifier clause",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-identifier-clause.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c63f031469fe",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c97d27b2bc48",
+   "title": "sql ref identifier",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-identifier.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c97d27b2bc48",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f70f65c94a2",
+   "title": "sql ref literals",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-literals.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5f70f65c94a2",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2fd757f3b3d0",
+   "title": "sql ref name resolution",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-name-resolution.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2fd757f3b3d0",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d779239e1ee0",
+   "title": "sql ref null semantics",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-null-semantics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d779239e1ee0",
+   "covers": [
+    {
+     "skill": "x_missing_values",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_541d7ead566c",
+   "title": "sql ref operators",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-operators.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_541d7ead566c",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fff2f8fcdfc",
+   "title": "sql ref parameter markers",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-parameter-markers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8fff2f8fcdfc",
+   "covers": [
+    {
+     "skill": "x_sql_injection",
+     "w": 0.4
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e50cc956505",
+   "title": "sql ref scripting",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-scripting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2e50cc956505",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_377b4a89ade7",
+   "title": "sql ref syntax aux analyze table",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-analyze-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_377b4a89ade7",
+   "covers": [
+    {
+     "skill": "x_query_optimization",
+     "w": 0.5
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8593197216a3",
+   "title": "sql ref syntax aux cache cache table",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-cache-cache-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8593197216a3",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c88ef19791c",
+   "title": "sql ref syntax aux cache clear cache",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-cache-clear-cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5c88ef19791c",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9512adda10d5",
+   "title": "sql ref syntax aux cache refresh function",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-cache-refresh-function.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9512adda10d5",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77971e2e4b12",
+   "title": "sql ref syntax aux cache refresh table",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-cache-refresh-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_77971e2e4b12",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b552f1987fd",
+   "title": "sql ref syntax aux cache refresh",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-cache-refresh.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4b552f1987fd",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d31df98b1da9",
+   "title": "sql ref syntax aux cache uncache table",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-cache-uncache-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d31df98b1da9",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cc4c4b26c3d",
+   "title": "sql ref syntax aux cache",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5cc4c4b26c3d",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51319acf0729",
+   "title": "sql ref syntax aux conf mgmt reset",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-conf-mgmt-reset.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_51319acf0729",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd55d478cbea",
+   "title": "sql ref syntax aux conf mgmt set path",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-conf-mgmt-set-path.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dd55d478cbea",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d427970b151",
+   "title": "sql ref syntax aux conf mgmt set timezone",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-conf-mgmt-set-timezone.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7d427970b151",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e28afbdb7e1b",
+   "title": "sql ref syntax aux conf mgmt set",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-conf-mgmt-set.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e28afbdb7e1b",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b1c4c5f4f01",
+   "title": "sql ref syntax aux conf mgmt",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-conf-mgmt.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0b1c4c5f4f01",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcd623453501",
+   "title": "sql ref syntax aux describe database",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-describe-database.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fcd623453501",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf260f7cb4b5",
+   "title": "sql ref syntax aux describe function",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-describe-function.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cf260f7cb4b5",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fd752bec7a3",
+   "title": "sql ref syntax aux describe query",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-describe-query.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8fd752bec7a3",
+   "covers": [
+    {
+     "skill": "x_query_optimization",
+     "w": 0.4
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_076741adb6c0",
+   "title": "sql ref syntax aux describe table",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-describe-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_076741adb6c0",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1523187f3e7",
+   "title": "sql ref syntax aux describe",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-describe.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d1523187f3e7",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4be48344afda",
+   "title": "sql ref syntax aux exec imm",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-exec-imm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4be48344afda",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_727f94ecb198",
+   "title": "sql ref syntax aux resource mgmt add archive",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-resource-mgmt-add-archive.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_727f94ecb198",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b1784e73ee5",
+   "title": "sql ref syntax aux resource mgmt add file",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-resource-mgmt-add-file.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4b1784e73ee5",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52a5d510a3c5",
+   "title": "sql ref syntax aux resource mgmt add jar",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-resource-mgmt-add-jar.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_52a5d510a3c5",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_702145037df5",
+   "title": "sql ref syntax aux resource mgmt list archive",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-resource-mgmt-list-archive.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_702145037df5",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ad1873297e0",
+   "title": "sql ref syntax aux resource mgmt list file",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-resource-mgmt-list-file.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8ad1873297e0",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d0103d423f3",
+   "title": "sql ref syntax aux resource mgmt list jar",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-resource-mgmt-list-jar.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5d0103d423f3",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1ac8fb55ed7",
+   "title": "sql ref syntax aux resource mgmt",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-resource-mgmt.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e1ac8fb55ed7",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9a03478abcb",
+   "title": "sql ref syntax aux set var",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-set-var.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d9a03478abcb",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c24bcab2d56",
+   "title": "sql ref syntax aux show collations",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-collations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9c24bcab2d56",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64a494e3bd14",
+   "title": "sql ref syntax aux show columns",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-columns.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_64a494e3bd14",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c06abee923e",
+   "title": "sql ref syntax aux show create table",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-create-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c06abee923e",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d5a7f3ad4b9",
+   "title": "sql ref syntax aux show databases",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-databases.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2d5a7f3ad4b9",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_016fc56de1ae",
+   "title": "sql ref syntax aux show functions",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-functions.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_016fc56de1ae",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21fc927167ca",
+   "title": "sql ref syntax aux show partitions",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-partitions.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_21fc927167ca",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7423fd5de0cd",
+   "title": "sql ref syntax aux show table",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7423fd5de0cd",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95dbb55f4183",
+   "title": "sql ref syntax aux show tables",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-tables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_95dbb55f4183",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d326c241f17",
+   "title": "sql ref syntax aux show tblproperties",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-tblproperties.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2d326c241f17",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cea8becb5ffe",
+   "title": "sql ref syntax aux show views",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show-views.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cea8becb5ffe",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4d4b7e8db70",
+   "title": "sql ref syntax aux show",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-aux-show.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f4d4b7e8db70",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70b3fd1a921f",
+   "title": "sql ref syntax ddl alter database",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-alter-database.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_70b3fd1a921f",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6587ad1be8a",
+   "title": "sql ref syntax ddl alter table",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-alter-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c6587ad1be8a",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_428e7e02c4d1",
+   "title": "sql ref syntax ddl alter view",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-alter-view.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_428e7e02c4d1",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d503bd49599f",
+   "title": "sql ref syntax ddl comment",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-comment.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d503bd49599f",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f0cf2efff8e",
+   "title": "sql ref syntax ddl create database",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-create-database.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9f0cf2efff8e",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5155a303dce",
+   "title": "sql ref syntax ddl create function",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-create-function.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b5155a303dce",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63a99af78415",
+   "title": "sql ref syntax ddl create sql function",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-create-sql-function.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_63a99af78415",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24968d1f02e0",
+   "title": "sql ref syntax ddl create table datasource",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-create-table-datasource.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_24968d1f02e0",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    },
+    {
+     "skill": "x_data_lakes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce5e506b65e5",
+   "title": "sql ref syntax ddl create table hiveformat",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-create-table-hiveformat.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ce5e506b65e5",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2259257c2481",
+   "title": "sql ref syntax ddl create table like",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-create-table-like.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2259257c2481",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_088fc23425cf",
+   "title": "sql ref syntax ddl create table",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-create-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_088fc23425cf",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_034a4611a005",
+   "title": "sql ref syntax ddl create view",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-create-view.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_034a4611a005",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68ebb25388f0",
+   "title": "sql ref syntax ddl declare variable",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-declare-variable.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_68ebb25388f0",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cfc9bd4c0956",
+   "title": "sql ref syntax ddl drop database",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-drop-database.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cfc9bd4c0956",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c9cef02c787",
+   "title": "sql ref syntax ddl drop function",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-drop-function.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c9cef02c787",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6ec341cd0b1",
+   "title": "sql ref syntax ddl drop table",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-drop-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c6ec341cd0b1",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_820e3e9ec6b6",
+   "title": "sql ref syntax ddl drop variable",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-drop-variable.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_820e3e9ec6b6",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16cdd74e9cc3",
+   "title": "sql ref syntax ddl drop view",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-drop-view.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_16cdd74e9cc3",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d0aee50ab25",
+   "title": "sql ref syntax ddl repair table",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-repair-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8d0aee50ab25",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a747432d211",
+   "title": "sql ref syntax ddl truncate table",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-truncate-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0a747432d211",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f956e10f3725",
+   "title": "sql ref syntax ddl usedb",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-ddl-usedb.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f956e10f3725",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_187a91b5ca37",
+   "title": "sql ref syntax dml insert overwrite directory",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-dml-insert-overwrite-directory.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_187a91b5ca37",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_568a55bef948",
+   "title": "sql ref syntax dml insert table",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-dml-insert-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_568a55bef948",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c57eb56f114",
+   "title": "sql ref syntax dml load",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-dml-load.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2c57eb56f114",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99e460ac25de",
+   "title": "sql ref syntax dml merge into",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-dml-merge-into.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_99e460ac25de",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_lakes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d99836f0ac32",
+   "title": "sql ref syntax hive format",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-hive-format.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d99836f0ac32",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d83a8a2cd67a",
+   "title": "sql ref syntax qry explain",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-explain.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d83a8a2cd67a",
+   "covers": [
+    {
+     "skill": "x_query_optimization",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05c1263556ae",
+   "title": "sql ref syntax qry select aggregate",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-aggregate.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_05c1263556ae",
+   "covers": [
+    {
+     "skill": "x_sql_aggregations",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_867095e251b1",
+   "title": "sql ref syntax qry select asof join",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-asof-join.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_867095e251b1",
+   "covers": [
+    {
+     "skill": "x_sql_joins",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07ed1c1dceaf",
+   "title": "sql ref syntax qry select case",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-case.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_07ed1c1dceaf",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3741ae1a6282",
+   "title": "sql ref syntax qry select clusterby",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-clusterby.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3741ae1a6282",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78c8c8f481db",
+   "title": "sql ref syntax qry select cte",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-cte.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_78c8c8f481db",
+   "covers": [
+    {
+     "skill": "x_sql_subqueries",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70ac43f31ccf",
+   "title": "sql ref syntax qry select distribute by",
+   "role": "teach",
+   "ord": 197,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-distribute-by.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_70ac43f31ccf",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3861c433a5e",
+   "title": "sql ref syntax qry select file",
+   "role": "teach",
+   "ord": 198,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-file.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b3861c433a5e",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6fe16dc1d17",
+   "title": "sql ref syntax qry select groupby",
+   "role": "teach",
+   "ord": 199,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-groupby.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c6fe16dc1d17",
+   "covers": [
+    {
+     "skill": "x_sql_aggregations",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3de29d83098",
+   "title": "sql ref syntax qry select having",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-having.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b3de29d83098",
+   "covers": [
+    {
+     "skill": "x_sql_aggregations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9d84b925566",
+   "title": "sql ref syntax qry select hints",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-hints.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c9d84b925566",
+   "covers": [
+    {
+     "skill": "x_query_optimization",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a774bc3c8ca7",
+   "title": "sql ref syntax qry select inline table",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-inline-table.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a774bc3c8ca7",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdb9d6e1ac79",
+   "title": "sql ref syntax qry select join",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-join.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fdb9d6e1ac79",
+   "covers": [
+    {
+     "skill": "x_sql_joins",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42b1181cb918",
+   "title": "sql ref syntax qry select lateral subquery",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-lateral-subquery.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_42b1181cb918",
+   "covers": [
+    {
+     "skill": "x_sql_subqueries",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sql_joins",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90e2553a619d",
+   "title": "sql ref syntax qry select like",
+   "role": "teach",
+   "ord": 212,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-like.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_90e2553a619d",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13e9dff3fcec",
+   "title": "sql ref syntax qry select limit",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-limit.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_13e9dff3fcec",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7e93570560e",
+   "title": "sql ref syntax qry select offset",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-offset.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c7e93570560e",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bb5e5c72c23",
+   "title": "sql ref syntax qry select orderby",
+   "role": "teach",
+   "ord": 215,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-orderby.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2bb5e5c72c23",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ce3e2dd8b2f",
+   "title": "sql ref syntax qry select pivot",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-pivot.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7ce3e2dd8b2f",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61ffef646464",
+   "title": "sql ref syntax qry select qualify",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-qualify.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_61ffef646464",
+   "covers": [
+    {
+     "skill": "x_window_functions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93542a1a9409",
+   "title": "sql ref syntax qry select setops",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-setops.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_93542a1a9409",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3532da7eb65",
+   "title": "sql ref syntax qry select sortby",
+   "role": "teach",
+   "ord": 220,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-sortby.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f3532da7eb65",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8b9142abc28",
+   "title": "sql ref syntax qry select subqueries",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-subqueries.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c8b9142abc28",
+   "covers": [
+    {
+     "skill": "x_sql_subqueries",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecfdfb5ca1d5",
+   "title": "sql ref syntax qry select unpivot",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-unpivot.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ecfdfb5ca1d5",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a9eb0b32802",
+   "title": "sql ref syntax qry select where",
+   "role": "teach",
+   "ord": 226,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-where.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7a9eb0b32802",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9bfa127afa69",
+   "title": "sql ref syntax qry select window",
+   "role": "teach",
+   "ord": 227,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select-window.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9bfa127afa69",
+   "covers": [
+    {
+     "skill": "x_window_functions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d29279b6c2cf",
+   "title": "sql ref syntax qry select",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-select.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d29279b6c2cf",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91a72b9c296e",
+   "title": "sql ref syntax qry star",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-ref-syntax-qry-star.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_91a72b9c296e",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6cfb54ef47e7",
+   "title": "sql v2 data sources",
+   "role": "teach",
+   "ord": 232,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/sql-v2-data-sources.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6cfb54ef47e7",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5decddc561e0",
+   "title": "storage openstack swift",
+   "role": "teach",
+   "ord": 234,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/storage-openstack-swift.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5decddc561e0",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d37d7017aca8",
+   "title": "streaming custom receivers",
+   "role": "teach",
+   "ord": 235,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming-custom-receivers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d37d7017aca8",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b16e393681a",
+   "title": "streaming kafka 0 10 integration",
+   "role": "teach",
+   "ord": 236,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming-kafka-0-10-integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4b16e393681a",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61455b04410d",
+   "title": "streaming kafka integration",
+   "role": "teach",
+   "ord": 237,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming-kafka-integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_61455b04410d",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73f3b6502c89",
+   "title": "streaming programming guide",
+   "role": "teach",
+   "ord": 239,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming-programming-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_73f3b6502c89",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f9f8884e801",
+   "title": "additional information",
+   "role": "teach",
+   "ord": 240,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming/additional-information.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3f9f8884e801",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc5e178294b6",
+   "title": "apis on dataframes and datasets",
+   "role": "teach",
+   "ord": 241,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming/apis-on-dataframes-and-datasets.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bc5e178294b6",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffdb0975d908",
+   "title": "getting started",
+   "role": "teach",
+   "ord": 242,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming/getting-started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ffdb0975d908",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de5ad48f3779",
+   "title": "performance tips",
+   "role": "teach",
+   "ord": 244,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming/performance-tips.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_de5ad48f3779",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f14551616492",
+   "title": "real time mode",
+   "role": "teach",
+   "ord": 245,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming/real-time-mode.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f14551616492",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7aa412ef2076",
+   "title": "structured streaming kafka integration",
+   "role": "teach",
+   "ord": 247,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming/structured-streaming-kafka-integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7aa412ef2076",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d52e688080a",
+   "title": "structured streaming state data source",
+   "role": "teach",
+   "ord": 248,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming/structured-streaming-state-data-source.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2d52e688080a",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73b7e5bb0f47",
+   "title": "structured streaming transform with state",
+   "role": "teach",
+   "ord": 249,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/streaming/structured-streaming-transform-with-state.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_73b7e5bb0f47",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f2d0fbbc2fe",
+   "title": "structured streaming programming guide",
+   "role": "teach",
+   "ord": 251,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/structured-streaming-programming-guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9f2d0fbbc2fe",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f303059848d",
+   "title": "submitting applications",
+   "role": "teach",
+   "ord": 252,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/submitting-applications.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7f303059848d",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34db2868035e",
+   "title": "tuning",
+   "role": "teach",
+   "ord": 253,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/tuning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_34db2868035e",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2d45cdaa886",
+   "title": "web ui",
+   "role": "teach",
+   "ord": 254,
+   "url": "https://github.com/apache/spark/blob/cbfd79f17c1a68d5f943b235ab76f4ca346b5f7d/docs/web-ui.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e2d45cdaa886",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

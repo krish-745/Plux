@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_abseil",
+  "name": "abseil (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:abseil"
+ },
+ "resources": [
+  {
+   "id": "r_c9ff5e19d840",
+   "title": "Software Engineering at Google (book)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://abseil.io/resources/swe-book",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.5
+    },
+    {
+     "skill": "x_process_documentation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

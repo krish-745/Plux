@@ -1,0 +1,1475 @@
+{
+ "course": {
+  "id": "x_typescript_handbook_typescript_website",
+  "name": "TypeScript Handbook and docs",
+  "url": null,
+  "licence": null,
+  "item": "typescript_handbook:typescript-website"
+ },
+ "resources": [
+  {
+   "id": "r_196e2d09e881",
+   "title": "TS for Functional Programmers",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/get-started/TS for Functional Programmers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_196e2d09e881",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c58c0597e14",
+   "title": "TS for JS Programmers",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/get-started/TS for JS Programmers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5c58c0597e14",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55750430ac4a",
+   "title": "TS for OOPers",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/get-started/TS for OOPers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_55750430ac4a",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d928388e246c",
+   "title": "TS for the New Programmer",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/get-started/TS for the New Programmer.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d928388e246c",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_584849188cc7",
+   "title": "Basic Types",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v1/Basic Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_584849188cc7",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15861e2437f5",
+   "title": "Classes",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v1/Classes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_15861e2437f5",
+   "covers": [
+    {
+     "skill": "x_class_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f85045a0e084",
+   "title": "Functions",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v1/Functions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f85045a0e084",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80de1251c318",
+   "title": "Generics",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v1/Generics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_80de1251c318",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b0809423c42",
+   "title": "Interfaces",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v1/Interfaces.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5b0809423c42",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.5
+    },
+    {
+     "skill": "x_class_design",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f9a4d271b40",
+   "title": "Literal Types",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v1/Literal Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1f9a4d271b40",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b89ce41c39e5",
+   "title": "Unions and Intersections",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v1/Unions and Intersections.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b89ce41c39e5",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c89617a7d260",
+   "title": "Basics",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c89617a7d260",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91569db6801e",
+   "title": "Classes",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Classes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_91569db6801e",
+   "covers": [
+    {
+     "skill": "x_class_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_adc9483f9e39",
+   "title": "Everyday Types",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Everyday Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_adc9483f9e39",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c3a434461a3",
+   "title": "More on Functions",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/More on Functions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9c3a434461a3",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_038b0a915c4b",
+   "title": "Narrowing",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Narrowing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_038b0a915c4b",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2eea0f3453af",
+   "title": "Object Types",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Object Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2eea0f3453af",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ede38b7951d1",
+   "title": "Conditional Types",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Type Manipulation/Conditional Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ede38b7951d1",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03ba6d7620fe",
+   "title": "Generics",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Type Manipulation/Generics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_03ba6d7620fe",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a88840be0146",
+   "title": "Indexed Access Types",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Type Manipulation/Indexed Access Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a88840be0146",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ced1ce061ded",
+   "title": "Keyof Type Operator",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Type Manipulation/Keyof Type Operator.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ced1ce061ded",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2120004db82e",
+   "title": "Mapped Types",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Type Manipulation/Mapped Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2120004db82e",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42cfe959a7a8",
+   "title": "Template Literal Types",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Type Manipulation/Template Literal Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_42cfe959a7a8",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_deadbbba6a77",
+   "title": "Typeof Type Operator",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Type Manipulation/Typeof Type Operator.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_deadbbba6a77",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68b5c4c6435b",
+   "title": " Creating Types from Types",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Type Manipulation/_Creating Types from Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_68b5c4c6435b",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36585b8ac397",
+   "title": "Understanding Errors",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/handbook-v2/Understanding Errors.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_36585b8ac397",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb623d548602",
+   "title": "Intro to JS with TS",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/javascript/Intro to JS with TS.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bb623d548602",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_baf5df2e38f2",
+   "title": "JSDoc Reference",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/javascript/JSDoc Reference.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_baf5df2e38f2",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2725f7f788d3",
+   "title": "Type Checking JavaScript Files",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/javascript/Type Checking JavaScript Files.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2725f7f788d3",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8273a16152a2",
+   "title": "tsconfig.json",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/project-config/tsconfig.json.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8273a16152a2",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b554d7e08ddc",
+   "title": "Declaration Merging",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Declaration Merging.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b554d7e08ddc",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d386ca0536fc",
+   "title": "Enums",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Enums.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d386ca0536fc",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5c05639f55e",
+   "title": "Type Compatibility",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Type Compatibility.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b5c05639f55e",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5fa082951780",
+   "title": "Type Inference",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Type Inference.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5fa082951780",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_105332cd9049",
+   "title": "Utility Types",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/reference/Utility Types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_105332cd9049",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7d5244c2bb0",
+   "title": "TypeScript 1.1",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 1.1.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d7d5244c2bb0",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a11f530e3b63",
+   "title": "TypeScript 1.3",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 1.3.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a11f530e3b63",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8ac43d3dd67",
+   "title": "TypeScript 1.4",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 1.4.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e8ac43d3dd67",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_582410381e2a",
+   "title": "TypeScript 1.7",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 1.7.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_582410381e2a",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9596b8ceeea4",
+   "title": "TypeScript 1.8",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 1.8.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9596b8ceeea4",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b90a2e4587d1",
+   "title": "TypeScript 2.0",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.0.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b90a2e4587d1",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_409d3a838817",
+   "title": "TypeScript 2.1",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.1.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_409d3a838817",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8fab009ca79",
+   "title": "TypeScript 2.2",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.2.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c8fab009ca79",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    },
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c2b21cb3a01",
+   "title": "TypeScript 2.4",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.4.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4c2b21cb3a01",
+   "covers": [
+    {
+     "skill": "x_lazy_loading",
+     "w": 0.6
+    },
+    {
+     "skill": "x_code_splitting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e4a2e28558b",
+   "title": "TypeScript 2.5",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.5.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8e4a2e28558b",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68ca0bfb9379",
+   "title": "TypeScript 2.6",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.6.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_68ca0bfb9379",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12cce8c8ad8c",
+   "title": "TypeScript 2.7",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.7.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_12cce8c8ad8c",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1cfbdac5244b",
+   "title": "TypeScript 2.8",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.8.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1cfbdac5244b",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f8a5e63a7a4",
+   "title": "TypeScript 2.9",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 2.9.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8f8a5e63a7a4",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_182974fcf9da",
+   "title": "TypeScript 3.0",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 3.0.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_182974fcf9da",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06fbfd587b5b",
+   "title": "TypeScript 3.1",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 3.1.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_06fbfd587b5b",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75bee58c1dc6",
+   "title": "TypeScript 3.2",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 3.2.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_75bee58c1dc6",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ec1384a1a8e",
+   "title": "TypeScript 3.3",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 3.3.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6ec1384a1a8e",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65c93946b762",
+   "title": "TypeScript 3.6",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 3.6.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_65c93946b762",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eee328132a62",
+   "title": "TypeScript 3.8",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 3.8.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_eee328132a62",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e08d775e5ec5",
+   "title": "TypeScript 3.9",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 3.9.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e08d775e5ec5",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.6
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6577095ab8ce",
+   "title": "TypeScript 4.0",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.0.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6577095ab8ce",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9a589e513e9",
+   "title": "TypeScript 4.1",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.1.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f9a589e513e9",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_915f59837c58",
+   "title": "TypeScript 4.2",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.2.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_915f59837c58",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1a9822edaa1",
+   "title": "TypeScript 4.3",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.3.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f1a9822edaa1",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd69597042c3",
+   "title": "TypeScript 4.4",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.4.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dd69597042c3",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afb3d11f0133",
+   "title": "TypeScript 4.6",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.6.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_afb3d11f0133",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9929c18cfe53",
+   "title": "TypeScript 4.7",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.7.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9929c18cfe53",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71152e4cdab8",
+   "title": "TypeScript 4.8",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.8.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_71152e4cdab8",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f77fdd32fe3f",
+   "title": "TypeScript 4.9",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 4.9.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f77fdd32fe3f",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ad94966a034",
+   "title": "TypeScript 5.1",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.1.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2ad94966a034",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d874fdf3f860",
+   "title": "TypeScript 5.3",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.3.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d874fdf3f860",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9f2771e4107",
+   "title": "TypeScript 5.4",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.4.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b9f2771e4107",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6134b6dc54be",
+   "title": "TypeScript 5.5",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.5.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6134b6dc54be",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e951c7ec0c4a",
+   "title": "TypeScript 5.6",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.6.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e951c7ec0c4a",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da264255a071",
+   "title": "TypeScript 5.7",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.7.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_da264255a071",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af99be7d9a17",
+   "title": "TypeScript 5.8",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 5.8.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_af99be7d9a17",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ed1ee6e2566",
+   "title": "TypeScript 6.0",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/release-notes/TypeScript 6.0.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8ed1ee6e2566",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92a80601fd13",
+   "title": "DOM Manipulation",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/tutorials/DOM Manipulation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_92a80601fd13",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.8
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cab64cd53d96",
+   "title": "Migrating from JavaScript",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/tutorials/Migrating from JavaScript.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cab64cd53d96",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bafd984a69c",
+   "title": "TypeScript Tooling in 5 minutes",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/microsoft/TypeScript-Website/blob/4ec663ac4412c3a7086401bd5a8811565589b11d/packages/documentation/copy/en/tutorials/TypeScript Tooling in 5 minutes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2bafd984a69c",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

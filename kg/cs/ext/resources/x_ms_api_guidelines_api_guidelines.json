@@ -1,0 +1,510 @@
+{
+ "course": {
+  "id": "x_ms_api_guidelines_api_guidelines",
+  "name": "Microsoft REST API Guidelines",
+  "url": null,
+  "licence": null,
+  "item": "ms_api_guidelines:api-guidelines"
+ },
+ "resources": [
+  {
+   "id": "r_0fd1a50c2112",
+   "title": "ConsiderationsForServiceDesign",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/azure/ConsiderationsForServiceDesign.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0fd1a50c2112",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_api_versioning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dae068243d3f",
+   "title": "Guidelines",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/azure/Guidelines.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dae068243d3f",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    },
+    {
+     "skill": "x_api_versioning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f14fab8dac8",
+   "title": "VersioningGuidelines",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/azure/VersioningGuidelines.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8f14fab8dac8",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0c1abe6d55d",
+   "title": "GuidelinesGraph",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/GuidelinesGraph.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c0c1abe6d55d",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    },
+    {
+     "skill": "x_api_versioning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_993b94839ad6",
+   "title": "collections",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/articles/collections.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_993b94839ad6",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_pagination",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_171f46e900df",
+   "title": "coreTypes",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/articles/coreTypes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_171f46e900df",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f36c5ac8f382",
+   "title": "deprecation",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/articles/deprecation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f36c5ac8f382",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.7
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ee7d55a5287",
+   "title": "errorResponses",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/articles/errorResponses.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5ee7d55a5287",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f5ad3470098",
+   "title": "filter as segment",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/articles/filter-as-segment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3f5ad3470098",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c62bb153ccd",
+   "title": "naming",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/articles/naming.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9c62bb153ccd",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88e5cbc7bdca",
+   "title": "nullable",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/articles/nullable.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_88e5cbc7bdca",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_088ef42bf982",
+   "title": "alternate key",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/alternate-key.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_088ef42bf982",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d204ea3ab16",
+   "title": "default properties",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/default-properties.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4d204ea3ab16",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_444c0b2b98e9",
+   "title": "dictionary client guidance",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/dictionary-client-guidance.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_444c0b2b98e9",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ed806f7b43c",
+   "title": "dictionary",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/dictionary.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7ed806f7b43c",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c9646be92c4",
+   "title": "enums",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/enums.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0c9646be92c4",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53d0817406bf",
+   "title": "evolvable enums",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/evolvable-enums.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_53d0817406bf",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55af4b5c3637",
+   "title": "facets",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/facets.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_55af4b5c3637",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64a5d873d599",
+   "title": "flat bag",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/flat-bag.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_64a5d873d599",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_025110483e10",
+   "title": "long running operations",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/long-running-operations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_025110483e10",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed1448e7c931",
+   "title": "namespace",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/namespace.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ed1448e7c931",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8e49bc13ed8",
+   "title": "navigation property",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/navigation-property.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b8e49bc13ed8",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    },
+    {
+     "skill": "x_er_modelling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a0db49d867c",
+   "title": "operations",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/operations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8a0db49d867c",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db7f0f9f83c4",
+   "title": "subsets",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/subsets.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_db7f0f9f83c4",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0e0c0c6385c",
+   "title": "subtypes",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/graph/patterns/subtypes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f0e0c0c6385c",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

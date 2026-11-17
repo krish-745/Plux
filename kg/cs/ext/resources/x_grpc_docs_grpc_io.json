@@ -1,0 +1,1360 @@
+{
+ "course": {
+  "id": "x_grpc_docs_grpc_io",
+  "name": "gRPC documentation",
+  "url": null,
+  "licence": null,
+  "item": "grpc_docs:grpc.io"
+ },
+ "resources": [
+  {
+   "id": "r_e681770dda99",
+   "title": "auth",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/auth.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e681770dda99",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd60f934a1bf",
+   "title": "benchmarking",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/benchmarking.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dd60f934a1bf",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8bcdb5f933a",
+   "title": "cancellation",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/cancellation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e8bcdb5f933a",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_785ccf2d7a4a",
+   "title": "compression",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/compression.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_785ccf2d7a4a",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b60958ec2f01",
+   "title": "custom backend metrics",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/custom-backend-metrics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b60958ec2f01",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba50f3849777",
+   "title": "custom load balancing",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/custom-load-balancing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ba50f3849777",
+   "covers": [
+    {
+     "skill": "x_round_robin",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_360eda331ab6",
+   "title": "custom name resolution",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/custom-name-resolution.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_360eda331ab6",
+   "covers": [
+    {
+     "skill": "x_service_discovery",
+     "w": 0.6
+    },
+    {
+     "skill": "x_computer_networks_dns",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e310a0e5a4bd",
+   "title": "deadlines",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/deadlines.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e310a0e5a4bd",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a47ce84fb24",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/debugging.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7a47ce84fb24",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.5
+    },
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1975a8efc762",
+   "title": "error",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/error.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1975a8efc762",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c980eb493053",
+   "title": "flow control",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/flow-control.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c980eb493053",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ffef7191734",
+   "title": "health checking",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/health-checking.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4ffef7191734",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e83f9bd79ab1",
+   "title": "interceptors",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/interceptors.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e83f9bd79ab1",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9080d500583d",
+   "title": "keepalive",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/keepalive.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9080d500583d",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d4c9e0c5d46",
+   "title": "metadata",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/metadata.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0d4c9e0c5d46",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d3b8b721298",
+   "title": "opentelemetry metrics",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/opentelemetry-metrics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7d3b8b721298",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6191b049092e",
+   "title": "performance",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/performance.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6191b049092e",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81b46e19b887",
+   "title": "reflection",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/reflection.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_81b46e19b887",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_976a95ef7de5",
+   "title": "request hedging",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/request-hedging.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_976a95ef7de5",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_616a29cad0d8",
+   "title": "retry",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/retry.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_616a29cad0d8",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84dea9931ae5",
+   "title": "server graceful stop",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/server-graceful-stop.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_84dea9931ae5",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_948fe5494a7a",
+   "title": "service config",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/service-config.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_948fe5494a7a",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_round_robin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_766da331c0e7",
+   "title": "status codes",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/status-codes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_766da331c0e7",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e9001cd0a9e",
+   "title": "wait for ready",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/guides/wait-for-ready.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1e9001cd0a9e",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67070da02f3f",
+   "title": "alts",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/cpp/alts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_67070da02f3f",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f8291106364",
+   "title": "async",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/cpp/async.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4f8291106364",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    },
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcb217394c40",
+   "title": "basics",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/cpp/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fcb217394c40",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8737ed576dfb",
+   "title": "best practices",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/cpp/best_practices.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8737ed576dfb",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d3d39010d31",
+   "title": "callback",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/cpp/callback.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9d3d39010d31",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1333664e94c6",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/cpp/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1333664e94c6",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b9b7506a86e",
+   "title": "basics",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/dart/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0b9b7506a86e",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a56992818274",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/dart/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a56992818274",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b1d775c0372",
+   "title": "alts",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/go/alts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4b1d775c0372",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e60ede980136",
+   "title": "basics",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/go/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e60ede980136",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_795b046f3c45",
+   "title": "generated code old",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/go/generated-code-old.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_795b046f3c45",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_006273f1a51f",
+   "title": "generated code",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/go/generated-code.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_006273f1a51f",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0454f700591b",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/go/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0454f700591b",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43ffff39f5a6",
+   "title": "alts",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/java/alts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_43ffff39f5a6",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85e1c895c7db",
+   "title": "basics",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/java/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_85e1c895c7db",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9b517946103",
+   "title": "generated code",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/java/generated-code.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d9b517946103",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f8f3266201e",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/java/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6f8f3266201e",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2117b4c81673",
+   "title": "basics",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/kotlin/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2117b4c81673",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cc822dfa643",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/kotlin/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4cc822dfa643",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19ce3b8f68d6",
+   "title": "basics",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/node/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_19ce3b8f68d6",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a11f709006ed",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/node/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a11f709006ed",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d6af7318391",
+   "title": "basics",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/objective-c/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7d6af7318391",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fee7d6878ed0",
+   "title": "oauth2",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/objective-c/oauth2.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fee7d6878ed0",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b829bda355c",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/objective-c/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9b829bda355c",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19a18d1f95af",
+   "title": "basics",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/php/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_19a18d1f95af",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_282cb8514e25",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/php/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_282cb8514e25",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fa15e846d19",
+   "title": "alts",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/python/alts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0fa15e846d19",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ffea761f89f",
+   "title": "basics",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/python/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0ffea761f89f",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76d96dfdd688",
+   "title": "generated code",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/python/generated-code.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_76d96dfdd688",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffdc632a6608",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/python/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ffdc632a6608",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c5a80a1b968",
+   "title": "basics",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/ruby/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9c5a80a1b968",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e111230fb6e9",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/ruby/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e111230fb6e9",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62ded02ce84c",
+   "title": "basics",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/rust/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_62ded02ce84c",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65a76f3eac2f",
+   "title": "generated code",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/rust/generated-code.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_65a76f3eac2f",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d792e731d29b",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/languages/rust/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d792e731d29b",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97d96c4aded3",
+   "title": "basics",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/platforms/android/java/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_97d96c4aded3",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13cbc1cf980f",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/platforms/android/java/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_13cbc1cf980f",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d991dcc60662",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/platforms/android/kotlin/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d991dcc60662",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10f4fe8b79eb",
+   "title": "basics",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/platforms/web/basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_10f4fe8b79eb",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_434bfb1b3e43",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/platforms/web/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_434bfb1b3e43",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74f77b257202",
+   "title": "core concepts",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/what-is-grpc/core-concepts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_74f77b257202",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a58eebda09a",
+   "title": "faq",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/what-is-grpc/faq.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3a58eebda09a",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2f8f5efd23a",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/grpc/grpc.io/blob/d4b80855571d015e4a6df23acc4dd3692c0c7200/content/en/docs/what-is-grpc/introduction.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c2f8f5efd23a",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.7
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

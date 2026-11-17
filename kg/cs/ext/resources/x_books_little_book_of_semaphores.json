@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_books_little_book_of_semaphores",
+  "name": "The Little Book of Semaphores (Allen B. Downey)",
+  "url": null,
+  "licence": null,
+  "item": "books:little-book-of-semaphores"
+ },
+ "resources": [
+  {
+   "id": "r_25f1a7e82418",
+   "title": "The Little Book of Semaphores (Allen B. Downey)",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://greenteapress.com/wp/semaphores/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_25f1a7e82418",
+   "covers": [
+    {
+     "skill": "mutex_semaphores",
+     "w": 0.5
+    },
+    {
+     "skill": "classic_sync_problems",
+     "w": 0.3
+    },
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

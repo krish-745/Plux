@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_featengineering",
+  "name": "featengineering (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:featengineering"
+ },
+ "resources": [
+  {
+   "id": "r_a7671de9cb76",
+   "title": "Feature Engineering and Selection (Kuhn & Johnson)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://feat.engineering/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "feature_selection_methods",
+     "w": 0.4
+    },
+    {
+     "skill": "x_encoding_one_hot_target",
+     "w": 0.3
+    },
+    {
+     "skill": "x_scaling_normalization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

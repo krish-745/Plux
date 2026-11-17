@@ -1,0 +1,783 @@
+{
+ "course": {
+  "id": "x_google_aip_google_aip_dev",
+  "name": "Google API Improvement Proposals (AIP)",
+  "url": null,
+  "licence": null,
+  "item": "google_aip:google.aip.dev"
+ },
+ "resources": [
+  {
+   "id": "r_a32e09582aee",
+   "title": "0009",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0009.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a32e09582aee",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_118217a474da",
+   "title": "0121",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0121.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_118217a474da",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f744a0878e8",
+   "title": "0122",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0122.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6f744a0878e8",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30fa2c560d92",
+   "title": "0123",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0123.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_30fa2c560d92",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fce7498e5cf8",
+   "title": "0124",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0124.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fce7498e5cf8",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_er_modelling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35143fffdc8b",
+   "title": "0126",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0126.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_35143fffdc8b",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a895deb629b",
+   "title": "0127",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0127.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1a895deb629b",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12f3d507b8ca",
+   "title": "0130",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0130.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_12f3d507b8ca",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a33b9814cc00",
+   "title": "0131",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0131.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a33b9814cc00",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e3d4b33c818",
+   "title": "0132",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0132.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2e3d4b33c818",
+   "covers": [
+    {
+     "skill": "x_apis_pagination",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3048153ace34",
+   "title": "0133",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0133.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3048153ace34",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c5a679a2888",
+   "title": "0134",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0134.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5c5a679a2888",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1937e5b8f9fd",
+   "title": "0135",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0135.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1937e5b8f9fd",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bac11005668",
+   "title": "0136",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0136.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7bac11005668",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4740f61060f1",
+   "title": "0140",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0140.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4740f61060f1",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2de9df71da71",
+   "title": "0148",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0148.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2de9df71da71",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63d1f35de6f7",
+   "title": "0154",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0154.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_63d1f35de6f7",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_031a0e49e382",
+   "title": "0155",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0155.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_031a0e49e382",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92e92510cff7",
+   "title": "0156",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0156.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_92e92510cff7",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_104ea8c1f138",
+   "title": "0157",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0157.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_104ea8c1f138",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3275e7ac12a1",
+   "title": "0158",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0158.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3275e7ac12a1",
+   "covers": [
+    {
+     "skill": "x_apis_pagination",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48b1ea148bad",
+   "title": "0160",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0160.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_48b1ea148bad",
+   "covers": [
+    {
+     "skill": "x_apis_pagination",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96d65a8214b9",
+   "title": "0161",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0161.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_96d65a8214b9",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36d325d519ed",
+   "title": "0180",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0180.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_36d325d519ed",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_551760f680d6",
+   "title": "0181",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0181.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_551760f680d6",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74b3c0e1e450",
+   "title": "0182",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0182.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_74b3c0e1e450",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ced9ca6a42c2",
+   "title": "0184",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0184.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ced9ca6a42c2",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f4e0455418b",
+   "title": "0185",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0185.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0f4e0455418b",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a048afe3865",
+   "title": "0190",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0190.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1a048afe3865",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc038bf5faa1",
+   "title": "0191",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0191.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dc038bf5faa1",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d76399f08a3a",
+   "title": "0193",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0193.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d76399f08a3a",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c3b8c2cf07a",
+   "title": "0194",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0194.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8c3b8c2cf07a",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6a3107735ba",
+   "title": "0205",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0205.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b6a3107735ba",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a03970b4a0d",
+   "title": "0211",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0211.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7a03970b4a0d",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ace055ca169",
+   "title": "0215",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0215.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5ace055ca169",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76eaedb17b02",
+   "title": "0217",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0217.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_76eaedb17b02",
+   "covers": [
+    {
+     "skill": "x_apis_pagination",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49206d60feb3",
+   "title": "0231",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0231.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_49206d60feb3",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57bef7d99a5c",
+   "title": "0233",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0233.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_57bef7d99a5c",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7410fcc88f81",
+   "title": "0234",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0234.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7410fcc88f81",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93167b5b6bc4",
+   "title": "0235",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0235.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_93167b5b6bc4",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "course": {
+  "id": "x_interpretable_ml_book_interpretable_ml_book",
+  "name": "Interpretable Machine Learning (Christoph Molnar)",
+  "url": null,
+  "licence": null,
+  "item": "interpretable_ml_book:interpretable-ml-book"
+ },
+ "resources": [
+  {
+   "id": "r_2b0c629a4676",
+   "title": "adversarial",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/adversarial.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2b0c629a4676",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ea3517058cb",
+   "title": "ale",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/ale.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3ea3517058cb",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fa9c2ed6bc3",
+   "title": "anchors",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/anchors.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1fa9c2ed6bc3",
+   "covers": [
+    {
+     "skill": "x_explainability_lime",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_244127f82920",
+   "title": "ceteris paribus",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/ceteris-paribus.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_244127f82920",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64f72fe692e7",
+   "title": "extend lm",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/extend-lm.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_64f72fe692e7",
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60f0106f459b",
+   "title": "feature importance",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/feature-importance.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_60f0106f459b",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e31d61b27b8f",
+   "title": "ice",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/ice.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e31d61b27b8f",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ca0899286ba",
+   "title": "lime",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/lime.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ca0899286ba",
+   "covers": [
+    {
+     "skill": "x_explainability_lime",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6caf862f647",
+   "title": "limo",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/limo.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a6caf862f647",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_338475a1ef30",
+   "title": "lofo",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/lofo.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_338475a1ef30",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a01bd7d41cb",
+   "title": "logistic",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/logistic.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7a01bd7d41cb",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67a10d603a89",
+   "title": "pdp",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/pdp.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_67a10d603a89",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a82312836c5a",
+   "title": "rules",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/rules.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a82312836c5a",
+   "covers": [
+    {
+     "skill": "rule_based_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_acb9d8269873",
+   "title": "shap",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/shap.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_acb9d8269873",
+   "covers": [
+    {
+     "skill": "x_explainability_shap",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_826d85c6de9d",
+   "title": "shapley",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/shapley.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_826d85c6de9d",
+   "covers": [
+    {
+     "skill": "x_explainability_shap",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f402a407f839",
+   "title": "tree",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/tree.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f402a407f839",
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efd30fde256e",
+   "title": "what is machine learning",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/christophm/interpretable-ml-book/blob/8f470c85e5ed4ebd69de74425cb9832f1bdc25eb/manuscript/what-is-machine-learning.qmd",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_efd30fde256e",
+   "covers": [
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

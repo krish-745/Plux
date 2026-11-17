@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "fnd_x_links_forentrepreneurs",
+  "name": "forentrepreneurs (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:forentrepreneurs"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_3fca3759e103",
+   "title": "For Entrepreneurs: SaaS Metrics 2.0 (David Skok)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.forentrepreneurs.com/saas-metrics-2/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_ltv_cac_ratio",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_payback_period",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_unit_economics_ltv",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

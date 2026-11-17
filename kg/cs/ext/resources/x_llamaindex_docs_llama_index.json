@@ -1,0 +1,2765 @@
+{
+ "course": {
+  "id": "x_llamaindex_docs_llama_index",
+  "name": "LlamaIndex documentation",
+  "url": null,
+  "licence": null,
+  "item": "llamaindex_docs:llama_index"
+ },
+ "resources": [
+  {
+   "id": "r_152056d8b45b",
+   "title": "deprecated terms",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/changes/deprecated_terms.md",
+   "licence": "MIT",
+   "from_source": "xsrc_152056d8b45b",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d62fc9345541",
+   "title": "chat engines",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/faq/chat_engines.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d62fc9345541",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e273732bacf",
+   "title": "documents and nodes",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/faq/documents_and_nodes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0e273732bacf",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f53b00c4871",
+   "title": "embeddings",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/faq/embeddings.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8f53b00c4871",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e34df540f5d4",
+   "title": "llms",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/faq/llms.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e34df540f5d4",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.4
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb708083475a",
+   "title": "vector database",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/faq/vector_database.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cb708083475a",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90f4770cee72",
+   "title": "full stack projects",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/full_stack_projects.md",
+   "licence": "MIT",
+   "from_source": "xsrc_90f4770cee72",
+   "covers": [
+    {
+     "skill": "x_rag_chatbot",
+     "w": 0.4
+    },
+    {
+     "skill": "x_model_serving_fastapi",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d291298f64a5",
+   "title": "integrations",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d291298f64a5",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aab00ee205aa",
+   "title": "aws bedrock agentcore",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/aws_bedrock_agentcore.md",
+   "licence": "MIT",
+   "from_source": "xsrc_aab00ee205aa",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_395da9432e8a",
+   "title": "chatgpt plugins",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/chatgpt_plugins.md",
+   "licence": "MIT",
+   "from_source": "xsrc_395da9432e8a",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43a98829b376",
+   "title": "deepeval",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/deepeval.md",
+   "licence": "MIT",
+   "from_source": "xsrc_43a98829b376",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50c27ca21f90",
+   "title": "fleet libraries context",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/fleet_libraries_context.md",
+   "licence": "MIT",
+   "from_source": "xsrc_50c27ca21f90",
+   "covers": [
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fbb7fb13e83",
+   "title": "graphsignal",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/graphsignal.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6fbb7fb13e83",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1ffbc645170",
+   "title": "guidance",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/guidance.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d1ffbc645170",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b3acb366475",
+   "title": "lmformatenforcer",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/lmformatenforcer.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9b3acb366475",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f261301e5b6",
+   "title": "managed indices",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/managed_indices.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6f261301e5b6",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3fa0444358cd",
+   "title": "tonicvalidate",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/tonicvalidate.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3fa0444358cd",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_943e05a44123",
+   "title": "trulens",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/trulens.md",
+   "licence": "MIT",
+   "from_source": "xsrc_943e05a44123",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e7418658bf8",
+   "title": "uptrain",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/uptrain.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0e7418658bf8",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d85b350526f",
+   "title": "vector stores",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/community/integrations/vector_stores.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4d85b350526f",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8810d96d07b",
+   "title": "async python",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/getting_started/async_python.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c8810d96d07b",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc415ca68d3e",
+   "title": "concepts",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/getting_started/concepts.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_fc415ca68d3e",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8031a506848c",
+   "title": "faq",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/getting_started/faq.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8031a506848c",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6d71aa9ad12",
+   "title": "starter example",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/getting_started/starter_example.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b6d71aa9ad12",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e154af6911c",
+   "title": "starter example local",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/getting_started/starter_example_local.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1e154af6911c",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9347bed8865d",
+   "title": "index",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9347bed8865d",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_700508bb3fa0",
+   "title": "index",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/llama_cloud/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_700508bb3fa0",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb7b3283f840",
+   "title": "llama parse",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/llama_cloud/llama_parse.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cb7b3283f840",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_056cf55a9a4d",
+   "title": "index",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/agents/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_056cf55a9a4d",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b41a9e36148",
+   "title": "memory",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/agents/memory.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0b41a9e36148",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_430d1cc9189c",
+   "title": "modules",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/agents/modules.md",
+   "licence": "MIT",
+   "from_source": "xsrc_430d1cc9189c",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a492472decc",
+   "title": "tools",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/agents/tools.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1a492472decc",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f375d222d57",
+   "title": "index",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/chat_engines/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3f375d222d57",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.5
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_490051a8db23",
+   "title": "modules",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/chat_engines/modules.md",
+   "licence": "MIT",
+   "from_source": "xsrc_490051a8db23",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.4
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3f8d53e7529",
+   "title": "usage pattern",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/chat_engines/usage_pattern.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f3f8d53e7529",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.5
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9906551ba430",
+   "title": "index",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/query_engine/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9906551ba430",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6a5123a8805",
+   "title": "modules",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/query_engine/modules.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b6a5123a8805",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_491da84efaa1",
+   "title": "response modes",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/query_engine/response_modes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_491da84efaa1",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_context_windows",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33ba4c0276a1",
+   "title": "usage pattern",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/deploying/query_engine/usage_pattern.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_33ba4c0276a1",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab1262da2459",
+   "title": "evaluating evaluators with llamadatasets",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/evaluating/evaluating_evaluators_with_llamadatasets.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ab1262da2459",
+   "covers": [
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdcac08f9665",
+   "title": "index",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/evaluating/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fdcac08f9665",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_567ce388d1f7",
+   "title": "usage pattern",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/evaluating/usage_pattern.md",
+   "licence": "MIT",
+   "from_source": "xsrc_567ce388d1f7",
+   "covers": [
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1524bc9aacb",
+   "title": "index",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/indexing/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d1524bc9aacb",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.3
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab2af69e0242",
+   "title": "index guide",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/indexing/index_guide.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ab2af69e0242",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39b2995ef30f",
+   "title": "llama cloud index",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/indexing/llama_cloud_index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_39b2995ef30f",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ceb064ca1940",
+   "title": "metadata extraction",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/indexing/metadata_extraction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ceb064ca1940",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5ace436ec3d",
+   "title": "vector store index",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/indexing/vector_store_index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a5ace436ec3d",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_816b0cb67943",
+   "title": "llama parse",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/connector/llama_parse.md",
+   "licence": "MIT",
+   "from_source": "xsrc_816b0cb67943",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6962ec6febb",
+   "title": "index",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/documents_and_nodes/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a6962ec6febb",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c36bb2b68dcc",
+   "title": "usage documents",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/documents_and_nodes/usage_documents.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c36bb2b68dcc",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d22942355ac",
+   "title": "usage metadata extractor",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/documents_and_nodes/usage_metadata_extractor.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9d22942355ac",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00240daf5396",
+   "title": "usage nodes",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/documents_and_nodes/usage_nodes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_00240daf5396",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fb392d4d4c4",
+   "title": "index",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6fb392d4d4c4",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d66879a7aee",
+   "title": "index",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/ingestion_pipeline/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2d66879a7aee",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cad55b064b1e",
+   "title": "transformations",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/ingestion_pipeline/transformations.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cad55b064b1e",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.3
+    },
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c32d3317f92",
+   "title": "index",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/node_parsers/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8c32d3317f92",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8f51b9726bb",
+   "title": "modules",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/loading/node_parsers/modules.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e8f51b9726bb",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb7fe54c8f94",
+   "title": "convert existing",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/mcp/convert_existing.md",
+   "licence": "MIT",
+   "from_source": "xsrc_eb7fe54c8f94",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c9ca9a6f1f2",
+   "title": "index",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/mcp/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2c9ca9a6f1f2",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f71c7672241b",
+   "title": "llamacloud mcp",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/mcp/llamacloud_mcp.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f71c7672241b",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4a018d439bf",
+   "title": "llamaindex mcp",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/mcp/llamaindex_mcp.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b4a018d439bf",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25b1346ec63f",
+   "title": "embeddings",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/models/embeddings.md",
+   "licence": "MIT",
+   "from_source": "xsrc_25b1346ec63f",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c062d1ad5a8",
+   "title": "llms",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/models/llms.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4c062d1ad5a8",
+   "covers": [
+    {
+     "skill": "x_model_choice",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a6808b68461",
+   "title": "local",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/models/llms/local.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8a6808b68461",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.3
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b90e6c472aa8",
+   "title": "usage custom",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/models/llms/usage_custom.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b90e6c472aa8",
+   "covers": [
+    {
+     "skill": "x_model_choice",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_636457d5d8c0",
+   "title": "usage standalone",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/models/llms/usage_standalone.md",
+   "licence": "MIT",
+   "from_source": "xsrc_636457d5d8c0",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90934216b0c8",
+   "title": "multi modal",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/models/multi_modal.md",
+   "licence": "MIT",
+   "from_source": "xsrc_90934216b0c8",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01fbf64f743b",
+   "title": "index",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/models/prompts/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_01fbf64f743b",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.6
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33b9a789e781",
+   "title": "usage pattern",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/models/prompts/usage_pattern.md",
+   "licence": "MIT",
+   "from_source": "xsrc_33b9a789e781",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88f55118edb4",
+   "title": "rerankers",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/models/rerankers.md",
+   "licence": "MIT",
+   "from_source": "xsrc_88f55118edb4",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfa8474db123",
+   "title": "index",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/observability/callbacks/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_dfa8474db123",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.5
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5128ef3f2c2e",
+   "title": "token counting migration",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/observability/callbacks/token_counting_migration.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5128ef3f2c2e",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13a37da2596d",
+   "title": "index",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/observability/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_13a37da2596d",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1022cd2529a9",
+   "title": "instrumentation",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/observability/instrumentation.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1022cd2529a9",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd45b52652a2",
+   "title": "index",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cd45b52652a2",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_768b2bd90f52",
+   "title": "index",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/node_postprocessors/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_768b2bd90f52",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c588ac909ec3",
+   "title": "node postprocessors",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/node_postprocessors/node_postprocessors.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c588ac909ec3",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb98f0c9f919",
+   "title": "index",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/retriever/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_bb98f0c9f919",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75f2595280aa",
+   "title": "retriever modes",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/retriever/retriever_modes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_75f2595280aa",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_557cd541b0c9",
+   "title": "retrievers",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/retriever/retrievers.md",
+   "licence": "MIT",
+   "from_source": "xsrc_557cd541b0c9",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3204ac7e37aa",
+   "title": "index",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/structured_outputs/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3204ac7e37aa",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85166b9c96c2",
+   "title": "output parser",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/structured_outputs/output_parser.md",
+   "licence": "MIT",
+   "from_source": "xsrc_85166b9c96c2",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5b11dc145d2",
+   "title": "pydantic program",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/structured_outputs/pydantic_program.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c5b11dc145d2",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c61e349fa37",
+   "title": "query engine",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/querying/structured_outputs/query_engine.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6c61e349fa37",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.6
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00e660a24f66",
+   "title": "chat stores",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/storing/chat_stores.md",
+   "licence": "MIT",
+   "from_source": "xsrc_00e660a24f66",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9775f47968a9",
+   "title": "customization",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/storing/customization.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9775f47968a9",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b39a3751c59",
+   "title": "docstores",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/storing/docstores.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2b39a3751c59",
+   "covers": [
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbb68be48ca3",
+   "title": "index",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/storing/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_dbb68be48ca3",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11471dd6db94",
+   "title": "index stores",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/storing/index_stores.md",
+   "licence": "MIT",
+   "from_source": "xsrc_11471dd6db94",
+   "covers": [
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_035d27a1fee3",
+   "title": "kv stores",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/storing/kv_stores.md",
+   "licence": "MIT",
+   "from_source": "xsrc_035d27a1fee3",
+   "covers": [
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.4
+    },
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d25ad2f2305",
+   "title": "vector stores",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/module_guides/storing/vector_stores.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7d25ad2f2305",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cddd4954f0ba",
+   "title": "advanced retrieval",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/advanced_retrieval/advanced_retrieval.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cddd4954f0ba",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6648ff0d4847",
+   "title": "query transformations",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/advanced_retrieval/query_transformations.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6648ff0d4847",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a658586e2ab5",
+   "title": "agentic strategies",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/agentic_strategies/agentic_strategies.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a658586e2ab5",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52e6bcb2b152",
+   "title": "basic strategies",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/basic_strategies/basic_strategies.md",
+   "licence": "MIT",
+   "from_source": "xsrc_52e6bcb2b152",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a72ff51de15d",
+   "title": "building rag from scratch",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/building_rag_from_scratch.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a72ff51de15d",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d45498c4cb48",
+   "title": "component wise evaluation",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/evaluation/component_wise_evaluation.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d45498c4cb48",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_665b0c4731ff",
+   "title": "e2e evaluation",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/evaluation/e2e_evaluation.md",
+   "licence": "MIT",
+   "from_source": "xsrc_665b0c4731ff",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_207ab673d914",
+   "title": "evaluation",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/evaluation/evaluation.md",
+   "licence": "MIT",
+   "from_source": "xsrc_207ab673d914",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3c9f93c7705",
+   "title": "fine tuning",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/fine-tuning/fine-tuning.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d3c9f93c7705",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8454c27953e",
+   "title": "production rag",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/production_rag.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a8454c27953e",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5097c997143",
+   "title": "rag failure mode checklist",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/optimizing/rag_failure_mode_checklist.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b5097c997143",
+   "covers": [
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee2e201a312d",
+   "title": "index",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/agent/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ee2e201a312d",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67b6a9245a06",
+   "title": "multi agent",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/agent/multi_agent.md",
+   "licence": "MIT",
+   "from_source": "xsrc_67b6a9245a06",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0634e896a4d8",
+   "title": "state",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/agent/state.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0634e896a4d8",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b66af96c7504",
+   "title": "structured output",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/agent/structured_output.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b66af96c7504",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27cf1f8c3238",
+   "title": "tools",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/agent/tools.md",
+   "licence": "MIT",
+   "from_source": "xsrc_27cf1f8c3238",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0bea4960aa8f",
+   "title": "evaluating",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/evaluating/evaluating.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0bea4960aa8f",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c9ae60d88f6",
+   "title": "index",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/extraction/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6c9ae60d88f6",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_691df802aaa9",
+   "title": "lower level",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/extraction/lower_level.md",
+   "licence": "MIT",
+   "from_source": "xsrc_691df802aaa9",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f8efa485c6e",
+   "title": "structured input",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/extraction/structured_input.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9f8efa485c6e",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.4
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccb5c6735717",
+   "title": "structured llms",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/extraction/structured_llms.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ccb5c6735717",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c30300c65931",
+   "title": "structured prediction",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/extraction/structured_prediction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c30300c65931",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52e559f712d2",
+   "title": "privacy",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/privacy.md",
+   "licence": "MIT",
+   "from_source": "xsrc_52e559f712d2",
+   "covers": [
+    {
+     "skill": "x_data_privacy",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a7d92d97baf",
+   "title": "fullstack app guide",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/putting_it_all_together/apps/fullstack_app_guide.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0a7d92d97baf",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbf89f1eff6a",
+   "title": "fullstack with delphic",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/putting_it_all_together/apps/fullstack_with_delphic.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fbf89f1eff6a",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f71bcd11abc",
+   "title": "building a chatbot",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/putting_it_all_together/chatbots/building_a_chatbot.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7f71bcd11abc",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agents_memory",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_476f769a080b",
+   "title": "index",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/putting_it_all_together/q_and_a/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_476f769a080b",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.4
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad5eab0e0d95",
+   "title": "terms definitions tutorial",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/putting_it_all_together/q_and_a/terms_definitions_tutorial.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ad5eab0e0d95",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa7fbf2fb38b",
+   "title": "index",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/rag/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_aa7fbf2fb38b",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c80f3f12a7c0",
+   "title": "index",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/rag/indexing/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c80f3f12a7c0",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9110c7d8cbd0",
+   "title": "llamacloud",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/rag/loading/llamacloud.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9110c7d8cbd0",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_beaabde40620",
+   "title": "index",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/rag/querying/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_beaabde40620",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7eaded5da323",
+   "title": "tracing and debugging",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/understanding/tracing_and_debugging/tracing_and_debugging.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7eaded5da323",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.5
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc283d373680",
+   "title": "chatbots",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/use_cases/chatbots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bc283d373680",
+   "covers": [
+    {
+     "skill": "x_chat_app",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agents_memory",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ada58ae4ab78",
+   "title": "extraction",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/use_cases/extraction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ada58ae4ab78",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65dc1a11f785",
+   "title": "fine tuning",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/use_cases/fine_tuning.md",
+   "licence": "MIT",
+   "from_source": "xsrc_65dc1a11f785",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_504c9485a3e3",
+   "title": "multimodal",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/use_cases/multimodal.md",
+   "licence": "MIT",
+   "from_source": "xsrc_504c9485a3e3",
+   "covers": [
+    {
+     "skill": "x_multimodal_clip",
+     "w": 0.5
+    },
+    {
+     "skill": "multimodal_models",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7800ec6974a6",
+   "title": "prompting",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/use_cases/prompting.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7800ec6974a6",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.5
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0e6cec52368",
+   "title": "q and a",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://github.com/run-llama/llama_index/blob/99d7433f6f71888951379ccca9294e272442c832/docs/src/content/docs/framework/use_cases/q_and_a.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b0e6cec52368",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

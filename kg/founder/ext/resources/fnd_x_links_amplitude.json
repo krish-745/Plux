@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_amplitude",
+  "name": "amplitude (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:amplitude"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_5ccefff7efd9",
+   "title": "Amplitude North Star Playbook",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://amplitude.com/books/north-star",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

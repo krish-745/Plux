@@ -1,0 +1,68 @@
+{
+ "course": {
+  "id": "des_x_mit_ocw_mas_962_digital_typography_fall_1997",
+  "name": "Digital Typography",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:mas-962-digital-typography-fall-1997"
+ },
+ "resources": [
+  {
+   "id": "des_r_ff78ec7186e1",
+   "title": "Problem set 5",
+   "role": "practice",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/mas-962-digital-typography-fall-1997/resources/ps5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ff78ec7186e1",
+   "covers": [
+    {
+     "skill": "des_layout_and_spacing_alignment",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_b991402254e4",
+   "title": "Problem set 7",
+   "role": "practice",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/mas-962-digital-typography-fall-1997/resources/ps7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b991402254e4",
+   "covers": [
+    {
+     "skill": "des_layout_and_spacing_grids",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_ab950a607b67",
+   "title": "Problem set 9",
+   "role": "practice",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/mas-962-digital-typography-fall-1997/resources/ps9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ab950a607b67",
+   "covers": [
+    {
+     "skill": "des_typography_readability",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}
