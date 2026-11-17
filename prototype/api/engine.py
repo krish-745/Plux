@@ -180,6 +180,9 @@ class World:
         self._stack = ExitStack()
         engine_settings.use(s.preset)
         self._stack.enter_context(V.installed(V.VARIANTS[BELIEF_VARIANT]))
+        from prototype.api import programmes
+
+        programmes.install()  # each student planned against their own programme's courses in the merged graph
         self.kg, self.c2l = pg_graph.make_world() if s.kg_from_pg else make_world()  # R8: the graph from Postgres
         index_resources(self.kg)  # V8 latency
         s.data_dir.mkdir(parents=True, exist_ok=True)

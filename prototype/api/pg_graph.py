@@ -179,16 +179,48 @@ def base_source(conn=None) -> dict:
     return {"commit": "postgres", "ref": "kg_* tables", "nodes": {r["graph"]: r["n"] for r in rows}}
 
 
-def make_world(program: str = "cse", goals_from: str = "kg", conn=None):
-    """real_run.make_world with the graph and the elective slots from Postgres. Returns (KnowledgeGraph, card leaves)."""
+ALSO = ("me",)  # programmes merged into the planner graph beside the main one, each student held to its own (programmes.py)
+
+
+def merge(main: dict, other: dict) -> dict:
+    """Two programme graphs as one: courses, nodes and edges unioned (the shared `common` graph appears in both)."""
+    out = {**main, "courses": list(main["courses"]), "nodes": list(main["nodes"]), "edges": list(main["edges"])}
+    have_c = {c["course_id"] for c in out["courses"]}
+    have_n = {n["id"] for n in out["nodes"]}
+    have_e = {(e["from"], e["to"], e["type"]) for e in out["edges"]}
+    out["courses"] += [c for c in other["courses"] if c["course_id"] not in have_c]
+    out["nodes"] += [n for n in other["nodes"] if n["id"] not in have_n]
+    out["edges"] += [e for e in other["edges"] if (e["from"], e["to"], e["type"]) not in have_e]
+    return out
+
+
+def course_programmes(conn=None) -> dict[str, list[str]]:
+    sql = "SELECT id, programmes FROM kg_courses WHERE course_type <> 'External'"
+    if conn is None:
+        with db.cursor() as cur:
+            cur.execute(sql)
+            rows = cur.fetchall()
+    else:
+        rows = _rows(conn, sql)
+    return {r["id"]: list(r["programmes"] or []) for r in rows}
+
+
+def make_world(program: str = "cse", goals_from: str = "kg", conn=None, also=ALSO):
+    """real_run.make_world with the graph and the elective slots from Postgres. Returns (KnowledgeGraph, card leaves).
+    `also`: further programmes whose curricula join the graph (Mechanical), each student planned against their own."""
     from experiments.prototype_1 import realdata as R
     from experiments.prototype_1.graph import KnowledgeGraph
+    from prototype.api import goal_graphs
 
     g = load(program, conn)
+    slots = elective_slots(program, conn)
+    for p in also:
+        g = merge(g, load(p, conn))
+        slots = {**elective_slots(p, conn), **slots}
     cards = R.load_cards()
     idx = R.GraphIndex(g)
     c2l = R.card_leaves(cards, idx)
-    from prototype.api import goal_graphs
-
-    seed = R.build_seed(g, cards, goals_from, slots=elective_slots(program, conn))
+    seed = R.build_seed(g, cards, goals_from, slots=slots)
+    if also:
+        seed["course_programmes"] = course_programmes(conn)
     return KnowledgeGraph(goal_graphs.merge_into(seed)), c2l  # founder and design goals' outside material
