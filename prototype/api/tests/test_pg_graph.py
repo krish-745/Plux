@@ -43,6 +43,19 @@ def _plan(conn) -> dict:
     s = get_p1_settings()
     root = s.students_dir
     engine_settings.use(s.preset)
+    from experiments.prototype_1 import kt_engine as kt
+
+    # V.installed() restores the *baseline* on exit, which would switch off the app world's own variant (and its
+    # forgetting) for every later test in this process. Put back whatever was installed before.
+    saved = {name: getattr(kt, name) for name in V._ORIG}
+    try:
+        return _plan_in(conn, V, R, Store, Buddy, REAL_RULES, Calibration, engine, root)
+    finally:
+        for name, fn in saved.items():
+            setattr(kt, name, fn)
+
+
+def _plan_in(conn, V, R, Store, Buddy, REAL_RULES, Calibration, engine, root) -> dict:
     with V.installed(V.VARIANTS[engine.BELIEF_VARIANT]), tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         kg, c2l = pg_graph.make_world(conn=conn)
         profile = R.profile_dict(engine._read_profile(root, STUDENT), kg, c2l)
