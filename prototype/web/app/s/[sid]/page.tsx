@@ -208,7 +208,7 @@ function ReadinessCard({ r }: { r: Readiness }) {
 }
 
 export default function TodayPage() {
-  const { sid } = useStudent()
+  const { sid, setDockOpen } = useStudent()
   const [minutes, setMinutes] = React.useState(30)
   const { data, error, loading, reload } = useApi<Today>(
     `students/${sid}/today?minutes=${minutes}`
@@ -270,6 +270,50 @@ export default function TodayPage() {
         >
           {data.step ? (
             <StepCard sid={sid} step={data.step} />
+          ) : !data.coverage.covered ? (
+            <Empty className="border">
+              <EmptyHeader>
+                <EmptyTitle>We can&apos;t plan this goal yet</EmptyTitle>
+                <EmptyDescription>{data.coverage.missing}</EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent className="max-w-xl">
+                {data.coverage.electives.length > 0 && (
+                  <div className="flex flex-col gap-2 text-left">
+                    <p className="text-sm font-medium">
+                      Electives in the catalogue that fit a{" "}
+                      {data.coverage.goal.toLowerCase()} path
+                    </p>
+                    <ul className="flex flex-wrap gap-1.5">
+                      {data.coverage.electives.map((e) => (
+                        <li key={e.code}>
+                          <Badge variant="secondary">
+                            <span className="font-mono">{e.code}</span> {e.name}
+                          </Badge>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-xs text-muted-foreground">
+                      Picked by department, not by a skill map. Check
+                      eligibility and slots with your department.
+                    </p>
+                  </div>
+                )}
+                <div className="flex flex-wrap justify-center gap-2">
+                  <Button
+                    render={<Link href={`/s/${sid}/plan?tab=semester`} />}
+                    nativeButton={false}
+                  >
+                    Switch goal
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => setDockOpen(true)}
+                  >
+                    Ask the Professor what&apos;s possible
+                  </Button>
+                </div>
+              </EmptyContent>
+            </Empty>
           ) : data.blocks_total === 0 && data.outside.length > 0 ? (
             <Empty className="border">
               <EmptyHeader>

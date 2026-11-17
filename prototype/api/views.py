@@ -334,4 +334,31 @@ def today(w: World, sid: str, minutes: int = 30) -> dict:
         "blocks_total": len(blocks),
         "outside": wk["outside"],
         "progress": pts.compute(w, sid),  # PTS: points, streak, heatmap
+        "coverage": coverage(w, sid, len(blocks), len(wk["outside"])),
     }
+
+
+# PS persona (Appendix A, UPSC): humanities and social-science electives that support an optional subject. Chosen by
+# department (HS) and type (IDE), never by course name; eligibility and slots are not checked here.
+GOAL_ELECTIVES = {"GOAL_CIVIL_SERVICES": ("HS%", "IDE")}
+
+
+def coverage(w: World, sid: str, n_blocks: int, n_outside: int) -> dict:
+    """PRN-02 and the rubric's "say when it isn't possible": what this build can't plan for this student, in words,
+    and what it can still offer. `covered` is false only when the week has nothing to check and nothing outside."""
+    p = w.profile(sid)
+    g = w.kg.goals[p.goal_id]
+    covered = bool(n_blocks or n_outside)
+    out = {"covered": covered, "goal": g.name, "electives": []}
+    if covered:
+        return out
+    out["missing"] = (f"There's no skill map for {g.name.lower()} in the knowledge base yet, and no courses on file "
+                      "for your programme, so there's nothing to schedule or check for you this week.")
+    rule = GOAL_ELECTIVES.get(p.goal_id)
+    if rule:
+        with db.cursor() as cur:
+            cur.execute("SELECT id, name, credits FROM kg_courses WHERE id LIKE %s AND course_type = %s ORDER BY id LIMIT 8",
+                        rule)
+            out["electives"] = [{"code": r["id"], "name": r["name"], "credits": float(r["credits"] or 0)}
+                                for r in cur.fetchall()]
+    return out

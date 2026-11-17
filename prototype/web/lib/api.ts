@@ -166,6 +166,12 @@ export type Today = {
   blocks_total: number
   outside: OutsideStep[]
   progress: Points
+  coverage: {
+    covered: boolean
+    goal: string
+    missing?: string
+    electives: { code: string; name: string; credits: number }[]
+  }
 }
 
 export type Course = {

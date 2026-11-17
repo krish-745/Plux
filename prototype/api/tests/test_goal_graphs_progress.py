@@ -103,3 +103,18 @@ def test_a_submit_reports_what_it_earned_and_the_same_question_never_pays_twice(
                 assert again.json()["progress"]["earned"] == 0
             return
     raise AssertionError("no question answered right in the first blocks")
+
+
+def test_every_seed_student_gets_a_step_outside_steps_or_an_honest_not_covered_state(client):
+    client.post("/api/admin/reset")
+    bad = []
+    for s in client.get("/api/students").json():
+        t = client.get(f"/api/students/{s['id']}/today").json()
+        cov = t["coverage"]
+        if not (t["step"] or t["outside"] or t["blocks_total"] or (not cov["covered"] and cov.get("missing"))):
+            bad.append(s["id"])
+    assert not bad, bad[:5]
+    civil = next(s["id"] for s in client.get("/api/students").json() if s["goal_id"] == "GOAL_CIVIL_SERVICES")
+    cov = client.get(f"/api/students/{civil}/today").json()["coverage"]
+    if not cov["covered"]:
+        assert cov["electives"] and all(e["code"].startswith("HS") for e in cov["electives"])
