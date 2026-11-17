@@ -29,6 +29,7 @@ from prototype.api import (
     kg_read,
     onboarding,
     progress,
+    mock,
     perf,
     feedback,
     flags,
@@ -388,6 +389,49 @@ def goals() -> list[dict]:
     kg = world().kg  # a goal is mapped when the graph gives it topics to check or outside steps to take
     return [{"id": g.id, "name": g.name, "mapped": bool(g.targets or kg.ext_goal_targets.get(g.id))}
             for g in kg.goals.values()]
+
+
+@app.get("/api/students/{sid}/mock")
+def mock_test(sid: str) -> dict:
+    """PS 2.4: a timed mock test across this week's topics (mock.py)."""
+    w = world()
+    return mock.build(w, _sid(sid))
+
+
+class MockAnswers(BaseModel):
+    answers: list[Answer] = Field(max_length=mock.SIZE)
+    seconds: float = Field(0, ge=0)  # the whole test, as the client timed it
+
+
+@app.post("/api/students/{sid}/mock/answers")
+def mock_submit(sid: str, body: MockAnswers) -> dict:
+    """Grade the mock on the server; exam-strength evidence; one re-plan. Readiness before and after is returned."""
+    w = world()
+    _sid(sid)
+    wk = views.week(w, sid)
+    topic_of = {it["id"]: (b["topic"], it) for b in wk["blocks"] for it in b["items"]}
+    before = views.readiness(w, sid)
+    last_event = w._event_id
+    graded, results, seen = [], [], set()
+    for a in body.answers:
+        if a.item_id not in topic_of:
+            raise HTTPException(400, f"{a.item_id} isn't in this week's plan")
+        qid = kg_read.question_id(a.item_id)
+        k = kg_read.key_for(qid)
+        if qid in seen or k is None:
+            continue
+        seen.add(qid)
+        correct = grading.grade(k[0], a.response) if a.response is not None else False
+        topic, it = topic_of[a.item_id]
+        graded.append({"micro": topic, "item": it, "correct": correct, "minutes": round(a.seconds / 60.0, 2)})
+        results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
+                        "correct": correct, **kg_read.item_reveal(a.item_id)})
+    out = w.submit_mock(sid, graded)
+    right = sum(1 for r in results if r["correct"])
+    return {"results": results, "right": right, "of": len(results), "minutes": round(body.seconds / 60.0, 1),
+            "within_time": body.seconds <= mock.MINUTES * 60 + 30, "before": before, "after": views.readiness(w, sid),
+            "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None,
+            "progress": progress.compute(w, sid, since_event=last_event)}
 
 
 class OutsideTick(BaseModel):
