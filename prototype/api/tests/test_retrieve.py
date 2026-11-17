@@ -221,3 +221,35 @@ def test_past_questions_carry_exam_and_year_sources():
     assert any(q["sources"][0]["exam"] in ("ESE", "MSE") and q["sources"][0]["year"] for q in qs)
     assert retrieve.asks_past_questions("any past papers on binary trees?")
     assert not retrieve.asks_past_questions("what is a binary tree")
+
+
+# ---- Search over all three levels (find_nodes, tech-1 17 Nov) ----
+
+def _is_l2(node):  # a topic directly under a course or a Skill Map area
+    return bool(_q("""SELECT 1 FROM kg_edges e JOIN kg_nodes t ON t.id = e.src AND t.kind = 'topic'
+                      JOIN kg_nodes p ON p.id = e.dst AND p.kind IN ('course', 'area')
+                      WHERE e.src = %s AND e.type = 'part_of'""", node))
+
+
+def test_find_nodes_puts_the_named_level_first():
+    assert [(r["level"], r["id"]) for r in retrieve.find_nodes("cs", "sorting", 1)] == [(2, "sorting")]
+    assert [(r["level"], r["id"]) for r in retrieve.find_nodes("cs", "insertion sort", 1)] == [(3, "insertion_sort")]
+    assert [(r["level"], r["id"]) for r in retrieve.find_nodes("cs", "Algorithm", 1)] == [(1, "CSX06")]
+
+
+def test_find_nodes_levels_are_real_levels_and_middle_groups_never_show():
+    rows = retrieve.find_nodes("cs", "sorts sorting graph algorithms search trees", 40)
+    assert rows and {r["level"] for r in rows} <= {1, 2, 3}
+    assert all(_is_l2(r["id"]) for r in rows if r["level"] == 2)  # "Elementary sorts" (a middle group) is not an L2
+    assert all(_q("SELECT 1 FROM kg_skills WHERE id = %s", r["id"]) for r in rows if r["level"] == 3)
+    l1 = [r["id"] for r in rows if r["level"] == 1]
+    assert all(_q("""SELECT 1 FROM kg_edges e JOIN kg_nodes t ON t.id = e.src AND t.kind = 'topic'
+                     WHERE e.dst = %s AND e.type = 'part_of'""", i) for i in l1)  # an L1 holds topics
+
+
+def test_find_nodes_stays_in_its_graph_and_merges_with_tags():
+    assert all(r["graph"] == "founder" for r in retrieve.find_nodes("founder", "sorting binary tree pricing", 20))
+    both = retrieve.find_nodes(["cs", "founder"], "pricing", 10)
+    assert {"cs", "founder"} >= {r["graph"] for r in both} and len({r["id"] for r in both}) == len(both)
+    assert [r["rank"] for r in both] == sorted((r["rank"] for r in both), reverse=True)
+    assert retrieve.find_nodes("cs", "") == [] and retrieve.find_nodes("cs", "?!") == []

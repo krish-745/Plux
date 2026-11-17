@@ -255,6 +255,72 @@ def find_skill(graph: str | list[str], text: str) -> str | None:
     return rows[0]["id"] if rows else None
 
 
+# ---------------- Search over all three levels (tech-1, 17 Nov) ----------------
+# One ranked list over L1 (course or Skill Map area), L2 (a topic directly under an L1) and L3 (a skill). Each row's own
+# name is weight A, so the level whose name the words match comes first; its parent or children are weight C context:
+#   L3: L3 name (A) · aliases (B) · its L2 names (C)
+#   L2: L2 name (A) · its L3 names (C)
+#   L1: L1 name (A) · its L2 names (C)
+# The rank adds a name fit (how much of the row's own name the query covers), so a query that is a topic's name finds
+# that topic before longer skill names that contain it ("NoSQL" -> the NoSQL topic, then "NoSQL stores: HBase, ...").
+# Keyword only for now; the same text is what gets embedded if R7c goes ahead, and RRF then merges the two lists.
+_NODE_ROWS = """
+WITH RECURSIVE
+l1 AS (SELECT n.id, coalesce(c.name, t.name) AS name, n.graph FROM kg_nodes n
+         LEFT JOIN kg_courses c ON c.id = n.id LEFT JOIN kg_topics t ON t.id = n.id
+       WHERE n.kind IN ('course', 'area') AND n.graph = ANY(%(g)s)),
+l2 AS (SELECT DISTINCT t.id, t.name, n.graph, e.dst AS l1 FROM kg_topics t
+         JOIN kg_nodes n ON n.id = t.id AND n.kind = 'topic' AND n.graph = ANY(%(g)s)
+         JOIN kg_edges e ON e.src = t.id AND e.type = 'part_of' JOIN l1 ON l1.id = e.dst),
+-- shortcut: data from before 4.1's ad05f34 can put a middle topic between a skill and its L2, so climb up to 4 hops;
+-- once the three-level kg is synced here every skill is one hop from its L2
+up (skill, node, d) AS (
+  SELECT e.src, e.dst, 1 FROM kg_edges e JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill' AND s.graph = ANY(%(g)s)
+  WHERE e.type = 'part_of'
+  UNION ALL
+  SELECT u.skill, e.dst, u.d + 1 FROM up u JOIN kg_edges e ON e.src = u.node AND e.type = 'part_of'
+  WHERE u.d < 4 AND NOT EXISTS (SELECT 1 FROM l2 WHERE l2.id = u.node)),
+sk AS (SELECT DISTINCT u.skill, l2.id AS l2, l2.name AS l2_name FROM up u JOIN l2 ON l2.id = u.node),
+l3_ctx AS (SELECT skill, string_agg(DISTINCT l2_name, ' ') AS ctx FROM sk GROUP BY skill),
+l2_ctx AS (SELECT sk.l2, string_agg(k.name, ' ') AS ctx FROM sk JOIN kg_skills k ON k.id = sk.skill GROUP BY sk.l2),
+l1_ctx AS (SELECT l1, string_agg(DISTINCT name, ' ') AS ctx FROM l2 GROUP BY l1),
+rows AS (
+  SELECT k.id, 3 AS level, n.graph, k.name, k.name AS a, array_to_string(k.aliases, ' ') AS b, x.ctx AS c
+  FROM kg_skills k JOIN kg_nodes n ON n.id = k.id AND n.kind = 'skill' LEFT JOIN l3_ctx x ON x.skill = k.id
+  WHERE n.graph = ANY(%(g)s)
+  UNION ALL
+  SELECT t.id, 2, t.graph, t.name, t.name, NULL, x.ctx
+  FROM (SELECT DISTINCT id, name, graph FROM l2) t LEFT JOIN l2_ctx x ON x.l2 = t.id
+  UNION ALL
+  SELECT l1.id, 1, l1.graph, l1.name, l1.name, NULL, x.ctx FROM l1 JOIN l1_ctx x ON x.l1 = l1.id),  -- with topics only:
+  -- an external resource collection is a course with resources and no topics, so it isn't an L1
+docs AS (SELECT id, level, graph, name, to_tsvector('{cfg}', name) AS nv,
+                setweight(to_tsvector('{cfg}', a), 'A') || setweight(to_tsvector('{cfg}', coalesce(b, '')), 'B')
+                || setweight(to_tsvector('{cfg}', coalesce({c}, '')), 'C') AS v FROM rows)
+SELECT r.id, r.level, r.graph, r.name, {rank} AS rank FROM docs r, (SELECT to_tsquery('{cfg}', %(q)s) AS q) q
+WHERE r.v @@ q.q ORDER BY rank DESC, r.level DESC, r.id LIMIT %(k)s"""
+# rank + 2 x name fit: rank_fit2 in evals/sources/levels_eval.py, the best of the variants it compares
+NODE_RANK = "ts_rank(r.v, q.q) + 2 * ts_rank(r.nv, q.q, 2)"
+
+
+def find_nodes(graph: str | list[str], text: str, limit: int = 10, config: str | None = None,
+               mode: str | None = None) -> list[dict]:
+    """Full-text search over courses/areas (level 1), topics (2) and skills (3) in one ranked list. `graph` may be a
+    list (R1): rows merge by rank. Each row: id, level, graph, name, rank."""
+    if isinstance(graph, (list, tuple)):
+        return merge([find_nodes(g, text, limit, config, mode) for g in graph], limit)
+    config, mode = config or FTS_CONFIG, mode or FTS_MODE
+    if config not in ("english", "simple"):
+        raise ValueError(config)
+    q = _tsquery(text or "", mode)
+    if not q:
+        return []
+    with db.cursor() as cur:
+        sql = _NODE_ROWS.format(cfg=config, rank=NODE_RANK, c="c")
+        cur.execute(sql, {"g": list(visible(graph)), "q": q, "k": limit})
+        return [{**dict(r), "rank": float(r["rank"])} for r in cur.fetchall()]
+
+
 # ---------------- L6: course facts ----------------
 
 _CODE = re.compile(r"\b([A-Za-z]{2,3}\d{3,4}|[A-Za-z]{2,3}X\d{2})\b")
