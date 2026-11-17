@@ -71,7 +71,21 @@ def items_by_micro(w: World) -> dict[str, list[D.Item]]:
     return _items_by_micro(id(w.kg))
 
 
-def subjects(w: World, goal_id: str | None) -> list[dict]:
+COVERED = ("B.Tech in Computer Science and Engineering", "B.Tech in Mechanical Engineering")  # curricula in the KB
+
+
+def _courses(w: World, programme: str | None):
+    """The student's own programme's catalogue (programmes.view): the planner graph holds CSE and Mechanical."""
+    from prototype.api import programmes
+
+    return programmes.view(w.kg, programme or w.kg.programme).courses
+
+
+def _prog(w: World, facts: dict) -> str:
+    return ((facts.get("background") or {}).get("value") or {}).get("programme") or w.kg.programme
+
+
+def subjects(w: World, goal_id: str | None, programme: str | None = None) -> list[dict]:
     """The goal's subjects: catalogue courses that teach the goal's topics, most relevant first, with how many
     auto-gradable questions they have. A subject can be checked if it has 3 or more questions on 2 or more topics."""
     goal = w.kg.goals.get(goal_id or "")
@@ -80,7 +94,7 @@ def subjects(w: World, goal_id: str | None) -> list[dict]:
     names = kg_read.course_names()
     ibm = items_by_micro(w)
     rows = []
-    for c in w.kg.courses.values():
+    for c in _courses(w, programme).values():
         topics = [m for m, d in c.teaches.items() if d >= 0.5 and m in goal.targets]
         if not topics:
             continue
@@ -101,24 +115,24 @@ def subjects(w: World, goal_id: str | None) -> list[dict]:
     return rows
 
 
-def past_cores(w: World, semester: int) -> list[dict]:
+def past_cores(w: World, semester: int, programme: str | None = None) -> list[dict]:
     """Core courses of the programme's earlier semesters: shown pre-ticked as passed (source: assumed)."""
     names = kg_read.course_names()
-    out = [c for c in w.kg.courses.values() if c.course_type == "Core" and c.semester and c.semester < semester]
+    out = [c for c in _courses(w, programme).values() if c.course_type == "Core" and c.semester and c.semester < semester]
     out.sort(key=lambda c: (c.semester, c.code))
     return [{"code": c.code, "name": (names.get(c.code) or {}).get("name") or c.title, "semester": c.semester,
              "credits": float(c.credits)} for c in out]
 
 
 @router.get("/options")
-def options(semester: int | None = None, goal_id: str | None = None) -> dict:
+def options(semester: int | None = None, goal_id: str | None = None, programme: str | None = None) -> dict:
     """What the onboarding screens offer. `semester` adds the earlier core courses; `goal_id` adds its subjects."""
     w = world()
     goals = [{"id": g.id, "name": g.name, "mapped": bool(g.targets)} for g in w.kg.goals.values()]  # checkable
     mapped = [g for g in goals if g["mapped"]]
     out = {
-        "programmes": [{"name": w.kg.programme, "covered": True}],
-        "programmes_note": "Funda plans one programme in depth for now. Other programmes are coming.",
+        "programmes": [{"name": n, "covered": True} for n in COVERED],
+        "programmes_note": "Funda plans these two programmes in depth for now. Others are coming.",
         "semesters": list(range(1, 9)),
         "goals": goals,
         "mapped_goals": mapped,
@@ -129,11 +143,11 @@ def options(semester: int | None = None, goal_id: str | None = None) -> dict:
     if semester is not None:
         if not 1 <= semester <= 8:
             raise HTTPException(422, "semester must be 1 to 8")
-        out["past_cores"] = past_cores(w, semester)
+        out["past_cores"] = past_cores(w, semester, programme)
     if goal_id is not None:
         if goal_id not in w.kg.goals:
             raise HTTPException(404, f"unknown goal {goal_id!r}")
-        out["subjects"] = subjects(w, goal_id)[:SUBJECTS_SHOWN]
+        out["subjects"] = subjects(w, goal_id, programme)[:SUBJECTS_SHOWN]
     return out
 
 
@@ -265,9 +279,9 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
             return {"name": Who(**raw).name}, "you_said"
         if step == "background":
             v = Background(**raw)
-            if v.programme != w.kg.programme:
-                raise HTTPException(422, f"only {w.kg.programme} is covered for now")
-            allowed = {c["code"] for c in past_cores(w, v.semester)}
+            if v.programme not in COVERED:
+                raise HTTPException(422, f"only {' and '.join(COVERED)} are covered for now")
+            allowed = {c["code"] for c in past_cores(w, v.semester, v.programme)}
             bad = sorted(set(v.not_passed) - allowed)
             if bad:
                 raise HTTPException(422, f"not an earlier core course: {', '.join(bad)}")
@@ -294,7 +308,7 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
             return {"choice": v.choice, "plan_goal": v.choice}, "you_said"
         if step == "claims":
             v = Claims(**raw)
-            offered = {s["code"] for s in subjects(w, _plan_goal(facts))[:SUBJECTS_SHOWN]}
+            offered = {s["code"] for s in subjects(w, _plan_goal(facts), _prog(w, facts))[:SUBJECTS_SHOWN]}
             levels = {c: lv for c, lv in v.levels.items() if lv in CLAIM_LEVELS}
             bad = sorted(set(levels) - offered)
             if bad:
@@ -332,10 +346,10 @@ def _offered(step: str, value: dict, facts: dict, w: World) -> list[dict] | None
             return [{"group": "Agreed to", "options": [{"id": "adult", "name": "I'm 18 or over"},
                                                        {"id": "store_answers", "name": "Funda may keep my answers"}]}]
         if step == "background":
-            return [{"group": "Programme", "options": [{"id": w.kg.programme, "name": w.kg.programme}]},
+            return [{"group": "Programme", "options": [{"id": value["programme"], "name": value["programme"]}]},
                     {"group": "Semester", "options": [{"id": str(n), "name": str(n)} for n in range(1, 9)]},
                     {"group": "Earlier core courses (pre-ticked as passed)",
-                     "options": [{"id": c["code"], "name": c["name"]} for c in past_cores(w, value["semester"])]}]
+                     "options": [{"id": c["code"], "name": c["name"]} for c in past_cores(w, value["semester"], value["programme"])]}]
         if step == "goals":
             return [{"group": "Goals", "options": [{"id": g.id, "name": g.name} for g in w.kg.goals.values()]
                      + [{"id": "not_sure", "name": "Not sure yet"}]}]
@@ -344,7 +358,7 @@ def _offered(step: str, value: dict, facts: dict, w: World) -> list[dict] | None
                                                                   for g in w.kg.goals.values() if g.targets]}]
         if step == "claims":
             return [{"group": "Subjects", "options": [{"id": s["code"], "name": s["name"]}
-                                                      for s in subjects(w, _plan_goal(facts))[:SUBJECTS_SHOWN]]},
+                                                      for s in subjects(w, _plan_goal(facts), _prog(w, facts))[:SUBJECTS_SHOWN]]},
                     {"group": "Level", "options": [{"id": "a_little", "name": "A little"},
                                                    {"id": "comfortable", "name": "Comfortable"}]}]
         if step == "time":
@@ -372,7 +386,7 @@ def save_step(draft_id: str, body: Step) -> dict:
         facts.pop("sharpen", None)
         facts.pop("claims", None)
     if body.step == "background":
-        facts["passed"] = {"value": sorted({c["code"] for c in past_cores(w, value["semester"])}
+        facts["passed"] = {"value": sorted({c["code"] for c in past_cores(w, value["semester"], value["programme"])}
                                            - set(value["not_passed"])), "source": "assumed"}
     _save(draft_id, facts=facts, check_state=cs)
     return {"saved": body.step, "next_step": _next_step(facts, cs)}
@@ -394,7 +408,7 @@ def _subjects_to_check(w: World, facts: dict) -> list[D.Subject]:
     """Up to four subjects, claimed ones first, then passed courses, each by relevance to the goal.
     A passed course is checked too: completing a course is not the same as being able to do it (PS 2.4)."""
     goal = _plan_goal(facts)
-    rows = [r for r in subjects(w, goal) if r["checkable"]]
+    rows = [r for r in subjects(w, goal, _prog(w, facts)) if r["checkable"]]
     claims = ((facts.get("claims") or {}).get("value") or {}).get("levels", {})
     passed = set(((facts.get("passed") or {}).get("value")) or [])
     first = [r for r in rows if r["code"] in claims and r["code"] not in passed]
@@ -597,7 +611,7 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
     sem = int(bg["semester"])
     profile = StudentProfile(
         student_id=student_id,
-        programme=w.kg.programme,
+        programme=bg.get("programme") or w.kg.programme,
         year=(sem + 1) // 2,
         cgpa=float(bg["cgpa"]) if v2 and bg.get("cgpa") is not None else 0.0,
         cgpa_known=bool(v2 and bg.get("cgpa") is not None),  # v1: asked in Stage B
@@ -654,7 +668,7 @@ def reveal(w: World, sid: str, facts: dict, subs: list[D.Subject], cs: dict) -> 
     checked = summary(subs, cs)
     checked_codes = {c["code"] for c in checked}
     claims = ((facts.get("claims") or {}).get("value") or {}).get("levels", {})
-    names = {r["code"]: r["name"] for r in subjects(w, goal)}
+    names = {r["code"]: r["name"] for r in subjects(w, goal, _prog(w, facts))}
     said = [{"code": c, "name": names.get(c, c), "level": lv} for c, lv in claims.items() if c not in checked_codes]
     sem = views.semester(w, sid)
     now = next((s for s in sem["semesters"] if s["current"]), None)

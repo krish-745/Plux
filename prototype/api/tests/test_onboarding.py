@@ -31,12 +31,12 @@ def _wrong(item_id, fmt, options):
     return str(float(key.correct) + 1000)
 
 
-def _start(client, semester=3, goal="GOAL_SDE", claims=None, not_passed=(), name="Asha"):
+def _start(client, semester=3, goal="GOAL_SDE", claims=None, not_passed=(), name="Asha", programme=PROGRAMME):
     d = client.post("/api/onboarding").json()["id"]
     steps = [
         ("consent", {"adult": True, "store_answers": True}),
         ("who", {"name": name}),
-        ("background", {"programme": PROGRAMME, "semester": semester, "not_passed": list(not_passed)}),
+        ("background", {"programme": programme, "semester": semester, "not_passed": list(not_passed)}),
         ("goals", {"lead": goal, "others": []}),
     ]
     for step, value in steps:
@@ -227,3 +227,24 @@ def test_bad_answers_are_refused_plainly(client, step, value):
     d = client.post("/api/onboarding").json()["id"]
     r = client.patch(f"/api/onboarding/{d}", json={"step": step, "value": value})
     assert r.status_code == 422
+
+
+ME = "B.Tech in Mechanical Engineering"
+
+
+def test_a_new_mechanical_student_onboards_onto_the_mechanical_curriculum_and_cse_sees_no_me_courses(client):
+    from prototype.api.engine import world
+
+    own = world().kg.seed["course_programmes"]  # first-year courses are shared by every programme
+    cse = client.get("/api/onboarding/options?semester=5").json()
+    assert cse["past_cores"] and all("cse" in own[c["code"]] for c in cse["past_cores"])
+    me = client.get(f"/api/onboarding/options?semester=5&programme={ME}").json()
+    assert me["past_cores"] and all("me" in own[c["code"]] for c in me["past_cores"])
+    assert {c["code"] for c in me["past_cores"]} != {c["code"] for c in cse["past_cores"]}
+    d = _start(client, semester=3, programme=ME, claims={})
+    _run_check(client, d)
+    out = _finish(client, d)
+    sid = out["student_id"]
+    sem = client.get(f"/api/students/{sid}/plan/semester").json()
+    codes = [c["code"] for s in sem["semesters"] for c in s["courses"]]
+    assert sum(c.startswith("ME") for c in codes) >= len(codes) // 2, codes[:8]

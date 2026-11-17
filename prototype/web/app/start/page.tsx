@@ -180,10 +180,12 @@ export default function Start() {
 
   // Options depend on the semester and the goal. Until the ones for the current answers arrive, the steps that use
   // them wait, so Claims never shows the last goal's subjects (or none) with a live Continue.
-  const optsKey = `${semester ?? ""}|${planGoal ?? ""}`
+  const programme = facts.background?.value?.programme as string | undefined
+  const optsKey = `${semester ?? ""}|${planGoal ?? ""}|${programme ?? ""}`
   React.useEffect(() => {
     const q = new URLSearchParams()
     if (semester) q.set("semester", String(semester))
+    if (programme) q.set("programme", programme)
     if (planGoal) q.set("goal_id", planGoal)
     let live = true
     api<Options>(`onboarding/options${q.size ? `?${q}` : ""}`)
@@ -192,7 +194,7 @@ export default function Start() {
     return () => {
       live = false
     }
-  }, [semester, planGoal, optsKey])
+  }, [semester, planGoal, programme, optsKey])
   const opts = loaded?.key === optsKey ? loaded.opts : null
   const needsOpts = ["background", "goals", "sharpen", "claims", "check", "time", "voice"].includes(step)
 
@@ -420,32 +422,49 @@ function Who({ initial, busy, onNext }: { initial: string; busy: boolean; onNext
 
 function Background({ opts, initial, busy, onNext }: {
   opts: Options
-  initial?: { semester?: number; not_passed?: string[] }
+  initial?: { programme?: string; semester?: number; not_passed?: string[] }
   busy: boolean
   onNext: (v: { programme: string; semester: number; not_passed: string[] }) => void
 }) {
   const [sem, setSem] = React.useState<number | undefined>(initial?.semester)
   const [notPassed, setNotPassed] = React.useState<string[]>(initial?.not_passed ?? [])
   const [cores, setCores] = React.useState<Core[] | null>(null)
+  const [programme, setProgramme] = React.useState<string>(initial?.programme ?? opts.programmes[0]?.name ?? "")
   React.useEffect(() => {
     if (!sem) return
     let live = true
-    api<Options>(`onboarding/options?semester=${sem}`).then((o) => live && setCores(o.past_cores ?? []))
+    setCores(null)
+    api<Options>(`onboarding/options?semester=${sem}&programme=${encodeURIComponent(programme)}`).then(
+      (o) => live && setCores(o.past_cores ?? []),
+    )
     return () => {
       live = false
     }
-  }, [sem])
-  const programme = opts.programmes[0]?.name ?? ""
+  }, [sem, programme])
   const bySem = (cores ?? []).reduce<Record<number, Core[]>>((acc, c) => ((acc[c.semester] ??= []).push(c), acc), {})
   return (
     <Card>
       <CardHeader>
         <CardTitle className="font-heading text-2xl">Where are you in your degree?</CardTitle>
-        <CardDescription>
-          {programme}. {opts.programmes_note}
-        </CardDescription>
+        <CardDescription>{opts.programmes_note}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
+        <FieldSet>
+          <FieldLegend variant="label">Your programme</FieldLegend>
+          <div className="flex flex-wrap gap-2">
+            {opts.programmes.map((p) => (
+              <Button
+                key={p.name}
+                type="button"
+                variant={programme === p.name ? "default" : "outline"}
+                aria-pressed={programme === p.name}
+                onClick={() => setProgramme(p.name)}
+              >
+                {p.name.replace("B.Tech in ", "")}
+              </Button>
+            ))}
+          </div>
+        </FieldSet>
         <FieldSet>
           <FieldLegend variant="label">Which semester are you in now?</FieldLegend>
           <ToggleGroup
