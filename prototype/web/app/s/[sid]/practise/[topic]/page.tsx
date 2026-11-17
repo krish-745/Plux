@@ -36,6 +36,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { AnswerControl } from "@/components/funda/answer-control"
+import { Earned } from "@/components/funda/progress-bits"
 import { ChangeCard } from "@/components/funda/change-card"
 import { PastPapers } from "@/components/funda/past-papers"
 import { SourceChips } from "@/components/funda/source-chip"
@@ -167,6 +168,8 @@ function Results({
             : "No answers were recorded as evidence, so your plan stays as it was."}
         </p>
       </header>
+
+      {out.progress && <Earned p={out.progress} />}
 
       {out.moved && (
         <div className="rounded-lg border p-3 text-sm" role="status">

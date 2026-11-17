@@ -19,6 +19,8 @@ import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
 import { dayLabel, del, pct, type Model, type TopicRow } from "@/lib/api"
 import { refreshAll, useApi } from "@/lib/use-api"
+import { Heatmap, StreakPoints } from "@/components/funda/progress-bits"
+import type { Points } from "@/lib/api"
 
 const FILTERS = [
   { v: "goal", label: "For your goal" },
@@ -95,6 +97,7 @@ function TopicCard({ t }: { t: TopicRow }) {
 export default function YouPage() {
   const { sid } = useStudent()
   const { data, error, reload } = useApi<Model>(`students/${sid}/model`)
+  const { data: pts } = useApi<Points>(`students/${sid}/progress`)
   const [filter, setFilter] = React.useState("goal")
   useDockContext({ screen: "you" })
 
@@ -169,6 +172,18 @@ export default function YouPage() {
       </section>
 
       <aside className="flex flex-col gap-6" aria-label="Evidence and memory">
+        {pts && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Proof by day</CardTitle>
+              <CardDescription>A square fills when you pass a check that day.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              <StreakPoints p={pts} />
+              <Heatmap p={pts} />
+            </CardContent>
+          </Card>
+        )}
         <Card>
           <CardHeader>
             <CardDescription>Ready for {r.goal}</CardDescription>

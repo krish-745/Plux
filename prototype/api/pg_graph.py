@@ -188,4 +188,7 @@ def make_world(program: str = "cse", goals_from: str = "kg", conn=None):
     cards = R.load_cards()
     idx = R.GraphIndex(g)
     c2l = R.card_leaves(cards, idx)
-    return KnowledgeGraph(R.build_seed(g, cards, goals_from, slots=elective_slots(program, conn))), c2l
+    from prototype.api import goal_graphs
+
+    seed = R.build_seed(g, cards, goals_from, slots=elective_slots(program, conn))
+    return KnowledgeGraph(goal_graphs.merge_into(seed)), c2l  # founder and design goals' outside material

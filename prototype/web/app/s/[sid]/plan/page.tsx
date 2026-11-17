@@ -22,6 +22,7 @@ import {
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { PathView } from "@/components/funda/path-view"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useRunAction } from "@/components/funda/actions"
 import { ChangeCard } from "@/components/funda/change-card"
@@ -351,7 +352,7 @@ function PlanInner() {
   const { sid } = useStudent()
   const params = useSearchParams()
   const router = useRouter()
-  const tab = params.get("tab") ?? "semester"
+  const tab = params.get("tab") ?? "path"
   useDockContext({ screen: "plan" })
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -361,10 +362,14 @@ function PlanInner() {
         </h1>
         <Tabs value={tab} onValueChange={(v) => router.replace(`/s/${sid}/plan?tab=${v}`, { scroll: false })}>
           <TabsList>
+            <TabsTrigger value="path">Path</TabsTrigger>
             <TabsTrigger value="semester">Semesters</TabsTrigger>
             <TabsTrigger value="week">This week</TabsTrigger>
             <TabsTrigger value="history">Changes</TabsTrigger>
           </TabsList>
+          <TabsContent value="path" className="pt-4">
+            <PathView sid={sid} />
+          </TabsContent>
           <TabsContent value="semester" className="pt-4">
             <SemesterTab sid={sid} />
           </TabsContent>

@@ -28,6 +28,7 @@ from prototype.api import (
     grading,
     kg_read,
     onboarding,
+    progress,
     perf,
     feedback,
     flags,
@@ -247,6 +248,7 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         raise HTTPException(422, f"this block has {len(items)} items; got {len(body.answers)} answers")
     results, graded = [], []
     shown_before = views.shown_this_week(w, sid)
+    points_before = progress.compute(w, sid)["points"]  # PTS: the finish screen shows what this block earned
     held_now = flags.held_questions(sid)  # S6: flagged generated questions
     moved_before = strength.snapshot(w, sid, topic)  # S4
     seen_q: set[str] = set()
@@ -278,7 +280,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
     return {"results": results, "recorded": len(graded) - n_held, "changed": out.get("changed", False),
             "version": out["version"], "triggers": [reasons.slug(t) for t in out.get("triggers", [])],
             "invalid": out.get("invalid"), "change": card,
-            "moved": strength.moved(topic, moved_before, strength.snapshot(w, sid, topic), n_held) if graded else None}
+            "moved": strength.moved(topic, moved_before, strength.snapshot(w, sid, topic), n_held) if graded else None,
+            "progress": (pg := progress.compute(w, sid)) | {"earned": pg["points"] - points_before}}
 
 
 class HintReq(BaseModel):
@@ -382,7 +385,30 @@ def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
 
 @app.get("/api/goals")
 def goals() -> list[dict]:
-    return [{"id": g.id, "name": g.name, "mapped": bool(g.targets)} for g in world().kg.goals.values()]
+    kg = world().kg  # a goal is mapped when the graph gives it topics to check or outside steps to take
+    return [{"id": g.id, "name": g.name, "mapped": bool(g.targets or kg.ext_goal_targets.get(g.id))}
+            for g in kg.goals.values()]
+
+
+class OutsideTick(BaseModel):
+    done: bool = True
+
+
+@app.get("/api/students/{sid}/progress")
+def student_progress(sid: str) -> dict:
+    w = world()
+    return progress.compute(w, _sid(sid))
+
+
+@app.post("/api/students/{sid}/outside/{skill}")
+def outside_tick(sid: str, skill: str, body: OutsideTick) -> dict:
+    """OUT-03: "I did this" on an outside step. Weak evidence ("you said so"), kept beside the engine, never in it."""
+    w = world()
+    _sid(sid)
+    if skill not in w.kg.ext_skills:
+        raise HTTPException(404, "that isn't an outside step in your plan")
+    progress.set_outside(sid, skill, body.done, w.clock(sid))
+    return {"skill": skill, "done": body.done}
 
 
 # ---------------- the Professor ----------------

@@ -10,6 +10,32 @@ export type Readiness = {
   proven: number
   practising: number
   has_topic_map: boolean
+  outside_total?: number
+  outside_done?: number
+}
+
+// PTS (product.md 8.2): computed on the server from the answer record; never a stored counter
+export type Points = {
+  points: number
+  streak: number
+  longest: number
+  multiplier: number
+  studied_today: boolean
+  broken: boolean
+  heatmap: { day: number; checks: number }[]
+  this_week: { checks: number; topics: number }
+  earned?: number
+}
+
+// OUT (product.md 8.4): a step done away from Funda, from the goal's outside material
+export type OutsideStep = {
+  skill: string
+  name: string
+  area: string
+  w: number
+  done: boolean
+  due_day: number
+  resources: { id: string; role: string; title: string; url: string; licence: string | null; course: string }[]
 }
 
 export type Student = {
@@ -138,6 +164,8 @@ export type Today = {
   week_minutes: number
   blocks_open: number
   blocks_total: number
+  outside: OutsideStep[]
+  progress: Points
 }
 
 export type Course = {
@@ -173,6 +201,7 @@ export type WeekPlan = {
   no_material: { topic: string; name: string }[]
   no_material_count: number
   deferred: unknown[]
+  outside?: OutsideStep[]
 }
 
 export type Progress = {
@@ -259,6 +288,7 @@ export type Result = {
 }
 
 export type SubmitOut = {
+  progress?: Points
   results: Result[]
   recorded: number
   changed: boolean

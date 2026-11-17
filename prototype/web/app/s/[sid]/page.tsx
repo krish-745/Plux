@@ -14,6 +14,7 @@ import { Progress } from "@/components/ui/progress"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ChangeCard } from "@/components/funda/change-card"
 import { ErrorState, Loading } from "@/components/funda/states"
+import { OutsideSteps, Ring, StreakLine, StreakPoints } from "@/components/funda/progress-bits"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
 import { dayLabel, pct, type Block, type Readiness, type Today } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
@@ -81,36 +82,39 @@ function StepCard({ sid, step }: { sid: string; step: Block }) {
 }
 
 function ReadinessCard({ r }: { r: Readiness }) {
+  // HOME-05: the ring is the real scoreboard (PTS-13). A goal whose material is all outside shows its outside steps.
+  const outside = r.outside_total ?? 0
+  const share = r.has_topic_map ? r.proven_share : outside ? (r.outside_done ?? 0) / outside : 0
   return (
     <Card>
       <CardHeader>
         <CardDescription>Ready for your goal</CardDescription>
         <CardTitle className="font-heading text-lg">{r.goal}</CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        {r.has_topic_map ? (
+      <CardContent className="flex flex-col items-center gap-3">
+        {r.has_topic_map || outside ? (
           <>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="num font-heading text-3xl font-semibold">{pct(r.proven_share)}</span>
-              <span className="text-xs text-muted-foreground">of what the goal needs, proven</span>
-            </div>
-            <Progress value={r.proven_share * 100} aria-label="Share of the goal's topics proven" />
-            <dl className="grid grid-cols-3 gap-2 text-sm">
-              <div>
-                <dt className="text-xs text-muted-foreground">Proven</dt>
-                <dd className="num font-medium">{r.proven}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-muted-foreground">Practising</dt>
-                <dd className="num font-medium">{r.practising}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-muted-foreground">Topics</dt>
-                <dd className="num font-medium">{r.topics.toLocaleString()}</dd>
-              </div>
-            </dl>
-            <p className="text-xs text-muted-foreground">
-              Proven means your answers met the bar, not that you said so. It takes several checks.
+            <Ring
+              value={share}
+              label={pct(share)}
+              sub={r.has_topic_map ? "proven" : "outside steps done"}
+            />
+            <p className="num text-center text-sm">
+              {r.has_topic_map ? (
+                <>
+                  <span className="font-medium">{r.proven}</span> of {r.topics.toLocaleString()} topics proven
+                  {r.practising > 0 && <span className="text-muted-foreground"> · {r.practising} in progress</span>}
+                </>
+              ) : (
+                <>
+                  <span className="font-medium">{r.outside_done ?? 0}</span> of {outside} outside steps done
+                </>
+              )}
+            </p>
+            <p className="text-center text-xs text-muted-foreground">
+              {r.has_topic_map
+                ? "Proven means your answers met the bar. It takes a few checks, so it grows steadily."
+                : "These are ticked by you, so they count as “you said so” until a check exists for them."}
             </p>
           </>
         ) : (
@@ -147,6 +151,10 @@ export default function TodayPage() {
             <h1 id="today-h" className="text-3xl font-semibold">
               Today
             </h1>
+            <StreakPoints p={data.progress} className="mt-1" />
+            <p className="text-xs text-muted-foreground">
+              <StreakLine p={data.progress} />
+            </p>
           </div>
           <div className="flex flex-col items-end gap-1">
             <span id="minutes-label" className="text-xs text-muted-foreground">
@@ -205,14 +213,30 @@ export default function TodayPage() {
           </div>
         )}
 
+        {data.outside.length > 0 && (
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-0.5">
+              <h2 className="text-lg font-semibold">Outside steps this week</h2>
+              <p className="text-sm text-muted-foreground">
+                Your goal needs these, and the best material for them lives outside Funda. Tick one when you&apos;ve done it.
+              </p>
+            </div>
+            <OutsideSteps sid={sid} steps={data.outside} limit={3} onChange={reload} />
+            {data.outside.length > 3 && (
+              <Button variant="link" className="self-start px-0" render={<Link href={`/s/${sid}/plan?tab=path`} />}>
+                See all {data.outside.length} on your path
+              </Button>
+            )}
+          </div>
+        )}
+
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">What changed in your plan</h2>
           {data.changes.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nothing yet. Your first answers will move it.</p>
           ) : (
             <>
-              <ChangeCard change={data.changes[0]} />
-              {data.changes.slice(1, 3).map((c) => (
+              {data.changes.slice(0, 2).map((c) => (
                 <ChangeCard key={c.version} change={c} compact />
               ))}
               <Button variant="link" className="self-start px-0" render={<Link href={`/s/${sid}/plan?tab=history`} />}>

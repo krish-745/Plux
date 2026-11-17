@@ -7,6 +7,7 @@ from experiments.prototype_1.kt_engine import GATE_N
 from experiments.prototype_1.stats import sigmoid
 
 from prototype.api import db, feedback, kg_read, reasons, retrieve, sources, strength
+from prototype.api import progress as pts
 from prototype.api.engine import World
 from prototype.api.explain import cached, goal_name, humanize, template_for, topic_name
 
@@ -56,6 +57,9 @@ def readiness(w: World, sid: str) -> dict:
         "proven": sum(1 for t in g.targets if t in states and states[t].proficiency_demonstrated),
         "practising": practising,
         "has_topic_map": bool(g.targets),
+        # the goal's outside steps (no questions yet): ticked ones are "you said so", never proven (OUT-03)
+        "outside_total": len(ext := w.kg.ext_goal_targets.get(p.goal_id, {})),
+        "outside_done": len(set(ext) & set(pts.outside_done(sid))),
     }
 
 
@@ -138,6 +142,7 @@ def week(w: World, sid: str) -> dict:
         "no_material": [{"topic": t, "name": topic_name(t)} for t in (wk.get("no_material") or [])][:50],
         "no_material_count": len(wk.get("no_material") or []),
         "deferred": wk.get("deferred", []),
+        "outside": pts.outside_steps(wk, sid, w.clock(sid)),  # OUT-01..03: the goal's outside material
     }
 
 
@@ -327,4 +332,6 @@ def today(w: World, sid: str, minutes: int = 30) -> dict:
         "week_minutes": wk["minutes"],
         "blocks_open": len(open_blocks),
         "blocks_total": len(blocks),
+        "outside": wk["outside"],
+        "progress": pts.compute(w, sid),  # PTS: points, streak, heatmap
     }
