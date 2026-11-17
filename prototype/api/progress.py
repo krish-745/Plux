@@ -31,6 +31,15 @@ CREATE TABLE IF NOT EXISTS p1_outside (
 """
 
 
+def _question(item_id: str) -> str:
+    try:
+        from prototype.api import kg_read
+
+        return kg_read.question_id(item_id)
+    except Exception:  # noqa: BLE001 - an id the reader doesn't know still pays once by its own id
+        return item_id
+
+
 def weight_tier(w: float) -> int:
     return 3 if w >= 1.0 else 2 if w >= 0.7 else 1
 
@@ -68,9 +77,10 @@ def compute(w, sid: str, since_event: int | None = None) -> dict:
     for e in passed:
         d = int(math.floor(e.timestamp_days))
         by_day[d] = by_day.get(d, 0) + 1
-        if e.item_id in paid:
+        q = _question(e.item_id)  # an exercise and a quiz can wrap one question: it pays once (PTS-05)
+        if q in paid:
             continue
-        paid.add(e.item_id)
+        paid.add(q)
         base = 10 * weight_tier(weights.get(e.node_id, 0.4)) * (0.5 if e.attempts > 1 else 1.0)
         got = round(base * multiplier(runs.get(d, 1)))
         points += got

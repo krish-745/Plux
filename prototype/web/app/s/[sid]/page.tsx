@@ -232,7 +232,11 @@ export default function TodayPage() {
             </h1>
             <StreakPoints p={data.progress} className="mt-1" />
             <p className="text-xs text-muted-foreground">
-              <StreakLine p={data.progress} />
+              {data.blocks_total > 0 || data.progress.points > 0 ? (
+                <StreakLine p={data.progress} />
+              ) : (
+                "Points and runs start when your plan has checks for you."
+              )}
             </p>
           </div>
           <div className="flex flex-col items-end gap-1">

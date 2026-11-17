@@ -80,3 +80,26 @@ def test_points_grow_after_simulated_weeks_and_copy_has_no_guilt(client):
     texts = json.dumps(client.get("/api/students/S028/history").json()).lower()
     bad = [m.group(0) for w in GUILT for m in re.finditer(rf".{{0,80}}{re.escape(w)}.{{0,40}}", texts)]
     assert not bad, bad[:4]
+
+
+def test_a_submit_reports_what_it_earned_and_the_same_question_never_pays_twice(client):
+    from prototype.api import kg_read
+
+    client.post("/api/admin/reset")
+    week = client.get("/api/students/S028/plan/week").json()
+    for b in [b for b in week["blocks"] if b["assessed"]][:6]:
+        d = client.get(f"/api/students/S028/blocks/{b['topic']}").json()
+        right = [q for q in d["questions"] if kg_read.key_for(kg_read.question_id(q["item_id"]))]
+        if not right:
+            continue
+        q = right[0]
+        key = str(kg_read.key_for(kg_read.question_id(q["item_id"]))[1]["answer"])
+        ans = {"answers": [{"item_id": q["item_id"], "response": key, "seconds": 30}]}
+        first = client.post(f"/api/students/S028/blocks/{b['topic']}/answers", json=ans).json()
+        if first["results"][0]["correct"]:
+            assert first["progress"]["earned"] > 0
+            again = client.post(f"/api/students/S028/blocks/{b['topic']}/answers", json=ans)
+            if again.status_code == 200:
+                assert again.json()["progress"]["earned"] == 0
+            return
+    raise AssertionError("no question answered right in the first blocks")
