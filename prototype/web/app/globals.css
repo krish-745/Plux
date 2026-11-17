@@ -194,3 +194,10 @@
   35% { transform: translateY(-10px) scale(1.04, 0.96); }
   60% { transform: translateY(0) scale(0.97, 1.03); }
 }
+
+/* a one-shot confetti burst when a topic is proven (celebrate.tsx; hidden under reduced motion) */
+@keyframes confetti {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), 90px) rotate(var(--rot)); }
+}

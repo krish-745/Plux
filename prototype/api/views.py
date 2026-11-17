@@ -41,6 +41,11 @@ def progress(s) -> dict:
     }
 
 
+def proven_set(w: World, sid: str) -> set[str]:
+    """Topics proven right now (the engine's proof rule). Submit compares before and after to celebrate a new one."""
+    return {t for t, s in w.states(sid).items() if s.proficiency_demonstrated}
+
+
 def readiness(w: World, sid: str) -> dict:
     """Weighted share of the goal's topics that are proven (CARD-13's idea on the engine's topics)."""
     p = w.profile(sid)

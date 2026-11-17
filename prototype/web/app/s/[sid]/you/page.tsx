@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
-import { Progress } from "@/components/ui/progress"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { PROOF, ProofBadge } from "@/components/funda/proof"
@@ -20,6 +19,8 @@ import { useDockContext, useStudent } from "@/components/funda/student-context"
 import { dayLabel, del, pct, type Model, type TopicRow } from "@/lib/api"
 import { refreshAll, useApi } from "@/lib/use-api"
 import { Heatmap, StreakPoints } from "@/components/funda/progress-bits"
+import { Buddy } from "@/components/funda/buddy"
+import { Milestones, ProofRoad, milestones, proofLeft, proofShare } from "@/components/funda/celebrate"
 import type { Points } from "@/lib/api"
 
 const FILTERS = [
@@ -29,23 +30,6 @@ const FILTERS = [
   { v: "practising", label: "Practising" },
   { v: "you_said_so", label: "You said so" },
 ]
-
-function Bar({ label, have, need, fmt }: { label: string; have: number; need: number; fmt?: (x: number) => string }) {
-  const ok = have >= need
-  const f = fmt ?? ((x: number) => String(x))
-  return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="text-muted-foreground">{label}</span>
-        <span className="num flex items-center gap-1">
-          {ok && <CheckIcon className="size-3 text-proof-proven" aria-label="met" />}
-          {f(have)} / {f(need)}
-        </span>
-      </div>
-      <Progress value={Math.min(100, (have / need) * 100)} aria-label={label} />
-    </div>
-  )
-}
 
 function TopicCard({ t }: { t: TopicRow }) {
   const p = t.progress
@@ -60,10 +44,10 @@ function TopicCard({ t }: { t: TopicRow }) {
             </TooltipTrigger>
             <TooltipContent>{PROOF[t.state].hint}</TooltipContent>
           </Tooltip>
-          {t.for_goal && t.goal_level !== null && (
-            <span className="num text-xs">goal needs {t.goal_level.toFixed(2)}</span>
+          {t.for_goal && <span className="text-xs">your goal needs this</span>}
+          {t.claimed_level !== null && t.state === "you_said_so" && (
+            <span className="text-xs">you said {t.claimed_level >= 0.6 ? "you know it well" : t.claimed_level >= 0.4 ? "you know some" : "you're new to it"}</span>
           )}
-          {t.claimed_level !== null && <span className="num text-xs">you said {t.claimed_level.toFixed(2)}</span>}
         </CardDescription>
         {t.strength && (
           <CardAction>
@@ -79,10 +63,14 @@ function TopicCard({ t }: { t: TopicRow }) {
         </CardContent>
       )}
       {(t.state === "practising" || t.state === "proven" || t.state === "review_due") && (
-        <CardContent className="grid gap-2 sm:grid-cols-3">
-          <Bar label="Checks taken" have={p.checks} need={p.checks_needed} />
-          <Bar label="Different ones right" have={p.distinct_passes} need={p.passes_needed} />
-          <Bar label="Ability" have={p.ability} need={p.ability_needed} fmt={(x) => x.toFixed(2)} />
+        <CardContent className="flex flex-col gap-2">
+          {t.state === "proven" ? (
+            <p className="flex items-center gap-1.5 text-sm text-[var(--proof-proven)]">
+              <CheckIcon className="size-4" /> Proven by your answers. It comes back once as a quick review.
+            </p>
+          ) : (
+            <ProofRoad p={p} />
+          )}
           {p.last_missed && t.state === "practising" && (
             <p className="text-xs text-muted-foreground sm:col-span-3">
               Your last answer here was a miss, so proof waits for the next one right.
@@ -109,6 +97,9 @@ export default function YouPage() {
   )
   const counts = data.topics.reduce<Record<string, number>>((a, t) => ({ ...a, [t.state]: (a[t.state] ?? 0) + 1 }), {})
   const r = data.readiness
+  const practisingRows = data.topics.filter((t) => t.state === "practising")
+  const closest = [...practisingRows].sort((a, b) => proofShare(b.progress) - proofShare(a.progress)).slice(0, 3)
+  const almost = practisingRows.filter((t) => proofShare(t.progress) >= 0.9).length
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -132,6 +123,37 @@ export default function YouPage() {
             </div>
           ))}
         </dl>
+        {closest.length > 0 && (
+          <Card className="border-[color-mix(in_oklab,var(--proof-practising)_45%,transparent)]">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Buddy mood="happy" size={40} /> Closest to proven
+              </CardTitle>
+              <CardDescription>
+                {closest.filter((t) => proofShare(t.progress) >= 0.9).length > 0
+                  ? "One push away. A short check on any of these could prove it."
+                  : "These have the most proof so far. Keep going and they'll be the first to turn green."}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              {closest.map((t) => (
+                <div key={t.topic} className="flex flex-col gap-1">
+                  <div className="flex items-baseline justify-between gap-3 text-sm">
+                    <span className="font-semibold">{t.name}</span>
+                    <span className="num text-xs text-muted-foreground">{Math.round(proofShare(t.progress) * 100)}%</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full rounded-full bg-[var(--proof-practising)] transition-[width] duration-700 ease-out"
+                      style={{ width: `${proofShare(t.progress) * 100}%` }}
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground">{proofLeft(t.progress)}</p>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
         <ReadyNextGroup sid={sid} />
         <ToggleGroup
           aria-label="Filter topics"
@@ -189,10 +211,18 @@ export default function YouPage() {
             <CardDescription>Ready for {r.goal}</CardDescription>
             <CardTitle className="num font-heading text-2xl">{r.has_topic_map ? pct(r.proven_share) : "Not measured"}</CardTitle>
           </CardHeader>
-          <CardContent>
-            <Progress value={r.proven_share * 100} aria-label="Share of goal topics proven" />
+          <CardContent className="flex flex-col gap-2">
+            <div className="flex h-2.5 overflow-hidden rounded-full bg-muted" role="img"
+              aria-label={`${r.proven} proven and ${r.practising} in progress of ${r.topics} goal topics`}>
+              <div className="h-full bg-primary" style={{ width: `${r.proven_share * 100}%` }} />
+              <div className="h-full bg-[var(--proof-practising)] opacity-70" style={{ width: `${r.topics ? (r.practising / r.topics) * 100 : 0}%` }} />
+            </div>
+            <p className="num text-xs text-muted-foreground">
+              {r.proven} proven · {r.practising} in progress · {r.topics.toLocaleString()} in all
+            </p>
           </CardContent>
         </Card>
+        <Milestones items={milestones(pts, counts.proven ?? 0, counts.practising ?? 0, almost)} />
 
         <Card>
           <CardHeader>

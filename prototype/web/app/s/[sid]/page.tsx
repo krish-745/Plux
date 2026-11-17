@@ -164,6 +164,7 @@ function ReadinessCard({ r }: { r: Readiness }) {
           <>
             <Ring
               value={share}
+              extra={r.has_topic_map && r.topics ? r.practising / r.topics : 0}
               label={pct(share)}
               sub={r.has_topic_map ? "proven" : "outside steps done"}
             />

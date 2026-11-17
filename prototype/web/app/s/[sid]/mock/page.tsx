@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from "@/components/ui/progress"
 import { AnswerControl, answered, type AnswerValue } from "@/components/funda/answer-control"
 import { BuddySays } from "@/components/funda/buddy"
+import { ProvenNow } from "@/components/funda/celebrate"
 import { Earned } from "@/components/funda/progress-bits"
 import { MathText } from "@/components/funda/math-text"
 import { RichText } from "@/components/funda/rich-text"
@@ -33,6 +34,7 @@ type MockResult = {
   before: Readiness
   after: Readiness
   progress?: Points
+  proven_now?: { id: string; name: string }[]
 }
 
 const mmss = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, "0")}`
@@ -109,6 +111,7 @@ export default function MockPage() {
     const gain = Math.round((out.after.proven_share - out.before.proven_share) * 100)
     return (
       <div className="mx-auto flex max-w-2xl flex-col gap-6 py-6">
+        <ProvenNow topics={out.proven_now ?? []} />
         <BuddySays mood={out.right / out.of >= 0.6 ? "cheer" : "happy"} size={80}>
           {out.right === out.of
             ? `All ${out.of} right in ${out.minutes} min. That's exam-strength proof.`

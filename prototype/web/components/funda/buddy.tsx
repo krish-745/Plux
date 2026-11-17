@@ -117,11 +117,11 @@ export function BuddySays({
   className?: string
 }) {
   return (
-    <div className={cn("flex items-end gap-3", className)}>
+    <div className={cn("flex min-w-0 items-end gap-3", className)}>
       <Buddy mood={mood} size={size} />
       <div
         role="status"
-        className="relative mb-3 max-w-md rounded-2xl rounded-bl-sm border bg-card px-4 py-2.5 text-sm leading-snug shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-left-1"
+        className="relative mb-3 min-w-0 max-w-md rounded-2xl rounded-bl-sm border bg-card px-4 py-2.5 text-sm leading-snug shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-left-1"
       >
         {children}
       </div>

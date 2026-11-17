@@ -252,6 +252,7 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
     last_event = w._event_id  # PTS: the finish screen shows what this block earned (events after this id)
     held_now = flags.held_questions(sid)  # S6: flagged generated questions
     moved_before = strength.snapshot(w, sid, topic)  # S4
+    proven_before = views.proven_set(w, sid)
     seen_q: set[str] = set()
     for a in body.answers:
         it = items.get(a.item_id)
@@ -282,7 +283,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
             "version": out["version"], "triggers": [reasons.slug(t) for t in out.get("triggers", [])],
             "invalid": out.get("invalid"), "change": card,
             "moved": strength.moved(topic, moved_before, strength.snapshot(w, sid, topic), n_held) if graded else None,
-            "progress": progress.compute(w, sid, since_event=last_event)}
+            "progress": progress.compute(w, sid, since_event=last_event),
+            "proven_now": [{"id": t, "name": explain.topic_name(t)} for t in sorted(views.proven_set(w, sid) - proven_before)]}
 
 
 class HintReq(BaseModel):
@@ -411,6 +413,7 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
     wk = views.week(w, sid)
     topic_of = {it["id"]: (b["topic"], it) for b in wk["blocks"] for it in b["items"]}
     before = views.readiness(w, sid)
+    proven_before = views.proven_set(w, sid)
     last_event = w._event_id
     graded, results, seen = [], [], set()
     for a in body.answers:
@@ -432,7 +435,8 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
     return {"results": results, "right": right, "of": len(results), "minutes": round(body.seconds / 60.0, 1),
             "within_time": within, "skipped": len(body.answers) - len(results), "before": before, "after": views.readiness(w, sid),
             "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None,
-            "progress": progress.compute(w, sid, since_event=last_event)}
+            "progress": progress.compute(w, sid, since_event=last_event),
+            "proven_now": [{"id": t, "name": explain.topic_name(t)} for t in sorted(views.proven_set(w, sid) - proven_before)]}
 
 
 class OutsideTick(BaseModel):

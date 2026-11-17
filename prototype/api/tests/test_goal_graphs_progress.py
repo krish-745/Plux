@@ -118,3 +118,17 @@ def test_every_seed_student_gets_a_step_outside_steps_or_an_honest_not_covered_s
     cov = client.get(f"/api/students/{civil}/today").json()["coverage"]
     if not cov["covered"]:
         assert cov["electives"] and all(e["code"].startswith("HS") for e in cov["electives"])
+
+
+def test_the_buddy_the_celebrations_and_the_mock_test_carry_no_guilt_words():
+    """The student-facing template lines live in the web app; read them as text (PRN-08)."""
+    import re
+    from pathlib import Path
+
+    web = Path(__file__).resolve().parents[2] / "web"
+    files = ["components/funda/buddy.tsx", "components/funda/celebrate.tsx", "app/s/[sid]/mock/page.tsx",
+             "components/funda/progress-bits.tsx"]
+    text = "\n".join((web / f).read_text(encoding="utf-8").lower() for f in files)
+    words = GUILT + ("you missed your", "streak lost", "don't break", "only ", "shame", "disappoint")
+    bad = [m.group(0) for w in words for m in re.finditer(rf"\b{re.escape(w)}\b.{{0,40}}", text)]
+    assert not bad, bad

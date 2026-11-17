@@ -25,6 +25,7 @@ import { Progress } from "@/components/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Buddy } from "@/components/funda/buddy"
 import { AnswerControl, answered, type AnswerValue } from "@/components/funda/answer-control"
 import { SourceChips } from "@/components/funda/source-chip"
 import { MathText } from "@/components/funda/math-text"
@@ -880,10 +881,16 @@ function Check({ id, cap, onDone }: { id: string; cap: number; onDone: () => voi
           )
         })}
       </ol>
+      <div className="flex flex-col gap-1.5">
+        <Progress value={Math.min(100, (q.progress.asked / cap) * 100)} aria-label={`${q.progress.asked} of at most ${cap} questions`} />
+        <p className="text-xs text-muted-foreground">
+          Short and adaptive: once two answers on a subject agree, it moves on, so most checks end early.
+        </p>
+      </div>
       <Card>
         <CardHeader>
           <CardDescription className="num">
-            Question {q.progress.asked + 1} · {q.subject?.name}
+            Question {q.progress.asked + 1} of at most {cap} · {q.subject?.name}
           </CardDescription>
           <CardTitle className="text-base leading-relaxed font-normal whitespace-pre-line">
             {it.stem && <MathText text={it.stem} className="mb-2 block text-muted-foreground" />}
@@ -1085,10 +1092,13 @@ function RevealView({ r }: { r: Reveal }) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-          <SparklesIcon className="size-4" aria-hidden />
-          Your plan is ready
-        </p>
+        <div className="flex items-center gap-3">
+          <Buddy mood="cheer" size={64} />
+          <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+            <SparklesIcon className="size-4" aria-hidden />
+            Your plan is ready. I&apos;m Fundu, and I&apos;ll be with you all year.
+          </p>
+        </div>
         <h1 className="font-heading text-3xl font-semibold text-balance sm:text-4xl">Here&apos;s where you start, {r.name}.</h1>
         <p className="text-muted-foreground text-pretty">
           Planned for <span className="font-medium text-foreground">{r.goal}</span>

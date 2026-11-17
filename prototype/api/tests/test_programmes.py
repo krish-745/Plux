@@ -48,6 +48,7 @@ def test_a_timed_mock_test_unlocks_after_practice_and_records_only_honest_exam_e
     assert out["of"] == len(qs) - 1 and out["skipped"] == 1 and out["within_time"]
     new = world().store.events("S028")[before:]
     assert len(new) == out["of"] and all(e.signal_type == "final_exam" for e in new)
+    assert isinstance(out["proven_now"], list)
     assert client.post("/api/students/S028/mock/answers", json={"answers": [{"item_id": "nope"}]}).status_code == 400
 
 

@@ -22,15 +22,19 @@ export function Ring({
   label,
   sub,
   size = 132,
+  extra = 0,
 }: {
   value: number
   label: string
   sub?: string
   size?: number
+  /** a second, lighter arc after the first: work in progress (practising), so effort shows before proof does */
+  extra?: number
 }) {
   const r = (size - 14) / 2
   const c = 2 * Math.PI * r
   const v = Math.max(0, Math.min(1, value))
+  const e = Math.max(0, Math.min(1 - v, extra))
   return (
     <div
       className="relative grid place-items-center"
@@ -51,6 +55,19 @@ export function Ring({
           strokeWidth={10}
           className="stroke-muted"
         />
+        {e > 0 && (
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            fill="none"
+            strokeWidth={10}
+            strokeLinecap="round"
+            strokeDasharray={`${c * e} ${c}`}
+            strokeDashoffset={-c * v}
+            className="stroke-[var(--proof-practising)] opacity-70 transition-all duration-700 ease-out"
+          />
+        )}
         <circle
           cx={size / 2}
           cy={size / 2}

@@ -303,6 +303,7 @@ export type SubmitOut = {
   invalid: string | null
   change: Change | null
   moved?: Moved | null
+  proven_now?: { id: string; name: string }[]
 }
 
 export type Action = {
