@@ -1,0 +1,9 @@
+.venv
+.env
+*.wav
+*.log
+*.err
+__pycache__
+indus-pocket-tts/.cache
+indus-pocket-tts/samples
+mithi-v1-flash/.cache

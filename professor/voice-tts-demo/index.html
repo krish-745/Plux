@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Demo</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#777;--line:#e5e5e5;--acc:#2a6df4}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mut:#888;--line:#2a2a2a;--acc:#6c9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+header{padding:12px 16px;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+button{font:inherit;padding:8px 20px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.off{background:none;color:var(--acc)}
+select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:260px}
+#status{color:var(--mut);flex-basis:100%;font-size:14px}
+#log{flex:1;overflow:auto;padding:16px;max-width:760px;width:100%;margin:0 auto}
+.u{color:var(--mut)}.a{margin-bottom:14px}.e{color:#d33}
+#m{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+#m div{background:var(--bg);padding:6px 12px}
+#m b{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+#m span{font-variant-numeric:tabular-nums}
+</style>
+<header>
+  <button id="go" class="off">Start talking</button>
+  <select id="mode" title="Language mode"></select>
+  <select id="engine" title="TTS model"></select>
+  <select id="voice" title="Voice"></select>
+  <button id="reset" class="off">Reset peaks</button>
+  <span id="status">idle</span>
+</header>
+<div id="log"></div>
+<div id="m"></div>
+<script>
+const $ = id => document.getElementById(id);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let ws, ac, rec, on = false, nextT = 0, sources = [], turnDone = true, tSent = 0, gotAudio = false, aiEl, youEl, wantListen = false, ready = false, rate = 24000, CAT;
+const FIELDS = [["cpu","CPU now (1 core = 100%)"],["cpu_peak","CPU peak (since switch)"],["rss","RAM now"],["rss_peak","RAM peak"],
+  ["image","Docker image size"],["e2e","You stop → first audio"],["ttft","LLM first token"],["tts_first","TTS first audio"],
+  ["rtf","TTS speed (x real-time)"],["cpus","CPU-sec per audio-sec"],["tts_threads","TTS threads"],["loaded","Models loaded"],["model","LLM"]];
+$("m").innerHTML = FIELDS.map(([k,l]) => `<div><b>${l}</b><span id="f_${k}">–</span></div>`).join("");
+const set = (k, v) => $("f_" + k).textContent = v;
+const mb = b => (b / 1048576).toFixed(0) + " MB";
+const status = s => $("status").textContent = s;
+const opt = (v, t) => Object.assign(document.createElement("option"), { value: v, textContent: t });
+
+function log(cls, text) {
+  const d = document.createElement("div"); d.className = cls; d.textContent = text;
+  $("log").appendChild(d); $("log").scrollTop = 1e9; return d;
+}
+
+function fillVoices() {
+  const vs = CAT.engines[$("engine").value].voices[$("mode").value].slice().sort((a, b) => b.pref - a.pref);
+  $("voice").replaceChildren(...vs.map(v => opt(v.id, (v.pref ? "★ " : "") + v.label)));
+}
+function engineNote() {
+  const e = CAT.engines[$("engine").value];
+  status(e.note + (e.streams ? " Streams audio." : " Does not stream: first audio waits for a full chunk."));
+}
+function sendConfig() {
+  ready = false;
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "config", mode: $("mode").value, engine: $("engine").value, voice: $("voice").value }));
+  if (rec) { rec.lang = CAT.modes[$("mode").value].stt; if (on) { try { rec.abort(); } catch (e) {} } }
+}
+$("mode").onchange = () => {
+  const [eng, voice] = CAT.defaults[$("mode").value];
+  $("engine").value = eng; fillVoices(); $("voice").value = voice; engineNote(); sendConfig();
+};
+$("engine").onchange = () => { fillVoices(); engineNote(); sendConfig(); };
+$("voice").onchange = () => { stopAudio(); sendConfig(); };
+
+fetch("/catalog").then(r => r.json()).then(c => {
+  CAT = c;
+  $("mode").replaceChildren(...Object.entries(c.modes).map(([k, v]) => opt(k, v.label)));
+  $("engine").replaceChildren(...Object.entries(c.engines).map(([k, v]) => opt(k, v.label)));
+  $("mode").value = "en"; $("mode").onchange();
+});
+
+function listen() {
+  wantListen = true;
+  if (!on || !rec || !ready) return;
+  try { rec.start(); } catch (e) {}
+  status("listening… (" + CAT.modes[$("mode").value].stt + ")");
+}
+function unlisten() { wantListen = false; try { rec.abort(); } catch (e) {} }
+
+function playPcm(buf) {
+  const i16 = new Int16Array(buf), f = new Float32Array(i16.length);
+  for (let i = 0; i < i16.length; i++) f[i] = i16[i] / 32768;
+  const ab = ac.createBuffer(1, f.length, rate); ab.copyToChannel(f, 0);
+  const s = ac.createBufferSource(); s.buffer = ab; s.connect(ac.destination);
+  nextT = Math.max(ac.currentTime + 0.02, nextT); s.start(nextT); nextT += ab.duration;
+  sources.push(s);
+  s.onended = () => { sources = sources.filter(x => x !== s); maybeResume(); };
+  if (!gotAudio) { gotAudio = true; set("e2e", Math.round(performance.now() - tSent) + " ms"); status("speaking… (click transcript to interrupt)"); }
+}
+function maybeResume() { if (turnDone && !sources.length && on) listen(); }
+function stopAudio() { sources.forEach(s => { s.onended = null; try { s.stop(); } catch (e) {} }); sources = []; nextT = 0; }
+
+function connect() {
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  ws.binaryType = "arraybuffer";
+  ws.onopen = sendConfig;
+  ws.onmessage = e => {
+    if (e.data instanceof ArrayBuffer) return playPcm(e.data);
+    const m = JSON.parse(e.data);
+    if (m.type === "metrics") {
+      set("cpu", m.cpu.toFixed(0) + "%"); set("cpu_peak", m.cpu_peak.toFixed(0) + "%");
+      set("rss", mb(m.rss)); set("rss_peak", mb(m.rss_peak)); set("tts_threads", m.tts_threads); set("model", m.model);
+      set("loaded", m.loaded.join(", ") || "none"); set("image", m.image_bytes ? mb(m.image_bytes) : "not in Docker");
+      if (!m.has_key && !ready) status("no OPENROUTER_API_KEY set on server");
+    } else if (m.type === "status") { status(m.text);
+    } else if (m.type === "ready") { ready = true; turnDone = true; engineNote(); log("u", `[${$("engine").selectedOptions[0].text} · ${$("voice").selectedOptions[0].text} · ready in ${m.load_s}s]`); if (on) listen();
+    } else if (m.type === "format") { rate = m.rate;
+    } else if (m.type === "token") { if (!aiEl) aiEl = log("a", ""); aiEl.textContent += m.text;
+    } else if (m.type === "error") { log("e", m.text); turnDone = true; maybeResume();
+    } else if (m.type === "done") {
+      const t = m.timing; if (t.llm_ttft) set("ttft", t.llm_ttft + " ms"); if (t.tts_first) set("tts_first", t.tts_first + " ms");
+      set("rtf", t.rtf + "x"); set("cpus", t.cpu_s_per_audio_s);
+      turnDone = true; aiEl = null; maybeResume();
+    }
+  };
+  ws.onclose = () => { if (on) setTimeout(connect, 500); };
+}
+
+function send(text) {
+  unlisten(); stopAudio(); turnDone = false; gotAudio = false; aiEl = null; tSent = performance.now();
+  status("thinking…"); ws.send(JSON.stringify({ type: "user", text }));
+}
+
+function setupRec() {
+  rec = new SR(); rec.lang = CAT.modes[$("mode").value].stt; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = e => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i], t = r[0].transcript;
+      if (r.isFinal) { if (t.trim()) { if (!youEl) youEl = log("u", ""); youEl.textContent = t.trim(); youEl = null; send(t.trim()); return; } }
+      else interim += t;
+    }
+    if (interim) { if (!youEl) youEl = log("u", ""); youEl.textContent = interim; }
+  };
+  rec.onend = () => { if (on && wantListen && ready) try { rec.start(); } catch (e) {} };
+  rec.onerror = e => { if (e.error === "not-allowed") { log("e", "Microphone blocked."); stop(); } };
+}
+
+async function start() {
+  if (!SR) { log("e", "Use Chrome or Edge (speech recognition not supported here)."); return; }
+  ac = new AudioContext(); await ac.resume();
+  on = true; connect(); setupRec(); wantListen = true;
+  $("go").textContent = "Stop"; $("go").classList.remove("off");
+}
+function stop() {
+  on = false; unlisten(); stopAudio(); try { ws.close(); } catch (e) {}
+  $("go").textContent = "Start talking"; $("go").classList.add("off"); status("idle");
+}
+$("go").onclick = () => on ? stop() : start();
+$("reset").onclick = () => ws && ws.readyState === 1 && ws.send(JSON.stringify({ type: "reset_peak" }));
+$("log").onclick = () => { if (on && sources.length) { ws.send(JSON.stringify({ type: "cancel" })); stopAudio(); turnDone = true; listen(); } };
+</script>
