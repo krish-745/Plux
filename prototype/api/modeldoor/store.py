@@ -35,6 +35,16 @@ CREATE TABLE IF NOT EXISTS llm_calls (
     fake INTEGER NOT NULL,
     attempts INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS llm_fallbacks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL,
+    call_type TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    request_id TEXT,
+    route TEXT,
+    student_id TEXT,
+    session_id TEXT
+);
 CREATE TABLE IF NOT EXISTS llm_cache (
     key TEXT PRIMARY KEY,
     model TEXT NOT NULL,
@@ -47,6 +57,17 @@ CREATE TABLE IF NOT EXISTS llm_cache (
     created_at TEXT NOT NULL
 );
 """
+
+
+# Columns added after the first release of llm_calls. Added to an existing file on open (ALTER TABLE ADD COLUMN, all
+# nullable), so a SQLite file written before them keeps working and keeps its rows.
+ADDED_COLUMNS = {
+    "request_id": "TEXT",   # which API request made the call (X-Request-Id)
+    "route": "TEXT",        # that request's route template, e.g. /api/students/{sid}/today
+    "student_id": "TEXT",   # the student in the path or body, when there is one
+    "session_id": "TEXT",   # the practice or chat session, when the request carries one
+    "model_note": "TEXT",   # why the door used LLM_MODEL instead of LLM_MODEL_BY_CALL's pick, when it did
+}
 
 
 def now_iso() -> str:
@@ -62,6 +83,10 @@ class Store:
         self._db = sqlite3.connect(self.db_path, check_same_thread=False)
         self._db.row_factory = sqlite3.Row
         self._db.executescript(SCHEMA)
+        have = {r["name"] for r in self._db.execute("PRAGMA table_info(llm_calls)")}
+        for col, kind in ADDED_COLUMNS.items():
+            if col not in have:
+                self._db.execute(f"ALTER TABLE llm_calls ADD COLUMN {col} {kind}")
         self._db.commit()
 
     # -- call log ------------------------------------------------------------------------------
@@ -72,6 +97,28 @@ class Store:
             cur = self._db.execute(f"INSERT INTO llm_calls ({cols}) VALUES ({marks})", list(row.values()))
             self._db.commit()
             return int(cur.lastrowid)
+
+    def log_fallback(self, row: dict[str, Any]) -> None:
+        """A template reply used because the model's failed or was rejected. Kept, so a restart doesn't lose it."""
+        cols = ", ".join(row)
+        marks = ", ".join("?" for _ in row)
+        with self._lock:
+            self._db.execute(f"INSERT INTO llm_fallbacks ({cols}) VALUES ({marks})", list(row.values()))
+            self._db.commit()
+
+    def report_rows(self) -> list[dict[str, Any]]:
+        """Every call without the prompt and reply text (they are large): what the cost view aggregates."""
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT id, created_at, call_type, model, effort, ok, error, latency_ms, input_tokens, output_tokens, "
+                "reasoning_tokens, cost_usd, cached, fake, attempts, request_id, route, student_id, session_id, "
+                "model_note FROM llm_calls ORDER BY id").fetchall()
+        return [dict(r) for r in rows]
+
+    def fallback_rows(self) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._db.execute("SELECT * FROM llm_fallbacks ORDER BY id").fetchall()
+        return [dict(r) for r in rows]
 
     def recent_calls(self, limit: int = 50) -> list[dict[str, Any]]:
         with self._lock:
@@ -96,7 +143,9 @@ class Store:
                           COALESCE(SUM(cached),0) AS cache_hits,
                           COALESCE(SUM(reasoning_tokens),0) AS reasoning_tokens,
                           COALESCE(AVG(CASE WHEN cached=0 AND ok=1 THEN latency_ms END),0) AS avg_latency_ms,
-                          COALESCE(SUM(CASE WHEN ok=0 THEN 1 ELSE 0 END),0) AS failures
+                          COALESCE(SUM(CASE WHEN ok=0 THEN 1 ELSE 0 END),0) AS failures,
+                          COALESCE(SUM(CASE WHEN cost_usd IS NULL AND ok=1 AND cached=0 AND fake=0 THEN 1 ELSE 0 END),0)
+                              AS unpriced_calls
                    FROM llm_calls WHERE substr(created_at,1,10)=?""",
                 (today,),
             ).fetchone()
@@ -123,6 +172,7 @@ class Store:
         with self._lock:
             (n,) = self._db.execute("SELECT COUNT(*) FROM llm_calls").fetchone()
             self._db.execute("DELETE FROM llm_calls")
+            self._db.execute("DELETE FROM llm_fallbacks")
             self._db.commit()
         return int(n)
 

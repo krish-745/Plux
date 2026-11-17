@@ -26,6 +26,7 @@ from prototype.api import (
     grading,
     kg_read,
     onboarding,
+    perf,
     feedback,
     flags,
     professor,
@@ -86,6 +87,9 @@ async def body_limit(request: Request, call_next):
     if n is not None and (not n.isdigit() or int(n) > MAX_BODY_BYTES):
         return JSONResponse({"detail": "request body too large"}, status_code=413)
     return await call_next(request)
+
+
+perf.install(app)  # p1.1 V8: request timing and attribution (outermost middleware) and GET /api/admin/cost
 
 
 @app.exception_handler(RequestValidationError)

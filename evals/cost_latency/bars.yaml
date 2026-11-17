@@ -1,0 +1,37 @@
+# The bars for `python -m evals.cost_latency`, fixed before the first result was looked at (17 Nov).
+# Every bar is "proposed by tech-pm 17 Nov, untested": the leads may move them, and the first run may show one is wrong.
+# Source: PS section 7, Engineering (10%): quality, latency, token cost, robustness (graceful handling of LLM timeouts
+# and rate limits), consistent results on re-runs, and a sound LLM-versus-code split.
+
+non_model_route_p95_ms:
+  max: 400
+  status: "proposed by tech-pm 17 Nov, untested"
+  meaning: >
+    Client-side time for each route that made no model call (plan, today, a block, answering, advancing the week), p95
+    over the three runs, in fake mode on the host. Routes that wait on a model are reported but have no bar here.
+
+same_plan_hash_on_every_run:
+  required: true
+  status: "proposed by tech-pm 17 Nov, untested"
+  meaning: >
+    The plan the student sees (opened first, and opened again at the end) hashes the same in the cold, warm and
+    after-reset runs, which all start from the same reset state. The hash of every other reply that made no model call
+    is reported with it.
+
+warm_cache_hit_share:
+  min: 0.90
+  status: "proposed by tech-pm 17 Nov, untested"
+  meaning: "On the warm run, the share of model calls answered from the cache (the same inputs again)."
+
+unhandled_errors:
+  max: 0
+  status: "proposed by tech-pm 17 Nov, untested"
+  meaning: "Responses with a 5xx status, or any scripted step that did not get its expected 200, across all runs."
+
+fallback_with_provider_down:
+  required: true
+  status: "proposed by tech-pm 17 Nov, untested"
+  meaning: >
+    With the provider simulated down through the door's completion_fn (a timeout, then a 429 with Retry-After), the
+    Professor's reply and the change explanation still come back, from the template, within LLM_TIMEOUT_S, and each
+    fallback is written to the log. The worst case with a real provider is reported next to it, not barred.
