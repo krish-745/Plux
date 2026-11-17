@@ -1,5 +1,5 @@
 {
-  "started": "2026-11-17T01:25:45+00:00",
+  "started": "2026-11-17T02:51:58+00:00",
   "mode": "fake",
   "student": "N01",
   "bars_file": "evals/cost_latency/bars.yaml",
@@ -29,7 +29,7 @@
         "rate": 0.0
       },
       "errors_5xx_or_unexpected": 0,
-      "client_ms_total": 1104.1,
+      "client_ms_total": 1556.2,
       "plan_hash": {
         "first": "4715a238dd903bc1",
         "last": "10b8854e5b469346"
@@ -38,11 +38,11 @@
         "00_open_today": "e2cbc79aedf30974",
         "01_open_plan": "4715a238dd903bc1",
         "02_open_block": "8377bc448aa2fbba",
-        "03_answer_block": "9c1deae4f7244219",
+        "03_answer_block": "6f49146ee118ebb7",
         "04_open_next_block": "3d3a4e9d90708c06",
-        "05_answer_block": "05f4a6ccdc4aeaf1",
+        "05_answer_block": "560261b2545e7365",
         "06_open_next_block": "d958c58bb0d1aed4",
-        "07_answer_block": "6c76c6cf57b844a5",
+        "07_answer_block": "ab61dac6a216a306",
         "08_open_next_block": "44ce9e5530b16d1b",
         "09_answer_block": "ba5cacf6f8ff6ab8",
         "12_side_question": "c2b5fa9335dd5165",
@@ -51,104 +51,104 @@
       },
       "model_text_hashes": {
         "10_hint": "1cda3e1342a77949",
-        "11_explanation": "46157fb8931dd1da",
+        "11_explanation": "2a6aee66b1b5e295",
         "13_side_question": "46464db098bccc92"
       },
       "step_detail": [
         {
           "step": "open_today",
           "status": 200,
-          "client_ms": 162.35,
+          "client_ms": 117.18,
           "model_calls": 0
         },
         {
           "step": "open_plan",
           "status": 200,
-          "client_ms": 12.14,
+          "client_ms": 8.72,
           "model_calls": 0
         },
         {
           "step": "open_block",
           "status": 200,
-          "client_ms": 9.4,
+          "client_ms": 10.43,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 208.48,
+          "client_ms": 173.83,
           "model_calls": 0
         },
         {
           "step": "open_next_block",
           "status": 200,
-          "client_ms": 10.4,
+          "client_ms": 8.81,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 400.16,
+          "client_ms": 113.09,
           "model_calls": 0
         },
         {
           "step": "open_next_block",
           "status": 200,
-          "client_ms": 25.43,
+          "client_ms": 20.09,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 148.15,
+          "client_ms": 128.04,
           "model_calls": 0
         },
         {
           "step": "open_next_block",
           "status": 200,
-          "client_ms": 10.15,
+          "client_ms": 7.99,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 11.16,
+          "client_ms": 8.91,
           "model_calls": 0
         },
         {
           "step": "hint",
           "status": 200,
-          "client_ms": 10.37,
+          "client_ms": 8.21,
           "model_calls": 1
         },
         {
           "step": "explanation",
           "status": 200,
-          "client_ms": 15.44,
+          "client_ms": 12.35,
           "model_calls": 1
         },
         {
           "step": "side_question",
           "status": 200,
-          "client_ms": 42.96,
+          "client_ms": 904.08,
           "model_calls": 0
         },
         {
           "step": "side_question",
           "status": 200,
-          "client_ms": 22.06,
+          "client_ms": 20.94,
           "model_calls": 1
         },
         {
           "step": "advance_week",
           "status": 200,
-          "client_ms": 5.81,
+          "client_ms": 4.88,
           "model_calls": 0
         },
         {
           "step": "open_plan_again",
           "status": 200,
-          "client_ms": 9.65,
+          "client_ms": 8.68,
           "model_calls": 0
         }
       ]
@@ -178,7 +178,7 @@
         "rate": 0.0
       },
       "errors_5xx_or_unexpected": 0,
-      "client_ms_total": 600.5,
+      "client_ms_total": 547.5,
       "plan_hash": {
         "first": "4715a238dd903bc1",
         "last": "10b8854e5b469346"
@@ -187,11 +187,11 @@
         "00_open_today": "e2cbc79aedf30974",
         "01_open_plan": "4715a238dd903bc1",
         "02_open_block": "8377bc448aa2fbba",
-        "03_answer_block": "9c1deae4f7244219",
+        "03_answer_block": "6f49146ee118ebb7",
         "04_open_next_block": "3d3a4e9d90708c06",
-        "05_answer_block": "05f4a6ccdc4aeaf1",
+        "05_answer_block": "560261b2545e7365",
         "06_open_next_block": "d958c58bb0d1aed4",
-        "07_answer_block": "6c76c6cf57b844a5",
+        "07_answer_block": "ab61dac6a216a306",
         "08_open_next_block": "44ce9e5530b16d1b",
         "09_answer_block": "ba5cacf6f8ff6ab8",
         "12_side_question": "c2b5fa9335dd5165",
@@ -200,104 +200,104 @@
       },
       "model_text_hashes": {
         "10_hint": "1cda3e1342a77949",
-        "11_explanation": "46157fb8931dd1da",
+        "11_explanation": "2a6aee66b1b5e295",
         "13_side_question": "46464db098bccc92"
       },
       "step_detail": [
         {
           "step": "open_today",
           "status": 200,
-          "client_ms": 18.43,
+          "client_ms": 22.5,
           "model_calls": 0
         },
         {
           "step": "open_plan",
           "status": 200,
-          "client_ms": 9.51,
+          "client_ms": 8.8,
           "model_calls": 0
         },
         {
           "step": "open_block",
           "status": 200,
-          "client_ms": 9.08,
+          "client_ms": 7.92,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 193.11,
+          "client_ms": 167.59,
           "model_calls": 0
         },
         {
           "step": "open_next_block",
           "status": 200,
-          "client_ms": 9.71,
+          "client_ms": 10.06,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 131.13,
+          "client_ms": 110.01,
           "model_calls": 0
         },
         {
           "step": "open_next_block",
           "status": 200,
-          "client_ms": 10.74,
+          "client_ms": 8.67,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 136.36,
+          "client_ms": 121.58,
           "model_calls": 0
         },
         {
           "step": "open_next_block",
           "status": 200,
-          "client_ms": 9.42,
+          "client_ms": 8.95,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 9.54,
+          "client_ms": 8.94,
           "model_calls": 0
         },
         {
           "step": "hint",
           "status": 200,
-          "client_ms": 6.97,
+          "client_ms": 6.05,
           "model_calls": 1
         },
         {
           "step": "explanation",
           "status": 200,
-          "client_ms": 12.44,
+          "client_ms": 11.81,
           "model_calls": 1
         },
         {
           "step": "side_question",
           "status": 200,
-          "client_ms": 13.39,
+          "client_ms": 16.25,
           "model_calls": 0
         },
         {
           "step": "side_question",
           "status": 200,
-          "client_ms": 15.43,
+          "client_ms": 24.23,
           "model_calls": 1
         },
         {
           "step": "advance_week",
           "status": 200,
-          "client_ms": 5.18,
+          "client_ms": 4.88,
           "model_calls": 0
         },
         {
           "step": "open_plan_again",
           "status": 200,
-          "client_ms": 10.06,
+          "client_ms": 9.3,
           "model_calls": 0
         }
       ]
@@ -327,7 +327,7 @@
         "rate": 0.0
       },
       "errors_5xx_or_unexpected": 0,
-      "client_ms_total": 618.7,
+      "client_ms_total": 539.0,
       "plan_hash": {
         "first": "4715a238dd903bc1",
         "last": "10b8854e5b469346"
@@ -336,11 +336,11 @@
         "00_open_today": "e2cbc79aedf30974",
         "01_open_plan": "4715a238dd903bc1",
         "02_open_block": "8377bc448aa2fbba",
-        "03_answer_block": "9c1deae4f7244219",
+        "03_answer_block": "6f49146ee118ebb7",
         "04_open_next_block": "3d3a4e9d90708c06",
-        "05_answer_block": "05f4a6ccdc4aeaf1",
+        "05_answer_block": "560261b2545e7365",
         "06_open_next_block": "d958c58bb0d1aed4",
-        "07_answer_block": "6c76c6cf57b844a5",
+        "07_answer_block": "ab61dac6a216a306",
         "08_open_next_block": "44ce9e5530b16d1b",
         "09_answer_block": "ba5cacf6f8ff6ab8",
         "12_side_question": "c2b5fa9335dd5165",
@@ -349,104 +349,104 @@
       },
       "model_text_hashes": {
         "10_hint": "1cda3e1342a77949",
-        "11_explanation": "46157fb8931dd1da",
+        "11_explanation": "2a6aee66b1b5e295",
         "13_side_question": "46464db098bccc92"
       },
       "step_detail": [
         {
           "step": "open_today",
           "status": 200,
-          "client_ms": 20.27,
+          "client_ms": 21.61,
           "model_calls": 0
         },
         {
           "step": "open_plan",
           "status": 200,
-          "client_ms": 9.9,
+          "client_ms": 8.72,
           "model_calls": 0
         },
         {
           "step": "open_block",
           "status": 200,
-          "client_ms": 8.95,
+          "client_ms": 8.69,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 197.11,
+          "client_ms": 165.89,
           "model_calls": 0
         },
         {
           "step": "open_next_block",
           "status": 200,
-          "client_ms": 9.89,
+          "client_ms": 8.56,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 124.08,
+          "client_ms": 107.99,
           "model_calls": 0
         },
         {
           "step": "open_next_block",
           "status": 200,
-          "client_ms": 8.94,
+          "client_ms": 8.36,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 145.9,
+          "client_ms": 127.71,
           "model_calls": 0
         },
         {
           "step": "open_next_block",
           "status": 200,
-          "client_ms": 9.61,
+          "client_ms": 9.76,
           "model_calls": 0
         },
         {
           "step": "answer_block",
           "status": 200,
-          "client_ms": 10.04,
+          "client_ms": 8.77,
           "model_calls": 0
         },
         {
           "step": "hint",
           "status": 200,
-          "client_ms": 6.59,
+          "client_ms": 6.62,
           "model_calls": 1
         },
         {
           "step": "explanation",
           "status": 200,
-          "client_ms": 12.45,
+          "client_ms": 11.04,
           "model_calls": 1
         },
         {
           "step": "side_question",
           "status": 200,
-          "client_ms": 16.1,
+          "client_ms": 15.77,
           "model_calls": 0
         },
         {
           "step": "side_question",
           "status": 200,
-          "client_ms": 20.64,
+          "client_ms": 16.61,
           "model_calls": 1
         },
         {
           "step": "advance_week",
           "status": 200,
-          "client_ms": 6.6,
+          "client_ms": 4.25,
           "model_calls": 0
         },
         {
           "step": "open_plan_again",
           "status": 200,
-          "client_ms": 11.6,
+          "client_ms": 8.7,
           "model_calls": 0
         }
       ]
@@ -457,9 +457,9 @@
       "method": "GET",
       "route": "/api/students/{sid}/blocks/{topic}",
       "n": 12,
-      "p50_ms": 9.61,
-      "p95_ms": 25.43,
-      "max_ms": 25.43,
+      "p50_ms": 8.69,
+      "p95_ms": 20.09,
+      "max_ms": 20.09,
       "makes_model_calls": false,
       "model_calls": 0
     },
@@ -467,9 +467,9 @@
       "method": "GET",
       "route": "/api/students/{sid}/changes/{version}/explanation",
       "n": 3,
-      "p50_ms": 12.45,
-      "p95_ms": 15.44,
-      "max_ms": 15.44,
+      "p50_ms": 11.81,
+      "p95_ms": 12.35,
+      "max_ms": 12.35,
       "makes_model_calls": true,
       "model_calls": 3
     },
@@ -477,9 +477,9 @@
       "method": "GET",
       "route": "/api/students/{sid}/plan/week",
       "n": 6,
-      "p50_ms": 9.9,
-      "p95_ms": 12.14,
-      "max_ms": 12.14,
+      "p50_ms": 8.72,
+      "p95_ms": 9.3,
+      "max_ms": 9.3,
       "makes_model_calls": false,
       "model_calls": 0
     },
@@ -487,9 +487,9 @@
       "method": "GET",
       "route": "/api/students/{sid}/today",
       "n": 3,
-      "p50_ms": 20.27,
-      "p95_ms": 162.35,
-      "max_ms": 162.35,
+      "p50_ms": 22.5,
+      "p95_ms": 117.18,
+      "max_ms": 117.18,
       "makes_model_calls": false,
       "model_calls": 0
     },
@@ -497,9 +497,9 @@
       "method": "POST",
       "route": "/api/items/{item_id}/hint",
       "n": 3,
-      "p50_ms": 6.97,
-      "p95_ms": 10.37,
-      "max_ms": 10.37,
+      "p50_ms": 6.62,
+      "p95_ms": 8.21,
+      "max_ms": 8.21,
       "makes_model_calls": true,
       "model_calls": 3
     },
@@ -507,9 +507,9 @@
       "method": "POST",
       "route": "/api/professor/turn",
       "n": 6,
-      "p50_ms": 16.1,
-      "p95_ms": 42.96,
-      "max_ms": 42.96,
+      "p50_ms": 16.61,
+      "p95_ms": 904.08,
+      "max_ms": 904.08,
       "makes_model_calls": true,
       "model_calls": 3
     },
@@ -517,9 +517,9 @@
       "method": "POST",
       "route": "/api/students/{sid}/blocks/{topic}/answers",
       "n": 12,
-      "p50_ms": 136.36,
-      "p95_ms": 400.16,
-      "max_ms": 400.16,
+      "p50_ms": 113.09,
+      "p95_ms": 173.83,
+      "max_ms": 173.83,
       "makes_model_calls": false,
       "model_calls": 0
     },
@@ -527,9 +527,9 @@
       "method": "POST",
       "route": "/api/students/{sid}/clock/advance",
       "n": 3,
-      "p50_ms": 5.81,
-      "p95_ms": 6.6,
-      "max_ms": 6.6,
+      "p50_ms": 4.88,
+      "p95_ms": 4.88,
+      "max_ms": 4.88,
       "makes_model_calls": false,
       "model_calls": 0
     }
@@ -541,10 +541,10 @@
         "ok": true,
         "turn_status": 200,
         "turn_source": "template",
-        "turn_s": 6.05,
+        "turn_s": 6.06,
         "explanation_status": 200,
         "explanation_source": "template",
-        "explanation_s": 6.02,
+        "explanation_s": 6.01,
         "limit_s": 20.0,
         "provider_attempts": 6,
         "fallbacks_logged": 2,
@@ -598,16 +598,10 @@
   "bars": {
     "non_model_route_p95_ms": {
       "bar": "<= 400",
-      "value": 400.16,
+      "value": 173.83,
       "worst_route": "/api/students/{sid}/blocks/{topic}/answers",
-      "over": [
-        {
-          "route": "/api/students/{sid}/blocks/{topic}/answers",
-          "p95_ms": 400.16,
-          "n": 12
-        }
-      ],
-      "pass": false,
+      "over": [],
+      "pass": true,
       "status": "proposed by tech-pm 17 Nov, untested"
     },
     "same_plan_hash_on_every_run": {
@@ -644,5 +638,5 @@
       "status": "proposed by tech-pm 17 Nov, untested"
     }
   },
-  "pass": false
+  "pass": true
 }
