@@ -114,8 +114,7 @@ def past_cores(w: World, semester: int) -> list[dict]:
 def options(semester: int | None = None, goal_id: str | None = None) -> dict:
     """What the onboarding screens offer. `semester` adds the earlier core courses; `goal_id` adds its subjects."""
     w = world()
-    goals = [{"id": g.id, "name": g.name, "mapped": bool(g.targets or w.kg.ext_goal_targets.get(g.id))}
-             for g in w.kg.goals.values()]
+    goals = [{"id": g.id, "name": g.name, "mapped": bool(g.targets)} for g in w.kg.goals.values()]  # checkable
     mapped = [g for g in goals if g["mapped"]]
     out = {
         "programmes": [{"name": w.kg.programme, "covered": True}],

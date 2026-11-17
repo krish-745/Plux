@@ -248,7 +248,7 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         raise HTTPException(422, f"this block has {len(items)} items; got {len(body.answers)} answers")
     results, graded = [], []
     shown_before = views.shown_this_week(w, sid)
-    points_before = progress.compute(w, sid)["points"]  # PTS: the finish screen shows what this block earned
+    last_event = w._event_id  # PTS: the finish screen shows what this block earned (events after this id)
     held_now = flags.held_questions(sid)  # S6: flagged generated questions
     moved_before = strength.snapshot(w, sid, topic)  # S4
     seen_q: set[str] = set()
@@ -281,7 +281,7 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
             "version": out["version"], "triggers": [reasons.slug(t) for t in out.get("triggers", [])],
             "invalid": out.get("invalid"), "change": card,
             "moved": strength.moved(topic, moved_before, strength.snapshot(w, sid, topic), n_held) if graded else None,
-            "progress": (pg := progress.compute(w, sid)) | {"earned": pg["points"] - points_before}}
+            "progress": progress.compute(w, sid, since_event=last_event)}
 
 
 class HintReq(BaseModel):

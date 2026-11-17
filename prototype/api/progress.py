@@ -55,7 +55,8 @@ def _runs(days: set[int], upto: int) -> dict[int, int]:
     return out
 
 
-def compute(w, sid: str) -> dict:
+def compute(w, sid: str, since_event: int | None = None) -> dict:
+    """`since_event`: also report `earned`, the points from events after that id (one pass, for the finish screen)."""
     events = sorted(w.store.events(sid), key=lambda e: e.timestamp_days)
     today = int(math.floor(w.clock(sid)))
     goal = w.kg.goals.get(w.profile(sid).goal_id)
@@ -63,7 +64,7 @@ def compute(w, sid: str) -> dict:
     passed = [e for e in events if e.raw_score >= PASS]
     days = {int(math.floor(e.timestamp_days)) for e in passed}
     runs = _runs(days, max([today, *days]) if days else today)
-    paid, points, by_day = set(), 0, {}
+    paid, points, by_day, earned = set(), 0, {}, 0
     for e in passed:
         d = int(math.floor(e.timestamp_days))
         by_day[d] = by_day.get(d, 0) + 1
@@ -71,11 +72,14 @@ def compute(w, sid: str) -> dict:
             continue
         paid.add(e.item_id)
         base = 10 * weight_tier(weights.get(e.node_id, 0.4)) * (0.5 if e.attempts > 1 else 1.0)
-        points += round(base * multiplier(runs.get(d, 1)))
+        got = round(base * multiplier(runs.get(d, 1)))
+        points += got
+        if since_event is not None and getattr(e, "event_id", 0) > since_event:
+            earned += got
     run_now = runs.get(today, 0) or runs.get(today - 1, 0)
     longest = max(runs.values(), default=0)
     week0 = (today // 7) * 7
-    return {
+    out = {
         "points": points,
         "streak": run_now,
         "longest": longest,
@@ -86,6 +90,7 @@ def compute(w, sid: str) -> dict:
         "this_week": {"checks": sum(v for d, v in by_day.items() if d >= week0),
                       "topics": len({e.node_id for e in passed if e.timestamp_days >= week0})},
     }
+    return out | ({"earned": earned} if since_event is not None else {})
 
 
 def outside_done(sid: str) -> dict[str, float]:
