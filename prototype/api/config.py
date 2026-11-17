@@ -8,7 +8,7 @@ fetch would be an outbound call.
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]  # the repo root
@@ -84,6 +84,17 @@ def _effort_map(raw: str) -> dict[str, str]:
     return out
 
 
+def _model_map(raw: str) -> dict[str, str]:
+    """'admin_digest=<slug>,route=<slug>' -> {'admin_digest': '<slug>', ...}. A slug may hold '/' and ':', never ','."""
+    out: dict[str, str] = {}
+    for part in (raw or "").split(","):
+        name, _, model = part.partition("=")
+        name, model = name.strip(), model.strip()
+        if name and model:
+            out[name] = model
+    return out
+
+
 def _int_map(raw: str) -> dict[str, int]:
     out: dict[str, int] = {}
     for part in (raw or "").split(","):
@@ -119,6 +130,8 @@ class DoorSettings:
     max_tokens_by_effort: dict
     timeout_by_effort: dict
     data_dir: Path
+    # call type -> model slug (LLM_MODEL_BY_CALL); each must also be in the allowed list (V8 cost routing)
+    llm_model_by_call: dict = field(default_factory=dict)
 
     @property
     def models(self) -> list[str]:
@@ -153,6 +166,7 @@ def get_door_settings() -> DoorSettings:
         llm_daily_cap=int(env("LLM_DAILY_CAP", "500")),
         llm_reasoning_effort=effort if effort in EFFORTS else "",
         llm_effort_by_call=_effort_map(env("LLM_EFFORT_BY_CALL", "route=low,chat_summarize=low,memory_extract=low")),
+        llm_model_by_call=_model_map(env("LLM_MODEL_BY_CALL", "")),
         llm_send_temperature=p1.llm_send_temperature,
         openrouter_data_collection=env("OPENROUTER_DATA_COLLECTION", "deny"),
         max_tokens_by_effort=_int_map(env("LLM_MAX_TOKENS_BY_EFFORT", "low=1200,medium=4000,high=8000")),

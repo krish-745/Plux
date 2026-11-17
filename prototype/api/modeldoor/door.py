@@ -17,6 +17,9 @@ Added for the prototype:
 - the model's thinking (LiteLLM's `reasoning_content`) and its reasoning-token count come back on every result;
 - JSON schemas can be plain dicts (the prototype's REPLY_SCHEMA), sent as strict json_schema with a json_object
   fallback, as `app/llm/client.py` did;
+- the model can be set per call type (LLM_MODEL_BY_CALL; it must be in the allowed list, else LLM_MODEL is used and the
+  log row says why), so cheap work such as the console's summaries can run on a cheap model;
+- each log row says which API request, route, student and session made the call (a contextvar set by perf.py);
 - no `temperature` unless LLM_SEND_TEMPERATURE is set (GPT-6 Luna refuses it); token cap and timeout grow with effort.
 The 6.1 tool-calling step (`complete_tools`) is not ported: the prototype has no agent loop.
 """
@@ -28,6 +31,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -49,6 +53,45 @@ MAX_BACKOFF_S = 30.0
 _effort_override: contextvars.ContextVar[str | None] = contextvars.ContextVar("effort_override", default=None)
 # Every call made inside a `collect()` block, so a caller can show the thinking of the call that produced its reply.
 _collected: contextvars.ContextVar[list | None] = contextvars.ContextVar("door_calls", default=None)
+
+
+class RequestCtx:
+    """What the door knows about the API request a call belongs to: ids for the log, and running totals for the
+    request's timing row (perf.py). One per request, shared by every thread the request uses."""
+
+    def __init__(self, request_id: str = "", route: str | None = None, student_id: str | None = None,
+                 session_id: str | None = None) -> None:
+        self.request_id, self.route, self.student_id, self.session_id = request_id, route, student_id, session_id
+        self.calls = self.real = self.cached = self.fallbacks = self.model_ms = 0
+        self._lock = threading.Lock()
+
+    def add(self, r: "CallResult") -> None:
+        with self._lock:
+            self.calls += 1
+            self.cached += int(r.cached)
+            self.real += int(not r.cached and not r.fake)
+            self.model_ms += 0 if r.cached else int(r.latency_ms or 0)
+
+    def fallback(self) -> None:
+        with self._lock:
+            self.fallbacks += 1
+
+
+# The request this call belongs to. Set by perf.py's middleware; None outside a request (evals, scripts, tests).
+_request: contextvars.ContextVar[RequestCtx | None] = contextvars.ContextVar("door_request", default=None)
+
+
+def current_request() -> RequestCtx | None:
+    return _request.get()
+
+
+@contextmanager
+def request_scope(ctx: RequestCtx | None) -> Iterator[RequestCtx | None]:
+    token = _request.set(ctx)
+    try:
+        yield ctx
+    finally:
+        _request.reset(token)
 
 
 @contextmanager
@@ -124,6 +167,18 @@ class ModelDoor:
     def allowed_models(self) -> list[str]:
         return self.s.models
 
+    def model_for(self, call_type: str, explicit: str | None = None) -> tuple[str, str | None]:
+        """The model for a call: the caller's own pick, else LLM_MODEL_BY_CALL for this call type, else LLM_MODEL.
+        A by-call model that isn't in the allowed list is ignored, and the second value says why (it is logged)."""
+        if explicit:
+            return explicit, None
+        routed = self.s.llm_model_by_call.get(call_type)
+        if routed and routed in self.s.models:
+            return routed, None
+        note = (f"LLM_MODEL_BY_CALL names '{routed}' for '{call_type}', which isn't in the allowed list "
+                "(LLM_MODEL / LLM_MODELS); LLM_MODEL was used.") if routed else None
+        return self.s.llm_model, note
+
     # -- internals -----------------------------------------------------------------------------
     def _traced(self, *, call_type: str, system: str, user: str, model: str | None, use_cache: bool | None,
                 fake: bool | None, schema: dict | None, name: str | None) -> tuple[CallResult, Any]:
@@ -132,7 +187,7 @@ class ModelDoor:
         params: dict[str, Any] = {"reasoning_effort": effort} if effort else {}
         params["max_tokens"] = self.s.max_tokens_for(effort)
         meta = {"call_type": call_type, "schema": name, "effort": effort or "default"}
-        with tracing.observe(f"llm.{call_type}", as_type="generation", model=model or self.s.llm_model or None,
+        with tracing.observe(f"llm.{call_type}", as_type="generation", model=self.model_for(call_type, model)[0] or None,
                              input=_messages_in(system, user), metadata=meta, model_parameters=params) as gen:
             result = self._call(call_type=call_type, system=system, user=user, model=model, effort=effort,
                                 use_cache=self.s.llm_cache if use_cache is None else use_cache, fake=fake,
@@ -152,13 +207,13 @@ class ModelDoor:
     def _call(self, *, call_type: str, system: str, user: str, model: str | None, effort: str, use_cache: bool,
               fake: bool | None, schema: dict | None, name: str | None) -> CallResult:
         use_fake = self.s.llm_fake if fake is None else fake
-        chosen = model or self.s.llm_model
+        chosen, note = self.model_for(call_type, model)
         if not use_fake:
             if not chosen:
-                return self._fail(call_type, "(none)", effort, system, user, "No model set. Set LLM_MODEL.")
+                return self._fail(call_type, "(none)", effort, system, user, "No model set. Set LLM_MODEL.", note)
             if chosen not in self.s.models:
                 return self._fail(call_type, chosen, effort, system, user,
-                                  f"Model '{chosen}' isn't in the allowed list (LLM_MODEL / LLM_MODELS).")
+                                  f"Model '{chosen}' isn't in the allowed list (LLM_MODEL / LLM_MODELS).", note)
         chosen = chosen or "fake"
 
         key = cache_key(chosen, system, user, name, use_fake, effort)
@@ -167,7 +222,7 @@ class ModelDoor:
             if hit:
                 return self._log(call_type, chosen, effort, system, user, hit["text"], hit.get("thinking"), True,
                                  None, 0, hit["input_tokens"], hit["output_tokens"], hit.get("reasoning_tokens"),
-                                 0.0, True, use_fake, 0, "cached")
+                                 0.0, True, use_fake, 0, "cached", note)
 
         if use_fake:
             started = time.monotonic()
@@ -180,16 +235,16 @@ class ModelDoor:
             if use_cache:
                 self.store.cache_put(key, chosen, text, tin, tout, 0.0)
             return self._log(call_type, chosen, effort, system, user, text, None, True, None, ms, tin, tout, None,
-                             0.0, False, True, 1, "stop")
+                             0.0, False, True, 1, "stop", note)
 
         if self.store.real_calls_today() >= self.s.llm_daily_cap:
             return self._fail(call_type, chosen, effort, system, user,
-                              f"Daily cap of {self.s.llm_daily_cap} real calls reached (LLM_DAILY_CAP).")
+                              f"Daily cap of {self.s.llm_daily_cap} real calls reached (LLM_DAILY_CAP).", note)
 
-        return self._real(call_type, chosen, effort, system, user, schema, name, key, use_cache)
+        return self._real(call_type, chosen, effort, system, user, schema, name, key, use_cache, note)
 
     def _real(self, call_type: str, model: str, effort: str, system: str, user: str, schema: dict | None,
-              name: str | None, key: str, use_cache: bool) -> CallResult:
+              name: str | None, key: str, use_cache: bool, note: str | None = None) -> CallResult:
         kwargs = self._kwargs(model, system, user, schema, name, effort)
         completion = self._completion or _litellm_completion()
         started = time.monotonic()
@@ -222,10 +277,10 @@ class ModelDoor:
                 if use_cache and text and finish != "length":
                     self.store.cache_put(key, model, text, tin, tout, cost, thinking, rtok)
                 return self._log(call_type, model, effort, system, user, text, thinking, True, None, ms, tin, tout,
-                                 rtok, cost, False, False, attempts, finish)
+                                 rtok, cost, False, False, attempts, finish, note)
         ms = int((time.monotonic() - started) * 1000)
         return self._log(call_type, model, effort, system, user, "", None, False, last_error, ms, None, None, None,
-                         None, False, False, attempts, None)
+                         None, False, False, attempts, None, note)
 
     def _kwargs(self, model: str, system: str, user: str, schema: dict | None, name: str | None, effort: str,
                 json_mode: bool = False) -> dict[str, Any]:
@@ -256,22 +311,31 @@ class ModelDoor:
             kw["extra_body"] = extra
         return kw
 
-    def _fail(self, call_type: str, model: str, effort: str, system: str, user: str, error: str) -> CallResult:
+    def _fail(self, call_type: str, model: str, effort: str, system: str, user: str, error: str,
+              note: str | None = None) -> CallResult:
         return self._log(call_type, model, effort, system, user, "", None, False, error, 0, None, None, None, None,
-                         False, False, 0, None)
+                         False, False, 0, None, note)
 
     def _log(self, call_type: str, model: str, effort: str, system: str, user: str, text: str, thinking: str | None,
              ok: bool, error: str | None, latency_ms: int, tin: int | None, tout: int | None, rtok: int | None,
-             cost: float | None, cached: bool, fake: bool, attempts: int, finish: str | None) -> CallResult:
+             cost: float | None, cached: bool, fake: bool, attempts: int, finish: str | None,
+             note: str | None = None) -> CallResult:
         created = now_iso()
+        req = _request.get()
         call_id = self.store.log_call({
             "created_at": created, "call_type": call_type, "model": model, "effort": effort or None,
             "system": system, "user": user, "text": text, "thinking": thinking, "ok": int(ok), "error": error,
             "latency_ms": latency_ms, "input_tokens": tin, "output_tokens": tout, "reasoning_tokens": rtok,
             "cost_usd": cost, "cached": int(cached), "fake": int(fake), "attempts": attempts,
+            "request_id": req.request_id if req else None, "route": req.route if req else None,
+            "student_id": req.student_id if req else None, "session_id": req.session_id if req else None,
+            "model_note": note,
         })
-        return CallResult(call_id, call_type, model, effort, text, thinking, ok, error, latency_ms, tin, tout, rtok,
-                          cost, cached, fake, attempts, finish, created)
+        result = CallResult(call_id, call_type, model, effort, text, thinking, ok, error, latency_ms, tin, tout, rtok,
+                            cost, cached, fake, attempts, finish, created)
+        if req:
+            req.add(result)
+        return result
 
 
 # -- helpers (pure, tested on their own) -----------------------------------------------------------

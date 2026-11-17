@@ -19,7 +19,8 @@ from typing import Any
 
 from prototype.api.config import get_door_settings, get_p1_settings  # sets LITELLM_LOCAL_MODEL_COST_MAP first
 from prototype.api.modeldoor import CallResult, ModelDoor
-from prototype.api.modeldoor.store import Store
+from prototype.api.modeldoor.door import current_request
+from prototype.api.modeldoor.store import Store, now_iso
 
 
 class LLMUnavailable(RuntimeError):
@@ -81,6 +82,16 @@ class P1LLM:
     def note_fallback(self, kind: str, why: str) -> None:
         with self._lock:
             self.fallbacks[f"{kind}:{why}"] += 1
+        req = current_request()
+        if req:
+            req.fallback()
+        try:  # kept in SQLite too, so a restart doesn't lose the count (V8); never lets the caller's fallback fail
+            self.door.store.log_fallback({
+                "created_at": now_iso(), "call_type": kind, "reason": why[:120],
+                "request_id": req.request_id if req else None, "route": req.route if req else None,
+                "student_id": req.student_id if req else None, "session_id": req.session_id if req else None})
+        except Exception:  # noqa: BLE001
+            pass
 
     def preflight(self) -> dict:
         """One short call, never cached. ok only if text came back and wasn't cut off by the token cap."""
@@ -100,7 +111,8 @@ class P1LLM:
         return {"model": self.ds.llm_model or ("fake" if self.ds.llm_fake else None), "calls": dict(self.counts),
                 "fallbacks": dict(self.fallbacks), "latency_p50_ms": p50,
                 "door": {"default_effort": self.ds.llm_reasoning_effort or "model default",
-                         "effort_by_call": self.ds.llm_effort_by_call, "cache": self.ds.llm_cache,
+                         "effort_by_call": self.ds.llm_effort_by_call, "model_by_call": self.ds.llm_model_by_call,
+                         "cache": self.ds.llm_cache,
                          "fake": self.ds.llm_fake, "daily_cap": self.ds.llm_daily_cap,
                          "data_collection": self.ds.openrouter_data_collection,
                          "today": self.door.store.summary_today(),

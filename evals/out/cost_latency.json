@@ -1,0 +1,648 @@
+{
+  "started": "2026-11-17T01:04:46+00:00",
+  "mode": "fake",
+  "student": "N01",
+  "bars_file": "evals/cost_latency/bars.yaml",
+  "runs": [
+    {
+      "run": "cold",
+      "student": "N01",
+      "questions_answered": 10,
+      "steps": 16,
+      "model_calls": {
+        "total": 3,
+        "real": 0,
+        "cached": 0,
+        "fake": 3,
+        "cache_hit_share": 0.0
+      },
+      "tokens": {
+        "in": 432,
+        "out": 66,
+        "reasoning": 0
+      },
+      "cost_usd": 0,
+      "priced_calls": 0,
+      "unpriced_calls": 0,
+      "fallbacks": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "errors_5xx_or_unexpected": 0,
+      "client_ms_total": 2892.8,
+      "plan_hash": {
+        "first": "4715a238dd903bc1",
+        "last": "10b8854e5b469346"
+      },
+      "reply_hashes": {
+        "00_open_today": "e2cbc79aedf30974",
+        "01_open_plan": "4715a238dd903bc1",
+        "02_open_block": "8377bc448aa2fbba",
+        "03_answer_block": "9c1deae4f7244219",
+        "04_open_next_block": "3d3a4e9d90708c06",
+        "05_answer_block": "05f4a6ccdc4aeaf1",
+        "06_open_next_block": "d958c58bb0d1aed4",
+        "07_answer_block": "6c76c6cf57b844a5",
+        "08_open_next_block": "44ce9e5530b16d1b",
+        "09_answer_block": "ba5cacf6f8ff6ab8",
+        "12_side_question": "c2b5fa9335dd5165",
+        "14_advance_week": "84e8e69b8c50e6cf",
+        "15_open_plan_again": "10b8854e5b469346"
+      },
+      "model_text_hashes": {
+        "10_hint": "14928cd681a52342",
+        "11_explanation": "76ac16dd41281313",
+        "13_side_question": "46464db098bccc92"
+      },
+      "step_detail": [
+        {
+          "step": "open_today",
+          "status": 200,
+          "client_ms": 228.15,
+          "model_calls": 0
+        },
+        {
+          "step": "open_plan",
+          "status": 200,
+          "client_ms": 12.35,
+          "model_calls": 0
+        },
+        {
+          "step": "open_block",
+          "status": 200,
+          "client_ms": 11.38,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 925.57,
+          "model_calls": 0
+        },
+        {
+          "step": "open_next_block",
+          "status": 200,
+          "client_ms": 12.04,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 626.89,
+          "model_calls": 0
+        },
+        {
+          "step": "open_next_block",
+          "status": 200,
+          "client_ms": 31.55,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 774.68,
+          "model_calls": 0
+        },
+        {
+          "step": "open_next_block",
+          "status": 200,
+          "client_ms": 11.98,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 47.16,
+          "model_calls": 0
+        },
+        {
+          "step": "hint",
+          "status": 200,
+          "client_ms": 10.2,
+          "model_calls": 1
+        },
+        {
+          "step": "explanation",
+          "status": 200,
+          "client_ms": 15.71,
+          "model_calls": 1
+        },
+        {
+          "step": "side_question",
+          "status": 200,
+          "client_ms": 94.32,
+          "model_calls": 0
+        },
+        {
+          "step": "side_question",
+          "status": 200,
+          "client_ms": 70.47,
+          "model_calls": 1
+        },
+        {
+          "step": "advance_week",
+          "status": 200,
+          "client_ms": 7.22,
+          "model_calls": 0
+        },
+        {
+          "step": "open_plan_again",
+          "status": 200,
+          "client_ms": 13.09,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "run": "warm",
+      "student": "N01",
+      "questions_answered": 10,
+      "steps": 16,
+      "model_calls": {
+        "total": 3,
+        "real": 0,
+        "cached": 3,
+        "fake": 0,
+        "cache_hit_share": 1.0
+      },
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "reasoning": 0
+      },
+      "cost_usd": 0,
+      "priced_calls": 0,
+      "unpriced_calls": 0,
+      "fallbacks": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "errors_5xx_or_unexpected": 0,
+      "client_ms_total": 2521.8,
+      "plan_hash": {
+        "first": "4715a238dd903bc1",
+        "last": "10b8854e5b469346"
+      },
+      "reply_hashes": {
+        "00_open_today": "e2cbc79aedf30974",
+        "01_open_plan": "4715a238dd903bc1",
+        "02_open_block": "8377bc448aa2fbba",
+        "03_answer_block": "9c1deae4f7244219",
+        "04_open_next_block": "3d3a4e9d90708c06",
+        "05_answer_block": "05f4a6ccdc4aeaf1",
+        "06_open_next_block": "d958c58bb0d1aed4",
+        "07_answer_block": "6c76c6cf57b844a5",
+        "08_open_next_block": "44ce9e5530b16d1b",
+        "09_answer_block": "ba5cacf6f8ff6ab8",
+        "12_side_question": "c2b5fa9335dd5165",
+        "14_advance_week": "84e8e69b8c50e6cf",
+        "15_open_plan_again": "10b8854e5b469346"
+      },
+      "model_text_hashes": {
+        "10_hint": "14928cd681a52342",
+        "11_explanation": "76ac16dd41281313",
+        "13_side_question": "46464db098bccc92"
+      },
+      "step_detail": [
+        {
+          "step": "open_today",
+          "status": 200,
+          "client_ms": 67.24,
+          "model_calls": 0
+        },
+        {
+          "step": "open_plan",
+          "status": 200,
+          "client_ms": 12.04,
+          "model_calls": 0
+        },
+        {
+          "step": "open_block",
+          "status": 200,
+          "client_ms": 10.45,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 862.39,
+          "model_calls": 0
+        },
+        {
+          "step": "open_next_block",
+          "status": 200,
+          "client_ms": 10.36,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 588.79,
+          "model_calls": 0
+        },
+        {
+          "step": "open_next_block",
+          "status": 200,
+          "client_ms": 12.14,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 731.79,
+          "model_calls": 0
+        },
+        {
+          "step": "open_next_block",
+          "status": 200,
+          "client_ms": 10.94,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 56.9,
+          "model_calls": 0
+        },
+        {
+          "step": "hint",
+          "status": 200,
+          "client_ms": 10.38,
+          "model_calls": 1
+        },
+        {
+          "step": "explanation",
+          "status": 200,
+          "client_ms": 13.76,
+          "model_calls": 1
+        },
+        {
+          "step": "side_question",
+          "status": 200,
+          "client_ms": 57.7,
+          "model_calls": 0
+        },
+        {
+          "step": "side_question",
+          "status": 200,
+          "client_ms": 58.23,
+          "model_calls": 1
+        },
+        {
+          "step": "advance_week",
+          "status": 200,
+          "client_ms": 6.78,
+          "model_calls": 0
+        },
+        {
+          "step": "open_plan_again",
+          "status": 200,
+          "client_ms": 11.9,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "run": "after_reset",
+      "student": "N01",
+      "questions_answered": 10,
+      "steps": 16,
+      "model_calls": {
+        "total": 3,
+        "real": 0,
+        "cached": 3,
+        "fake": 0,
+        "cache_hit_share": 1.0
+      },
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "reasoning": 0
+      },
+      "cost_usd": 0,
+      "priced_calls": 0,
+      "unpriced_calls": 0,
+      "fallbacks": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "errors_5xx_or_unexpected": 0,
+      "client_ms_total": 2690.3,
+      "plan_hash": {
+        "first": "4715a238dd903bc1",
+        "last": "10b8854e5b469346"
+      },
+      "reply_hashes": {
+        "00_open_today": "e2cbc79aedf30974",
+        "01_open_plan": "4715a238dd903bc1",
+        "02_open_block": "8377bc448aa2fbba",
+        "03_answer_block": "9c1deae4f7244219",
+        "04_open_next_block": "3d3a4e9d90708c06",
+        "05_answer_block": "05f4a6ccdc4aeaf1",
+        "06_open_next_block": "d958c58bb0d1aed4",
+        "07_answer_block": "6c76c6cf57b844a5",
+        "08_open_next_block": "44ce9e5530b16d1b",
+        "09_answer_block": "ba5cacf6f8ff6ab8",
+        "12_side_question": "c2b5fa9335dd5165",
+        "14_advance_week": "84e8e69b8c50e6cf",
+        "15_open_plan_again": "10b8854e5b469346"
+      },
+      "model_text_hashes": {
+        "10_hint": "14928cd681a52342",
+        "11_explanation": "76ac16dd41281313",
+        "13_side_question": "46464db098bccc92"
+      },
+      "step_detail": [
+        {
+          "step": "open_today",
+          "status": 200,
+          "client_ms": 70.92,
+          "model_calls": 0
+        },
+        {
+          "step": "open_plan",
+          "status": 200,
+          "client_ms": 13.08,
+          "model_calls": 0
+        },
+        {
+          "step": "open_block",
+          "status": 200,
+          "client_ms": 9.32,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 937.83,
+          "model_calls": 0
+        },
+        {
+          "step": "open_next_block",
+          "status": 200,
+          "client_ms": 9.75,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 624.16,
+          "model_calls": 0
+        },
+        {
+          "step": "open_next_block",
+          "status": 200,
+          "client_ms": 9.8,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 767.91,
+          "model_calls": 0
+        },
+        {
+          "step": "open_next_block",
+          "status": 200,
+          "client_ms": 12.15,
+          "model_calls": 0
+        },
+        {
+          "step": "answer_block",
+          "status": 200,
+          "client_ms": 59.44,
+          "model_calls": 0
+        },
+        {
+          "step": "hint",
+          "status": 200,
+          "client_ms": 9.12,
+          "model_calls": 1
+        },
+        {
+          "step": "explanation",
+          "status": 200,
+          "client_ms": 15.45,
+          "model_calls": 1
+        },
+        {
+          "step": "side_question",
+          "status": 200,
+          "client_ms": 63.11,
+          "model_calls": 0
+        },
+        {
+          "step": "side_question",
+          "status": 200,
+          "client_ms": 67.89,
+          "model_calls": 1
+        },
+        {
+          "step": "advance_week",
+          "status": 200,
+          "client_ms": 7.09,
+          "model_calls": 0
+        },
+        {
+          "step": "open_plan_again",
+          "status": 200,
+          "client_ms": 13.25,
+          "model_calls": 0
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "route": "/api/students/{sid}/blocks/{topic}",
+      "n": 12,
+      "p50_ms": 10.94,
+      "p95_ms": 31.55,
+      "max_ms": 31.55,
+      "makes_model_calls": false,
+      "model_calls": 0
+    },
+    {
+      "method": "GET",
+      "route": "/api/students/{sid}/changes/{version}/explanation",
+      "n": 3,
+      "p50_ms": 15.45,
+      "p95_ms": 15.71,
+      "max_ms": 15.71,
+      "makes_model_calls": true,
+      "model_calls": 3
+    },
+    {
+      "method": "GET",
+      "route": "/api/students/{sid}/plan/week",
+      "n": 6,
+      "p50_ms": 12.35,
+      "p95_ms": 13.25,
+      "max_ms": 13.25,
+      "makes_model_calls": false,
+      "model_calls": 0
+    },
+    {
+      "method": "GET",
+      "route": "/api/students/{sid}/today",
+      "n": 3,
+      "p50_ms": 70.92,
+      "p95_ms": 228.15,
+      "max_ms": 228.15,
+      "makes_model_calls": false,
+      "model_calls": 0
+    },
+    {
+      "method": "POST",
+      "route": "/api/items/{item_id}/hint",
+      "n": 3,
+      "p50_ms": 10.2,
+      "p95_ms": 10.38,
+      "max_ms": 10.38,
+      "makes_model_calls": true,
+      "model_calls": 3
+    },
+    {
+      "method": "POST",
+      "route": "/api/professor/turn",
+      "n": 6,
+      "p50_ms": 63.11,
+      "p95_ms": 94.32,
+      "max_ms": 94.32,
+      "makes_model_calls": true,
+      "model_calls": 3
+    },
+    {
+      "method": "POST",
+      "route": "/api/students/{sid}/blocks/{topic}/answers",
+      "n": 12,
+      "p50_ms": 626.89,
+      "p95_ms": 937.83,
+      "max_ms": 937.83,
+      "makes_model_calls": false,
+      "model_calls": 0
+    },
+    {
+      "method": "POST",
+      "route": "/api/students/{sid}/clock/advance",
+      "n": 3,
+      "p50_ms": 7.09,
+      "p95_ms": 7.22,
+      "max_ms": 7.22,
+      "makes_model_calls": false,
+      "model_calls": 0
+    }
+  ],
+  "provider_down": {
+    "checks": [
+      {
+        "failure": "timeout",
+        "ok": true,
+        "turn_status": 200,
+        "turn_source": "template",
+        "turn_s": 6.07,
+        "explanation_status": 200,
+        "explanation_source": "template",
+        "explanation_s": 6.02,
+        "limit_s": 20.0,
+        "provider_attempts": 6,
+        "fallbacks_logged": 2,
+        "fallback_reasons": [
+          "LLMUnavailable"
+        ],
+        "door_errors": [
+          "Timeout"
+        ],
+        "door_attempts_per_call": [
+          3
+        ]
+      },
+      {
+        "failure": "rate_limit_429_retry_after",
+        "ok": true,
+        "turn_status": 200,
+        "turn_source": "template",
+        "turn_s": 2.07,
+        "explanation_status": 200,
+        "explanation_source": "template",
+        "explanation_s": 2.02,
+        "limit_s": 20.0,
+        "provider_attempts": 6,
+        "fallbacks_logged": 2,
+        "fallback_reasons": [
+          "LLMUnavailable"
+        ],
+        "door_errors": [
+          "RateLimitError"
+        ],
+        "door_attempts_per_call": [
+          3
+        ]
+      }
+    ],
+    "ok": true,
+    "worst_case": {
+      "per_call_s": 66.0,
+      "with_retries": 2,
+      "timeout_s": 20.0,
+      "note": "the simulated failures answer at once; a real provider that hangs takes this long per call"
+    }
+  },
+  "timing_writer": {
+    "queued": 58,
+    "written": 57,
+    "dropped": 0,
+    "failed": 0
+  },
+  "bars": {
+    "non_model_route_p95_ms": {
+      "bar": "<= 400",
+      "value": 937.83,
+      "worst_route": "/api/students/{sid}/blocks/{topic}/answers",
+      "over": [
+        {
+          "route": "/api/students/{sid}/blocks/{topic}/answers",
+          "p95_ms": 937.83,
+          "n": 12
+        }
+      ],
+      "pass": false,
+      "status": "proposed by tech-pm 17 Nov, untested"
+    },
+    "same_plan_hash_on_every_run": {
+      "bar": "identical",
+      "value": true,
+      "plan_hashes": [
+        [
+          "4715a238dd903bc1",
+          "10b8854e5b469346"
+        ]
+      ],
+      "other_deterministic_replies_identical": true,
+      "replies_that_differ": [],
+      "pass": true,
+      "status": "proposed by tech-pm 17 Nov, untested"
+    },
+    "warm_cache_hit_share": {
+      "bar": ">= 0.9",
+      "value": 1.0,
+      "calls": 3,
+      "pass": true,
+      "status": "proposed by tech-pm 17 Nov, untested"
+    },
+    "unhandled_errors": {
+      "bar": "<= 0",
+      "value": 0,
+      "pass": true,
+      "status": "proposed by tech-pm 17 Nov, untested"
+    },
+    "fallback_with_provider_down": {
+      "bar": "template reply and explanation, in time, logged",
+      "value": true,
+      "pass": true,
+      "status": "proposed by tech-pm 17 Nov, untested"
+    }
+  },
+  "pass": false
+}
