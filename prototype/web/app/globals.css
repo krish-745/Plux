@@ -62,7 +62,7 @@
     --card-foreground: #1B2A22;
     --popover: #FFFFFF;
     --popover-foreground: #1B2A22;
-    --primary: #3E9A0B;
+    --primary: #2F7D06;
     --primary-foreground: #FFFFFF;
     --secondary: #EAF3E2;
     --secondary-foreground: #24361C;
@@ -82,7 +82,7 @@
     --radius: 1rem;
     --sidebar: #F0F5EC;
     --sidebar-foreground: #1B2A22;
-    --sidebar-primary: #3E9A0B;
+    --sidebar-primary: #2F7D06;
     --sidebar-primary-foreground: #FFFFFF;
     --sidebar-accent: #E4F4D6;
     --sidebar-accent-foreground: #1B2A22;
@@ -165,7 +165,7 @@
     }
   h1, h2, h3 {
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 600;
     text-wrap: balance;
     letter-spacing: -0.005em;
   }

@@ -418,18 +418,19 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
             raise HTTPException(400, f"{a.item_id} isn't in this week's plan")
         qid = kg_read.question_id(a.item_id)
         k = kg_read.key_for(qid)
-        if qid in seen or k is None:
-            continue
+        if qid in seen or k is None or a.response is None or a.response == "" or a.response == []:
+            continue  # unanswered: no evidence either way (like "Just show me")
         seen.add(qid)
-        correct = grading.grade(k[0], a.response) if a.response is not None else False
+        correct = grading.grade(k[0], a.response)
         topic, it = topic_of[a.item_id]
         graded.append({"micro": topic, "item": it, "correct": correct, "minutes": round(a.seconds / 60.0, 2)})
         results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
                         "correct": correct, **kg_read.item_reveal(a.item_id)})
-    out = w.submit_mock(sid, graded)
+    within = body.seconds <= mock.MINUTES * 60 + 30
+    out = w.submit_mock(sid, graded, exam=within)  # over time: ordinary practice weight
     right = sum(1 for r in results if r["correct"])
     return {"results": results, "right": right, "of": len(results), "minutes": round(body.seconds / 60.0, 1),
-            "within_time": body.seconds <= mock.MINUTES * 60 + 30, "before": before, "after": views.readiness(w, sid),
+            "within_time": within, "skipped": len(body.answers) - len(results), "before": before, "after": views.readiness(w, sid),
             "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None,
             "progress": progress.compute(w, sid, since_event=last_event)}
 

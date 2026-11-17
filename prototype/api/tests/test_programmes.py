@@ -25,24 +25,41 @@ def test_a_reading_heavy_week_drops_reading_only_blocks_until_it_is_active_enoug
 
     read = {"micro": "r", "items": [{"minutes": 30, "passive": True}]}
     act = {"micro": "a", "items": [{"minutes": 40, "passive": False}, {"minutes": 10, "passive": True}]}
-    out = keep_active({"blocks": [act, read], "minutes": 80, "no_material": []})
-    assert [b["micro"] for b in out["blocks"]] == ["a"] and out["no_material"] == ["r"] and out["minutes"] == 50
+    out = keep_active({"blocks": [act, read], "minutes": 80, "deferred": []})
+    assert [b["micro"] for b in out["blocks"]] == ["a"] and out["deferred"] == ["r"] and out["minutes"] == 50
 
 
-def test_a_timed_mock_test_is_graded_on_the_server_and_counts_as_exam_evidence(client):
+def test_a_timed_mock_test_unlocks_after_practice_and_records_only_honest_exam_evidence(client):
     from prototype.api import kg_read
     from prototype.api.engine import world
 
     client.post("/api/admin/reset")
+    locked = client.get("/api/students/S028/mock").json()
+    assert not locked["ready"] and not locked["questions"] and "unlocks" in locked["why"]
+    world().simulate_week("S028", "good", seed=1)
     m = client.get("/api/students/S028/mock").json()
-    assert m["ready"] and 3 <= len(m["questions"]) <= 8 and m["minutes"] == 15
-    answers = [{"item_id": q["item_id"], "response": str(kg_read.key_for(q["question_id"])[1]["answer"]), "seconds": 40}
-               for q in m["questions"]]
+    assert m["ready"] and 3 <= len(m["questions"]) <= 8 and m["minutes"] == 20, m.get("why")
+    qs = m["questions"]
+    key = lambda q: str(kg_read.key_for(q["question_id"])[1]["answer"])  # noqa: E731
+    answers = [{"item_id": q["item_id"], "response": key(q), "seconds": 40} for q in qs[:-1]]
+    answers.append({"item_id": qs[-1]["item_id"], "response": None})  # skipped: no evidence either way
+    before = len(world().store.events("S028"))
     out = client.post("/api/students/S028/mock/answers", json={"answers": answers, "seconds": 300}).json()
-    assert out["of"] == len(m["questions"]) and out["within_time"]
-    exams = [e for e in world().store.events("S028") if e.signal_type == "final_exam"]
-    assert len(exams) == out["of"]
-    if out["right"]:
-        assert out["progress"]["earned"] > 0
-    bad = client.post("/api/students/S028/mock/answers", json={"answers": [{"item_id": "nope"}]})
-    assert bad.status_code == 400
+    assert out["of"] == len(qs) - 1 and out["skipped"] == 1 and out["within_time"]
+    new = world().store.events("S028")[before:]
+    assert len(new) == out["of"] and all(e.signal_type == "final_exam" for e in new)
+    assert client.post("/api/students/S028/mock/answers", json={"answers": [{"item_id": "nope"}]}).status_code == 400
+
+
+def test_a_mock_finished_over_time_counts_at_practice_weight(client):
+    from prototype.api import kg_read
+    from prototype.api.engine import world
+
+    client.post("/api/admin/reset")
+    world().simulate_week("S028", "good", seed=1)
+    q = client.get("/api/students/S028/mock").json()["questions"][0]
+    before = len(world().store.events("S028"))
+    ans = [{"item_id": q["item_id"], "response": str(kg_read.key_for(q["question_id"])[1]["answer"])}]
+    out = client.post("/api/students/S028/mock/answers", json={"answers": ans, "seconds": 3600}).json()
+    assert not out["within_time"]
+    assert all(e.signal_type != "final_exam" for e in world().store.events("S028")[before:])

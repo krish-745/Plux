@@ -36,13 +36,13 @@ def view(kg, programme: str | None):
     return v
 
 
-ACTIVE_FLOOR = 0.62  # verify.ACTIVE_SHARE is 0.60; a little room
+ACTIVE_FLOOR = 0.60  # verify.ACTIVE_SHARE: weeks that already pass are never touched
 
 
 def keep_active(week: dict) -> dict:
     """A Mechanical topic often has notes but few questions, so a week can come out reading-heavy and fail the
-    engine's own 60%-active rule. Drop reading-only blocks, latest first, until the week is active enough; they stay
-    listed under `no_material` so nothing disappears silently."""
+    engine's own 60%-active rule. Drop reading-only blocks, latest first, until the week is active enough; they move to
+    `deferred` (next week's list), so nothing disappears silently."""
     def mins(b, active=None):
         return sum(i["minutes"] for i in b["items"] if active is None or (not i["passive"]) == active)
 
@@ -55,7 +55,7 @@ def keep_active(week: dict) -> dict:
         if mins(b, True) == 0:
             blocks.remove(b)
             total -= mins(b)
-            week.setdefault("no_material", []).append(b["micro"])
+            week.setdefault("deferred", []).append(b["micro"])
     if len(blocks) != len(week.get("blocks", [])):
         week = {**week, "blocks": blocks, "minutes": total}
     return week

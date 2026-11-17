@@ -344,7 +344,7 @@ class World:
             timestamp_days=t,
         )
 
-    def submit_mock(self, sid: str, graded: list[dict]) -> dict:
+    def submit_mock(self, sid: str, graded: list[dict], exam: bool = True) -> dict:
         """A timed mock test (PS 2.4): graded [{micro, item, correct, minutes}] across topics, recorded as exam-strength
         evidence (`final_exam`, the engine's heaviest signal), one re-plan for the whole test."""
         with self.lock:
@@ -353,7 +353,7 @@ class World:
             for k, g in enumerate(graded):
                 ev = self._event(sid, g["micro"], g["item"], 100.0 if g["correct"] else 0.0, 1, g["minutes"],
                                  now + 0.01 * (k + 1))
-                events.append(ev.model_copy(update={"signal_type": "final_exam"}))
+                events.append(ev.model_copy(update={"signal_type": "final_exam"}) if exam else ev)
             if not events:
                 return {"changed": False, "version": self.latest(sid)[0], "triggers": ["NO_EVIDENCE"], "delta": None}
             self.set_clock(sid, now + 0.01 * (len(events) + 1))

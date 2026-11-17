@@ -5,7 +5,8 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { CheckIcon, ExternalLinkIcon, FlagIcon, MapPinIcon } from "lucide-react"
+import { CheckIcon, ExternalLinkIcon, FlagIcon,
+  TimerIcon, MapPinIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -107,6 +108,23 @@ export function PathView({ sid }: { sid: string }) {
             </Button>
           </li>
         )}
+        <li className="relative">
+          <span
+            aria-hidden
+            className="absolute top-1 -left-12 grid size-10 place-items-center rounded-full bg-[var(--proof-practising)] text-[#1B1400]"
+          >
+            <TimerIcon className="size-4" />
+          </span>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div>
+              <p className="font-semibold">Mock test</p>
+              <p className="text-sm text-muted-foreground">20 minutes, one question per practised topic. Counts extra as proof.</p>
+            </div>
+            <Button size="sm" variant="secondary" nativeButton={false} render={<Link href={`/s/${sid}/mock`} />}>
+              Take it
+            </Button>
+          </div>
+        </li>
         <li className="relative">
           <span
             aria-hidden
