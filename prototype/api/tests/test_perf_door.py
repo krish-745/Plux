@@ -158,3 +158,22 @@ def test_build_cost_filters_copies_and_counts_everything():
     assert r["model_ms_share"]["share"] == round(250 / 310, 4)
     assert v["cap"]["left"] == 4 and v["empty"] is None
     assert perf.build_cost([], [], [], [], {}, None, perf.STATS)["empty"]
+
+
+def test_every_route_resolves_to_its_template_including_included_routers():
+    """FastAPI keeps included routers as lazy objects; the cost page showed every admin route as 'unmatched'."""
+    from starlette.requests import Request
+
+    from prototype.api import perf
+    from prototype.api.main import app
+
+    def tpl(method, path):
+        return perf.template_of(Request({"type": "http", "method": method, "path": path, "root_path": "",
+                                         "query_string": b"", "headers": [], "app": app}))
+
+    assert tpl("GET", "/api/admin/journey/S028") == "/api/admin/journey/{sid}"
+    assert tpl("GET", "/api/admin/cost") == "/api/admin/cost"
+    assert tpl("PATCH", "/api/admin/edit/course/CSX02") == "/api/admin/edit/course/{code}"
+    assert tpl("POST", "/api/admin/time/compare") == "/api/admin/time/compare"
+    assert tpl("GET", "/api/students/S028/today") == "/api/students/{sid}/today"
+    assert tpl("GET", "/api/nope") == "unmatched"

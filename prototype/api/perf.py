@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Request
-from starlette.routing import Match
+from starlette.routing import compile_path
 
 from prototype.api import db
 from prototype.api.config import ROOT
@@ -72,15 +72,32 @@ _thread_lock = threading.Lock()
 
 # ---------------------------------------------------------------- recording
 
+_TEMPLATES: list[tuple[int, Any, set[str], str]] | None = None  # (params, regex, methods, template), built once
+
+
+def _templates(app) -> list[tuple[int, Any, set[str], str]]:
+    """Every route template, from the app's OpenAPI paths (public API). FastAPI 0.13x keeps included routers as
+    lazy objects with no `path`, so walking app.router.routes no longer yields templates."""
+    global _TEMPLATES
+    if _TEMPLATES is None:
+        out = []
+        for tmpl, ops in app.openapi().get("paths", {}).items():
+            regex, _, _ = compile_path(tmpl)
+            out.append((tmpl.count("{"), regex, {m.upper() for m in ops}, tmpl))
+        _TEMPLATES = sorted(out, key=lambda t: t[0])  # literal segments first: /scenarios/compare before /{id}
+    return _TEMPLATES
+
+
 def template_of(request: Request) -> str:
     """The route template for this request ('/api/students/{sid}/today'), resolved before the handler runs."""
-    for r in request.app.router.routes:
-        try:
-            match, _ = r.matches(request.scope)
-        except Exception:  # noqa: BLE001
-            continue
-        if match == Match.FULL:
-            return getattr(r, "path", None) or "unmatched"
+    path, method = request.url.path, request.method.upper()
+    try:
+        tpls = _templates(request.app)
+    except Exception:  # noqa: BLE001 - a broken schema must never break a request
+        return "unmatched"
+    for _, regex, methods, tmpl in tpls:
+        if regex.match(path) and (method in methods or (method == "HEAD" and "GET" in methods)):
+            return tmpl
     return "unmatched"
 
 

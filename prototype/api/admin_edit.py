@@ -428,6 +428,37 @@ def edit_question(qid: str, body: QuestionEdit) -> dict:
 
 # ---------------------------------------------------------------- the audit log, and edits made in the viewer
 
+@router.get("/lookup/courses")
+def lookup_courses(q: str = "", limit: int = 20) -> dict:
+    """Find courses by code or name, for the edit form. Read only."""
+    like = f"%{q.strip()}%"
+    with db.cursor() as cur:
+        cur.execute("SELECT course_code AS code, name, credits FROM kg_courses WHERE course_code ILIKE %s OR name ILIKE %s "
+                    "ORDER BY course_code LIMIT %s", (like, like, max(1, min(limit, 50))))
+        rows = [{**dict(r), "credits": float(r["credits"]) if r["credits"] is not None else None} for r in cur.fetchall()]
+    return {"count": len(rows), "rows": rows}
+
+
+@router.get("/lookup/question/{qid}")
+def lookup_question(qid: str) -> dict:
+    """One question as the edit form shows it: text, answer key, options, retired or not. Read only."""
+    qrow = _question(qid)
+    if not qrow:
+        raise HTTPException(404, "No question with that id.")
+    return {**qrow, "retired": _retired(qid) is not None}
+
+
+@router.get("/lookup/questions")
+def lookup_questions(q: str = "", limit: int = 20) -> dict:
+    """Find questions by id or words in the text. Read only."""
+    like = f"%{q.strip()}%"
+    with db.cursor() as cur:
+        cur.execute("SELECT id, format, left(question_text, 140) AS text FROM kg_questions WHERE kind='question' AND "
+                    "(id ILIKE %s OR question_text ILIKE %s) ORDER BY id LIMIT %s", (like, like, max(1, min(limit, 50))))
+        rows = [dict(r) for r in cur.fetchall()]
+    return {"count": len(rows), "rows": rows}
+
+
 @router.get("/edits")
 def edits(limit: int = 50, after: int = 0) -> dict:
     """The audit log, newest first. Reads the viewer's queued edits first, so they show up here too."""

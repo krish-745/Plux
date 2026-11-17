@@ -629,11 +629,11 @@ PRESETS = [
     ("overclaimer", "Claims high, answers low", "Claims alone never prove a topic", "0 proven topics for a student with claims and no answers", True),
     ("admin_edit", "Admin edit mid-run", "A score edit re-plans, and the plan says why", "A new plan version with the reason \"the catalogue changed\"", True),
     ("low_cgpa", "Low CGPA", "Backlogs first, credit load within the cap", "0 plans over the cap; backlog planned within 4 weeks", False),
-    ("not_studying", "Not studying", "Nothing piles up while away; a short restart session", "No guilt wording; restart 15 min or less", False),
-    ("slow", "Studies slowly", "Fluency practice appears; week sized to real pace", "Planned minutes within available minutes", False),
-    ("revision", "Needs revision", "Review cards on the ladder dates", "8 reviews a week or fewer", False),
-    ("repeats", "Same question 50 times", "The picker doesn't re-serve it; no mastery inflation", "Gain from repeats 2 to 50 is 0.05 or less", False),
-    ("hints_guesses", "Hint and guess habits", "Guided mode; fast wrong answers count less", "Weights as specified", False),
+    ("not_studying", "Not studying", "Nothing piles up while away; a short restart session", "No guilt wording; restart 15 min or less", True),
+    ("slow", "Studies slowly", "Fluency practice appears; week sized to real pace", "Planned minutes within available minutes", True),
+    ("revision", "Needs revision", "Review cards on the ladder dates", "8 reviews a week or fewer", True),
+    ("repeats", "Same question 50 times", "The picker doesn't re-serve it; no mastery inflation", "Gain from repeats 2 to 50 is 0.05 or less", True),
+    ("hints_guesses", "Hint and guess habits", "Guided mode; fast wrong answers count less", "Weights as specified", True),
     ("exam_soon", "Exam in 10 days", "A sprint week is offered", "Sprint within 1 day of the event", False),
 ]
 
@@ -676,7 +676,12 @@ def _run_preset(w: World, key: str, sid: str) -> dict:
                     "passed": bool(trig == "T7_ADMIN_EDIT")}
         finally:
             _drop(w, cid)
-    return {"seen": NEEDS_SIM, "passed": None}
+    from prototype.api import timemachine  # noqa: PLC0415  (D1: the simulator runs these on copies)
+
+    try:
+        return timemachine.run_preset(key, sid)
+    except KeyError:
+        return {"seen": NEEDS_SIM, "passed": None}
 
 
 def _preset_row(p: tuple, result: dict | None = None, sid: str | None = None) -> dict:
@@ -692,7 +697,7 @@ def _preset_row(p: tuple, result: dict | None = None, sid: str | None = None) ->
 
 @router.get("/situations")
 def situations() -> dict:
-    """V7. The lead's presets as rows. Three can run today; the rest say they need the behaviour simulator."""
+    """V7. The lead's presets as rows. Most run on a throwaway copy (the D1 simulator); any left say what they need."""
     n_run = sum(1 for p in PRESETS if p[4])
     return {"title": "Do the lead's situations behave?", "tag": "Simulated",
             "line": f"{len(PRESETS)} situations. {n_run} can run today on one simulated student each; "

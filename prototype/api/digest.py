@@ -273,7 +273,7 @@ def template(facts: dict) -> dict:
             pts = [f"The plan changed {pl['changes']} times and is on version {pl['version']}."]
             if pl["change_reasons"]:
                 r = pl["change_reasons"][0]
-                pts.append(f"Most changes came from {r['reason']} ({r['times']} times).")
+                pts.append(f"Most common reason for a change ({r['times']} times): {r['reason'].rstrip('.')}.")
             if a["days_since_last"] is not None and a["days_since_last"] >= 7:  # number shown is the fact itself
                 pts.append(f"No answer for {a['days_since_last']:g} days.")
             if t["most_practised"]:
@@ -321,7 +321,9 @@ def write(facts: dict) -> dict:
     llm = get_llm()
     if llm is None:
         return {**base, **tmpl, "source": "template", "why_template": "no model is set"}
-    if not llm.s.llm_fake and not llm.s.llm_model and CALL not in getattr(llm.s, "llm_model_by_call", {}):
+    if llm.s.llm_fake:  # the offline stand-in writes filler; never label filler as the model's words
+        return {**base, **tmpl, "source": "template", "why_template": "the offline fake model is on (LLM_FAKE=1)"}
+    if not llm.s.llm_model and CALL not in getattr(llm.s, "llm_model_by_call", {}):
         return {**base, **tmpl, "source": "template", "why_template": "no model is set"}
     user = ("Allowed next steps: " + ", ".join(allowed) + "\n<facts>\n"
             + json.dumps(facts, sort_keys=True, ensure_ascii=False) + "\n</facts>")

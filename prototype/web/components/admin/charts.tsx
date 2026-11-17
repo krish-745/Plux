@@ -38,11 +38,12 @@ function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] 
   return [ref, w]
 }
 
-function niceTicks(min: number, max: number, n = 4): number[] {
+function niceTicks(min: number, max: number, n = 4, integer = false): number[] {
   if (!(max > min)) return [min]
   const raw = (max - min) / n
   const mag = 10 ** Math.floor(Math.log10(raw))
-  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw
+  let step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw
+  if (integer) step = Math.max(1, Math.ceil(step)) // counts: never 0.25 steps that print as "1, 1, 1"
   const out: number[] = []
   for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(Math.round(v * 1e6) / 1e6)
   return out
@@ -125,7 +126,7 @@ export function LineChart({
   const empty = !days.length || !vals.length
   const lo = yMin ?? Math.min(0, ...vals)
   const hi = yMax ?? (vals.length ? Math.max(...vals) : 1)
-  const ticks = niceTicks(lo, hi === lo ? lo + 1 : hi)
+  const ticks = niceTicks(lo, hi === lo ? lo + 1 : hi, 4, vals.every((v) => Number.isInteger(v)))
   const top = Math.max(hi, ticks[ticks.length - 1] ?? hi)
   const labelled = series.length <= 4
   const padR = labelled && series.length > 1 ? 64 : PAD.r

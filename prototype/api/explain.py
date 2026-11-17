@@ -18,6 +18,7 @@ from experiments.prototype_1 import narrate as N
 from experiments.prototype_1.schemas import PlanDelta
 
 from prototype.api import db, kg_read, reasons
+from prototype.api.reasons import BLOCK_WHY
 from prototype.api.engine import world
 from prototype.api.llm import get_llm
 
@@ -68,10 +69,23 @@ def goal_name(gid: str) -> str:
 _REASON_TAG = re.compile(r" \((?:COURSE_PATH|GOAL_PATH|GOAL_GAP|REMEDIATION|BRIDGE_VERIFY|REVIEW|OPTION_A|REMEDIATE:[a-z0-9_]+)\)")
 
 
+def _pct(x: str) -> str:
+    return f"{round(float(x) * 100)}%"
+
+
 def humanize(text: str) -> str:
     """Swap ids for names on already-checked text."""
     kg = world().kg
     text = _REASON_TAG.sub("", text)  # the planner's reason tags; the week view says them in words
+    # the engine's belief line ("estimate 0.72 -> 0.46 (90% range 0.28-0.64), mastery probability 0.15") in plain
+    # words; how sure we are stays (design: every estimate says how sure it is), the engine terms go
+    text = re.sub(r"estimate (\d\.\d+) -> (\d\.\d+) \(90% range (\d\.\d+)-(\d\.\d+)\)(?:, mastery probability \d\.\d+)?",
+                  lambda m: (f"how well you know it moved from about {_pct(m.group(1))} to {_pct(m.group(2))} "
+                             f"(likely between {_pct(m.group(3))} and {_pct(m.group(4))})"), text)
+    text = re.sub(r",? ?mastery probability \d\.\d+", "", text)
+    for code, (words, _) in BLOCK_WHY.items():  # a bare reason code ("Resized: X (BRIDGE_VERIFY)" or alone)
+        text = re.sub(rf"\b{code}\b", words, text)
+    text = re.sub(r"\bREMEDIATE:([a-z0-9_]+)", lambda m: "a step back to make this easier", text)
     text = re.sub(r"\bPlan v(\d+) -> v(\d+)", r"Your plan went from version \1 to \2", text)
     text = re.sub(r"\bPROGRAMME_CORE_([A-Z]{2,3}\d{2,3})\b", r"compulsory course \1", text)
     text = re.sub(r"\bPROGRAMME_SLOT_([A-Z0-9-]+)", r"the programme's \1 slot", text)
