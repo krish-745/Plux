@@ -14,7 +14,7 @@ from psycopg.rows import dict_row
 from prototype.api import pg_graph
 from prototype.api.config import ROOT, get_p1_settings
 
-STUDENT, COURSE, NEW_CREDITS = "S010", "CSX11", 9  # CSX11 is 3 credits; 9 pushes MAX02 from semester 4 to 8
+STUDENT, COURSE, NEW_CREDITS = "S010", "CSX17", 9  # an elective in a Mechanical student's plan; a bigger one moves it
 
 
 @pytest.fixture()
@@ -57,6 +57,9 @@ def _plan(conn) -> dict:
 
 def _plan_in(conn, V, R, Store, Buddy, REAL_RULES, Calibration, engine, root) -> dict:
     with V.installed(V.VARIANTS[engine.BELIEF_VARIANT]), tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        from prototype.api import programmes
+
+        programmes.install()  # as the app does: each student planned against their own programme
         kg, c2l = pg_graph.make_world(conn=conn)
         profile = R.profile_dict(engine._read_profile(root, STUDENT), kg, c2l)
         store = Store(kg, Calibration(), path=Path(tmp) / "e.sqlite")
@@ -74,7 +77,7 @@ def test_an_admin_edit_to_credits_changes_the_next_plan(conn):
         after = _plan(conn)
     finally:
         conn.rollback()  # the shared database is left as it was
-    assert before["credits"] == 3 and after["credits"] == NEW_CREDITS
+    assert before["credits"] != NEW_CREDITS and after["credits"] == NEW_CREDITS
     assert after["semesters"] != before["semesters"]
     assert _plan(conn)["semesters"] == before["semesters"], "the edit was not rolled back"
 
