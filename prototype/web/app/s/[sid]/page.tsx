@@ -42,6 +42,7 @@ import { Progress } from "@/components/ui/progress"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ChangeCard } from "@/components/funda/change-card"
 import { ErrorState, Loading } from "@/components/funda/states"
+import { BuddySays, homeLine } from "@/components/funda/buddy"
 import {
   OutsideSteps,
   Ring,
@@ -261,6 +262,11 @@ export default function TodayPage() {
             </ToggleGroup>
           </div>
         </div>
+
+        {(() => {
+          const g = homeLine(data.progress, data.student.name, data.blocks_total > 0)
+          return <BuddySays mood={g.mood}>{g.text}</BuddySays>
+        })()}
 
         <div
           aria-busy={loading}

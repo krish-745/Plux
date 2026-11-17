@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: "Fraunces Variable", ui-serif, Georgia, serif;
-    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+    --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
     --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
     --color-proof-not-started: var(--proof-not-started);
     --color-proof-claimed: var(--proof-claimed);
@@ -56,43 +56,43 @@
 /* Walnut and beige (PrototypePlan_v1 5.2). Light: beige paper, walnut ink. Dark: a walnut room, beige ink.
    Proof-state colours are tokens too, always paired with a word on screen (ui-craft rule 9). */
 :root {
-    --background: #f5efe4;
-    --foreground: #2e211a;
-    --card: #fbf7f0;
-    --card-foreground: #2e211a;
-    --popover: #fbf7f0;
-    --popover-foreground: #2e211a;
-    --primary: #5c3f2e;
-    --primary-foreground: #fbf7f0;
-    --secondary: #e9dfcf;
-    --secondary-foreground: #3b2a20;
-    --muted: #ece3d4;
-    --muted-foreground: #6a5646;
-    --accent: #e3d3ba;
-    --accent-foreground: #2e211a;
-    --destructive: #a2402e;
-    --border: #d9cab3;
-    --input: #cdbb9f;
-    --ring: #8a6248;
-    --chart-1: #5c3f2e;
-    --chart-2: #8a6248;
-    --chart-3: #b7832f;
-    --chart-4: #5e7a4a;
-    --chart-5: #cdbfaa;
-    --radius: 0.75rem;
-    --sidebar: #efe6d7;
-    --sidebar-foreground: #2e211a;
-    --sidebar-primary: #5c3f2e;
-    --sidebar-primary-foreground: #fbf7f0;
-    --sidebar-accent: #e3d3ba;
-    --sidebar-accent-foreground: #2e211a;
-    --sidebar-border: #d9cab3;
-    --sidebar-ring: #8a6248;
-    --proof-not-started: #8c7b68;
-    --proof-claimed: #8a6a3c;
-    --proof-practising: #8f5f12;
-    --proof-proven: #46613a;
-    --proof-review: #7a4f35;
+    --background: #F7FAF5;
+    --foreground: #1B2A22;
+    --card: #FFFFFF;
+    --card-foreground: #1B2A22;
+    --popover: #FFFFFF;
+    --popover-foreground: #1B2A22;
+    --primary: #3E9A0B;
+    --primary-foreground: #FFFFFF;
+    --secondary: #EAF3E2;
+    --secondary-foreground: #24361C;
+    --muted: #EEF2EC;
+    --muted-foreground: #5B6B62;
+    --accent: #E4F4D6;
+    --accent-foreground: #1B2A22;
+    --destructive: #D9483B;
+    --border: #DDE5D8;
+    --input: #CCD8C6;
+    --ring: #58CC02;
+    --chart-1: #3E9A0B;
+    --chart-2: #1CB0F6;
+    --chart-3: #E5A800;
+    --chart-4: #FF7A59;
+    --chart-5: #A0AEC0;
+    --radius: 1rem;
+    --sidebar: #F0F5EC;
+    --sidebar-foreground: #1B2A22;
+    --sidebar-primary: #3E9A0B;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #E4F4D6;
+    --sidebar-accent-foreground: #1B2A22;
+    --sidebar-border: #DDE5D8;
+    --sidebar-ring: #58CC02;
+    --proof-not-started: #8A978F;
+    --proof-claimed: #B98A1C;
+    --proof-practising: #C27C0E;
+    --proof-proven: #3E9A0B;
+    --proof-review: #C2573A;
     /* admin charts: the dataviz reference categorical order, validated 17 Nov on --card (#fbf7f0), fixed order */
     --viz-1: #2a78d6;
     --viz-2: #eb6834;
@@ -107,50 +107,50 @@
 }
 
 .dark {
-    --background: #1f1814;
-    --foreground: #efe6d6;
-    --card: #2a201a;
-    --card-foreground: #efe6d6;
-    --popover: #2a201a;
-    --popover-foreground: #efe6d6;
-    --primary: #d2ad88;
-    --primary-foreground: #1f1814;
-    --secondary: #3a2d24;
-    --secondary-foreground: #efe6d6;
-    --muted: #33271f;
-    --muted-foreground: #c2b29c;
-    --accent: #4a392d;
-    --accent-foreground: #efe6d6;
-    --destructive: #e08068;
-    --border: #4a392d;
-    --input: #5a4637;
-    --ring: #c9a27e;
-    --chart-1: #d2ad88;
-    --chart-2: #c9a27e;
-    --chart-3: #d9a54a;
-    --chart-4: #93b07c;
-    --chart-5: #6e5a4b;
-    --sidebar: #261d18;
-    --sidebar-foreground: #efe6d6;
-    --sidebar-primary: #d2ad88;
-    --sidebar-primary-foreground: #1f1814;
-    --sidebar-accent: #3a2d24;
-    --sidebar-accent-foreground: #efe6d6;
-    --sidebar-border: #4a392d;
-    --sidebar-ring: #c9a27e;
-    --proof-not-started: #a8977f;
-    --proof-claimed: #d0ad72;
-    --proof-practising: #e0a640;
-    --proof-proven: #9dbb83;
-    --proof-review: #d69a76;
+    --background: #131F24;
+    --foreground: #EEF3F5;
+    --card: #1C2B33;
+    --card-foreground: #EEF3F5;
+    --popover: #1C2B33;
+    --popover-foreground: #EEF3F5;
+    --primary: #58CC02;
+    --primary-foreground: #0E1A06;
+    --secondary: #22343D;
+    --secondary-foreground: #EEF3F5;
+    --muted: #22343D;
+    --muted-foreground: #A3B4BC;
+    --accent: #2A3F49;
+    --accent-foreground: #EEF3F5;
+    --destructive: #FF6B5E;
+    --border: #2D424C;
+    --input: #37505B;
+    --ring: #7BE02A;
+    --chart-1: #58CC02;
+    --chart-2: #1CB0F6;
+    --chart-3: #FFC800;
+    --chart-4: #FF8A65;
+    --chart-5: #6B7F88;
+    --sidebar: #16242A;
+    --sidebar-foreground: #EEF3F5;
+    --sidebar-primary: #58CC02;
+    --sidebar-primary-foreground: #0E1A06;
+    --sidebar-accent: #22343D;
+    --sidebar-accent-foreground: #EEF3F5;
+    --sidebar-border: #2D424C;
+    --sidebar-ring: #7BE02A;
+    --proof-not-started: #7E9199;
+    --proof-claimed: #E5C26B;
+    --proof-practising: #FFC800;
+    --proof-proven: #7BE02A;
+    --proof-review: #FF9B7A;
     /* the same five hues stepped for the dark card (#2a201a), validated 17 Nov */
     --viz-1: #3987e5;
     --viz-2: #d95926;
     --viz-3: #199e70;
     --viz-4: #c98500;
     --viz-5: #d55181;
-    --viz-grid: #3a2d24;
-    --viz-axis: #6b5847;
+    --viz-grid: #2D424C;
+    --viz-axis: #5E737C;
 }
 
 @layer base {
@@ -165,8 +165,9 @@
     }
   h1, h2, h3 {
     font-family: var(--font-heading);
+    font-weight: 700;
     text-wrap: balance;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
   }
   p {
     text-wrap: pretty;
@@ -182,4 +183,14 @@
     transition-duration: 1ms !important;
     transition-property: opacity !important;
   }
+}
+/* Fundu, the study buddy: a gentle idle bob and a happy hop (reduced motion: none, see buddy.tsx) */
+@keyframes buddy-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes buddy-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-10px) scale(1.04, 0.96); }
+  60% { transform: translateY(0) scale(0.97, 1.03); }
 }

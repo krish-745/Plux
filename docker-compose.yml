@@ -1,39 +1,6 @@
-services:
-  postgres:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_USER: funda
-      POSTGRES_PASSWORD: funda
-      POSTGRES_DB: funda
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U funda"]
-      interval: 2s
-      timeout: 3s
-      retries: 30
-
-  api:
-    build: .
-    env_file:
-      - path: .env
-        required: false
-    environment:
-      DATABASE_URL: postgresql+psycopg://funda:funda@postgres:5432/funda
-    ports:
-      - "8000:8000"
-    depends_on:
-      postgres:
-        condition: service_healthy
-
-  adminer:
-    image: adminer:4
-    environment:
-      ADMINER_DEFAULT_SERVER: postgres
-    ports:
-      - "8080:8080"
-    depends_on:
-      - postgres
-
-volumes:
-  pgdata:
+# The submission's single command (PS section 6): `docker compose up` at the repo root starts prototype 1.1
+# (Postgres with the graph seed, the API, the web app and Adminer). The project itself lives in prototype/compose.yaml;
+# the phase-0 scaffold this file used to hold is replaced (asked for by the product lead, 17 Nov).
+name: funda-p1
+include:
+  - prototype/compose.yaml

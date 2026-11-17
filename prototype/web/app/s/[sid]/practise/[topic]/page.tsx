@@ -37,6 +37,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { AnswerControl } from "@/components/funda/answer-control"
 import { Earned } from "@/components/funda/progress-bits"
+import { BuddySays, finishLine } from "@/components/funda/buddy"
 import { ChangeCard } from "@/components/funda/change-card"
 import { PastPapers } from "@/components/funda/past-papers"
 import { SourceChips } from "@/components/funda/source-chip"
@@ -169,6 +170,10 @@ function Results({
         </p>
       </header>
 
+      {(() => {
+        const f = finishLine(right, graded.length, out.progress?.earned ?? 0)
+        return <BuddySays mood={f.mood}>{f.text}</BuddySays>
+      })()}
       {out.progress && <Earned p={out.progress} />}
 
       {out.moved && (
