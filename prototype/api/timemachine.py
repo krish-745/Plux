@@ -262,11 +262,15 @@ def _student_result(w: World, sc: Scenario, orig: str, sim: SimStudent, base: di
     hist = w.store.plan_history(cid)
     v0 = base["version_start"]
     new = [h for h in hist if h["version"] > v0]
+    # A NO_TRIGGER version is a real change caused by new answers (it has its event and an S1 sentence), and an
+    # identical plan is never saved. "No reason" means no trigger AND no triggering event.
+    caused = dict(w.store.db.execute("SELECT version, trigger_event_id FROM plan_versions WHERE student_id=?",
+                                     (cid,)).fetchall())
     changes = []
     for h in new:
         c = cards.get(h["version"]) or {}
         changes.append({"version": h["version"], "day": vday.get(h["version"]), "why": reasons.sentence(h["trigger"]),
-                        "text": c.get("text"), "has_reason": h["trigger"] != "NO_TRIGGER",
+                        "text": c.get("text"), "has_reason": h["trigger"] != "NO_TRIGGER" or caused.get(h["version"]) is not None,
                         "added": [x["name"] for x in (c.get("named") or {}).get("added", [])],
                         "inserted": [x["name"] for x in (c.get("named") or {}).get("inserted", [])],
                         "pruned": [x["name"] for x in (c.get("named") or {}).get("pruned", [])]})
@@ -324,7 +328,7 @@ def _arrays(ser: list[dict]) -> dict:
 CHECK_LABELS = {
     "false_proven": ("Marked proven but doesn't know it", "Proven topics whose latent ability is under 0.5", "topics"),
     "wheel_spin": ("Stuck: many tries, no run of right answers", "Topics with 4+ tries and never 3 right in a row", "topics"),
-    "no_reason": ("Plan changed with no reason", "Plan versions after the start with no trigger. Must be 0.", "plan changes"),
+    "no_reason": ("Plan changed with no reason", "Plan versions after the start with no trigger and no answer that caused them. Must be 0.", "plan changes"),
     "proven_planned_again": ("Proven topics planned again", "Proven topics back in the week as new work, not a review", "topics"),
     "over_hours": ("Week planned over her available hours", "Plan versions whose week minutes exceed her weekly hours", "plan versions"),
     "guilt_words": ("Guilt wording in served text", "Texts that contain a word from the no-guilt list", "texts"),

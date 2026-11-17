@@ -93,6 +93,14 @@
     --proof-practising: #8f5f12;
     --proof-proven: #46613a;
     --proof-review: #7a4f35;
+    /* admin charts: the dataviz reference categorical order, validated 17 Nov on --card (#fbf7f0), fixed order */
+    --viz-1: #2a78d6;
+    --viz-2: #eb6834;
+    --viz-3: #1baf7a;
+    --viz-4: #eda100;
+    --viz-5: #e87ba4;
+    --viz-grid: #e6dccb;
+    --viz-axis: #b9a88f;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --duration-fast: 150ms;
     --duration-base: 220ms;
@@ -135,6 +143,14 @@
     --proof-practising: #e0a640;
     --proof-proven: #9dbb83;
     --proof-review: #d69a76;
+    /* the same five hues stepped for the dark card (#2a201a), validated 17 Nov */
+    --viz-1: #3987e5;
+    --viz-2: #d95926;
+    --viz-3: #199e70;
+    --viz-4: #c98500;
+    --viz-5: #d55181;
+    --viz-grid: #3a2d24;
+    --viz-axis: #6b5847;
 }
 
 @layer base {
