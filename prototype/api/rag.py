@@ -32,6 +32,7 @@ NOTE_POOL = 8
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_note_fts (note_id text PRIMARY KEY, graph text NOT NULL, v tsvector NOT NULL);
 CREATE INDEX IF NOT EXISTS p1_note_fts_v ON p1_note_fts USING gin (v);
+ALTER TABLE p1_note_fts ADD COLUMN IF NOT EXISTS src text;
 """
 
 # words that carry no topic: question frames and verbs of asking. Postgres drops the usual stop words itself.
@@ -87,11 +88,35 @@ def _caption(ch: str) -> float:
     return 0.6 if re.match(r"\s*!\[", ch) or ch.lstrip().startswith(("The diagram", "A tree diagram", "The image")) else 0.0
 
 
+_SRC = "md5(coalesce(k.note_text, '') || ' ' || k.name)"
+
+
+def sync_index(cur) -> None:
+    """Make p1_note_fts match kg_notes: add new notes, refresh edited ones (by a hash of the text), drop deleted ones.
+    Runs at startup (db.migrate) and once per process before the first search, so an Adminer edit to a note shows
+    after the next restart or `rag.sync_index` call (the admin's course-data edit calls it)."""
+    cur.execute(SCHEMA)
+    cur.execute(
+        f"""INSERT INTO p1_note_fts (note_id, graph, v, src)
+            SELECT k.id, n.graph, to_tsvector('{FTS_CONFIG}', coalesce(k.note_text, '') || ' ' || k.name), {_SRC}
+            FROM kg_notes k JOIN kg_nodes n ON n.id = k.id
+            ON CONFLICT (note_id) DO UPDATE SET graph = EXCLUDED.graph, v = EXCLUDED.v, src = EXCLUDED.src
+            WHERE p1_note_fts.src IS DISTINCT FROM EXCLUDED.src""")
+    cur.execute("DELETE FROM p1_note_fts f WHERE NOT EXISTS (SELECT 1 FROM kg_notes k WHERE k.id = f.note_id)")
+
+
 def _ensure_index() -> bool:
-    """Build the per-note tsvector table once per process. False when the database refuses writes."""
+    """Sync the per-note tsvector table once per process. False when the database refuses writes."""
     global _ready
     if _ready:
         return True
+    try:
+        with db.cursor() as cur:
+            sync_index(cur)
+        _ready = True
+    except Exception:  # noqa: BLE001  (read-only database, or a race on the first build)
+        return False
+    return True
     try:
         with db.cursor() as cur:
             cur.execute(SCHEMA)

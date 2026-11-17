@@ -119,9 +119,11 @@ def migrate() -> None:
         for f in sorted(MIGRATIONS.glob("*.sql")):
             conn.execute(f.read_text(encoding="utf-8"))
         conn.execute(P1_SCHEMA)
-        from prototype.api import behaviour, feedback, flags, perf, retrieve  # lazy: they import db
+        from prototype.api import behaviour, feedback, flags, perf, rag, retrieve  # lazy: they import db
 
         conn.execute(perf.SCHEMA)  # p1.1 V8: p1_request_perf
+        if conn.execute("SELECT to_regclass('kg_notes')").fetchone()[0]:  # the graph seed may load later
+            rag.sync_index(conn.cursor())  # p1.1: the notes' full-text index is built at startup, not on first use
         conn.execute(retrieve.SCHEMA)  # A3: S3's foreign-key indexes (IF NOT EXISTS), for tech-1 to lift
         for mod in (behaviour, feedback, flags):  # C2: p1_events, p1_sessions; B3: S5 and S6
             conn.execute(mod.SCHEMA)
