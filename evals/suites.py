@@ -57,11 +57,19 @@ def injection(**_) -> dict:
     return inj.run_suite()
 
 
+def cost_latency(**_) -> dict:
+    """V8: the scripted session three times in fake mode (no outbound call). Not in --quick: three resets take minutes."""
+    from evals.cost_latency import run as cl
+
+    return cl.run_suite()
+
+
 SUITES = {
     "onboarding": onboarding,
     "professor_gold": _slot("professor_gold", "the Professor gold set (E4)"),
     "sources": sources,
     "side_questions": side_questions,
     "injection": injection,
+    "cost_latency": cost_latency,  # p1.1 V8: route p95, cost per session, cache hits, same plan on re-runs
 }
 QUICK = ("injection",)  # plus the harness's own students and events checks, run in evals/__main__.py
