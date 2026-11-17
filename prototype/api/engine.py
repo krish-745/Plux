@@ -413,6 +413,107 @@ class World:
             self._at(sid)
             return _plain(self.buddy.admin_edit_score(sid, event_id, score))
 
+    # ---- p1.1 C1: admin edits that take effect (PS 6.1). New methods only; nothing above changes. ----
+
+    def admin_replan(self, sids: list[str], reason: str) -> dict[str, dict]:
+        """Re-plan each student with the T7 admin-edit reason. {sid: {status, version, error}}: status is replanned
+        (a new version), unchanged (checked, same plan), invalid (the new plan failed our checks, the old one stays)
+        or failed. Never raises for one student."""
+        from experiments.prototype_1 import triggers
+
+        out: dict[str, dict] = {}
+        with self.lock:
+            for sid in sids:
+                try:
+                    self._at(sid)
+                    r = self.buddy._replan_macro(sid, triggers.T7, reason)
+                    out[sid] = {"status": "replanned" if r.get("changed") else "unchanged", "version": r["version"]}
+                except PlanInvalid as e:
+                    out[sid] = {"status": "invalid", "version": self.latest(sid)[0], "error": str(e)[:200]}
+                except Exception as e:  # noqa: BLE001 - one student's failure must not stop the others
+                    out[sid] = {"status": "failed", "version": None, "error": f"{type(e).__name__}: {str(e)[:160]}"}
+        return out
+
+    def admin_set_profile(self, sid: str, changes: dict) -> dict:
+        """Change a profile field (goal_id, weekly_hours_available, year, self_declared_skills), re-plan with T7.
+        If the new profile can't be planned, the old one is put back and PlanInvalid is raised."""
+        with self.lock:
+            old = self.store.profile(sid)
+            new = StudentProfile(**{**old.model_dump(), **changes})  # validates types and ranges
+            if new.goal_id not in self.buddy.kg.goals:
+                raise KeyError(new.goal_id)
+            moved = "year" in changes and (old.current_semester + 1) // 2 != new.year
+            if moved:  # the planner works on the semester: a year edit moves her to that year's first semester
+                new = new.model_copy(update={"current_semester": min(2 * new.year - 1, new.last_semester),
+                                             "registered_courses": []})
+            self.store.update_profile(new)
+            if "self_declared_skills" in changes:
+                self.store.replay(sid)  # priors come from the profile
+            res = self.admin_replan([sid], "admin edited the profile: " + ", ".join(sorted(changes)))[sid]
+            if res["status"] in ("invalid", "failed"):
+                self.store.update_profile(old)
+                self.store.replay(sid)
+                raise PlanInvalid(res.get("error") or "the plan could not be rebuilt")
+            if moved:
+                self.buddy.register(sid)  # fix the new semester's courses as her registration
+            keys = list(changes) + (["current_semester"] if moved else [])
+            return {"before": {k: getattr(old, k) for k in keys}, "after": {k: getattr(new, k) for k in keys},
+                    "replan": res}
+
+    def graphs(self) -> list:
+        """The graph objects in play. After a reset the planner (buddy.kg, store.kg) holds a fresh copy of the seed
+        while `self.kg` still points at the old one, so an edit has to reach both to take effect."""
+        return [self.kg] + ([self.buddy.kg] if self.buddy.kg is not self.kg else [])
+
+    def admin_set_course(self, code: str, title: str | None = None, credits: float | None = None) -> dict:
+        """Change a course's name and credits in the in-memory catalogue (the caller has written Postgres)."""
+        with self.lock:
+            c = self.buddy.kg.courses[code]
+            before = {"name": c.title, "credits": c.credits}
+            for g in self.graphs():
+                if code in g.courses:
+                    if title is not None:
+                        g.courses[code].title = title
+                    if credits is not None:
+                        g.courses[code].credits = float(credits)
+            c = self.buddy.kg.courses[code]
+            self.store.log_admin("edit_course", {"code": code, "name": c.title, "credits": c.credits})
+            return {"before": before, "after": {"name": c.title, "credits": c.credits}}
+
+    def students_planning(self, code: str) -> list[str]:
+        """Students whose latest plan, completed courses or registered courses name this course code."""
+        out = []
+        for sid in self.student_ids:
+            p = self.store.profile(sid)
+            latest = self.store.latest_plan(sid)
+            if code in p.completed_courses or code in p.registered_courses or (
+                    latest and f'"{code}"' in str(latest[1]).replace("'", '"')):
+                out.append(sid)
+        return out
+
+    def admin_retire_question(self, qid: str, retired: bool, stash: list[dict] | None = None) -> list[dict]:
+        """Take every item that wraps this question out of the catalogue, or put them back from `stash`.
+        Returns the removed items as plain dicts, so they can be stored and restored."""
+        from dataclasses import asdict
+
+        from experiments.prototype_1.graph import Resource
+
+        with self.lock:
+            if retired:
+                gone: dict[str, dict] = {}
+                for g in self.graphs():
+                    for r in [r for r in g.resources.values() if self.wraps(r.id, qid)]:
+                        gone[r.id] = asdict(g.resources.pop(r.id))
+                return list(gone.values())
+            for g in self.graphs():
+                for d in stash or []:
+                    g.resources[d["id"]] = Resource(**d)
+            return stash or []
+
+    @staticmethod
+    def wraps(item_id: str, qid: str) -> bool:
+        return item_id.startswith(("quiz_", "ex_")) and item_id.split("_", 1)[1].rsplit("__", 1)[0] == qid
+
 
 def _read_profile(root: Path, sid: str) -> dict:
     """The visible profile only (realdata.read_student also opens the hidden truth, which the app must not read)."""

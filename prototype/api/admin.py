@@ -24,12 +24,14 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from experiments.prototype_1 import realdata as R
-from prototype.api import behaviour, db, feedback, flags, reasons, views
+from prototype.api import admin_edit, behaviour, db, feedback, flags, patterns, reasons, views
 from prototype.api.config import ROOT
 from prototype.api.engine import World, world
 from prototype.api.explain import goal_name, topic_name
 
 router = APIRouter(prefix="/api/admin", tags=["admin console"])
+router.include_router(admin_edit.router)  # PS 6.1: edits that take effect, and their audit log
+router.include_router(patterns.router)  # how students study
 
 AWAY_DAYS = 7  # "away past their limit": no answer for a week
 STUCK_TRIES = 4  # many tries ...
@@ -37,6 +39,8 @@ STUCK_RUN = 3  # ... and never three right in a row
 WRONG_BELOW = 0.5  # hidden truth under this: the student doesn't know the topic
 HIDDEN = ROOT / "evals" / "students" / "hidden"
 OUT = ROOT / "evals" / "out"
+EVALS_MAIN = ROOT / "evals" / "__main__.py"  # not in the Docker image
+NEEDS_HIDDEN = "needs hidden truth (dev only)"
 
 # Part 8 E's label table: the plain label on screen, the engine's term for the tooltip
 LABELS = {
@@ -52,7 +56,24 @@ SEVERITY = ["no_plan", "wrongly_proven", "no_reason", "stuck", "away", "flagged"
 
 
 def _w() -> World:
-    return world()
+    """The world, after reading what the database viewer changed since the last look (admin_edit.sync)."""
+    w = world()
+    admin_edit.sync(w)
+    return w
+
+
+def cohort_tag(w: World) -> str:
+    """Simulated when every student is a seed student, Mixed when onboarded students are in the count."""
+    return "Simulated" if all(w.is_seed(s) for s in w.student_ids) else "Mixed"
+
+
+def is_copy(sid: str | None) -> bool:
+    """A throwaway copy of a student (ids contain "~"): never listed, never counted."""
+    return bool(sid) and "~" in sid
+
+
+def real_only(rows: list[dict], key: str = "student_id") -> list[dict]:
+    return [r for r in rows if not is_copy(r.get(key))]
 
 
 def _known(sid: str) -> World:
@@ -71,7 +92,7 @@ def tag_for(w: World, sid: str, tagged: set[str]) -> str:
 def _tagged_sessions() -> set[str]:
     with db.cursor() as cur:
         cur.execute("SELECT DISTINCT student_id FROM p1_sessions WHERE test_tag IS NOT NULL")
-        return {r["student_id"] for r in cur.fetchall()}
+        return {r["student_id"] for r in cur.fetchall() if not is_copy(r["student_id"])}
 
 
 def label_of(w: World, sid: str) -> str:
@@ -82,11 +103,20 @@ def label_of(w: World, sid: str) -> str:
 
 # ---------------------------------------------------------------- copies (never the original)
 
+_LIVE: set[str] = set()
+
+
 def _copy(w: World, sid: str, tag: str) -> str:
-    """A throwaway copy of a student: the same profile, the same answers so far, a fresh plan on top of them."""
+    """A throwaway copy of a student: the same profile, the same answers so far, a fresh plan on top of them.
+    The id is the same every time ("S026~ff"), so the simulated answers are the same on a rerun; a second copy made
+    while the first is alive gets a number."""
     with w.lock:
-        n = int(time.time() * 1000) % 10_000_000
-        cid = f"{sid}~{tag}{n}"
+        cid, k = f"{sid}~{tag}", 1
+        while cid in _LIVE:
+            k += 1
+            cid = f"{sid}~{tag}{k}"
+        _drop(w, cid)  # a copy left over from a crashed request
+        _LIVE.add(cid)
         p = w.store.profile(sid).model_copy(update={"student_id": cid})
         w.set_clock(cid, 0.0)
         w._at(cid)
@@ -102,12 +132,14 @@ def _copy(w: World, sid: str, tag: str) -> str:
 
 
 def _drop(w: World, cid: str) -> None:
+    _LIVE.discard(cid)
     with w.lock:
         for t in ("students", "evidence_log", "student_skill_state", "plan_versions"):
             w.store.db.execute(f"DELETE FROM {t} WHERE student_id=?", (cid,))
         w.store.db.commit()
     with db.cursor() as cur:
-        for t in ("p1_clock", "p1_explanations", "p1_change_feedback", "p1_flag_events", "p1_events"):
+        for t in ("p1_clock", "p1_explanations", "p1_change_feedback", "p1_flag_events", "p1_events", "p1_shown",
+                  "p1_turns", "p1_memory", "p1_flags", "p1_sessions"):
             cur.execute(f"DELETE FROM {t} WHERE student_id=%s", (cid,))
 
 
@@ -119,11 +151,24 @@ def _week(w: World, sid: str) -> list[dict]:
 
 # ---------------------------------------------------------------- V1: who needs attention?
 
+_TRUTH: dict[tuple[str, str], dict[str, float] | None] = {}
+
+
+def hidden_available() -> bool:
+    """The eval students' hidden truth is dev only: the Docker image leaves it out."""
+    return HIDDEN.is_dir() and any(HIDDEN.glob("*.yaml"))
+
+
 def _hidden_truth(w: World, sid: str) -> dict[str, float] | None:
-    f = HIDDEN / f"{sid}.yaml"
-    if not w.is_seed(sid) or not f.exists():
-        return None
-    return R.leaf_truth(R.load_yaml(f), w.c2l, sorted(w.kg.micro), 0)
+    """The truth of a simulated student, read once per student (and per folder) and kept."""
+    key = (str(HIDDEN), sid)
+    if key not in _TRUTH:
+        f = HIDDEN / f"{sid}.yaml"
+        try:
+            _TRUTH[key] = R.leaf_truth(R.load_yaml(f), w.c2l, sorted(w.kg.micro), 0) if w.is_seed(sid) and f.exists() else None
+        except Exception:  # noqa: BLE001 - an unreadable file means no truth, not a failed page
+            _TRUTH[key] = None
+    return _TRUTH[key]
 
 
 def _runs(scores: list[bool]) -> int:
@@ -140,8 +185,10 @@ def _problems(w: World, sid: str) -> list[tuple[str, str]]:
     latest = w.store.latest_plan(sid)
     if latest is None or not latest[1].get("week", {}).get("blocks"):
         out.append(("no_plan", "No plan this week" if latest else "No plan yet"))
-    hist = w.store.plan_history(sid)
-    bare = [h["version"] for h in hist if h["trigger"] == "NO_TRIGGER"]
+    # a NO_TRIGGER version caused by answers has a trigger event; only one with neither a trigger nor an event is unexplained
+    bare = [r[0] for r in w.store.db.execute(
+        "SELECT version FROM plan_versions WHERE student_id=? AND version > 1 AND trigger='NO_TRIGGER' "
+        "AND trigger_event_id IS NULL ORDER BY version", (sid,))]
     if bare:
         out.append(("no_reason", f"Plan changed {len(bare)} time{'s' if len(bare) != 1 else ''} with no reason (version {bare[0]})"))
     events = w.store.events(sid)
@@ -174,8 +221,9 @@ def attention() -> dict:
     ids = w.student_ids
     with db.cursor() as cur:
         cur.execute("SELECT student_id, count(*) n FROM p1_change_feedback WHERE verdict='not_this' GROUP BY student_id")
-        not_this = {r["student_id"]: r["n"] for r in cur.fetchall()}
-    held = {r["student_id"] for r in flags.review_list()["flags"] if r["status"] == "held"}
+        not_this = {r["student_id"]: r["n"] for r in cur.fetchall() if not is_copy(r["student_id"])}
+    fl_all = real_only(flags.review_list()["flags"])
+    held = {r["student_id"] for r in fl_all if r["status"] == "held"}
     rows, counts = [], {k: 0 for k in SEVERITY}
     for sid in ids:
         probs = _problems(w, sid)
@@ -199,17 +247,19 @@ def attention() -> dict:
             + ", ".join(f"{counts[k]} {LABELS[k][0].lower()}" for k in SEVERITY if counts[k]) + "."
             ) if rows else f"All {n} students look fine right now."
     fb = feedback.summary()
-    fl = flags.review_list()
+    fb_rows = real_only(feedback.admin_feedback()["rows"])
+    hidden = hidden_available()
     return {
         "title": "Who needs attention?", "line": line,
         "students": {"count": n, "simulated": sim, "tag": "Simulated" if sim == n else "Mixed"},
-        "groups": [{"kind": k, "label": LABELS[k][0], "tip": LABELS[k][1], "count": counts[k], "of": n}
+        "groups": [{"kind": k, "label": LABELS[k][0], "tip": LABELS[k][1], "count": counts[k], "of": n,
+                    "tag": "Simulated" if k == "wrongly_proven" else "Mixed" if sim != n else "Simulated",
+                    "available": hidden or k != "wrongly_proven",
+                    "note": NEEDS_HIDDEN if k == "wrongly_proven" and not hidden else None}
                    for k in SEVERITY],
         "rows": rows,
-        "not_this": {**fb, "of_students": n, "rows": feedback.admin_feedback()["rows"][:20]
-                     },
-        "flags": {"held": fl["held"], "open": [f for f in fl["flags"] if f["status"] != "cleared"][:20],
-                  "of_students": n},
+        "not_this": {**fb, "of_students": n, "rows": fb_rows[:20]},
+        "flags": {"held": len(held), "open": [f for f in fl_all if f["status"] != "cleared"][:20], "of_students": n},
         "empty": None if rows else "Nobody is flagged. Students show up here when they have no plan, get stuck, "
                                    "have a plan change with no reason, are marked proven wrongly, or go away.",
     }
@@ -217,23 +267,74 @@ def attention() -> dict:
 
 # ---------------------------------------------------------------- V2: what happened to this student?
 
-def _onboarding_rows(sid: str) -> list[dict]:
+STEP_QUESTIONS = {
+    "consent": "Are you 18 or over, and is it fine to keep your answers?",
+    "who": "What should we call you?",
+    "background": "Which programme and semester are you in, and which earlier core courses did you not pass?",
+    "goals": "What do you want to become?",
+    "sharpen": "Funda can't plan that goal yet. Which of these should we plan?",
+    "claims": "Which of these subjects do you already know, and how well?",
+    "time": "How many hours a week, how long a sitting, and how do you like to learn?",
+    "voice": "How should Funda talk to you?",
+}
+
+
+def _picked(step: str, val) -> str:
+    """The student's pick in words. Typed text is shown as data, never run."""
+    if not isinstance(val, dict):
+        return str(val)[:160]
+    if step == "goals":
+        return ", ".join(x for x in [goal_name(val["lead"]) if val.get("lead") not in (None, "not_sure") else "Not sure yet"]
+                         + [goal_name(g) for g in val.get("others", [])] if x)
+    if step == "sharpen":
+        return goal_name(val.get("plan_goal") or val.get("choice")) if (val.get("plan_goal") or val.get("choice")) else ""
+    if step == "claims":
+        return ", ".join(f"{c}: {lv.replace('_', ' ')}" for c, lv in (val.get("levels") or {}).items()) or "none"
+    if step == "background":
+        return (f"{str(val.get('programme', '')).upper()}, semester {val.get('semester')}; "
+                f"{len(val.get('not_passed') or [])} earlier core course(s) not passed")
+    if step == "time":
+        return (f"{val.get('hours_per_week')} h/week, {val.get('session_minutes')} min a sitting, "
+                f"learn by {', '.join(val.get('learn_by') or []) or 'no preference'}")
+    if step == "consent":
+        return "Yes" if val.get("adult") and val.get("store_answers") else "No"
+    return ", ".join(f"{k}: {v}" for k, v in val.items())[:160]
+
+
+def _onboarding(sid: str) -> dict | None:
+    """The questions as the student met them: in order, what was offered, what she picked, and when.
+    None for a seed student (no onboarding record). Rows saved before C1 say the options weren't recorded."""
     with db.cursor() as cur:
-        cur.execute("SELECT id, facts, check_state FROM p1_onboarding WHERE student_id=%s", (sid,))
+        cur.execute("SELECT id, facts, check_state, created_at, finished_at FROM p1_onboarding WHERE student_id=%s", (sid,))
         r = cur.fetchone()
     if r is None:
-        return []
+        return None
     facts = r["facts"] or {}
-    rows = []
-    for k, v in facts.items():
+    steps = []
+    for k in ("consent", "who", "background", "goals", "sharpen", "claims", "time", "voice"):
+        v = facts.get(k)
+        if v is None:
+            continue
         val = v.get("value") if isinstance(v, dict) and "value" in v else v
-        if k == "who" or val in (None, "", [], {}):
-            continue  # a display name is for the student's own screens, not for the journey list
-        text = ", ".join(map(str, val)) if isinstance(val, list) else (json.dumps(val) if isinstance(val, dict) else str(val))
-        rows.append({"label": k.replace("_", " ").capitalize(), "value": text[:160]})
-    rows.append({"label": "Check questions asked", "value": str(len((r["check_state"] or {}).get("asked", [])))})
-    rows.append({"label": "_draft", "value": r["id"]})
-    return rows
+        rec = isinstance(v, dict) and "offered" in v
+        offered = v.get("offered") if isinstance(v, dict) else None
+        typed = k == "who"
+        steps.append({"step": k, "label": k.replace("_", " ").capitalize(), "question": STEP_QUESTIONS.get(k, k),
+                      # a display name is for the student's own screens, not the journey list
+                      "value": "(a name, kept private)" if typed else _picked(k, val),
+                      "source": v.get("source") if isinstance(v, dict) else None,
+                      "offered": offered, "options_recorded": rec, "typed": typed,
+                      "at": v.get("at") if isinstance(v, dict) else None})
+    cs = r["check_state"] or {}
+    asked = []
+    for a in cs.get("asked", []):
+        asked.append({"item": a.get("item_id"), "subject": a.get("subject"), "topic": topic_name(a.get("micro")) if a.get("micro") else None,
+                      "question": a.get("text"), "options": a.get("options"), "options_recorded": "options" in a,
+                      "picked": a.get("response"), "dont_know": bool(a.get("dont_know")), "correct": bool(a.get("correct")),
+                      "seconds": a.get("seconds") if "seconds" in a else round((a.get("minutes") or 0) * 60, 1), "at": a.get("at")})
+    return {"draft": r["id"], "steps": steps, "check": asked, "skipped": bool(cs.get("skipped")),
+            "started": r["created_at"].isoformat(timespec="seconds") if r["created_at"] else None,
+            "finished": r["finished_at"].isoformat(timespec="seconds") if r["finished_at"] else None}
 
 
 @router.get("/journey/{sid}")
@@ -241,9 +342,8 @@ def journey(sid: str) -> dict:
     """V2. Onboarding, each answer, each plan change with its sentence and her tap, and the flags."""
     w = _known(sid)
     tagged = _tagged_sessions()
-    onboard = _onboarding_rows(sid)
-    draft = next((r["value"] for r in onboard if r["label"] == "_draft"), None)
-    onboard = [r for r in onboard if r["label"] != "_draft"]
+    ob = _onboarding(sid)
+    draft = ob["draft"] if ob else None
     beh = [e for e in behaviour.events(draft)] if draft else []
     beh += behaviour.events(sid)
     pending: dict[str, list[dict]] = {}
@@ -260,7 +360,6 @@ def journey(sid: str) -> dict:
                          "dont_know": bool(d and d.get("dont_know")), "logged": d is not None})
     trig = dict(w.store.db.execute("SELECT version, trigger_event_id FROM plan_versions WHERE student_id=?", (sid,)).fetchall())
     cards = {c["version"]: c for c in views.change_cards(w, sid, 200)}
-    at = {e.event_id: i for i, e in enumerate(timeline)}
     changes = []
     for v in sorted(cards):
         c = cards[v]
@@ -294,14 +393,16 @@ def journey(sid: str) -> dict:
         "title": "What happened to this student, and why?", "line": line, "student": sid,
         "label": label_of(w, sid), "tag": tag_for(w, sid, tagged), "synthetic": w.is_seed(sid),
         "goal": goal_name(p.goal_id), "day": w.clock(sid), "version": w.latest(sid)[0],
-        "onboarding": onboard or [
+        "onboarding": ob["steps"] if ob else [
             {"label": "Source", "value": "Seed profile" if w.is_seed(sid) else "No onboarding record"},
             {"label": "Programme and year", "value": f"{p.programme.upper()} year {p.year}"},
             {"label": "Goal", "value": goal_name(p.goal_id)},
             {"label": "Hours a week", "value": f"{p.weekly_hours_available:g}"},
             {"label": "Skills claimed", "value": str(len(p.self_declared_skills))},
         ],
-        "timeline": out, "flags": fl, "behaviour": behaviour.replay(sid) | {"items": None},
+        "onboarding_check": ob["check"] if ob else [],
+        "onboarding_meta": {"started": ob["started"], "finished": ob["finished"], "skipped": ob["skipped"]} if ob else None,
+        "students": {"count": 1}, "timeline": out, "flags": fl, "behaviour": behaviour.replay(sid) | {"items": None},
         "counts": {"answers": n_ans, "changes": len(ch), "of_students": 1},
         "empty": None if out else "Nothing has happened yet. Answers and plan changes show up here as they come in.",
     }
@@ -469,7 +570,9 @@ def checks() -> dict:
     down = [r for r in rows if r["move"] == "down"]
     n = len(rows)
     if this is None:
-        line, empty = "No run yet.", "Press Run all. It runs the quick checks here with no model and no outbound call, which takes about a minute."
+        line = "No run yet."
+        empty = ("Press Run all. It runs the quick checks here with no model and no outbound call, which takes about a minute."
+                 if EVALS_MAIN.exists() else UNAVAILABLE)
     else:
         empty = None
         line = (f"{n} checks. {len(down)} got worse, {sum(1 for r in rows if r['move'] == 'up')} got better, "
@@ -478,7 +581,12 @@ def checks() -> dict:
     return {"title": "Did the last change make things better or worse?", "line": line, "tag": "Simulated",
             "students": {"count": len(_w().seed_ids), "tag": "Simulated"},
             "at": this["at"] if this else None, "last_green_at": last_green["at"] if last_green else None,
-            "tolerance": TOLERANCE, "rows": rows, "job": _job, "empty": empty}
+            "tolerance": TOLERANCE, "rows": rows, "job": _job, "empty": empty,
+            "can_run": EVALS_MAIN.exists(), "note": None if EVALS_MAIN.exists() else UNAVAILABLE}
+
+
+UNAVAILABLE = ("The checks harness (evals/) isn't in this install, so Run all can't run here. "
+               "Run `python -m evals --quick` from the repo and the result shows up on this view.")
 
 
 def _run_quick() -> None:
@@ -501,6 +609,10 @@ def _run_quick() -> None:
 def checks_run() -> dict:
     """V6's one button. Runs the quick suite on a thread and returns at once; GET /checks shows `job` while it runs."""
     with _job_lock:
+        if not EVALS_MAIN.exists():
+            _job.clear()
+            _job.update({"state": "unavailable", "error": UNAVAILABLE})
+            return dict(_job)
         if _job.get("state") == "running":
             return _job
         _job.clear()
@@ -601,3 +713,478 @@ def situation_run(key: str, student: str | None = None) -> dict:
     with w.lock:
         res = _run_preset(w, key, sid)
     return _preset_row(p, res, sid) | {"tag": tag_for(w, sid, _tagged_sessions()), "count": 1}
+
+
+# ---------------------------------------------------------------- V4: where do new students get stuck in onboarding?
+
+ONBOARDING_STEPS = ["consent", "who", "background", "goals", "sharpen", "claims", "check", "time", "voice", "finish"]
+STEP_LABELS = {"consent": "Agree", "who": "Name", "background": "Background", "goals": "Goals", "sharpen": "Sharpen goal",
+               "claims": "Claims", "check": "Quick check", "time": "Time", "voice": "Voice", "finish": "Finished"}
+
+
+def _draft_times(d: dict) -> dict[str, float]:
+    """Seconds spent on each step: the gap between its answer and the one before. A step with no recorded time is left
+    out (drafts saved before C1 keep no times). The quick check's time is the sum of its answer times."""
+    from datetime import datetime
+
+    def t(x):
+        try:
+            return datetime.fromisoformat(x).timestamp()
+        except (TypeError, ValueError):
+            return None
+
+    facts, cs = d["facts"] or {}, d["check_state"] or {}
+    prev = d["created_at"].timestamp() if d["created_at"] else None
+    out: dict[str, float] = {}
+    for s in ONBOARDING_STEPS:
+        if s == "check":
+            secs = [a.get("seconds") for a in cs.get("asked", []) if a.get("seconds") is not None]
+            if secs:
+                out[s] = float(sum(secs))
+            continue
+        v = facts.get(s)
+        at = t(v.get("at")) if isinstance(v, dict) else None
+        if at is not None and prev is not None:
+            out[s] = max(0.0, at - prev)
+        if at is not None:
+            prev = at
+    return out
+
+
+def kg_names() -> dict[str, str]:
+    from prototype.api import kg_read
+
+    return {c: (v.get("name") or c) for c, v in kg_read.course_names().items()}
+
+
+@router.get("/onboarding")
+def onboarding_funnel() -> dict:
+    """V4. The steps as a funnel: how many reached each, time per step, and what students said against what the quick check found."""
+    import statistics
+
+    w = _w()
+    with db.cursor() as cur:
+        cur.execute("SELECT id, student_id, facts, check_state, created_at, finished_at FROM p1_onboarding ORDER BY created_at")
+        drafts = [dict(r) for r in cur.fetchall()]
+    tagged = _tagged_sessions()
+    started = len(drafts)
+    reached = {s: 0 for s in ONBOARDING_STEPS}
+    times: dict[str, list[float]] = {s: [] for s in ONBOARDING_STEPS}
+    times_s: dict[str, list[float]] = {s: [] for s in ONBOARDING_STEPS}  # teammate-tagged sessions only
+    for d in drafts:
+        facts, cs = d["facts"] or {}, d["check_state"] or {}
+        for s in ONBOARDING_STEPS:
+            if s == "check":
+                ok = bool(cs.get("asked")) or bool(cs.get("done"))
+            elif s == "finish":
+                ok = bool(d["finished_at"])
+            else:
+                ok = s in facts or (s == "sharpen" and "claims" in facts)  # sharpen is skipped for a mapped goal
+            reached[s] += ok
+        for s, secs in _draft_times(d).items():
+            times[s].append(secs)
+            if d["student_id"] in tagged:
+                times_s[s].append(secs)
+
+    def med(xs):
+        return round(statistics.median(xs), 1) if xs else None
+
+    funnel = []
+    for i, s in enumerate(ONBOARDING_STEPS):
+        nxt = reached[ONBOARDING_STEPS[i + 1]] if i + 1 < len(ONBOARDING_STEPS) else None
+        funnel.append({"step": s, "label": STEP_LABELS[s], "reached": reached[s], "of": started,
+                       "share": round(reached[s] / started, 3) if started else None,
+                       "left_here": max(0, reached[s] - nxt) if nxt is not None else 0,
+                       "median_seconds": med(times[s]), "seconds_count": len(times[s]),
+                       "session_median_seconds": med(times_s[s]), "session_count": len(times_s[s]),
+                       "tag": "Onboarded"})
+    timed = [f for f in funnel if f["median_seconds"] is not None]
+    slowest = max(timed, key=lambda f: f["median_seconds"]) if timed else None
+    leak = max((f for f in funnel if f["step"] != "finish"), key=lambda f: f["left_here"], default=None)
+    # said against tested, by subject: what students claimed, and what the quick check then found
+    said: dict[str, dict] = {}
+    for d in drafts:
+        for code in (((d["facts"] or {}).get("claims") or {}).get("value") or {}).get("levels", {}):
+            said.setdefault(code, {"said": 0, "asked": 0, "right": 0, "dont_know": 0})["said"] += 1
+        for a in (d["check_state"] or {}).get("asked", []):
+            row = said.setdefault(a.get("subject"), {"said": 0, "asked": 0, "right": 0, "dont_know": 0})
+            row["asked"] += 1
+            row["right"] += bool(a.get("correct"))
+            row["dont_know"] += bool(a.get("dont_know"))
+    names = kg_names()
+    said_rows = [{"area": c, "name": names.get(c, c), **v, "right_share": round(v["right"] / v["asked"], 3) if v["asked"] else None}
+                 for c, v in sorted(said.items(), key=lambda kv: (-kv[1]["asked"], str(kv[0]))) if c]
+    if started:
+        line = (f"{started} student{'s' if started != 1 else ''} started onboarding and {reached['finish']} finished. "
+                + (f"Most leave at \"{leak['label']}\" ({leak['left_here']}). " if leak and leak["left_here"] else "")
+                + (f"The slowest step is \"{slowest['label']}\" at {slowest['median_seconds']:.0f} seconds (median of {slowest['seconds_count']})."
+                   if slowest else "No step times yet: they are recorded from now on."))
+    else:
+        line = "Nobody has started onboarding yet."
+    return {"title": "Where do new students get stuck in onboarding?", "line": line, "tag": "Onboarded",
+            "students": {"count": started, "finished": reached["finish"], "tag": "Onboarded"},
+            "funnel": funnel, "slowest": slowest, "said_vs_tested": said_rows,
+            "questions": {"asked": sum(r["asked"] for r in said_rows), "of_students": started},
+            "empty": None if started else "Onboarding runs from the student's first screen. Once someone starts, each step shows here."}
+
+
+# ---------------------------------------------------------------- V5: which goals and topics can we really serve?
+
+def _question_counts(w: World) -> dict[str, set[str]]:
+    """topic -> the distinct questions that can reach a student for it (retired ones are already out of the catalogue)."""
+    from prototype.api import kg_read
+
+    per: dict[str, set[str]] = {}
+    for r in w.kg.resources.values():
+        if r.activity in ("quiz_item", "active_exercise"):
+            per.setdefault(r.micro, set()).add(kg_read.question_id(r.id))
+    return per
+
+
+def _coverage(w: World) -> dict:
+    per = _question_counts(w)
+    ids = w.student_ids
+    by_goal: dict[str, list[str]] = {}
+    for s in ids:
+        by_goal.setdefault(w.profile(s).goal_id, []).append(s)
+    rows, gaps = [], []
+    for g in w.kg.goals.values():
+        studs = by_goal.get(g.id, [])
+        plans = sum(1 for s in studs if (w.store.latest_plan(s) or (0, {}))[1].get("week", {}).get("blocks"))
+        buckets = {"0": 0, "1": 0, "2": 0, "3+": 0}
+        for t in g.targets:
+            n = len(per.get(t, ()))
+            buckets["3+" if n >= 3 else str(n)] += 1
+            if n < 3:
+                gaps.append({"goal": g.id, "goal_name": g.name, "topic": t, "topic_name": topic_name(t), "questions": n,
+                             "students_on_goal": len(studs)})
+        rows.append({"programme": w.kg.programme, "goal": g.id, "goal_name": g.name, "has_map": bool(g.targets),
+                     "students": len(studs), "plans_made": plans, "topics": len(g.targets), "topics_by_questions": buckets,
+                     "tag": "Simulated" if all(w.is_seed(s) for s in studs) else "Mixed"})
+    rows.sort(key=lambda r: (-r["students"], r["goal"]))
+    gaps.sort(key=lambda g: (g["questions"], -g["students_on_goal"], g["goal"], g["topic"]))
+    return {"rows": rows, "gaps": gaps, "n": len(ids)}
+
+
+@router.get("/coverage")
+def coverage_grid() -> dict:
+    """V5. Programme by goal: students, plans made, and how many topics have 0, 1, 2 or 3 or more questions."""
+    w = _w()
+    c = _coverage(w)
+    rows, n = c["rows"], c["n"]
+    unmapped = sum(r["students"] for r in rows if not r["has_map"])
+    topics = sum(r["topics"] for r in rows)
+    thin = sum(r["topics_by_questions"][k] for r in rows for k in ("0", "1", "2"))
+    zero = sum(r["topics_by_questions"]["0"] for r in rows)
+    no_plan = sum(r["students"] - r["plans_made"] for r in rows)
+    line = (f"{unmapped} of {n} students have a goal with no topic map. {zero} of {topics} goal topics have no questions "
+            f"and {thin} have fewer than 3." + (f" {no_plan} students have no plan this week." if no_plan else ""))
+    return {"title": "Which goals and topics can we really serve?", "line": line, "tag": cohort_tag(w),
+            "students": {"count": n, "on_unmapped_goals": unmapped, "no_plan": no_plan},
+            "topics": {"count": topics, "no_questions": zero, "fewer_than_3": thin},
+            "rows": rows, "gaps": {"count": len(c["gaps"]), "rows": c["gaps"][:200]},
+            "export": "/api/admin/coverage.csv",
+            "empty": None if rows else "The catalogue has no goals."}
+
+
+@router.get("/coverage.csv")
+def coverage_csv():
+    """V5's one button: the gap list as CSV (goal, topic, questions on file, students on the goal), for tech-1 to read."""
+    import csv
+    import io
+
+    from fastapi.responses import Response
+
+    c = _coverage(_w())
+    buf = io.StringIO()
+    wr = csv.writer(buf)
+    wr.writerow(["goal_id", "goal", "topic_id", "topic", "questions", "students_on_goal"])
+    for g in c["gaps"]:
+        wr.writerow([g["goal"], g["goal_name"], g["topic"], g["topic_name"], g["questions"], g["students_on_goal"]])
+    return Response(buf.getvalue(), media_type="text/csv",
+                    headers={"Content-Disposition": 'attachment; filename="coverage_gaps.csv"'})
+
+
+# ---------------------------------------------------------------- the live overview and feed
+
+_feed_lock = threading.Lock()
+FEED_FIRST = 100  # how much history the first look at a source keeps
+FEED_KINDS = ("answer", "plan", "flag", "tap", "onboarding", "edit")
+
+
+def _ev_rows(w: World) -> list[tuple]:
+    """(event_id, student, day, topic, correct) for every graded answer, copies left out."""
+    q = ("SELECT event_id, student_id, json_extract(payload_json,'$.timestamp_days'), json_extract(payload_json,'$.node_id'), "
+         "json_extract(payload_json,'$.raw_score'), json_extract(payload_json,'$.item_id') FROM evidence_log ORDER BY event_id")
+    return [r for r in w.store.db.execute(q).fetchall() if not is_copy(r[1])]
+
+
+def _version_days(w: World, ev: list[tuple]) -> dict[tuple[str, int], float]:
+    """(student, version) -> the day of the answer that caused it; with no answer behind it (an edit, a goal change), the
+    day of the version before. Version 1 is day 0."""
+    day_of = {r[0]: r[2] for r in ev}
+    out: dict[tuple[str, int], float] = {}
+    last: dict[str, float] = {}
+    for sid, v, tev in w.store.db.execute("SELECT student_id, version, trigger_event_id FROM plan_versions ORDER BY student_id, version"):
+        if is_copy(sid):
+            continue
+        d = day_of.get(tev) if tev is not None else None
+        d = float(d) if d is not None else last.get(sid, 0.0)
+        out[(sid, v)] = d
+        last[sid] = d
+    return out
+
+
+_PROOFS: dict[tuple, list[float]] = {}
+
+
+def _held_all() -> dict[str, frozenset]:
+    """Every student's held (flagged, generated) question ids, in one query."""
+    with db.cursor() as cur:
+        cur.execute("SELECT student_id, question_id FROM (SELECT DISTINCT ON (student_id, question_id) student_id, question_id, "
+                    "kind, generated FROM p1_flag_events ORDER BY student_id, question_id, id DESC) t WHERE kind='flag' AND generated")
+        out: dict[str, set] = {}
+        for r in cur.fetchall():
+            out.setdefault(r["student_id"], set()).add(r["question_id"])
+    return {k: frozenset(v) for k, v in out.items()}
+
+
+def _proof_days(w: World, sid: str, n: int, last_id: int, held: frozenset) -> list[float]:
+    """The day each topic of this student first turned Proven, by replaying her answers (held answers skipped).
+    Kept per (student, answer count, newest answer, held set), so an idle poll replays nobody."""
+    key = (sid, n, last_id, held)
+    if key not in _PROOFS:
+        from prototype.api import kg_read
+
+        states = w.store.priors(w.profile(sid))
+        days = []
+        for e in w.store.events(sid):
+            if held and kg_read.question_id(e.item_id or "") in held:
+                continue
+            was = states[e.node_id].proficiency_demonstrated
+            states[e.node_id] = w.store._apply(states[e.node_id], e, w.store.calib)
+            if states[e.node_id].proficiency_demonstrated and not was:
+                days.append(float(e.timestamp_days))
+        for k in [k for k in _PROOFS if k[0] == sid]:
+            del _PROOFS[k]
+        _PROOFS[key] = days
+    return _PROOFS[key]
+
+
+def _series(by_day: dict[int, float]) -> list[dict]:
+    return [{"day": d, "value": round(v, 3) if isinstance(v, float) else v} for d, v in sorted(by_day.items())]
+
+
+@router.get("/overview")
+def overview() -> dict:
+    """The live numbers for the whole cohort: active students, answers, proofs, plan changes, flags and "Not this" taps.
+    Each has a total, a count of students, a tag and a daily series on the simulated day."""
+    from collections import defaultdict
+
+    from prototype.api import kg_read
+
+    w = _w()
+    ids = [s for s in w.student_ids if not is_copy(s)]
+    idset = set(ids)
+    sim = sum(1 for s in ids if w.is_seed(s))
+    tag = "Simulated" if sim == len(ids) else "Mixed"
+    ev = [r for r in _ev_rows(w) if r[1] in idset]
+    answers, active = defaultdict(int), defaultdict(set)
+    for _, sid, day, _, _, _ in ev:
+        answers[int(day)] += 1
+        active[int(day)].add(sid)
+    vday = _version_days(w, ev)
+    changes = defaultdict(int)
+    for (sid, v), d in vday.items():
+        if v > 1 and sid in idset:
+            changes[int(d)] += 1
+    proofs = defaultdict(int)
+    proof_students = set()
+    held = _held_all()
+    n_of: dict[str, int] = defaultdict(int)
+    last_of: dict[str, int] = defaultdict(int)
+    for r in ev:
+        n_of[r[1]] += 1
+        last_of[r[1]] = max(last_of[r[1]], r[0])
+    for sid in ids:
+        if not n_of[sid]:
+            continue
+        for d in _proof_days(w, sid, n_of[sid], last_of[sid], held.get(sid, frozenset())):
+            proofs[int(d)] += 1
+            proof_students.add(sid)
+    taps = defaultdict(int)
+    tap_students = set()
+    with db.cursor() as cur:
+        cur.execute("SELECT student_id, version FROM p1_change_feedback WHERE verdict='not_this'")
+        for r in cur.fetchall():
+            if r["student_id"] in idset:
+                taps[int(vday.get((r["student_id"], r["version"]), 0.0))] += 1
+                tap_students.add(r["student_id"])
+        cur.execute("SELECT DISTINCT ON (student_id, question_id) student_id, question_id, kind FROM p1_flag_events "
+                    "ORDER BY student_id, question_id, id")
+        raw_flags = [dict(r) for r in cur.fetchall()]
+    fl, fl_students = defaultdict(int), set()
+    ans_day = {(r[1], kg_read.question_id(r[5])): int(r[2]) for r in ev if r[5]}
+    for f in raw_flags:
+        if f["student_id"] in idset and f["kind"] == "flag":
+            fl[ans_day.get((f["student_id"], f["question_id"]), int(w.clock(f["student_id"])))] += 1
+            fl_students.add(f["student_id"])
+    last_day = max([d for d in answers] + [0])
+    recent = lambda m: sum(v for d, v in m.items() if d > last_day - 7)  # noqa: E731
+    kpis = [
+        {"key": "active", "label": "Students answering", "value": len({s for v in active.values() for s in v}),
+         "recent": len({s for d, v in active.items() if d > last_day - 7 for s in v}), "students": len(ids), "tag": tag,
+         "series": _series({d: len(v) for d, v in active.items()}),
+         "tip": "Students with at least one graded answer. The series is how many answered on each day."},
+        {"key": "answers", "label": "Answers", "value": len(ev), "recent": recent(answers), "students": len({r[1] for r in ev}),
+         "tag": tag, "series": _series(answers), "tip": "Graded answers in the evidence log."},
+        {"key": "proofs", "label": "Topics proven", "value": sum(proofs.values()), "recent": recent(proofs),
+         "students": len(proof_students), "tag": tag, "series": _series(proofs),
+         "tip": "Times a topic turned Proven, found by replaying each student's answers."},
+        {"key": "plan_changes", "label": "Plan changes", "value": sum(changes.values()), "recent": recent(changes),
+         "students": len({s for (s, v) in vday if v > 1 and s in idset}), "tag": tag, "series": _series(changes),
+         "tip": "New plan versions after the first. The day is the day of the answer behind it, or of the change before."},
+        {"key": "flags", "label": "Flagged questions", "value": sum(fl.values()), "recent": recent(fl),
+         "students": len(fl_students), "tag": tag, "series": _series(fl), "tip": "Questions a student flagged (S6)."},
+        {"key": "not_this", "label": "\"Not this\" taps", "value": sum(taps.values()), "recent": recent(taps),
+         "students": len(tap_students), "tag": tag, "series": _series(taps),
+         "tip": "Plan changes a student said weren't right (S5)."},
+    ]
+    return {"title": "What is happening right now?",
+            "line": (f"{len(ids)} students, {len(ev)} answers so far; {kpis[3]['value']} plan changes, {kpis[2]['value']} topics proven, "
+                     f"{kpis[4]['value']} flags and {kpis[5]['value']} \"Not this\" taps."),
+            "tag": tag, "students": {"count": len(ids), "simulated": sim, "tag": tag}, "last_day": last_day,
+            "kpis": kpis, "empty": None if ev else "No answers yet. The numbers fill in as students answer."}
+
+
+def _plan_day(w: World, sid: str, v: int) -> float | None:
+    """The day of the answer behind plan version v; with none, of the nearest earlier version that has one."""
+    while v >= 1:
+        row = w.store.db.execute("SELECT trigger_event_id FROM plan_versions WHERE student_id=? AND version=?", (sid, v)).fetchone()
+        if row and row[0] is not None:
+            e = w.store.db.execute("SELECT json_extract(payload_json,'$.timestamp_days') FROM evidence_log WHERE event_id=?", (row[0],)).fetchone()
+            return float(e[0]) if e and e[0] is not None else None
+        v -= 1
+    return 0.0
+
+
+def _feed_discover(w: World) -> None:
+    """Notice what is new in each source and add it to p1_feed. Each source is asked only for what is past the mark
+    kept for it, so an idle poll costs a handful of max() queries. A reset (a source's newest id falls below the
+    mark, or p1_clock lost its marker row) starts the feed over."""
+    from datetime import datetime
+
+    from psycopg.types.json import Jsonb
+
+    new: list[tuple] = []  # (kind, src_key, src_n, student, day, text, data)
+    first = FEED_FIRST
+    with db.cursor() as cur:
+        # a reset empties p1_clock, so a missing marker row means the world was reset since the last look
+        cur.execute("SELECT 1 FROM p1_clock WHERE student_id='~feed-epoch'")
+        if cur.fetchone() is None:
+            cur.execute("DELETE FROM p1_feed")
+            cur.execute("INSERT INTO p1_clock (student_id, now_days) VALUES ('~feed-epoch', 0) ON CONFLICT DO NOTHING")
+        cur.execute("SELECT kind, max(src_n) hw FROM p1_feed GROUP BY kind")
+        hw = {r["kind"]: r["hw"] for r in cur.fetchall()}
+
+        def mark(kind: str, now_max) -> int | None:
+            """The mark for a kind, or None when it has none (first look, or a reset just cleared it)."""
+            h = hw.get(kind)
+            if h is not None and (now_max or 0) < h:
+                cur.execute("DELETE FROM p1_feed WHERE kind=%s", (kind,))
+                return None
+            return h
+
+        db_ = w.store.db
+        # answers
+        top = db_.execute("SELECT max(event_id) FROM evidence_log").fetchone()[0] or 0
+        h = mark("answer", top)
+        if h is None or top > h:
+            q = ("SELECT event_id, student_id, json_extract(payload_json,'$.timestamp_days'), json_extract(payload_json,'$.node_id'), "
+                 "json_extract(payload_json,'$.raw_score') FROM evidence_log WHERE event_id > ? ORDER BY event_id " + ("DESC LIMIT ?" if h is None else "LIMIT ?"))
+            for eid, sid, day, topic, score in db_.execute(q, (h or 0, first if h is None else 500)).fetchall():
+                if not is_copy(sid):
+                    new.append(("answer", str(eid), eid, sid, float(day), f"{sid} answered {topic_name(topic)}: {'right' if score >= 50 else 'wrong'}",
+                                {"topic": topic, "correct": score >= 50}))
+        # plan changes (the first plan is not a change)
+        top = db_.execute("SELECT max(rowid) FROM plan_versions").fetchone()[0] or 0
+        h = mark("plan", top)
+        if h is None or top > h:
+            q = ("SELECT rowid, student_id, version, trigger FROM plan_versions WHERE rowid > ? AND version > 1 ORDER BY rowid "
+                 + ("DESC LIMIT ?" if h is None else "LIMIT ?"))
+            for rid, sid, v, trig in db_.execute(q, (h or 0, first if h is None else 500)).fetchall():
+                if not is_copy(sid):
+                    new.append(("plan", str(rid), rid, sid, _plan_day(w, sid, v), f"{sid}: plan version {v}. {reasons.sentence(trig)}",
+                                {"version": v, "trigger": reasons.slug(trig)}))
+        # flags
+        cur.execute("SELECT max(id) m FROM p1_flag_events")
+        h = mark("flag", cur.fetchone()["m"])
+        cur.execute("SELECT id, student_id, question_id, kind, reason FROM p1_flag_events WHERE id > %s ORDER BY id DESC LIMIT %s",
+                    (h or 0, first if h is None else 500))
+        for r in reversed(cur.fetchall()):
+            if not is_copy(r["student_id"]):
+                t = (f"{r['student_id']} flagged a question ({r['reason']})" if r["kind"] == "flag"
+                     else f"A flag on a question was cleared for {r['student_id']}")
+                new.append(("flag", str(r["id"]), r["id"], r["student_id"], None, t, {"question": r["question_id"], "action": r["kind"]}))
+        # "Not this" and "Yes" taps, keyed by when they were made
+        cur.execute("SELECT (extract(epoch from max(updated_at)) * 1000000)::bigint m FROM p1_change_feedback")
+        h = mark("tap", cur.fetchone()["m"])
+        cur.execute("SELECT student_id, version, verdict, (extract(epoch from updated_at) * 1000000)::bigint us FROM p1_change_feedback "
+                    "WHERE (extract(epoch from updated_at) * 1000000)::bigint > %s ORDER BY updated_at DESC LIMIT %s",
+                    (h or 0, first if h is None else 500))
+        for r in reversed(cur.fetchall()):
+            if not is_copy(r["student_id"]):
+                new.append(("tap", f"{r['student_id']}:{r['version']}:{r['us']}", r["us"], r["student_id"], None,
+                            f"{r['student_id']} tapped \"{'Not this' if r['verdict'] == 'not_this' else 'Yes'}\" on plan version {r['version']}",
+                            {"version": r["version"], "verdict": r["verdict"]}))
+        # onboarding steps, by the time each was saved (the newest 200 drafts: older ones don't change)
+        h = hw.get("onboarding")
+        cur.execute("SELECT id, student_id, facts, finished_at FROM p1_onboarding ORDER BY created_at DESC LIMIT 200")
+        for r in cur.fetchall():
+            who = r["student_id"] or f"draft {r['id'][:6]}"
+            for step, v in (r["facts"] or {}).items():
+                at = v.get("at") if isinstance(v, dict) else None
+                if at:
+                    n = int(datetime.fromisoformat(at).timestamp())
+                    if h is None or n >= h:
+                        new.append(("onboarding", f"{r['id']}:{step}", n, r["student_id"], None,
+                                    f"{who} answered the \"{STEP_LABELS.get(step, step)}\" step of onboarding", {"step": step}))
+            if r["finished_at"]:
+                n = int(r["finished_at"].timestamp())
+                if h is None or n >= h:
+                    new.append(("onboarding", f"{r['id']}:finish", n, r["student_id"], None, f"{who} finished onboarding", {"step": "finish"}))
+        # admin edits
+        cur.execute("SELECT max(id) m FROM p1_admin_edits")
+        h = mark("edit", cur.fetchone()["m"])
+        cur.execute("SELECT id, kind, target, what, status FROM p1_admin_edits WHERE id > %s ORDER BY id DESC LIMIT %s",
+                    (h or 0, first if h is None else 500))
+        for r in reversed(cur.fetchall()):
+            new.append(("edit", str(r["id"]), r["id"], None, None, r["what"] + ("" if r["status"] == "applied" else f" ({r['status']})"),
+                        {"edit": r["id"], "status": r["status"]}))
+        # oldest first, so a newer event always gets a higher seq (kinds with no day go after the ones with a day)
+        order = {k: i for i, k in enumerate(FEED_KINDS)}
+        new.sort(key=lambda x: (x[4] if x[4] is not None else 1e9, order[x[0]], x[2]))
+        for kind, key, n, sid, day, text, data in new:
+            cur.execute("INSERT INTO p1_feed (kind, src_key, src_n, student_id, day, text, data) VALUES (%s,%s,%s,%s,%s,%s,%s) "
+                        "ON CONFLICT (kind, src_key) DO NOTHING", (kind, key, n, sid, day, text, Jsonb(data)))
+
+
+@router.get("/feed")
+def feed(after: int = 0, limit: int = 50) -> dict:
+    """What just happened, newest first, across answers, plan changes (with their sentence), flags, "Not this" taps,
+    onboarding steps and edits. Pass back `cursor` as `after` to get only what is new. Cheap enough to poll every 5 s."""
+    w = world()
+    limit = max(1, min(limit, 200))
+    with _feed_lock:
+        _feed_discover(w)
+    with db.cursor() as cur:
+        cur.execute("SELECT seq, kind, student_id, day, at, text, data FROM p1_feed WHERE seq > %s ORDER BY seq DESC LIMIT %s",
+                    (max(0, after), limit))
+        items = [{"seq": r["seq"], "kind": r["kind"], "student": r["student_id"], "day": r["day"],
+                  "at": r["at"].isoformat(timespec="seconds"), "text": r["text"], **r["data"]} for r in cur.fetchall()]
+        cur.execute("SELECT coalesce(max(seq), 0) m FROM p1_feed")
+        top = cur.fetchone()["m"]
+    return {"title": "What just happened?", "tag": cohort_tag(w), "students": {"count": len([s for s in w.student_ids if not is_copy(s)])},
+            "cursor": top if top > after else after, "count": len(items), "items": items,
+            "line": f"{len(items)} new event{'s' if len(items) != 1 else ''}." if after else f"The latest {len(items)} events.",
+            "empty": None if items or after else "Nothing has happened yet."}

@@ -20,6 +20,7 @@ from app import tracing
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
     admin,
+    admin_edit,
     digest,
     behaviour,
     db,
@@ -45,6 +46,7 @@ async def lifespan(app: FastAPI):
     db.ensure_ready()
     kg_read.preload()
     world()
+    admin_edit.sync(world(), force=True)  # C1: re-apply retired questions and pick up Adminer edits made while down
     threading.Thread(target=preflight, daemon=True).start()  # the status page shows it; nothing waits on it
     yield
     tracing.flush()
@@ -439,6 +441,7 @@ def sim_week(sid: str, body: Sim) -> dict:
 @app.post("/api/admin/reset")
 def reset() -> dict:
     world().reset()
+    admin_edit.sync(world(), force=True)  # C1: a reset undoes catalogue edits in kg_* too (audit rows say "reverted")
     return {"ok": True}
 
 
@@ -450,10 +453,9 @@ class ScoreEdit(BaseModel):
 
 @app.post("/api/admin/score")
 def admin_score(body: ScoreEdit) -> dict:
-    try:
-        return world().admin_edit_score(_sid(body.student_id), body.event_id, body.score)
-    except KeyError as e:
-        raise HTTPException(404, f"no evidence event {body.event_id} for {body.student_id}") from e
+    """Kept for old callers; the edit goes through C1's audited path (/api/admin/edit/score)."""
+    _sid(body.student_id)
+    return admin_edit.edit_score(admin_edit.ScoreIn(**body.model_dump()))
 
 
 @app.get("/api/admin/status")

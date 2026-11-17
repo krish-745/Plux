@@ -77,7 +77,7 @@ def _share(n: int, of: int) -> dict:
     return {"n": n, "of": of, "percent": round(100 * n / of) if of else None}
 
 
-def student_facts(w: World, sid: str) -> dict:
+def student_facts(w: World, sid: str, beh: dict | None = None) -> dict:
     """Everything a reviewer would want first about one student, as numbers and catalogue labels."""
     if sid not in w.student_ids:
         raise KeyError(sid)
@@ -121,13 +121,12 @@ def student_facts(w: World, sid: str) -> dict:
                  "this_week": {"topics": len(week),
                                "minutes": round(sum(i["minutes"] for b in week for i in b["items"]))}},
     }
-    try:  # the behaviour pattern, when the patterns module (W1) is present
+    try:  # the behaviour pattern (patterns.py): its label and the plain rule that gave it
         from prototype.api import patterns  # noqa: PLC0415
 
-        pat = patterns.student(sid) if hasattr(patterns, "student") else None
-        if isinstance(pat, dict) and pat.get("label"):
-            facts["pattern"] = {"label": pat.get("label"), "rule": pat.get("rule")}
-    except Exception:  # noqa: BLE001 - optional input
+        pat = patterns.label_for(patterns.student_metrics(w, sid, beh))
+        facts["pattern"] = {"label": pat["label"], "rule": pat["rule"]}
+    except Exception:  # noqa: BLE001 - optional input; the summary still works without it
         pass
     try:  # held questions (S6), as a count only: the flag notes are untrusted text and stay out
         from prototype.api import flags  # noqa: PLC0415
@@ -140,7 +139,13 @@ def student_facts(w: World, sid: str) -> dict:
 
 def cohort_facts(w: World) -> dict:
     ids = [s for s in w.student_ids if "~" not in s]
-    rows = [student_facts(w, s) for s in ids]
+    try:
+        from prototype.api import patterns  # noqa: PLC0415
+
+        beh = patterns._behaviour_by_student(w)  # read the behaviour log once, not once per student
+    except Exception:  # noqa: BLE001
+        beh = None
+    rows = [student_facts(w, s, beh) for s in ids]
     active = [r for r in rows if r["answers"]["count"]]
     away = [r for r in active if (r["answers"]["days_since_last"] or 0) >= 7]
     goals: dict[str, int] = {}

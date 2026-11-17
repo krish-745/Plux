@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import threading
 import uuid
+from datetime import datetime, timezone
 from functools import lru_cache
 
 from fastapi import APIRouter, HTTPException
@@ -317,13 +318,52 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
     raise HTTPException(422, f"unknown step {step!r}")
 
 
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _offered(step: str, value: dict, facts: dict, w: World) -> list[dict] | None:
+    """The options this step put in front of the student, as [{group, options: [{id, name}]}]. None: a typed answer."""
+    try:
+        def opts(d: dict) -> list[dict]:
+            return [{"id": k, "name": v} for k, v in d.items()]
+
+        if step == "consent":
+            return [{"group": "Agreed to", "options": [{"id": "adult", "name": "I'm 18 or over"},
+                                                       {"id": "store_answers", "name": "Funda may keep my answers"}]}]
+        if step == "background":
+            return [{"group": "Programme", "options": [{"id": w.kg.programme, "name": w.kg.programme}]},
+                    {"group": "Semester", "options": [{"id": str(n), "name": str(n)} for n in range(1, 9)]},
+                    {"group": "Earlier core courses (pre-ticked as passed)",
+                     "options": [{"id": c["code"], "name": c["name"]} for c in past_cores(w, value["semester"])]}]
+        if step == "goals":
+            return [{"group": "Goals", "options": [{"id": g.id, "name": g.name} for g in w.kg.goals.values()]
+                     + [{"id": "not_sure", "name": "Not sure yet"}]}]
+        if step == "sharpen":
+            return [{"group": "Goals Funda can plan", "options": [{"id": g.id, "name": g.name}
+                                                                  for g in w.kg.goals.values() if g.targets]}]
+        if step == "claims":
+            return [{"group": "Subjects", "options": [{"id": s["code"], "name": s["name"]}
+                                                      for s in subjects(w, _plan_goal(facts))[:SUBJECTS_SHOWN]]},
+                    {"group": "Level", "options": [{"id": "a_little", "name": "A little"},
+                                                   {"id": "comfortable", "name": "Comfortable"}]}]
+        if step == "time":
+            return [{"group": "Learn by", "options": opts(LEARN_BY)}]
+        if step == "voice":
+            return [{"group": "Voice", "options": opts(VOICES)}]
+    except Exception:  # noqa: BLE001 - recording what was offered must never block an answer
+        return None
+    return None  # who: typed
+
+
 @router.patch("/{draft_id}")
 def save_step(draft_id: str, body: Step) -> dict:
     d = _open(draft_id)
     w = world()
     facts = dict(d["facts"] or {})
     value, source = _value(body.step, body.value, facts, w)
-    facts[body.step] = {"value": value, "source": source}
+    # p1.1 C1 (V2): keep what was offered and when, so the console can show the answer as chosen
+    facts[body.step] = {"value": value, "source": source, "offered": _offered(body.step, value, facts, w), "at": _now()}
     cs = d["check_state"] or {}
     # an earlier answer changed what the check asks: start the check again
     if body.step in ("background", "goals", "sharpen", "claims") and cs:
@@ -477,8 +517,13 @@ def check_answer(draft_id: str, body: CheckAnswer) -> dict:
     correct = False if body.dont_know else bool(grading.grade(k[0], body.response))
     w = world()
     micro = w.kg.resources[body.item_id].micro
+    pub = kg_read.item_public(body.item_id) or {}
     cs["asked"].append({"item_id": body.item_id, "subject": cur["subject"], "micro": micro, "correct": correct,
-                        "dont_know": body.dont_know, "minutes": round(body.seconds / 60.0, 2)})
+                        "dont_know": body.dont_know, "minutes": round(body.seconds / 60.0, 2),
+                        # p1.1 C1 (V2): what was shown and what she picked (a typed answer is data, never run)
+                        "text": (pub.get("text") or "")[:300], "options": pub.get("options"),
+                        "response": body.response if isinstance(body.response, (int, list)) else (str(body.response)[:300] if body.response is not None else None),
+                        "seconds": body.seconds, "at": _now()})
     cs["current"] = None
     _save(draft_id, check_state=cs)
     behaviour.record(draft_id, "answer_given", None, item=body.item_id, correct=correct, seconds=body.seconds, attempts=1, hints=0, dont_know=body.dont_know, onboarding=True)  # p1.1 C2
