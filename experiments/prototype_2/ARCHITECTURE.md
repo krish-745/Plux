@@ -188,7 +188,7 @@ Every question needs a difficulty b. Two jobs: a starting guess, and slow correc
 
 **Starting guess (seed).** Stream 4's model rating (`kg_questions.difficulty`, 1 to 10) becomes b = (rank − 5.5) / 1.5 the first time the engine sees a question, and is written to `p2_item_seed`. It never changes after that: the rank is relative and shifts whenever stream 4 adds questions, and a graph reload must not undo calibration.
 
-**Not built: an embedding model plus a trained predictor for new questions.** Reasons:
+**Not built: zero-shot Neural IRT (an embedding model plus a trained predictor for new questions).** Reasons:
 - Nothing to train it on: true difficulty only comes from real answers, and we have none. Trained on the model ratings, it would just copy them.
 - Text cannot show discrimination (a); only answers can.
 - The PS requires `EMBEDDING_MODEL` to be swappable; a predictor trained on one model's vectors breaks on another.
