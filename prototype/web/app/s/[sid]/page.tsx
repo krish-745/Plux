@@ -2,31 +2,77 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { ArrowRightIcon, BookOpenIcon, ClockIcon, ExternalLinkIcon, InfoIcon, RotateCcwIcon } from "lucide-react"
+import {
+  ArrowRightIcon,
+  BookOpenIcon,
+  ClockIcon,
+  ExternalLinkIcon,
+  InfoIcon,
+  RotateCcwIcon,
+} from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemTitle,
+} from "@/components/ui/item"
 import { Progress } from "@/components/ui/progress"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ChangeCard } from "@/components/funda/change-card"
 import { ErrorState, Loading } from "@/components/funda/states"
-import { OutsideSteps, Ring, StreakLine, StreakPoints } from "@/components/funda/progress-bits"
+import {
+  OutsideSteps,
+  Ring,
+  StreakLine,
+  StreakPoints,
+} from "@/components/funda/progress-bits"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
-import { dayLabel, pct, type Block, type Readiness, type Today } from "@/lib/api"
+import {
+  dayLabel,
+  pct,
+  type Block,
+  type Readiness,
+  type Today,
+} from "@/lib/api"
 import { useApi } from "@/lib/use-api"
 
 const MINUTES = [15, 30, 60, 90]
-const TIME_WORDS: Record<number, string> = { 15: "a short break", 30: "a bus ride", 60: "an evening slot", 90: "a long sit" }
+const TIME_WORDS: Record<number, string> = {
+  15: "a short break",
+  30: "a bus ride",
+  60: "an evening slot",
+  90: "a long sit",
+}
 
 function Materials({ block }: { block: Block }) {
   if (!block.recommended?.length) return null
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-xs font-medium text-muted-foreground">To read or watch first</p>
+      <p className="text-xs font-medium text-muted-foreground">
+        To read or watch first
+      </p>
       <ul className="flex flex-col gap-1">
         {block.recommended.slice(0, 3).map((r) => (
           <li key={r.url}>
@@ -36,9 +82,15 @@ function Materials({ block }: { block: Block }) {
               rel="noreferrer noopener"
               className="inline-flex items-center gap-1.5 text-sm underline-offset-4 hover:underline"
             >
-              <BookOpenIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+              <BookOpenIcon
+                className="size-3.5 shrink-0 text-muted-foreground"
+                aria-hidden
+              />
               <span className="line-clamp-1">{r.title}</span>
-              <ExternalLinkIcon className="size-3 shrink-0 text-muted-foreground" aria-label="opens in a new tab" />
+              <ExternalLinkIcon
+                className="size-3 shrink-0 text-muted-foreground"
+                aria-label="opens in a new tab"
+              />
             </a>
           </li>
         ))}
@@ -49,13 +101,21 @@ function Materials({ block }: { block: Block }) {
 
 function StepCard({ sid, step }: { sid: string; step: Block }) {
   // An exercise and a quiz can wrap the same question; count each question once, as the practice screen shows it.
-  const qs = step.items.filter((i) => i.activity === "quiz_item" || i.activity === "active_exercise")
-  const n = new Set(qs.map((q) => q.id.replace(/^(ex|quiz)_/, "").split("__")[0])).size
+  const qs = step.items.filter(
+    (i) => i.activity === "quiz_item" || i.activity === "active_exercise"
+  )
+  const n = new Set(
+    qs.map((q) => q.id.replace(/^(ex|quiz)_/, "").split("__")[0])
+  ).size
   return (
     <Card className="ring-2 ring-primary/25">
       <CardHeader>
-        <CardDescription className="min-w-0 [overflow-wrap:anywhere]">Your next step · {step.reason_words}</CardDescription>
-        <CardTitle className="min-w-0 font-heading text-2xl leading-tight [overflow-wrap:anywhere]">{step.topic_name}</CardTitle>
+        <CardDescription className="min-w-0 [overflow-wrap:anywhere]">
+          Your next step · {step.reason_words}
+        </CardDescription>
+        <CardTitle className="min-w-0 font-heading text-2xl leading-tight [overflow-wrap:anywhere]">
+          {step.topic_name}
+        </CardTitle>
         <CardAction>
           <Badge variant="secondary" className="num">
             <ClockIcon data-icon="inline-start" />
@@ -72,7 +132,10 @@ function StepCard({ sid, step }: { sid: string; step: Block }) {
         <Materials block={step} />
       </CardContent>
       <CardFooter>
-        <Button size="lg" render={<Link href={`/s/${sid}/practise/${step.topic}`} />}>
+        <Button
+          size="lg"
+          render={<Link href={`/s/${sid}/practise/${step.topic}`} />}
+        >
           Start
           <ArrowRightIcon data-icon="inline-end" />
         </Button>
@@ -84,7 +147,11 @@ function StepCard({ sid, step }: { sid: string; step: Block }) {
 function ReadinessCard({ r }: { r: Readiness }) {
   // HOME-05: the ring is the real scoreboard (PTS-13). A goal whose material is all outside shows its outside steps.
   const outside = r.outside_total ?? 0
-  const share = r.has_topic_map ? r.proven_share : outside ? (r.outside_done ?? 0) / outside : 0
+  const share = r.has_topic_map
+    ? r.proven_share
+    : outside
+      ? (r.outside_done ?? 0) / outside
+      : 0
   return (
     <Card>
       <CardHeader>
@@ -102,12 +169,19 @@ function ReadinessCard({ r }: { r: Readiness }) {
             <p className="num text-center text-sm">
               {r.has_topic_map ? (
                 <>
-                  <span className="font-medium">{r.proven}</span> of {r.topics.toLocaleString()} topics proven
-                  {r.practising > 0 && <span className="text-muted-foreground"> · {r.practising} in progress</span>}
+                  <span className="font-medium">{r.proven}</span> of{" "}
+                  {r.topics.toLocaleString()} topics proven
+                  {r.practising > 0 && (
+                    <span className="text-muted-foreground">
+                      {" "}
+                      · {r.practising} in progress
+                    </span>
+                  )}
                 </>
               ) : (
                 <>
-                  <span className="font-medium">{r.outside_done ?? 0}</span> of {outside} outside steps done
+                  <span className="font-medium">{r.outside_done ?? 0}</span> of{" "}
+                  {outside} outside steps done
                 </>
               )}
             </p>
@@ -122,8 +196,9 @@ function ReadinessCard({ r }: { r: Readiness }) {
             <InfoIcon />
             <AlertTitle>We can&apos;t measure this goal yet</AlertTitle>
             <AlertDescription>
-              There&apos;s no topic map for {r.goal.toLowerCase()} on file, so the plan follows your compulsory courses.
-              Switch goal from the Plan screen, or ask the Professor what&apos;s possible.
+              There&apos;s no topic map for {r.goal.toLowerCase()} on file, so
+              the plan follows your compulsory courses. Switch goal from the
+              Plan screen, or ask the Professor what&apos;s possible.
             </AlertDescription>
           </Alert>
         )}
@@ -135,7 +210,9 @@ function ReadinessCard({ r }: { r: Readiness }) {
 export default function TodayPage() {
   const { sid } = useStudent()
   const [minutes, setMinutes] = React.useState(30)
-  const { data, error, loading, reload } = useApi<Today>(`students/${sid}/today?minutes=${minutes}`)
+  const { data, error, loading, reload } = useApi<Today>(
+    `students/${sid}/today?minutes=${minutes}`
+  )
   useDockContext({ screen: "today", topic: data?.step?.topic })
 
   if (error) return <ErrorState error={error} onRetry={reload} />
@@ -147,7 +224,9 @@ export default function TodayPage() {
       <section className="flex flex-col gap-6" aria-labelledby="today-h">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <p className="num text-sm text-muted-foreground">{dayLabel(data.day)}</p>
+            <p className="num text-sm text-muted-foreground">
+              {dayLabel(data.day)}
+            </p>
             <h1 id="today-h" className="text-3xl font-semibold">
               Today
             </h1>
@@ -167,7 +246,11 @@ export default function TodayPage() {
               onValueChange={(v) => v[0] && setMinutes(Number(v[0]))}
             >
               {MINUTES.map((m) => (
-                <ToggleGroupItem key={m} value={String(m)} aria-label={`${m} minutes, ${TIME_WORDS[m]}`}>
+                <ToggleGroupItem
+                  key={m}
+                  value={String(m)}
+                  aria-label={`${m} minutes, ${TIME_WORDS[m]}`}
+                >
                   <span className="num">{m}</span> min
                 </ToggleGroupItem>
               ))}
@@ -175,19 +258,39 @@ export default function TodayPage() {
           </div>
         </div>
 
-        <div aria-busy={loading} className={loading ? "opacity-70 transition-opacity" : "transition-opacity"}>
+        <div
+          aria-busy={loading}
+          className={
+            loading ? "opacity-70 transition-opacity" : "transition-opacity"
+          }
+        >
           {data.step ? (
             <StepCard sid={sid} step={data.step} />
+          ) : data.blocks_total === 0 && data.outside.length > 0 ? (
+            <Empty className="border">
+              <EmptyHeader>
+                <EmptyTitle>Your next step is outside Funda</EmptyTitle>
+                <EmptyDescription>
+                  Your goal&apos;s material lives with outside sources this
+                  week, so there&apos;s nothing to check here yet. Start with{" "}
+                  {data.outside.find((o) => !o.done)?.name ?? "the steps below"}
+                  .
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
           ) : (
             <Empty className="border">
               <EmptyHeader>
                 <EmptyTitle>This week&apos;s checks are done</EmptyTitle>
                 <EmptyDescription>
-                  Nice. Next week&apos;s plan starts when the week turns. In this demo, move the clock from Admin.
+                  Nice. Next week&apos;s plan starts when the week turns. In
+                  this demo, move the clock from Admin.
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
-                <Button render={<Link href={`/admin?from=${sid}`} />}>Open the time machine</Button>
+                <Button render={<Link href={`/admin?from=${sid}`} />}>
+                  Open the time machine
+                </Button>
               </EmptyContent>
             </Empty>
           )}
@@ -195,17 +298,28 @@ export default function TodayPage() {
 
         {data.alternatives.length > 0 && (
           <div className="flex flex-col gap-2">
-            <h2 className="text-sm font-medium text-muted-foreground">Or, instead</h2>
+            <h2 className="text-sm font-medium text-muted-foreground">
+              Or, instead
+            </h2>
             <ItemGroup className="gap-2">
               {data.alternatives.map((b) => (
-                <Item key={b.topic} variant="outline" render={<Link href={`/s/${sid}/practise/${b.topic}`} />}>
+                <Item
+                  key={b.topic}
+                  variant="outline"
+                  render={<Link href={`/s/${sid}/practise/${b.topic}`} />}
+                >
                   <ItemContent>
                     <ItemTitle>{b.topic_name}</ItemTitle>
                     <ItemDescription>{b.reason_words}</ItemDescription>
                   </ItemContent>
                   <ItemActions>
-                    <span className="num text-sm text-muted-foreground">{b.minutes} min</span>
-                    <ArrowRightIcon className="size-4 text-muted-foreground" aria-hidden />
+                    <span className="num text-sm text-muted-foreground">
+                      {b.minutes} min
+                    </span>
+                    <ArrowRightIcon
+                      className="size-4 text-muted-foreground"
+                      aria-hidden
+                    />
                   </ItemActions>
                 </Item>
               ))}
@@ -218,12 +332,22 @@ export default function TodayPage() {
             <div className="flex flex-col gap-0.5">
               <h2 className="text-lg font-semibold">Outside steps this week</h2>
               <p className="text-sm text-muted-foreground">
-                Your goal needs these, and the best material for them lives outside Funda. Tick one when you&apos;ve done it.
+                Your goal needs these, and the best material for them lives
+                outside Funda. Tick one when you&apos;ve done it.
               </p>
             </div>
-            <OutsideSteps sid={sid} steps={data.outside} limit={3} onChange={reload} />
+            <OutsideSteps
+              sid={sid}
+              steps={data.outside}
+              limit={3}
+              onChange={reload}
+            />
             {data.outside.length > 3 && (
-              <Button variant="link" className="self-start px-0" render={<Link href={`/s/${sid}/plan?tab=path`} />}>
+              <Button
+                variant="link"
+                className="self-start px-0"
+                render={<Link href={`/s/${sid}/plan?tab=path`} />}
+              >
                 See all {data.outside.length} on your path
               </Button>
             )}
@@ -233,13 +357,19 @@ export default function TodayPage() {
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">What changed in your plan</h2>
           {data.changes.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nothing yet. Your first answers will move it.</p>
+            <p className="text-sm text-muted-foreground">
+              Nothing yet. Your first answers will move it.
+            </p>
           ) : (
             <>
               {data.changes.slice(0, 2).map((c) => (
                 <ChangeCard key={c.version} change={c} compact />
               ))}
-              <Button variant="link" className="self-start px-0" render={<Link href={`/s/${sid}/plan?tab=history`} />}>
+              <Button
+                variant="link"
+                className="self-start px-0"
+                render={<Link href={`/s/${sid}/plan?tab=history`} />}
+              >
                 See every change
               </Button>
             </>
@@ -249,32 +379,44 @@ export default function TodayPage() {
 
       <aside className="flex flex-col gap-6" aria-label="Your week at a glance">
         <ReadinessCard r={data.readiness} />
-        <Card>
-          <CardHeader>
-            <CardDescription>This week</CardDescription>
-            <CardTitle className="num font-heading text-lg">
-              {done} of {data.blocks_total} topics done
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2">
-            <Progress value={data.blocks_total ? (done / data.blocks_total) * 100 : 0} aria-label="Topics done this week" />
-            <p className="num text-xs text-muted-foreground">
-              About {Math.round(data.week_minutes / 60)} hours planned, inside your {data.student.weekly_hours} h a week.
-            </p>
-          </CardContent>
-          <CardFooter>
-            <Button variant="outline" size="sm" render={<Link href={`/s/${sid}/plan?tab=week`} />}>
-              See the week
-            </Button>
-          </CardFooter>
-        </Card>
+        {data.blocks_total > 0 && (
+          <Card>
+            <CardHeader>
+              <CardDescription>This week</CardDescription>
+              <CardTitle className="num font-heading text-lg">
+                {done} of {data.blocks_total} topics done
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-2">
+              <Progress
+                value={data.blocks_total ? (done / data.blocks_total) * 100 : 0}
+                aria-label="Topics done this week"
+              />
+              <p className="num text-xs text-muted-foreground">
+                About {Math.round(data.week_minutes / 60)} hours planned, inside
+                your {data.student.weekly_hours} h a week.
+              </p>
+            </CardContent>
+            <CardFooter>
+              <Button
+                variant="outline"
+                size="sm"
+                render={<Link href={`/s/${sid}/plan?tab=week`} />}
+              >
+                See the week
+              </Button>
+            </CardFooter>
+          </Card>
+        )}
         {data.reviews_due.length > 0 && (
           <Card size="sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-sm">
                 <RotateCcwIcon className="size-4" aria-hidden /> Reviews due
               </CardTitle>
-              <CardDescription>Proven before; worth a quick check that it still holds.</CardDescription>
+              <CardDescription>
+                Proven before; worth a quick check that it still holds.
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <ul className="flex flex-col gap-1 text-sm">
