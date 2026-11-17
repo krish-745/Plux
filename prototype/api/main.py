@@ -32,6 +32,7 @@ from prototype.api import (
     professor,
     reasons,
     strength,
+    timemachine,
     views,
 )
 from prototype.api.engine import world
@@ -55,6 +56,7 @@ app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
 app.include_router(admin.router)  # p1.1 C1: the /admin console
+app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
