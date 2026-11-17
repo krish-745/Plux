@@ -5,7 +5,7 @@ import { FileTextIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { MathText } from "@/components/funda/math-text"
+import { RichText } from "@/components/funda/rich-text"
 import { SourceChips } from "@/components/funda/source-chip"
 import { ErrorState } from "@/components/funda/states"
 import type { Source } from "@/lib/api"
@@ -29,7 +29,7 @@ function Panel({ sid, topic }: { sid: string; topic: string }) {
             <Card size="sm">
               <CardContent className="flex flex-col gap-2">
                 <SourceChips sources={q.sources} />
-                <MathText text={q.text} className="block text-sm whitespace-pre-line" />
+                <RichText text={q.text} className="block text-sm" />
               </CardContent>
             </Card>
           </li>

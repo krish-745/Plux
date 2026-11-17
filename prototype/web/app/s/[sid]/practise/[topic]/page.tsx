@@ -40,6 +40,7 @@ import { ChangeCard } from "@/components/funda/change-card"
 import { PastPapers } from "@/components/funda/past-papers"
 import { SourceChips } from "@/components/funda/source-chip"
 import { MathText } from "@/components/funda/math-text"
+import { RichText } from "@/components/funda/rich-text"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
 import { COPY } from "@/lib/copy"
@@ -129,7 +130,7 @@ function Reveal({ r, sources }: { r: Result; sources?: Source[] }) {
           <MathText text={r.answer} />
         </p>
       )}
-      {r.solution && <MathText text={r.solution} className="block whitespace-pre-line text-muted-foreground" />}
+      {r.solution && <RichText text={r.solution} className="block text-muted-foreground" />}
       {!r.answer && !r.solution && <p className="text-muted-foreground">No worked answer is stored for this one.</p>}
     </div>
   )
@@ -385,8 +386,8 @@ export default function PractisePage() {
             Question {idx + 1} of {open.length}
           </CardDescription>
           <CardTitle className="text-base leading-relaxed font-normal whitespace-pre-line">
-            {q.stem && <MathText text={q.stem} className="mb-2 block text-muted-foreground" />}
-            <MathText text={q.text} />
+            {q.stem && <RichText text={q.stem} className="mb-2 block text-muted-foreground" />}
+            <RichText text={q.text} />
           </CardTitle>
           <SourceChips sources={q.sources} className="mt-2" />
           <CardAction className="flex flex-col items-end gap-1">
