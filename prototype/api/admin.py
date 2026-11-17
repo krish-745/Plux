@@ -62,6 +62,11 @@ def _w() -> World:
     return w
 
 
+def cohort_tag(w: World) -> str:
+    """Simulated when every student is a seed student, Mixed when onboarded students are in the count."""
+    return "Simulated" if all(w.is_seed(s) for s in w.student_ids) else "Mixed"
+
+
 def is_copy(sid: str | None) -> bool:
     """A throwaway copy of a student (ids contain "~"): never listed, never counted."""
     return bool(sid) and "~" in sid
@@ -180,8 +185,10 @@ def _problems(w: World, sid: str) -> list[tuple[str, str]]:
     latest = w.store.latest_plan(sid)
     if latest is None or not latest[1].get("week", {}).get("blocks"):
         out.append(("no_plan", "No plan this week" if latest else "No plan yet"))
-    hist = w.store.plan_history(sid)
-    bare = [h["version"] for h in hist if h["trigger"] == "NO_TRIGGER"]
+    # a NO_TRIGGER version caused by answers has a trigger event; only one with neither a trigger nor an event is unexplained
+    bare = [r[0] for r in w.store.db.execute(
+        "SELECT version FROM plan_versions WHERE student_id=? AND version > 1 AND trigger='NO_TRIGGER' "
+        "AND trigger_event_id IS NULL ORDER BY version", (sid,))]
     if bare:
         out.append(("no_reason", f"Plan changed {len(bare)} time{'s' if len(bare) != 1 else ''} with no reason (version {bare[0]})"))
     events = w.store.events(sid)
@@ -872,7 +879,7 @@ def coverage_grid() -> dict:
     no_plan = sum(r["students"] - r["plans_made"] for r in rows)
     line = (f"{unmapped} of {n} students have a goal with no topic map. {zero} of {topics} goal topics have no questions "
             f"and {thin} have fewer than 3." + (f" {no_plan} students have no plan this week." if no_plan else ""))
-    return {"title": "Which goals and topics can we really serve?", "line": line, "tag": "Simulated",
+    return {"title": "Which goals and topics can we really serve?", "line": line, "tag": cohort_tag(w),
             "students": {"count": n, "on_unmapped_goals": unmapped, "no_plan": no_plan},
             "topics": {"count": topics, "no_questions": zero, "fewer_than_3": thin},
             "rows": rows, "gaps": {"count": len(c["gaps"]), "rows": c["gaps"][:200]},
@@ -931,22 +938,35 @@ def _version_days(w: World, ev: list[tuple]) -> dict[tuple[str, int], float]:
 _PROOFS: dict[tuple, list[float]] = {}
 
 
-def _proof_days(w: World, sid: str, events: list) -> list[float]:
-    """The day each topic of this student first turned Proven, by replaying her answers (held answers skipped)."""
-    key = (sid, len(events), events[-1].event_id if events else 0, len(flags.held_questions(sid)))
+def _held_all() -> dict[str, frozenset]:
+    """Every student's held (flagged, generated) question ids, in one query."""
+    with db.cursor() as cur:
+        cur.execute("SELECT student_id, question_id FROM (SELECT DISTINCT ON (student_id, question_id) student_id, question_id, "
+                    "kind, generated FROM p1_flag_events ORDER BY student_id, question_id, id DESC) t WHERE kind='flag' AND generated")
+        out: dict[str, set] = {}
+        for r in cur.fetchall():
+            out.setdefault(r["student_id"], set()).add(r["question_id"])
+    return {k: frozenset(v) for k, v in out.items()}
+
+
+def _proof_days(w: World, sid: str, n: int, last_id: int, held: frozenset) -> list[float]:
+    """The day each topic of this student first turned Proven, by replaying her answers (held answers skipped).
+    Kept per (student, answer count, newest answer, held set), so an idle poll replays nobody."""
+    key = (sid, n, last_id, held)
     if key not in _PROOFS:
         from prototype.api import kg_read
 
-        held = flags.held_questions(sid)
         states = w.store.priors(w.profile(sid))
         days = []
-        for e in events:
+        for e in w.store.events(sid):
             if held and kg_read.question_id(e.item_id or "") in held:
                 continue
             was = states[e.node_id].proficiency_demonstrated
             states[e.node_id] = w.store._apply(states[e.node_id], e, w.store.calib)
             if states[e.node_id].proficiency_demonstrated and not was:
                 days.append(float(e.timestamp_days))
+        for k in [k for k in _PROOFS if k[0] == sid]:
+            del _PROOFS[k]
         _PROOFS[key] = days
     return _PROOFS[key]
 
@@ -980,9 +1000,16 @@ def overview() -> dict:
             changes[int(d)] += 1
     proofs = defaultdict(int)
     proof_students = set()
+    held = _held_all()
+    n_of: dict[str, int] = defaultdict(int)
+    last_of: dict[str, int] = defaultdict(int)
+    for r in ev:
+        n_of[r[1]] += 1
+        last_of[r[1]] = max(last_of[r[1]], r[0])
     for sid in ids:
-        evs = w.store.events(sid)
-        for d in _proof_days(w, sid, evs):
+        if not n_of[sid]:
+            continue
+        for d in _proof_days(w, sid, n_of[sid], last_of[sid], held.get(sid, frozenset())):
             proofs[int(d)] += 1
             proof_students.add(sid)
     taps = defaultdict(int)
@@ -1030,14 +1057,29 @@ def overview() -> dict:
             "kpis": kpis, "empty": None if ev else "No answers yet. The numbers fill in as students answer."}
 
 
+def _plan_day(w: World, sid: str, v: int) -> float | None:
+    """The day of the answer behind plan version v; with none, of the nearest earlier version that has one."""
+    while v >= 1:
+        row = w.store.db.execute("SELECT trigger_event_id FROM plan_versions WHERE student_id=? AND version=?", (sid, v)).fetchone()
+        if row and row[0] is not None:
+            e = w.store.db.execute("SELECT json_extract(payload_json,'$.timestamp_days') FROM evidence_log WHERE event_id=?", (row[0],)).fetchone()
+            return float(e[0]) if e and e[0] is not None else None
+        v -= 1
+    return 0.0
+
+
 def _feed_discover(w: World) -> None:
-    """Notice what is new in each source and add it to p1_feed. A reset (a source's newest id falls below what was
-    kept) clears that kind and starts again."""
+    """Notice what is new in each source and add it to p1_feed. Each source is asked only for what is past the mark
+    kept for it, so an idle poll costs a handful of max() queries. A reset (a source's newest id falls below the
+    mark, or p1_clock lost its marker row) starts the feed over."""
+    from datetime import datetime
+
     from psycopg.types.json import Jsonb
 
     new: list[tuple] = []  # (kind, src_key, src_n, student, day, text, data)
+    first = FEED_FIRST
     with db.cursor() as cur:
-        # a reset empties p1_clock, so a missing marker row means the world was reset since the last look: start the feed over
+        # a reset empties p1_clock, so a missing marker row means the world was reset since the last look
         cur.execute("SELECT 1 FROM p1_clock WHERE student_id='~feed-epoch'")
         if cur.fetchone() is None:
             cur.execute("DELETE FROM p1_feed")
@@ -1045,50 +1087,59 @@ def _feed_discover(w: World) -> None:
         cur.execute("SELECT kind, max(src_n) hw FROM p1_feed GROUP BY kind")
         hw = {r["kind"]: r["hw"] for r in cur.fetchall()}
 
-        def reset_if_lower(kind: str, now_max: int) -> int | None:
+        def mark(kind: str, now_max) -> int | None:
+            """The mark for a kind, or None when it has none (first look, or a reset just cleared it)."""
             h = hw.get(kind)
-            if h is not None and now_max < h:
+            if h is not None and (now_max or 0) < h:
                 cur.execute("DELETE FROM p1_feed WHERE kind=%s", (kind,))
                 return None
             return h
 
+        db_ = w.store.db
         # answers
-        ev = _ev_rows(w)
-        h = reset_if_lower("answer", max((r[0] for r in ev), default=0))
-        pick = [r for r in ev if h is None or r[0] > h]
-        for eid, sid, day, topic, score, item in (pick[-FEED_FIRST:] if h is None else pick[:500]):
-            new.append(("answer", str(eid), eid, sid, float(day), f"{sid} answered {topic_name(topic)}: {'right' if score >= 50 else 'wrong'}",
-                        {"topic": topic, "correct": score >= 50}))
+        top = db_.execute("SELECT max(event_id) FROM evidence_log").fetchone()[0] or 0
+        h = mark("answer", top)
+        if h is None or top > h:
+            q = ("SELECT event_id, student_id, json_extract(payload_json,'$.timestamp_days'), json_extract(payload_json,'$.node_id'), "
+                 "json_extract(payload_json,'$.raw_score') FROM evidence_log WHERE event_id > ? ORDER BY event_id " + ("DESC LIMIT ?" if h is None else "LIMIT ?"))
+            for eid, sid, day, topic, score in db_.execute(q, (h or 0, first if h is None else 500)).fetchall():
+                if not is_copy(sid):
+                    new.append(("answer", str(eid), eid, sid, float(day), f"{sid} answered {topic_name(topic)}: {'right' if score >= 50 else 'wrong'}",
+                                {"topic": topic, "correct": score >= 50}))
         # plan changes (the first plan is not a change)
-        rows = w.store.db.execute("SELECT rowid, student_id, version, trigger FROM plan_versions WHERE version > 1 ORDER BY rowid").fetchall()
-        rows = [r for r in rows if not is_copy(r[1])]
-        h = reset_if_lower("plan", max((r[0] for r in rows), default=0))
-        pick = [r for r in rows if h is None or r[0] > h]
-        vday = _version_days(w, ev) if pick else {}
-        for rid, sid, v, trig in (pick[-FEED_FIRST:] if h is None else pick[:500]):
-            new.append(("plan", str(rid), rid, sid, vday.get((sid, v)), f"{sid}: plan version {v}. {reasons.sentence(trig)}",
-                        {"version": v, "trigger": reasons.slug(trig)}))
+        top = db_.execute("SELECT max(rowid) FROM plan_versions").fetchone()[0] or 0
+        h = mark("plan", top)
+        if h is None or top > h:
+            q = ("SELECT rowid, student_id, version, trigger FROM plan_versions WHERE rowid > ? AND version > 1 ORDER BY rowid "
+                 + ("DESC LIMIT ?" if h is None else "LIMIT ?"))
+            for rid, sid, v, trig in db_.execute(q, (h or 0, first if h is None else 500)).fetchall():
+                if not is_copy(sid):
+                    new.append(("plan", str(rid), rid, sid, _plan_day(w, sid, v), f"{sid}: plan version {v}. {reasons.sentence(trig)}",
+                                {"version": v, "trigger": reasons.slug(trig)}))
         # flags
-        cur.execute("SELECT id, student_id, question_id, kind, reason FROM p1_flag_events ORDER BY id")
-        fr = [r for r in cur.fetchall() if not is_copy(r["student_id"])]
-        h = reset_if_lower("flag", max((r["id"] for r in fr), default=0))
-        for r in [r for r in fr if h is None or r["id"] > h][-FEED_FIRST:]:
-            t = (f"{r['student_id']} flagged a question ({r['reason']})" if r["kind"] == "flag"
-                 else f"A flag on a question was cleared for {r['student_id']}")
-            new.append(("flag", str(r["id"]), r["id"], r["student_id"], None, t, {"question": r["question_id"], "action": r["kind"]}))
-        # "Not this" and "Yes" taps (keyed by when they were made)
-        cur.execute("SELECT student_id, version, verdict, (extract(epoch from updated_at) * 1000000)::bigint us FROM p1_change_feedback ORDER BY updated_at")
-        tr = [r for r in cur.fetchall() if not is_copy(r["student_id"])]
-        h = reset_if_lower("tap", max((r["us"] for r in tr), default=0))
-        for r in [r for r in tr if h is None or r["us"] > h][-FEED_FIRST:]:
-            new.append(("tap", f"{r['student_id']}:{r['version']}:{r['us']}", r["us"], r["student_id"], None,
-                        f"{r['student_id']} tapped \"{'Not this' if r['verdict'] == 'not_this' else 'Yes'}\" on plan version {r['version']}",
-                        {"version": r["version"], "verdict": r["verdict"]}))
-        # onboarding steps, by the time each was saved
-        cur.execute("SELECT id, student_id, facts, finished_at FROM p1_onboarding")
-        from datetime import datetime
-
+        cur.execute("SELECT max(id) m FROM p1_flag_events")
+        h = mark("flag", cur.fetchone()["m"])
+        cur.execute("SELECT id, student_id, question_id, kind, reason FROM p1_flag_events WHERE id > %s ORDER BY id DESC LIMIT %s",
+                    (h or 0, first if h is None else 500))
+        for r in reversed(cur.fetchall()):
+            if not is_copy(r["student_id"]):
+                t = (f"{r['student_id']} flagged a question ({r['reason']})" if r["kind"] == "flag"
+                     else f"A flag on a question was cleared for {r['student_id']}")
+                new.append(("flag", str(r["id"]), r["id"], r["student_id"], None, t, {"question": r["question_id"], "action": r["kind"]}))
+        # "Not this" and "Yes" taps, keyed by when they were made
+        cur.execute("SELECT (extract(epoch from max(updated_at)) * 1000000)::bigint m FROM p1_change_feedback")
+        h = mark("tap", cur.fetchone()["m"])
+        cur.execute("SELECT student_id, version, verdict, (extract(epoch from updated_at) * 1000000)::bigint us FROM p1_change_feedback "
+                    "WHERE (extract(epoch from updated_at) * 1000000)::bigint > %s ORDER BY updated_at DESC LIMIT %s",
+                    (h or 0, first if h is None else 500))
+        for r in reversed(cur.fetchall()):
+            if not is_copy(r["student_id"]):
+                new.append(("tap", f"{r['student_id']}:{r['version']}:{r['us']}", r["us"], r["student_id"], None,
+                            f"{r['student_id']} tapped \"{'Not this' if r['verdict'] == 'not_this' else 'Yes'}\" on plan version {r['version']}",
+                            {"version": r["version"], "verdict": r["verdict"]}))
+        # onboarding steps, by the time each was saved (the newest 200 drafts: older ones don't change)
         h = hw.get("onboarding")
+        cur.execute("SELECT id, student_id, facts, finished_at FROM p1_onboarding ORDER BY created_at DESC LIMIT 200")
         for r in cur.fetchall():
             who = r["student_id"] or f"draft {r['id'][:6]}"
             for step, v in (r["facts"] or {}).items():
@@ -1103,10 +1154,11 @@ def _feed_discover(w: World) -> None:
                 if h is None or n >= h:
                     new.append(("onboarding", f"{r['id']}:finish", n, r["student_id"], None, f"{who} finished onboarding", {"step": "finish"}))
         # admin edits
-        cur.execute("SELECT id, kind, target, what, status FROM p1_admin_edits ORDER BY id")
-        er = cur.fetchall()
-        h = reset_if_lower("edit", max((r["id"] for r in er), default=0))
-        for r in [r for r in er if h is None or r["id"] > h][-FEED_FIRST:]:
+        cur.execute("SELECT max(id) m FROM p1_admin_edits")
+        h = mark("edit", cur.fetchone()["m"])
+        cur.execute("SELECT id, kind, target, what, status FROM p1_admin_edits WHERE id > %s ORDER BY id DESC LIMIT %s",
+                    (h or 0, first if h is None else 500))
+        for r in reversed(cur.fetchall()):
             new.append(("edit", str(r["id"]), r["id"], None, None, r["what"] + ("" if r["status"] == "applied" else f" ({r['status']})"),
                         {"edit": r["id"], "status": r["status"]}))
         # oldest first, so a newer event always gets a higher seq (kinds with no day go after the ones with a day)
@@ -1132,7 +1184,7 @@ def feed(after: int = 0, limit: int = 50) -> dict:
                   "at": r["at"].isoformat(timespec="seconds"), "text": r["text"], **r["data"]} for r in cur.fetchall()]
         cur.execute("SELECT coalesce(max(seq), 0) m FROM p1_feed")
         top = cur.fetchone()["m"]
-    return {"title": "What just happened?", "tag": "Simulated", "students": {"count": len([s for s in w.student_ids if not is_copy(s)])},
+    return {"title": "What just happened?", "tag": cohort_tag(w), "students": {"count": len([s for s in w.student_ids if not is_copy(s)])},
             "cursor": top if top > after else after, "count": len(items), "items": items,
             "line": f"{len(items)} new event{'s' if len(items) != 1 else ''}." if after else f"The latest {len(items)} events.",
             "empty": None if items or after else "Nothing has happened yet."}

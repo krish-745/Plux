@@ -19,6 +19,7 @@ sees that the engine's log no longer holds the edit and writes the `before` valu
 from __future__ import annotations
 
 import json
+import math
 import threading
 import time
 from decimal import Decimal
@@ -168,8 +169,8 @@ def _refuse(msg: str):
 
 class ProfileEdit(BaseModel):
     goal_id: str | None = None
-    weekly_hours_available: float | None = Field(None, gt=0, le=80, allow_inf_nan=False)
-    year: int | None = Field(None, ge=1, le=6)
+    weekly_hours_available: float | None = None
+    year: int | None = None
     self_declared_skills: dict[str, float] | None = None
 
 
@@ -188,6 +189,11 @@ def edit_student(sid: str, body: ProfileEdit) -> dict:
         changes = body.model_dump(exclude_none=True)
         if not changes:
             _refuse("Nothing to change: send at least one of goal_id, weekly_hours_available, year, self_declared_skills.")
+        hrs = changes.get("weekly_hours_available")
+        if hrs is not None and not (math.isfinite(hrs) and 0 < hrs <= 80):
+            _refuse("Weekly hours must be above 0 and at most 80.")
+        if "year" in changes and not 1 <= changes["year"] <= (w.profile(sid).last_semester + 1) // 2:
+            _refuse(f"Year must be between 1 and {(w.profile(sid).last_semester + 1) // 2}.")
         goals = w.buddy.kg.goals
         if "goal_id" in changes and changes["goal_id"] not in goals:
             _refuse(f"Unknown goal {changes['goal_id']!r}. Goals: {', '.join(sorted(goals))}.")
@@ -223,7 +229,7 @@ def _short(v) -> str:
 class ScoreIn(BaseModel):
     student_id: str
     event_id: int
-    score: float = Field(ge=0, le=100, allow_inf_nan=False)
+    score: float
 
 
 @router.post("/edit/score")
@@ -233,6 +239,8 @@ def edit_score(body: ScoreIn) -> dict:
         w = _world()
         sync(w)
         _known(w, body.student_id)
+        if not (math.isfinite(body.score) and 0 <= body.score <= 100):
+            _refuse("A score is between 0 and 100.")
         ev = next((e for e in w.store.events(body.student_id) if e.event_id == body.event_id), None)
         if ev is None:
             _refuse(f"{body.student_id} has no answer number {body.event_id}.")
@@ -254,8 +262,8 @@ def edit_score(body: ScoreIn) -> dict:
 # ---------------------------------------------------------------- a course
 
 class CourseEdit(BaseModel):
-    name: str | None = Field(None, max_length=160)
-    credits: float | None = Field(None, gt=0, le=12, allow_inf_nan=False)
+    name: str | None = None
+    credits: float | None = None
 
 
 def _course_rows(code: str) -> list[dict]:
@@ -286,6 +294,10 @@ def edit_course(code: str, body: CourseEdit) -> dict:
         rows = _course_rows(code)
         if not rows:
             raise HTTPException(404, f"No course {code!r} in the catalogue.")
+        if body.credits is not None and not (math.isfinite(body.credits) and 0 < body.credits <= 12):
+            _refuse("Credits must be above 0 and at most 12.")
+        if body.name is not None and len(body.name) > 160:
+            _refuse("A course name is at most 160 characters.")
         name = (body.name or "").strip() or None
         if body.name is not None and name is None:
             _refuse("A course name can't be empty.")
@@ -308,8 +320,8 @@ def edit_course(code: str, body: CourseEdit) -> dict:
 # ---------------------------------------------------------------- a question
 
 class QuestionEdit(BaseModel):
-    question_text: str | None = Field(None, max_length=8000)
-    answer: str | None = Field(None, max_length=4000)
+    question_text: str | None = None
+    answer: str | None = None
     retired: bool | None = None
 
 
@@ -362,6 +374,8 @@ def edit_question(qid: str, body: QuestionEdit) -> dict:
         q = _question(qid)
         if q is None:
             raise HTTPException(404, f"No question {qid!r} in the catalogue.")
+        if len(body.question_text or "") > 8000 or len(body.answer or "") > 4000:
+            _refuse("That is too long: a question's text is at most 8000 characters, an answer key 4000.")
         text = body.question_text.strip() if body.question_text is not None else None
         if body.question_text is not None and not text:
             _refuse("A question's text can't be empty.")
@@ -428,10 +442,12 @@ def edits(limit: int = 50, after: int = 0) -> dict:
         cur.execute("SELECT count(*) n FROM p1_edit_queue WHERE processed_at IS NULL")
         pending = cur.fetchone()["n"]
     n_re = sum(r["students_replanned"] for r in rows)
-    return {"title": "What has been edited, and what did it change?", "tag": "Simulated",
+    w = _world()
+    tag = "Simulated" if all(w.is_seed(s) for s in w.student_ids) else "Mixed"
+    return {"title": "What has been edited, and what did it change?", "tag": tag,
             "line": (f"{total} edit{'s' if total != 1 else ''} on record; the last {len(rows)} re-planned {n_re} student plan{'s' if n_re != 1 else ''}."
                      if total else "No edits yet."),
-            "students": {"count": len(_world().student_ids), "tag": "Simulated"},
+            "students": {"count": len(w.student_ids), "tag": tag},
             "count": total, "pending": pending, "rows": rows,
             "empty": None if total else "Edits to a profile, a score, a course or a question show up here, with the plans they changed."}
 

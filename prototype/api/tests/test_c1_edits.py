@@ -92,9 +92,29 @@ def test_invalid_profile_edits_are_refused_with_a_message(base, body, fragment):
     assert base.get("/api/admin/edits").json()["count"] == n, "a refused edit leaves no audit row"
 
 
+def _says(r, fragment):
+    assert r.status_code == 422, r.text
+    assert isinstance(r.json()["detail"], str) and fragment in r.json()["detail"], r.json()
+
+
+def test_year_edit_moves_her_semester_and_replans(base):
+    w = world()
+    p = w.profile(SID)
+    year = 1 if p.year != 1 else 2
+    r = base.patch(f"/api/admin/edit/student/{SID}", json={"year": year})
+    assert r.status_code == 200, r.text
+    q = w.profile(SID)
+    assert q.year == year and q.current_semester == 2 * year - 1
+    a = r.json()["audit"]
+    assert a["before"]["current_semester"] == p.current_semester and a["after"]["current_semester"] == 2 * year - 1
+    assert w.store.plan_history(SID)[-1]["trigger"] == "T7_ADMIN_EDIT"
+    back = base.patch(f"/api/admin/edit/student/{SID}", json={"year": p.year})
+    assert back.status_code == 200, back.text
+
+
 def test_out_of_range_profile_values_and_unknown_student(base):
-    assert base.patch(f"/api/admin/edit/student/{SID}", json={"weekly_hours_available": -3}).status_code == 422
-    assert base.patch(f"/api/admin/edit/student/{SID}", json={"year": 99}).status_code == 422
+    _says(base.patch(f"/api/admin/edit/student/{SID}", json={"weekly_hours_available": -3}), "Weekly hours")
+    _says(base.patch(f"/api/admin/edit/student/{SID}", json={"year": 99}), "Year must be")
     assert base.patch("/api/admin/edit/student/NOPE", json={"year": 2}).status_code == 404
     assert base.patch(f"/api/admin/edit/student/{SID}~ff", json={"year": 2}).status_code == 404
     same = world().profile(SID).weekly_hours_available
@@ -114,7 +134,7 @@ def test_score_edit(base):
     assert next(e for e in w.store.events(SID) if e.event_id == ev.event_id).raw_score == new
     assert base.post("/api/admin/edit/score", json={"student_id": SID, "event_id": ev.event_id, "score": new}).status_code == 422
     assert base.post("/api/admin/edit/score", json={"student_id": SID, "event_id": 99999999, "score": 10}).status_code == 422
-    assert base.post("/api/admin/edit/score", json={"student_id": SID, "event_id": ev.event_id, "score": 150}).status_code == 422
+    _says(base.post("/api/admin/edit/score", json={"student_id": SID, "event_id": ev.event_id, "score": 150}), "between 0 and 100")
     assert base.post("/api/admin/edit/score", json={"student_id": "NOPE", "event_id": 1, "score": 10}).status_code == 404
 
 
@@ -134,8 +154,9 @@ def test_course_edit_reaches_postgres_memory_caches_and_plans(base):
         assert float(cur.fetchone()["credits"]) == cr0 + 1
         cur.execute("SELECT count(*) n FROM p1_edit_queue WHERE processed_at IS NULL")
         assert cur.fetchone()["n"] == 0, "the API's own write doesn't go through the queue"
-    for body, status in (({"credits": 0}, 422), ({"credits": 99}, 422), ({"name": "  "}, 422), ({}, 422)):
-        assert base.patch(f"/api/admin/edit/course/{code}", json=body).status_code == status, body
+    for body, words in (({"credits": 0}, "Credits must"), ({"credits": 99}, "Credits must"), ({"name": "  "}, "can't be empty"),
+                        ({}, "Nothing to change")):
+        _says(base.patch(f"/api/admin/edit/course/{code}", json=body), words)
     assert base.patch("/api/admin/edit/course/NOPE", json={"credits": 3}).status_code == 404
     assert base.patch(f"/api/admin/edit/course/{code}", json={"credits": cr0 + 1}).status_code == 422  # already so
     back = base.patch(f"/api/admin/edit/course/{code}", json={"credits": cr0, "name": c["name"]})

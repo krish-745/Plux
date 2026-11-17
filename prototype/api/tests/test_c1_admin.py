@@ -32,7 +32,9 @@ def onboarded(base):
     claim = next(s["code"] for s in o["subjects"] if s["checkable"] and s["semester"] and s["semester"] >= 3)
     d = _start(base, claims={claim: "comfortable"}, name="Asha")
     asked, _ = _run_check(base, d, "right")
-    return {"draft": d, "sid": _finish(base, d)["student_id"], "asked": asked, "claim": claim}
+    sid = _finish(base, d)["student_id"]
+    steps = [i for i in base.get("/api/admin/feed", params={"limit": 200}).json()["items"] if i["kind"] == "onboarding"]
+    return {"draft": d, "sid": sid, "asked": asked, "claim": claim, "feed_steps": steps}
 
 
 def _no_outbound(monkeypatch):
@@ -341,5 +343,28 @@ def test_feed_is_incremental_and_has_every_kind(base):
     plan = next(i for i in new["items"] if i["kind"] == "plan")
     assert any(s in plan["text"] for s in S1_SENTENCES), "a plan change carries its sentence"
     assert "T7_" not in json.dumps(new) and "NO_TRIGGER" not in json.dumps(new)
-    kinds_all = {i["kind"] for i in base.get("/api/admin/feed", params={"limit": 200}).json()["items"]}
-    assert "onboarding" in kinds_all
+
+
+def test_feed_has_each_onboarding_step(onboarded):
+    steps = {i["step"] for i in onboarded["feed_steps"]}
+    assert {"consent", "goals", "claims", "time", "voice", "finish"} <= steps, steps
+    assert all("Asha" not in i["text"] for i in onboarded["feed_steps"])
+
+
+def test_idle_polls_stay_cheap_after_a_lot_has_happened(base):
+    import time
+
+    for sid in world().seed_ids[3:15]:
+        base.post(f"/api/sim/{sid}/week", json={"quality": "mixed"})
+        base.post(f"/api/sim/{sid}/week", json={"quality": "weak"})
+    cur = base.get("/api/admin/feed", params={"limit": 200}).json()["cursor"]
+    base.get("/api/admin/overview")
+    t = {}
+    for name, path, params in (("feed", "/api/admin/feed", {"after": cur}), ("overview", "/api/admin/overview", {}),
+                               ("patterns", "/api/admin/patterns", {}), ("attention", "/api/admin/attention", {})):
+        t0 = time.perf_counter()
+        for _ in range(3):
+            assert base.get(path, params=params).status_code == 200
+        t[name] = round((time.perf_counter() - t0) / 3, 3)
+    print("IDLE POLL SECONDS", t)
+    assert t["feed"] < 1.0 and t["overview"] < 2.0, t

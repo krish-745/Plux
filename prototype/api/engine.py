@@ -370,6 +370,10 @@ class World:
             new = StudentProfile(**{**old.model_dump(), **changes})  # validates types and ranges
             if new.goal_id not in self.buddy.kg.goals:
                 raise KeyError(new.goal_id)
+            moved = "year" in changes and (old.current_semester + 1) // 2 != new.year
+            if moved:  # the planner works on the semester: a year edit moves her to that year's first semester
+                new = new.model_copy(update={"current_semester": min(2 * new.year - 1, new.last_semester),
+                                             "registered_courses": []})
             self.store.update_profile(new)
             if "self_declared_skills" in changes:
                 self.store.replay(sid)  # priors come from the profile
@@ -378,7 +382,10 @@ class World:
                 self.store.update_profile(old)
                 self.store.replay(sid)
                 raise PlanInvalid(res.get("error") or "the plan could not be rebuilt")
-            return {"before": {k: getattr(old, k) for k in changes}, "after": {k: getattr(new, k) for k in changes},
+            if moved:
+                self.buddy.register(sid)  # fix the new semester's courses as her registration
+            keys = list(changes) + (["current_semester"] if moved else [])
+            return {"before": {k: getattr(old, k) for k in keys}, "after": {k: getattr(new, k) for k in keys},
                     "replan": res}
 
     def graphs(self) -> list:
