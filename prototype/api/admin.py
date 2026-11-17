@@ -863,7 +863,7 @@ def _coverage(w: World) -> dict:
             if n < 3:
                 gaps.append({"goal": g.id, "goal_name": g.name, "topic": t, "topic_name": topic_name(t), "questions": n,
                              "students_on_goal": len(studs)})
-        rows.append({"programme": w.kg.programme, "goal": g.id, "goal_name": g.name, "has_map": bool(g.targets),
+        rows.append({"programme": "CSE and Mechanical", "goal": g.id, "goal_name": g.name, "has_map": bool(g.targets),
                      "students": len(studs), "plans_made": plans, "topics": len(g.targets), "topics_by_questions": buckets,
                      "tag": "Simulated" if all(w.is_seed(s) for s in studs) else "Mixed"})
     rows.sort(key=lambda r: (-r["students"], r["goal"]))

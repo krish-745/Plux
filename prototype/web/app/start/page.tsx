@@ -459,7 +459,10 @@ function Background({ opts, initial, busy, onNext }: {
                 type="button"
                 variant={programme === p.name ? "default" : "outline"}
                 aria-pressed={programme === p.name}
-                onClick={() => setProgramme(p.name)}
+                onClick={() => {
+                  if (p.name !== programme) setNotPassed([])  // another programme's courses
+                  setProgramme(p.name)
+                }}
               >
                 {p.name.replace("B.Tech in ", "")}
               </Button>

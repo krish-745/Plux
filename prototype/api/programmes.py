@@ -24,10 +24,13 @@ def key(programme: str | None) -> str | None:
 
 def view(kg, programme: str | None):
     """The graph as the student's programme sees it: its own courses, and its name as the catalogue's."""
-    cp = (getattr(kg, "seed", None) or {}).get("course_programmes")
+    seed = getattr(kg, "seed", None) or {}
+    cp = seed.get("course_programmes")
     if not cp:
         return kg
     k = key(programme)
+    if k not in seed.get("programmes_loaded", (MAIN,)):
+        k = None  # e.g. AI and Data Science: its catalogue is not in the merged graph, so it sees CSE's, as before
     own = k or MAIN  # a programme with no curriculum here sees the main catalogue, exactly as before the merge
     v = copy.copy(kg)
     v.courses = {c: o for c, o in kg.courses.items() if own in cp.get(c, (own,))}

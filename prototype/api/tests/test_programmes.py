@@ -30,22 +30,24 @@ def test_a_reading_heavy_week_drops_reading_only_blocks_until_it_is_active_enoug
 
 
 def test_a_timed_mock_test_unlocks_after_practice_and_records_only_honest_exam_evidence(client):
-    from prototype.api import kg_read
     from prototype.api.engine import world
 
     client.post("/api/admin/reset")
     locked = client.get("/api/students/S028/mock").json()
     assert not locked["ready"] and not locked["questions"] and "unlocks" in locked["why"]
+    wk_item = client.get("/api/students/S028/plan/week").json()["blocks"][0]["items"][0]["id"]
+    assert client.post("/api/students/S028/mock/answers", json={"answers": [{"item_id": wk_item, "response": "1"}]}).status_code == 409
     world().simulate_week("S028", "good", seed=1)
     m = client.get("/api/students/S028/mock").json()
     assert m["ready"] and 3 <= len(m["questions"]) <= 8 and m["minutes"] == 20, m.get("why")
     qs = m["questions"]
-    key = lambda q: str(kg_read.key_for(q["question_id"])[1]["answer"])  # noqa: E731
-    answers = [{"item_id": q["item_id"], "response": key(q), "seconds": 40} for q in qs[:-1]]
+    from prototype.api.tests.test_onboarding import _right
+
+    answers = [{"item_id": q["item_id"], "response": _right(q["item_id"]), "seconds": 40} for q in qs[:-1]]
     answers.append({"item_id": qs[-1]["item_id"], "response": None})  # skipped: no evidence either way
     before = len(world().store.events("S028"))
     out = client.post("/api/students/S028/mock/answers", json={"answers": answers, "seconds": 300}).json()
-    assert out["of"] == len(qs) - 1 and out["skipped"] == 1 and out["within_time"]
+    assert out["of"] == len(qs) - 1 and out["skipped"] == 1 and out["within_time"] and out["right"] == out["of"]
     new = world().store.events("S028")[before:]
     assert len(new) == out["of"] and all(e.signal_type == "final_exam" for e in new)
     assert isinstance(out["proven_now"], list)
@@ -53,14 +55,15 @@ def test_a_timed_mock_test_unlocks_after_practice_and_records_only_honest_exam_e
 
 
 def test_a_mock_finished_over_time_counts_at_practice_weight(client):
-    from prototype.api import kg_read
     from prototype.api.engine import world
 
     client.post("/api/admin/reset")
     world().simulate_week("S028", "good", seed=1)
     q = client.get("/api/students/S028/mock").json()["questions"][0]
     before = len(world().store.events("S028"))
-    ans = [{"item_id": q["item_id"], "response": str(kg_read.key_for(q["question_id"])[1]["answer"])}]
+    from prototype.api.tests.test_onboarding import _right
+
+    ans = [{"item_id": q["item_id"], "response": _right(q["item_id"])}]
     out = client.post("/api/students/S028/mock/answers", json={"answers": ans, "seconds": 3600}).json()
     assert not out["within_time"]
     assert all(e.signal_type != "final_exam" for e in world().store.events("S028")[before:])

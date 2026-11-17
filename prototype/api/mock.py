@@ -29,7 +29,8 @@ def build(w, sid: str) -> dict:
             if it["activity"] not in views.ASSESSED or views.is_done(it["id"], done):
                 continue
             pub = kg_read.item_public(it["id"])
-            if not pub or kg_read.key_for(pub["question_id"]) is None:
+            k = kg_read.key_for(pub["question_id"]) if pub and pub.get("gradable") else None
+            if k is None or k[0].correct is None:  # only questions the server can grade for certain
                 continue
             qs.append({**pub, "topic": b["topic"], "topic_name": b["topic_name"]})
             break

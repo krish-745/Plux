@@ -223,4 +223,5 @@ def make_world(program: str = "cse", goals_from: str = "kg", conn=None, also=ALS
     seed = R.build_seed(g, cards, goals_from, slots=slots)
     if also:
         seed["course_programmes"] = course_programmes(conn)
+        seed["programmes_loaded"] = [program, *also]
     return KnowledgeGraph(goal_graphs.merge_into(seed)), c2l  # founder and design goals' outside material

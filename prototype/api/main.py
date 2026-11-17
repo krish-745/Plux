@@ -412,19 +412,25 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
     _sid(sid)
     wk = views.week(w, sid)
     topic_of = {it["id"]: (b["topic"], it) for b in wk["blocks"] for it in b["items"]}
+    served = mock.build(w, sid)
+    if not served["ready"]:
+        raise HTTPException(409, served["why"])
+    allowed = {q["item_id"] for q in served["questions"]}  # only what the test showed: no exam weight for other items
     before = views.readiness(w, sid)
     proven_before = views.proven_set(w, sid)
     last_event = w._event_id
     graded, results, seen = [], [], set()
     for a in body.answers:
-        if a.item_id not in topic_of:
-            raise HTTPException(400, f"{a.item_id} isn't in this week's plan")
+        if a.item_id not in allowed or a.item_id not in topic_of:
+            raise HTTPException(400, f"{a.item_id} isn't part of this mock test")
         qid = kg_read.question_id(a.item_id)
         k = kg_read.key_for(qid)
         if qid in seen or k is None or a.response is None or a.response == "" or a.response == []:
             continue  # unanswered: no evidence either way (like "Just show me")
-        seen.add(qid)
         correct = grading.grade(k[0], a.response)
+        if correct is None:
+            continue  # the server can't grade it for certain: no exam evidence either way
+        seen.add(qid)
         topic, it = topic_of[a.item_id]
         graded.append({"micro": topic, "item": it, "correct": correct, "minutes": round(a.seconds / 60.0, 2)})
         results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
