@@ -636,7 +636,7 @@ def run_preset(key: str, sid: str) -> dict:
                 return {"seen": f"{len(over)} of {len(mins)} plan versions over {avail:.0f} available minutes (Simulated, {n} answers)",
                         "passed": not over}
             if key == "revision":
-                return {"seen": f"at most {rev[0]} review{"" if rev[0] == 1 else "s"} due in a week (Simulated, {n} answers in {days} days)", "passed": rev[0] <= 8}
+                return {"seen": f"at most {rev[0]} review{'' if rev[0] == 1 else 's'} due in a week (Simulated, {n} answers in {days} days)", "passed": rev[0] <= 8}
             if key == "strong_honest":
                 return {"seen": f"{len(proven_again)} proven topics planned again (of {len(_proven_ids(w, cid))} proven; Simulated, {n} answers)",
                         "passed": not proven_again}
