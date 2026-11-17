@@ -56,11 +56,56 @@ class P1Store(Store):
     so a restart doesn't wipe the students' history. reset_all() still drops and rebuilds, as the engine means."""
 
     def __init__(self, kg, calib, path):
+        self._gen: dict[str, int] = {}  # V8 latency: bumped on every belief write; keys the caches below
+        self._raw_cache: dict[str, tuple] = {}
+        self._plan_cache: dict[str, tuple] = {}
         self._keep = True
         super().__init__(kg, calib, path)
         self._keep = False
         self.db.close()
         self.db = _ThreadConn(Path(path))
+
+    # ---- V8 latency: one parse and one projection per (student, belief write, clock), not five per request ----
+    # Profiled 17 Nov: a 3-answer submit spent 0.88 of 1.4 s re-parsing and re-projecting ~1,600 beliefs five times.
+    # Every belief write goes through _write_states (append_event, replay, add_student, admin replays), and a reset
+    # rebuilds the tables through _create; both clear the cache. Callers get a fresh dict; the states are shared and
+    # are never mutated in place by the engine (it uses model_copy).
+
+    def _write_states(self, student_id: str, states: dict) -> None:
+        super()._write_states(student_id, states)
+        self._gen[student_id] = self._gen.get(student_id, 0) + 1
+        self._raw_cache.pop(student_id, None)
+        self._plan_cache.pop(student_id, None)
+
+    def forget_cached(self, student_id: str | None = None) -> None:
+        """For code that writes student_skill_state with raw SQL (deleting a throwaway copy)."""
+        if student_id is None:
+            self._raw_cache.clear()
+            self._plan_cache.clear()
+        else:
+            self._raw_cache.pop(student_id, None)
+            self._plan_cache.pop(student_id, None)
+
+    def states(self, student_id: str) -> dict:
+        key = self._gen.get(student_id, 0)
+        hit = self._raw_cache.get(student_id)
+        if hit is None or hit[0] != key:
+            hit = (key, super().states(student_id))
+            self._raw_cache[student_id] = hit
+        return dict(hit[1])
+
+    def planning_states(self, student_id: str) -> dict:
+        from experiments.prototype_1 import kt_engine as kt
+
+        if self.now_days is None:
+            return self.states(student_id)
+        key = (self._gen.get(student_id, 0), self.now_days, id(kt.project_state_at))
+        hit = self._plan_cache.get(student_id)
+        if hit is None or hit[0] != key:
+            raw = self.states(student_id)
+            hit = (key, {k: kt.project_state_at(v, self.now_days, self.calib) for k, v in raw.items()})
+            self._plan_cache[student_id] = hit
+        return dict(hit[1])
 
     # ---- S6: answers on a flagged generated question are held out of the evidence (flags.py) ----
 
@@ -99,11 +144,33 @@ class P1Store(Store):
         return e, prev, new
 
     def _create(self) -> None:
+        self.forget_cached()  # a reset drops and rebuilds every table
         if self._keep:
             have = {r[0] for r in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if set(TABLES) <= have:
                 return
         super()._create()
+
+
+def index_resources(kg) -> None:
+    """V8 latency: `KnowledgeGraph.resources_for` scans every resource on each call (0.3 s of a 1.4 s submit).
+    Same result, served from an index built once per resources dict. It rebuilds itself if the dict is replaced or
+    changes size (a course-data edit that reloads the graph)."""
+    cache: dict = {}
+
+    def resources_for(micro: str):
+        res = kg.resources
+        if cache.get("_of") != (id(res), len(res)):
+            idx: dict = {}
+            for r in res.values():
+                idx.setdefault(r.micro, []).append(r)
+            for v in idx.values():
+                v.sort(key=lambda r: r.id)
+            cache.clear()
+            cache.update(idx=idx, _of=(id(res), len(res)))
+        return list(cache["idx"].get(micro, ()))
+
+    kg.resources_for = resources_for
 
 
 class World:
@@ -114,6 +181,7 @@ class World:
         engine_settings.use(s.preset)
         self._stack.enter_context(V.installed(V.VARIANTS[BELIEF_VARIANT]))
         self.kg, self.c2l = pg_graph.make_world() if s.kg_from_pg else make_world()  # R8: the graph from Postgres
+        index_resources(self.kg)  # V8 latency
         s.data_dir.mkdir(parents=True, exist_ok=True)
         self.path = Path(s.data_dir) / "engine.sqlite"
         self.store = P1Store(self.kg, Calibration(), path=self.path)
@@ -211,6 +279,10 @@ class World:
         # back to the seed: the engine drops every student (onboarded ones too) and our tables are emptied,
         # p1_onboarding included, so a reset restores exactly the original state (PS 6.1)
         self.buddy.reset_all([self.profiles[s] for s in self.seed_ids])
+        # the engine's reset builds a fresh graph for the planner and the store; point the world at that same one,
+        # so the screens, the admin console and the planner never read two different graphs after a reset
+        self.kg = self.buddy.kg
+        index_resources(self.kg)  # V8 latency
         db.reset_p1_tables()
         self._event_id = 0
         for sid in self.seed_ids:
