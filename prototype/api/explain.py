@@ -86,6 +86,10 @@ def humanize(text: str) -> str:
     for code, (words, _) in BLOCK_WHY.items():  # a bare reason code ("Resized: X (BRIDGE_VERIFY)" or alone)
         text = re.sub(rf"\b{code}\b", words, text)
     text = re.sub(r"\bREMEDIATE:([a-z0-9_]+)", lambda m: "a step back to make this easier", text)
+    text = re.sub(r"\b1 new results\b", "1 new answer", text)  # the orchestrator's count, in words
+    text = re.sub(r"\b(\d+) new results\b", r"\1 new answers", text)
+    text = text.replace("goal needs a level the evidence makes unlikely",
+                        "your goal needs more than your answers show so far")
     text = re.sub(r"\bPlan v(\d+) -> v(\d+)", r"Your plan went from version \1 to \2", text)
     text = re.sub(r"\bPROGRAMME_CORE_([A-Z]{2,3}\d{2,3})\b", r"compulsory course \1", text)
     text = re.sub(r"\bPROGRAMME_SLOT_([A-Z0-9-]+)", r"the programme's \1 slot", text)

@@ -21,3 +21,10 @@ def test_served_change_cards_carry_no_engine_words(client):
     texts = [c.get("text") or "" for c in client.get("/api/students/S028/history").json()]
     bad = [t for t in texts if re.search(r"\b[A-Z]{3,}(?:_[A-Z0-9]+)+\b|mastery probability", t)]
     assert texts and not bad, bad[:2]
+
+
+def test_engine_counts_and_trigger_reasons_read_as_words(client):
+    t = explain.humanize("Plan v1 -> v2 (of your latest answers): 1 new results. Also 3 new results. "
+                         "goal needs a level the evidence makes unlikely.")
+    assert "1 new answer." in t and "3 new answers" in t and "results" not in t
+    assert "evidence makes unlikely" not in t
