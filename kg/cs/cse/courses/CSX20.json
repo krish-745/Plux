@@ -23,11 +23,9 @@
       {"id": "multiplexing_ports", "name": "Multiplexing and port numbers", "requires": ["osi_tcpip_layers"]},
       {"id": "udp", "name": "UDP", "source": "syllabus", "requires": ["multiplexing_ports"]},
       {"id": "reliable_data_transfer", "name": "Reliable data transfer: stop-and-wait, Go-Back-N, selective repeat", "requires": ["multiplexing_ports"]},
-      {"id": "tcp", "name": "TCP", "source": "syllabus", "children": [
-        {"id": "tcp_connection_management", "name": "TCP segments and the three-way handshake", "requires": ["reliable_data_transfer"]},
-        {"id": "tcp_flow_control", "name": "Flow control and the receive window", "requires": ["tcp_connection_management"]},
-        {"id": "tcp_congestion_control", "name": "Congestion control: slow start, AIMD, fast recovery", "source": "syllabus", "requires": ["tcp_flow_control"]}
-      ]},
+      {"id": "tcp_connection_management", "name": "TCP segments and the three-way handshake", "requires": ["reliable_data_transfer"]},
+      {"id": "tcp_flow_control", "name": "Flow control and the receive window", "requires": ["tcp_connection_management"]},
+      {"id": "tcp_congestion_control", "name": "Congestion control: slow start, AIMD, fast recovery", "source": "syllabus", "requires": ["tcp_flow_control"]},
       {"id": "sctp", "name": "SCTP: multi-streaming and multi-homing", "source": "syllabus", "requires": ["tcp_connection_management"]}
     ]},
     {"id": "network_layer", "name": "Network layer", "source": "syllabus", "children": [

@@ -10,11 +10,12 @@
     {"ref": "stacks"},
     {"ref": "queues"},
     {"id": "analysis_framework", "name": "Analysis framework: asymptotic notations, analysis and Master Theorem", "source": "syllabus", "children": [
-      {"id": "algorithms_role", "name": "Role of algorithms in computing and elementary data structures", "source": "syllabus", "children": [
-        {"id": "algorithm_specification", "name": "Specifying an algorithm: input, output, pseudocode"},
-        {"id": "loop_invariants", "name": "Proving correctness with loop invariants", "requires": ["algorithm_specification", "insertion_sort"]}
-      ]},
-      {"ref": "asymptotic_notations"},
+      {"id": "algorithm_specification", "name": "Specifying an algorithm: input, output, pseudocode"},
+      {"id": "loop_invariants", "name": "Proving correctness with loop invariants", "requires": ["algorithm_specification", "insertion_sort"]},
+      {"ref": "big_o"},
+      {"ref": "big_omega"},
+      {"ref": "big_theta"},
+      {"ref": "growth_rate_ordering"},
       {"id": "amortized_analysis", "name": "Amortised analysis: aggregate, accounting and potential methods"}
     ]},
     {"id": "recurrences", "name": "Recurrence relations", "children": [
@@ -24,9 +25,11 @@
       {"id": "master_theorem", "name": "Master Theorem and its three cases", "source": "syllabus", "requires": ["recursion_tree_method"]}
     ]},
     {"id": "recursion_applications", "name": "Unfolding of recursion: sorting, searching, Huffman, string matching, hashing, trees, subset sum", "source": "syllabus", "children": [
-      {"ref": "searching"},
+      {"ref": "linear_search"},
+      {"ref": "binary_search"},
       {"id": "huffman_encoding", "name": "Huffman encoding", "source": "syllabus", "requires": ["binary_heap", "preorder_traversal"]},
-      {"ref": "binary_search_tree"},
+      {"ref": "bst_search_insert"},
+      {"ref": "bst_delete"},
       {"id": "subset_sum_recursive", "name": "Subset sum by recursion", "source": "syllabus", "requires": ["recursion_tracing", "recurrence_from_code"]},
       {"id": "linear_time_selection", "name": "Selection in linear time: randomised select and median of medians"},
       {"id": "m_way_search_trees", "name": "M-way search trees"}
@@ -52,11 +55,9 @@
     ]},
     {"id": "design_paradigms", "name": "Algorithm design paradigms", "source": "syllabus", "children": [
       {"id": "brute_force", "name": "Brute force and exhaustive search", "source": "syllabus", "requires": ["growth_rate_ordering"]},
-      {"id": "greedy", "name": "Greedy algorithms", "source": "syllabus", "children": [
-        {"id": "greedy_choice_property", "name": "Greedy-choice property and exchange arguments", "requires": ["loop_invariants"]},
-        {"id": "activity_selection", "name": "Activity selection", "requires": ["greedy_choice_property", "sort_properties"]},
-        {"id": "fractional_knapsack", "name": "Fractional knapsack", "requires": ["greedy_choice_property"]}
-      ]},
+      {"id": "greedy_choice_property", "name": "Greedy-choice property and exchange arguments", "requires": ["loop_invariants"]},
+      {"id": "activity_selection", "name": "Activity selection", "requires": ["greedy_choice_property", "sort_properties"]},
+      {"id": "fractional_knapsack", "name": "Fractional knapsack", "requires": ["greedy_choice_property"]},
       {"id": "branch_and_bound", "name": "Branch-and-bound: bounding functions and pruning", "source": "syllabus", "requires": ["state_space_tree"]}
     ]},
     {"id": "divide_and_conquer", "name": "Divide and conquer", "source": "syllabus", "children": [
@@ -82,10 +83,8 @@
       {"id": "graph_colouring", "name": "Graph colouring: greedy colouring and chromatic number", "source": "syllabus", "requires": ["adjacency_list", "greedy_choice_property"]},
       {"id": "vertex_cover", "name": "Vertex cover", "source": "syllabus", "requires": ["graph_terminology"]},
       {"id": "travelling_salesman", "name": "Travelling salesman problem", "source": "syllabus", "requires": ["adjacency_matrix", "brute_force"]},
-      {"id": "all_pairs_shortest_paths", "name": "All-pairs shortest paths", "children": [
-        {"id": "floyd_warshall", "name": "Floyd-Warshall all-pairs shortest paths", "requires": ["memoization_vs_tabulation", "adjacency_matrix"]},
-        {"ref": "relation_closures"}
-      ]}
+      {"id": "floyd_warshall", "name": "Floyd-Warshall all-pairs shortest paths", "requires": ["memoization_vs_tabulation", "adjacency_matrix"]},
+      {"ref": "relation_closures"}
     ]},
     {"ref": "minimum_spanning_tree"},
     {"ref": "shortest_paths"},
@@ -103,17 +102,13 @@
       {"id": "clique_problem", "name": "Clique problem and its NP-completeness", "requires": ["np_complete"]}
     ]},
     {"id": "randomized_approximation", "name": "Elements of randomized and approximation algorithms", "source": "syllabus", "children": [
-      {"id": "randomized_algorithms", "name": "Randomized algorithms", "source": "syllabus", "children": [
-        {"id": "las_vegas_monte_carlo", "name": "Las Vegas vs. Monte Carlo algorithms", "requires": ["case_analysis"]},
-        {"id": "randomized_quicksort", "name": "Randomized quicksort and expected running time", "requires": ["quick_sort", "las_vegas_monte_carlo"]},
-        {"id": "karger_min_cut", "name": "Karger's randomised min-cut"},
-        {"id": "primality_testing", "name": "Randomised primality testing: Fermat and Miller-Rabin"}
-      ]},
-      {"id": "approximation_algorithms", "name": "Approximation algorithms", "source": "syllabus", "children": [
-        {"id": "approximation_ratio", "name": "Approximation ratio", "requires": ["np_hard"]},
-        {"id": "vertex_cover_2_approx", "name": "2-approximation for vertex cover", "requires": ["approximation_ratio", "vertex_cover"]},
-        {"id": "metric_tsp_approx", "name": "2-approximation for metric TSP via MST", "requires": ["approximation_ratio", "travelling_salesman", "prim_mst", "preorder_traversal"]}
-      ]}
+      {"id": "las_vegas_monte_carlo", "name": "Las Vegas vs. Monte Carlo algorithms", "requires": ["case_analysis"]},
+      {"id": "randomized_quicksort", "name": "Randomized quicksort and expected running time", "requires": ["quick_sort", "las_vegas_monte_carlo"]},
+      {"id": "karger_min_cut", "name": "Karger's randomised min-cut"},
+      {"id": "primality_testing", "name": "Randomised primality testing: Fermat and Miller-Rabin"},
+      {"id": "approximation_ratio", "name": "Approximation ratio", "requires": ["np_hard"]},
+      {"id": "vertex_cover_2_approx", "name": "2-approximation for vertex cover", "requires": ["approximation_ratio", "vertex_cover"]},
+      {"id": "metric_tsp_approx", "name": "2-approximation for metric TSP via MST", "requires": ["approximation_ratio", "travelling_salesman", "prim_mst", "preorder_traversal"]}
     ]}
   ]
 }

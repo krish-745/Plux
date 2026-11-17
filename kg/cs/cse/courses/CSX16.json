@@ -24,11 +24,9 @@
     ]},
     {"id": "pipelining", "name": "Pipelining", "source": "syllabus", "children": [
       {"id": "pipeline_basics", "name": "Pipeline stages, throughput and speedup", "source": "syllabus", "requires": ["single_cycle_datapath", "performance_metrics"]},
-      {"id": "pipeline_hazards", "name": "Pipeline hazards", "source": "syllabus", "children": [
-        {"id": "structural_hazards", "name": "Structural hazards", "requires": ["pipeline_basics"]},
-        {"id": "data_hazards_forwarding", "name": "Data hazards, forwarding and stalls", "requires": ["pipeline_basics"]},
-        {"id": "control_hazards_branch_prediction", "name": "Control hazards and branch prediction", "requires": ["pipeline_basics"]}
-      ]}
+      {"id": "structural_hazards", "name": "Structural hazards", "requires": ["pipeline_basics"]},
+      {"id": "data_hazards_forwarding", "name": "Data hazards, forwarding and stalls", "requires": ["pipeline_basics"]},
+      {"id": "control_hazards_branch_prediction", "name": "Control hazards and branch prediction", "requires": ["pipeline_basics"]}
     ]},
     {"id": "arch_memory", "name": "Cache memory and I/O subsystems", "source": "inferred", "children": [
       {"id": "cache_basics", "name": "Cache hits, misses, block size and cache size", "source": "syllabus", "requires": ["memory_hierarchy"]},
@@ -39,7 +37,7 @@
       {"id": "io_subsystem_design", "name": "I/O subsystems and device characteristics", "source": "syllabus", "requires": ["dma", "buses"]}
     ]},
     {"id": "advanced_architectures", "name": "Advanced architectures", "source": "syllabus", "children": [
-      {"id": "superscalar", "name": "Superscalar architecture", "source": "syllabus", "requires": ["pipeline_hazards"]},
+      {"id": "superscalar", "name": "Superscalar architecture", "source": "syllabus", "requires": ["structural_hazards", "data_hazards_forwarding", "control_hazards_branch_prediction"]},
       {"id": "superpipelining", "name": "Superpipelined architecture", "source": "syllabus", "requires": ["pipeline_basics"]},
       {"id": "vliw", "name": "VLIW architecture", "source": "syllabus", "requires": ["superscalar"]},
       {"id": "sparc_arm", "name": "SPARC and ARM processors", "source": "syllabus", "requires": ["risc_vs_cisc"]}

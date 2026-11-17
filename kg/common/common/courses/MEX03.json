@@ -7,10 +7,8 @@
   "credits": 1.5,
   "topics": [
     {"id": "pattern_making_foundry", "name": "Pattern making and foundry", "source": "syllabus", "children": [
-      {"id": "sheet_metal_working", "name": "Sheet metal working", "source": "syllabus", "children": [
-        {"id": "sheet_development_cutting", "name": "Development and cutting of sheet metal", "source": "syllabus", "requires": ["surface_development"]},
-        {"id": "soldering", "name": "Joining sheet metal by soldering for leak-proof parts", "source": "syllabus", "requires": ["sheet_development_cutting"]}
-      ]},
+      {"id": "sheet_development_cutting", "name": "Development and cutting of sheet metal", "source": "syllabus", "requires": ["surface_development"]},
+      {"id": "soldering", "name": "Joining sheet metal by soldering for leak-proof parts", "source": "syllabus", "requires": ["sheet_development_cutting"]},
       {"id": "wood_pattern_making", "name": "Making a wooden pattern with allowances", "source": "syllabus"},
       {"id": "sand_moulding", "name": "Making a sand mould", "source": "syllabus", "requires": ["wood_pattern_making"]},
       {"id": "melting_pouring_solidification", "name": "Melting, pouring and solidification of aluminium alloys", "source": "syllabus", "requires": ["sand_moulding"]},
@@ -22,10 +20,8 @@
       {"id": "gmaw", "name": "Gas metal arc welding (semi-automatic)", "source": "syllabus", "requires": ["weld_joint_types"]}
     ]},
     {"id": "cnc_machining", "name": "CNC centre", "source": "syllabus", "children": [
-      {"id": "conventional_machining", "name": "Conventional machining", "source": "syllabus", "children": [
-        {"id": "lathe_operations", "name": "Lathe operations: turning, facing, thread cutting, parting off", "source": "syllabus"},
-        {"id": "milling_indexing", "name": "Vertical milling with an indexing mechanism", "source": "syllabus"}
-      ]},
+      {"id": "lathe_operations", "name": "Lathe operations: turning, facing, thread cutting, parting off", "source": "syllabus"},
+      {"id": "milling_indexing", "name": "Vertical milling with an indexing mechanism", "source": "syllabus"},
       {"id": "cnc_g_m_codes", "name": "CNC programming with G and M codes", "source": "syllabus", "requires": ["lathe_operations"]},
       {"id": "cnc_setup_offsets", "name": "Tool and work references, tool offset and tool-radius compensation", "source": "syllabus", "requires": ["cnc_g_m_codes"]},
       {"id": "cnc_profile_job", "name": "Machining a designed profile on an aluminium plate", "source": "syllabus", "requires": ["cnc_setup_offsets"]}

@@ -7,18 +7,14 @@
   "credits": 3,
   "topics": [
     {"id": "blockchain_foundations", "name": "Blockchain foundations", "source": "syllabus", "children": [
-      {"id": "blockchain_intro", "name": "Introduction and history", "source": "syllabus", "children": [
-        {"id": "blockchain_history", "name": "Digital cash before Bitcoin and the double-spending problem", "source": "inferred"},
-        {"id": "decentralization_trust", "name": "Decentralisation and trust without intermediaries", "requires": ["blockchain_history"]}
-      ]},
+      {"id": "blockchain_history", "name": "Digital cash before Bitcoin and the double-spending problem", "source": "inferred"},
+      {"id": "decentralization_trust", "name": "Decentralisation and trust without intermediaries", "requires": ["blockchain_history"]},
       {"id": "crypto_hash_properties", "name": "Cryptographic hash properties for blockchains", "requires": ["hashes_macs_signatures"]},
       {"id": "merkle_trees", "name": "Merkle trees", "requires": ["crypto_hash_properties", "binary_tree_representation"]},
       {"id": "blocks_chaining", "name": "Blocks, headers and hash chaining", "source": "syllabus", "requires": ["crypto_hash_properties"]},
-      {"id": "consensus", "name": "Consensus", "children": [
-        {"id": "proof_of_work", "name": "Proof of work and mining", "requires": ["blocks_chaining"]},
-        {"id": "proof_of_stake", "name": "Proof of stake", "requires": ["proof_of_work"]},
-        {"id": "bft_consensus", "name": "Byzantine fault tolerance and PBFT", "requires": ["decentralization_trust"]}
-      ]}
+      {"id": "proof_of_work", "name": "Proof of work and mining", "requires": ["blocks_chaining"]},
+      {"id": "proof_of_stake", "name": "Proof of stake", "requires": ["proof_of_work"]},
+      {"id": "bft_consensus", "name": "Byzantine fault tolerance and PBFT", "requires": ["decentralization_trust"]}
     ]},
     {"id": "blockchain_elements", "name": "Generic elements, features and types of blockchain", "source": "syllabus", "children": [
       {"id": "blockchain_elements_features", "name": "Elements and features: ledger, nodes, transactions, immutability", "source": "syllabus", "requires": ["blocks_chaining"]},

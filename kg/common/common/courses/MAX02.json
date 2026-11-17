@@ -26,23 +26,17 @@
     ]},
     {"id": "statistics", "name": "Statistics", "source": "syllabus", "children": [
       {"id": "sampling_distributions", "name": "Random sampling and sampling distributions", "source": "syllabus", "requires": ["normal_distribution"]},
-      {"id": "estimation", "name": "Parameter estimation", "source": "syllabus", "children": [
-        {"id": "point_estimation_unbiased", "name": "Point estimation and unbiased estimators", "source": "syllabus", "requires": ["sampling_distributions"]},
-        {"id": "maximum_likelihood", "name": "Maximum likelihood estimation", "source": "syllabus", "requires": ["point_estimation_unbiased", "critical_points_hessian_test"]},
-        {"id": "confidence_intervals", "name": "Confidence intervals for a normal mean", "source": "syllabus", "requires": ["sampling_distributions"]}
-      ]},
-      {"id": "hypothesis_testing", "name": "Hypothesis testing", "source": "syllabus", "children": [
-        {"id": "hypotheses_errors", "name": "Simple and composite hypotheses, type I and type II errors", "source": "syllabus", "requires": ["sampling_distributions"]},
-        {"id": "test_normal_mean", "name": "Testing a hypothesis about a normal mean", "source": "syllabus", "requires": ["hypotheses_errors", "confidence_intervals"]},
-        {"id": "chi_square_tests", "name": "Chi-square tests: goodness of fit, independence and homogeneity"}
-      ]}
+      {"id": "point_estimation_unbiased", "name": "Point estimation and unbiased estimators", "source": "syllabus", "requires": ["sampling_distributions"]},
+      {"id": "maximum_likelihood", "name": "Maximum likelihood estimation", "source": "syllabus", "requires": ["point_estimation_unbiased", "critical_points_hessian_test"]},
+      {"id": "confidence_intervals", "name": "Confidence intervals for a normal mean", "source": "syllabus", "requires": ["sampling_distributions"]},
+      {"id": "hypotheses_errors", "name": "Simple and composite hypotheses, type I and type II errors", "source": "syllabus", "requires": ["sampling_distributions"]},
+      {"id": "test_normal_mean", "name": "Testing a hypothesis about a normal mean", "source": "syllabus", "requires": ["hypotheses_errors", "confidence_intervals"]},
+      {"id": "chi_square_tests", "name": "Chi-square tests: goodness of fit, independence and homogeneity"}
     ]},
     {"id": "ordinary_differential_equations", "name": "First-order ODEs", "source": "syllabus", "children": [
-      {"id": "first_order_odes", "name": "First-order ODEs", "source": "syllabus", "children": [
-        {"id": "separable_linear_first_order", "name": "Separable and linear first-order equations", "requires": ["riemann_integral"]},
-        {"id": "exact_equations_integrating_factor", "name": "Exact equations and integrating factors", "source": "syllabus", "requires": ["separable_linear_first_order", "partial_derivatives"]},
-        {"id": "picard_iteration", "name": "Picard's iteration and existence of solutions", "source": "syllabus", "requires": ["separable_linear_first_order"]}
-      ]}
+      {"id": "separable_linear_first_order", "name": "Separable and linear first-order equations", "requires": ["riemann_integral"]},
+      {"id": "exact_equations_integrating_factor", "name": "Exact equations and integrating factors", "source": "syllabus", "requires": ["separable_linear_first_order", "partial_derivatives"]},
+      {"id": "picard_iteration", "name": "Picard's iteration and existence of solutions", "source": "syllabus", "requires": ["separable_linear_first_order"]}
     ]},
     {"id": "higher_order_linear_odes", "name": "Linear ODEs of n-th order", "source": "syllabus", "children": [
       {"id": "homogeneous_constant_coeff", "name": "Homogeneous equations and the characteristic equation", "source": "syllabus", "requires": ["separable_linear_first_order"]},

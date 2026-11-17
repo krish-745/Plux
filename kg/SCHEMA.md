@@ -1,18 +1,18 @@
 # Course skill graph
 
-Draft for the tech lead to review. It extends `data_requirements.md` from two fixed levels (macro, micro) to a tree whose depth varies by course: each course is broken down as far as the content stays relevant and assessable.
+Draft for the tech lead to review. It extends `data_requirements.md` from two fixed levels (macro, micro) to a tree. Since 2026-11-17 the tree has exactly three levels (course, topic, skill); before that its depth varied by course.
 
 ## Model
 
 ```
-Course ─part_of─ Topic (macro) ─part_of─ … sub-topics … ─part_of─ Skill (micro, leaf)
+Course ─part_of─ Topic (macro, L2) ─part_of─ Skill (micro, leaf, L3)
 Skill ─requires─ Skill        (prerequisite; may cross courses)
 ```
 
 - **Course**: one per syllabus entry.
 - **Topic**: any node with children. A course's top-level topics are its **macro skills** and its **modules**, in syllabus order.
 - **Skill**: a node with no children. It is the smallest unit: questions test it and mastery is tracked on it. One skill should be checkable by one short question.
-- **Depth is free.** CSX02 goes 3 levels deep in most places and 4 under control flow. CSX03 sorting goes 5 deep (course → Search and sorting → Sorting → n log n sorts → merge sort).
+- **Three levels, no middle layer (tech-1, 2026-11-17).** A topic holds only skills, never another topic, directly or through a `ref`; `build.py` refuses it. Before this, 119 middle topics in cse, aids, common, IDE and me sat between an L2 and its skills. `work/cs/levels/flatten.py` dissolved them: their skills moved up into the L2 in syllabus order, a `ref` inside an L2 to a topic became refs to its skills, and a `requires` on a dissolved topic became its skills. No L2 went over 8, and no leaf id, L2 or course's skill set changed.
 - **One node per concept.** A concept is defined once, in the course that first teaches it. A later course that covers it again adds a `ref` to that node instead of copying it. The node then rolls up into both courses (for example, CSX06's analysis framework reuses CSX03's asymptotic notations).
 - **Provenance.** `source: "syllabus"` means the name comes from the syllabus text. `inferred` (the default) means we broke it down further. Inferred nodes need a human check.
 
@@ -47,8 +47,8 @@ One file per course, nested so it reads like the syllabus. `<folder>` is `common
 Validates everything above and fails with a list of every problem.
 
 - `ontology.json`: the macro → micro map from `data_requirements.md` §1. Each top-level topic maps to all leaf skills under it.
-- `modules.json`: the module nodes from §2, with the same fields. `teaches_micro` lists the module's leaves. `requires_micro` lists their prerequisites that the module doesn't teach itself, so it is derived and never hand-written. `sections` lists the leaves in syllabus order, grouped under the module's direct sub-topics (`heading` is null for loose leaves); `levels.json` reads it.
-- `levels.json`: the student's three levels, a view of the tree (storage stays free depth). L1 is a course in programme order, L2 a top-level topic, L3 a leaf skill (micro-topic). Each L2 lists its L3s in syllabus order (`micro`, each with `home_course`: a micro-topic shared by `ref` is one node, proven once) and `sections`, where middle groups become headings. Stub courses have `topics: []`. The build prints how many L2s hold 3 to 8 micro-topics, how many hold one and how many hold more than 8 (plan target: 90% inside, none at one). It fails when the L2 order of a course, derived from its micro-topics' `requires`, has a cycle. On 2026-11-15 the course files were reshaped to that bar (`kg/KG_SPLIT_PLAN.md` steps 2 and 4): sub-groups of oversized topics became topics, one- and two-item topics went into a neighbour as a heading, and soft or tool-named micro-topics were renamed. CSE has 390 L2s (94% inside, none at one or over 8) over 1,583 L3s; leaf ids did not change, except that four empty "applications" leaves were folded into a neighbour. New topics made by hand have `source: "inferred"`.
+- `modules.json`: the module nodes from §2, with the same fields. `teaches_micro` lists the module's leaves. `requires_micro` lists their prerequisites that the module doesn't teach itself, so it is derived and never hand-written. `sections` lists the leaves in syllabus order; with no middle layer it is one section with `heading` null. `levels.json` reads it.
+- `levels.json`: the student's three levels, the same three levels as the stored tree. L1 is a course in programme order, L2 a top-level topic, L3 a leaf skill (micro-topic). Each L2 lists its L3s in syllabus order (`micro`, each with `home_course`: a micro-topic shared by `ref` is one node, proven once) and `sections` (one, with no heading, since 2026-11-17). Stub courses have `topics: []`. The build prints how many L2s hold 3 to 8 micro-topics, how many hold one and how many hold more than 8 (plan target: 90% inside, none at one). It fails when the L2 order of a course, derived from its micro-topics' `requires`, has a cycle. On 2026-11-15 the course files were reshaped to that bar (`kg/KG_SPLIT_PLAN.md` steps 2 and 4): sub-groups of oversized topics became topics, one- and two-item topics went into a neighbour as a heading, and soft or tool-named micro-topics were renamed. CSE has 390 L2s (94% inside, none at one or over 8) over 1,583 L3s; leaf ids did not change, except that four empty "applications" leaves were folded into a neighbour. New topics made by hand have `source: "inferred"`.
 - `graph.json`: the full knowledge graph, with `courses`, `nodes` (`id`, `name`, `source`, `course_id`, `is_leaf`) and `edges` (`part_of`, `requires`). Load this into a graph database or a visualiser.
 
 Differences from the sample in `data_requirements.md`:
@@ -223,7 +223,7 @@ Decided 2026-11-12: the graph is not loaded into Apache AGE. Multi-hop queries (
 
 ### Load the graph (the seed)
 
-`kg/cs/seed/kg.seed.gz` (3.5 MB) is the whole CSE graph, with its external material, in one file: every `kg_*` table with all text, answers, difficulty, goals and aliases, plus the `documents` rows it points at (without `dev_path` or `course_raw`). Anyone can fill a database from it, without the JSON, `work/` or the pipeline:
+`kg/cs/seed/kg.seed.gz` (3.2 MB) is the whole CSE graph, with its external material, in one file: every `kg_*` table with all text, answers, difficulty, goals and aliases, plus the `documents` rows it points at (without `dev_path` or `course_raw`). Anyone can fill a database from it, without the JSON, `work/` or the pipeline:
 
     docker compose -f kb/compose.kb.yaml up -d
     uv sync --project kb

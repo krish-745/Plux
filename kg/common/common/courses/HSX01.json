@@ -10,11 +10,9 @@
       {"id": "lsrw_skills", "name": "Listening, speaking, reading and writing (LSRW)", "source": "syllabus"},
       {"id": "phonetics_sounds", "name": "Phonetics: production and articulation of English sounds", "source": "syllabus"},
       {"id": "rhythm_intonation", "name": "Rhythm, intonation and connected speech", "source": "syllabus", "requires": ["phonetics_sounds"]},
-      {"id": "grammar_essentials", "name": "Grammar", "source": "syllabus", "children": [
-        {"id": "sentence_construction_agreement", "name": "Grammatically correct sentences and subject-verb agreement", "source": "syllabus"},
-        {"id": "tenses", "name": "Tenses", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
-        {"id": "active_passive_voice", "name": "Active and passive voice", "source": "syllabus", "requires": ["tenses"]}
-      ]},
+      {"id": "sentence_construction_agreement", "name": "Grammatically correct sentences and subject-verb agreement", "source": "syllabus"},
+      {"id": "tenses", "name": "Tenses", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
+      {"id": "active_passive_voice", "name": "Active and passive voice", "source": "syllabus", "requires": ["tenses"]},
       {"id": "advanced_vocabulary", "name": "Advanced vocabulary", "source": "syllabus"},
       {"id": "persuasion_negotiation", "name": "Persuading and negotiating with brevity and clarity", "source": "syllabus", "requires": ["advanced_vocabulary"]}
     ]},
@@ -25,10 +23,8 @@
       {"id": "intercultural_neutral_language", "name": "Intercultural communication and neutral language", "source": "syllabus", "requires": ["communication_barriers"]}
     ]},
     {"id": "comprehension_composition", "name": "Comprehension and composition", "source": "syllabus", "children": [
-      {"id": "listening_reading", "name": "Listening and reading", "source": "syllabus", "children": [
-        {"id": "active_listening", "name": "Types of listening and active-listening strategies", "source": "syllabus", "requires": ["lsrw_skills"]},
-        {"id": "reading_comprehension", "name": "Reading comprehension, interpretation and critical analysis", "source": "syllabus", "requires": ["lsrw_skills"]}
-      ]},
+      {"id": "active_listening", "name": "Types of listening and active-listening strategies", "source": "syllabus", "requires": ["lsrw_skills"]},
+      {"id": "reading_comprehension", "name": "Reading comprehension, interpretation and critical analysis", "source": "syllabus", "requires": ["lsrw_skills"]},
       {"id": "summarisation_precis", "name": "Summarisation and précis writing", "source": "syllabus", "requires": ["reading_comprehension"]},
       {"id": "business_letters", "name": "Business letters, notices, agendas and minutes", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
       {"id": "cv_resume", "name": "Writing a CV or résumé", "source": "syllabus", "requires": ["sentence_construction_agreement"]},

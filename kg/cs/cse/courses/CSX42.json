@@ -9,17 +9,17 @@
     {"id": "ts_statistics_review", "name": "Descriptive and inferential statistics", "source": "syllabus", "children": [
       {"id": "population_vs_sample", "name": "Population vs. sample", "source": "syllabus", "requires": ["sampling_distributions"]},
       {"id": "central_tendency_variability", "name": "Measures of central tendency and variability", "source": "syllabus", "requires": ["expectation_variance"]},
-      {"ref": "hypothesis_testing"},
+      {"ref": "hypotheses_errors"},
+      {"ref": "test_normal_mean"},
+      {"ref": "chi_square_tests"},
       {"id": "anova", "name": "ANOVA", "source": "syllabus", "requires": ["test_normal_mean"]}
     ]},
     {"id": "ts_models", "name": "Time series models", "source": "syllabus", "children": [
       {"id": "ts_components_stationarity", "name": "Trend, seasonality and stationarity", "requires": ["central_tendency_variability"]},
       {"id": "acf_pacf", "name": "Autocorrelation and partial autocorrelation", "requires": ["ts_components_stationarity"]},
-      {"id": "arima_family", "name": "ARIMA family", "source": "syllabus", "children": [
-        {"id": "ar_ma_models", "name": "AR and MA models", "requires": ["acf_pacf"]},
-        {"id": "arima", "name": "ARIMA and differencing", "source": "syllabus", "requires": ["ar_ma_models"]},
-        {"id": "sarima", "name": "Seasonal ARIMA", "requires": ["arima"]}
-      ]},
+      {"id": "ar_ma_models", "name": "AR and MA models", "requires": ["acf_pacf"]},
+      {"id": "arima", "name": "ARIMA and differencing", "source": "syllabus", "requires": ["ar_ma_models"]},
+      {"id": "sarima", "name": "Seasonal ARIMA", "requires": ["arima"]},
       {"id": "exponential_smoothing", "name": "Exponential smoothing and Holt-Winters", "source": "syllabus", "requires": ["ts_components_stationarity"]},
       {"id": "box_jenkins", "name": "Box-Jenkins identification, estimation and diagnostic checking", "source": "syllabus", "requires": ["arima", "maximum_likelihood"]}
     ]},

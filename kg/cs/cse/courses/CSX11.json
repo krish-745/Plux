@@ -32,10 +32,8 @@
       {"id": "cfl_closure_properties", "name": "Closure properties of CFLs", "source": "syllabus", "requires": ["cfg_design"]}
     ]},
     {"id": "turing_machines", "name": "Turing machines", "source": "syllabus", "children": [
-      {"id": "context_sensitive_languages", "name": "Context-sensitive languages", "source": "syllabus", "children": [
-        {"id": "csg", "name": "Context-sensitive grammars and languages", "source": "syllabus", "requires": ["chomsky_hierarchy"]},
-        {"id": "linear_bounded_automata", "name": "Linear bounded automata and their equivalence with CSGs", "source": "syllabus", "requires": ["csg", "turing_machine_basics"]}
-      ]},
+      {"id": "csg", "name": "Context-sensitive grammars and languages", "source": "syllabus", "requires": ["chomsky_hierarchy"]},
+      {"id": "linear_bounded_automata", "name": "Linear bounded automata and their equivalence with CSGs", "source": "syllabus", "requires": ["csg", "turing_machine_basics"]},
       {"id": "turing_machine_basics", "name": "The basic Turing machine model and designing TMs", "source": "syllabus", "requires": ["dfa"]},
       {"id": "recognizable_decidable", "name": "Turing-recognisable vs. decidable languages and their closure", "source": "syllabus", "requires": ["turing_machine_basics"]},
       {"id": "tm_variants", "name": "TM variants: multi-tape and nondeterministic TMs", "source": "syllabus", "requires": ["turing_machine_basics"]},
@@ -53,7 +51,12 @@
     ]},
     {"id": "flat_complexity", "name": "Complexity theory: time and space, P, NP and NP-complete", "source": "syllabus", "children": [
       {"id": "time_space_complexity_tm", "name": "Time and space complexity measured on Turing machines", "source": "syllabus", "requires": ["tm_variants", "big_o"]},
-      {"ref": "complexity_classes"},
+      {"ref": "class_p"},
+      {"ref": "class_np"},
+      {"ref": "polynomial_reductions"},
+      {"ref": "np_complete"},
+      {"ref": "np_hard"},
+      {"ref": "clique_problem"},
       {"id": "pspace_tqbf", "name": "PSPACE and TQBF", "requires": ["time_space_complexity_tm"]}
     ]}
   ]

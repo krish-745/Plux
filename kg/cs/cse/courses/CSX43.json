@@ -7,10 +7,8 @@
   "credits": 3,
   "topics": [
     {"id": "cda_models", "name": "Mathematical models for data formation and analysis", "source": "syllabus", "children": [
-      {"id": "cda_data_formation", "name": "Multi-dimensional data formation", "source": "syllabus", "children": [
-        {"id": "acquisition_systems", "name": "Data from physical acquisition: remote sensing, geoscience, medical imaging", "source": "syllabus"},
-        {"id": "acquisition_challenges", "name": "Acquisition drawbacks: noise, blur, missing samples", "source": "syllabus", "requires": ["acquisition_systems"]}
-      ]},
+      {"id": "acquisition_systems", "name": "Data from physical acquisition: remote sensing, geoscience, medical imaging", "source": "syllabus"},
+      {"id": "acquisition_challenges", "name": "Acquisition drawbacks: noise, blur, missing samples", "source": "syllabus", "requires": ["acquisition_systems"]},
       {"id": "probabilistic_data_models", "name": "Probability models of data and noise", "source": "syllabus", "requires": ["normal_distribution", "acquisition_challenges"]},
       {"id": "linear_inverse_problems", "name": "Linear inverse problems and least squares", "source": "syllabus", "requires": ["least_squares_normal_equation"]},
       {"id": "l1_l2_regularized_inversion", "name": "L1 and L2 regularisers and their minimisers", "source": "syllabus", "requires": ["linear_inverse_problems", "regularization_l1_l2"]},
@@ -30,7 +28,8 @@
     ]},
     {"id": "cda_statistical_signal", "name": "Statistical models, ML preprocessing and signal processing", "source": "syllabus", "children": [
       {"id": "fourier_transform_basics", "name": "Fourier transform and filtering of multi-dimensional signals", "source": "syllabus", "requires": ["riemann_integral", "matrix_operations"]},
-      {"ref": "data_preprocessing"}
+      {"ref": "missing_values_outliers"},
+      {"ref": "feature_scaling_encoding"}
     ]}
   ]
 }
