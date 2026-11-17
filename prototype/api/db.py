@@ -119,10 +119,10 @@ def migrate() -> None:
         for f in sorted(MIGRATIONS.glob("*.sql")):
             conn.execute(f.read_text(encoding="utf-8"))
         conn.execute(P1_SCHEMA)
-        from prototype.api import behaviour, feedback, flags, retrieve  # lazy: they import db
+        from prototype.api import admin_edit, behaviour, feedback, flags, retrieve  # lazy: they import db
 
         conn.execute(retrieve.SCHEMA)  # A3: S3's foreign-key indexes (IF NOT EXISTS), for tech-1 to lift
-        for mod in (behaviour, feedback, flags):  # C2: p1_events, p1_sessions; B3: S5 and S6
+        for mod in (behaviour, feedback, flags, admin_edit):  # C2: p1_events, p1_sessions; B3: S5 and S6; C1: audit log, queue, trigger
             conn.execute(mod.SCHEMA)
         conn.commit()
 
