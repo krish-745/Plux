@@ -79,11 +79,47 @@ def run(graph: str, qs: dict, rank: str, prefix: bool = True) -> dict[str, tuple
     return out
 
 
+GOLD_GRAPHS = ["cs", "me", "founder", "design"]
+
+
+def _l2_of(skills: set[str]) -> set[str]:
+    """The topics directly under a course or area that hold these skills."""
+    with db.cursor() as cur:
+        cur.execute("""SELECT DISTINCT e.dst FROM kg_edges e JOIN kg_edges p ON p.src = e.dst AND p.type = 'part_of'
+                       JOIN kg_nodes pn ON pn.id = p.dst AND pn.kind IN ('course', 'area')
+                       WHERE e.src = ANY(%s) AND e.type = 'part_of'""", (list(skills),))
+        return {r["dst"] for r in cur.fetchall()}
+
+
+def gold(k: int = 5) -> dict[str, dict[str, int]]:
+    """fts_settle's queries (the reachable gold rows, plus alias, noisy and word-form phrasings): is the right skill in
+    find_skills' top k, in find_nodes' top k skills, and is its topic in find_nodes' top k at any level?"""
+    from evals.sources import fts_settle as F
+
+    rows = [("gold", q, t) for q, sha, pg in F.targets(F.load_gold(None)) if (t := F.truth_skills(sha, pg))]
+    rows += F.synthetic()
+    out: dict[str, dict[str, int]] = {}
+    for style, q, truth in rows:
+        o = out.setdefault(style, {"n": 0, "find_skills": 0, "find_nodes_skills": 0, "topic_any_level": 0})
+        o["n"] += 1
+        o["find_skills"] += bool({r["id"] for r in retrieve.find_skills(GOLD_GRAPHS, q, k)} & truth)
+        nodes = retrieve.find_nodes(GOLD_GRAPHS, q, 50)
+        o["find_nodes_skills"] += bool({r["id"] for r in [n for n in nodes if n["level"] == 3][:k]} & truth)
+        o["topic_any_level"] += bool({r["id"] for r in nodes[:k]} & _l2_of(truth))
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--graph", default="cs")
     ap.add_argument("--n", type=int, default=100)
+    ap.add_argument("--gold", action="store_true", help="also run fts_settle's gold and phrased queries (top 5)")
     a = ap.parse_args()
+    if a.gold:
+        for style, o in gold().items():
+            n = o.pop("n")
+            print(f"{style:<11} n={n:<4}" + "".join(f"  {key} {v / n:.0%}" for key, v in o.items()))
+        return
     qs = sets(a.graph, a.n)
     print(f"graph {a.graph}: " + ", ".join(f"{k} {len(v)}" for k, v in qs.items()))
     print(f"{'variant':<18}" + "".join(f"{k + ' h1/h3/lvl':>22}" for k in qs))
