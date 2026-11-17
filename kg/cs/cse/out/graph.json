@@ -1293,13 +1293,6 @@
       "is_leaf": true
     },
     {
-      "id": "adversarial_search",
-      "name": "Adversarial search",
-      "source": "syllabus",
-      "course_id": "CSX13",
-      "is_leaf": false
-    },
-    {
       "id": "aes_internals",
       "name": "AES rounds: SubBytes, ShiftRows, MixColumns, key schedule",
       "source": "syllabus",
@@ -1317,13 +1310,6 @@
       "id": "agile_estimation_planning",
       "name": "Agile estimation, planning and scaling",
       "source": "inferred",
-      "course_id": "CSX30",
-      "is_leaf": false
-    },
-    {
-      "id": "agile_intro",
-      "name": "Introduction to agile computing",
-      "source": "syllabus",
       "course_id": "CSX30",
       "is_leaf": false
     },
@@ -1454,20 +1440,6 @@
       "is_leaf": true
     },
     {
-      "id": "algorithms_role",
-      "name": "Role of algorithms in computing and elementary data structures",
-      "source": "syllabus",
-      "course_id": "CSX06",
-      "is_leaf": false
-    },
-    {
-      "id": "all_pairs_shortest_paths",
-      "name": "All-pairs shortest paths",
-      "source": "inferred",
-      "course_id": "CSX06",
-      "is_leaf": false
-    },
-    {
       "id": "alpha_beta_pruning",
       "name": "Alpha-beta pruning",
       "source": "syllabus",
@@ -1559,13 +1531,6 @@
       "is_leaf": true
     },
     {
-      "id": "android_project",
-      "name": "Project development and deployment",
-      "source": "syllabus",
-      "course_id": "CSX14",
-      "is_leaf": false
-    },
-    {
       "id": "android_shell_integration",
       "name": "Running shell commands from an Android app",
       "source": "syllabus",
@@ -1626,13 +1591,6 @@
       "name": "Application security and privacy",
       "source": "syllabus",
       "course_id": "CSX57",
-      "is_leaf": false
-    },
-    {
-      "id": "approximation_algorithms",
-      "name": "Approximation algorithms",
-      "source": "syllabus",
-      "course_id": "CSX06",
       "is_leaf": false
     },
     {
@@ -1699,13 +1657,6 @@
       "is_leaf": true
     },
     {
-      "id": "arima_family",
-      "name": "ARIMA family",
-      "source": "syllabus",
-      "course_id": "CSX42",
-      "is_leaf": false
-    },
-    {
       "id": "arithmetic_coding",
       "name": "Arithmetic coding",
       "source": "inferred",
@@ -1760,13 +1711,6 @@
       "source": "syllabus",
       "course_id": "CSX22",
       "is_leaf": true
-    },
-    {
-      "id": "asymptotic_notations",
-      "name": "Asymptotic notations",
-      "source": "syllabus",
-      "course_id": "CSX03",
-      "is_leaf": false
     },
     {
       "id": "async_sequential_circuits",
@@ -1879,13 +1823,6 @@
       "source": "syllabus",
       "course_id": "CHX02",
       "is_leaf": true
-    },
-    {
-      "id": "axial_torsion",
-      "name": "Axial loading and torsion",
-      "source": "syllabus",
-      "course_id": "MEX04",
-      "is_leaf": false
     },
     {
       "id": "axially_loaded_members",
@@ -2051,13 +1988,6 @@
     {
       "id": "bayesian_foundations",
       "name": "Basics of probability and inference",
-      "source": "syllabus",
-      "course_id": "CSX32",
-      "is_leaf": false
-    },
-    {
-      "id": "bayesian_programming",
-      "name": "Programming Bayesian models in R and Stan",
       "source": "syllabus",
       "course_id": "CSX32",
       "is_leaf": false
@@ -2280,13 +2210,6 @@
       "is_leaf": false
     },
     {
-      "id": "bigdata_intro",
-      "name": "Introduction to big data",
-      "source": "syllabus",
-      "course_id": "CSX59",
-      "is_leaf": false
-    },
-    {
       "id": "bigdata_ml",
       "name": "Machine learning on big data",
       "source": "syllabus",
@@ -2355,13 +2278,6 @@
       "source": "inferred",
       "course_id": "CSX03",
       "is_leaf": true
-    },
-    {
-      "id": "binary_search_tree",
-      "name": "Binary search trees",
-      "source": "inferred",
-      "course_id": "CSX03",
-      "is_leaf": false
     },
     {
       "id": "binary_tree_representation",
@@ -2544,13 +2460,6 @@
       "source": "inferred",
       "course_id": "CSX44",
       "is_leaf": true
-    },
-    {
-      "id": "blockchain_intro",
-      "name": "Introduction and history",
-      "source": "syllabus",
-      "course_id": "CSX44",
-      "is_leaf": false
     },
     {
       "id": "blockchain_privacy",
@@ -2826,13 +2735,6 @@
       "is_leaf": true
     },
     {
-      "id": "c_conditionals",
-      "name": "Conditional statements",
-      "source": "inferred",
-      "course_id": "CSX02",
-      "is_leaf": false
-    },
-    {
       "id": "c_control_flow",
       "name": "Control and iterative statements",
       "source": "syllabus",
@@ -2950,13 +2852,6 @@
       "source": "inferred",
       "course_id": "CSX02",
       "is_leaf": true
-    },
-    {
-      "id": "c_loops",
-      "name": "Loops",
-      "source": "inferred",
-      "course_id": "CSX02",
-      "is_leaf": false
     },
     {
       "id": "c_malloc_calloc",
@@ -3260,13 +3155,6 @@
       "is_leaf": false
     },
     {
-      "id": "cda_data_formation",
-      "name": "Multi-dimensional data formation",
-      "source": "syllabus",
-      "course_id": "CSX43",
-      "is_leaf": false
-    },
-    {
       "id": "cda_interpretation",
       "name": "Data interpretation",
       "source": "syllabus",
@@ -3349,13 +3237,6 @@
       "source": "syllabus",
       "course_id": "CSX37",
       "is_leaf": true
-    },
-    {
-      "id": "centroid_inertia",
-      "name": "Centroid and moment of inertia",
-      "source": "syllabus",
-      "course_id": "MEX04",
-      "is_leaf": false
     },
     {
       "id": "centroids",
@@ -3729,13 +3610,6 @@
       "is_leaf": true
     },
     {
-      "id": "cloud_to_edge_motivation",
-      "name": "Cloud limits and the move to edge computing",
-      "source": "syllabus",
-      "course_id": "CSX55",
-      "is_leaf": false
-    },
-    {
       "id": "clr_lalr",
       "name": "Canonical LR(1) and LALR parsing",
       "source": "inferred",
@@ -3932,13 +3806,6 @@
       "is_leaf": false
     },
     {
-      "id": "combinational_design_ee",
-      "name": "Combinational circuit design",
-      "source": "syllabus",
-      "course_id": "EEX02",
-      "is_leaf": false
-    },
-    {
       "id": "combinational_design_process",
       "name": "Designing a combinational circuit from a specification",
       "source": "syllabus",
@@ -3967,13 +3834,6 @@
       "is_leaf": true
     },
     {
-      "id": "community_detection",
-      "name": "Community detection",
-      "source": "syllabus",
-      "course_id": "CSX37",
-      "is_leaf": false
-    },
-    {
       "id": "comparators",
       "name": "Magnitude comparators",
       "source": "inferred",
@@ -3986,13 +3846,6 @@
       "source": "inferred",
       "course_id": "CSX06",
       "is_leaf": true
-    },
-    {
-      "id": "compiler_intro",
-      "name": "Introduction to compilers",
-      "source": "syllabus",
-      "course_id": "CSX22",
-      "is_leaf": false
     },
     {
       "id": "compiler_phases",
@@ -4156,13 +4009,6 @@
       "is_leaf": false
     },
     {
-      "id": "consensus",
-      "name": "Consensus",
-      "source": "inferred",
-      "course_id": "CSX44",
-      "is_leaf": false
-    },
-    {
       "id": "consensus_paxos_raft",
       "name": "Distributed consensus: FLP, Paxos and Raft",
       "source": "syllabus",
@@ -4226,13 +4072,6 @@
       "is_leaf": false
     },
     {
-      "id": "context_sensitive_languages",
-      "name": "Context-sensitive languages",
-      "source": "syllabus",
-      "course_id": "CSX11",
-      "is_leaf": false
-    },
-    {
       "id": "context_switching",
       "name": "Context switching",
       "source": "syllabus",
@@ -4280,13 +4119,6 @@
       "source": "inferred",
       "course_id": "CSX16",
       "is_leaf": true
-    },
-    {
-      "id": "conventional_machining",
-      "name": "Conventional machining",
-      "source": "syllabus",
-      "course_id": "MEX03",
-      "is_leaf": false
     },
     {
       "id": "convex_functions",
@@ -4422,25 +4254,11 @@
       "is_leaf": true
     },
     {
-      "id": "cpu_scheduling",
-      "name": "CPU scheduling algorithms",
-      "source": "syllabus",
-      "course_id": "CSX19",
-      "is_leaf": false
-    },
-    {
       "id": "credible_intervals",
       "name": "Credible intervals",
       "source": "inferred",
       "course_id": "CSX32",
       "is_leaf": true
-    },
-    {
-      "id": "crime_scene_processing",
-      "name": "Processing crime and incident scenes",
-      "source": "syllabus",
-      "course_id": "CSX60",
-      "is_leaf": false
     },
     {
       "id": "critical_points_hessian_test",
@@ -4492,13 +4310,6 @@
       "is_leaf": false
     },
     {
-      "id": "csec_network_security",
-      "name": "Network security",
-      "source": "syllabus",
-      "course_id": "CSX57",
-      "is_leaf": false
-    },
-    {
       "id": "csg",
       "name": "Context-sensitive grammars and languages",
       "source": "syllabus",
@@ -4539,13 +4350,6 @@
       "source": "syllabus",
       "course_id": "CSX25",
       "is_leaf": true
-    },
-    {
-      "id": "cyber_system_security",
-      "name": "Cyber system security",
-      "source": "syllabus",
-      "course_id": "CSX25",
-      "is_leaf": false
     },
     {
       "id": "cybercrime_types",
@@ -4667,13 +4471,6 @@
       "is_leaf": true
     },
     {
-      "id": "data_flow_analysis",
-      "name": "Data-flow analysis",
-      "source": "syllabus",
-      "course_id": "CSX22",
-      "is_leaf": false
-    },
-    {
       "id": "data_flow_diagrams",
       "name": "Data-flow-oriented design with DFDs",
       "source": "syllabus",
@@ -4707,20 +4504,6 @@
       "source": "syllabus",
       "course_id": "CSX12",
       "is_leaf": true
-    },
-    {
-      "id": "data_preprocessing",
-      "name": "Data pre-processing",
-      "source": "syllabus",
-      "course_id": "CSX08",
-      "is_leaf": false
-    },
-    {
-      "id": "data_reduction",
-      "name": "Data reduction",
-      "source": "syllabus",
-      "course_id": "CSX21",
-      "is_leaf": false
     },
     {
       "id": "data_reduction_ensembles",
@@ -4784,13 +4567,6 @@
       "source": "syllabus",
       "course_id": "CSX12",
       "is_leaf": true
-    },
-    {
-      "id": "db_data_mining",
-      "name": "Data mining and analytics",
-      "source": "syllabus",
-      "course_id": "CSX12",
-      "is_leaf": false
     },
     {
       "id": "db_design_implementation",
@@ -4982,13 +4758,6 @@
       "is_leaf": true
     },
     {
-      "id": "decision_trees",
-      "name": "Decision trees",
-      "source": "syllabus",
-      "course_id": "CSX21",
-      "is_leaf": false
-    },
-    {
       "id": "decoder_only_transformer",
       "name": "Decoder-only transformer architecture",
       "source": "syllabus",
@@ -5008,13 +4777,6 @@
       "source": "inferred",
       "course_id": "CSX59",
       "is_leaf": true
-    },
-    {
-      "id": "deep_rl",
-      "name": "Deep reinforcement learning",
-      "source": "syllabus",
-      "course_id": "CSX26",
-      "is_leaf": false
     },
     {
       "id": "defense_methods",
@@ -5098,13 +4860,6 @@
       "name": "Algorithm design paradigms",
       "source": "syllabus",
       "course_id": "CSX06",
-      "is_leaf": false
-    },
-    {
-      "id": "design_patterns",
-      "name": "Design patterns",
-      "source": "syllabus",
-      "course_id": "CSX29",
       "is_leaf": false
     },
     {
@@ -5220,25 +4975,11 @@
       "is_leaf": true
     },
     {
-      "id": "dimensional_modeling",
-      "name": "Dimensional modelling",
-      "source": "syllabus",
-      "course_id": "CSX12",
-      "is_leaf": false
-    },
-    {
       "id": "dimensionality_reduction_intro",
       "name": "Dimensionality reduction with PCA",
       "source": "syllabus",
       "course_id": "CSX08",
       "is_leaf": true
-    },
-    {
-      "id": "diodes",
-      "name": "Diodes",
-      "source": "syllabus",
-      "course_id": "EEX02",
-      "is_leaf": false
     },
     {
       "id": "dirac_notation",
@@ -5458,13 +5199,6 @@
       "is_leaf": false
     },
     {
-      "id": "dl_introduction",
-      "name": "Introduction: the big-data problem and linear algebra review",
-      "source": "syllabus",
-      "course_id": "CSX26",
-      "is_leaf": false
-    },
-    {
       "id": "dl_ml_basics",
       "name": "Feature engineering and ML basics",
       "source": "syllabus",
@@ -5612,13 +5346,6 @@
       "is_leaf": true
     },
     {
-      "id": "drone_applications",
-      "name": "Applications and challenges",
-      "source": "syllabus",
-      "course_id": "CSX54",
-      "is_leaf": false
-    },
-    {
       "id": "drone_challenges",
       "name": "Operational and data-processing challenges",
       "source": "syllabus",
@@ -5759,13 +5486,6 @@
       "is_leaf": true
     },
     {
-      "id": "dynamic_networks",
-      "name": "Dynamic networks, link prediction and social learning",
-      "source": "syllabus",
-      "course_id": "CSX37",
-      "is_leaf": false
-    },
-    {
       "id": "dynamic_programming",
       "name": "Dynamic programming",
       "source": "syllabus",
@@ -5836,13 +5556,6 @@
       "is_leaf": false
     },
     {
-      "id": "edge_infrastructure",
-      "name": "Edge data centres and lightweight edge clouds",
-      "source": "syllabus",
-      "course_id": "CSX55",
-      "is_leaf": false
-    },
-    {
       "id": "edge_innovation_waves",
       "name": "From cloud to edge: waves of innovation",
       "source": "syllabus",
@@ -5899,13 +5612,6 @@
       "is_leaf": true
     },
     {
-      "id": "efficient_sorts",
-      "name": "n log n sorts",
-      "source": "inferred",
-      "course_id": "CSX03",
-      "is_leaf": false
-    },
-    {
       "id": "eigen",
       "name": "Eigenvalues and eigenvectors",
       "source": "syllabus",
@@ -5948,13 +5654,6 @@
       "is_leaf": true
     },
     {
-      "id": "elementary_sorts",
-      "name": "Quadratic sorts",
-      "source": "inferred",
-      "course_id": "CSX03",
-      "is_leaf": false
-    },
-    {
       "id": "elliptic_curves_finite_fields",
       "name": "Elliptic curves over finite fields and point addition",
       "source": "syllabus",
@@ -5983,13 +5682,6 @@
       "is_leaf": true
     },
     {
-      "id": "encapsulation",
-      "name": "Encapsulation and data hiding",
-      "source": "syllabus",
-      "course_id": "CSX29",
-      "is_leaf": false
-    },
-    {
       "id": "encoders_decoders",
       "name": "Encoders, decoders and priority encoders",
       "source": "syllabus",
@@ -6001,13 +5693,6 @@
       "name": "Conic sections and cycloidal curves",
       "source": "syllabus",
       "course_id": "CEX01",
-      "is_leaf": false
-    },
-    {
-      "id": "ensemble_learning",
-      "name": "Ensemble learning",
-      "source": "syllabus",
-      "course_id": "CSX21",
       "is_leaf": false
     },
     {
@@ -6123,13 +5808,6 @@
       "is_leaf": true
     },
     {
-      "id": "estimation",
-      "name": "Parameter estimation",
-      "source": "syllabus",
-      "course_id": "MAX02",
-      "is_leaf": false
-    },
-    {
       "id": "ethereum_evm_gas",
       "name": "Ethereum accounts, the EVM and gas",
       "source": "syllabus",
@@ -6141,13 +5819,6 @@
       "name": "Ethereum, Hyperledger and programming",
       "source": "syllabus",
       "course_id": "CSX44",
-      "is_leaf": false
-    },
-    {
-      "id": "etl",
-      "name": "ETL processes",
-      "source": "syllabus",
-      "course_id": "CSX12",
       "is_leaf": false
     },
     {
@@ -6396,13 +6067,6 @@
       "is_leaf": true
     },
     {
-      "id": "file_format_graphics",
-      "name": "Unknown file formats and graphics files",
-      "source": "syllabus",
-      "course_id": "CSX60",
-      "is_leaf": false
-    },
-    {
       "id": "file_manipulation_scripts",
       "name": "Automating file manipulation and tasks",
       "source": "syllabus",
@@ -6464,20 +6128,6 @@
       "source": "inferred",
       "course_id": "CSX22",
       "is_leaf": true
-    },
-    {
-      "id": "first_order_kr",
-      "name": "First-order logic",
-      "source": "syllabus",
-      "course_id": "CSX13",
-      "is_leaf": false
-    },
-    {
-      "id": "first_order_odes",
-      "name": "First-order ODEs",
-      "source": "syllabus",
-      "course_id": "MAX02",
-      "is_leaf": false
     },
     {
       "id": "first_shell_script",
@@ -6645,13 +6295,6 @@
       "name": "Forensics tools",
       "source": "syllabus",
       "course_id": "CSX60",
-      "is_leaf": false
-    },
-    {
-      "id": "formal_verification",
-      "name": "Formal verification",
-      "source": "syllabus",
-      "course_id": "CSX39",
       "is_leaf": false
     },
     {
@@ -6851,13 +6494,6 @@
       "is_leaf": true
     },
     {
-      "id": "genai_ethics",
-      "name": "Ethical considerations",
-      "source": "syllabus",
-      "course_id": "CSX49",
-      "is_leaf": false
-    },
-    {
       "id": "genai_history_scope",
       "name": "Families of generative models: autoregressive, VAE, GAN and diffusion",
       "source": "inferred",
@@ -7005,25 +6641,11 @@
       "is_leaf": false
     },
     {
-      "id": "gml_tasks",
-      "name": "Machine learning on graphs",
-      "source": "syllabus",
-      "course_id": "CSX40",
-      "is_leaf": false
-    },
-    {
       "id": "gmm_em",
       "name": "Gaussian mixture models and the EM algorithm",
       "source": "inferred",
       "course_id": "CSX35",
       "is_leaf": true
-    },
-    {
-      "id": "gnn",
-      "name": "Graph neural networks",
-      "source": "syllabus",
-      "course_id": "CSX40",
-      "is_leaf": false
     },
     {
       "id": "gomory_cuts",
@@ -7066,13 +6688,6 @@
       "source": "inferred",
       "course_id": "MAX01",
       "is_leaf": true
-    },
-    {
-      "id": "grammar_essentials",
-      "name": "Grammar",
-      "source": "syllabus",
-      "course_id": "HSX01",
-      "is_leaf": false
     },
     {
       "id": "grammar_transformations",
@@ -7173,13 +6788,6 @@
       "is_leaf": true
     },
     {
-      "id": "graph_representation",
-      "name": "Graph representations",
-      "source": "inferred",
-      "course_id": "CSX03",
-      "is_leaf": false
-    },
-    {
       "id": "graph_representation_learning",
       "name": "Node and graph representation learning",
       "source": "syllabus",
@@ -7241,13 +6849,6 @@
       "source": "inferred",
       "course_id": "CSX40",
       "is_leaf": true
-    },
-    {
-      "id": "greedy",
-      "name": "Greedy algorithms",
-      "source": "syllabus",
-      "course_id": "CSX06",
-      "is_leaf": false
     },
     {
       "id": "greedy_best_first",
@@ -7360,13 +6961,6 @@
       "source": "syllabus",
       "course_id": "PHX01",
       "is_leaf": true
-    },
-    {
-      "id": "hadoop_processing",
-      "name": "Data processing with Hadoop",
-      "source": "syllabus",
-      "course_id": "CSX59",
-      "is_leaf": false
     },
     {
       "id": "hamiltonian_cycle",
@@ -7670,13 +7264,6 @@
       "is_leaf": true
     },
     {
-      "id": "hypothesis_testing",
-      "name": "Hypothesis testing",
-      "source": "syllabus",
-      "course_id": "MAX02",
-      "is_leaf": false
-    },
-    {
       "id": "icmp",
       "name": "ICMP, ping and traceroute",
       "source": "inferred",
@@ -7971,13 +7558,6 @@
       "is_leaf": true
     },
     {
-      "id": "intro_classification",
-      "name": "Classification techniques",
-      "source": "syllabus",
-      "course_id": "CSX08",
-      "is_leaf": false
-    },
-    {
       "id": "intserv_diffserv",
       "name": "IntServ with RSVP and DiffServ",
       "source": "inferred",
@@ -8050,13 +7630,6 @@
     {
       "id": "iot_hardware",
       "name": "Sensors, actuators and processors",
-      "source": "syllabus",
-      "course_id": "CSX27",
-      "is_leaf": false
-    },
-    {
-      "id": "iot_intro",
-      "name": "Introduction to IoT",
       "source": "syllabus",
       "course_id": "CSX27",
       "is_leaf": false
@@ -8155,13 +7728,6 @@
     {
       "id": "ir_indexing",
       "name": "Indexing",
-      "source": "syllabus",
-      "course_id": "CSX34",
-      "is_leaf": false
-    },
-    {
-      "id": "ir_intro",
-      "name": "Introduction to information retrieval",
       "source": "syllabus",
       "course_id": "CSX34",
       "is_leaf": false
@@ -8286,13 +7852,6 @@
       "is_leaf": true
     },
     {
-      "id": "key_exchange",
-      "name": "Key exchange",
-      "source": "syllabus",
-      "course_id": "CSX58",
-      "is_leaf": false
-    },
-    {
       "id": "key_value_stores",
       "name": "Key-value stores",
       "source": "syllabus",
@@ -8354,13 +7913,6 @@
       "source": "syllabus",
       "course_id": "CSX08",
       "is_leaf": true
-    },
-    {
-      "id": "kmeans_variants",
-      "name": "k-means and variants",
-      "source": "syllabus",
-      "course_id": "CSX21",
-      "is_leaf": false
     },
     {
       "id": "kmedoids",
@@ -8587,13 +8139,6 @@
       "is_leaf": true
     },
     {
-      "id": "lean_kanban",
-      "name": "Lean and Kanban",
-      "source": "syllabus",
-      "course_id": "CSX30",
-      "is_leaf": false
-    },
-    {
       "id": "lean_principles",
       "name": "Lean principles and eliminating waste",
       "source": "syllabus",
@@ -8755,13 +8300,6 @@
       "is_leaf": false
     },
     {
-      "id": "linear_regression",
-      "name": "Single and multivariate linear regression",
-      "source": "syllabus",
-      "course_id": "CSX21",
-      "is_leaf": false
-    },
-    {
       "id": "linear_regression_gradient_descent",
       "name": "Fitting linear regression by gradient descent",
       "source": "inferred",
@@ -8801,13 +8339,6 @@
       "name": "Sorting in linear time",
       "source": "inferred",
       "course_id": "CSX06",
-      "is_leaf": false
-    },
-    {
-      "id": "linear_transformations",
-      "name": "Linear transformations",
-      "source": "syllabus",
-      "course_id": "MAX01",
       "is_leaf": false
     },
     {
@@ -8851,13 +8382,6 @@
       "source": "syllabus",
       "course_id": "CSX63",
       "is_leaf": true
-    },
-    {
-      "id": "listening_reading",
-      "name": "Listening and reading",
-      "source": "syllabus",
-      "course_id": "HSX01",
-      "is_leaf": false
     },
     {
       "id": "liveness_analysis",
@@ -8916,13 +8440,6 @@
       "is_leaf": false
     },
     {
-      "id": "logic_paradigm",
-      "name": "Logic programming",
-      "source": "syllabus",
-      "course_id": "CSX36",
-      "is_leaf": false
-    },
-    {
       "id": "logical_clocks",
       "name": "Time ordering: Lamport and vector clocks",
       "source": "syllabus",
@@ -8942,13 +8459,6 @@
       "source": "syllabus",
       "course_id": "CSX19",
       "is_leaf": true
-    },
-    {
-      "id": "logistic_regression",
-      "name": "Logistic regression",
-      "source": "syllabus",
-      "course_id": "CSX21",
-      "is_leaf": false
     },
     {
       "id": "logistic_regression_intro",
@@ -9000,32 +8510,11 @@
       "is_leaf": true
     },
     {
-      "id": "lossless_compression",
-      "name": "Lossless compression",
-      "source": "syllabus",
-      "course_id": "CSX38",
-      "is_leaf": false
-    },
-    {
-      "id": "lossy_compression",
-      "name": "Lossy compression",
-      "source": "syllabus",
-      "course_id": "CSX38",
-      "is_leaf": false
-    },
-    {
       "id": "louvain_girvan_newman",
       "name": "Louvain and Girvan-Newman algorithms",
       "source": "inferred",
       "course_id": "CSX37",
       "is_leaf": true
-    },
-    {
-      "id": "lp_applications",
-      "name": "Network LP problems",
-      "source": "syllabus",
-      "course_id": "CSX10",
-      "is_leaf": false
     },
     {
       "id": "lp_formulation",
@@ -9322,13 +8811,6 @@
       "is_leaf": true
     },
     {
-      "id": "mcmc",
-      "name": "Markov chain Monte Carlo",
-      "source": "syllabus",
-      "course_id": "CSX32",
-      "is_leaf": false
-    },
-    {
       "id": "mcmc_diagnostics",
       "name": "Convergence diagnostics: R-hat, effective sample size, trace plots",
       "source": "inferred",
@@ -9581,13 +9063,6 @@
       "is_leaf": true
     },
     {
-      "id": "ml_fundamentals",
-      "name": "Understanding machine learning",
-      "source": "syllabus",
-      "course_id": "CSX21",
-      "is_leaf": false
-    },
-    {
       "id": "ml_imputation",
       "name": "Machine-learning-based imputation",
       "source": "syllabus",
@@ -9630,20 +9105,6 @@
       "is_leaf": false
     },
     {
-      "id": "mm_intro",
-      "name": "Introduction to multimedia systems and data types",
-      "source": "syllabus",
-      "course_id": "CSX38",
-      "is_leaf": false
-    },
-    {
-      "id": "mm_networking",
-      "name": "Multimedia networking and streaming",
-      "source": "syllabus",
-      "course_id": "CSX38",
-      "is_leaf": false
-    },
-    {
       "id": "mm_qos",
       "name": "Quality of service: jitter, buffering and loss",
       "source": "syllabus",
@@ -9672,32 +9133,11 @@
       "is_leaf": true
     },
     {
-      "id": "mm_storage_retrieval",
-      "name": "Multimedia storage and retrieval",
-      "source": "syllabus",
-      "course_id": "CSX38",
-      "is_leaf": false
-    },
-    {
-      "id": "mm_sync_interactivity",
-      "name": "Synchronisation and interactivity",
-      "source": "syllabus",
-      "course_id": "CSX38",
-      "is_leaf": false
-    },
-    {
       "id": "mm_system_components",
       "name": "Components of a multimedia system",
       "source": "syllabus",
       "course_id": "CSX38",
       "is_leaf": true
-    },
-    {
-      "id": "mm_trends",
-      "name": "Applications and trends: VR and AR",
-      "source": "syllabus",
-      "course_id": "CSX38",
-      "is_leaf": false
     },
     {
       "id": "mobile_edge_computing",
@@ -9740,13 +9180,6 @@
       "source": "syllabus",
       "course_id": "CSX32",
       "is_leaf": true
-    },
-    {
-      "id": "model_evaluation",
-      "name": "Model development and evaluation",
-      "source": "syllabus",
-      "course_id": "CSX08",
-      "is_leaf": false
     },
     {
       "id": "model_selection_criteria",
@@ -9980,13 +9413,6 @@
       "is_leaf": true
     },
     {
-      "id": "multivariable_extrema",
-      "name": "Extrema of functions of several variables",
-      "source": "syllabus",
-      "course_id": "MAX01",
-      "is_leaf": false
-    },
-    {
       "id": "multivariate_normal",
       "name": "Multivariate normal distribution theory",
       "source": "syllabus",
@@ -10024,13 +9450,6 @@
     {
       "id": "mv_discriminant",
       "name": "Discriminant analysis and classification theory",
-      "source": "syllabus",
-      "course_id": "CSX48",
-      "is_leaf": false
-    },
-    {
-      "id": "mv_estimation",
-      "name": "Estimation of parameter vectors",
       "source": "syllabus",
       "course_id": "CSX48",
       "is_leaf": false
@@ -10484,13 +9903,6 @@
       "is_leaf": true
     },
     {
-      "id": "oop_intro",
-      "name": "Introduction to object-oriented programming",
-      "source": "syllabus",
-      "course_id": "CSX29",
-      "is_leaf": false
-    },
-    {
       "id": "oop_multithreading",
       "name": "Multithreading with objects: threads, synchronised methods",
       "source": "syllabus",
@@ -10545,13 +9957,6 @@
       "source": "syllabus",
       "course_id": "CSX36",
       "is_leaf": true
-    },
-    {
-      "id": "opinion_dynamics",
-      "name": "Opinion analysis on social networks",
-      "source": "syllabus",
-      "course_id": "CSX37",
-      "is_leaf": false
     },
     {
       "id": "optimization_for_ml",
@@ -10701,13 +10106,6 @@
       "is_leaf": true
     },
     {
-      "id": "outlier_analysis",
-      "name": "Outlier analysis",
-      "source": "syllabus",
-      "course_id": "CSX33",
-      "is_leaf": false
-    },
-    {
       "id": "overfitting_underfitting",
       "name": "Overfitting, underfitting and the bias-variance trade-off",
       "source": "inferred",
@@ -10762,13 +10160,6 @@
       "source": "syllabus",
       "course_id": "CSX30",
       "is_leaf": true
-    },
-    {
-      "id": "pairwise_alignment",
-      "name": "Pairwise alignment",
-      "source": "syllabus",
-      "course_id": "CSX41",
-      "is_leaf": false
     },
     {
       "id": "parallel_complexity",
@@ -11100,13 +10491,6 @@
       "is_leaf": true
     },
     {
-      "id": "pipeline_hazards",
-      "name": "Pipeline hazards",
-      "source": "syllabus",
-      "course_id": "CSX16",
-      "is_leaf": false
-    },
-    {
       "id": "pipelining",
       "name": "Pipelining",
       "source": "syllabus",
@@ -11366,13 +10750,6 @@
       "is_leaf": true
     },
     {
-      "id": "pr_preprocessing",
-      "name": "Pattern extraction and preprocessing",
-      "source": "syllabus",
-      "course_id": "CSX35",
-      "is_leaf": false
-    },
-    {
       "id": "pr_recent_advances",
       "name": "Recent advances",
       "source": "syllabus",
@@ -11420,13 +10797,6 @@
       "source": "syllabus",
       "course_id": "CSX34",
       "is_leaf": true
-    },
-    {
-      "id": "predicate_logic",
-      "name": "Predicates and quantifiers",
-      "source": "syllabus",
-      "course_id": "CSX09",
-      "is_leaf": false
     },
     {
       "id": "preferential_attachment",
@@ -11532,13 +10902,6 @@
       "source": "syllabus",
       "course_id": "CSX50",
       "is_leaf": true
-    },
-    {
-      "id": "probabilistic_models",
-      "name": "Probabilistic models",
-      "source": "syllabus",
-      "course_id": "CSX34",
-      "is_leaf": false
     },
     {
       "id": "probability_axioms",
@@ -11775,20 +11138,6 @@
       "id": "proof_techniques",
       "name": "Proof techniques",
       "source": "syllabus",
-      "course_id": "CSX09",
-      "is_leaf": false
-    },
-    {
-      "id": "propositional_kr",
-      "name": "Propositional logic for knowledge bases",
-      "source": "syllabus",
-      "course_id": "CSX13",
-      "is_leaf": false
-    },
-    {
-      "id": "propositional_logic",
-      "name": "Propositional logic",
-      "source": "inferred",
       "course_id": "CSX09",
       "is_leaf": false
     },
@@ -12094,13 +11443,6 @@
       "is_leaf": true
     },
     {
-      "id": "random_graph_models",
-      "name": "Random graph models",
-      "source": "syllabus",
-      "course_id": "CSX37",
-      "is_leaf": false
-    },
-    {
       "id": "random_graph_properties",
       "name": "Connectivity, diameter and phase transitions in random graphs",
       "source": "syllabus",
@@ -12127,13 +11469,6 @@
       "source": "inferred",
       "course_id": "CSX40",
       "is_leaf": true
-    },
-    {
-      "id": "randomized_algorithms",
-      "name": "Randomized algorithms",
-      "source": "syllabus",
-      "course_id": "CSX06",
-      "is_leaf": false
     },
     {
       "id": "randomized_approximation",
@@ -12420,13 +11755,6 @@
       "name": "Relational model",
       "source": "syllabus",
       "course_id": "CSX12",
-      "is_leaf": false
-    },
-    {
-      "id": "relations",
-      "name": "Relations",
-      "source": "syllabus",
-      "course_id": "CSX09",
       "is_leaf": false
     },
     {
@@ -13088,25 +12416,11 @@
       "is_leaf": true
     },
     {
-      "id": "shallow_embeddings",
-      "name": "Shallow embeddings",
-      "source": "syllabus",
-      "course_id": "CSX40",
-      "is_leaf": false
-    },
-    {
       "id": "sheet_development_cutting",
       "name": "Development and cutting of sheet metal",
       "source": "syllabus",
       "course_id": "MEX03",
       "is_leaf": true
-    },
-    {
-      "id": "sheet_metal_working",
-      "name": "Sheet metal working",
-      "source": "syllabus",
-      "course_id": "MEX03",
-      "is_leaf": false
     },
     {
       "id": "shell_advanced",
@@ -13228,13 +12542,6 @@
       "is_leaf": true
     },
     {
-      "id": "simplex_methods",
-      "name": "Simplex methods",
-      "source": "syllabus",
-      "course_id": "CSX10",
-      "is_leaf": false
-    },
-    {
       "id": "single_cycle_datapath",
       "name": "Single-cycle MIPS datapath",
       "source": "syllabus",
@@ -13254,13 +12561,6 @@
       "source": "syllabus",
       "course_id": "CSX53",
       "is_leaf": true
-    },
-    {
-      "id": "single_variable_limits",
-      "name": "Limits and continuity of one-variable functions",
-      "source": "inferred",
-      "course_id": "MAX01",
-      "is_leaf": false
     },
     {
       "id": "singleton_pattern",
@@ -14152,13 +13452,6 @@
       "is_leaf": true
     },
     {
-      "id": "svm",
-      "name": "Support vector machines",
-      "source": "syllabus",
-      "course_id": "CSX21",
-      "is_leaf": false
-    },
-    {
       "id": "svm_text",
       "name": "SVM for text",
       "source": "syllabus",
@@ -14241,13 +13534,6 @@
       "source": "syllabus",
       "course_id": "MAX01",
       "is_leaf": true
-    },
-    {
-      "id": "tcp",
-      "name": "TCP",
-      "source": "syllabus",
-      "course_id": "CSX20",
-      "is_leaf": false
     },
     {
       "id": "tcp_congestion_control",
@@ -14359,13 +13645,6 @@
       "name": "Clustering and classifying text",
       "source": "syllabus",
       "course_id": "CSX51",
-      "is_leaf": false
-    },
-    {
-      "id": "text_clustering_ir",
-      "name": "Document clustering",
-      "source": "syllabus",
-      "course_id": "CSX34",
       "is_leaf": false
     },
     {
@@ -14649,13 +13928,6 @@
       "is_leaf": true
     },
     {
-      "id": "transactions",
-      "name": "Transactions",
-      "source": "inferred",
-      "course_id": "CSX12",
-      "is_leaf": false
-    },
-    {
       "id": "transfer_function_models",
       "name": "Transfer function model building",
       "source": "syllabus",
@@ -14668,13 +13940,6 @@
       "source": "syllabus",
       "course_id": "CSX26",
       "is_leaf": true
-    },
-    {
-      "id": "transformer",
-      "name": "Transformer",
-      "source": "syllabus",
-      "course_id": "CSX26",
-      "is_leaf": false
     },
     {
       "id": "transformer_blocks",
@@ -14915,13 +14180,6 @@
       "is_leaf": true
     },
     {
-      "id": "uas_intro",
-      "name": "Introduction to unmanned aerial systems",
-      "source": "syllabus",
-      "course_id": "CSX54",
-      "is_leaf": false
-    },
-    {
       "id": "udp",
       "name": "UDP",
       "source": "syllabus",
@@ -15095,13 +14353,6 @@
       "source": "syllabus",
       "course_id": "MAX01",
       "is_leaf": true
-    },
-    {
-      "id": "vector_space_model",
-      "name": "Vector space model",
-      "source": "syllabus",
-      "course_id": "CSX34",
-      "is_leaf": false
     },
     {
       "id": "vector_spaces",
@@ -15433,13 +14684,6 @@
       "is_leaf": false
     },
     {
-      "id": "wireless_phy",
-      "name": "Wireless communication technology and the physical layer",
-      "source": "syllabus",
-      "course_id": "CSX56",
-      "is_leaf": false
-    },
-    {
       "id": "wishart_distribution",
       "name": "Wishart distribution",
       "source": "syllabus",
@@ -15459,13 +14703,6 @@
       "source": "syllabus",
       "course_id": "CSX56",
       "is_leaf": true
-    },
-    {
-      "id": "wlan_frames_services",
-      "name": "802.11 frame structure and WLAN services",
-      "source": "syllabus",
-      "course_id": "CSX56",
-      "is_leaf": false
     },
     {
       "id": "wlan_overview",
@@ -63673,7 +62910,7 @@
     {
       "from": "access_modifiers",
       "type": "part_of",
-      "to": "encapsulation"
+      "to": "inheritance_polymorphism"
     },
     {
       "from": "acf_pacf",
@@ -63683,12 +62920,12 @@
     {
       "from": "acid_properties",
       "type": "part_of",
-      "to": "transactions"
+      "to": "db_administration"
     },
     {
       "from": "acquisition_challenges",
       "type": "part_of",
-      "to": "cda_data_formation"
+      "to": "cda_models"
     },
     {
       "from": "acquisition_methods_tools",
@@ -63698,7 +62935,7 @@
     {
       "from": "acquisition_systems",
       "type": "part_of",
-      "to": "cda_data_formation"
+      "to": "cda_models"
     },
     {
       "from": "acquisition_validation_hashing",
@@ -63723,12 +62960,12 @@
     {
       "from": "active_listening",
       "type": "part_of",
-      "to": "listening_reading"
+      "to": "comprehension_composition"
     },
     {
       "from": "active_passive_voice",
       "type": "part_of",
-      "to": "grammar_essentials"
+      "to": "professional_communication_intro"
     },
     {
       "from": "activity_lifecycle_events",
@@ -63738,7 +62975,7 @@
     {
       "from": "activity_selection",
       "type": "part_of",
-      "to": "greedy"
+      "to": "design_paradigms"
     },
     {
       "from": "actuator_types",
@@ -63773,12 +63010,22 @@
     {
       "from": "adjacency_list",
       "type": "part_of",
-      "to": "graph_representation"
+      "to": "graphs"
+    },
+    {
+      "from": "adjacency_list",
+      "type": "part_of",
+      "to": "gt_review"
     },
     {
       "from": "adjacency_matrix",
       "type": "part_of",
-      "to": "graph_representation"
+      "to": "graphs"
+    },
+    {
+      "from": "adjacency_matrix",
+      "type": "part_of",
+      "to": "gt_review"
     },
     {
       "from": "adt_interface_vs_implementation",
@@ -63796,11 +63043,6 @@
       "to": "professional_communication_intro"
     },
     {
-      "from": "adversarial_search",
-      "type": "part_of",
-      "to": "informed_search"
-    },
-    {
       "from": "aes_internals",
       "type": "part_of",
       "to": "block_ciphers"
@@ -63816,11 +63058,6 @@
       "to": "CSX30"
     },
     {
-      "from": "agile_intro",
-      "type": "part_of",
-      "to": "scrum"
-    },
-    {
       "from": "agile_leadership_metrics",
       "type": "part_of",
       "to": "CSX30"
@@ -63828,7 +63065,7 @@
     {
       "from": "agile_manifesto",
       "type": "part_of",
-      "to": "agile_intro"
+      "to": "scrum"
     },
     {
       "from": "agile_metrics",
@@ -63853,7 +63090,7 @@
     {
       "from": "agile_vs_waterfall",
       "type": "part_of",
-      "to": "agile_intro"
+      "to": "scrum"
     },
     {
       "from": "agricultural_iot",
@@ -63908,22 +63145,12 @@
     {
       "from": "algorithm_specification",
       "type": "part_of",
-      "to": "algorithms_role"
-    },
-    {
-      "from": "algorithms_role",
-      "type": "part_of",
       "to": "analysis_framework"
-    },
-    {
-      "from": "all_pairs_shortest_paths",
-      "type": "part_of",
-      "to": "graph_algorithms"
     },
     {
       "from": "alpha_beta_pruning",
       "type": "part_of",
-      "to": "adversarial_search"
+      "to": "informed_search"
     },
     {
       "from": "alu_design",
@@ -63963,7 +63190,7 @@
     {
       "from": "android_app_deployment",
       "type": "part_of",
-      "to": "android_project"
+      "to": "android_advanced"
     },
     {
       "from": "android_apps",
@@ -63991,11 +63218,6 @@
       "to": "android_intro"
     },
     {
-      "from": "android_project",
-      "type": "part_of",
-      "to": "android_advanced"
-    },
-    {
       "from": "android_shell_integration",
       "type": "part_of",
       "to": "android_advanced"
@@ -64008,7 +63230,7 @@
     {
       "from": "android_testing_debugging",
       "type": "part_of",
-      "to": "android_project"
+      "to": "android_advanced"
     },
     {
       "from": "android_ui_xml_layouts",
@@ -64041,14 +63263,9 @@
       "to": "CSX57"
     },
     {
-      "from": "approximation_algorithms",
-      "type": "part_of",
-      "to": "randomized_approximation"
-    },
-    {
       "from": "approximation_ratio",
       "type": "part_of",
-      "to": "approximation_algorithms"
+      "to": "randomized_approximation"
     },
     {
       "from": "apriori",
@@ -64058,7 +63275,7 @@
     {
       "from": "ar_ma_models",
       "type": "part_of",
-      "to": "arima_family"
+      "to": "ts_models"
     },
     {
       "from": "arch_foundations",
@@ -64073,7 +63290,7 @@
     {
       "from": "area_moment_of_inertia",
       "type": "part_of",
-      "to": "centroid_inertia"
+      "to": "friction"
     },
     {
       "from": "area_study_route_design",
@@ -64088,17 +63305,12 @@
     {
       "from": "arima",
       "type": "part_of",
-      "to": "arima_family"
-    },
-    {
-      "from": "arima_family",
-      "type": "part_of",
       "to": "ts_models"
     },
     {
       "from": "arithmetic_coding",
       "type": "part_of",
-      "to": "lossless_compression"
+      "to": "mm_compression"
     },
     {
       "from": "array_vs_linked_list",
@@ -64118,7 +63330,7 @@
     {
       "from": "assignment_problem",
       "type": "part_of",
-      "to": "lp_applications"
+      "to": "duality_theory"
     },
     {
       "from": "association_rule_mining",
@@ -64128,22 +63340,12 @@
     {
       "from": "association_rules_intro",
       "type": "part_of",
-      "to": "db_data_mining"
+      "to": "dw_advanced"
     },
     {
       "from": "ast_construction",
       "type": "part_of",
       "to": "intermediate_code"
-    },
-    {
-      "from": "asymptotic_notations",
-      "type": "part_of",
-      "to": "analysis_framework"
-    },
-    {
-      "from": "asymptotic_notations",
-      "type": "part_of",
-      "to": "complexity_basics"
     },
     {
       "from": "async_sequential_circuits",
@@ -64168,7 +63370,7 @@
     {
       "from": "audio_compression_mp3",
       "type": "part_of",
-      "to": "lossy_compression"
+      "to": "mm_compression"
     },
     {
       "from": "audio_representation",
@@ -64178,7 +63380,7 @@
     {
       "from": "authenticated_key_agreement",
       "type": "part_of",
-      "to": "key_exchange"
+      "to": "digital_signatures"
     },
     {
       "from": "authn_authz",
@@ -64208,7 +63410,7 @@
     {
       "from": "available_expressions",
       "type": "part_of",
-      "to": "data_flow_analysis"
+      "to": "code_optimization"
     },
     {
       "from": "avl_insert_delete",
@@ -64226,14 +63428,9 @@
       "to": "organic_chemistry"
     },
     {
-      "from": "axial_torsion",
-      "type": "part_of",
-      "to": "stress_strain"
-    },
-    {
       "from": "axially_loaded_members",
       "type": "part_of",
-      "to": "axial_torsion"
+      "to": "stress_strain"
     },
     {
       "from": "b_trees",
@@ -64263,7 +63460,7 @@
     {
       "from": "bagging",
       "type": "part_of",
-      "to": "ensemble_learning"
+      "to": "data_reduction_ensembles"
     },
     {
       "from": "balanced_trees",
@@ -64338,7 +63535,7 @@
     {
       "from": "bayes_in_r",
       "type": "part_of",
-      "to": "bayesian_programming"
+      "to": "bayesian_computation"
     },
     {
       "from": "bayes_minimax_estimators",
@@ -64359,11 +63556,6 @@
       "from": "bayesian_foundations",
       "type": "part_of",
       "to": "CSX32"
-    },
-    {
-      "from": "bayesian_programming",
-      "type": "part_of",
-      "to": "bayesian_computation"
     },
     {
       "from": "bayesian_vs_frequentist",
@@ -64399,6 +63591,11 @@
       "from": "bell_states",
       "type": "part_of",
       "to": "entanglement"
+    },
+    {
+      "from": "bellman_ford",
+      "type": "part_of",
+      "to": "gt_shortest_paths"
     },
     {
       "from": "bellman_ford",
@@ -64443,12 +63640,17 @@
     {
       "from": "bfs_unweighted_shortest_path",
       "type": "part_of",
+      "to": "gt_shortest_paths"
+    },
+    {
+      "from": "bfs_unweighted_shortest_path",
+      "type": "part_of",
       "to": "shortest_paths"
     },
     {
       "from": "bft_consensus",
       "type": "part_of",
-      "to": "consensus"
+      "to": "blockchain_foundations"
     },
     {
       "from": "bgp",
@@ -64458,7 +63660,7 @@
     {
       "from": "bias_fairness_accountability",
       "type": "part_of",
-      "to": "genai_ethics"
+      "to": "prompt_multimodal"
     },
     {
       "from": "bias_variance_decomposition",
@@ -64468,7 +63670,7 @@
     {
       "from": "big_data_motivation",
       "type": "part_of",
-      "to": "dl_introduction"
+      "to": "dl_ml_basics"
     },
     {
       "from": "big_data_warehousing",
@@ -64478,22 +63680,37 @@
     {
       "from": "big_m_two_phase",
       "type": "part_of",
-      "to": "simplex_methods"
+      "to": "linear_programming"
     },
     {
       "from": "big_o",
       "type": "part_of",
-      "to": "asymptotic_notations"
+      "to": "analysis_framework"
+    },
+    {
+      "from": "big_o",
+      "type": "part_of",
+      "to": "complexity_basics"
     },
     {
       "from": "big_omega",
       "type": "part_of",
-      "to": "asymptotic_notations"
+      "to": "analysis_framework"
+    },
+    {
+      "from": "big_omega",
+      "type": "part_of",
+      "to": "complexity_basics"
     },
     {
       "from": "big_theta",
       "type": "part_of",
-      "to": "asymptotic_notations"
+      "to": "analysis_framework"
+    },
+    {
+      "from": "big_theta",
+      "type": "part_of",
+      "to": "complexity_basics"
     },
     {
       "from": "bigdata_analysis_viz",
@@ -64519,11 +63736,6 @@
       "from": "bigdata_ingestion_storage",
       "type": "part_of",
       "to": "CSX59"
-    },
-    {
-      "from": "bigdata_intro",
-      "type": "part_of",
-      "to": "bigdata_architecture"
     },
     {
       "from": "bigdata_ml",
@@ -64553,7 +63765,7 @@
     {
       "from": "bigdata_vs_traditional",
       "type": "part_of",
-      "to": "bigdata_intro"
+      "to": "bigdata_architecture"
     },
     {
       "from": "binary_arithmetic",
@@ -64568,22 +63780,17 @@
     {
       "from": "binary_independence_model",
       "type": "part_of",
-      "to": "probabilistic_models"
+      "to": "ir_models"
+    },
+    {
+      "from": "binary_search",
+      "type": "part_of",
+      "to": "recursion_applications"
     },
     {
       "from": "binary_search",
       "type": "part_of",
       "to": "searching"
-    },
-    {
-      "from": "binary_search_tree",
-      "type": "part_of",
-      "to": "balanced_trees"
-    },
-    {
-      "from": "binary_search_tree",
-      "type": "part_of",
-      "to": "recursion_applications"
     },
     {
       "from": "binary_tree_representation",
@@ -64663,7 +63870,7 @@
     {
       "from": "blast_heuristics",
       "type": "part_of",
-      "to": "pairwise_alignment"
+      "to": "sequence_analysis"
     },
     {
       "from": "bloch_sphere",
@@ -64713,11 +63920,6 @@
     {
       "from": "blockchain_history",
       "type": "part_of",
-      "to": "blockchain_intro"
-    },
-    {
-      "from": "blockchain_intro",
-      "type": "part_of",
       "to": "blockchain_foundations"
     },
     {
@@ -64753,7 +63955,7 @@
     {
       "from": "bm25",
       "type": "part_of",
-      "to": "probabilistic_models"
+      "to": "ir_models"
     },
     {
       "from": "bnb_feature_selection",
@@ -64793,7 +63995,7 @@
     {
       "from": "boosting",
       "type": "part_of",
-      "to": "ensemble_learning"
+      "to": "data_reduction_ensembles"
     },
     {
       "from": "bootstrap_subsampling",
@@ -64823,17 +64025,27 @@
     {
       "from": "bst_delete",
       "type": "part_of",
-      "to": "binary_search_tree"
+      "to": "balanced_trees"
+    },
+    {
+      "from": "bst_delete",
+      "type": "part_of",
+      "to": "recursion_applications"
     },
     {
       "from": "bst_search_insert",
       "type": "part_of",
-      "to": "binary_search_tree"
+      "to": "balanced_trees"
+    },
+    {
+      "from": "bst_search_insert",
+      "type": "part_of",
+      "to": "recursion_applications"
     },
     {
       "from": "bubble_sort",
       "type": "part_of",
-      "to": "elementary_sorts"
+      "to": "sorting"
     },
     {
       "from": "bucket_sort",
@@ -64913,17 +64125,12 @@
     {
       "from": "c_break_continue",
       "type": "part_of",
-      "to": "c_loops"
+      "to": "c_control_flow"
     },
     {
       "from": "c_compile_errors",
       "type": "part_of",
       "to": "c_debugging"
-    },
-    {
-      "from": "c_conditionals",
-      "type": "part_of",
-      "to": "c_control_flow"
     },
     {
       "from": "c_control_flow",
@@ -64983,7 +64190,7 @@
     {
       "from": "c_for_loop",
       "type": "part_of",
-      "to": "c_loops"
+      "to": "c_control_flow"
     },
     {
       "from": "c_formatted_io",
@@ -65008,11 +64215,6 @@
     {
       "from": "c_if_else",
       "type": "part_of",
-      "to": "c_conditionals"
-    },
-    {
-      "from": "c_loops",
-      "type": "part_of",
       "to": "c_control_flow"
     },
     {
@@ -65023,7 +64225,7 @@
     {
       "from": "c_nested_loops",
       "type": "part_of",
-      "to": "c_loops"
+      "to": "c_control_flow"
     },
     {
       "from": "c_operator_precedence",
@@ -65138,7 +64340,7 @@
     {
       "from": "c_switch",
       "type": "part_of",
-      "to": "c_conditionals"
+      "to": "c_control_flow"
     },
     {
       "from": "c_type_conversion",
@@ -65153,7 +64355,7 @@
     {
       "from": "c_while_do_while",
       "type": "part_of",
-      "to": "c_loops"
+      "to": "c_control_flow"
     },
     {
       "from": "cache_basics",
@@ -65236,11 +64438,6 @@
       "to": "CSX43"
     },
     {
-      "from": "cda_data_formation",
-      "type": "part_of",
-      "to": "cda_models"
-    },
-    {
       "from": "cda_interpretation",
       "type": "part_of",
       "to": "CSX43"
@@ -65278,7 +64475,7 @@
     {
       "from": "cdma_ofdm",
       "type": "part_of",
-      "to": "wireless_phy"
+      "to": "wlan_architecture"
     },
     {
       "from": "central_force",
@@ -65306,14 +64503,9 @@
       "to": "sn_node_metrics"
     },
     {
-      "from": "centroid_inertia",
-      "type": "part_of",
-      "to": "friction"
-    },
-    {
       "from": "centroids",
       "type": "part_of",
-      "to": "centroid_inertia"
+      "to": "friction"
     },
     {
       "from": "cfg_design",
@@ -65363,7 +64555,12 @@
     {
       "from": "chi_square_tests",
       "type": "part_of",
-      "to": "hypothesis_testing"
+      "to": "statistics"
+    },
+    {
+      "from": "chi_square_tests",
+      "type": "part_of",
+      "to": "ts_statistics_review"
     },
     {
       "from": "chirality_in_biology",
@@ -65436,14 +64633,24 @@
       "to": "complexity_classes"
     },
     {
+      "from": "class_np",
+      "type": "part_of",
+      "to": "flat_complexity"
+    },
+    {
       "from": "class_p",
       "type": "part_of",
       "to": "complexity_classes"
     },
     {
+      "from": "class_p",
+      "type": "part_of",
+      "to": "flat_complexity"
+    },
+    {
       "from": "classes_objects_methods",
       "type": "part_of",
-      "to": "oop_intro"
+      "to": "oop_classes_objects"
     },
     {
       "from": "classic_sync_problems",
@@ -65468,7 +64675,12 @@
     {
       "from": "classification_metrics",
       "type": "part_of",
-      "to": "model_evaluation"
+      "to": "data_science_pipeline"
+    },
+    {
+      "from": "client_server_p2p",
+      "type": "part_of",
+      "to": "cloud_intro"
     },
     {
       "from": "client_server_p2p",
@@ -65478,12 +64690,17 @@
     {
       "from": "clippers_clampers",
       "type": "part_of",
-      "to": "diodes"
+      "to": "electronic_devices"
     },
     {
       "from": "clique_problem",
       "type": "part_of",
       "to": "complexity_classes"
+    },
+    {
+      "from": "clique_problem",
+      "type": "part_of",
+      "to": "flat_complexity"
     },
     {
       "from": "clock_synchronization",
@@ -65548,7 +64765,7 @@
     {
       "from": "cloud_latency_rtt_limits",
       "type": "part_of",
-      "to": "cloud_to_edge_motivation"
+      "to": "edge_architectures"
     },
     {
       "from": "cloud_platforms",
@@ -65584,11 +64801,6 @@
       "from": "cloud_to_edge",
       "type": "part_of",
       "to": "cloud_advanced"
-    },
-    {
-      "from": "cloud_to_edge_motivation",
-      "type": "part_of",
-      "to": "edge_architectures"
     },
     {
       "from": "clr_lalr",
@@ -65731,14 +64943,9 @@
       "to": "CSX07"
     },
     {
-      "from": "combinational_design_ee",
-      "type": "part_of",
-      "to": "digital_basics_ee"
-    },
-    {
       "from": "combinational_design_process",
       "type": "part_of",
-      "to": "combinational_design_ee"
+      "to": "digital_basics_ee"
     },
     {
       "from": "combinatorial_problem_modelling",
@@ -65756,11 +64963,6 @@
       "to": "technical_communication"
     },
     {
-      "from": "community_detection",
-      "type": "part_of",
-      "to": "sn_processing"
-    },
-    {
       "from": "comparators",
       "type": "part_of",
       "to": "combinational_circuits"
@@ -65771,19 +64973,14 @@
       "to": "linear_time_sorting"
     },
     {
-      "from": "compiler_intro",
+      "from": "compiler_phases",
       "type": "part_of",
       "to": "lexical_analysis"
     },
     {
-      "from": "compiler_phases",
-      "type": "part_of",
-      "to": "compiler_intro"
-    },
-    {
       "from": "compiler_vs_interpreter",
       "type": "part_of",
-      "to": "compiler_intro"
+      "to": "lexical_analysis"
     },
     {
       "from": "compiler_vs_interpreter",
@@ -65816,11 +65013,6 @@
       "to": "CSX06"
     },
     {
-      "from": "complexity_classes",
-      "type": "part_of",
-      "to": "flat_complexity"
-    },
-    {
       "from": "complexity_metrics",
       "type": "part_of",
       "to": "software_evaluation"
@@ -65843,7 +65035,7 @@
     {
       "from": "concurrency_control_locking",
       "type": "part_of",
-      "to": "transactions"
+      "to": "db_administration"
     },
     {
       "from": "conditional_probability_bayes",
@@ -65863,12 +65055,12 @@
     {
       "from": "confidence_intervals",
       "type": "part_of",
-      "to": "estimation"
+      "to": "statistics"
     },
     {
       "from": "confidence_regions",
       "type": "part_of",
-      "to": "mv_estimation"
+      "to": "mv_hypothesis_testing"
     },
     {
       "from": "conformational_analysis",
@@ -65893,7 +65085,7 @@
     {
       "from": "connectives_truth_tables",
       "type": "part_of",
-      "to": "propositional_logic"
+      "to": "logic_and_proofs"
     },
     {
       "from": "conops",
@@ -65904,11 +65096,6 @@
       "from": "conops_risk",
       "type": "part_of",
       "to": "CSX54"
-    },
-    {
-      "from": "consensus",
-      "type": "part_of",
-      "to": "blockchain_foundations"
     },
     {
       "from": "consensus_paxos_raft",
@@ -65948,7 +65135,7 @@
     {
       "from": "contagion_opinion_formation",
       "type": "part_of",
-      "to": "opinion_dynamics"
+      "to": "social_dynamics"
     },
     {
       "from": "containers_docker",
@@ -65968,17 +65155,12 @@
     {
       "from": "content_based_retrieval",
       "type": "part_of",
-      "to": "mm_storage_retrieval"
+      "to": "mm_delivery"
     },
     {
       "from": "context_free_languages",
       "type": "part_of",
       "to": "CSX11"
-    },
-    {
-      "from": "context_sensitive_languages",
-      "type": "part_of",
-      "to": "turing_machines"
     },
     {
       "from": "context_switching",
@@ -65993,7 +65175,7 @@
     {
       "from": "continuity_one_var",
       "type": "part_of",
-      "to": "single_variable_limits"
+      "to": "differential_calculus"
     },
     {
       "from": "continuous_distributions",
@@ -66013,12 +65195,7 @@
     {
       "from": "control_hazards_branch_prediction",
       "type": "part_of",
-      "to": "pipeline_hazards"
-    },
-    {
-      "from": "conventional_machining",
-      "type": "part_of",
-      "to": "cnc_machining"
+      "to": "pipelining"
     },
     {
       "from": "convex_functions",
@@ -66063,7 +65240,7 @@
     {
       "from": "coordination_cooperation",
       "type": "part_of",
-      "to": "opinion_dynamics"
+      "to": "social_dynamics"
     },
     {
       "from": "correlation_sampling",
@@ -66073,7 +65250,7 @@
     {
       "from": "cosine_similarity_ranking",
       "type": "part_of",
-      "to": "vector_space_model"
+      "to": "ir_models"
     },
     {
       "from": "countability",
@@ -66121,24 +65298,14 @@
       "to": "basic_computer_organization"
     },
     {
-      "from": "cpu_scheduling",
-      "type": "part_of",
-      "to": "processes"
-    },
-    {
       "from": "credible_intervals",
       "type": "part_of",
       "to": "single_parameter_models"
     },
     {
-      "from": "crime_scene_processing",
-      "type": "part_of",
-      "to": "data_acquisition"
-    },
-    {
       "from": "critical_points_hessian_test",
       "type": "part_of",
-      "to": "multivariable_extrema"
+      "to": "two_variable_functions"
     },
     {
       "from": "critical_section_problem",
@@ -66149,11 +65316,6 @@
       "from": "crypto_basics",
       "type": "part_of",
       "to": "CSX25"
-    },
-    {
-      "from": "crypto_basics",
-      "type": "part_of",
-      "to": "application_security_privacy"
     },
     {
       "from": "crypto_hash_properties",
@@ -66176,14 +65338,9 @@
       "to": "CSX57"
     },
     {
-      "from": "csec_network_security",
-      "type": "part_of",
-      "to": "os_security"
-    },
-    {
       "from": "csg",
       "type": "part_of",
-      "to": "context_sensitive_languages"
+      "to": "turing_machines"
     },
     {
       "from": "csp",
@@ -66209,11 +65366,6 @@
       "from": "cyber_law",
       "type": "part_of",
       "to": "cybersecurity_intro"
-    },
-    {
-      "from": "cyber_system_security",
-      "type": "part_of",
-      "to": "network_security"
     },
     {
       "from": "cybercrime_types",
@@ -66273,12 +65425,12 @@
     {
       "from": "data_cleaning_integration",
       "type": "part_of",
-      "to": "dm_preprocessing"
+      "to": "data_warehousing"
     },
     {
       "from": "data_cleaning_integration",
       "type": "part_of",
-      "to": "etl"
+      "to": "dm_preprocessing"
     },
     {
       "from": "data_collection",
@@ -66306,11 +65458,6 @@
       "to": "system_analysis"
     },
     {
-      "from": "data_flow_analysis",
-      "type": "part_of",
-      "to": "code_optimization"
-    },
-    {
       "from": "data_flow_diagrams",
       "type": "part_of",
       "to": "design_methodologies"
@@ -66323,7 +65470,7 @@
     {
       "from": "data_hazards_forwarding",
       "type": "part_of",
-      "to": "pipeline_hazards"
+      "to": "pipelining"
     },
     {
       "from": "data_hiding_steganography",
@@ -66333,22 +65480,7 @@
     {
       "from": "data_mining_overview",
       "type": "part_of",
-      "to": "db_data_mining"
-    },
-    {
-      "from": "data_preprocessing",
-      "type": "part_of",
-      "to": "cda_statistical_signal"
-    },
-    {
-      "from": "data_preprocessing",
-      "type": "part_of",
-      "to": "data_science_pipeline"
-    },
-    {
-      "from": "data_reduction",
-      "type": "part_of",
-      "to": "data_reduction_ensembles"
+      "to": "dw_advanced"
     },
     {
       "from": "data_reduction_ensembles",
@@ -66396,11 +65528,6 @@
       "to": "db_introduction"
     },
     {
-      "from": "db_data_mining",
-      "type": "part_of",
-      "to": "dw_advanced"
-    },
-    {
       "from": "db_design_implementation",
       "type": "part_of",
       "to": "CSX12"
@@ -66434,11 +65561,6 @@
       "from": "dc_architectures",
       "type": "part_of",
       "to": "CSX62"
-    },
-    {
-      "from": "dc_architectures",
-      "type": "part_of",
-      "to": "cloud_intro"
     },
     {
       "from": "dc_case_studies",
@@ -66488,7 +65610,7 @@
     {
       "from": "dct_transform_coding",
       "type": "part_of",
-      "to": "lossy_compression"
+      "to": "mm_compression"
     },
     {
       "from": "ddpm_training_sampling",
@@ -66523,7 +65645,7 @@
     {
       "from": "decentralization_trust",
       "type": "part_of",
-      "to": "blockchain_intro"
+      "to": "blockchain_foundations"
     },
     {
       "from": "decision_boundaries",
@@ -66538,17 +65660,7 @@
     {
       "from": "decision_tree_intro",
       "type": "part_of",
-      "to": "intro_classification"
-    },
-    {
-      "from": "decision_trees",
-      "type": "part_of",
-      "to": "classification"
-    },
-    {
-      "from": "decision_trees",
-      "type": "part_of",
-      "to": "dm_classification"
+      "to": "ml_intro"
     },
     {
       "from": "decoder_only_transformer",
@@ -66564,11 +65676,6 @@
       "from": "deep_learning_big_data",
       "type": "part_of",
       "to": "bigdata_ml"
-    },
-    {
-      "from": "deep_rl",
-      "type": "part_of",
-      "to": "dl_advanced"
     },
     {
       "from": "defense_methods",
@@ -66636,11 +65743,6 @@
       "to": "CSX06"
     },
     {
-      "from": "design_patterns",
-      "type": "part_of",
-      "to": "oo_design"
-    },
-    {
       "from": "determinants",
       "type": "part_of",
       "to": "matrix_algebra"
@@ -66693,7 +65795,7 @@
     {
       "from": "diffie_hellman",
       "type": "part_of",
-      "to": "key_exchange"
+      "to": "digital_signatures"
     },
     {
       "from": "diffusion_attention",
@@ -66718,27 +65820,17 @@
     {
       "from": "dijkstra",
       "type": "part_of",
+      "to": "gt_shortest_paths"
+    },
+    {
+      "from": "dijkstra",
+      "type": "part_of",
       "to": "shortest_paths"
-    },
-    {
-      "from": "dimensional_modeling",
-      "type": "part_of",
-      "to": "data_warehousing"
-    },
-    {
-      "from": "dimensional_modeling",
-      "type": "part_of",
-      "to": "dm_warehousing"
     },
     {
       "from": "dimensionality_reduction_intro",
       "type": "part_of",
       "to": "ml_intro"
-    },
-    {
-      "from": "diodes",
-      "type": "part_of",
-      "to": "electronic_devices"
     },
     {
       "from": "dirac_notation",
@@ -66818,7 +65910,7 @@
     {
       "from": "distance_density_outliers",
       "type": "part_of",
-      "to": "outlier_analysis"
+      "to": "dm_advanced"
     },
     {
       "from": "distance_metrics",
@@ -66893,6 +65985,11 @@
     {
       "from": "divisibility_gcd",
       "type": "part_of",
+      "to": "crypto_math"
+    },
+    {
+      "from": "divisibility_gcd",
+      "type": "part_of",
       "to": "number_theory"
     },
     {
@@ -66904,11 +66001,6 @@
       "from": "dl_intro",
       "type": "part_of",
       "to": "CSX08"
-    },
-    {
-      "from": "dl_introduction",
-      "type": "part_of",
-      "to": "dl_ml_basics"
     },
     {
       "from": "dl_ml_basics",
@@ -66993,7 +66085,7 @@
     {
       "from": "dqn",
       "type": "part_of",
-      "to": "deep_rl"
+      "to": "dl_advanced"
     },
     {
       "from": "drafting_tools_sheets",
@@ -67013,17 +66105,12 @@
     {
       "from": "drone_application_domains",
       "type": "part_of",
-      "to": "drone_applications"
-    },
-    {
-      "from": "drone_applications",
-      "type": "part_of",
       "to": "drone_mission_planning"
     },
     {
       "from": "drone_challenges",
       "type": "part_of",
-      "to": "drone_applications"
+      "to": "drone_mission_planning"
     },
     {
       "from": "drone_data_links",
@@ -67063,7 +66150,7 @@
     {
       "from": "drone_types_missions",
       "type": "part_of",
-      "to": "uas_intro"
+      "to": "drone_design_comms"
     },
     {
       "from": "dropout",
@@ -67121,11 +66208,6 @@
       "to": "inheritance_polymorphism"
     },
     {
-      "from": "dynamic_networks",
-      "type": "part_of",
-      "to": "social_dynamics"
-    },
-    {
       "from": "dynamic_programming",
       "type": "part_of",
       "to": "CSX06"
@@ -67168,7 +66250,7 @@
     {
       "from": "edge_data_centers",
       "type": "part_of",
-      "to": "edge_infrastructure"
+      "to": "edge_distributed_concepts"
     },
     {
       "from": "edge_distributed_concepts",
@@ -67176,14 +66258,9 @@
       "to": "CSX55"
     },
     {
-      "from": "edge_infrastructure",
-      "type": "part_of",
-      "to": "edge_distributed_concepts"
-    },
-    {
       "from": "edge_innovation_waves",
       "type": "part_of",
-      "to": "cloud_to_edge_motivation"
+      "to": "edge_architectures"
     },
     {
       "from": "edge_ml",
@@ -67221,11 +66298,6 @@
       "to": "edge_architectures"
     },
     {
-      "from": "efficient_sorts",
-      "type": "part_of",
-      "to": "sorting"
-    },
-    {
       "from": "eigen",
       "type": "part_of",
       "to": "MAX01"
@@ -67256,11 +66328,6 @@
       "to": "matrix_algebra"
     },
     {
-      "from": "elementary_sorts",
-      "type": "part_of",
-      "to": "sorting"
-    },
-    {
       "from": "elliptic_curves_finite_fields",
       "type": "part_of",
       "to": "crypto_math"
@@ -67281,14 +66348,9 @@
       "to": "specialized_forensics"
     },
     {
-      "from": "encapsulation",
-      "type": "part_of",
-      "to": "inheritance_polymorphism"
-    },
-    {
       "from": "encoders_decoders",
       "type": "part_of",
-      "to": "combinational_design_ee"
+      "to": "digital_basics_ee"
     },
     {
       "from": "encoders_decoders",
@@ -67301,14 +66363,9 @@
       "to": "CEX01"
     },
     {
-      "from": "ensemble_learning",
-      "type": "part_of",
-      "to": "data_reduction_ensembles"
-    },
-    {
       "from": "entailment_model_checking",
       "type": "part_of",
-      "to": "propositional_kr"
+      "to": "knowledge_representation"
     },
     {
       "from": "entanglement",
@@ -67318,7 +66375,7 @@
     {
       "from": "entropy_information",
       "type": "part_of",
-      "to": "lossless_compression"
+      "to": "mm_compression"
     },
     {
       "from": "environment_properties",
@@ -67338,7 +66395,7 @@
     {
       "from": "equivalence_relations",
       "type": "part_of",
-      "to": "relations"
+      "to": "sets_relations_functions"
     },
     {
       "from": "equivalent_force_systems",
@@ -67373,12 +66430,17 @@
     {
       "from": "erdos_renyi",
       "type": "part_of",
+      "to": "gml_generative"
+    },
+    {
+      "from": "erdos_renyi",
+      "type": "part_of",
       "to": "gt_random_graphs"
     },
     {
       "from": "erdos_renyi",
       "type": "part_of",
-      "to": "random_graph_models"
+      "to": "network_models"
     },
     {
       "from": "error_detection",
@@ -67391,11 +66453,6 @@
       "to": "logic_minimization_advanced"
     },
     {
-      "from": "estimation",
-      "type": "part_of",
-      "to": "statistics"
-    },
-    {
       "from": "ethereum_evm_gas",
       "type": "part_of",
       "to": "ethereum_hyperledger"
@@ -67406,14 +66463,9 @@
       "to": "CSX44"
     },
     {
-      "from": "etl",
-      "type": "part_of",
-      "to": "data_warehousing"
-    },
-    {
       "from": "etl_pipeline",
       "type": "part_of",
-      "to": "etl"
+      "to": "data_warehousing"
     },
     {
       "from": "euler_cauchy_reduction_of_order",
@@ -67443,7 +66495,7 @@
     {
       "from": "exact_equations_integrating_factor",
       "type": "part_of",
-      "to": "first_order_odes"
+      "to": "ordinary_differential_equations"
     },
     {
       "from": "exceptions",
@@ -67498,17 +66550,27 @@
     {
       "from": "fact_dimension_tables",
       "type": "part_of",
-      "to": "dimensional_modeling"
+      "to": "data_warehousing"
+    },
+    {
+      "from": "fact_dimension_tables",
+      "type": "part_of",
+      "to": "dm_warehousing"
     },
     {
       "from": "factory_pattern",
       "type": "part_of",
-      "to": "design_patterns"
+      "to": "oo_design"
     },
     {
       "from": "failure_detection_recovery",
       "type": "part_of",
       "to": "dc_fault_tolerance"
+    },
+    {
+      "from": "failure_timing_models",
+      "type": "part_of",
+      "to": "cloud_intro"
     },
     {
       "from": "failure_timing_models",
@@ -67528,7 +66590,7 @@
     {
       "from": "fcfs_sjf_srtf",
       "type": "part_of",
-      "to": "cpu_scheduling"
+      "to": "processes"
     },
     {
       "from": "feasibility_analysis",
@@ -67548,7 +66610,12 @@
     {
       "from": "feature_scaling_encoding",
       "type": "part_of",
-      "to": "data_preprocessing"
+      "to": "cda_statistical_signal"
+    },
+    {
+      "from": "feature_scaling_encoding",
+      "type": "part_of",
+      "to": "data_science_pipeline"
     },
     {
       "from": "feature_selection",
@@ -67558,7 +66625,7 @@
     {
       "from": "feature_selection_methods",
       "type": "part_of",
-      "to": "data_reduction"
+      "to": "data_reduction_ensembles"
     },
     {
       "from": "feedforward_networks",
@@ -67569,6 +66636,11 @@
       "from": "feistel_des",
       "type": "part_of",
       "to": "block_ciphers"
+    },
+    {
+      "from": "fermat_euler",
+      "type": "part_of",
+      "to": "crypto_math"
     },
     {
       "from": "fermat_euler",
@@ -67596,11 +66668,6 @@
       "to": "file_systems"
     },
     {
-      "from": "file_format_graphics",
-      "type": "part_of",
-      "to": "forensics_tools"
-    },
-    {
       "from": "file_manipulation_scripts",
       "type": "part_of",
       "to": "shell_practical"
@@ -67613,7 +66680,7 @@
     {
       "from": "file_signatures_carving",
       "type": "part_of",
-      "to": "file_format_graphics"
+      "to": "forensics_tools"
     },
     {
       "from": "file_systems",
@@ -67638,27 +66705,17 @@
     {
       "from": "firewalls_ids",
       "type": "part_of",
-      "to": "csec_network_security"
+      "to": "network_security"
     },
     {
       "from": "firewalls_ids",
       "type": "part_of",
-      "to": "network_security"
+      "to": "os_security"
     },
     {
       "from": "first_follow_sets",
       "type": "part_of",
       "to": "top_down_parsing"
-    },
-    {
-      "from": "first_order_kr",
-      "type": "part_of",
-      "to": "knowledge_representation"
-    },
-    {
-      "from": "first_order_odes",
-      "type": "part_of",
-      "to": "ordinary_differential_equations"
     },
     {
       "from": "first_shell_script",
@@ -67668,7 +66725,7 @@
     {
       "from": "five_vs",
       "type": "part_of",
-      "to": "bigdata_intro"
+      "to": "bigdata_architecture"
     },
     {
       "from": "flat_complexity",
@@ -67698,6 +66755,11 @@
     {
       "from": "flow_networks",
       "type": "part_of",
+      "to": "co_combinatorial"
+    },
+    {
+      "from": "flow_networks",
+      "type": "part_of",
       "to": "max_flow"
     },
     {
@@ -67708,7 +66770,7 @@
     {
       "from": "floyd_warshall",
       "type": "part_of",
-      "to": "all_pairs_shortest_paths"
+      "to": "graph_algorithms"
     },
     {
       "from": "floyd_warshall",
@@ -67728,17 +66790,22 @@
     {
       "from": "fol_inference",
       "type": "part_of",
-      "to": "first_order_kr"
+      "to": "knowledge_representation"
     },
     {
       "from": "fol_representation",
       "type": "part_of",
-      "to": "first_order_kr"
+      "to": "knowledge_representation"
     },
     {
       "from": "force_vectors_moments",
       "type": "part_of",
       "to": "rigid_body_statics"
+    },
+    {
+      "from": "ford_fulkerson_edmonds_karp",
+      "type": "part_of",
+      "to": "co_combinatorial"
     },
     {
       "from": "ford_fulkerson_edmonds_karp",
@@ -67796,14 +66863,9 @@
       "to": "CSX60"
     },
     {
-      "from": "formal_verification",
-      "type": "part_of",
-      "to": "verification_validation"
-    },
-    {
       "from": "forward_backward_chaining",
       "type": "part_of",
-      "to": "propositional_kr"
+      "to": "knowledge_representation"
     },
     {
       "from": "forward_reverse_diffusion",
@@ -67823,7 +66885,7 @@
     {
       "from": "fractional_knapsack",
       "type": "part_of",
-      "to": "greedy"
+      "to": "design_paradigms"
     },
     {
       "from": "frame_allocation_thrashing",
@@ -67923,7 +66985,7 @@
     {
       "from": "gat",
       "type": "part_of",
-      "to": "gnn"
+      "to": "graph_representation_learning"
     },
     {
       "from": "gate_delay_simulation",
@@ -67933,17 +66995,12 @@
     {
       "from": "gcn",
       "type": "part_of",
-      "to": "gnn"
+      "to": "graph_representation_learning"
     },
     {
       "from": "gdpr_ccpa",
       "type": "part_of",
       "to": "bigdata_cloud_security"
-    },
-    {
-      "from": "genai_ethics",
-      "type": "part_of",
-      "to": "prompt_multimodal"
     },
     {
       "from": "genai_history_scope",
@@ -67958,7 +67015,7 @@
     {
       "from": "genai_privacy_security",
       "type": "part_of",
-      "to": "genai_ethics"
+      "to": "prompt_multimodal"
     },
     {
       "from": "generalised_coordinates_phase_space",
@@ -68018,12 +67075,12 @@
     {
       "from": "getters_setters_invariants",
       "type": "part_of",
-      "to": "encapsulation"
+      "to": "inheritance_polymorphism"
     },
     {
       "from": "gibbs_sampling",
       "type": "part_of",
-      "to": "mcmc"
+      "to": "bayesian_computation"
     },
     {
       "from": "gis_analysis",
@@ -68051,19 +67108,9 @@
       "to": "CSX40"
     },
     {
-      "from": "gml_tasks",
-      "type": "part_of",
-      "to": "spectral_graph_analysis"
-    },
-    {
       "from": "gmm_em",
       "type": "part_of",
       "to": "pr_clustering"
-    },
-    {
-      "from": "gnn",
-      "type": "part_of",
-      "to": "graph_representation_learning"
     },
     {
       "from": "gomory_cuts",
@@ -68094,11 +67141,6 @@
       "from": "gram_schmidt_qr",
       "type": "part_of",
       "to": "orthogonality"
-    },
-    {
-      "from": "grammar_essentials",
-      "type": "part_of",
-      "to": "professional_communication_intro"
     },
     {
       "from": "grammar_transformations",
@@ -68158,7 +67200,7 @@
     {
       "from": "graph_ml_tasks",
       "type": "part_of",
-      "to": "gml_tasks"
+      "to": "spectral_graph_analysis"
     },
     {
       "from": "graph_partitioning",
@@ -68168,22 +67210,12 @@
     {
       "from": "graph_pooling_readout",
       "type": "part_of",
-      "to": "gnn"
+      "to": "graph_representation_learning"
     },
     {
       "from": "graph_processing_pregel",
       "type": "part_of",
       "to": "bigdata_ml"
-    },
-    {
-      "from": "graph_representation",
-      "type": "part_of",
-      "to": "graphs"
-    },
-    {
-      "from": "graph_representation",
-      "type": "part_of",
-      "to": "gt_review"
     },
     {
       "from": "graph_representation_learning",
@@ -68223,7 +67255,7 @@
     {
       "from": "graphics_recovery_copyright",
       "type": "part_of",
-      "to": "file_format_graphics"
+      "to": "forensics_tools"
     },
     {
       "from": "graphs",
@@ -68238,12 +67270,7 @@
     {
       "from": "graphsage",
       "type": "part_of",
-      "to": "gnn"
-    },
-    {
-      "from": "greedy",
-      "type": "part_of",
-      "to": "design_paradigms"
+      "to": "graph_representation_learning"
     },
     {
       "from": "greedy_best_first",
@@ -68253,7 +67280,7 @@
     {
       "from": "greedy_choice_property",
       "type": "part_of",
-      "to": "greedy"
+      "to": "design_paradigms"
     },
     {
       "from": "grid_approximation",
@@ -68278,7 +67305,12 @@
     {
       "from": "growth_rate_ordering",
       "type": "part_of",
-      "to": "asymptotic_notations"
+      "to": "analysis_framework"
+    },
+    {
+      "from": "growth_rate_ordering",
+      "type": "part_of",
+      "to": "complexity_basics"
     },
     {
       "from": "gru",
@@ -68326,11 +67358,6 @@
       "to": "rigid_body_dynamics"
     },
     {
-      "from": "hadoop_processing",
-      "type": "part_of",
-      "to": "spark_processing"
-    },
-    {
       "from": "hamiltonian_cycle",
       "type": "part_of",
       "to": "backtracking"
@@ -68338,7 +67365,7 @@
     {
       "from": "hamiltonian_monte_carlo",
       "type": "part_of",
-      "to": "mcmc"
+      "to": "bayesian_computation"
     },
     {
       "from": "hamming_code",
@@ -68348,7 +67375,7 @@
     {
       "from": "handcrafted_graph_features",
       "type": "part_of",
-      "to": "gml_tasks"
+      "to": "spectral_graph_analysis"
     },
     {
       "from": "handshaking_degree",
@@ -68363,7 +67390,7 @@
     {
       "from": "hardware_security",
       "type": "part_of",
-      "to": "cyber_system_security"
+      "to": "network_security"
     },
     {
       "from": "hardwired_control",
@@ -68384,6 +67411,11 @@
       "from": "hash_security_properties",
       "type": "part_of",
       "to": "hash_mac"
+    },
+    {
+      "from": "hashes_macs_signatures",
+      "type": "part_of",
+      "to": "application_security_privacy"
     },
     {
       "from": "hashes_macs_signatures",
@@ -68418,7 +67450,7 @@
     {
       "from": "heap_sort",
       "type": "part_of",
-      "to": "efficient_sorts"
+      "to": "sorting"
     },
     {
       "from": "heterogeneous_networks",
@@ -68453,7 +67485,7 @@
     {
       "from": "hierarchical_document_clustering",
       "type": "part_of",
-      "to": "text_clustering_ir"
+      "to": "text_classification_ir"
     },
     {
       "from": "hierarchical_models",
@@ -68498,7 +67530,7 @@
     {
       "from": "hoare_logic",
       "type": "part_of",
-      "to": "formal_verification"
+      "to": "verification_validation"
     },
     {
       "from": "homogeneous_constant_coeff",
@@ -68538,7 +67570,7 @@
     {
       "from": "hypermedia_interactive",
       "type": "part_of",
-      "to": "mm_sync_interactivity"
+      "to": "mm_delivery"
     },
     {
       "from": "hypervisors_vm_management",
@@ -68548,15 +67580,10 @@
     {
       "from": "hypotheses_errors",
       "type": "part_of",
-      "to": "hypothesis_testing"
-    },
-    {
-      "from": "hypothesis_testing",
-      "type": "part_of",
       "to": "statistics"
     },
     {
-      "from": "hypothesis_testing",
+      "from": "hypotheses_errors",
       "type": "part_of",
       "to": "ts_statistics_review"
     },
@@ -68568,7 +67595,7 @@
     {
       "from": "identifying_digital_evidence",
       "type": "part_of",
-      "to": "crime_scene_processing"
+      "to": "data_acquisition"
     },
     {
       "from": "ieee_802154_zigbee",
@@ -68673,7 +67700,7 @@
     {
       "from": "insertion_sort",
       "type": "part_of",
-      "to": "elementary_sorts"
+      "to": "sorting"
     },
     {
       "from": "instruction_codes_formats",
@@ -68771,11 +67798,6 @@
       "to": "academic_professional_writing"
     },
     {
-      "from": "intro_classification",
-      "type": "part_of",
-      "to": "ml_intro"
-    },
-    {
       "from": "intserv_diffserv",
       "type": "part_of",
       "to": "network_qos"
@@ -68808,7 +67830,7 @@
     {
       "from": "iot_architecture_layers",
       "type": "part_of",
-      "to": "iot_intro"
+      "to": "iot_hardware"
     },
     {
       "from": "iot_boards",
@@ -68836,14 +67858,9 @@
       "to": "CSX27"
     },
     {
-      "from": "iot_intro",
-      "type": "part_of",
-      "to": "iot_hardware"
-    },
-    {
       "from": "iot_predecessors",
       "type": "part_of",
-      "to": "iot_intro"
+      "to": "iot_hardware"
     },
     {
       "from": "iot_processing_topologies",
@@ -68916,11 +67933,6 @@
       "to": "CSX34"
     },
     {
-      "from": "ir_intro",
-      "type": "part_of",
-      "to": "ir_indexing"
-    },
-    {
       "from": "ir_models",
       "type": "part_of",
       "to": "CSX34"
@@ -68928,12 +67940,12 @@
     {
       "from": "ir_terminology",
       "type": "part_of",
-      "to": "ir_intro"
+      "to": "ir_indexing"
     },
     {
       "from": "ir_vs_ie",
       "type": "part_of",
-      "to": "ir_intro"
+      "to": "ir_indexing"
     },
     {
       "from": "isa_assembly",
@@ -68963,7 +67975,7 @@
     {
       "from": "jpeg",
       "type": "part_of",
-      "to": "lossy_compression"
+      "to": "mm_compression"
     },
     {
       "from": "k_core_degeneracy",
@@ -68983,12 +67995,12 @@
     {
       "from": "kanban_boards_wip",
       "type": "part_of",
-      "to": "lean_kanban"
+      "to": "extreme_programming"
     },
     {
       "from": "karger_min_cut",
       "type": "part_of",
-      "to": "randomized_algorithms"
+      "to": "randomized_approximation"
     },
     {
       "from": "kepler_orbits",
@@ -69008,12 +68020,7 @@
     {
       "from": "kernel_trick",
       "type": "part_of",
-      "to": "svm"
-    },
-    {
-      "from": "key_exchange",
-      "type": "part_of",
-      "to": "digital_signatures"
+      "to": "classification"
     },
     {
       "from": "key_value_stores",
@@ -69043,17 +68050,27 @@
     {
       "from": "kmeans_algorithm",
       "type": "part_of",
-      "to": "kmeans_variants"
+      "to": "dm_clustering"
+    },
+    {
+      "from": "kmeans_algorithm",
+      "type": "part_of",
+      "to": "unsupervised_learning"
     },
     {
       "from": "kmeans_documents",
       "type": "part_of",
-      "to": "text_clustering_ir"
+      "to": "text_classification_ir"
     },
     {
       "from": "kmeans_init_choosing_k",
       "type": "part_of",
-      "to": "kmeans_variants"
+      "to": "dm_clustering"
+    },
+    {
+      "from": "kmeans_init_choosing_k",
+      "type": "part_of",
+      "to": "unsupervised_learning"
     },
     {
       "from": "kmeans_intro",
@@ -69061,19 +68078,14 @@
       "to": "ml_intro"
     },
     {
-      "from": "kmeans_variants",
+      "from": "kmedoids",
       "type": "part_of",
       "to": "dm_clustering"
     },
     {
-      "from": "kmeans_variants",
-      "type": "part_of",
-      "to": "unsupervised_learning"
-    },
-    {
       "from": "kmedoids",
       "type": "part_of",
-      "to": "kmeans_variants"
+      "to": "unsupervised_learning"
     },
     {
       "from": "kmp",
@@ -69093,7 +68105,7 @@
     {
       "from": "knn_classifier",
       "type": "part_of",
-      "to": "intro_classification"
+      "to": "ml_intro"
     },
     {
       "from": "knn_text",
@@ -69118,7 +68130,12 @@
     {
       "from": "kronecker_graphs",
       "type": "part_of",
-      "to": "random_graph_models"
+      "to": "gml_generative"
+    },
+    {
+      "from": "kronecker_graphs",
+      "type": "part_of",
+      "to": "network_models"
     },
     {
       "from": "kruskal_mst",
@@ -69158,7 +68175,7 @@
     {
       "from": "lagrange_multipliers",
       "type": "part_of",
-      "to": "multivariable_extrema"
+      "to": "two_variable_functions"
     },
     {
       "from": "lagrangian_duality",
@@ -69188,7 +68205,7 @@
     {
       "from": "las_vegas_monte_carlo",
       "type": "part_of",
-      "to": "randomized_algorithms"
+      "to": "randomized_approximation"
     },
     {
       "from": "lasso_sparse_recovery",
@@ -69208,7 +68225,7 @@
     {
       "from": "lathe_operations",
       "type": "part_of",
-      "to": "conventional_machining"
+      "to": "cnc_machining"
     },
     {
       "from": "lattices_fixpoints",
@@ -69223,7 +68240,7 @@
     {
       "from": "lda_fisher",
       "type": "part_of",
-      "to": "data_reduction"
+      "to": "data_reduction_ensembles"
     },
     {
       "from": "lda_qda_gaussian",
@@ -69246,14 +68263,9 @@
       "to": "network_qos"
     },
     {
-      "from": "lean_kanban",
-      "type": "part_of",
-      "to": "extreme_programming"
-    },
-    {
       "from": "lean_principles",
       "type": "part_of",
-      "to": "lean_kanban"
+      "to": "extreme_programming"
     },
     {
       "from": "learned_compression",
@@ -69273,7 +68285,12 @@
     {
       "from": "least_squares_normal_equation",
       "type": "part_of",
-      "to": "linear_regression"
+      "to": "dl_ml_basics"
+    },
+    {
+      "from": "least_squares_normal_equation",
+      "type": "part_of",
+      "to": "regression"
     },
     {
       "from": "legendre_polynomials",
@@ -69313,12 +68330,12 @@
     {
       "from": "lightweight_edge_clouds",
       "type": "part_of",
-      "to": "edge_infrastructure"
+      "to": "edge_distributed_concepts"
     },
     {
       "from": "limit_epsilon_delta",
       "type": "part_of",
-      "to": "single_variable_limits"
+      "to": "differential_calculus"
     },
     {
       "from": "limiting_reagent_yield",
@@ -69343,7 +68360,7 @@
     {
       "from": "linear_bounded_automata",
       "type": "part_of",
-      "to": "context_sensitive_languages"
+      "to": "turing_machines"
     },
     {
       "from": "linear_discriminants_perceptron",
@@ -69363,7 +68380,7 @@
     {
       "from": "linear_map_definition",
       "type": "part_of",
-      "to": "linear_transformations"
+      "to": "vector_spaces"
     },
     {
       "from": "linear_programming",
@@ -69371,24 +68388,24 @@
       "to": "CSX10"
     },
     {
-      "from": "linear_regression",
+      "from": "linear_regression_gradient_descent",
       "type": "part_of",
       "to": "dl_ml_basics"
     },
     {
-      "from": "linear_regression",
-      "type": "part_of",
-      "to": "regression"
-    },
-    {
       "from": "linear_regression_gradient_descent",
       "type": "part_of",
-      "to": "linear_regression"
+      "to": "regression"
     },
     {
       "from": "linear_regression_intro",
       "type": "part_of",
       "to": "ml_intro"
+    },
+    {
+      "from": "linear_search",
+      "type": "part_of",
+      "to": "recursion_applications"
     },
     {
       "from": "linear_search",
@@ -69411,11 +68428,6 @@
       "to": "CSX06"
     },
     {
-      "from": "linear_transformations",
-      "type": "part_of",
-      "to": "vector_spaces"
-    },
-    {
       "from": "link_layer",
       "type": "part_of",
       "to": "CSX20"
@@ -69423,7 +68435,7 @@
     {
       "from": "link_prediction",
       "type": "part_of",
-      "to": "dynamic_networks"
+      "to": "social_dynamics"
     },
     {
       "from": "link_state_routing",
@@ -69451,14 +68463,9 @@
       "to": "pram_algorithms"
     },
     {
-      "from": "listening_reading",
-      "type": "part_of",
-      "to": "comprehension_composition"
-    },
-    {
       "from": "liveness_analysis",
       "type": "part_of",
-      "to": "data_flow_analysis"
+      "to": "code_optimization"
     },
     {
       "from": "ll1_parsing",
@@ -69496,11 +68503,6 @@
       "to": "CSX07"
     },
     {
-      "from": "logic_paradigm",
-      "type": "part_of",
-      "to": "pl_paradigms"
-    },
-    {
       "from": "logical_clocks",
       "type": "part_of",
       "to": "cloud_distributed_algorithms"
@@ -69518,7 +68520,7 @@
     {
       "from": "logical_equivalence",
       "type": "part_of",
-      "to": "propositional_logic"
+      "to": "logic_and_proofs"
     },
     {
       "from": "logical_physical_addresses",
@@ -69526,19 +68528,9 @@
       "to": "memory_management"
     },
     {
-      "from": "logistic_regression",
-      "type": "part_of",
-      "to": "dl_ml_basics"
-    },
-    {
-      "from": "logistic_regression",
-      "type": "part_of",
-      "to": "regression"
-    },
-    {
       "from": "logistic_regression_intro",
       "type": "part_of",
-      "to": "intro_classification"
+      "to": "ml_intro"
     },
     {
       "from": "longest_common_subsequence",
@@ -69558,7 +68550,7 @@
     {
       "from": "loop_invariants",
       "type": "part_of",
-      "to": "algorithms_role"
+      "to": "analysis_framework"
     },
     {
       "from": "lorentz_transformation",
@@ -69571,24 +68563,9 @@
       "to": "feedforward_networks"
     },
     {
-      "from": "lossless_compression",
-      "type": "part_of",
-      "to": "mm_compression"
-    },
-    {
-      "from": "lossy_compression",
-      "type": "part_of",
-      "to": "mm_compression"
-    },
-    {
       "from": "louvain_girvan_newman",
       "type": "part_of",
-      "to": "community_detection"
-    },
-    {
-      "from": "lp_applications",
-      "type": "part_of",
-      "to": "duality_theory"
+      "to": "sn_processing"
     },
     {
       "from": "lp_formulation",
@@ -69613,7 +68590,7 @@
     {
       "from": "lp_special_cases",
       "type": "part_of",
-      "to": "simplex_methods"
+      "to": "linear_programming"
     },
     {
       "from": "lp_standard_form",
@@ -69718,7 +68695,7 @@
     {
       "from": "mapreduce_jobs",
       "type": "part_of",
-      "to": "hadoop_processing"
+      "to": "spark_processing"
     },
     {
       "from": "marginal_posteriors_nuisance",
@@ -69728,7 +68705,7 @@
     {
       "from": "markov_chains_basics",
       "type": "part_of",
-      "to": "mcmc"
+      "to": "bayesian_computation"
     },
     {
       "from": "master_theorem",
@@ -69763,7 +68740,7 @@
     {
       "from": "matrix_factorization_embeddings",
       "type": "part_of",
-      "to": "shallow_embeddings"
+      "to": "graph_representation_learning"
     },
     {
       "from": "matrix_inverse",
@@ -69773,7 +68750,7 @@
     {
       "from": "matrix_of_linear_map",
       "type": "part_of",
-      "to": "linear_transformations"
+      "to": "vector_spaces"
     },
     {
       "from": "matrix_operations",
@@ -69796,7 +68773,7 @@
       "to": "CSX46"
     },
     {
-      "from": "max_flow",
+      "from": "max_flow_min_cut",
       "type": "part_of",
       "to": "co_combinatorial"
     },
@@ -69813,12 +68790,7 @@
     {
       "from": "max_margin_classifier",
       "type": "part_of",
-      "to": "svm"
-    },
-    {
-      "from": "maximum_likelihood",
-      "type": "part_of",
-      "to": "estimation"
+      "to": "classification"
     },
     {
       "from": "maximum_likelihood",
@@ -69826,19 +68798,19 @@
       "to": "statistical_theory"
     },
     {
+      "from": "maximum_likelihood",
+      "type": "part_of",
+      "to": "statistics"
+    },
+    {
       "from": "maximum_subarray",
       "type": "part_of",
       "to": "divide_and_conquer"
     },
     {
-      "from": "mcmc",
-      "type": "part_of",
-      "to": "bayesian_computation"
-    },
-    {
       "from": "mcmc_diagnostics",
       "type": "part_of",
-      "to": "mcmc"
+      "to": "bayesian_computation"
     },
     {
       "from": "md5_sha",
@@ -69848,7 +68820,7 @@
     {
       "from": "mdp_basics",
       "type": "part_of",
-      "to": "deep_rl"
+      "to": "dl_advanced"
     },
     {
       "from": "mean_vector_sampling",
@@ -69893,7 +68865,7 @@
     {
       "from": "merge_sort",
       "type": "part_of",
-      "to": "efficient_sorts"
+      "to": "sorting"
     },
     {
       "from": "merkle_trees",
@@ -69903,7 +68875,7 @@
     {
       "from": "message_passing",
       "type": "part_of",
-      "to": "gnn"
+      "to": "graph_representation_learning"
     },
     {
       "from": "message_passing_dc",
@@ -69923,12 +68895,12 @@
     {
       "from": "metric_tsp_approx",
       "type": "part_of",
-      "to": "approximation_algorithms"
+      "to": "randomized_approximation"
     },
     {
       "from": "metropolis_hastings",
       "type": "part_of",
-      "to": "mcmc"
+      "to": "bayesian_computation"
     },
     {
       "from": "michelson_morley_postulates",
@@ -69943,12 +68915,17 @@
     {
       "from": "middleware_distributed_objects",
       "type": "part_of",
+      "to": "cloud_intro"
+    },
+    {
+      "from": "middleware_distributed_objects",
+      "type": "part_of",
       "to": "dc_architectures"
     },
     {
       "from": "milling_indexing",
       "type": "part_of",
-      "to": "conventional_machining"
+      "to": "cnc_machining"
     },
     {
       "from": "min_cost_perfect_matching",
@@ -69958,7 +68935,7 @@
     {
       "from": "minimax",
       "type": "part_of",
-      "to": "adversarial_search"
+      "to": "informed_search"
     },
     {
       "from": "minimum_description_length",
@@ -70018,7 +68995,12 @@
     {
       "from": "missing_values_outliers",
       "type": "part_of",
-      "to": "data_preprocessing"
+      "to": "cda_statistical_signal"
+    },
+    {
+      "from": "missing_values_outliers",
+      "type": "part_of",
+      "to": "data_science_pipeline"
     },
     {
       "from": "mixed_strategies",
@@ -70032,11 +69014,6 @@
     },
     {
       "from": "ml_definition_tasks",
-      "type": "part_of",
-      "to": "ml_fundamentals"
-    },
-    {
-      "from": "ml_fundamentals",
       "type": "part_of",
       "to": "generalization"
     },
@@ -70063,7 +69040,7 @@
     {
       "from": "mm_data_types",
       "type": "part_of",
-      "to": "mm_intro"
+      "to": "mm_representation"
     },
     {
       "from": "mm_delivery",
@@ -70071,19 +69048,9 @@
       "to": "CSX38"
     },
     {
-      "from": "mm_intro",
-      "type": "part_of",
-      "to": "mm_representation"
-    },
-    {
-      "from": "mm_networking",
-      "type": "part_of",
-      "to": "mm_delivery"
-    },
-    {
       "from": "mm_qos",
       "type": "part_of",
-      "to": "mm_networking"
+      "to": "mm_delivery"
     },
     {
       "from": "mm_representation",
@@ -70093,32 +69060,17 @@
     {
       "from": "mm_security",
       "type": "part_of",
-      "to": "mm_trends"
-    },
-    {
-      "from": "mm_storage_media",
-      "type": "part_of",
-      "to": "mm_storage_retrieval"
-    },
-    {
-      "from": "mm_storage_retrieval",
-      "type": "part_of",
       "to": "mm_delivery"
     },
     {
-      "from": "mm_sync_interactivity",
+      "from": "mm_storage_media",
       "type": "part_of",
       "to": "mm_delivery"
     },
     {
       "from": "mm_system_components",
       "type": "part_of",
-      "to": "mm_intro"
-    },
-    {
-      "from": "mm_trends",
-      "type": "part_of",
-      "to": "mm_delivery"
+      "to": "mm_representation"
     },
     {
       "from": "mobile_edge_computing",
@@ -70133,7 +69085,7 @@
     {
       "from": "mobile_security",
       "type": "part_of",
-      "to": "cyber_system_security"
+      "to": "network_security"
     },
     {
       "from": "model_checking_evaluation",
@@ -70143,17 +69095,12 @@
     {
       "from": "model_checking_intro",
       "type": "part_of",
-      "to": "formal_verification"
+      "to": "verification_validation"
     },
     {
       "from": "model_comparison_waic_loo",
       "type": "part_of",
       "to": "model_checking_evaluation"
-    },
-    {
-      "from": "model_evaluation",
-      "type": "part_of",
-      "to": "data_science_pipeline"
     },
     {
       "from": "model_selection_criteria",
@@ -70168,6 +69115,11 @@
     {
       "from": "modular_arithmetic_ops",
       "type": "part_of",
+      "to": "crypto_math"
+    },
+    {
+      "from": "modular_arithmetic_ops",
+      "type": "part_of",
       "to": "number_theory"
     },
     {
@@ -70178,12 +69130,17 @@
     {
       "from": "modular_inverse_crt",
       "type": "part_of",
+      "to": "crypto_math"
+    },
+    {
+      "from": "modular_inverse_crt",
+      "type": "part_of",
       "to": "number_theory"
     },
     {
       "from": "modularity",
       "type": "part_of",
-      "to": "community_detection"
+      "to": "sn_processing"
     },
     {
       "from": "molecular_biology_basics",
@@ -70263,7 +69220,7 @@
     {
       "from": "multilevel_queue_scheduling",
       "type": "part_of",
-      "to": "cpu_scheduling"
+      "to": "processes"
     },
     {
       "from": "multimodal_models",
@@ -70321,11 +69278,6 @@
       "to": "two_variable_functions"
     },
     {
-      "from": "multivariable_extrema",
-      "type": "part_of",
-      "to": "two_variable_functions"
-    },
-    {
       "from": "multivariate_normal",
       "type": "part_of",
       "to": "CSX48"
@@ -70343,7 +69295,7 @@
     {
       "from": "mux_demux",
       "type": "part_of",
-      "to": "combinational_design_ee"
+      "to": "digital_basics_ee"
     },
     {
       "from": "mux_demux",
@@ -70361,11 +69313,6 @@
       "to": "CSX48"
     },
     {
-      "from": "mv_estimation",
-      "type": "part_of",
-      "to": "mv_hypothesis_testing"
-    },
-    {
       "from": "mv_hypothesis_testing",
       "type": "part_of",
       "to": "CSX48"
@@ -70373,7 +69320,7 @@
     {
       "from": "mv_mle",
       "type": "part_of",
-      "to": "mv_estimation"
+      "to": "mv_hypothesis_testing"
     },
     {
       "from": "mv_probability_inequalities",
@@ -70433,22 +69380,22 @@
     {
       "from": "needleman_wunsch",
       "type": "part_of",
-      "to": "pairwise_alignment"
+      "to": "sequence_analysis"
     },
     {
       "from": "nested_quantifiers",
       "type": "part_of",
-      "to": "predicate_logic"
-    },
-    {
-      "from": "network_attacks",
-      "type": "part_of",
-      "to": "csec_network_security"
+      "to": "logic_and_proofs"
     },
     {
       "from": "network_attacks",
       "type": "part_of",
       "to": "network_security"
+    },
+    {
+      "from": "network_attacks",
+      "type": "part_of",
+      "to": "os_security"
     },
     {
       "from": "network_edge_core",
@@ -70611,9 +69558,19 @@
       "to": "complexity_classes"
     },
     {
+      "from": "np_complete",
+      "type": "part_of",
+      "to": "flat_complexity"
+    },
+    {
       "from": "np_hard",
       "type": "part_of",
       "to": "complexity_classes"
+    },
+    {
+      "from": "np_hard",
+      "type": "part_of",
+      "to": "flat_complexity"
     },
     {
       "from": "number_systems_codes",
@@ -70626,11 +69583,6 @@
       "to": "CSX09"
     },
     {
-      "from": "number_theory",
-      "type": "part_of",
-      "to": "crypto_math"
-    },
-    {
       "from": "object_lifecycle_memory",
       "type": "part_of",
       "to": "oop_classes_objects"
@@ -70638,7 +69590,7 @@
     {
       "from": "observer_pattern",
       "type": "part_of",
-      "to": "design_patterns"
+      "to": "oo_design"
     },
     {
       "from": "ode_systems",
@@ -70648,7 +69600,12 @@
     {
       "from": "olap_operations",
       "type": "part_of",
-      "to": "dimensional_modeling"
+      "to": "data_warehousing"
+    },
+    {
+      "from": "olap_operations",
+      "type": "part_of",
+      "to": "dm_warehousing"
     },
     {
       "from": "oltp_vs_olap",
@@ -70696,11 +69653,6 @@
       "to": "oop_exceptions_io"
     },
     {
-      "from": "oop_intro",
-      "type": "part_of",
-      "to": "oop_classes_objects"
-    },
-    {
       "from": "oop_multithreading",
       "type": "part_of",
       "to": "oop_advanced"
@@ -70739,11 +69691,6 @@
       "from": "operational_semantics",
       "type": "part_of",
       "to": "pl_semantics_case_study"
-    },
-    {
-      "from": "opinion_dynamics",
-      "type": "part_of",
-      "to": "social_dynamics"
     },
     {
       "from": "optimization_for_ml",
@@ -70851,19 +69798,14 @@
       "to": "information_diffusion"
     },
     {
-      "from": "outlier_analysis",
+      "from": "overfitting_underfitting",
       "type": "part_of",
-      "to": "dm_advanced"
+      "to": "data_science_pipeline"
     },
     {
       "from": "overfitting_underfitting",
       "type": "part_of",
       "to": "generalization"
-    },
-    {
-      "from": "overfitting_underfitting",
-      "type": "part_of",
-      "to": "model_evaluation"
     },
     {
       "from": "p2p_applications",
@@ -70899,11 +69841,6 @@
       "from": "pair_programming",
       "type": "part_of",
       "to": "extreme_programming"
-    },
-    {
-      "from": "pairwise_alignment",
-      "type": "part_of",
-      "to": "sequence_analysis"
     },
     {
       "from": "parallel_complexity",
@@ -70988,7 +69925,7 @@
     {
       "from": "partial_orders",
       "type": "part_of",
-      "to": "relations"
+      "to": "sets_relations_functions"
     },
     {
       "from": "partial_pooling",
@@ -71033,7 +69970,7 @@
     {
       "from": "pattern_representation",
       "type": "part_of",
-      "to": "pr_preprocessing"
+      "to": "pr_intro"
     },
     {
       "from": "pav_flow_analysis",
@@ -71048,7 +69985,7 @@
     {
       "from": "pca",
       "type": "part_of",
-      "to": "data_reduction"
+      "to": "data_reduction_ensembles"
     },
     {
       "from": "pda",
@@ -71128,12 +70065,12 @@
     {
       "from": "picard_iteration",
       "type": "part_of",
-      "to": "first_order_odes"
+      "to": "ordinary_differential_equations"
     },
     {
       "from": "pig_workflows",
       "type": "part_of",
-      "to": "hadoop_processing"
+      "to": "spark_processing"
     },
     {
       "from": "pigeonhole_principle",
@@ -71142,11 +70079,6 @@
     },
     {
       "from": "pipeline_basics",
-      "type": "part_of",
-      "to": "pipelining"
-    },
-    {
-      "from": "pipeline_hazards",
       "type": "part_of",
       "to": "pipelining"
     },
@@ -71228,12 +70160,12 @@
     {
       "from": "pn_diode_zener",
       "type": "part_of",
-      "to": "diodes"
+      "to": "electronic_devices"
     },
     {
       "from": "point_estimation_unbiased",
       "type": "part_of",
-      "to": "estimation"
+      "to": "statistics"
     },
     {
       "from": "point_interval_forecasts",
@@ -71271,6 +70203,11 @@
       "to": "complexity_classes"
     },
     {
+      "from": "polynomial_reductions",
+      "type": "part_of",
+      "to": "flat_complexity"
+    },
+    {
       "from": "pooling",
       "type": "part_of",
       "to": "cnn"
@@ -71283,7 +70220,7 @@
     {
       "from": "positional_encoding",
       "type": "part_of",
-      "to": "transformer"
+      "to": "dl_advanced"
     },
     {
       "from": "post_correspondence_problem",
@@ -71343,11 +70280,6 @@
     {
       "from": "pr_normalization_noise",
       "type": "part_of",
-      "to": "pr_preprocessing"
-    },
-    {
-      "from": "pr_preprocessing",
-      "type": "part_of",
       "to": "pr_intro"
     },
     {
@@ -71386,14 +70318,14 @@
       "to": "ir_evaluation"
     },
     {
-      "from": "predicate_logic",
+      "from": "preferential_attachment",
       "type": "part_of",
-      "to": "logic_and_proofs"
+      "to": "gml_generative"
     },
     {
       "from": "preferential_attachment",
       "type": "part_of",
-      "to": "random_graph_models"
+      "to": "network_models"
     },
     {
       "from": "preorder_traversal",
@@ -71423,7 +70355,7 @@
     {
       "from": "primality_testing",
       "type": "part_of",
-      "to": "randomized_algorithms"
+      "to": "randomized_approximation"
     },
     {
       "from": "primitive_recursive_functions",
@@ -71443,7 +70375,7 @@
     {
       "from": "priority_round_robin",
       "type": "part_of",
-      "to": "cpu_scheduling"
+      "to": "processes"
     },
     {
       "from": "privacy_preserving_dm",
@@ -71464,11 +70396,6 @@
       "from": "probabilistic_graphical_models",
       "type": "part_of",
       "to": "parametric_methods"
-    },
-    {
-      "from": "probabilistic_models",
-      "type": "part_of",
-      "to": "ir_models"
     },
     {
       "from": "probability_axioms",
@@ -71498,7 +70425,7 @@
     {
       "from": "procedural_vs_oop",
       "type": "part_of",
-      "to": "oop_intro"
+      "to": "oop_classes_objects"
     },
     {
       "from": "process_concept",
@@ -71608,12 +70535,12 @@
     {
       "from": "prolog_facts_rules",
       "type": "part_of",
-      "to": "logic_paradigm"
+      "to": "pl_paradigms"
     },
     {
       "from": "prolog_unification_backtracking",
       "type": "part_of",
-      "to": "logic_paradigm"
+      "to": "pl_paradigms"
     },
     {
       "from": "prompt_engineering",
@@ -71633,27 +70560,17 @@
     {
       "from": "proof_of_stake",
       "type": "part_of",
-      "to": "consensus"
+      "to": "blockchain_foundations"
     },
     {
       "from": "proof_of_work",
       "type": "part_of",
-      "to": "consensus"
+      "to": "blockchain_foundations"
     },
     {
       "from": "proof_techniques",
       "type": "part_of",
       "to": "CSX09"
-    },
-    {
-      "from": "propositional_kr",
-      "type": "part_of",
-      "to": "knowledge_representation"
-    },
-    {
-      "from": "propositional_logic",
-      "type": "part_of",
-      "to": "logic_and_proofs"
     },
     {
       "from": "protection_access_matrix",
@@ -71698,6 +70615,11 @@
     {
       "from": "public_key_basics",
       "type": "part_of",
+      "to": "application_security_privacy"
+    },
+    {
+      "from": "public_key_basics",
+      "type": "part_of",
       "to": "crypto_basics"
     },
     {
@@ -71723,6 +70645,11 @@
     {
       "from": "push_relabel",
       "type": "part_of",
+      "to": "co_combinatorial"
+    },
+    {
+      "from": "push_relabel",
+      "type": "part_of",
       "to": "max_flow"
     },
     {
@@ -71733,7 +70660,7 @@
     {
       "from": "q_learning",
       "type": "part_of",
-      "to": "deep_rl"
+      "to": "dl_advanced"
     },
     {
       "from": "q_sphere_quantum_data_structures",
@@ -71748,7 +70675,7 @@
     {
       "from": "quantifiers",
       "type": "part_of",
-      "to": "predicate_logic"
+      "to": "logic_and_proofs"
     },
     {
       "from": "quantum_algorithms",
@@ -71838,7 +70765,7 @@
     {
       "from": "quick_sort",
       "type": "part_of",
-      "to": "efficient_sorts"
+      "to": "sorting"
     },
     {
       "from": "quine_mccluskey",
@@ -71881,16 +70808,6 @@
       "to": "gt_random_graphs"
     },
     {
-      "from": "random_graph_models",
-      "type": "part_of",
-      "to": "gml_generative"
-    },
-    {
-      "from": "random_graph_models",
-      "type": "part_of",
-      "to": "network_models"
-    },
-    {
       "from": "random_graph_properties",
       "type": "part_of",
       "to": "gt_random_graphs"
@@ -71908,12 +70825,7 @@
     {
       "from": "random_walk_embeddings",
       "type": "part_of",
-      "to": "shallow_embeddings"
-    },
-    {
-      "from": "randomized_algorithms",
-      "type": "part_of",
-      "to": "randomized_approximation"
+      "to": "graph_representation_learning"
     },
     {
       "from": "randomized_approximation",
@@ -71923,17 +70835,17 @@
     {
       "from": "randomized_quicksort",
       "type": "part_of",
-      "to": "randomized_algorithms"
+      "to": "randomized_approximation"
     },
     {
       "from": "range_null_space",
       "type": "part_of",
-      "to": "linear_transformations"
+      "to": "vector_spaces"
     },
     {
       "from": "rank_nullity",
       "type": "part_of",
-      "to": "linear_transformations"
+      "to": "vector_spaces"
     },
     {
       "from": "ranked_evaluation",
@@ -71948,12 +70860,12 @@
     {
       "from": "reaching_definitions",
       "type": "part_of",
-      "to": "data_flow_analysis"
+      "to": "code_optimization"
     },
     {
       "from": "reading_comprehension",
       "type": "part_of",
-      "to": "listening_reading"
+      "to": "comprehension_composition"
     },
     {
       "from": "recognizable_decidable",
@@ -71973,7 +70885,7 @@
     {
       "from": "rectifiers",
       "type": "part_of",
-      "to": "diodes"
+      "to": "electronic_devices"
     },
     {
       "from": "recurrence_from_code",
@@ -72063,7 +70975,7 @@
     {
       "from": "regression_metrics",
       "type": "part_of",
-      "to": "model_evaluation"
+      "to": "data_science_pipeline"
     },
     {
       "from": "regular_closure_properties",
@@ -72093,12 +71005,12 @@
     {
       "from": "relation_closures",
       "type": "part_of",
-      "to": "all_pairs_shortest_paths"
+      "to": "graph_algorithms"
     },
     {
       "from": "relation_closures",
       "type": "part_of",
-      "to": "relations"
+      "to": "sets_relations_functions"
     },
     {
       "from": "relation_extraction",
@@ -72108,7 +71020,7 @@
     {
       "from": "relation_properties",
       "type": "part_of",
-      "to": "relations"
+      "to": "sets_relations_functions"
     },
     {
       "from": "relational_algebra",
@@ -72124,11 +71036,6 @@
       "from": "relational_model",
       "type": "part_of",
       "to": "CSX12"
-    },
-    {
-      "from": "relations",
-      "type": "part_of",
-      "to": "sets_relations_functions"
     },
     {
       "from": "relations_keys",
@@ -72183,7 +71090,7 @@
     {
       "from": "resolution_propositional",
       "type": "part_of",
-      "to": "propositional_kr"
+      "to": "knowledge_representation"
     },
     {
       "from": "retargetable_codegen",
@@ -72198,7 +71105,7 @@
     {
       "from": "revised_simplex",
       "type": "part_of",
-      "to": "simplex_methods"
+      "to": "linear_programming"
     },
     {
       "from": "rfid_nfc",
@@ -72328,12 +71235,12 @@
     {
       "from": "rules_of_inference",
       "type": "part_of",
-      "to": "propositional_logic"
+      "to": "logic_and_proofs"
     },
     {
       "from": "run_length_lzw",
       "type": "part_of",
-      "to": "lossless_compression"
+      "to": "mm_compression"
     },
     {
       "from": "runtime_environment",
@@ -72358,7 +71265,7 @@
     {
       "from": "sarima",
       "type": "part_of",
-      "to": "arima_family"
+      "to": "ts_models"
     },
     {
       "from": "scalability_patterns",
@@ -72378,7 +71285,7 @@
     {
       "from": "scheduling_criteria",
       "type": "part_of",
-      "to": "cpu_scheduling"
+      "to": "processes"
     },
     {
       "from": "schema_design_practice",
@@ -72431,11 +71338,6 @@
       "to": "CSX03"
     },
     {
-      "from": "searching",
-      "type": "part_of",
-      "to": "recursion_applications"
-    },
-    {
       "from": "second_law_entropy",
       "type": "part_of",
       "to": "chem_thermodynamics"
@@ -72478,17 +71380,17 @@
     {
       "from": "seizing_storing_evidence",
       "type": "part_of",
-      "to": "crime_scene_processing"
+      "to": "data_acquisition"
     },
     {
       "from": "selection_sort",
       "type": "part_of",
-      "to": "elementary_sorts"
+      "to": "sorting"
     },
     {
       "from": "self_attention",
       "type": "part_of",
-      "to": "transformer"
+      "to": "dl_advanced"
     },
     {
       "from": "semantic_analysis",
@@ -72498,7 +71400,7 @@
     {
       "from": "semi_supervised_learning",
       "type": "part_of",
-      "to": "ml_fundamentals"
+      "to": "generalization"
     },
     {
       "from": "semi_supervised_learning",
@@ -72533,7 +71435,7 @@
     {
       "from": "sentence_construction_agreement",
       "type": "part_of",
-      "to": "grammar_essentials"
+      "to": "professional_communication_intro"
     },
     {
       "from": "sentiment_analysis",
@@ -72543,7 +71445,7 @@
     {
       "from": "separable_linear_first_order",
       "type": "part_of",
-      "to": "first_order_odes"
+      "to": "ordinary_differential_equations"
     },
     {
       "from": "separate_chaining",
@@ -72588,7 +71490,7 @@
     {
       "from": "serializability",
       "type": "part_of",
-      "to": "transactions"
+      "to": "db_administration"
     },
     {
       "from": "servant_leadership",
@@ -72616,17 +71518,7 @@
       "to": "structures"
     },
     {
-      "from": "shallow_embeddings",
-      "type": "part_of",
-      "to": "graph_representation_learning"
-    },
-    {
       "from": "sheet_development_cutting",
-      "type": "part_of",
-      "to": "sheet_metal_working"
-    },
-    {
-      "from": "sheet_metal_working",
       "type": "part_of",
       "to": "pattern_making_foundry"
     },
@@ -72696,11 +71588,6 @@
       "to": "CSX09"
     },
     {
-      "from": "shortest_paths",
-      "type": "part_of",
-      "to": "gt_shortest_paths"
-    },
-    {
       "from": "shortest_paths_lp",
       "type": "part_of",
       "to": "co_combinatorial"
@@ -72708,7 +71595,12 @@
     {
       "from": "sigmoid_log_loss",
       "type": "part_of",
-      "to": "logistic_regression"
+      "to": "dl_ml_basics"
+    },
+    {
+      "from": "sigmoid_log_loss",
+      "type": "part_of",
+      "to": "regression"
     },
     {
       "from": "signed_number_representation",
@@ -72733,11 +71625,6 @@
     {
       "from": "simplex_algorithm",
       "type": "part_of",
-      "to": "simplex_methods"
-    },
-    {
-      "from": "simplex_methods",
-      "type": "part_of",
       "to": "linear_programming"
     },
     {
@@ -72756,14 +71643,9 @@
       "to": "quantum_circuits"
     },
     {
-      "from": "single_variable_limits",
-      "type": "part_of",
-      "to": "differential_calculus"
-    },
-    {
       "from": "singleton_pattern",
       "type": "part_of",
-      "to": "design_patterns"
+      "to": "oo_design"
     },
     {
       "from": "singly_linked_list",
@@ -72778,7 +71660,12 @@
     {
       "from": "small_world",
       "type": "part_of",
-      "to": "random_graph_models"
+      "to": "gml_generative"
+    },
+    {
+      "from": "small_world",
+      "type": "part_of",
+      "to": "network_models"
     },
     {
       "from": "smart_contract_vulnerabilities",
@@ -72793,12 +71680,12 @@
     {
       "from": "smith_waterman",
       "type": "part_of",
-      "to": "pairwise_alignment"
+      "to": "sequence_analysis"
     },
     {
       "from": "smt_solvers",
       "type": "part_of",
-      "to": "formal_verification"
+      "to": "verification_validation"
     },
     {
       "from": "sn_as_graphs",
@@ -72838,7 +71725,7 @@
     {
       "from": "social_learning",
       "type": "part_of",
-      "to": "dynamic_networks"
+      "to": "social_dynamics"
     },
     {
       "from": "social_network_security",
@@ -72853,12 +71740,17 @@
     {
       "from": "soft_margin_svm",
       "type": "part_of",
-      "to": "svm"
+      "to": "classification"
     },
     {
       "from": "softmax_multiclass",
       "type": "part_of",
-      "to": "logistic_regression"
+      "to": "dl_ml_basics"
+    },
+    {
+      "from": "softmax_multiclass",
+      "type": "part_of",
+      "to": "regression"
     },
     {
       "from": "software_architecture_styles",
@@ -72903,7 +71795,7 @@
     {
       "from": "soldering",
       "type": "part_of",
-      "to": "sheet_metal_working"
+      "to": "pattern_making_foundry"
     },
     {
       "from": "solid_principles",
@@ -73038,7 +71930,12 @@
     {
       "from": "split_criteria",
       "type": "part_of",
-      "to": "decision_trees"
+      "to": "classification"
+    },
+    {
+      "from": "split_criteria",
+      "type": "part_of",
+      "to": "dm_classification"
     },
     {
       "from": "spread_spectrum",
@@ -73048,7 +71945,7 @@
     {
       "from": "spread_spectrum",
       "type": "part_of",
-      "to": "wireless_phy"
+      "to": "wlan_architecture"
     },
     {
       "from": "sqa",
@@ -73148,7 +72045,7 @@
     {
       "from": "stacking_voting",
       "type": "part_of",
-      "to": "ensemble_learning"
+      "to": "data_reduction_ensembles"
     },
     {
       "from": "stacks",
@@ -73163,12 +72060,17 @@
     {
       "from": "stan_programming",
       "type": "part_of",
-      "to": "bayesian_programming"
+      "to": "bayesian_computation"
     },
     {
       "from": "star_snowflake_schema",
       "type": "part_of",
-      "to": "dimensional_modeling"
+      "to": "data_warehousing"
+    },
+    {
+      "from": "star_snowflake_schema",
+      "type": "part_of",
+      "to": "dm_warehousing"
     },
     {
       "from": "state_space_kalman",
@@ -73213,7 +72115,7 @@
     {
       "from": "statistical_outliers",
       "type": "part_of",
-      "to": "outlier_analysis"
+      "to": "dm_advanced"
     },
     {
       "from": "statistical_theory",
@@ -73243,7 +72145,12 @@
     {
       "from": "stochastic_block_model",
       "type": "part_of",
-      "to": "random_graph_models"
+      "to": "gml_generative"
+    },
+    {
+      "from": "stochastic_block_model",
+      "type": "part_of",
+      "to": "network_models"
     },
     {
       "from": "stochastic_gradient_descent",
@@ -73283,7 +72190,7 @@
     {
       "from": "streaming_protocols",
       "type": "part_of",
-      "to": "mm_networking"
+      "to": "mm_delivery"
     },
     {
       "from": "stress_strain",
@@ -73308,7 +72215,7 @@
     {
       "from": "structural_hazards",
       "type": "part_of",
-      "to": "pipeline_hazards"
+      "to": "pipelining"
     },
     {
       "from": "structural_induction_recursion",
@@ -73416,11 +72323,6 @@
       "to": "sections_development"
     },
     {
-      "from": "svm",
-      "type": "part_of",
-      "to": "classification"
-    },
-    {
       "from": "svm_text",
       "type": "part_of",
       "to": "text_classification_ir"
@@ -73429,6 +72331,11 @@
       "from": "symbol_tables",
       "type": "part_of",
       "to": "semantic_analysis"
+    },
+    {
+      "from": "symmetric_crypto_basics",
+      "type": "part_of",
+      "to": "application_security_privacy"
     },
     {
       "from": "symmetric_crypto_basics",
@@ -73481,24 +72388,19 @@
       "to": "two_variable_functions"
     },
     {
-      "from": "tcp",
+      "from": "tcp_congestion_control",
       "type": "part_of",
       "to": "transport_layer"
     },
     {
-      "from": "tcp_congestion_control",
-      "type": "part_of",
-      "to": "tcp"
-    },
-    {
       "from": "tcp_connection_management",
       "type": "part_of",
-      "to": "tcp"
+      "to": "transport_layer"
     },
     {
       "from": "tcp_flow_control",
       "type": "part_of",
-      "to": "tcp"
+      "to": "transport_layer"
     },
     {
       "from": "tdd",
@@ -73518,17 +72420,22 @@
     {
       "from": "tenses",
       "type": "part_of",
-      "to": "grammar_essentials"
+      "to": "professional_communication_intro"
     },
     {
       "from": "tensors_vectorization",
       "type": "part_of",
-      "to": "dl_introduction"
+      "to": "dl_ml_basics"
     },
     {
       "from": "test_normal_mean",
       "type": "part_of",
-      "to": "hypothesis_testing"
+      "to": "statistics"
+    },
+    {
+      "from": "test_normal_mean",
+      "type": "part_of",
+      "to": "ts_statistics_review"
     },
     {
       "from": "testing_levels",
@@ -73564,11 +72471,6 @@
       "from": "text_clustering_classification",
       "type": "part_of",
       "to": "CSX51"
-    },
-    {
-      "from": "text_clustering_ir",
-      "type": "part_of",
-      "to": "text_classification_ir"
     },
     {
       "from": "text_clustering_methods",
@@ -73623,7 +72525,7 @@
     {
       "from": "tf_idf",
       "type": "part_of",
-      "to": "vector_space_model"
+      "to": "ir_models"
     },
     {
       "from": "tfidf_vectors",
@@ -73678,7 +72580,7 @@
     {
       "from": "timecodes_sync",
       "type": "part_of",
-      "to": "mm_sync_interactivity"
+      "to": "mm_delivery"
     },
     {
       "from": "titrations",
@@ -73758,7 +72660,7 @@
     {
       "from": "torsion_circular_shafts",
       "type": "part_of",
-      "to": "axial_torsion"
+      "to": "stress_strain"
     },
     {
       "from": "total_unimodularity",
@@ -73768,12 +72670,7 @@
     {
       "from": "train_test_split_cv",
       "type": "part_of",
-      "to": "model_evaluation"
-    },
-    {
-      "from": "transactions",
-      "type": "part_of",
-      "to": "db_administration"
+      "to": "data_science_pipeline"
     },
     {
       "from": "transfer_function_models",
@@ -73786,14 +72683,9 @@
       "to": "cnn"
     },
     {
-      "from": "transformer",
-      "type": "part_of",
-      "to": "dl_advanced"
-    },
-    {
       "from": "transformer_blocks",
       "type": "part_of",
-      "to": "transformer"
+      "to": "dl_advanced"
     },
     {
       "from": "transformers",
@@ -73828,7 +72720,7 @@
     {
       "from": "transportation_problem",
       "type": "part_of",
-      "to": "lp_applications"
+      "to": "duality_theory"
     },
     {
       "from": "travelling_salesman",
@@ -73843,7 +72735,12 @@
     {
       "from": "tree_pruning",
       "type": "part_of",
-      "to": "decision_trees"
+      "to": "classification"
+    },
+    {
+      "from": "tree_pruning",
+      "type": "part_of",
+      "to": "dm_classification"
     },
     {
       "from": "tree_terminology",
@@ -73933,7 +72830,7 @@
     {
       "from": "tsp_as_lp",
       "type": "part_of",
-      "to": "lp_applications"
+      "to": "duality_theory"
     },
     {
       "from": "turing_machine_basics",
@@ -73957,11 +72854,6 @@
     },
     {
       "from": "uas_history_components",
-      "type": "part_of",
-      "to": "uas_intro"
-    },
-    {
-      "from": "uas_intro",
       "type": "part_of",
       "to": "drone_design_comms"
     },
@@ -73988,7 +72880,7 @@
     {
       "from": "unification",
       "type": "part_of",
-      "to": "first_order_kr"
+      "to": "knowledge_representation"
     },
     {
       "from": "uniform_cost_search",
@@ -74091,11 +72983,6 @@
       "to": "vector_spaces"
     },
     {
-      "from": "vector_space_model",
-      "type": "part_of",
-      "to": "ir_models"
-    },
-    {
       "from": "vector_spaces",
       "type": "part_of",
       "to": "MAX01"
@@ -74163,7 +73050,7 @@
     {
       "from": "vertex_cover_2_approx",
       "type": "part_of",
-      "to": "approximation_algorithms"
+      "to": "randomized_approximation"
     },
     {
       "from": "vertex_edge_connectivity",
@@ -74173,12 +73060,12 @@
     {
       "from": "very_busy_expressions",
       "type": "part_of",
-      "to": "data_flow_analysis"
+      "to": "code_optimization"
     },
     {
       "from": "video_compression_mpeg",
       "type": "part_of",
-      "to": "lossy_compression"
+      "to": "mm_compression"
     },
     {
       "from": "video_representation",
@@ -74218,7 +73105,7 @@
     {
       "from": "vr_ar_basics",
       "type": "part_of",
-      "to": "mm_trends"
+      "to": "mm_delivery"
     },
     {
       "from": "vv_strategies",
@@ -74313,7 +73200,7 @@
     {
       "from": "wifi_frame_structure",
       "type": "part_of",
-      "to": "wlan_frames_services"
+      "to": "wireless_mac"
     },
     {
       "from": "wifi_security",
@@ -74336,11 +73223,6 @@
       "to": "CSX56"
     },
     {
-      "from": "wireless_phy",
-      "type": "part_of",
-      "to": "wlan_architecture"
-    },
-    {
       "from": "wishart_distribution",
       "type": "part_of",
       "to": "mv_sampling_distributions"
@@ -74356,11 +73238,6 @@
       "to": "wlan_overview"
     },
     {
-      "from": "wlan_frames_services",
-      "type": "part_of",
-      "to": "wireless_mac"
-    },
-    {
       "from": "wlan_overview",
       "type": "part_of",
       "to": "CSX56"
@@ -74368,7 +73245,7 @@
     {
       "from": "wlan_services",
       "type": "part_of",
-      "to": "wlan_frames_services"
+      "to": "wireless_mac"
     },
     {
       "from": "wlan_topologies",
@@ -76768,12 +75645,27 @@
     {
       "from": "dataflow_framework",
       "type": "requires",
-      "to": "data_flow_analysis"
+      "to": "available_expressions"
     },
     {
       "from": "dataflow_framework",
       "type": "requires",
       "to": "lattices_fixpoints"
+    },
+    {
+      "from": "dataflow_framework",
+      "type": "requires",
+      "to": "liveness_analysis"
+    },
+    {
+      "from": "dataflow_framework",
+      "type": "requires",
+      "to": "reaching_definitions"
+    },
+    {
+      "from": "dataflow_framework",
+      "type": "requires",
+      "to": "very_busy_expressions"
     },
     {
       "from": "db_architecture",
@@ -77188,7 +76080,12 @@
     {
       "from": "dm_prediction_regression",
       "type": "requires",
-      "to": "linear_regression"
+      "to": "least_squares_normal_equation"
+    },
+    {
+      "from": "dm_prediction_regression",
+      "type": "requires",
+      "to": "linear_regression_gradient_descent"
     },
     {
       "from": "dm_tasks_overview",
@@ -80143,12 +79040,22 @@
     {
       "from": "model_checking_intro",
       "type": "requires",
+      "to": "connectives_truth_tables"
+    },
+    {
+      "from": "model_checking_intro",
+      "type": "requires",
       "to": "dfa"
     },
     {
       "from": "model_checking_intro",
       "type": "requires",
-      "to": "propositional_logic"
+      "to": "logical_equivalence"
+    },
+    {
+      "from": "model_checking_intro",
+      "type": "requires",
+      "to": "rules_of_inference"
     },
     {
       "from": "model_comparison_waic_loo",
@@ -80558,7 +79465,12 @@
     {
       "from": "nonparametric_regression",
       "type": "requires",
-      "to": "linear_regression"
+      "to": "least_squares_normal_equation"
+    },
+    {
+      "from": "nonparametric_regression",
+      "type": "requires",
+      "to": "linear_regression_gradient_descent"
     },
     {
       "from": "nonverbal_communication",
@@ -81968,7 +80880,12 @@
     {
       "from": "regularization_l1_l2",
       "type": "requires",
-      "to": "linear_regression"
+      "to": "least_squares_normal_equation"
+    },
+    {
+      "from": "regularization_l1_l2",
+      "type": "requires",
+      "to": "linear_regression_gradient_descent"
     },
     {
       "from": "regularization_l1_l2",
@@ -82123,12 +81040,22 @@
     {
       "from": "rna_seq_analysis",
       "type": "requires",
-      "to": "hypothesis_testing"
+      "to": "chi_square_tests"
+    },
+    {
+      "from": "rna_seq_analysis",
+      "type": "requires",
+      "to": "hypotheses_errors"
     },
     {
       "from": "rna_seq_analysis",
       "type": "requires",
       "to": "sequence_databases"
+    },
+    {
+      "from": "rna_seq_analysis",
+      "type": "requires",
+      "to": "test_normal_mean"
     },
     {
       "from": "rnn_bptt",
@@ -82793,7 +81720,12 @@
     {
       "from": "spark_mllib",
       "type": "requires",
-      "to": "linear_regression"
+      "to": "least_squares_normal_equation"
+    },
+    {
+      "from": "spark_mllib",
+      "type": "requires",
+      "to": "linear_regression_gradient_descent"
     },
     {
       "from": "spark_mllib",
@@ -83203,7 +82135,17 @@
     {
       "from": "superscalar",
       "type": "requires",
-      "to": "pipeline_hazards"
+      "to": "control_hazards_branch_prediction"
+    },
+    {
+      "from": "superscalar",
+      "type": "requires",
+      "to": "data_hazards_forwarding"
+    },
+    {
+      "from": "superscalar",
+      "type": "requires",
+      "to": "structural_hazards"
     },
     {
       "from": "support_confidence_lift",

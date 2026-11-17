@@ -1310,13 +1310,6 @@
       "is_leaf": true
     },
     {
-      "id": "asymptotic_notations",
-      "name": "Asymptotic notations",
-      "source": "syllabus",
-      "course_id": "CSX03",
-      "is_leaf": false
-    },
-    {
       "id": "audience_analysis_technical",
       "name": "Analysing the audience for a technical talk",
       "source": "syllabus",
@@ -1406,13 +1399,6 @@
       "source": "syllabus",
       "course_id": "MEX31",
       "is_leaf": true
-    },
-    {
-      "id": "axial_torsion",
-      "name": "Axial loading and torsion",
-      "source": "syllabus",
-      "course_id": "MEX04",
-      "is_leaf": false
     },
     {
       "id": "axial_turbine_blade_work",
@@ -1665,13 +1651,6 @@
       "source": "inferred",
       "course_id": "CSX03",
       "is_leaf": true
-    },
-    {
-      "id": "binary_search_tree",
-      "name": "Binary search trees",
-      "source": "inferred",
-      "course_id": "CSX03",
-      "is_leaf": false
     },
     {
       "id": "binary_species_composition",
@@ -2059,13 +2038,6 @@
       "is_leaf": true
     },
     {
-      "id": "c_conditionals",
-      "name": "Conditional statements",
-      "source": "inferred",
-      "course_id": "CSX02",
-      "is_leaf": false
-    },
-    {
       "id": "c_control_flow",
       "name": "Control and iterative statements",
       "source": "syllabus",
@@ -2183,13 +2155,6 @@
       "source": "inferred",
       "course_id": "CSX02",
       "is_leaf": true
-    },
-    {
-      "id": "c_loops",
-      "name": "Loops",
-      "source": "inferred",
-      "course_id": "CSX02",
-      "is_leaf": false
     },
     {
       "id": "c_malloc_calloc",
@@ -2703,13 +2668,6 @@
       "is_leaf": true
     },
     {
-      "id": "centroid_inertia",
-      "name": "Centroid and moment of inertia",
-      "source": "syllabus",
-      "course_id": "MEX04",
-      "is_leaf": false
-    },
-    {
       "id": "centroids",
       "name": "Centroids of areas and composite shapes",
       "source": "syllabus",
@@ -3079,13 +3037,6 @@
       "source": "inferred",
       "course_id": "PHX01",
       "is_leaf": true
-    },
-    {
-      "id": "combinational_design_ee",
-      "name": "Combinational circuit design",
-      "source": "syllabus",
-      "course_id": "EEX02",
-      "is_leaf": false
     },
     {
       "id": "combinational_design_process",
@@ -3505,13 +3456,6 @@
       "name": "Conventional and alternative fuels",
       "source": "syllabus",
       "course_id": "MEX49",
-      "is_leaf": false
-    },
-    {
-      "id": "conventional_machining",
-      "name": "Conventional machining",
-      "source": "syllabus",
-      "course_id": "MEX03",
       "is_leaf": false
     },
     {
@@ -4222,13 +4166,6 @@
       "is_leaf": false
     },
     {
-      "id": "diodes",
-      "name": "Diodes",
-      "source": "syllabus",
-      "course_id": "EEX02",
-      "is_leaf": false
-    },
-    {
       "id": "direct_indirect_energy_conversion",
       "name": "Direct versus indirect energy conversion: thermal, chemical, electrical and mechanical routes",
       "source": "syllabus",
@@ -4600,13 +4537,6 @@
       "is_leaf": true
     },
     {
-      "id": "efficient_sorts",
-      "name": "n log n sorts",
-      "source": "inferred",
-      "course_id": "CSX03",
-      "is_leaf": false
-    },
-    {
       "id": "efi_components_injectors",
       "name": "Components of an electronic fuel injection (EFI) system and fuel injectors",
       "source": "syllabus",
@@ -4724,13 +4654,6 @@
       "source": "syllabus",
       "course_id": "MAX01",
       "is_leaf": true
-    },
-    {
-      "id": "elementary_sorts",
-      "name": "Quadratic sorts",
-      "source": "inferred",
-      "course_id": "CSX03",
-      "is_leaf": false
     },
     {
       "id": "emergency_stop_safety_circuit",
@@ -4976,13 +4899,6 @@
       "source": "syllabus",
       "course_id": "MEX26",
       "is_leaf": true
-    },
-    {
-      "id": "estimation",
-      "name": "Parameter estimation",
-      "source": "syllabus",
-      "course_id": "MAX02",
-      "is_leaf": false
     },
     {
       "id": "euler_cauchy_reduction_of_order",
@@ -5732,13 +5648,6 @@
       "source": "syllabus",
       "course_id": "MEX12",
       "is_leaf": true
-    },
-    {
-      "id": "first_order_odes",
-      "name": "First-order ODEs",
-      "source": "syllabus",
-      "course_id": "MAX02",
-      "is_leaf": false
     },
     {
       "id": "first_order_time_constant",
@@ -6539,25 +6448,11 @@
       "is_leaf": true
     },
     {
-      "id": "grammar_essentials",
-      "name": "Grammar",
-      "source": "syllabus",
-      "course_id": "HSX01",
-      "is_leaf": false
-    },
-    {
       "id": "graph_based_models",
       "name": "Graph-based scene models",
       "source": "syllabus",
       "course_id": "CSX24",
       "is_leaf": true
-    },
-    {
-      "id": "graph_representation",
-      "name": "Graph representations",
-      "source": "inferred",
-      "course_id": "CSX03",
-      "is_leaf": false
     },
     {
       "id": "graph_terminology",
@@ -7083,13 +6978,6 @@
       "source": "syllabus",
       "course_id": "MAX02",
       "is_leaf": true
-    },
-    {
-      "id": "hypothesis_testing",
-      "name": "Hypothesis testing",
-      "source": "syllabus",
-      "course_id": "MAX02",
-      "is_leaf": false
     },
     {
       "id": "ic_engine_classification",
@@ -8072,13 +7960,6 @@
       "is_leaf": true
     },
     {
-      "id": "linear_transformations",
-      "name": "Linear transformations",
-      "source": "syllabus",
-      "course_id": "MAX01",
-      "is_leaf": false
-    },
-    {
       "id": "linked_lists",
       "name": "Lists and linked structures",
       "source": "syllabus",
@@ -8098,13 +7979,6 @@
       "source": "syllabus",
       "course_id": "MEX46",
       "is_leaf": true
-    },
-    {
-      "id": "listening_reading",
-      "name": "Listening and reading",
-      "source": "syllabus",
-      "course_id": "HSX01",
-      "is_leaf": false
     },
     {
       "id": "load_capacity_factors",
@@ -8889,13 +8763,6 @@
       "source": "syllabus",
       "course_id": "MAX01",
       "is_leaf": true
-    },
-    {
-      "id": "multivariable_extrema",
-      "name": "Extrema of functions of several variables",
-      "source": "syllabus",
-      "course_id": "MAX01",
-      "is_leaf": false
     },
     {
       "id": "muschel_characteristics",
@@ -11320,13 +11187,6 @@
       "is_leaf": true
     },
     {
-      "id": "sheet_metal_working",
-      "name": "Sheet metal working",
-      "source": "syllabus",
-      "course_id": "MEX03",
-      "is_leaf": false
-    },
-    {
       "id": "shooting_method",
       "name": "Shooting method for two-point boundary conditions",
       "source": "syllabus",
@@ -11409,13 +11269,6 @@
       "source": "syllabus",
       "course_id": "MEX33",
       "is_leaf": true
-    },
-    {
-      "id": "single_variable_limits",
-      "name": "Limits and continuity of one-variable functions",
-      "source": "inferred",
-      "course_id": "MAX01",
-      "is_leaf": false
     },
     {
       "id": "singly_linked_list",
@@ -12473,20 +12326,6 @@
       "source": "syllabus",
       "course_id": "MEX35",
       "is_leaf": true
-    },
-    {
-      "id": "technical_presentation_delivery",
-      "name": "Presentation Delivery",
-      "source": "syllabus",
-      "course_id": "MEX35",
-      "is_leaf": false
-    },
-    {
-      "id": "technical_presentation_prep",
-      "name": "Preparing for Technical Presentations",
-      "source": "syllabus",
-      "course_id": "MEX35",
-      "is_leaf": false
     },
     {
       "id": "technical_presentation_specialized_topic",
@@ -59384,12 +59223,12 @@
     {
       "from": "active_listening",
       "type": "part_of",
-      "to": "listening_reading"
+      "to": "comprehension_composition"
     },
     {
       "from": "active_passive_voice",
       "type": "part_of",
-      "to": "grammar_essentials"
+      "to": "professional_communication_intro"
     },
     {
       "from": "active_suspension_control",
@@ -59414,12 +59253,12 @@
     {
       "from": "adjacency_list",
       "type": "part_of",
-      "to": "graph_representation"
+      "to": "graphs"
     },
     {
       "from": "adjacency_matrix",
       "type": "part_of",
-      "to": "graph_representation"
+      "to": "graphs"
     },
     {
       "from": "adt_interface_vs_implementation",
@@ -59584,7 +59423,7 @@
     {
       "from": "area_moment_of_inertia",
       "type": "part_of",
-      "to": "centroid_inertia"
+      "to": "friction"
     },
     {
       "from": "area_volume_applications",
@@ -59617,19 +59456,14 @@
       "to": "facility_design"
     },
     {
-      "from": "asymptotic_notations",
-      "type": "part_of",
-      "to": "complexity_basics"
-    },
-    {
       "from": "audience_analysis_technical",
       "type": "part_of",
-      "to": "technical_presentation_prep"
+      "to": "technical_presentations"
     },
     {
       "from": "audience_engagement_strategies",
       "type": "part_of",
-      "to": "technical_presentation_delivery"
+      "to": "technical_presentations"
     },
     {
       "from": "autocad_basics",
@@ -59687,11 +59521,6 @@
       "to": "compressors"
     },
     {
-      "from": "axial_torsion",
-      "type": "part_of",
-      "to": "stress_strain"
-    },
-    {
       "from": "axial_turbine_blade_work",
       "type": "part_of",
       "to": "gas_power_cycles"
@@ -59699,7 +59528,7 @@
     {
       "from": "axially_loaded_members",
       "type": "part_of",
-      "to": "axial_torsion"
+      "to": "stress_strain"
     },
     {
       "from": "b_rep",
@@ -59849,17 +59678,17 @@
     {
       "from": "big_o",
       "type": "part_of",
-      "to": "asymptotic_notations"
+      "to": "complexity_basics"
     },
     {
       "from": "big_omega",
       "type": "part_of",
-      "to": "asymptotic_notations"
+      "to": "complexity_basics"
     },
     {
       "from": "big_theta",
       "type": "part_of",
-      "to": "asymptotic_notations"
+      "to": "complexity_basics"
     },
     {
       "from": "binary_heap",
@@ -59870,11 +59699,6 @@
       "from": "binary_search",
       "type": "part_of",
       "to": "searching"
-    },
-    {
-      "from": "binary_search_tree",
-      "type": "part_of",
-      "to": "balanced_trees"
     },
     {
       "from": "binary_species_composition",
@@ -60059,17 +59883,17 @@
     {
       "from": "bst_delete",
       "type": "part_of",
-      "to": "binary_search_tree"
+      "to": "balanced_trees"
     },
     {
       "from": "bst_search_insert",
       "type": "part_of",
-      "to": "binary_search_tree"
+      "to": "balanced_trees"
     },
     {
       "from": "bubble_sort",
       "type": "part_of",
-      "to": "elementary_sorts"
+      "to": "sorting"
     },
     {
       "from": "buckingham_pi_count",
@@ -60149,17 +59973,12 @@
     {
       "from": "c_break_continue",
       "type": "part_of",
-      "to": "c_loops"
+      "to": "c_control_flow"
     },
     {
       "from": "c_compile_errors",
       "type": "part_of",
       "to": "c_debugging"
-    },
-    {
-      "from": "c_conditionals",
-      "type": "part_of",
-      "to": "c_control_flow"
     },
     {
       "from": "c_control_flow",
@@ -60219,7 +60038,7 @@
     {
       "from": "c_for_loop",
       "type": "part_of",
-      "to": "c_loops"
+      "to": "c_control_flow"
     },
     {
       "from": "c_formatted_io",
@@ -60244,11 +60063,6 @@
     {
       "from": "c_if_else",
       "type": "part_of",
-      "to": "c_conditionals"
-    },
-    {
-      "from": "c_loops",
-      "type": "part_of",
       "to": "c_control_flow"
     },
     {
@@ -60259,7 +60073,7 @@
     {
       "from": "c_nested_loops",
       "type": "part_of",
-      "to": "c_loops"
+      "to": "c_control_flow"
     },
     {
       "from": "c_operator_precedence",
@@ -60374,7 +60188,7 @@
     {
       "from": "c_switch",
       "type": "part_of",
-      "to": "c_conditionals"
+      "to": "c_control_flow"
     },
     {
       "from": "c_type_conversion",
@@ -60389,7 +60203,7 @@
     {
       "from": "c_while_do_while",
       "type": "part_of",
-      "to": "c_loops"
+      "to": "c_control_flow"
     },
     {
       "from": "cad_2d_3d_transformations",
@@ -60584,6 +60398,11 @@
     {
       "from": "cdf",
       "type": "part_of",
+      "to": "ds_probability_python"
+    },
+    {
+      "from": "cdf",
+      "type": "part_of",
       "to": "random_variables"
     },
     {
@@ -60647,14 +60466,9 @@
       "to": "rotodynamic_pumps"
     },
     {
-      "from": "centroid_inertia",
-      "type": "part_of",
-      "to": "friction"
-    },
-    {
       "from": "centroids",
       "type": "part_of",
-      "to": "centroid_inertia"
+      "to": "friction"
     },
     {
       "from": "ceramic_bonding_brittleness",
@@ -60789,7 +60603,12 @@
     {
       "from": "chi_square_tests",
       "type": "part_of",
-      "to": "hypothesis_testing"
+      "to": "ds_inferential_statistics"
+    },
+    {
+      "from": "chi_square_tests",
+      "type": "part_of",
+      "to": "statistics"
     },
     {
       "from": "chirality_in_biology",
@@ -60869,7 +60688,7 @@
     {
       "from": "clippers_clampers",
       "type": "part_of",
-      "to": "diodes"
+      "to": "electronic_devices"
     },
     {
       "from": "clutch_uniform_pressure_uniform_wear",
@@ -60932,14 +60751,9 @@
       "to": "particle_dynamics"
     },
     {
-      "from": "combinational_design_ee",
-      "type": "part_of",
-      "to": "digital_basics_ee"
-    },
-    {
       "from": "combinational_design_process",
       "type": "part_of",
-      "to": "combinational_design_ee"
+      "to": "digital_basics_ee"
     },
     {
       "from": "combined_gas_steam_cycle",
@@ -61099,6 +60913,11 @@
     {
       "from": "conditional_probability_bayes",
       "type": "part_of",
+      "to": "ds_probability_python"
+    },
+    {
+      "from": "conditional_probability_bayes",
+      "type": "part_of",
       "to": "random_variables"
     },
     {
@@ -61139,7 +60958,12 @@
     {
       "from": "confidence_intervals",
       "type": "part_of",
-      "to": "estimation"
+      "to": "ds_inferential_statistics"
+    },
+    {
+      "from": "confidence_intervals",
+      "type": "part_of",
+      "to": "statistics"
     },
     {
       "from": "conformational_analysis",
@@ -61194,7 +61018,7 @@
     {
       "from": "continuity_one_var",
       "type": "part_of",
-      "to": "single_variable_limits"
+      "to": "differential_calculus"
     },
     {
       "from": "continuous_distributions",
@@ -61250,11 +61074,6 @@
       "from": "conventional_alternative_fuels",
       "type": "part_of",
       "to": "MEX49"
-    },
-    {
-      "from": "conventional_machining",
-      "type": "part_of",
-      "to": "cnc_machining"
     },
     {
       "from": "coordinate_coupling_two_dof",
@@ -61349,7 +61168,7 @@
     {
       "from": "critical_points_hessian_test",
       "type": "part_of",
-      "to": "multivariable_extrema"
+      "to": "two_variable_functions"
     },
     {
       "from": "cryocooler_classification_applications",
@@ -61792,11 +61611,6 @@
       "to": "MEX13"
     },
     {
-      "from": "diodes",
-      "type": "part_of",
-      "to": "electronic_devices"
-    },
-    {
       "from": "direct_indirect_energy_conversion",
       "type": "part_of",
       "to": "energy_conversion_principles_types"
@@ -62077,11 +61891,6 @@
       "to": "unconventional_machining"
     },
     {
-      "from": "efficient_sorts",
-      "type": "part_of",
-      "to": "sorting"
-    },
-    {
       "from": "efi_components_injectors",
       "type": "part_of",
       "to": "fuel_injection_systems"
@@ -62167,11 +61976,6 @@
       "to": "matrix_algebra"
     },
     {
-      "from": "elementary_sorts",
-      "type": "part_of",
-      "to": "sorting"
-    },
-    {
       "from": "emergency_stop_safety_circuit",
       "type": "part_of",
       "to": "control_circuits_clamp_count_safety"
@@ -62199,7 +62003,7 @@
     {
       "from": "encoders_decoders",
       "type": "part_of",
-      "to": "combinational_design_ee"
+      "to": "digital_basics_ee"
     },
     {
       "from": "endurance_limit_marin_factors",
@@ -62357,16 +62161,6 @@
       "to": "approximation_and_errors"
     },
     {
-      "from": "estimation",
-      "type": "part_of",
-      "to": "ds_inferential_statistics"
-    },
-    {
-      "from": "estimation",
-      "type": "part_of",
-      "to": "statistics"
-    },
-    {
       "from": "euler_cauchy_reduction_of_order",
       "type": "part_of",
       "to": "higher_order_linear_odes"
@@ -62434,7 +62228,7 @@
     {
       "from": "exact_equations_integrating_factor",
       "type": "part_of",
-      "to": "first_order_odes"
+      "to": "ordinary_differential_equations"
     },
     {
       "from": "examination_fractured_components",
@@ -62450,6 +62244,11 @@
       "from": "exergy_destruction",
       "type": "part_of",
       "to": "second_law_applications"
+    },
+    {
+      "from": "expectation_variance",
+      "type": "part_of",
+      "to": "ds_probability_python"
     },
     {
       "from": "expectation_variance",
@@ -62930,11 +62729,6 @@
       "from": "first_law_control_volume",
       "type": "part_of",
       "to": "first_law"
-    },
-    {
-      "from": "first_order_odes",
-      "type": "part_of",
-      "to": "ordinary_differential_equations"
     },
     {
       "from": "first_order_time_constant",
@@ -63552,19 +63346,9 @@
       "to": "orthogonality"
     },
     {
-      "from": "grammar_essentials",
-      "type": "part_of",
-      "to": "professional_communication_intro"
-    },
-    {
       "from": "graph_based_models",
       "type": "part_of",
       "to": "solid_modelling"
-    },
-    {
-      "from": "graph_representation",
-      "type": "part_of",
-      "to": "graphs"
     },
     {
       "from": "graph_terminology",
@@ -63634,7 +63418,7 @@
     {
       "from": "growth_rate_ordering",
       "type": "part_of",
-      "to": "asymptotic_notations"
+      "to": "complexity_basics"
     },
     {
       "from": "gyroscopic_couple_vehicles",
@@ -63689,7 +63473,7 @@
     {
       "from": "handling_questions_feedback",
       "type": "part_of",
-      "to": "technical_presentation_delivery"
+      "to": "technical_presentations"
     },
     {
       "from": "hard_coatings_wear_resistance",
@@ -63719,7 +63503,7 @@
     {
       "from": "heap_sort",
       "type": "part_of",
-      "to": "efficient_sorts"
+      "to": "sorting"
     },
     {
       "from": "heat_boundary_work",
@@ -63949,15 +63733,10 @@
     {
       "from": "hypotheses_errors",
       "type": "part_of",
-      "to": "hypothesis_testing"
-    },
-    {
-      "from": "hypothesis_testing",
-      "type": "part_of",
       "to": "ds_inferential_statistics"
     },
     {
-      "from": "hypothesis_testing",
+      "from": "hypotheses_errors",
       "type": "part_of",
       "to": "statistics"
     },
@@ -64099,7 +63878,7 @@
     {
       "from": "insertion_sort",
       "type": "part_of",
-      "to": "elementary_sorts"
+      "to": "sorting"
     },
     {
       "from": "instantaneous_centres_kennedy",
@@ -64484,7 +64263,7 @@
     {
       "from": "lagrange_multipliers",
       "type": "part_of",
-      "to": "multivariable_extrema"
+      "to": "two_variable_functions"
     },
     {
       "from": "lagrangian_eulerian",
@@ -64544,7 +64323,7 @@
     {
       "from": "lathe_operations",
       "type": "part_of",
-      "to": "conventional_machining"
+      "to": "cnc_machining"
     },
     {
       "from": "lathe_setting_operations",
@@ -64609,7 +64388,7 @@
     {
       "from": "limit_epsilon_delta",
       "type": "part_of",
-      "to": "single_variable_limits"
+      "to": "differential_calculus"
     },
     {
       "from": "limit_switch_position_feedback",
@@ -64664,7 +64443,7 @@
     {
       "from": "linear_map_definition",
       "type": "part_of",
-      "to": "linear_transformations"
+      "to": "vector_spaces"
     },
     {
       "from": "linear_momentum_conservation_system",
@@ -64697,11 +64476,6 @@
       "to": "matrix_algebra"
     },
     {
-      "from": "linear_transformations",
-      "type": "part_of",
-      "to": "vector_spaces"
-    },
-    {
       "from": "linked_lists",
       "type": "part_of",
       "to": "CSX03"
@@ -64715,11 +64489,6 @@
       "from": "liquefaction_low_temperature_production",
       "type": "part_of",
       "to": "gas_liquefaction_systems"
-    },
-    {
-      "from": "listening_reading",
-      "type": "part_of",
-      "to": "comprehension_composition"
     },
     {
       "from": "load_capacity_factors",
@@ -64919,7 +64688,7 @@
     {
       "from": "matrix_of_linear_map",
       "type": "part_of",
-      "to": "linear_transformations"
+      "to": "vector_spaces"
     },
     {
       "from": "matrix_operations",
@@ -64944,7 +64713,12 @@
     {
       "from": "maximum_likelihood",
       "type": "part_of",
-      "to": "estimation"
+      "to": "ds_inferential_statistics"
+    },
+    {
+      "from": "maximum_likelihood",
+      "type": "part_of",
+      "to": "statistics"
     },
     {
       "from": "maxwell_relations",
@@ -65009,7 +64783,7 @@
     {
       "from": "merge_sort",
       "type": "part_of",
-      "to": "efficient_sorts"
+      "to": "sorting"
     },
     {
       "from": "mesh_generation_smoothing",
@@ -65144,7 +64918,7 @@
     {
       "from": "milling_indexing",
       "type": "part_of",
-      "to": "conventional_machining"
+      "to": "cnc_machining"
     },
     {
       "from": "milling_setting_operations",
@@ -65302,11 +65076,6 @@
       "to": "two_variable_functions"
     },
     {
-      "from": "multivariable_extrema",
-      "type": "part_of",
-      "to": "two_variable_functions"
-    },
-    {
       "from": "muschel_characteristics",
       "type": "part_of",
       "to": "turbine_performance_characteristics"
@@ -65314,7 +65083,7 @@
     {
       "from": "mux_demux",
       "type": "part_of",
-      "to": "combinational_design_ee"
+      "to": "digital_basics_ee"
     },
     {
       "from": "natural_essential_boundary_conditions",
@@ -65834,7 +65603,7 @@
     {
       "from": "picard_iteration",
       "type": "part_of",
-      "to": "first_order_odes"
+      "to": "ordinary_differential_equations"
     },
     {
       "from": "pick_and_place_transfer",
@@ -65959,12 +65728,17 @@
     {
       "from": "pmf_pdf",
       "type": "part_of",
+      "to": "ds_probability_python"
+    },
+    {
+      "from": "pmf_pdf",
+      "type": "part_of",
       "to": "random_variables"
     },
     {
       "from": "pn_diode_zener",
       "type": "part_of",
-      "to": "diodes"
+      "to": "electronic_devices"
     },
     {
       "from": "point_defects_vacancies_interstitials",
@@ -65974,7 +65748,12 @@
     {
       "from": "point_estimation_unbiased",
       "type": "part_of",
-      "to": "estimation"
+      "to": "ds_inferential_statistics"
+    },
+    {
+      "from": "point_estimation_unbiased",
+      "type": "part_of",
+      "to": "statistics"
     },
     {
       "from": "poisson_distribution",
@@ -66179,7 +65958,17 @@
     {
       "from": "probability_axioms",
       "type": "part_of",
+      "to": "ds_probability_python"
+    },
+    {
+      "from": "probability_axioms",
+      "type": "part_of",
       "to": "random_variables"
+    },
+    {
+      "from": "probability_inequalities",
+      "type": "part_of",
+      "to": "ds_probability_python"
     },
     {
       "from": "probability_inequalities",
@@ -66294,7 +66083,7 @@
     {
       "from": "public_speaking_technical",
       "type": "part_of",
-      "to": "technical_presentation_delivery"
+      "to": "technical_presentations"
     },
     {
       "from": "pulse_tube_cryocooler",
@@ -66399,7 +66188,7 @@
     {
       "from": "quick_sort",
       "type": "part_of",
-      "to": "efficient_sorts"
+      "to": "sorting"
     },
     {
       "from": "r_basics",
@@ -66442,11 +66231,6 @@
       "to": "MAX02"
     },
     {
-      "from": "random_variables",
-      "type": "part_of",
-      "to": "ds_probability_python"
-    },
-    {
       "from": "random_variates",
       "type": "part_of",
       "to": "MEX22"
@@ -66454,12 +66238,12 @@
     {
       "from": "range_null_space",
       "type": "part_of",
-      "to": "linear_transformations"
+      "to": "vector_spaces"
     },
     {
       "from": "rank_nullity",
       "type": "part_of",
-      "to": "linear_transformations"
+      "to": "vector_spaces"
     },
     {
       "from": "rankine_cycle_efficiency",
@@ -66529,7 +66313,7 @@
     {
       "from": "reading_comprehension",
       "type": "part_of",
-      "to": "listening_reading"
+      "to": "comprehension_composition"
     },
     {
       "from": "real_contact_rough_surfaces",
@@ -66589,7 +66373,7 @@
     {
       "from": "rectifiers",
       "type": "part_of",
-      "to": "diodes"
+      "to": "electronic_devices"
     },
     {
       "from": "rectilinear_motion_kinematics",
@@ -67004,7 +66788,7 @@
     {
       "from": "selection_sort",
       "type": "part_of",
-      "to": "elementary_sorts"
+      "to": "sorting"
     },
     {
       "from": "sem_fractography",
@@ -67034,12 +66818,12 @@
     {
       "from": "sentence_construction_agreement",
       "type": "part_of",
-      "to": "grammar_essentials"
+      "to": "professional_communication_intro"
     },
     {
       "from": "separable_linear_first_order",
       "type": "part_of",
-      "to": "first_order_odes"
+      "to": "ordinary_differential_equations"
     },
     {
       "from": "sequence_circuit_design",
@@ -67109,7 +66893,7 @@
     {
       "from": "sheet_development_cutting",
       "type": "part_of",
-      "to": "sheet_metal_working"
+      "to": "pattern_making_foundry"
     },
     {
       "from": "sheet_metal_forming",
@@ -67125,11 +66909,6 @@
       "from": "sheet_metal_load_analysis",
       "type": "part_of",
       "to": "sheet_metal_forming_operations"
-    },
-    {
-      "from": "sheet_metal_working",
-      "type": "part_of",
-      "to": "pattern_making_foundry"
     },
     {
       "from": "shooting_method",
@@ -67195,11 +66974,6 @@
       "from": "single_point_tool_grinding_lab",
       "type": "part_of",
       "to": "machining_laboratory_work"
-    },
-    {
-      "from": "single_variable_limits",
-      "type": "part_of",
-      "to": "differential_calculus"
     },
     {
       "from": "singly_linked_list",
@@ -67269,7 +67043,7 @@
     {
       "from": "soldering",
       "type": "part_of",
-      "to": "sheet_metal_working"
+      "to": "pattern_making_foundry"
     },
     {
       "from": "solenoid_valve_actuation",
@@ -67997,16 +67771,6 @@
       "to": "technical_writing_abstracts"
     },
     {
-      "from": "technical_presentation_delivery",
-      "type": "part_of",
-      "to": "technical_presentations"
-    },
-    {
-      "from": "technical_presentation_prep",
-      "type": "part_of",
-      "to": "technical_presentations"
-    },
-    {
       "from": "technical_presentation_specialized_topic",
       "type": "part_of",
       "to": "MEX35"
@@ -68019,12 +67783,12 @@
     {
       "from": "technical_slide_design",
       "type": "part_of",
-      "to": "technical_presentation_prep"
+      "to": "technical_presentations"
     },
     {
       "from": "technical_talk_structure",
       "type": "part_of",
-      "to": "technical_presentation_prep"
+      "to": "technical_presentations"
     },
     {
       "from": "technical_title_writing",
@@ -68059,7 +67823,7 @@
     {
       "from": "tenses",
       "type": "part_of",
-      "to": "grammar_essentials"
+      "to": "professional_communication_intro"
     },
     {
       "from": "tensile_yield_uts_elongation",
@@ -68089,7 +67853,12 @@
     {
       "from": "test_normal_mean",
       "type": "part_of",
-      "to": "hypothesis_testing"
+      "to": "ds_inferential_statistics"
+    },
+    {
+      "from": "test_normal_mean",
+      "type": "part_of",
+      "to": "statistics"
     },
     {
       "from": "thermal_boundary_layer",
@@ -68249,12 +68018,12 @@
     {
       "from": "torsion_circular_shafts",
       "type": "part_of",
-      "to": "axial_torsion"
+      "to": "shafts"
     },
     {
       "from": "torsion_circular_shafts",
       "type": "part_of",
-      "to": "shafts"
+      "to": "stress_strain"
     },
     {
       "from": "torsion_circular_shafts",
