@@ -196,7 +196,7 @@ def test_stage_b_grades_replan_as_a_student_change(client):
     r = client.post(f"/api/students/{sid}/profile", json={"grades": {failed: 3}})
     assert r.status_code == 200 and r.json()["changed"], r.text
     assert r.json()["version"] > out["reveal"]["plan"]["version"]
-    assert r.json()["change"]["trigger"] == "T5_STUDENT_OVERRIDE"
+    assert r.json()["change"]["trigger"] == "you_changed_it"  # S1: plain key, never T5_STUDENT_OVERRIDE
     assert failed not in client.get(f"/api/students/{sid}/plan/semester").json()["completed"]
     bad = client.post(f"/api/students/{sid}/profile", json={"grades": {"CSX99": 9}})
     assert bad.status_code == 422
