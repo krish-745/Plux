@@ -15,6 +15,14 @@ export const dayPoints = (xs: DayValue[]) => xs.map((x) => ({ day: x.day, value:
 export const hourBins = (hours: { hour: number; value: number }[]) =>
   Array.from({ length: 24 }, (_, h) => ({ label: String(h), value: hours.find((x) => x.hour === h)?.value ?? 0 }))
 
+/** At most five segments: the four largest patterns, then "Other" for the rest. Empty patterns get no colour. */
+function patternParts(labels: { label: string; count: number }[]) {
+  const live = labels.filter((l) => l.count > 0).sort((a, b) => b.count - a.count)
+  if (live.length <= 5) return live.map((l) => ({ label: l.label, count: l.count }))
+  const rest = live.slice(4)
+  return [...live.slice(0, 4).map((l) => ({ label: l.label, count: l.count })), { label: `Other (${rest.map((l) => l.label).join(", ")})`, count: rest.reduce((a, l) => a + l.count, 0) }]
+}
+
 export function StudentsView() {
   const { data, error, reload } = useApi<Patterns>("admin/patterns")
   const [q, setQ] = React.useState("")
@@ -34,7 +42,13 @@ export function StudentsView() {
     <>
       <PageHead title="Students" line={data.line} tag={data.tag} count={data.rows.length} />
       <Section title="How students study" hint="Each student gets one label, from a rule you can read on their page.">
-        <SegmentBar parts={data.labels.map((l) => ({ label: l.label, count: l.count }))} />
+        {/* only labels with students get a colour: five hues, never cycled (dataviz rule) */}
+        <SegmentBar parts={patternParts(data.labels)} />
+        {data.labels.some((l) => l.count === 0) && (
+          <p className="text-xs text-muted-foreground">
+            No one yet: {data.labels.filter((l) => l.count === 0).map((l) => l.label).join(", ")}.
+          </p>
+        )}
       </Section>
       <div className="grid gap-4 lg:grid-cols-2">
         <Section title="Accuracy by day">

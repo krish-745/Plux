@@ -269,7 +269,7 @@ function RealClock({ sid, onChanged }: { sid: string; onChanged: () => void }) {
 }
 
 export function EditTab({ sid, j, onChanged }: { sid: string; j: Journey; onChanged: () => void }) {
-  const answers = j.timeline.filter((t): t is TimelineAnswer => t.kind === "answer" && t.logged)
+  const answers = j.timeline.filter((t): t is TimelineAnswer => t.kind === "answer")
   return (
     <div className="flex flex-col gap-4">
       <ProfileForm sid={sid} onChanged={onChanged} />
