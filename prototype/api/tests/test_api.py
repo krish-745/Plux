@@ -137,6 +137,6 @@ def test_change_cards_name_what_moved(client):
     client.post("/api/students/S026/goal", json={"goal_id": "GOAL_SDE"})
     h = client.get("/api/students/S026/history").json()
     named = h[0]["named"]
-    assert h[0]["trigger"] == "T6_GOAL_SWITCH" and h[0]["text"]
+    assert h[0]["trigger"] == "goal_changed" and h[0]["text"]  # S1: the API serves the plain key, never T6_GOAL_SWITCH
     assert all(x["name"] and " (" not in x["id"] for k in named for x in named[k])
     assert any(named[k] for k in named)

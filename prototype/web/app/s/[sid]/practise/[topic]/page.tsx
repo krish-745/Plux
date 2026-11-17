@@ -236,8 +236,9 @@ export default function PractisePage() {
   const [busy, setBusy] = React.useState<null | "hint" | "show" | "submit">(null)
   const [out, setOut] = React.useState<SubmitOut | null>(null)
   const started = React.useRef<number>(0) // set when each question shows
-  const session = React.useRef(`s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`) // p1.1 C2: one id per visit; the server logs the session
+  const session = React.useRef("") // p1.1 C2: one id per visit, made in the effect (render stays pure); the server logs it
   React.useEffect(() => {
+    if (!session.current) session.current = `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`
     post(`students/${sid}/sessions`, { session: session.current }).catch(() => {})
   }, [sid])
 

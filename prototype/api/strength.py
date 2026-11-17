@@ -27,7 +27,7 @@ COPY = {
     "holding": "Holding",
     "fading": "Fading",
     "refresh": "Needs a refresh",
-    "faded_note": "This fades a little when you haven't seen the topic for a while. A short review brings it back.",
+    "faded_note": "This fades a little after some time away from the topic. A short review brings it back.",
     "ready_title": "Ready next",
     "ready_note": "You've covered what these build on, so you can start any of them.",
     "ready_empty": "Nothing is ready to start yet. Finish a topic in your week and more will open up.",

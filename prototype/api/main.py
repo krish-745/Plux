@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 from app import tracing
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    admin,
     behaviour,
     db,
     explain,
@@ -52,6 +53,7 @@ app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
+app.include_router(admin.router)  # p1.1 C1: the /admin console
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
