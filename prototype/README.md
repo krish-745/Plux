@@ -17,7 +17,7 @@ The plan is `docs/architecture/PrototypePlan_v1.md`.
 You need Docker, and `prototype/.env` with `LLM_MODEL` and `LLM_API_KEY` (the block is in the plan, section 1). Tested with `LLM_MODEL=openrouter/openai/gpt-6-luna`; any LiteLLM model works (the door drops parameters a model rejects). `EMBEDDING_MODEL` (optional, for vector search) works with the same key, e.g. `openrouter/openai/text-embedding-3-small`. Model calls can be faked offline with `LLM_FAKE=1`.
 
 ```sh
-docker compose -f prototype/compose.yaml up --build   # the PS's single command (or: cd prototype && docker compose up)
+docker compose up --build   # at the repo root: the PS's single command (it includes prototype/compose.yaml)
 sh prototype/up.sh          # the same, and waits until the API answers
 sh prototype/up.sh down     # stop, keep data
 sh prototype/up.sh reset    # stop and wipe; the next start re-seeds

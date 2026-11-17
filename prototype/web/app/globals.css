@@ -88,11 +88,11 @@
     --sidebar-accent-foreground: #1B2A22;
     --sidebar-border: #DDE5D8;
     --sidebar-ring: #58CC02;
-    --proof-not-started: #8A978F;
-    --proof-claimed: #B98A1C;
-    --proof-practising: #C27C0E;
-    --proof-proven: #3E9A0B;
-    --proof-review: #C2573A;
+    --proof-not-started: #5F6B64;
+    --proof-claimed: #8C6510;
+    --proof-practising: #9A5F00;
+    --proof-proven: #2F7D06;
+    --proof-review: #A8432A;
     /* admin charts: the dataviz reference categorical order, validated 17 Nov on --card (#fbf7f0), fixed order */
     --viz-1: #2a78d6;
     --viz-2: #eb6834;
