@@ -57,7 +57,11 @@ skill right.
   Boundaries: 19 of 20 notes are one coherent topic (the admin page is not).
 - tech-1 skipped the hand check (2026-11-16): Claude's 26 of 30 stands as the result, below the bar.
 
-- The gold sheet predates the semester-4 material added on 2026-11-17; none of that material was in the sample. It also predates the lab notes added on 2026-11-18.
+- Second pass on the new material (Claude, 2026-11-18): 30 items added after the first pass (12 semester-4 notes, 8 lab
+  notes, 10 questions), drawn by work/me/sem4_scripts/gold_new.py (seed 18) into work/me/gold/gold_sample_new.csv.
+  27 of 30 have the first skill right, meeting the bar (lab notes: 7 of 8). Misses: a vernier and micrometer reading note
+  tagged to instrument resolution, a convection-coefficient note tagged to Fourier's law, and a gear tooth-load note tagged
+  to gear-train ratios. Boundaries: 19 of 20 notes are one coherent topic (OCR of spring sketches is mixed into the gear-load note).
 
 ## All core courses
 
