@@ -1,6 +1,6 @@
 # Prototype 2: the core loop, step by step
 
-Step 1, the state and mastery engine, is built: one Bayesian IRT ability per skill coupled with FSRS-6 memory, plus question calibration (frozen seeds and a nightly batch). The design is `ARCHITECTURE.md`. Prototype 1 is untouched.
+Step 1, the state and mastery engine, is built: one Bayesian IRT ability per skill coupled with FSRS-6 memory, plus question calibration (frozen seeds and a nightly batch). The design is `ARCHITECTURE.md`. Prototype 2 is its own core loop and imports nothing from prototype 1. The onboarding and starting-guess design (not built yet) is `ONBOARDING.md`.
 
 ## Run it
 
@@ -47,6 +47,5 @@ Two nightly batch jobs learn from the answer log, each saving a new numbered ver
 | `store.py` | All Postgres access |
 | `calibrate.py` | Nightly question calibration: versioned difficulties, anchored |
 | `tuner.py` | Batch FSRS re-fit behind the adopt-if-better guard |
-| `adapter.py` | A view in prototype 1's `SkillKTState` shape |
 | `schema.sql` | The `p2_*` tables |
 | `pg_setup.sh` | Local Postgres with the graph |

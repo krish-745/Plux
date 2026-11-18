@@ -149,6 +149,7 @@ class KG:
     def __init__(self, conn: psycopg.Connection):
         self.conn = conn
         self._canon: dict[str, str] | None = None
+        self._courses: dict[str, frozenset[str]] | None = None
         self._memo: dict = {}
 
     def _q(self, sql: str, args: tuple = ()) -> list[tuple]:
@@ -197,12 +198,16 @@ class KG:
                                               JOIN kg_nodes n ON n.id = e.src AND n.kind = 'question'
                                               WHERE s.id = %s ORDER BY 1""", (skill_id,)))
 
-    @_memo
     def courses(self, skill_id: str) -> frozenset[str]:
-        """Every course that teaches the skill or a duplicate of it (walks part_of up)."""
-        return frozenset(r[0] for r in self._q("""SELECT DISTINCT c.course_id FROM kg_skill_canonical k
-                                                  JOIN kg_node_courses c ON c.node_id = k.skill
-                                                  WHERE k.canonical = %s""", (skill_id,)))
+        """Every course that teaches the skill or a duplicate of it (walks part_of up). kg_node_courses is a
+        recursive view that costs the same for one skill as for all, so every skill is read in one query."""
+        if self._courses is None:
+            by: dict[str, set[str]] = {}
+            for skill, course in self._q("""SELECT DISTINCT k.canonical, c.course_id FROM kg_skill_canonical k
+                                            JOIN kg_node_courses c ON c.node_id = k.skill"""):
+                by.setdefault(skill, set()).add(course)
+            self._courses = {k: frozenset(v) for k, v in by.items()}
+        return self._courses.get(skill_id, frozenset())
 
     @_memo
     def prereqs(self, skill_id: str) -> tuple[str, ...]:

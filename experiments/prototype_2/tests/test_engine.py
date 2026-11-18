@@ -10,7 +10,6 @@ from pathlib import Path
 import pytest
 
 from experiments.prototype_2 import store
-from experiments.prototype_2.adapter import to_kt_state
 from experiments.prototype_2.engine import Engine, replay
 from experiments.prototype_2.evidence import AggregateEvent, AnswerEvent
 from experiments.prototype_2.prior import CourseGrade
@@ -213,18 +212,6 @@ def test_log_holds_every_field_t028_needs(pg, bank):
                         FROM p2_answer_log""").fetchone()
     assert None not in row
     assert row[23]["hints"] == 1 and row[16] == 2  # hinted right answer: FSRS Hard
-
-
-def test_adapter_fills_prototype_1_fields(pg, bank):
-    eng = Engine(pg)
-    _, at = drill(eng, "s", bank["open"][-3:], True, T0)
-    v = eng.read("s", bank["skill"], at)
-    k = to_kt_state(v, origin=T0)
-    assert k.proficiency_demonstrated and k.routine_unlocked
-    assert k.p_mastery == pytest.approx(v.cautious) and k.predicted_mean == pytest.approx(v.mastery)
-    assert k.alpha / (k.alpha + k.beta) == pytest.approx(v.mastery)
-    assert k.next_review_day == pytest.approx((v.due_at - T0).total_seconds() / 86400)
-    assert k.conformal_ci_90[0] < v.mastery < k.conformal_ci_90[1]
 
 
 def test_reading_an_unseen_skill_shows_its_prior_and_writes_nothing(pg, bank):

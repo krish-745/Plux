@@ -57,13 +57,17 @@ class Core:
 
     def __init__(self, kg, cfg: Config, weights: tuple[float, ...], items: item_params.ItemBank):
         self.kg, self.cfg, self.weights, self.items = kg, cfg, weights, items
+        self._b_ref: dict[str, float] = {}
 
     # -- inputs ------------------------------------------------------------------------------------------------
     def b_ref(self, skill: str) -> float:
-        """The median difficulty of the skill's questions under the active question version."""
-        b = self.items.b
-        return item_params.b_ref([b(q) for q in self.kg.skill_questions(skill)],
-                                 [b(q) for q in self.kg.course_questions(skill)])
+        """The median difficulty of the skill's questions under the active question version (fixed per Core, so
+        cached)."""
+        if skill not in self._b_ref:
+            b = self.items.b
+            self._b_ref[skill] = item_params.b_ref([b(q) for q in self.kg.skill_questions(skill)],
+                                                   [b(q) for q in self.kg.course_questions(skill)])
+        return self._b_ref[skill]
 
     def observations(self, e: Event) -> list[Observation]:
         cfg = self.cfg

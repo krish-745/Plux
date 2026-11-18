@@ -52,7 +52,6 @@ memory.py        FSRS-6 wrapper (reuses engine/fsrs.py)
 mastery.py       status rules: Proven, Due, back to Practising
 engine.py        on_answer(), read_state(): the only public entry points
 tuner.py         batch re-fit of FSRS weights with the adopt-if-better check
-adapter.py       fills old SkillKTState fields so triggers and the planner still work
 store.py         Postgres reads and writes
 ```
 
@@ -122,9 +121,6 @@ Proven stays Proven until a due review fails. Time alone never removes Proven; i
 - A new set goes live only if it predicts held-out answers better than the active set (`engine/fsrs.py` `adopt_if_better`); it becomes a new active row in `p2_fsrs_params`.
 - Later: question difficulty b can be nudged from real answers the same way, slowly and in batches.
 
-### 5.8 Adapter (`adapter.py`)
-Fills the old fields so T2 (struggle), T4 (divergence) and the planner run unchanged: `p_mastery` = cautious mastery, `predicted_mean` = sigmoid(a_ref (θ − b_ref)), `proficiency_demonstrated` = status is Proven, `next_review_day` = `due_at`. Wheel-spin keeps reading the answer stream.
-
 ## 6. One answer, start to finish
 
 1. Load the topic states for the question's topics and the question's (a, b, c) from Postgres.
@@ -156,7 +152,6 @@ Reading a topic without a new answer (screen, planner) works out var_eff, cautio
 
 - Behaviour: a hinted student still reaches Proven; a pure guesser never does; a 0.9 grade needs fewer answers than no grade; forgetting never removes Proven by itself; the same log always gives the same state.
 - Replay: rebuilding every state from `p2_answer_log` alone matches the stored states (closes T028).
-- Adapter: T2 and T4 fire on the same kinds of events as before.
 
 ## 9. Build order
 
@@ -164,7 +159,7 @@ Reading a topic without a new answer (screen, planner) works out var_eff, cautio
 2. `item_params`, `evidence`, `prior`.
 3. `belief` and `mastery`, with behaviour tests.
 4. `memory` (FSRS-6 coupling) and due dates.
-5. `engine.on_answer`, the replay test and the adapter.
+5. `engine.on_answer` and the replay test.
 6. `tuner`, last.
 
 ## 10. Needs a yes from others
