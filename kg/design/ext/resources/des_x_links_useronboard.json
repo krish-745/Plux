@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "des_x_links_useronboard",
+  "name": "useronboard (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:useronboard"
+ },
+ "resources": [
+  {
+   "id": "des_r_fa3fe9b3e294",
+   "title": "UserOnboard teardowns",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.useronboard.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.6
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

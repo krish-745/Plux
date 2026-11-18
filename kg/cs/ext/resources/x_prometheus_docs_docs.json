@@ -1,0 +1,993 @@
+{
+ "course": {
+  "id": "x_prometheus_docs_docs",
+  "name": "Prometheus documentation",
+  "url": null,
+  "licence": null,
+  "item": "prometheus_docs:docs"
+ },
+ "resources": [
+  {
+   "id": "r_03d8b2c8441c",
+   "title": "data model",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/concepts/data_model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_03d8b2c8441c",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8317c1f39480",
+   "title": "jobs instances",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/concepts/jobs_instances.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8317c1f39480",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6cd936ac1348",
+   "title": "metric types",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/concepts/metric_types.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6cd936ac1348",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe9378cb3b72",
+   "title": "basic auth",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/basic-auth.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fe9378cb3b72",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.5
+    },
+    {
+     "skill": "x_password_hashing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74c87e67d50d",
+   "title": "cadvisor",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/cadvisor.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_74c87e67d50d",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.5
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.3
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e884bef313b",
+   "title": "dockerswarm",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/dockerswarm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1e884bef313b",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9076db4bfab1",
+   "title": "file sd",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/file-sd.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9076db4bfab1",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e975bbf3ce8a",
+   "title": "go application",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/go-application.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e975bbf3ce8a",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3288d53b1e3f",
+   "title": "multi target exporter",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/multi-target-exporter.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3288d53b1e3f",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a67b0d687786",
+   "title": "node exporter",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/node-exporter.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a67b0d687786",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8f24aeec4b6",
+   "title": "open metrics 2 0 migration",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/open_metrics_2_0_migration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a8f24aeec4b6",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76ad7423fdfd",
+   "title": "opentelemetry",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/opentelemetry.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_76ad7423fdfd",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50e58c2208a1",
+   "title": "query log",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/query-log.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_50e58c2208a1",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.5
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d92f4c4ad1f",
+   "title": "tls encryption",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/tls-encryption.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0d92f4c4ad1f",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.6
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8601fc0b8c6a",
+   "title": "utf8",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/guides/utf8.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8601fc0b8c6a",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da75b351d333",
+   "title": "clientlibs",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/instrumenting/clientlibs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_da75b351d333",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8453e1184b1d",
+   "title": "content negotiation",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/instrumenting/content_negotiation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8453e1184b1d",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.5
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8aef989537f",
+   "title": "escaping schemes",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/instrumenting/escaping_schemes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d8aef989537f",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a56c9cde4216",
+   "title": "exporters",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/instrumenting/exporters.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a56c9cde4216",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb5c517500bf",
+   "title": "exposition formats",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/instrumenting/exposition_formats.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bb5c517500bf",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eae852658ad1",
+   "title": "pushing",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/instrumenting/pushing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eae852658ad1",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bf416fe2d4f",
+   "title": "writing clientlibs",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/instrumenting/writing_clientlibs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1bf416fe2d4f",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb7d209df395",
+   "title": "writing exporters",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/instrumenting/writing_exporters.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fb7d209df395",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_948ba7797af0",
+   "title": "comparison",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/introduction/comparison.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_948ba7797af0",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9363640cdca5",
+   "title": "faq",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/introduction/faq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9363640cdca5",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53980b79b41e",
+   "title": "first steps",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/introduction/first_steps.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_53980b79b41e",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d3c0d95c295",
+   "title": "glossary",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/introduction/glossary.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6d3c0d95c295",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a81c52cf33a",
+   "title": "overview",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/introduction/overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3a81c52cf33a",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2df77104b476",
+   "title": "alerting",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/practices/alerting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2df77104b476",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f2fb71086d3",
+   "title": "consoles",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/practices/consoles.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9f2fb71086d3",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebe64305d7d6",
+   "title": "histograms",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/practices/histograms.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ebe64305d7d6",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f7f26690b5b",
+   "title": "instrumentation",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/practices/instrumentation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8f7f26690b5b",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_685f22e7d9af",
+   "title": "naming",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/practices/naming.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_685f22e7d9af",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0eec9dd6f0c0",
+   "title": "pushing",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/practices/pushing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0eec9dd6f0c0",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c34492c0f72",
+   "title": "remote write",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/practices/remote_write.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9c34492c0f72",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a386474678af",
+   "title": "rules",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/practices/rules.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a386474678af",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c7306183234",
+   "title": "the zen",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/practices/the_zen.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3c7306183234",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_417c658f817d",
+   "title": "native histograms",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/specs/native_histograms.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_417c658f817d",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02fd67808fe6",
+   "title": "open metrics spec",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/specs/om/open_metrics_spec.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_02fd67808fe6",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b97c9d5943a7",
+   "title": "open metrics spec 2 0",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/specs/om/open_metrics_spec_2_0.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b97c9d5943a7",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e50960abf9f",
+   "title": "remote write spec",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/specs/prw/remote_write_spec.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9e50960abf9f",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bda197c53cbf",
+   "title": "remote write spec 2 0",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/specs/prw/remote_write_spec_2_0.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bda197c53cbf",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f9e88ccb112",
+   "title": "alerting based on metrics",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/tutorials/alerting_based_on_metrics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9f9e88ccb112",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41d6444614d9",
+   "title": "instrumenting http server in go",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/tutorials/instrumenting_http_server_in_go.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_41d6444614d9",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33daf2074be7",
+   "title": "understanding metric types",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/tutorials/understanding_metric_types.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_33daf2074be7",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_519cb178ae8a",
+   "title": "visualizing metrics using grafana",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/tutorials/visualizing_metrics_using_grafana.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_519cb178ae8a",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11e2229aef91",
+   "title": "browser",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/visualization/browser.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_11e2229aef91",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efdaf5efd0b7",
+   "title": "consoles",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/visualization/consoles.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_efdaf5efd0b7",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71623b5f5d14",
+   "title": "grafana",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/visualization/grafana.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_71623b5f5d14",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca1354fcd9e6",
+   "title": "perses",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/prometheus/docs/blob/9bc542d9e249eac482c719668d19387e8774559f/docs/visualization/perses.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ca1354fcd9e6",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

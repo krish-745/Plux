@@ -1347,6 +1347,1050 @@
   }
  },
  {
+  "id": "n_mex33_052985_d6b918e0",
+  "course_id": "MEX33",
+  "from_source": "src_05298596a69c",
+  "title": "Twist drill anatomy and nomenclature",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "drill_bit_resharpening",
+    "w": 0.7
+   },
+   {
+    "skill": "drilling_setting_operations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_052985_a6ee55fa",
+  "course_id": "MEX33",
+  "from_source": "src_05298596a69c",
+  "title": "Drill features and measured point angle",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "drill_bit_resharpening",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_052985_9526eab5",
+  "course_id": "MEX33",
+  "from_source": "src_05298596a69c",
+  "title": "Why resharpen drills and its limits",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "drill_bit_resharpening",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_05d42b_eb858a02",
+  "course_id": "MEX33",
+  "from_source": "src_05d42b94c530",
+  "title": "Piezoelectric dynamometer measurement chain",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_05d42b_a9f2d56d",
+  "course_id": "MEX33",
+  "from_source": "src_05d42b94c530",
+  "title": "Cutting force trends with depth, feed, RPM",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "merchant_circle_cutting_forces",
+    "w": 0.4
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1665d0_efaf29d2",
+  "course_id": "MEX33",
+  "from_source": "src_1665d0faf835",
+  "title": "WEDM principle, parameters and setup",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.7
+   },
+   {
+    "skill": "wedm_surface_grinding_experiment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1665d0_ef94816e",
+  "course_id": "MEX33",
+  "from_source": "src_1665d0faf835",
+  "title": "Wire tension effects on WEDM accuracy",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1665d0_17a7c99b",
+  "course_id": "MEX33",
+  "from_source": "src_1665d0faf835",
+  "title": "Wire speed and dielectric flushing effects",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1665d0_f91fadcb",
+  "course_id": "MEX33",
+  "from_source": "src_1665d0faf835",
+  "title": "WEDM advantages and applications",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_198c4c_6b06a14a",
+  "course_id": "MEX33",
+  "from_source": "src_198c4c8d305b",
+  "title": "FDM theory, setup and procedure",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.6
+   },
+   {
+    "skill": "fff_modelling_slicing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_198c4c_4b8022dc",
+  "course_id": "MEX33",
+  "from_source": "src_198c4c8d305b",
+  "title": "FDM advantages, disadvantages and sample models",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "process_selection_assembly",
+    "w": 0.7
+   },
+   {
+    "skill": "fff_printing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_198c4c_16b074b7",
+  "course_id": "MEX33",
+  "from_source": "src_198c4c8d305b",
+  "title": "RL200 nozzle, materials and drive settings",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_198c4c_539263b8",
+  "course_id": "MEX33",
+  "from_source": "src_198c4c8d305b",
+  "title": "Bed, infill and slicer settings",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "fff_modelling_slicing",
+    "w": 0.7
+   },
+   {
+    "skill": "fff_printing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1ac2ac_798aac9e",
+  "course_id": "MEX33",
+  "from_source": "src_1ac2acd3c918",
+  "title": "Dynamometer turning force setup and table",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1ac2ac_dfc2462e",
+  "course_id": "MEX33",
+  "from_source": "src_1ac2acd3c918",
+  "title": "Turning force trends and conclusion",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "merchant_circle_cutting_forces",
+    "w": 0.4
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_575fd4_c34efeb4",
+  "course_id": "MEX33",
+  "from_source": "src_575fd498a484",
+  "title": "Grinding mechanism and machine setup",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "grinding_setting_operations",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_575fd4_23eb2e18",
+  "course_id": "MEX33",
+  "from_source": "src_575fd498a484",
+  "title": "Grinding wheel specification codes",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "grinding_setting_operations",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_575fd4_53dbb8b9",
+  "course_id": "MEX33",
+  "from_source": "src_575fd498a484",
+  "title": "Grinding advantages and disadvantages",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "grinding_setting_operations",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_588221_a0104e3f",
+  "course_id": "MEX33",
+  "from_source": "src_5882218caf17",
+  "title": "IR camera cutting temperature theory",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "cutting_temperature_causes_control",
+    "w": 0.6
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_588221_cbdd8ee1",
+  "course_id": "MEX33",
+  "from_source": "src_5882218caf17",
+  "title": "Cutting temperature vs feed, RPM, depth",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "cutting_temperature_causes_control",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_6b71a1_7da34904",
+  "course_id": "MEX33",
+  "from_source": "src_6b71a1b78262",
+  "title": "CNC milling aim, types and theory",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.5
+   },
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_6b71a1_96ac50e3",
+  "course_id": "MEX33",
+  "from_source": "src_6b71a1b78262",
+  "title": "Creo modelling and CNC procedure steps",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "cnc_profile_job",
+    "w": 0.4
+   },
+   {
+    "skill": "cnc_setup_offsets",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_6b71a1_855c1d8f",
+  "course_id": "MEX33",
+  "from_source": "src_6b71a1b78262",
+  "title": "CNC milling advantages and disadvantages",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_6b71a1_a982c386",
+  "course_id": "MEX33",
+  "from_source": "src_6b71a1b78262",
+  "title": "CNC milling applications and conclusion",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_716b19_c9278eab",
+  "course_id": "MEX33",
+  "from_source": "src_716b19328bc9",
+  "title": "Single-point tool angles and grinding procedure",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_716b19_ae6f45d7",
+  "course_id": "MEX33",
+  "from_source": "src_716b19328bc9",
+  "title": "Tool angle results, errors and precautions",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_90da6c_5a91040f",
+  "course_id": "MEX33",
+  "from_source": "src_90da6c669d02",
+  "title": "Helical gear milling introduction and theory",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "gear_cutting_machines",
+    "w": 0.6
+   },
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_90da6c_200df89c",
+  "course_id": "MEX33",
+  "from_source": "src_90da6c669d02",
+  "title": "Gear milling formulas, procedure and pros and cons",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "gear_cutting_machines",
+    "w": 0.6
+   },
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_9283a6_fea6abc2",
+  "course_id": "MEX33",
+  "from_source": "src_9283a6e618c9",
+  "title": "Cutting temperature theory and IR method",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "cutting_temperature_causes_control",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_9283a6_a71525e1",
+  "course_id": "MEX33",
+  "from_source": "src_9283a6e618c9",
+  "title": "Temperature trends and discussion in turning",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "cutting_temperature_causes_control",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_990c3e_7a7794b6",
+  "course_id": "MEX33",
+  "from_source": "src_990c3ede83f7",
+  "title": "FDM theory, components, materials and uses",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.6
+   },
+   {
+    "skill": "process_selection_assembly",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_a87325_ed72ceba",
+  "course_id": "MEX33",
+  "from_source": "src_a87325392e37",
+  "title": "CNC milling types and lab aim",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.6
+   },
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_a87325_c24defcb",
+  "course_id": "MEX33",
+  "from_source": "src_a87325392e37",
+  "title": "CNC results, advantages and disadvantages",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "cnc_setup_offsets",
+    "w": 0.4
+   },
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_af1f28_70343aea",
+  "course_id": "MEX33",
+  "from_source": "src_af1f28e75bf3",
+  "title": "CNC milling types and lab aim",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.6
+   },
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_af1f28_5d57d6c0",
+  "course_id": "MEX33",
+  "from_source": "src_af1f28e75bf3",
+  "title": "Creo and CNC procedure steps",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "cnc_profile_job",
+    "w": 0.4
+   },
+   {
+    "skill": "cnc_setup_offsets",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_af1f28_903237ed",
+  "course_id": "MEX33",
+  "from_source": "src_af1f28e75bf3",
+  "title": "CNC results, advantages and disadvantages",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "cnc_setup_offsets",
+    "w": 0.4
+   },
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b10cda_b69fb82e",
+  "course_id": "MEX33",
+  "from_source": "src_b10cda0ac19b",
+  "title": "FDM theory, setup, materials and applications",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.5
+   },
+   {
+    "skill": "fff_modelling_slicing",
+    "w": 0.2
+   },
+   {
+    "skill": "process_selection_assembly",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b10cda_4f12ddbe",
+  "course_id": "MEX33",
+  "from_source": "src_b10cda0ac19b",
+  "title": "FDM disadvantages and sample models",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "process_selection_assembly",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b10cda_25bed3cd",
+  "course_id": "MEX33",
+  "from_source": "src_b10cda0ac19b",
+  "title": "FDM process and printer nozzle basics",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.6
+   },
+   {
+    "skill": "fff_modelling_slicing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b10cda_3d0ea644",
+  "course_id": "MEX33",
+  "from_source": "src_b10cda0ac19b",
+  "title": "Feed, axis drives, bed and infill",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.5
+   },
+   {
+    "skill": "fff_modelling_slicing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b10cda_7b65914e",
+  "course_id": "MEX33",
+  "from_source": "src_b10cda0ac19b",
+  "title": "Layer height, slicer and support structures",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "fff_modelling_slicing",
+    "w": 0.7
+   },
+   {
+    "skill": "fff_printing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_d6011b_7d1ef65a",
+  "course_id": "MEX33",
+  "from_source": "src_d6011b185dd3",
+  "title": "CNC milling aim, types and setup",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.5
+   },
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_d6011b_2c22e55f",
+  "course_id": "MEX33",
+  "from_source": "src_d6011b185dd3",
+  "title": "Creo modelling and CNC procedure steps",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "cnc_profile_job",
+    "w": 0.4
+   },
+   {
+    "skill": "cnc_setup_offsets",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_d6011b_5ddf1160",
+  "course_id": "MEX33",
+  "from_source": "src_d6011b185dd3",
+  "title": "CNC milling: advantages, disadvantages, applications",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "cnc_profile_job",
+    "w": 0.6
+   },
+   {
+    "skill": "cnc_g_m_codes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
   "id": "n_mex33_750218_e6301294",
   "course_id": "MEX33",
   "from_source": "src_75021812d00c",

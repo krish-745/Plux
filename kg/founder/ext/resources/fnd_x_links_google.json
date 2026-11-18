@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_google",
+  "name": "google (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:google"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_c1589275e763",
+   "title": "Google Search Central: SEO Starter Guide",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_content_and_seo",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

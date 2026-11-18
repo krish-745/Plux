@@ -1,0 +1,286 @@
+{
+ "course": {
+  "id": "x_xgboost_docs_xgboost",
+  "name": "XGBoost tutorials",
+  "url": null,
+  "licence": null,
+  "item": "xgboost_docs:xgboost"
+ },
+ "resources": [
+  {
+   "id": "r_427cbcd6f7fe",
+   "title": "advanced custom obj",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/advanced_custom_obj.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_427cbcd6f7fe",
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.4
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b61f1d354f7",
+   "title": "c api tutorial",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/c_api_tutorial.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9b61f1d354f7",
+   "covers": [
+    {
+     "skill": "x_ml_libraries_xgboost",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4de888cb949a",
+   "title": "categorical",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/categorical.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4de888cb949a",
+   "covers": [
+    {
+     "skill": "x_encoding_one_hot_target",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ml_libraries_xgboost",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f0032ede1a1",
+   "title": "custom metric obj",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/custom_metric_obj.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3f0032ede1a1",
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_654777734a54",
+   "title": "dart",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/dart.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_654777734a54",
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.6
+    },
+    {
+     "skill": "dropout",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3dfb6df6a152",
+   "title": "intercept",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/intercept.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3dfb6df6a152",
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5f381cffbe6",
+   "title": "kubernetes",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/kubernetes.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c5f381cffbe6",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ml_libraries_xgboost",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef74b5a31e96",
+   "title": "learning to rank",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/learning_to_rank.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ef74b5a31e96",
+   "covers": [
+    {
+     "skill": "x_recommender_systems_ranking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d655988dac3",
+   "title": "model",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/model.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3d655988dac3",
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffd791efcbb2",
+   "title": "param tuning",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/param_tuning.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ffd791efcbb2",
+   "covers": [
+    {
+     "skill": "x_bias_variance_trade_off",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b960b4fc7fde",
+   "title": "privacy preserving",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/privacy_preserving.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b960b4fc7fde",
+   "covers": [
+    {
+     "skill": "x_data_privacy",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2035c2a1209a",
+   "title": "rf",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/rf.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2035c2a1209a",
+   "covers": [
+    {
+     "skill": "x_random_forest",
+     "w": 0.7
+    },
+    {
+     "skill": "boosting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_174c2ad1016d",
+   "title": "spark estimator",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/dmlc/xgboost/blob/293cad1a89ab749e3266e190c68118af2db09982/doc/tutorials/spark_estimator.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_174c2ad1016d",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ml_libraries_xgboost",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

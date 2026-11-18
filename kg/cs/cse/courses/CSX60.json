@@ -15,10 +15,8 @@
       {"id": "storage_formats", "name": "Evidence storage formats: raw, E01, AFF", "source": "syllabus", "requires": ["forensics_process"]},
       {"id": "acquisition_methods_tools", "name": "Choosing acquisition methods and using acquisition tools", "source": "syllabus", "requires": ["storage_formats", "disk_structure"]},
       {"id": "acquisition_validation_hashing", "name": "Validating acquisitions with hashes", "source": "syllabus", "requires": ["acquisition_methods_tools", "hashes_macs_signatures"]},
-      {"id": "crime_scene_processing", "name": "Processing crime and incident scenes", "source": "syllabus", "children": [
-        {"id": "identifying_digital_evidence", "name": "Identifying digital evidence and preparing a search", "source": "syllabus", "requires": ["forensics_cyber_law"]},
-        {"id": "seizing_storing_evidence", "name": "Seizing and storing digital evidence", "source": "syllabus", "requires": ["identifying_digital_evidence"]}
-      ]}
+      {"id": "identifying_digital_evidence", "name": "Identifying digital evidence and preparing a search", "source": "syllabus", "requires": ["forensics_cyber_law"]},
+      {"id": "seizing_storing_evidence", "name": "Seizing and storing digital evidence", "source": "syllabus", "requires": ["identifying_digital_evidence"]}
     ]},
     {"id": "forensic_file_systems", "name": "Windows and Linux file systems", "source": "syllabus", "children": [
       {"id": "fat_ntfs", "name": "FAT and NTFS: MFT, attributes, slack space", "source": "syllabus", "requires": ["file_allocation_methods"]},
@@ -30,10 +28,8 @@
       {"id": "software_hardware_tools", "name": "Software and hardware forensics tools", "source": "syllabus", "requires": ["acquisition_methods_tools"]},
       {"id": "tool_validation", "name": "Validating and testing forensics software", "source": "syllabus", "requires": ["software_hardware_tools"]},
       {"id": "password_recovery", "name": "Password protection and recovery tools", "source": "syllabus", "requires": ["password_authentication"]},
-      {"id": "file_format_graphics", "name": "Unknown file formats and graphics files", "source": "syllabus", "children": [
-        {"id": "file_signatures_carving", "name": "Identifying file formats by signature and file carving", "source": "syllabus", "requires": ["base_conversion", "fat_ntfs"]},
-        {"id": "graphics_recovery_copyright", "name": "Recovering graphics files and copyright issues", "source": "syllabus", "requires": ["file_signatures_carving"]}
-      ]}
+      {"id": "file_signatures_carving", "name": "Identifying file formats by signature and file carving", "source": "syllabus", "requires": ["base_conversion", "fat_ntfs"]},
+      {"id": "graphics_recovery_copyright", "name": "Recovering graphics files and copyright issues", "source": "syllabus", "requires": ["file_signatures_carving"]}
     ]},
     {"id": "forensics_analysis_validation", "name": "Analysis and validation", "source": "syllabus", "children": [
       {"id": "data_collection_scope", "name": "Deciding what data to collect and analyse", "source": "syllabus", "requires": ["identifying_digital_evidence"]},

@@ -1,0 +1,894 @@
+{
+ "course": {
+  "id": "des_x_digitalgov_digitalgov_gov",
+  "name": "Digital.gov resources (incl. usability.gov material)",
+  "url": null,
+  "licence": null,
+  "item": "digitalgov:digitalgov.gov"
+ },
+ "resources": [
+  {
+   "id": "des_r_9dc4c91d6a5e",
+   "title": "18f accessibility guide",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/18f-accessibility-guide.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9dc4c91d6a5e",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_501cf04dc8c4",
+   "title": "18f methods",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/18f-methods.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_501cf04dc8c4",
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_b11a644a7761",
+   "title": "accessibility for teams",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/accessibility-for-teams.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b11a644a7761",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.6
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_5d90be73e335",
+   "title": "accessibility requirements tool art",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/accessibility-requirements-tool-art.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_5d90be73e335",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.6
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_232335028820",
+   "title": "addressing barriers usercentered design",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/addressing-barriers-usercentered-design.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_232335028820",
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_02ce30e4d9fa",
+   "title": "an advanced approach to accessibility",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-advanced-approach-to-accessibility.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_02ce30e4d9fa",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_35f57bbfdd34",
+   "title": "an introduction to accessibility",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-accessibility.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_35f57bbfdd34",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.6
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_857343fde28a",
+   "title": "an introduction to content",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-content.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_857343fde28a",
+   "covers": [
+    {
+     "skill": "des_content_first_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_aa47cbd34a14",
+   "title": "an introduction to design",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-design.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_aa47cbd34a14",
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_497eb7d190ff",
+   "title": "an introduction us web design system",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-us-web-design-system.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_497eb7d190ff",
+   "covers": [
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.4
+    },
+    {
+     "skill": "des_component_libraries",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_8ab21739cc7d",
+   "title": "basics human centered design in government",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/basics-human-centered-design-in-government.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_8ab21739cc7d",
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_0323b4c61945",
+   "title": "best practices writing for accessible web",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/best-practices-writing-for-accessible-web.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0323b4c61945",
+   "covers": [
+    {
+     "skill": "des_alt_text",
+     "w": 0.4
+    },
+    {
+     "skill": "des_screen_readers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_23af558791af",
+   "title": "capturing best data from user interviews",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/capturing-best-data-from-user-interviews.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_23af558791af",
+   "covers": [
+    {
+     "skill": "des_open_ended_questions",
+     "w": 0.4
+    },
+    {
+     "skill": "des_avoiding_leading_questions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_5956db918213",
+   "title": "connected government act",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/connected-government-act.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_5956db918213",
+   "covers": [
+    {
+     "skill": "des_responsive_layouts",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_80e6ff2ffd3d",
+   "title": "department of homeland security usability testing kit",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/department-of-homeland-security-usability-testing-kit.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_80e6ff2ffd3d",
+   "covers": [
+    {
+     "skill": "des_moderated_vs_unmoderated",
+     "w": 0.3
+    },
+    {
+     "skill": "des_think_aloud",
+     "w": 0.3
+    },
+    {
+     "skill": "des_test_scripts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_33bfd520bfad",
+   "title": "digitalgov user experience program results and case studies",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/digitalgov-user-experience-program-results-and-case-studies.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_33bfd520bfad",
+   "covers": [
+    {
+     "skill": "des_a_case_study_outcome",
+     "w": 0.4
+    },
+    {
+     "skill": "des_a_case_study_storytelling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_a862531e31ec",
+   "title": "digitalgov user experience program test support",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/digitalgov-user-experience-program-test-support.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a862531e31ec",
+   "covers": [
+    {
+     "skill": "des_testing_with_prototypes",
+     "w": 0.4
+    },
+    {
+     "skill": "des_test_scripts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_91c0c5e10f07",
+   "title": "digitalgov user experience program usability starter kit",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/digitalgov-user-experience-program-usability-starter-kit.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_91c0c5e10f07",
+   "covers": [
+    {
+     "skill": "des_test_scripts",
+     "w": 0.5
+    },
+    {
+     "skill": "des_think_aloud",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_60885c555b74",
+   "title": "eight principles mobile friendliness",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/eight-principles-mobile-friendliness.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_60885c555b74",
+   "covers": [
+    {
+     "skill": "des_responsive_layouts",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_4a8f00f1e8b3",
+   "title": "executive guide to federal it accessibility",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/executive-guide-to-federal-it-accessibility.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_4a8f00f1e8b3",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_68271fc50fa2",
+   "title": "federal acquisition regulation subpart 39 2 information and communication technology",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/federal-acquisition-regulation-subpart-39-2-information-and-communication-technology.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_68271fc50fa2",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.6
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_3c2ac73c8c7b",
+   "title": "federal social media accessibility toolkit hackpad",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/federal-social-media-accessibility-toolkit-hackpad.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3c2ac73c8c7b",
+   "covers": [
+    {
+     "skill": "des_alt_text",
+     "w": 0.3
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_7bc4da38733a",
+   "title": "guide create mobile friendly websites",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/guide-create-mobile-friendly-websites.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_7bc4da38733a",
+   "covers": [
+    {
+     "skill": "des_responsive_layouts",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_286015965938",
+   "title": "guidelines for digital gov event presenters",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/guidelines-for-digital-gov-event-presenters.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_286015965938",
+   "covers": [
+    {
+     "skill": "des_presenting_work",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_5ed4f0fa085d",
+   "title": "how test websites for accessibility",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/how-test-websites-for-accessibility.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_5ed4f0fa085d",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.6
+    },
+    {
+     "skill": "des_alt_text",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_910febb4a37f",
+   "title": "how to present like a pro",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/how-to-present-like-a-pro.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_910febb4a37f",
+   "covers": [
+    {
+     "skill": "des_presenting_work",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_59fabd2eef78",
+   "title": "improving the accessibility of social media in government",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/improving-the-accessibility-of-social-media-in-government.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_59fabd2eef78",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.4
+    },
+    {
+     "skill": "des_alt_text",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d6a723ece620",
+   "title": "introduction to design systems",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/introduction-to-design-systems.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d6a723ece620",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.6
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d4b75844e228",
+   "title": "introduction to self description",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/introduction-to-self-description.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d4b75844e228",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_6b41ced3a2c9",
+   "title": "mobile user experience guidelines and recommendations",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/mobile-user-experience-guidelines-and-recommendations.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6b41ced3a2c9",
+   "covers": [
+    {
+     "skill": "des_responsive_layouts",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_7e08bda219a1",
+   "title": "plain language web writing tips",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/plain-language-web-writing-tips.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_7e08bda219a1",
+   "covers": [
+    {
+     "skill": "des_content_first_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_1d14ef0d7e0d",
+   "title": "plainlanguage gov",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/plainlanguage-gov.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_1d14ef0d7e0d",
+   "covers": [
+    {
+     "skill": "des_content_first_design",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_eaa2b473c253",
+   "title": "quick reference to web content accessibility guidelines 2 0 requirements",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/quick-reference-to-web-content-accessibility-guidelines-2-0-requirements.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_eaa2b473c253",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.8
+    },
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f0648e6e6258",
+   "title": "requirements for strengthening the federal government commitment to digital accessibility",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/requirements-for-strengthening-the-federal-government-commitment-to-digital-accessibility.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f0648e6e6258",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f2412f815ef5",
+   "title": "revised 508 standards roadmap",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/revised-508-standards-roadmap.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f2412f815ef5",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.7
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c7056afeb8e4",
+   "title": "section 508 standards for electronic and information technology 2",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/section-508-standards-for-electronic-and-information-technology-2.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c7056afeb8e4",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.6
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_037e0cda13b4",
+   "title": "stakeholder user interview checklist",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/stakeholder-user-interview-checklist.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_037e0cda13b4",
+   "covers": [
+    {
+     "skill": "des_avoiding_leading_questions",
+     "w": 0.4
+    },
+    {
+     "skill": "des_open_ended_questions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d349f226c2e6",
+   "title": "usability testing with steve krug",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/usability-testing-with-steve-krug.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d349f226c2e6",
+   "covers": [
+    {
+     "skill": "des_moderated_vs_unmoderated",
+     "w": 0.4
+    },
+    {
+     "skill": "des_think_aloud",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_942e6d1223c7",
+   "title": "uswds design system",
+   "role": "teach",
+   "ord": 224,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/uswds-design-system.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_942e6d1223c7",
+   "covers": [
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.4
+    },
+    {
+     "skill": "des_component_libraries",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_0604f8f8d0ba",
+   "title": "uswds maturity model",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/uswds-maturity-model.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0604f8f8d0ba",
+   "covers": [
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_661bc335dde1",
+   "title": "web accessibility guidelines",
+   "role": "teach",
+   "ord": 226,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/web-accessibility-guidelines.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_661bc335dde1",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

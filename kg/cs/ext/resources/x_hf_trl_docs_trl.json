@@ -1,0 +1,801 @@
+{
+ "course": {
+  "id": "x_hf_trl_docs_trl",
+  "name": "Hugging Face TRL documentation",
+  "url": null,
+  "licence": null,
+  "item": "hf_trl_docs:trl"
+ },
+ "resources": [
+  {
+   "id": "r_a0c508eb0d64",
+   "title": "a2po trainer",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/a2po_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a0c508eb0d64",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa6d961b25bc",
+   "title": "amd gpus",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/amd_gpus.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fa6d961b25bc",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b64f77478f1d",
+   "title": "async distillation trainer",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/async_distillation_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b64f77478f1d",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30544bbb5d7f",
+   "title": "async grpo trainer",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/async_grpo_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_30544bbb5d7f",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fa39fc5d3db",
+   "title": "bema for reference model",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/bema_for_reference_model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0fa39fc5d3db",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72c4acbc0143",
+   "title": "clis",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/clis.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_72c4acbc0143",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.4
+    },
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e3fec9dc841",
+   "title": "cpo trainer",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/cpo_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1e3fec9dc841",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_741e564676e2",
+   "title": "customization",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/customization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_741e564676e2",
+   "covers": [
+    {
+     "skill": "x_lr_scheduling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_optimization_adam",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60441424d734",
+   "title": "deepspeed integration",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/deepspeed_integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_60441424d734",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca9921a605b8",
+   "title": "distillation trainer",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/distillation_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ca9921a605b8",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1dc0915a3cf",
+   "title": "distributing training",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/distributing_training.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c1dc0915a3cf",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dec10ad0755b",
+   "title": "dpo trainer",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/dpo_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dec10ad0755b",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0776c98d132",
+   "title": "gkd trainer",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/gkd_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e0776c98d132",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b774949f127e",
+   "title": "gmpo",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/gmpo.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b774949f127e",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bf0febb9bd0",
+   "title": "gold trainer",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/gold_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1bf0febb9bd0",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b95a071358c9",
+   "title": "grpo trainer",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/grpo_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b95a071358c9",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c65f4ef21f77",
+   "title": "iw opd trainer",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/iw_opd_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c65f4ef21f77",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97e46872f575",
+   "title": "jobs training",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/jobs_training.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_97e46872f575",
+   "covers": [
+    {
+     "skill": "x_aws_sagemaker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86c533d833fe",
+   "title": "kto trainer",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/kto_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_86c533d833fe",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.5
+    },
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93548f37997d",
+   "title": "long context training",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/long_context_training.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_93548f37997d",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8f0bcd99cab",
+   "title": "lora without regret",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/lora_without_regret.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8f0bcd99cab",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9544fb5d9d64",
+   "title": "online dpo trainer",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/online_dpo_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9544fb5d9d64",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.6
+    },
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8d41cf1ec00",
+   "title": "openenv",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/openenv.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a8d41cf1ec00",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06871d9c2a50",
+   "title": "orpo trainer",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/orpo_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_06871d9c2a50",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b04c9a674d8",
+   "title": "peft integration",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/peft_integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3b04c9a674d8",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d1d306b8ed2",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/quickstart.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2d1d306b8ed2",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.5
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ddeba40a111",
+   "title": "rapidfire integration",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/rapidfire_integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5ddeba40a111",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbdf24d4daab",
+   "title": "reward trainer",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/reward_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fbdf24d4daab",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c3062549654",
+   "title": "rewards",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/rewards.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9c3062549654",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.4
+    },
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69d5737df72d",
+   "title": "rloo trainer",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/rloo_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_69d5737df72d",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.6
+    },
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_447a65316324",
+   "title": "sdft trainer",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/sdft_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_447a65316324",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e736ade95927",
+   "title": "sdpo trainer",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/sdpo_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e736ade95927",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f82a7ba096e",
+   "title": "sft trainer",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/sft_trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4f82a7ba096e",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42a86c8deea0",
+   "title": "speeding up training",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/speeding_up_training.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_42a86c8deea0",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a0a833aaff7",
+   "title": "trackio integration",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/trackio_integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3a0a833aaff7",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    },
+    {
+     "skill": "x_weights_and_biases",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4e885edba4d",
+   "title": "unsloth integration",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/unsloth_integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a4e885edba4d",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.5
+    },
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d844652ceb5a",
+   "title": "use model",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/use_model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d844652ceb5a",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.4
+    },
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_363a29bc90d2",
+   "title": "vllm integration",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/vllm_integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_363a29bc90d2",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

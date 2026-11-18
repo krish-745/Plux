@@ -7,10 +7,8 @@
   "credits": 4,
   "topics": [
     {"id": "differential_calculus", "name": "Differential calculus", "source": "syllabus", "children": [
-      {"id": "single_variable_limits", "name": "Limits and continuity of one-variable functions", "children": [
-        {"id": "limit_epsilon_delta", "name": "Epsilon-delta definition of a limit", "source": "syllabus"},
-        {"id": "continuity_one_var", "name": "Continuity of one-variable functions", "source": "syllabus", "requires": ["limit_epsilon_delta"]}
-      ]}
+      {"id": "limit_epsilon_delta", "name": "Epsilon-delta definition of a limit", "source": "syllabus"},
+      {"id": "continuity_one_var", "name": "Continuity of one-variable functions", "source": "syllabus", "requires": ["limit_epsilon_delta"]}
     ]},
     {"id": "two_variable_functions", "name": "Functions of two variables", "source": "syllabus", "children": [
       {"id": "limits_two_var", "name": "Limits and continuity in two variables", "source": "syllabus", "requires": ["continuity_one_var"]},
@@ -19,10 +17,8 @@
       {"id": "multivariable_chain_rule", "name": "Change of variables and the chain rule", "source": "syllabus", "requires": ["partial_derivatives"]},
       {"id": "jacobians", "name": "Jacobians", "source": "syllabus", "requires": ["multivariable_chain_rule", "determinants"]},
       {"id": "taylor_two_var", "name": "Taylor's theorem for two variables", "source": "syllabus", "requires": ["partial_derivatives"]},
-      {"id": "multivariable_extrema", "name": "Extrema of functions of several variables", "source": "syllabus", "children": [
-        {"id": "critical_points_hessian_test", "name": "Critical points and the second-derivative test", "requires": ["taylor_two_var"]},
-        {"id": "lagrange_multipliers", "name": "Lagrange's method of undetermined multipliers", "source": "syllabus", "requires": ["critical_points_hessian_test"]}
-      ]}
+      {"id": "critical_points_hessian_test", "name": "Critical points and the second-derivative test", "requires": ["taylor_two_var"]},
+      {"id": "lagrange_multipliers", "name": "Lagrange's method of undetermined multipliers", "source": "syllabus", "requires": ["critical_points_hessian_test"]}
     ]},
     {"id": "integral_calculus", "name": "Integral calculus", "source": "syllabus", "children": [
       {"id": "riemann_integral", "name": "Riemann integral of one-variable functions", "source": "syllabus", "requires": ["continuity_one_var"]},
@@ -35,12 +31,10 @@
       {"id": "vector_space_axioms", "name": "Vector spaces over the reals and subspaces", "source": "syllabus"},
       {"id": "span_linear_independence", "name": "Spanning sets and linear independence", "source": "syllabus", "requires": ["vector_space_axioms"]},
       {"id": "basis_dimension", "name": "Basis and dimension", "source": "syllabus", "requires": ["span_linear_independence"]},
-      {"id": "linear_transformations", "name": "Linear transformations", "source": "syllabus", "children": [
-        {"id": "linear_map_definition", "name": "Definition and examples of linear maps", "requires": ["vector_space_axioms"]},
-        {"id": "range_null_space", "name": "Range and null space", "source": "syllabus", "requires": ["linear_map_definition", "basis_dimension"]},
-        {"id": "rank_nullity", "name": "Rank-nullity theorem", "source": "syllabus", "requires": ["range_null_space"]},
-        {"id": "matrix_of_linear_map", "name": "Matrix of a linear transformation", "source": "syllabus", "requires": ["linear_map_definition", "basis_dimension", "matrix_operations"]}
-      ]}
+      {"id": "linear_map_definition", "name": "Definition and examples of linear maps", "requires": ["vector_space_axioms"]},
+      {"id": "range_null_space", "name": "Range and null space", "source": "syllabus", "requires": ["linear_map_definition", "basis_dimension"]},
+      {"id": "rank_nullity", "name": "Rank-nullity theorem", "source": "syllabus", "requires": ["range_null_space"]},
+      {"id": "matrix_of_linear_map", "name": "Matrix of a linear transformation", "source": "syllabus", "requires": ["linear_map_definition", "basis_dimension", "matrix_operations"]}
     ]},
     {"id": "matrix_algebra", "name": "Matrix algebra", "source": "syllabus", "children": [
       {"id": "matrix_operations", "name": "Matrix addition, multiplication and transpose"},

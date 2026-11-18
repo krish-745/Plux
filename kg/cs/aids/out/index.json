@@ -24927,7 +24927,8 @@
       "merge_sort"
     ],
     "dm_prediction_regression": [
-      "linear_regression"
+      "least_squares_normal_equation",
+      "linear_regression_gradient_descent"
     ],
     "dm_tasks_overview": [
       "data_mining_overview"
@@ -26488,7 +26489,8 @@
     ],
     "nonparametric_regression": [
       "kernel_density_estimation",
-      "linear_regression"
+      "least_squares_normal_equation",
+      "linear_regression_gradient_descent"
     ],
     "nonverbal_communication": [
       "communication_types_forms"
@@ -27110,7 +27112,8 @@
       "nfa_to_dfa"
     ],
     "regularization_l1_l2": [
-      "linear_regression",
+      "least_squares_normal_equation",
+      "linear_regression_gradient_descent",
       "overfitting_underfitting"
     ],
     "relation_closures": [
@@ -27192,8 +27195,10 @@
       "impedance_admittance"
     ],
     "rna_seq_analysis": [
-      "hypothesis_testing",
-      "sequence_databases"
+      "chi_square_tests",
+      "hypotheses_errors",
+      "sequence_databases",
+      "test_normal_mean"
     ],
     "rnn_bptt": [
       "backpropagation",
@@ -27494,7 +27499,8 @@
     ],
     "spark_mllib": [
       "kmeans_algorithm",
-      "linear_regression",
+      "least_squares_normal_equation",
+      "linear_regression_gradient_descent",
       "spark_sql_dataframes"
     ],
     "spark_sql_dataframes": [

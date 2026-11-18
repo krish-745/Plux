@@ -68,6 +68,11 @@ def build(courses):
         for r in n["requires"]:
             if r not in nodes:
                 errors.append(f"{n['id']}: requires unknown node '{r}'")
+    for cid, ts in tops.items():  # course > topic > skill only (tech-1, 2026-11-17: no middle layer)
+        for t in ts:
+            for k in nodes.get(t, {}).get("children", []):
+                if k != t and nodes.get(k, {}).get("children"):  # k == t is a part_of cycle, reported below
+                    errors.append(f"{cid}: '{k}' is a topic inside topic '{t}' (only course > topic > skill)")
     if errors:
         return None, None, None, errors
 
@@ -227,8 +232,8 @@ def program_view(program, graph, ontology, modules):
 def levels(course_ids, graph, modules):
     """The student's three levels: L1 course -> L2 topic (a top-level topic) -> L3 micro-topic (a leaf skill).
 
-    Storage stays the free-depth tree; this is a view of it. Middle groups become section headings inside
-    their L2. A micro-topic shared with another course is one node: its home_course says where it is defined.
+    Storage is the same three levels: build() refuses a topic inside a topic (tech-1, 2026-11-17), so every
+    section heading is null. A micro-topic shared with another course is one node: its home_course says where it is defined.
     Stub courses (no topics) are listed with an empty topics list, so they stay plannable.
     """
     node = {n["id"]: n for n in graph["nodes"]}

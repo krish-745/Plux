@@ -223,10 +223,10 @@ def _vector_ids(cur, qv, graphs, kinds, n=POOL, within=None) -> list[str]:
 # before longer skill names that contain it. NODE_RANK is rank_fit2 in evals/sources/levels_eval.py.
 NODE_RANK = "ts_rank(r.v, q.q) + 2 * ts_rank(r.nv, q.q, 2)"
 _NODE_WORDS = """
-SELECT r.item_id AS id, {rank} AS rank FROM (
+SELECT r.item_id AS id, r.level, {rank} AS rank FROM (
   SELECT item_id, level, to_tsvector('{cfg}', name) AS nv,
          setweight(to_tsvector('{cfg}', name), 'A') || setweight(to_tsvector('{cfg}', coalesce(aliases, '')), 'B')
-         || setweight(to_tsvector('{cfg}', coalesce(ctx, '')), 'C') AS v
+         || setweight(to_tsvector('{cfg}', coalesce({c}, '')), 'C') AS v
   FROM kg_search_rows WHERE level IS NOT NULL AND graph = ANY(%(g)s)) r, (SELECT to_tsquery('{cfg}', %(q)s) AS q) q
 WHERE r.v @@ q.q ORDER BY rank DESC, r.level DESC, r.item_id LIMIT %(k)s"""
 
@@ -248,7 +248,7 @@ def find_nodes(graph: str | list[str], text: str, limit: int = 10, config: str |
     with db.cursor() as cur:
         words = []
         if q:
-            cur.execute(_NODE_WORDS.format(cfg=config, rank=NODE_RANK), {"g": graphs, "q": q, "k": POOL})
+            cur.execute(_NODE_WORDS.format(cfg=config, rank=NODE_RANK, c="ctx"), {"g": graphs, "q": q, "k": POOL})
             words = [(r["id"], float(r["rank"])) for r in cur.fetchall()]
         vec = _vector_ids(cur, qv, graphs, ("skill", "topic", "course", "area"))
         if vec:
@@ -268,10 +268,10 @@ def skills_under(graph: str | list[str], node: str) -> list[str]:
     graphs = sorted({v for g in ([graph] if isinstance(graph, str) else graph) for v in visible(g)})
     # shortcut: id order, as Postgres holds no syllabus order (graph.json sorts its edges); add one if a course-level
     # question should start at the course's first topic
-    with db.cursor() as cur:  # 4 hops: L1 > L2 > L3, plus pre-sync middle topics (see kg_search_rows)
+    with db.cursor() as cur:  # 2 hops: L1 > L2 > L3 (three levels since 4.1 ad05f34)
         cur.execute("""WITH RECURSIVE down (id, d) AS (SELECT %s::text, 0 UNION
                          SELECT e.src, d.d + 1 FROM down d JOIN kg_edges e ON e.dst = d.id AND e.type = 'part_of'
-                         WHERE d.d < 4)
+                         WHERE d.d < 2)
                        SELECT DISTINCT n.id FROM down JOIN kg_nodes n ON n.id = down.id AND n.kind = 'skill'
                        WHERE n.graph = ANY(%s) ORDER BY n.id""", (node, graphs))
         return [r["id"] for r in cur.fetchall()]

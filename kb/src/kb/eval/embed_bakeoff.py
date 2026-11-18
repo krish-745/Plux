@@ -15,8 +15,9 @@ What it does, once:
 Prints the table and writes work/bakeoff/results.json. The pick: the smallest size whose skill and note recall@5 are
 within about 2 points of 3072 (one gold row is about 2 points); a default stays unless beaten by more than one row.
 
-Gold rows: tech-3's evals/kb/gold/queries.jsonl, read only (rows whose document holds no note or question in the graph
-are counted as not_in_kb and left out), plus kb/src/kb/eval/retrieval_gold_extra.jsonl.
+Gold rows: tech-3's evals/kb/gold/queries.jsonl, read only, by fts_settle's rule (topic and multi_page rows; truth is the
+notes on the named page and the skills they cover; a row with no such note is not_in_kb and left out), plus
+kb/src/kb/eval/retrieval_gold_extra.jsonl (draft rows, unreviewed).
 """
 
 from __future__ import annotations
@@ -76,22 +77,23 @@ def gold(conn) -> tuple[list[dict], list[dict]]:
     rows, out = [], []
     for line in TECH3.read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
-        if r["kind"] in ("course_fact", "rule", "rule_unanswerable"):
-            continue  # not graph retrieval: course facts are kind A (find_course), rules aren't in the graph
+        # One rule with evals/sources/fts_settle.py (tech-1): only `topic` rows (page + alt_pages) and `multi_page` rows
+        # (first page) name a page; the truth is the notes of that document on those pages and the skills they cover.
+        # Other kinds (pyq_topic, summarise_module, course facts, rules) name no page a note can be checked against.
         e = r["expect"]
-        targets = [tuple(x) for x in e.get("pages", [])] or \
-            [(e["sha256"], p) for p in ([e["page"]] if "page" in e else e.get("key_pages", []))]
-        notes, pages = [], []
-        for sha, page in targets:
-            got = conn.execute("""SELECT k.id FROM kg_notes k JOIN documents d ON d.id = k.document_id
-                                  WHERE d.sha256 = %s AND %s = ANY(k.pages)""", (sha, page)).fetchall()
-            notes += [g[0] for g in got]
-            pages += [page] if got else []
-        qs = [] if notes else [q for (q,) in conn.execute(
-            """SELECT s.question_id FROM kg_question_sources s JOIN documents d ON d.id = s.document_id
-               WHERE d.sha256 = ANY(%s)""", ([t[0] for t in targets],)).fetchall()]
+        if r["kind"] == "topic":
+            sha, want = e["sha256"], sorted({e["page"], *e.get("alt_pages", [])})
+        elif r["kind"] == "multi_page":
+            sha, first = e["pages"][0]
+            want = [first]
+        else:
+            continue
+        notes = [n for (n,) in conn.execute("""SELECT k.id FROM kg_notes k JOIN documents d ON d.id = k.document_id
+                                               WHERE d.sha256 = %s AND k.pages && %s::int[] ORDER BY k.id""",
+                                            (sha, want)).fetchall()]
+        pages = want if notes else []
         skills = [s for (s,) in conn.execute("""SELECT DISTINCT dst FROM kg_edges WHERE src = ANY(%s)
-                                                AND type IN ('covers', 'tests')""", (notes + qs,)).fetchall()]
+                                                AND type = 'covers' ORDER BY dst""", (notes,)).fetchall()]
         row = {"id": f"t3_{len(rows) + len(out):02d}", "graph": "cs", "query": r["query"], "skills": skills,
                "items": notes, "pages": pages, "from": "tech-3", "kind": r["kind"]}
         (rows if skills else out).append(row)
@@ -202,7 +204,7 @@ def main(argv):
                         FROM kg_vectors WHERE model = %s ON CONFLICT DO NOTHING""", (f"{large}@{n}", n, big))
     conn.commit()
     # the 2026-11-17 open question: skill rows with the parent topic in front ("<L2> · <L3> · aliases") or bare
-    bare = f"{large}@3072~bare"
+    bare = vectors.model_key(f"{large}~bare", 3072)  # the key find_nodes looks up for model "<large>~bare" at 3072
     bare_cache = WORK / vectors.seed_path(bare).name
     if bare_cache.exists():
         vectors.load(conn, bare, bare_cache)
@@ -222,7 +224,7 @@ def main(argv):
         conn.commit()
         vectors.export(conn, bare, bare_cache)
     configs = [("words only", None, None, None)] + [(f"large@{n}", large, n, qbig) for n in SIZES] + \
-        [("bare L3@3072", f"{large}@3072~bare", 3072, qbig)]
+        [("bare L3@3072", f"{large}~bare", 3072, qbig)]
     if small:
         embed_corpus(small, 1536)
         configs.append(("small@1536", small, 1536, embed_queries(small, 1536)))

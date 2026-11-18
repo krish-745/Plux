@@ -13,21 +13,16 @@
 -- A / B / C. Lists are sorted so the text (and its text_sha) is stable.
 DROP VIEW IF EXISTS kg_search_rows;
 CREATE VIEW kg_search_rows AS
-WITH RECURSIVE
+WITH
 l1 AS (SELECT n.id, n.kind, n.graph, coalesce(c.name, t.name) AS name FROM kg_nodes n
          LEFT JOIN kg_courses c ON c.id = n.id LEFT JOIN kg_topics t ON t.id = n.id
        WHERE n.kind IN ('course', 'area')),
 l2 AS (SELECT DISTINCT t.id, t.name, n.graph, e.dst AS l1 FROM kg_topics t
          JOIN kg_nodes n ON n.id = t.id AND n.kind = 'topic'
          JOIN kg_edges e ON e.src = t.id AND e.type = 'part_of' JOIN l1 ON l1.id = e.dst),
--- shortcut: data from before 4.1's ad05f34 can put a middle topic between a skill and its L2, so climb up to 4 hops
--- (as _NODE_ROWS does); drop the climb once the three-level kg is merged here
-up (skill, node, d) AS (
-  SELECT e.src, e.dst, 1 FROM kg_edges e JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill' WHERE e.type = 'part_of'
-  UNION ALL
-  SELECT u.skill, e.dst, u.d + 1 FROM up u JOIN kg_edges e ON e.src = u.node AND e.type = 'part_of'
-  WHERE u.d < 4 AND NOT EXISTS (SELECT 1 FROM l2 WHERE l2.id = u.node)),
-sk AS (SELECT DISTINCT u.skill, l2.id AS l2, l2.name AS l2_name FROM up u JOIN l2 ON l2.id = u.node),
+-- three levels (4.1 ad05f34, build.py refuses a topic inside a topic): every skill is one part_of step from its L2
+sk AS (SELECT DISTINCT e.src AS skill, l2.id AS l2, l2.name AS l2_name FROM kg_edges e
+         JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill' JOIN l2 ON l2.id = e.dst WHERE e.type = 'part_of'),
 l3_ctx AS (SELECT skill, string_agg(DISTINCT l2_name, ', ' ORDER BY l2_name) AS ctx FROM sk GROUP BY skill),
 l2_ctx AS (SELECT x.l2, string_agg(x.name, ', ' ORDER BY x.name) AS ctx
            FROM (SELECT DISTINCT sk.l2, k.name FROM sk JOIN kg_skills k ON k.id = sk.skill) x GROUP BY x.l2),

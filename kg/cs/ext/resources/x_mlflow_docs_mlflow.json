@@ -1,0 +1,1311 @@
+{
+ "course": {
+  "id": "x_mlflow_docs_mlflow",
+  "name": "MLflow documentation (classic ML)",
+  "url": null,
+  "licence": null,
+  "item": "mlflow_docs:mlflow"
+ },
+ "resources": [
+  {
+   "id": "r_d75a16fbf62c",
+   "title": "index",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/community-model-flavors/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d75a16fbf62c",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62f465f846ac",
+   "title": "index",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/dataset/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_62f465f846ac",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_889f549c9575",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/diffusers/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_889f549c9575",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.4
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43f5a90eff14",
+   "title": "index",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_43f5a90eff14",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.3
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ab95cdc8103",
+   "title": "index",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/keras/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5ab95cdc8103",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82ded0bca494",
+   "title": "index",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/pytorch/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_82ded0bca494",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_803dd87bf338",
+   "title": "index",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/sentence-transformers/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_803dd87bf338",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa8f207f25d5",
+   "title": "index",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/spacy/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_aa8f207f25d5",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f33b0313fd84",
+   "title": "index",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/tensorflow/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f33b0313fd84",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72f3bab388a3",
+   "title": "index",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/transformers/guide/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_72f3bab388a3",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1ec95c8a14c",
+   "title": "index",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/transformers/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f1ec95c8a14c",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de00ce9c4d7e",
+   "title": "index",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/transformers/large-models/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_de00ce9c4d7e",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76e3e2ac0ed8",
+   "title": "index",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deep-learning/transformers/task/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_76e3e2ac0ed8",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_741ef3463012",
+   "title": "index",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deployment/deploy-model-locally/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_741ef3463012",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    },
+    {
+     "skill": "x_batch_vs_real_time_inference",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0cbf8f6ed15",
+   "title": "index",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deployment/deploy-model-to-sagemaker/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b0cbf8f6ed15",
+   "covers": [
+    {
+     "skill": "x_aws_sagemaker",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc6689370296",
+   "title": "index",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/deployment/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fc6689370296",
+   "covers": [
+    {
+     "skill": "x_batch_vs_real_time_inference",
+     "w": 0.3
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9b4ea875934",
+   "title": "index",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/docker/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d9b4ea875934",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9116423342c3",
+   "title": "index",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/evaluation/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9116423342c3",
+   "covers": [
+    {
+     "skill": "x_rmse_mae",
+     "w": 0.3
+    },
+    {
+     "skill": "x_metrics_f1",
+     "w": 0.2
+    },
+    {
+     "skill": "x_metrics_accuracy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f941798cb5ed",
+   "title": "deep learning",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/getting-started/deep-learning.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f941798cb5ed",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52e0820cd108",
+   "title": "index",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/getting-started/hyperparameter-tuning/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_52e0820cd108",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d368621426c8",
+   "title": "index",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/getting-started/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d368621426c8",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65bd00ff34e6",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/getting-started/quickstart.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_65bd00ff34e6",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71a78daff9ae",
+   "title": "index",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/getting-started/running-notebooks/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_71a78daff9ae",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f53ba87cebf",
+   "title": "index",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0f53ba87cebf",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_performance_monitoring",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a07b34248ff",
+   "title": "index",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/mlflow-3/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4a07b34248ff",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_822348b3378c",
+   "title": "index",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/model-registry/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_822348b3378c",
+   "covers": [
+    {
+     "skill": "x_model_registry",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29f4f2d512e6",
+   "title": "tutorial",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/model-registry/tutorial.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_29f4f2d512e6",
+   "covers": [
+    {
+     "skill": "x_model_registry",
+     "w": 0.7
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45356489374d",
+   "title": "workflow",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/model-registry/workflow.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_45356489374d",
+   "covers": [
+    {
+     "skill": "x_model_registry",
+     "w": 0.7
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_727f7db19bb7",
+   "title": "index",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/model/dependencies/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_727f7db19bb7",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b44859772a4b",
+   "title": "index",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/model/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b44859772a4b",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2559b95bdf99",
+   "title": "index",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/model/models-from-code/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2559b95bdf99",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a973bf9e847d",
+   "title": "python model",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/model/python_model.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a973bf9e847d",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6af1262ad88f",
+   "title": "index",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/model/signatures/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6af1262ad88f",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0d507972e77",
+   "title": "index",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/plugins/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b0d507972e77",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea8fb614cdbc",
+   "title": "index",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/projects/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ea8fb614cdbc",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92ec8738a7d1",
+   "title": "index",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/search/search-experiments/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_92ec8738a7d1",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bda753c45a5",
+   "title": "index",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/search/search-models/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8bda753c45a5",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7026248044fc",
+   "title": "index",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/search/search-runs/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7026248044fc",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_757e7c8fbe68",
+   "title": "index",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/tracking/autolog/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_757e7c8fbe68",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58a7cd12e138",
+   "title": "index",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/tracking/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_58a7cd12e138",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_396ac231d58d",
+   "title": "index",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/tracking/pickle-free-models/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_396ac231d58d",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.4
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_498d19d22614",
+   "title": "index",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/tracking/quickstart/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_498d19d22614",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9302a5ce114",
+   "title": "index",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/tracking/system-metrics/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f9302a5ce114",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eaee6c1a325f",
+   "title": "index",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/tracking/tracking-api/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eaee6c1a325f",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cfc489b0aeb1",
+   "title": "index",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/tracking/tutorials/local-database/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cfc489b0aeb1",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52f1baafd4eb",
+   "title": "index",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/tracking/tutorials/remote-server/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_52f1baafd4eb",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a48d6fc32a3f",
+   "title": "index",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a48d6fc32a3f",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    },
+    {
+     "skill": "x_scikit_learn",
+     "w": 0.2
+    },
+    {
+     "skill": "x_ml_libraries_xgboost",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7d030627fd9",
+   "title": "index",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/prophet/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c7d030627fd9",
+   "covers": [
+    {
+     "skill": "x_time_series_prophet",
+     "w": 0.7
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb0f873b0c7e",
+   "title": "index",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/sklearn/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cb0f873b0c7e",
+   "covers": [
+    {
+     "skill": "x_scikit_learn",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b0f3c7f4aea",
+   "title": "index",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/sparkml/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3b0f3c7f4aea",
+   "covers": [
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d048c780a3d",
+   "title": "index",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/tutorials/creating-custom-pyfunc/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8d048c780a3d",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d799973a60f8",
+   "title": "index",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/tutorials/creating-custom-pyfunc/notebooks/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d799973a60f8",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_pandas",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2bd11ab2ae1",
+   "title": "index",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/tutorials/creating-custom-pyfunc/part1-named-flavors/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b2bd11ab2ae1",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f74d242d3208",
+   "title": "index",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/tutorials/creating-custom-pyfunc/part2-pyfunc-components/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f74d242d3208",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b170f21e2949",
+   "title": "index",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/tutorials/hyperparameter-tuning/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b170f21e2949",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8ce4a657752",
+   "title": "index",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/tutorials/hyperparameter-tuning/notebooks/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c8ce4a657752",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eef60757821b",
+   "title": "index",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/tutorials/hyperparameter-tuning/part1-child-runs/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eef60757821b",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97ce0363ce66",
+   "title": "index",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/tutorials/hyperparameter-tuning/part2-logging-plots/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_97ce0363ce66",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_deb98badd6e7",
+   "title": "index",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/tutorials/serving-multiple-models-with-pyfunc/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_deb98badd6e7",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a2181a6fafe",
+   "title": "index",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/mlflow/mlflow/blob/4ce11db17ae3d2427ab7749dc660dd776472727a/docs/docs/classic-ml/traditional-ml/xgboost/index.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8a2181a6fafe",
+   "covers": [
+    {
+     "skill": "x_ml_libraries_xgboost",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

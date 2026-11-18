@@ -23,13 +23,13 @@
       {"ref": "access_control_models"},
       {"id": "access_control_lists_capabilities", "name": "Access control lists and capabilities", "source": "syllabus", "requires": ["access_control_models"]},
       {"ref": "password_authentication"},
-      {"id": "csec_network_security", "name": "Network security", "source": "syllabus", "children": [
-        {"ref": "network_attacks"},
-        {"ref": "firewalls_ids"}
-      ]}
+      {"ref": "network_attacks"},
+      {"ref": "firewalls_ids"}
     ]},
     {"id": "application_security_privacy", "name": "Application security and privacy", "source": "syllabus", "children": [
-      {"ref": "crypto_basics"},
+      {"ref": "symmetric_crypto_basics"},
+      {"ref": "public_key_basics"},
+      {"ref": "hashes_macs_signatures"},
       {"id": "ipsec", "name": "IPsec: AH, ESP, tunnel and transport modes", "source": "syllabus", "requires": ["ip_forwarding_datagram", "hashes_macs_signatures"]},
       {"id": "tls_handshake_detail", "name": "TLS handshake and record protocol", "source": "syllabus", "requires": ["tls_vpn"]},
       {"id": "internet_app_privacy", "name": "Privacy for internet applications: tracking, anonymity, Tor", "source": "syllabus", "requires": ["privacy_principles", "http"]}

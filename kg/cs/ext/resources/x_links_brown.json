@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_brown",
+  "name": "brown (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:brown"
+ },
+ "resources": [
+  {
+   "id": "r_8e8f31b9b07a",
+   "title": "Seeing Theory (Brown University)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://seeing-theory.brown.edu/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    },
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.2
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

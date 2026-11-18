@@ -578,5 +578,219 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_mex25_509d17_23ca97d6",
+  "course_id": "MEX25",
+  "from_source": "src_509d17424f91",
+  "title": "Nodal temperature listing and heat maps",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_509d17_b6df6747",
+  "course_id": "MEX25",
+  "from_source": "src_509d17424f91",
+  "title": "Modal frequency table and displacement results",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_509d17_8b954df5",
+  "course_id": "MEX25",
+  "from_source": "src_509d17424f91",
+  "title": "Displacement plots across modal steps",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_509d17_e4078f2f",
+  "course_id": "MEX25",
+  "from_source": "src_509d17424f91",
+  "title": "POST26 amplitude and time-history plots",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_2dca8c67",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Deformation and line stress results",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_3106f5c1",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Shear force and bending moment path plots",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.6
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_f9376c8b",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Deformed shape and stress listing",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_738a58f1",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Support reactions and beam force plots",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.5
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_79e8490c",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Analytical beam solution and boundary conditions",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.5
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_98e17b_ccfb49c9",
+  "course_id": "MEX25",
+  "from_source": "src_98e17b155713",
+  "title": "Stress contour reading in POST1",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

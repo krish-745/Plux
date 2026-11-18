@@ -7,7 +7,7 @@ Truth comes from the graph itself, so no labels are needed (and the queries are 
   L2kid: the names of two of a topic's skills -> that topic (a topic asked for through what it holds)
 Each set is a fixed sample (ordered by md5 of the id). For each ranking variant it prints hit@1 and hit@3 per set,
 and how often the top result is at the expected level. The variant with the best mean hit@3 that keeps L3 hit@1
-within one point of the best is the one to set as retrieve.NODE_RANK; `noprefix` runs that variant with no L2 names
+within one point of the best is the one to set as NODE_RANK in kb/src/kb/retrieve.py; `noprefix` runs that variant with no L2 names
 on the L3 rows (tech-1's open question: does the prefix help?).
 
 Run: PYTHONPATH=. python -m evals.sources.levels_eval [--graph cs] [--n 100]
@@ -60,8 +60,8 @@ def sets(graph: str, n: int) -> dict[str, list[tuple[str, str, int]]]:
 
 
 def run(graph: str, qs: dict, rank: str, prefix: bool = True) -> dict[str, tuple[float, float, float]]:
-    sql = retrieve._NODE_ROWS.format(cfg=retrieve.FTS_CONFIG, rank=rank,
-                                     c="c" if prefix else "CASE WHEN level = 3 THEN NULL ELSE c END")
+    sql = retrieve._kb._NODE_WORDS.format(cfg=retrieve.FTS_CONFIG, rank=rank,
+                                          c="ctx" if prefix else "CASE WHEN level = 3 THEN NULL ELSE ctx END")
     out = {}
     with db.cursor() as cur:
         for name, items in qs.items():

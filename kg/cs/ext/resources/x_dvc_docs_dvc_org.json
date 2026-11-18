@@ -1,0 +1,1090 @@
+{
+ "course": {
+  "id": "x_dvc_docs_dvc_org",
+  "name": "DVC documentation (data versioning)",
+  "url": null,
+  "licence": null,
+  "item": "dvc_docs:dvc.org"
+ },
+ "resources": [
+  {
+   "id": "r_3485baa563b6",
+   "title": "data pipelines",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/start/data-pipelines/data-pipelines.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3485baa563b6",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    },
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91eb7cdcf58d",
+   "title": "metrics parameters plots",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/start/data-pipelines/metrics-parameters-plots.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_91eb7cdcf58d",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9b205655142",
+   "title": "experiment pipelines",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/start/experiments/experiment-pipelines.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d9b205655142",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e0003b80e92",
+   "title": "experiment tracking",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/start/experiments/experiment-tracking.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2e0003b80e92",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8f7061d18d6",
+   "title": "index",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/start/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8f7061d18d6",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9e979e74967",
+   "title": "dvc project",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/basic-concepts/dvc-project.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a9e979e74967",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_346ed814dd85",
+   "title": "workspace",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/basic-concepts/workspace.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_346ed814dd85",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5c282f9a58b",
+   "title": "cloud versioning",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/cloud-versioning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b5c282f9a58b",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7058e4f98400",
+   "title": "discovering and accessing data",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/discovering-and-accessing-data.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7058e4f98400",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be25db829c12",
+   "title": "importing external data",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/importing-external-data.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_be25db829c12",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84d36ed611d8",
+   "title": "large dataset optimization",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/large-dataset-optimization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_84d36ed611d8",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_689a18f0d877",
+   "title": "modifying large datasets",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/modifying-large-datasets.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_689a18f0d877",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0e7e0d623e2",
+   "title": "aliyun oss",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/aliyun-oss.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d0e7e0d623e2",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e4475ae82b2",
+   "title": "amazon s3",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/amazon-s3.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1e4475ae82b2",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.6
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fb3fad6b02c",
+   "title": "azure blob storage",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/azure-blob-storage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4fb3fad6b02c",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_797260665333",
+   "title": "google cloud storage",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/google-cloud-storage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_797260665333",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6b2b52ad051",
+   "title": "google drive",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/google-drive.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b6b2b52ad051",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_925f50345a04",
+   "title": "hdfs",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/hdfs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_925f50345a04",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_185c0f50cb5b",
+   "title": "http",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/http.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_185c0f50cb5b",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64cdc94a342b",
+   "title": "index",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_64cdc94a342b",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f4247640a1e",
+   "title": "ssh",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/ssh.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1f4247640a1e",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7761cea0f62a",
+   "title": "webdav",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/data-management/remote-storage/webdav.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7761cea0f62a",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64d87adc0eb9",
+   "title": "env",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/env.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_64d87adc0eb9",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68bc9efbc59f",
+   "title": "comparing experiments",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/experiment-management/comparing-experiments.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_68bc9efbc59f",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.6
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a835015cdfb6",
+   "title": "hydra composition",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/experiment-management/hydra-composition.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a835015cdfb6",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2e9b6e8312d",
+   "title": "index",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/experiment-management/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b2e9b6e8312d",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bd88780f7ac",
+   "title": "running experiments",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/experiment-management/running-experiments.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2bd88780f7ac",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0448ba81bf62",
+   "title": "sharing experiments",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/experiment-management/sharing-experiments.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0448ba81bf62",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_reproducibility",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4bd08f7e58e3",
+   "title": "visualizing plots",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/experiment-management/visualizing-plots.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4bd08f7e58e3",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6c6d2813e99",
+   "title": "add deps or outs to a stage",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/how-to/add-deps-or-outs-to-a-stage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c6c6d2813e99",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.6
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bcdeecca3e78",
+   "title": "resolve merge conflicts",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/how-to/resolve-merge-conflicts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bcdeecca3e78",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7794d0c1e8a6",
+   "title": "run dvc on windows",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/how-to/run-dvc-on-windows.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7794d0c1e8a6",
+   "covers": [
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebf4bd34a97c",
+   "title": "share a dvc cache",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/how-to/share-a-dvc-cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ebf4bd34a97c",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c34187273ef",
+   "title": "stop tracking data",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/how-to/stop-tracking-data.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c34187273ef",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4813e738ca7",
+   "title": "update tracked data",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/how-to/update-tracked-data.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d4813e738ca7",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_375adf21bd59",
+   "title": "index",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_375adf21bd59",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5368dd4a962b",
+   "title": "databricks",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/integrations/databricks.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5368dd4a962b",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2b84f83f902",
+   "title": "evidently",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/integrations/evidently.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d2b84f83f902",
+   "covers": [
+    {
+     "skill": "x_data_drift",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_performance_monitoring",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b30419fa9f3",
+   "title": "huggingface",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/integrations/huggingface.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8b30419fa9f3",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.4
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee7c1351d244",
+   "title": "sagemaker",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/integrations/sagemaker.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ee7c1351d244",
+   "covers": [
+    {
+     "skill": "x_aws_sagemaker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d07256dccfd",
+   "title": "defining pipelines",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/pipelines/defining-pipelines.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3d07256dccfd",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.6
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c96ff2073c66",
+   "title": "external dependencies and outputs",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/pipelines/external-dependencies-and-outputs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c96ff2073c66",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_799edb9b2847",
+   "title": "index",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/pipelines/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_799edb9b2847",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82b94215281b",
+   "title": "run cache",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/pipelines/run-cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_82b94215281b",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c996108cd76",
+   "title": "running pipelines",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/pipelines/running-pipelines.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1c996108cd76",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23106aeb9fd0",
+   "title": "configuration",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/project-structure/configuration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_23106aeb9fd0",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ece93db9f2c",
+   "title": "dvc files",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/project-structure/dvc-files.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8ece93db9f2c",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21dee0fcf946",
+   "title": "dvcignore files",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/project-structure/dvcignore-files.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_21dee0fcf946",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f1880889da6",
+   "title": "dvcyaml files",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/project-structure/dvcyaml-files.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5f1880889da6",
+   "covers": [
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd885dd32faf",
+   "title": "index",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/project-structure/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cd885dd32faf",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d3f979a46de",
+   "title": "internal files",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/project-structure/internal-files.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3d3f979a46de",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_480fd39ce707",
+   "title": "troubleshooting",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/troubleshooting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_480fd39ce707",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59d59f43fb4d",
+   "title": "upgrade",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/treeverse/dvc.org/blob/21fabba8d66bf81e3cfcbcb9e061d4a5363399ad/content/docs/user-guide/upgrade.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_59d59f43fb4d",
+   "covers": [
+    {
+     "skill": "x_data_versioning_dvc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

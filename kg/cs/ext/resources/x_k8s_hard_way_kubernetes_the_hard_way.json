@@ -1,0 +1,275 @@
+{
+ "course": {
+  "id": "x_k8s_hard_way_kubernetes_the_hard_way",
+  "name": "Kubernetes the Hard Way",
+  "url": null,
+  "licence": null,
+  "item": "k8s_hard_way:kubernetes-the-hard-way"
+ },
+ "resources": [
+  {
+   "id": "r_ee02c456c988",
+   "title": "01 prerequisites",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/01-prerequisites.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ee02c456c988",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5fc5c8b57b6",
+   "title": "02 jumpbox",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/02-jumpbox.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a5fc5c8b57b6",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_bash_scripting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d203262ec6d",
+   "title": "03 compute resources",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/03-compute-resources.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6d203262ec6d",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a210c4525176",
+   "title": "04 certificate authority",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/04-certificate-authority.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a210c4525176",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.5
+    },
+    {
+     "skill": "x_symmetric_asymmetric_encryption",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c73b6dedaff",
+   "title": "05 kubernetes configuration files",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/05-kubernetes-configuration-files.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2c73b6dedaff",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab44d996460b",
+   "title": "06 data encryption keys",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/06-data-encryption-keys.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ab44d996460b",
+   "covers": [
+    {
+     "skill": "x_symmetric_asymmetric_encryption",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6f4d2dd2ee7",
+   "title": "07 bootstrapping etcd",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/07-bootstrapping-etcd.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a6f4d2dd2ee7",
+   "covers": [
+    {
+     "skill": "x_consensus_raft_paxos",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_290e02f89b33",
+   "title": "08 bootstrapping kubernetes controllers",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/08-bootstrapping-kubernetes-controllers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_290e02f89b33",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa8869b6fa42",
+   "title": "09 bootstrapping kubernetes workers",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/09-bootstrapping-kubernetes-workers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_aa8869b6fa42",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_802b97869d54",
+   "title": "10 configuring kubectl",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/10-configuring-kubectl.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_802b97869d54",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3292172d59d6",
+   "title": "11 pod network routes",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/11-pod-network-routes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3292172d59d6",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcb68f53cdfc",
+   "title": "12 smoke test",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/52eb26dad1a3e9e8083a899bc854421eb4842a73/docs/12-smoke-test.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dcb68f53cdfc",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

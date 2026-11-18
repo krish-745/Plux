@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_moz",
+  "name": "moz (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:moz"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_5dcaa8f3bff8",
+   "title": "Moz: Beginner's Guide to SEO",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://moz.com/beginners-guide-to-seo",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_content_and_seo",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

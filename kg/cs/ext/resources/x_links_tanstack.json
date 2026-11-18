@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_tanstack",
+  "name": "tanstack (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:tanstack"
+ },
+ "resources": [
+  {
+   "id": "r_14e402b1a545",
+   "title": "TanStack Query documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://tanstack.com/query/latest",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_react_query",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -59,9 +59,10 @@ PAIRED = {"CH1101": "CH1201", "PH1201": "PH1101", "EE1201": "EE1101", "CE1201": 
           "ME1101": "ME1201",
           "old:CS102": "CS1201"}  # old code: its one new file is slides on trees (Data Structure)
 ASSESS_KINDS = {"pyq", "solution", "tutorial", "assignment", "lab"}
-# Per graph: department code prefix, inventory branches that belong to it, kinds left out (T015, D014: ME has no labs).
-GRAPHS = {"cs": {"dept": "CS", "branch": r"cse|aids", "skip": {"book"}},
-          "me": {"dept": "ME", "branch": r"\bme\b", "skip": {"book", "lab"}}}
+# Per graph: department code prefix, inventory branches that belong to it, kinds left out, kinds read as notes.
+# ME labs (manuals and reports) are notes since 2026-11-18 (the user's call), not papers: they explain experiments.
+GRAPHS = {"cs": {"dept": "CS", "branch": r"cse|aids", "skip": {"book"}, "as_notes": set()},
+          "me": {"dept": "ME", "branch": r"\bme\b", "skip": {"book"}, "as_notes": {"lab"}}}
 # Catalogue types that must reach the OCR plan when the inventory is new-style (has catalog_sha12).
 SCOPE_TYPES = {"pyq", "notes", "tutorials", "assignments", "solutions", "slides", "misc"}  # misc: a model sorts it
 # OCR of dataset images (ME3101 casting-defect set) and students' own reports (names inside): never course material
@@ -145,7 +146,7 @@ def plan():
             dept = code.startswith((cfg["dept"], "old:" + cfg["dept"])) and re.search(cfg["branch"], r["branch"])
             if r["kind"] in cfg["skip"] or not (dept or to_alias(code) in progs) or not re.search(cfg["branch"] + "|common", r["branch"]):
                 continue
-            sc, kind, folder, hint = (GRAPH if dept else "common"), ("assessment" if r["kind"] in ASSESS_KINDS else "notes"), p.parent.name, code
+            sc, kind, folder, hint = (GRAPH if dept else "common"), ("assessment" if r["kind"] in ASSESS_KINDS - cfg["as_notes"] else "notes"), p.parent.name, code
         seen.add(sha)
         listed.add(row["path"])
         f = {"path": p, "folder": folder, "hint": hint, "sha": sha, "scope": sc, "kind": kind, "pages": pages(p)}

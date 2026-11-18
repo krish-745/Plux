@@ -7,7 +7,9 @@
   "credits": 3,
   "topics": [
     {"id": "dm_warehousing", "name": "Data warehousing, OLAP and data cubes", "source": "syllabus", "children": [
-      {"ref": "dimensional_modeling"},
+      {"ref": "fact_dimension_tables"},
+      {"ref": "star_snowflake_schema"},
+      {"ref": "olap_operations"},
       {"id": "data_cube_computation", "name": "Data cube computation and materialisation", "source": "syllabus", "requires": ["olap_operations"]}
     ]},
     {"id": "dm_preprocessing", "name": "Data preprocessing", "source": "syllabus", "children": [
@@ -23,21 +25,22 @@
       {"id": "closed_maximal_itemsets", "name": "Closed and maximal itemsets, recent trends", "source": "syllabus", "requires": ["apriori"]}
     ]},
     {"id": "dm_classification", "name": "Classification and prediction", "source": "syllabus", "children": [
-      {"ref": "decision_trees"},
+      {"ref": "split_criteria"},
+      {"ref": "tree_pruning"},
       {"ref": "bayes_classifier"},
       {"id": "rule_based_classification", "name": "Rule-based classifiers", "requires": ["split_criteria"]},
-      {"id": "dm_prediction_regression", "name": "Numeric prediction", "source": "syllabus", "requires": ["linear_regression"]}
+      {"id": "dm_prediction_regression", "name": "Numeric prediction", "source": "syllabus", "requires": ["least_squares_normal_equation", "linear_regression_gradient_descent"]}
     ]},
     {"id": "dm_clustering", "name": "Clustering", "source": "syllabus", "children": [
-      {"ref": "kmeans_variants"},
+      {"ref": "kmeans_algorithm"},
+      {"ref": "kmeans_init_choosing_k"},
+      {"ref": "kmedoids"},
       {"ref": "hierarchical_clustering"},
       {"id": "dbscan", "name": "Density-based clustering with DBSCAN", "requires": ["kmeans_algorithm"]}
     ]},
     {"id": "dm_advanced", "name": "Web, spatial, temporal and text mining; privacy and ethics", "source": "syllabus", "children": [
-      {"id": "outlier_analysis", "name": "Outlier analysis", "source": "syllabus", "children": [
-        {"id": "statistical_outliers", "name": "Statistical outlier detection", "source": "syllabus", "requires": ["normal_distribution"]},
-        {"id": "distance_density_outliers", "name": "Distance- and density-based outliers (LOF)", "source": "syllabus", "requires": ["knn"]}
-      ]},
+      {"id": "statistical_outliers", "name": "Statistical outlier detection", "source": "syllabus", "requires": ["normal_distribution"]},
+      {"id": "distance_density_outliers", "name": "Distance- and density-based outliers (LOF)", "source": "syllabus", "requires": ["knn"]},
       {"id": "web_mining", "name": "Web mining: content, structure and usage", "source": "syllabus", "requires": ["dm_tasks_overview"]},
       {"id": "spatial_temporal_mining", "name": "Spatial and temporal data mining", "source": "syllabus", "requires": ["dm_tasks_overview"]},
       {"id": "text_mining_intro", "name": "Text mining tasks and the text-mining pipeline", "source": "inferred", "requires": ["dm_tasks_overview"]},

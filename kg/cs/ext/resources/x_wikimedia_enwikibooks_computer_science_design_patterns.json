@@ -1,0 +1,163 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_computer_science_design_patterns",
+  "name": "Wikibooks: Computer Science Design Patterns",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Computer_Science_Design_Patterns"
+ },
+ "resources": [
+  {
+   "id": "r_73940f939632",
+   "title": "Computer Science Design Patterns/Singleton",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Computer_Science_Design_Patterns/Singleton",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_73940f939632",
+   "covers": [
+    {
+     "skill": "singleton_pattern",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f19ede73f91b",
+   "title": "Computer Science Design Patterns/Observer",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Computer_Science_Design_Patterns/Observer",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f19ede73f91b",
+   "covers": [
+    {
+     "skill": "observer_pattern",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a45d2bf7aed",
+   "title": "Computer Science Design Patterns/Factory method",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Computer_Science_Design_Patterns/Factory_method",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3a45d2bf7aed",
+   "covers": [
+    {
+     "skill": "factory_pattern",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_158d963281fb",
+   "title": "Computer Science Design Patterns/Adapter",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Computer_Science_Design_Patterns/Adapter",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_158d963281fb",
+   "covers": [
+    {
+     "skill": "x_design_patterns_adapter",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_534188628d00",
+   "title": "Computer Science Design Patterns/Strategy",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://en.wikibooks.org/wiki/Computer_Science_Design_Patterns/Strategy",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_534188628d00",
+   "covers": [
+    {
+     "skill": "x_design_patterns_strategy",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_525ed1cb327b",
+   "title": "Computer Science Design Patterns/Decorator",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikibooks.org/wiki/Computer_Science_Design_Patterns/Decorator",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_525ed1cb327b",
+   "covers": [
+    {
+     "skill": "x_design_patterns_decorator",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9822d9f7cd9e",
+   "title": "Computer Science Design Patterns/Builder",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://en.wikibooks.org/wiki/Computer_Science_Design_Patterns/Builder",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9822d9f7cd9e",
+   "covers": [
+    {
+     "skill": "x_design_patterns_builder",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9bf9b1008bb",
+   "title": "Computer Science Design Patterns/Abstract Factory",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikibooks.org/wiki/Computer_Science_Design_Patterns/Abstract_Factory",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e9bf9b1008bb",
+   "covers": [
+    {
+     "skill": "factory_pattern",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

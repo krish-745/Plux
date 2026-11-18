@@ -33,7 +33,8 @@ ROLE = {"lecture_notes": "teach", "chapter": "teach", "guide": "teach", "lesson"
         "pset_solution": "practice", "exam_solution": "practice", "transcript": "teach", "qa": "discussion"}
 BOILERPLATE = re.compile(r"^(license|licence|contributing|code_of_conduct|security|notice|copying|changelog|authors"
                          r"|agents\.md|claude\.md|pull_request_template)", re.I)
-TEXT_FORMATS = {"pdf", "md", "html", "wiki", "ipynb", "rst", "asc", "ptx", "mdx", "txt", "py", "htm", "tex"}
+TEXT_FORMATS = {"pdf", "md", "html", "wiki", "ipynb", "rst", "asc", "ptx", "mdx", "txt", "py", "htm", "tex",
+                "adoc", "qmd", "go"}  # V5: Cassandra docs, R-book chapters, Go by Example (comments teach)
 SOL = re.compile(r"(sol|soln|solns|solution|solutions|ans|answer|answers|key)$")
 PREFIX = {"cs": "x_", "founder": "fnd_x_", "design": "des_x_"}  # ids never collide across graphs in one database
 
@@ -102,7 +103,7 @@ def main():
         if item_id in DESIGN_ITEMS:
             return ["design"]
         g = (["cs"] if "sde_aiml" in field else []) + (["founder"] if "entrepreneurship" in field else [])
-        return g + (["design"] if item_id in DESIGN_ALSO else [])
+        return g + (["design"] if item_id in DESIGN_ALSO or "design_ux" in field else [])  # design_ux: V5 (2026-11-15)
 
     ledger, seen_sha = [], {}
     by_item = defaultdict(list)

@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_made_with_ml_made_with_ml",
+  "name": "Made With ML (MLOps)",
+  "url": null,
+  "licence": null,
+  "item": "made_with_ml:made-with-ml"
+ },
+ "resources": [
+  {
+   "id": "r_921650149399",
+   "title": "benchmarks",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/GokuMohandas/Made-With-ML/blob/3361aeb8ddfc2affdba9f545c978c38c85cee764/notebooks/benchmarks.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_921650149399",
+   "covers": [
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.4
+    },
+    {
+     "skill": "x_pretrained_models_gpt",
+     "w": 0.3
+    },
+    {
+     "skill": "llm_finetuning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

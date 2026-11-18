@@ -16,12 +16,10 @@
       {"id": "process_concept", "name": "Process, PCB and state transitions", "source": "syllabus", "requires": ["os_objectives"]},
       {"id": "context_switching", "name": "Context switching", "source": "syllabus", "requires": ["process_concept", "computer_registers"]},
       {"id": "process_creation", "name": "Process creation and termination: fork, exec, wait", "requires": ["process_concept", "system_calls_dual_mode"]},
-      {"id": "cpu_scheduling", "name": "CPU scheduling algorithms", "source": "syllabus", "children": [
-        {"id": "scheduling_criteria", "name": "Scheduling criteria: waiting, turnaround and response time", "requires": ["process_concept"]},
-        {"id": "fcfs_sjf_srtf", "name": "FCFS, SJF and SRTF", "requires": ["scheduling_criteria"]},
-        {"id": "priority_round_robin", "name": "Priority and round-robin scheduling", "requires": ["scheduling_criteria"]},
-        {"id": "multilevel_queue_scheduling", "name": "Multilevel and multilevel-feedback queues", "requires": ["priority_round_robin"]}
-      ]},
+      {"id": "scheduling_criteria", "name": "Scheduling criteria: waiting, turnaround and response time", "requires": ["process_concept"]},
+      {"id": "fcfs_sjf_srtf", "name": "FCFS, SJF and SRTF", "requires": ["scheduling_criteria"]},
+      {"id": "priority_round_robin", "name": "Priority and round-robin scheduling", "requires": ["scheduling_criteria"]},
+      {"id": "multilevel_queue_scheduling", "name": "Multilevel and multilevel-feedback queues", "requires": ["priority_round_robin"]},
       {"id": "ipc", "name": "Inter-process communication: pipes, shared memory, message passing", "source": "syllabus", "requires": ["process_creation"]}
     ]},
     {"id": "process_synchronization", "name": "Process synchronisation", "source": "syllabus", "children": [

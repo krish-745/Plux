@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_webdev",
+  "name": "webdev (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:webdev"
+ },
+ "resources": [
+  {
+   "id": "r_9e360ee1a48e",
+   "title": "web.dev Learn courses",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://web.dev/learn",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_core_web_vitals",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

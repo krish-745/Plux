@@ -13,24 +13,16 @@
       {"id": "genetic_algorithm_basics", "name": "Genetic algorithms: selection, crossover, mutation", "source": "syllabus", "requires": ["exploration_exploitation"]}
     ]},
     {"id": "colony_algorithms", "name": "Ant and bee colony algorithms", "children": [
-      {"id": "ant_colony", "name": "Ant colony optimisation", "source": "syllabus", "children": [
-        {"id": "aco_principles", "name": "Biological inspiration, pheromone trails and ACO principles", "source": "syllabus", "requires": ["exploration_exploitation", "graph_terminology"]},
-        {"id": "aco_variants_applications", "name": "ACO variants and applications in routing and scheduling", "source": "syllabus", "requires": ["aco_principles", "travelling_salesman"]}
-      ]},
-      {"id": "bee_colony", "name": "Artificial bee colony algorithm", "source": "syllabus", "children": [
-        {"id": "bee_foraging", "name": "Bee foraging and communication", "source": "syllabus"},
-        {"id": "abc_algorithm", "name": "Artificial bee colony: structure and working", "source": "syllabus", "requires": ["bee_foraging", "exploration_exploitation"]}
-      ]}
+      {"id": "aco_principles", "name": "Biological inspiration, pheromone trails and ACO principles", "source": "syllabus", "requires": ["exploration_exploitation", "graph_terminology"]},
+      {"id": "aco_variants_applications", "name": "ACO variants and applications in routing and scheduling", "source": "syllabus", "requires": ["aco_principles", "travelling_salesman"]},
+      {"id": "bee_foraging", "name": "Bee foraging and communication", "source": "syllabus"},
+      {"id": "abc_algorithm", "name": "Artificial bee colony: structure and working", "source": "syllabus", "requires": ["bee_foraging", "exploration_exploitation"]}
     ]},
     {"id": "swarm_hybrid", "name": "Swarm intelligence, hybrid and memetic algorithms", "children": [
-      {"id": "hybrid_memetic", "name": "Hybrid and memetic algorithms", "source": "syllabus", "children": [
-        {"id": "hybrid_algorithms", "name": "Combining algorithms and their advantages", "source": "syllabus", "requires": ["genetic_algorithm_basics", "aco_principles"]},
-        {"id": "memetic_algorithms", "name": "Memetic algorithms: global search plus local search", "source": "syllabus", "requires": ["genetic_algorithm_basics", "hill_climbing"]}
-      ]},
-      {"id": "swarm_intelligence", "name": "Swarm intelligence", "source": "syllabus", "children": [
-        {"id": "swarm_principles", "name": "Principles and examples of swarm intelligence", "source": "syllabus", "requires": ["exploration_exploitation"]},
-        {"id": "nia_pso", "name": "Particle swarm optimisation", "source": "syllabus", "requires": ["swarm_principles"]}
-      ]}
+      {"id": "hybrid_algorithms", "name": "Combining algorithms and their advantages", "source": "syllabus", "requires": ["genetic_algorithm_basics", "aco_principles"]},
+      {"id": "memetic_algorithms", "name": "Memetic algorithms: global search plus local search", "source": "syllabus", "requires": ["genetic_algorithm_basics", "hill_climbing"]},
+      {"id": "swarm_principles", "name": "Principles and examples of swarm intelligence", "source": "syllabus", "requires": ["exploration_exploitation"]},
+      {"id": "nia_pso", "name": "Particle swarm optimisation", "source": "syllabus", "requires": ["swarm_principles"]}
     ]},
     {"id": "nia_recent_trends", "name": "Recent nature-inspired algorithms", "source": "syllabus", "children": [
       {"id": "cuckoo_firefly", "name": "Cuckoo search and the firefly algorithm", "source": "syllabus", "requires": ["swarm_principles"]},

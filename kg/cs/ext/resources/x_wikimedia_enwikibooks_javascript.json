@@ -1,0 +1,784 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_javascript",
+  "name": "Wikibooks: JavaScript",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/JavaScript"
+ },
+ "resources": [
+  {
+   "id": "r_a5761f58e9a8",
+   "title": "JavaScript/Introduction",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Introduction",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a5761f58e9a8",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a208bc38f295",
+   "title": "JavaScript/DHTML",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/DHTML",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a208bc38f295",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd6715dff76e",
+   "title": "JavaScript/Handling DOM events",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Handling_DOM_events",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fd6715dff76e",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab0520d3b6a0",
+   "title": "JavaScript/Debugging",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Debugging",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ab0520d3b6a0",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47c8126e170a",
+   "title": "JavaScript/Arrays",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Arrays",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_47c8126e170a",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33c6b11813b2",
+   "title": "JavaScript/Introduction to the Document Object Model (DOM)",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Introduction_to_the_Document_Object_Model_(DOM)",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_33c6b11813b2",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7893299b5d14",
+   "title": "JavaScript/Adding elements",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Adding_elements",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7893299b5d14",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c7ca5d92ea2",
+   "title": "JavaScript/Removing elements",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Removing_elements",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6c7ca5d92ea2",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08b5852a48d5",
+   "title": "JavaScript/Changing elements",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Changing_elements",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_08b5852a48d5",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38cce8bdbf99",
+   "title": "JavaScript/Finding elements",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Finding_elements",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_38cce8bdbf99",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5646004c6e0",
+   "title": "JavaScript/Object-based programming",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Object-based_programming",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b5646004c6e0",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b55767e8376",
+   "title": "JavaScript/Inheritance",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Inheritance",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8b55767e8376",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_adc8c74d27a9",
+   "title": "JavaScript/Access control",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Access_control",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_adc8c74d27a9",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0424b85f5b7f",
+   "title": "JavaScript/W3C event handlers",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/W3C_event_handlers",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0424b85f5b7f",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1da843115353",
+   "title": "JavaScript/Changing element styles",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Changing_element_styles",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1da843115353",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2fbea7767d1c",
+   "title": "JavaScript/Handling HTML",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Handling_HTML",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2fbea7767d1c",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79b037e3a83b",
+   "title": "JavaScript/Working with the mouse",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Working_with_the_mouse",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_79b037e3a83b",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c52f1b22542a",
+   "title": "JavaScript/Closures",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Closures",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c52f1b22542a",
+   "covers": [
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c09195b4405",
+   "title": "JavaScript/Handling Events",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Handling_Events",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7c09195b4405",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_864c6cdff2af",
+   "title": "JavaScript/Arrays/Exercises",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Arrays/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_864c6cdff2af",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96d95fcceb1e",
+   "title": "JavaScript/Closures/Exercises",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Closures/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_96d95fcceb1e",
+   "covers": [
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a92870dc8c08",
+   "title": "JavaScript/Async",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Async",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a92870dc8c08",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bdb001345230",
+   "title": "JavaScript/Async/Exercises",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Async/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_bdb001345230",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.7
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6359fb214d21",
+   "title": "JavaScript/Finding elements/Exercises",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Finding_elements/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6359fb214d21",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bdd089bf56de",
+   "title": "JavaScript/Changing elements/Exercises",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Changing_elements/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_bdd089bf56de",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e59282c9253b",
+   "title": "JavaScript/Adding elements/Exercises",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Adding_elements/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e59282c9253b",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ec04fda2594",
+   "title": "JavaScript/Restructure DOM",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Restructure_DOM",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8ec04fda2594",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46cdb1841053",
+   "title": "JavaScript/Restructure DOM/Exercises",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Restructure_DOM/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_46cdb1841053",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0ef60ee0ea5",
+   "title": "JavaScript/Changing element styles/Exercises",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Changing_element_styles/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c0ef60ee0ea5",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebdb085fe270",
+   "title": "JavaScript/Handling DOM events/Exercises",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Handling_DOM_events/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ebdb085fe270",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84c4ba03bc31",
+   "title": "JavaScript/OOP-classes",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/OOP-classes",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_84c4ba03bc31",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a41796c4d2f1",
+   "title": "JavaScript/OOP-classes/Exercises",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/OOP-classes/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a41796c4d2f1",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.6
+    },
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ebd0698f9e3",
+   "title": "JavaScript/Exercises/GuessNumber",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Exercises/GuessNumber",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5ebd0698f9e3",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b96b39cfe8f9",
+   "title": "JavaScript/Exercises/TicTacToe",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Exercises/TicTacToe",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b96b39cfe8f9",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd3fb146e8d0",
+   "title": "JavaScript/Exercises/ReactionTime",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Exercises/ReactionTime",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bd3fb146e8d0",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ead0f074129a",
+   "title": "JavaScript/Exercises/MovingWalls",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/Exercises/MovingWalls",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ead0f074129a",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.4
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_746a3073269e",
+   "title": "JavaScript/CS Communication",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/CS_Communication",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_746a3073269e",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.4
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ceaae8ced708",
+   "title": "JavaScript/JS at server",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/JS_at_server",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ceaae8ced708",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5d7856832b7",
+   "title": "JavaScript/LocalStorage",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://en.wikibooks.org/wiki/JavaScript/LocalStorage",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b5d7856832b7",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

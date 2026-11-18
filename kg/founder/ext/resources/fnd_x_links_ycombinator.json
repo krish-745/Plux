@@ -52,6 +52,48 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "fnd_r_dbef9becefa5",
+   "title": "YC: How to pitch your company",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.ycombinator.com/library/4b-how-to-pitch-your-company",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_pitch_deck_structure",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_df357b94bacb",
+   "title": "YC: How to plan an MVP",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.ycombinator.com/library/6f-how-to-plan-an-mvp",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

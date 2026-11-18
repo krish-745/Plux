@@ -11,22 +11,18 @@
       {"id": "convex_sets_geometry", "name": "Convex sets, extreme points and the geometry of LPP", "source": "syllabus", "requires": ["lp_formulation", "linear_systems"]},
       {"id": "lp_graphical_method", "name": "Graphical solution of two-variable LPs", "source": "syllabus", "requires": ["convex_sets_geometry"]},
       {"id": "lp_standard_form", "name": "Standard form, slack and surplus variables", "source": "syllabus", "requires": ["lp_formulation"]},
-      {"id": "simplex_methods", "name": "Simplex methods", "source": "syllabus", "children": [
-        {"id": "simplex_algorithm", "name": "Simplex algorithm and the tableau", "source": "syllabus", "requires": ["lp_standard_form", "elementary_row_operations"]},
-        {"id": "big_m_two_phase", "name": "Big-M and two-phase methods", "source": "syllabus", "requires": ["simplex_algorithm"]},
-        {"id": "revised_simplex", "name": "Revised simplex method", "source": "syllabus", "requires": ["simplex_algorithm", "matrix_inverse"]},
-        {"id": "lp_special_cases", "name": "Degeneracy, unboundedness, infeasibility and multiple optima", "source": "syllabus", "requires": ["simplex_algorithm"]}
-      ]}
+      {"id": "simplex_algorithm", "name": "Simplex algorithm and the tableau", "source": "syllabus", "requires": ["lp_standard_form", "elementary_row_operations"]},
+      {"id": "big_m_two_phase", "name": "Big-M and two-phase methods", "source": "syllabus", "requires": ["simplex_algorithm"]},
+      {"id": "revised_simplex", "name": "Revised simplex method", "source": "syllabus", "requires": ["simplex_algorithm", "matrix_inverse"]},
+      {"id": "lp_special_cases", "name": "Degeneracy, unboundedness, infeasibility and multiple optima", "source": "syllabus", "requires": ["simplex_algorithm"]}
     ]},
     {"id": "duality_theory", "name": "Duality theory", "source": "syllabus", "children": [
       {"id": "primal_dual", "name": "Writing the dual and the duality theorems", "requires": ["lp_standard_form"]},
       {"id": "dual_simplex", "name": "Dual simplex method", "source": "syllabus", "requires": ["primal_dual", "simplex_algorithm"]},
       {"id": "sensitivity_analysis", "name": "Sensitivity analysis", "source": "syllabus", "requires": ["primal_dual", "simplex_algorithm"]},
-      {"id": "lp_applications", "name": "Network LP problems", "source": "syllabus", "children": [
-        {"id": "transportation_problem", "name": "Transportation problem", "source": "syllabus", "requires": ["lp_formulation", "primal_dual"]},
-        {"id": "assignment_problem", "name": "Assignment problem and the Hungarian method", "source": "syllabus", "requires": ["transportation_problem"]},
-        {"id": "tsp_as_lp", "name": "Travelling salesman as an optimisation problem", "source": "syllabus", "requires": ["assignment_problem"]}
-      ]}
+      {"id": "transportation_problem", "name": "Transportation problem", "source": "syllabus", "requires": ["lp_formulation", "primal_dual"]},
+      {"id": "assignment_problem", "name": "Assignment problem and the Hungarian method", "source": "syllabus", "requires": ["transportation_problem"]},
+      {"id": "tsp_as_lp", "name": "Travelling salesman as an optimisation problem", "source": "syllabus", "requires": ["assignment_problem"]}
     ]},
     {"id": "integer_programming", "name": "Integer programming", "source": "syllabus", "children": [
       {"id": "ip_formulation", "name": "Integer and mixed-integer formulations", "requires": ["lp_formulation"]},

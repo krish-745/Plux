@@ -10,12 +10,10 @@
       {"id": "step_counting", "name": "Counting the steps of loops and nested loops", "requires": ["c_nested_loops"]},
       {"id": "space_complexity", "name": "Space complexity, including recursion stack space", "source": "syllabus", "requires": ["recursion_call_stack"]},
       {"id": "case_analysis", "name": "Best, worst and average case", "requires": ["step_counting"]},
-      {"id": "asymptotic_notations", "name": "Asymptotic notations", "source": "syllabus", "children": [
-        {"id": "big_o", "name": "Big-O: upper bounds", "requires": ["step_counting"]},
-        {"id": "big_omega", "name": "Big-Omega: lower bounds", "requires": ["big_o"]},
-        {"id": "big_theta", "name": "Big-Theta: tight bounds", "requires": ["big_o", "big_omega"]},
-        {"id": "growth_rate_ordering", "name": "Ordering common growth rates: log, linear, n log n, polynomial, exponential", "requires": ["big_o"]}
-      ]}
+      {"id": "big_o", "name": "Big-O: upper bounds", "requires": ["step_counting"]},
+      {"id": "big_omega", "name": "Big-Omega: lower bounds", "requires": ["big_o"]},
+      {"id": "big_theta", "name": "Big-Theta: tight bounds", "requires": ["big_o", "big_omega"]},
+      {"id": "growth_rate_ordering", "name": "Ordering common growth rates: log, linear, n log n, polynomial, exponential", "requires": ["big_o"]}
     ]},
     {"id": "abstract_data_types", "name": "Data structures and abstract data types", "source": "syllabus", "children": [
       {"id": "ds_classification", "name": "Linear vs. non-linear and static vs. dynamic data structures"},
@@ -60,24 +58,18 @@
       {"id": "binary_search", "name": "Binary search on a sorted array", "requires": ["c_1d_arrays", "growth_rate_ordering"]}
     ]},
     {"id": "sorting", "name": "Sorting", "source": "syllabus", "children": [
-      {"id": "elementary_sorts", "name": "Quadratic sorts", "children": [
-        {"id": "bubble_sort", "name": "Bubble sort", "requires": ["c_nested_loops"]},
-        {"id": "selection_sort", "name": "Selection sort", "requires": ["c_nested_loops"]},
-        {"id": "insertion_sort", "name": "Insertion sort", "requires": ["c_nested_loops"]}
-      ]},
-      {"id": "efficient_sorts", "name": "n log n sorts", "children": [
-        {"id": "merge_sort", "name": "Merge sort", "requires": ["recursion_tracing"]},
-        {"id": "quick_sort", "name": "Quick sort and partitioning", "requires": ["recursion_tracing"]},
-        {"id": "heap_sort", "name": "Heap sort", "requires": ["binary_heap"]}
-      ]},
+      {"id": "bubble_sort", "name": "Bubble sort", "requires": ["c_nested_loops"]},
+      {"id": "selection_sort", "name": "Selection sort", "requires": ["c_nested_loops"]},
+      {"id": "insertion_sort", "name": "Insertion sort", "requires": ["c_nested_loops"]},
+      {"id": "merge_sort", "name": "Merge sort", "requires": ["recursion_tracing"]},
+      {"id": "quick_sort", "name": "Quick sort and partitioning", "requires": ["recursion_tracing"]},
+      {"id": "heap_sort", "name": "Heap sort", "requires": ["binary_heap"]},
       {"id": "sort_properties", "name": "Comparing sorts: stability, in-place, best and worst case", "requires": ["case_analysis", "insertion_sort", "merge_sort", "quick_sort"]}
     ]},
     {"id": "graphs", "name": "Graph, traversal, MST, shortest distance", "source": "syllabus", "children": [
       {"id": "graph_terminology", "name": "Graph terminology: directed, weighted, degree, path, cycle, connectivity"},
-      {"id": "graph_representation", "name": "Graph representations", "children": [
-        {"id": "adjacency_matrix", "name": "Adjacency matrix", "requires": ["graph_terminology", "c_2d_arrays"]},
-        {"id": "adjacency_list", "name": "Adjacency list", "requires": ["graph_terminology", "singly_linked_list"]}
-      ]}
+      {"id": "adjacency_matrix", "name": "Adjacency matrix", "requires": ["graph_terminology", "c_2d_arrays"]},
+      {"id": "adjacency_list", "name": "Adjacency list", "requires": ["graph_terminology", "singly_linked_list"]}
     ]},
     {"id": "graph_traversal", "name": "Graph traversal", "source": "syllabus", "children": [
       {"id": "bfs", "name": "Breadth-first search", "requires": ["adjacency_list", "queue_operations"]},
@@ -95,10 +87,8 @@
       {"id": "bellman_ford", "name": "Bellman-Ford and negative edges", "requires": ["dijkstra"]}
     ]},
     {"id": "balanced_trees", "name": "Balanced tree", "source": "syllabus", "children": [
-      {"id": "binary_search_tree", "name": "Binary search trees", "children": [
-        {"id": "bst_search_insert", "name": "BST search and insert", "requires": ["binary_tree_representation"]},
-        {"id": "bst_delete", "name": "BST delete, including the two-child case", "requires": ["bst_search_insert", "inorder_traversal"]}
-      ]},
+      {"id": "bst_search_insert", "name": "BST search and insert", "requires": ["binary_tree_representation"]},
+      {"id": "bst_delete", "name": "BST delete, including the two-child case", "requires": ["bst_search_insert", "inorder_traversal"]},
       {"id": "avl_rotations", "name": "AVL balance factor and rotations", "requires": ["bst_search_insert"]},
       {"id": "avl_insert_delete", "name": "AVL insert and delete with rebalancing", "requires": ["avl_rotations", "bst_delete"]},
       {"id": "b_trees", "name": "B-trees: node splitting and merging", "requires": ["bst_search_insert"]},

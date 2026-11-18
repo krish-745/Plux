@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_mongodb",
+  "name": "mongodb (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:mongodb"
+ },
+ "resources": [
+  {
+   "id": "r_3d7d6306cbf0",
+   "title": "MongoDB Manual",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.mongodb.com/docs/manual/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

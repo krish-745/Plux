@@ -473,12 +473,12 @@
    "from_source": "xsrc_c0e66fd122db",
    "covers": [
     {
-     "skill": "fnd_riskiest_assumption",
-     "w": 0.2
-    },
-    {
      "skill": "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
      "w": 0.3
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.2
     },
     {
      "skill": "fnd_scoping_an_mvp",

@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_killercoda",
+  "name": "killercoda (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:killercoda"
+ },
+ "resources": [
+  {
+   "id": "r_00167b124ad5",
+   "title": "Killercoda interactive labs",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://killercoda.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

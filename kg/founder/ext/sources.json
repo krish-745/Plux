@@ -16,11 +16,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_037e0cda13b4",
+  "sha256": "037e0cda13b457afc0e16a26b4499799f3764810c9a7efb812f8b66d6421e023",
+  "kind": "guide",
+  "course_id": null,
+  "label": "stakeholder user interview checklist",
+  "pages": null
+ },
+ {
   "id": "xsrc_04babf8e3318",
   "sha256": "04babf8e3318c00dcc99b3bd78e7d59effd9b07c463037c7c12ffffaa1bb8ead",
   "kind": "guide",
   "course_id": null,
   "label": "kano model",
+  "pages": null
+ },
+ {
+  "id": "xsrc_04f8c0ea4bb6",
+  "sha256": "04f8c0ea4bb6df3f27b07843e725e773216188e1c4b44e316ed1f2fc747ada8a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "stakeholder and user interviews",
   "pages": null
  },
  {
@@ -93,6 +109,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Assignment 7",
+  "pages": null
+ },
+ {
+  "id": "xsrc_161f2c19884d",
+  "sha256": "161f2c19884d5b050e9328e2c52535cbf89f72a6cb1c1e9f6b412a233658d8e3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "comparative analysis",
   "pages": null
  },
  {
@@ -360,6 +384,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_507ef3b9752f",
+  "sha256": "507ef3b9752f477221fe5020a8b3100a1690674bce83db683a090f0e2eade40f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "compensation",
+  "pages": null
+ },
+ {
   "id": "xsrc_516ccbf4917f",
   "sha256": "516ccbf4917f2518f34b455e8fbb8cb00c60c24e493cdeb34880d8e6247265f1",
   "kind": "guide",
@@ -445,6 +477,14 @@
   "kind": "pset",
   "course_id": null,
   "label": "Edge Analytics \u2013 15.387 Spring 2015",
+  "pages": null
+ },
+ {
+  "id": "xsrc_71e1e9633b61",
+  "sha256": "71e1e9633b61a19cef0bfdfcaf69851a36e28a4dc952513f636b96f3e3997c92",
+  "kind": "guide",
+  "course_id": null,
+  "label": "kj method",
   "pages": null
  },
  {
@@ -664,6 +704,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_9bed5e013e09",
+  "sha256": "9bed5e013e09d9a43218b0d485924e550a1b2d055785fe814b350464d1d44f1d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "affinity mapping",
+  "pages": null
+ },
+ {
   "id": "xsrc_9f547429857f",
   "sha256": "9f547429857fdbb58137d665d530ac5bb651b5e6c22056a4606d87606ed98b35",
   "kind": "guide",
@@ -816,6 +864,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_bed17a6fade9",
+  "sha256": "bed17a6fade97616e0f0a0e8b695d71abacc6a8dd93833046c98d9556cc673cc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "recruiting",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bf14a163be01",
+  "sha256": "bf14a163be01ecdf512b1ec7fed641ae5c5e95797499e3741d7e57e41aa588af",
+  "kind": "guide",
+  "course_id": null,
+  "label": "personas",
+  "pages": null
+ },
+ {
   "id": "xsrc_c04d6b6a3c83",
   "sha256": "c04d6b6a3c839aaa0f50236e47c52795dcdb16b3210d0dba31ae6e02bc683139",
   "kind": "guide",
@@ -896,6 +960,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_d670e51b12dd",
+  "sha256": "d670e51b12dd030d128b6f7dbe62b954cabf700e3181d6b351f16f727543b026",
+  "kind": "guide",
+  "course_id": null,
+  "label": "wireframing",
+  "pages": null
+ },
+ {
   "id": "xsrc_d69e43024b87",
   "sha256": "d69e43024b87fa9ae51804d46002b820545b37df751d537cbf3aaa26a2920883",
   "kind": "pset",
@@ -952,6 +1024,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_e84b91248453",
+  "sha256": "e84b91248453b7535ee490fe05c09a0e3590b7b68c0d37aa42e25606a867e149",
+  "kind": "guide",
+  "course_id": null,
+  "label": "design hypothesis",
+  "pages": null
+ },
+ {
   "id": "xsrc_ea930f436f48",
   "sha256": "ea930f436f485605f1c58df3a47083662304f3c5b435316fee05ed97ebb12310",
   "kind": "guide",
@@ -1005,6 +1085,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "Getting the scope of your transaction right",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f906ec8ee3bf",
+  "sha256": "f906ec8ee3bf424958886003d87ad86f189dc407ee852ac9c218104bc5056dcb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "prototyping",
   "pages": null
  },
  {

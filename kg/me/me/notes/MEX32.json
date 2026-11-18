@@ -744,6 +744,374 @@
   }
  },
  {
+  "id": "n_mex32_280bd5_4f7795a9",
+  "course_id": "MEX32",
+  "from_source": "src_280bd53ae735",
+  "title": "Fourier transform and DFT theory",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dft_sampled_signal",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_280bd5_48aba7d6",
+  "course_id": "MEX32",
+  "from_source": "src_280bd53ae735",
+  "title": "Digital frequency resolution and DFT matrix",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "dft_sampled_signal",
+    "w": 0.5
+   },
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.3
+   },
+   {
+    "skill": "sampling_rate_nyquist",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_280bd5_9344b062",
+  "course_id": "MEX32",
+  "from_source": "src_280bd53ae735",
+  "title": "FFT cost reduction and Parseval's theorem",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_280bd5_d00b94e9",
+  "course_id": "MEX32",
+  "from_source": "src_280bd53ae735",
+  "title": "FFT and leakage exercises in MATLAB",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.4
+   },
+   {
+    "skill": "spectral_leakage_windowing",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6bab1f_22314904",
+  "course_id": "MEX32",
+  "from_source": "src_6bab1f38970b",
+  "title": "Logarithmic decrement damping measurement experiment",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "free_decay_damping_natural_frequency",
+    "w": 0.6
+   },
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6bab1f_38174127",
+  "course_id": "MEX32",
+  "from_source": "src_6bab1f38970b",
+  "title": "Cantilever beam natural frequency theory",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6bab1f_0686f995",
+  "course_id": "MEX32",
+  "from_source": "src_6bab1f38970b",
+  "title": "Resonance method procedure and questions",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "damped_forced_oscillations",
+    "w": 0.5
+   },
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_944cc9_8ed70edc",
+  "course_id": "MEX32",
+  "from_source": "src_944cc920667c",
+  "title": "DC motor PWM speed control with PID",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "pid_application_control_system",
+    "w": 0.6
+   },
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9aeb84_c87c2d27",
+  "course_id": "MEX32",
+  "from_source": "src_9aeb8482545f",
+  "title": "Velocity feedback effect on damping",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_stability_equilibrium",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_9aeb84_8451ca7b",
+  "course_id": "MEX32",
+  "from_source": "src_9aeb8482545f",
+  "title": "Displacement feedback and stiffness change",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_c2603f_486bc6d4",
+  "course_id": "MEX32",
+  "from_source": "src_c2603fad1c6d",
+  "title": "Free vibration and damping cases",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "sdof_equation_of_motion",
+    "w": 0.3
+   },
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.4
+   },
+   {
+    "skill": "free_decay_damping_natural_frequency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_c2603f_8e7ea188",
+  "course_id": "MEX32",
+  "from_source": "src_c2603fad1c6d",
+  "title": "Forced response, transmissibility and questions",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.4
+   },
+   {
+    "skill": "vibration_isolation_transmissibility",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_cde54c_c171ebd8",
+  "course_id": "MEX32",
+  "from_source": "src_cde54c7c25da",
+  "title": "Root locus sketch and transfer function",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "root_locus_construction",
+    "w": 0.7
+   },
+   {
+    "skill": "routh_hurwitz_relative_stability",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_df24fd_08e73028",
+  "course_id": "MEX32",
+  "from_source": "src_df24fd1b594f",
+  "title": "Two-link manipulator dynamics and inputs",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "lagrange_equations",
+    "w": 0.4
+   },
+   {
+    "skill": "coordinate_coupling_two_dof",
+    "w": 0.3
+   },
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_df24fd_09a6df26",
+  "course_id": "MEX32",
+  "from_source": "src_df24fd1b594f",
+  "title": "Manipulator parameters and PID questions",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "pid_controller_introduction",
+    "w": 0.6
+   },
+   {
+    "skill": "controllability_test",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
   "id": "n_mex32_219879_09eb5f47",
   "course_id": "MEX32",
   "from_source": "src_21987902e673",

@@ -1,0 +1,1612 @@
+{
+ "course": {
+  "id": "x_tensorflow_docs_docs",
+  "name": "TensorFlow tutorials and guides",
+  "url": null,
+  "licence": null,
+  "item": "tensorflow_docs:docs"
+ },
+ "resources": [
+  {
+   "id": "r_79777d0eb8c6",
+   "title": "advanced autodiff",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/advanced_autodiff.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_79777d0eb8c6",
+   "covers": [
+    {
+     "skill": "computational_graphs",
+     "w": 0.4
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53150ffb7047",
+   "title": "autodiff",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/autodiff.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_53150ffb7047",
+   "covers": [
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa870c99999c",
+   "title": "basic training loops",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/basic_training_loops.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fa870c99999c",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.5
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce8c58e23a6f",
+   "title": "basics",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/basics.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ce8c58e23a6f",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.7
+    },
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3194043c2a2e",
+   "title": "distribution",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/core/distribution.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3194043c2a2e",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc3aa0e76e71",
+   "title": "index",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/core/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fc3aa0e76e71",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af831854606f",
+   "title": "logistic regression core",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/core/logistic_regression_core.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_af831854606f",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5890f225f1b",
+   "title": "matrix core",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/core/matrix_core.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b5890f225f1b",
+   "covers": [
+    {
+     "skill": "x_linear_algebra_svd",
+     "w": 0.6
+    },
+    {
+     "skill": "pca",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32f2c74da101",
+   "title": "mlp core",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/core/mlp_core.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_32f2c74da101",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_422caa72998b",
+   "title": "optimizers core",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/core/optimizers_core.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_422caa72998b",
+   "covers": [
+    {
+     "skill": "x_optimization_adam",
+     "w": 0.3
+    },
+    {
+     "skill": "momentum_nag",
+     "w": 0.3
+    },
+    {
+     "skill": "adaptive_lr_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea49fa65ca1a",
+   "title": "quickstart core",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/core/quickstart_core.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ea49fa65ca1a",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49b35f177be2",
+   "title": "data",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/data.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_49b35f177be2",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79137d283b9b",
+   "title": "data performance",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/data_performance.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_79137d283b9b",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6baee6ba2e85",
+   "title": "data performance analysis",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/data_performance_analysis.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6baee6ba2e85",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e518dece4c00",
+   "title": "distributed training",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/distributed_training.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e518dece4c00",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be2f8bbab1d4",
+   "title": "dtensor overview",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/dtensor_overview.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_be2f8bbab1d4",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f43acde95ef0",
+   "title": "effective tf2",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/effective_tf2.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f43acde95ef0",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_067d641106ec",
+   "title": "estimator",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/estimator.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_067d641106ec",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3a985b00e08",
+   "title": "extension type",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/extension_type.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3a985b00e08",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdf798971df7",
+   "title": "function",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/function.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cdf798971df7",
+   "covers": [
+    {
+     "skill": "computational_graphs",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b312c02f23c0",
+   "title": "gpu",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/gpu.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b312c02f23c0",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4b178531289",
+   "title": "gpu performance analysis",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/gpu_performance_analysis.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b4b178531289",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9fecf3715fe",
+   "title": "graph optimization",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/graph_optimization.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e9fecf3715fe",
+   "covers": [
+    {
+     "skill": "computational_graphs",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8761dceb5b81",
+   "title": "intro to graphs",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/intro_to_graphs.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8761dceb5b81",
+   "covers": [
+    {
+     "skill": "computational_graphs",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e856392d3393",
+   "title": "intro to modules",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/intro_to_modules.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e856392d3393",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6bf6b8108ac",
+   "title": "jax2tf",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/jax2tf.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f6bf6b8108ac",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7acaa99d376b",
+   "title": "keras",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/keras.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7acaa99d376b",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d5078034d31",
+   "title": "profiler",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/profiler.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2d5078034d31",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ef6e281dfb4",
+   "title": "saved model",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/saved_model.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6ef6e281dfb4",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e91fbde23af",
+   "title": "tensor",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/tensor.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1e91fbde23af",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db06d34eb7f6",
+   "title": "tf numpy",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/tf_numpy.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_db06d34eb7f6",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99e08ec409e2",
+   "title": "tf numpy type promotion",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/guide/tf_numpy_type_promotion.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_99e08ec409e2",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1fb33d0a54f",
+   "title": "music generation",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/audio/music_generation.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a1fb33d0a54f",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.6
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a995d3a620b",
+   "title": "transfer learning audio",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/audio/transfer_learning_audio.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4a995d3a620b",
+   "covers": [
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9019ef9608ec",
+   "title": "basics",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/customization/basics.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9019ef9608ec",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c640ae372e7a",
+   "title": "custom layers",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/customization/custom_layers.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c640ae372e7a",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1143a25ac61a",
+   "title": "custom training walkthrough",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/customization/custom_training_walkthrough.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1143a25ac61a",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.5
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_114f621358d8",
+   "title": "custom training",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/custom_training.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_114f621358d8",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6df5ea3a0deb",
+   "title": "dtensor keras tutorial",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/dtensor_keras_tutorial.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6df5ea3a0deb",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0f16bdc69f4",
+   "title": "dtensor ml tutorial",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/dtensor_ml_tutorial.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a0f16bdc69f4",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e9d07cb12c0",
+   "title": "input",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/input.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7e9d07cb12c0",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7242703870d",
+   "title": "keras",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/keras.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b7242703870d",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.6
+    },
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6049c17452b8",
+   "title": "multi worker with ctl",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/multi_worker_with_ctl.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6049c17452b8",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d32e992abe1",
+   "title": "multi worker with estimator",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/multi_worker_with_estimator.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7d32e992abe1",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f0d327aa1f3",
+   "title": "multi worker with keras",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/multi_worker_with_keras.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0f0d327aa1f3",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02f8c2c2681d",
+   "title": "parameter server training",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/parameter_server_training.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_02f8c2c2681d",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0a23ccbbb1e",
+   "title": "save and load",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/distribute/save_and_load.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d0a23ccbbb1e",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39feee3fefc6",
+   "title": "keras model to estimator",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/estimator/keras_model_to_estimator.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_39feee3fefc6",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8da17e31586",
+   "title": "linear",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/estimator/linear.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b8da17e31586",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a675f3819ae",
+   "title": "premade",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/estimator/premade.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5a675f3819ae",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1613299c51a1",
+   "title": "adversarial fgsm",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/generative/adversarial_fgsm.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1613299c51a1",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1abc1ae8d5ab",
+   "title": "autoencoder",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/generative/autoencoder.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1abc1ae8d5ab",
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aaf7c44e9c6f",
+   "title": "cvae",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/generative/cvae.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_aaf7c44e9c6f",
+   "covers": [
+    {
+     "skill": "vae_variants",
+     "w": 0.6
+    },
+    {
+     "skill": "x_generative_models_vaes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24320090a179",
+   "title": "cyclegan",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/generative/cyclegan.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_24320090a179",
+   "covers": [
+    {
+     "skill": "x_generative_models_gans",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1853560f6d1f",
+   "title": "data compression",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/generative/data_compression.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1853560f6d1f",
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.4
+    },
+    {
+     "skill": "vae_applications",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4469c92cf84",
+   "title": "dcgan",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/generative/dcgan.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e4469c92cf84",
+   "covers": [
+    {
+     "skill": "dcgan",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c8be336eb56",
+   "title": "pix2pix",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/generative/pix2pix.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c8be336eb56",
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "x_generative_models_gans",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2c817e9dead",
+   "title": "integrated gradients",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/interpretability/integrated_gradients.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a2c817e9dead",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a920bf50382a",
+   "title": "classification",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/keras/classification.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a920bf50382a",
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_158d73a1f04e",
+   "title": "keras tuner",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/keras/keras_tuner.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_158d73a1f04e",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da5244bac69c",
+   "title": "overfit and underfit",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/keras/overfit_and_underfit.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_da5244bac69c",
+   "covers": [
+    {
+     "skill": "x_model_evaluation_overfitting",
+     "w": 0.7
+    },
+    {
+     "skill": "x_bias_variance_trade_off",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94cbe704da47",
+   "title": "regression",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/keras/regression.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_94cbe704da47",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf7e92a22d97",
+   "title": "save and load",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/keras/save_and_load.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cf7e92a22d97",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_664a9ece83bd",
+   "title": "text classification",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/keras/text_classification.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_664a9ece83bd",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a1c382a86e2",
+   "title": "text classification with hub",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/keras/text_classification_with_hub.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7a1c382a86e2",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.6
+    },
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed65f8caeae8",
+   "title": "csv",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/load_data/csv.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ed65f8caeae8",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17d55cdeb206",
+   "title": "images",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/load_data/images.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_17d55cdeb206",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26d05ed5cb34",
+   "title": "numpy",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/load_data/numpy.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_26d05ed5cb34",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_124bdcea09c4",
+   "title": "pandas dataframe",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/load_data/pandas_dataframe.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_124bdcea09c4",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_pandas",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_782224d264fb",
+   "title": "text",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/load_data/text.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_782224d264fb",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5aa1622b86c0",
+   "title": "advanced",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/quickstart/advanced.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5aa1622b86c0",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a107d024300e",
+   "title": "beginner",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/quickstart/beginner.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a107d024300e",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06be608c59a9",
+   "title": "actor critic",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/reinforcement_learning/actor_critic.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_06be608c59a9",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.6
+    },
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_417a8d9e6328",
+   "title": "feature columns",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/structured_data/feature_columns.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_417a8d9e6328",
+   "covers": [
+    {
+     "skill": "feature_engineering",
+     "w": 0.6
+    },
+    {
+     "skill": "x_encoding_one_hot_target",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50be43f55635",
+   "title": "imbalanced data",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/structured_data/imbalanced_data.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_50be43f55635",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68bd97e22b53",
+   "title": "preprocessing layers",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/structured_data/preprocessing_layers.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_68bd97e22b53",
+   "covers": [
+    {
+     "skill": "x_scaling_normalization",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_953364f06229",
+   "title": "time series",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/structured_data/time_series.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_953364f06229",
+   "covers": [
+    {
+     "skill": "x_lstm_forecasting",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8140e9b6e5f",
+   "title": "index",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/text/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a8140e9b6e5f",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.4
+    },
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27f234c5586a",
+   "title": "transfer learning with movinet",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/tensorflow/docs/blob/82158b810d30edc737411744e27a0801fdad4554/site/en/tutorials/video/transfer_learning_with_movinet.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_27f234c5586a",
+   "covers": [
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

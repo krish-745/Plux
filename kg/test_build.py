@@ -32,20 +32,27 @@ class RealData(unittest.TestCase):
 
 
 class Levels(unittest.TestCase):
-    """Three-level view (course -> topic -> micro-topic) over the free-depth tree."""
+    """Three levels (course -> topic -> micro-topic), stored as exactly that tree."""
 
-    def test_sections_keep_syllabus_order_and_middle_groups_become_headings(self):
+    def test_a_topic_inside_a_topic_is_refused(self):
         a = course("A1", 1, [{"id": "t", "name": "T", "children": [
             {"id": "x", "name": "X"},
-            {"id": "g", "name": "G", "children": [{"id": "y", "name": "Y"}, {"id": "z", "name": "Z"}]},
-            {"id": "w", "name": "W"}]}])
+            {"id": "g", "name": "G", "children": [{"id": "y", "name": "Y"}, {"id": "z", "name": "Z"}]}]}])
+        self.assertIn("A1: 'g' is a topic inside topic 't' (only course > topic > skill)", build([a])[3])
+
+    def test_a_ref_to_a_topic_inside_a_topic_is_refused(self):
+        a = course("A1", 1, [{"id": "g", "name": "G", "children": [{"id": "y", "name": "Y"}, {"id": "z", "name": "Z"}]}])
+        b = course("B1", 2, [{"id": "t", "name": "T", "children": [{"id": "x", "name": "X"}, {"ref": "g"}]}])
+        self.assertIn("B1: 'g' is a topic inside topic 't' (only course > topic > skill)", build([a, b])[3])
+
+    def test_sections_keep_syllabus_order(self):
+        a = course("A1", 1, [{"id": "t", "name": "T", "children": [
+            {"id": "x", "name": "X"}, {"id": "y", "name": "Y"}, {"id": "w", "name": "W"}]}])
         graph, _, modules, errors = build([a])
         self.assertEqual(errors, [])
-        self.assertEqual(modules[0]["sections"], [{"heading": None, "micro": ["x"]},
-                                                  {"heading": "G", "micro": ["y", "z"]},
-                                                  {"heading": None, "micro": ["w"]}])
+        self.assertEqual(modules[0]["sections"], [{"heading": None, "micro": ["x", "y", "w"]}])
         lv = levels(["A1"], graph, modules)
-        self.assertEqual([m["id"] for m in lv[0]["topics"][0]["micro"]], ["x", "y", "z", "w"])
+        self.assertEqual([m["id"] for m in lv[0]["topics"][0]["micro"]], ["x", "y", "w"])
 
     def test_shared_micro_topic_names_its_home_course(self):
         a = course("A1", 1, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X"}]}])

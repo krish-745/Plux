@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_evidently",
+  "name": "evidently (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:evidently"
+ },
+ "resources": [
+  {
+   "id": "r_1cb8f067718f",
+   "title": "Evidently documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://docs.evidentlyai.com/introduction",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_model_performance_monitoring",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_drift",
+     "w": 0.3
+    },
+    {
+     "skill": "x_concept_drift",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

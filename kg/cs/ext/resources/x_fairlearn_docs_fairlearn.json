@@ -1,0 +1,369 @@
+{
+ "course": {
+  "id": "x_fairlearn_docs_fairlearn",
+  "name": "Fairlearn user guide",
+  "url": null,
+  "licence": null,
+  "item": "fairlearn_docs:fairlearn"
+ },
+ "resources": [
+  {
+   "id": "r_34d7fb5f154a",
+   "title": "advanced metricframe",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/assessment/advanced_metricframe.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_34d7fb5f154a",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4757fc519252",
+   "title": "common fairness metrics",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/assessment/common_fairness_metrics.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_4757fc519252",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_029c9f754c73",
+   "title": "confidence interval estimation",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/assessment/confidence_interval_estimation.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_029c9f754c73",
+   "covers": [
+    {
+     "skill": "x_confidence_intervals",
+     "w": 0.7
+    },
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b9657c637c2",
+   "title": "custom fairness metrics",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/assessment/custom_fairness_metrics.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_8b9657c637c2",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_509fe4615a11",
+   "title": "index",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/assessment/index.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_509fe4615a11",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4ad759070b5",
+   "title": "intersecting groups",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/assessment/intersecting_groups.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_a4ad759070b5",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ca03e95da1d",
+   "title": "perform fairness assessment",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/assessment/perform_fairness_assessment.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_9ca03e95da1d",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.6
+    },
+    {
+     "skill": "x_bias_detection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68213e9d4d6b",
+   "title": "plotting",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/assessment/plotting.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_68213e9d4d6b",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5181a4dc868c",
+   "title": "saving loading metricframe",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/assessment/saving_loading_metricframe.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_5181a4dc868c",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_884161f6ad70",
+   "title": "acs income",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/datasets/acs_income.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_884161f6ad70",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ba9d77b3324",
+   "title": "boston housing data",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/datasets/boston_housing_data.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_7ba9d77b3324",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39543a9278d0",
+   "title": "diabetes hospital data",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/datasets/diabetes_hospital_data.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_39543a9278d0",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a6d29d6c2db",
+   "title": "fairness in machine learning",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/fairness_in_machine_learning.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_4a6d29d6c2db",
+   "covers": [
+    {
+     "skill": "x_bias_detection",
+     "w": 0.4
+    },
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_961064eb8713",
+   "title": "adversarial",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/mitigation/adversarial.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_961064eb8713",
+   "covers": [
+    {
+     "skill": "x_mitigation_techniques",
+     "w": 0.7
+    },
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_def61ff5a7b5",
+   "title": "index",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/mitigation/index.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_def61ff5a7b5",
+   "covers": [
+    {
+     "skill": "x_mitigation_techniques",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd212ae187d8",
+   "title": "postprocessing",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/mitigation/postprocessing.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_cd212ae187d8",
+   "covers": [
+    {
+     "skill": "x_mitigation_techniques",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21b1342be696",
+   "title": "preprocessing",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/mitigation/preprocessing.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_21b1342be696",
+   "covers": [
+    {
+     "skill": "x_mitigation_techniques",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8129ca239d8c",
+   "title": "reductions",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/fairlearn/fairlearn/blob/4b2aa83bddf0b0e7ae1202e787a6ec6050a24204/docs/user_guide/mitigation/reductions.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_8129ca239d8c",
+   "covers": [
+    {
+     "skill": "x_mitigation_techniques",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}
