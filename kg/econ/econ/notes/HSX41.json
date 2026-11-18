@@ -172,6 +172,30 @@
    {
     "skill": "normal_form_games",
     "w": 0.2
+   },
+   {
+    "skill": "subgame_perfection_backward_induction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_161eeb2e",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Entry game and backward induction",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "subgame_perfection_backward_induction",
+    "w": 0.6
    }
   ],
   "review": {
@@ -289,6 +313,10 @@
    {
     "skill": "nash_equilibrium",
     "w": 0.3
+   },
+   {
+    "skill": "subgame_perfection_backward_induction",
+    "w": 0.3
    }
   ],
   "review": {
@@ -309,6 +337,10 @@
   "covers": [
    {
     "skill": "nash_equilibrium",
+    "w": 0.3
+   },
+   {
+    "skill": "subgame_perfection_backward_induction",
     "w": 0.3
    }
   ],

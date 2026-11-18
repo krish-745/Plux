@@ -1,5 +1,5 @@
 {
-  "skills": 1486,
+  "skills": 1493,
   "skills_without_questions": [
     "ac_consequences",
     "acf_pacf_identification",
@@ -642,6 +642,7 @@
     "neoclassical_labour_supply_choice",
     "neural_valuation_gains_losses",
     "neuroeconomics_scope",
+    "neutral_technical_progress",
     "new_classical_analysis",
     "neyman_pearson_lemma",
     "non_state_actors",
@@ -2105,9 +2106,9 @@
     "HSX37": 37,
     "HSX38": 25,
     "HSX39": 6,
-    "HSX40": 76,
-    "HSX41": 292,
-    "HSX42": 124,
+    "HSX40": 82,
+    "HSX41": 296,
+    "HSX42": 127,
     "HSX43": 38,
     "HSX44": 0,
     "HSX45": 0,
@@ -2211,12 +2212,12 @@
     "HSX30": 0,
     "HSX31": 0,
     "HSX35": 85,
-    "HSX36": 31,
+    "HSX36": 33,
     "HSX37": 47,
     "HSX38": 99,
     "HSX39": 0,
     "HSX40": 87,
-    "HSX41": 35,
+    "HSX41": 36,
     "HSX42": 52,
     "HSX43": 22,
     "HSX44": 0,
@@ -3721,96 +3722,6 @@
     },
     {
       "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_6fc4a1_1",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_6fc4a11b67d6",
-      "exam": "Assignment",
-      "year": null,
-      "number": "1",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "innovation and patents as growth drivers"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_6fc4a1_2",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_6fc4a11b67d6",
-      "exam": "Assignment",
-      "year": null,
-      "number": "2",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "innovation and patents as growth drivers"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_6fc4a1_3",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_6fc4a11b67d6",
-      "exam": "Assignment",
-      "year": null,
-      "number": "3",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "innovation and patents as growth drivers"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_6fc4a1_4",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_6fc4a11b67d6",
-      "exam": "Assignment",
-      "year": null,
-      "number": "4",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "innovation and patents as growth drivers"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_6fc4a1_5",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_6fc4a11b67d6",
-      "exam": "Assignment",
-      "year": null,
-      "number": "5",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "Global Innovation Index"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
       "id": "q_hsx40_assignment_7c9cc2_3",
       "course_id": "HSX40",
       "source_kind": "assignment",
@@ -3934,24 +3845,6 @@
         "tagged_by": "claude-sonnet"
       },
       "missing": "geographical indication filings across countries"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_987ab8_5",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_987ab870e523",
-      "exam": "Assignment",
-      "year": null,
-      "number": "5",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "causal inference on patents, trademarks, designs and GII"
     },
     {
       "file": "econ/questions/HSX41.json",
@@ -4215,43 +4108,6 @@
     },
     {
       "file": "econ/questions/HSX41.json",
-      "id": "q_hsx41_other_85e50f_1",
-      "course_id": "HSX41",
-      "source_kind": "pyq",
-      "from_source": "src_85e50f4d9d28",
-      "exam": "Other",
-      "year": null,
-      "number": "1",
-      "marks": null,
-      "paper_marks": null,
-      "format": "short",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "subgames of an extensive-form game (successor sets of a node)"
-    },
-    {
-      "file": "econ/questions/HSX41.json",
-      "id": "q_hsx41_other_85e50f_3_b",
-      "course_id": "HSX41",
-      "source_kind": "pyq",
-      "from_source": "src_85e50f4d9d28",
-      "exam": "Other",
-      "year": null,
-      "number": "3(b)",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx41_other_85e50f_s3",
-      "missing": "two-stage game: government sets tariff before the firms (subgame perfection)"
-    },
-    {
-      "file": "econ/questions/HSX41.json",
       "id": "q_hsx41_other_85e50f_4b_a",
       "course_id": "HSX41",
       "source_kind": "pyq",
@@ -4398,44 +4254,6 @@
         "tagged_by": "claude-sonnet"
       },
       "missing": "MWG 6.B.5 exercise text not in the paper"
-    },
-    {
-      "file": "econ/questions/HSX41.json",
-      "id": "q_hsx41_assignment_e61215_3_a",
-      "course_id": "HSX41",
-      "source_kind": "assignment",
-      "from_source": "src_e61215af7b65",
-      "exam": "Assignment",
-      "year": null,
-      "number": "3(a)",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx41_assignment_e61215_s3",
-      "missing": "extensive-form game: nodes, information sets, action and payoff functions"
-    },
-    {
-      "file": "econ/questions/HSX41.json",
-      "id": "q_hsx41_assignment_e61215_4_a",
-      "course_id": "HSX41",
-      "source_kind": "assignment",
-      "from_source": "src_e61215af7b65",
-      "exam": "Assignment",
-      "year": null,
-      "number": "4(a)",
-      "marks": null,
-      "paper_marks": null,
-      "format": "proof",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx41_assignment_e61215_s4",
-      "missing": "perfect recall in extensive-form games"
     },
     {
       "file": "econ/questions/HSX41.json",
@@ -4686,44 +4504,6 @@
     },
     {
       "file": "econ/questions/HSX42.json",
-      "id": "q_hsx42_assignment2023_5e2382_1_2",
-      "course_id": "HSX42",
-      "source_kind": "assignment",
-      "from_source": "src_5e23824adfa5",
-      "exam": "Assignment",
-      "year": 2023,
-      "number": "1.2",
-      "marks": 5,
-      "paper_marks": null,
-      "format": "numeric",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx42_assignment2023_5e2382_s1",
-      "missing": "uncovered interest parity (UIP)"
-    },
-    {
-      "file": "econ/questions/HSX42.json",
-      "id": "q_hsx42_assignment2023_5e2382_1_3",
-      "course_id": "HSX42",
-      "source_kind": "assignment",
-      "from_source": "src_5e23824adfa5",
-      "exam": "Assignment",
-      "year": 2023,
-      "number": "1.3",
-      "marks": 4,
-      "paper_marks": null,
-      "format": "short",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx42_assignment2023_5e2382_s1",
-      "missing": "UIP and expected depreciation"
-    },
-    {
-      "file": "econ/questions/HSX42.json",
       "id": "q_hsx42_assignment2023_5e2382_1_4",
       "course_id": "HSX42",
       "source_kind": "assignment",
@@ -4740,25 +4520,6 @@
       },
       "stem": "q_hsx42_assignment2023_5e2382_s1",
       "missing": "realised returns on foreign bonds"
-    },
-    {
-      "file": "econ/questions/HSX42.json",
-      "id": "q_hsx42_assignment2023_5e2382_1_5",
-      "course_id": "HSX42",
-      "source_kind": "assignment",
-      "from_source": "src_5e23824adfa5",
-      "exam": "Assignment",
-      "year": 2023,
-      "number": "1.5",
-      "marks": 4,
-      "paper_marks": null,
-      "format": "short",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx42_assignment2023_5e2382_s1",
-      "missing": "UIP holds in expectation, realised returns differ"
     },
     {
       "file": "econ/questions/HSX42.json",

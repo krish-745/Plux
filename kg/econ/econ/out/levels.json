@@ -3842,6 +3842,11 @@
             "id": "elasticity_total_revenue",
             "name": "Elasticity and total revenue",
             "home_course": "HSX36"
+          },
+          {
+            "id": "income_elasticity_demand",
+            "name": "Income elasticity of demand and Engel curves",
+            "home_course": "HSX36"
           }
         ],
         "sections": [
@@ -3853,7 +3858,8 @@
               "market_equilibrium",
               "comparative_statics",
               "price_elasticity_demand",
-              "elasticity_total_revenue"
+              "elasticity_total_revenue",
+              "income_elasticity_demand"
             ]
           }
         ]
@@ -5208,6 +5214,11 @@
             "id": "neoclassical_convergence",
             "name": "Neoclassical convergence and why it can fail",
             "home_course": "HSX40"
+          },
+          {
+            "id": "innovation_endogenous_growth",
+            "name": "Innovation, patents and endogenous growth",
+            "home_course": "HSX40"
           }
         ],
         "sections": [
@@ -5217,7 +5228,8 @@
               "big_push_theory",
               "balanced_unbalanced_growth",
               "coordination_failure_poverty_trap",
-              "neoclassical_convergence"
+              "neoclassical_convergence",
+              "innovation_endogenous_growth"
             ]
           }
         ]
@@ -5582,6 +5594,11 @@
             "id": "slutsky_decomposition",
             "name": "Slutsky equation: substitution and income effects",
             "home_course": "HSX41"
+          },
+          {
+            "id": "revealed_preference_warp",
+            "name": "Revealed preference and the weak axiom (WARP)",
+            "home_course": "HSX41"
           }
         ],
         "sections": [
@@ -5594,7 +5611,8 @@
               "budget_constraint",
               "marshallian_demand",
               "hicks_compensated_demand",
-              "slutsky_decomposition"
+              "slutsky_decomposition",
+              "revealed_preference_warp"
             ]
           }
         ]
@@ -5862,6 +5880,11 @@
             "id": "nash_equilibrium",
             "name": "Nash equilibrium as mutual best responses",
             "home_course": "HSX41"
+          },
+          {
+            "id": "subgame_perfection_backward_induction",
+            "name": "Extensive-form games, backward induction and subgame perfection",
+            "home_course": "HSX41"
           }
         ],
         "sections": [
@@ -5872,7 +5895,8 @@
               "normal_form_games",
               "pure_vs_mixed_strategies",
               "iterated_deletion_dominated",
-              "nash_equilibrium"
+              "nash_equilibrium",
+              "subgame_perfection_backward_induction"
             ]
           }
         ]
@@ -5947,6 +5971,16 @@
             "id": "neoclassical_growth_discrete_time",
             "name": "Neoclassical growth model in discrete time",
             "home_course": "HSX42"
+          },
+          {
+            "id": "golden_rule_capital",
+            "name": "The golden rule of capital accumulation",
+            "home_course": "HSX42"
+          },
+          {
+            "id": "neutral_technical_progress",
+            "name": "Hicks-, Harrod- and Solow-neutral technical progress",
+            "home_course": "HSX42"
           }
         ],
         "sections": [
@@ -5957,7 +5991,9 @@
               "growth_accounting_empirics",
               "ak_model_endogenous_growth",
               "neoclassical_growth_continuous_time",
-              "neoclassical_growth_discrete_time"
+              "neoclassical_growth_discrete_time",
+              "golden_rule_capital",
+              "neutral_technical_progress"
             ]
           }
         ]
@@ -6201,6 +6237,11 @@
             "id": "flexible_exchange_rate_adjustment",
             "name": "Adjustment under a flexible exchange rate",
             "home_course": "HSX42"
+          },
+          {
+            "id": "uncovered_interest_parity",
+            "name": "Uncovered interest parity and expected depreciation",
+            "home_course": "HSX42"
           }
         ],
         "sections": [
@@ -6209,7 +6250,8 @@
             "micro": [
               "foreign_exchange_demand_supply",
               "fixed_exchange_rate_adjustment",
-              "flexible_exchange_rate_adjustment"
+              "flexible_exchange_rate_adjustment",
+              "uncovered_interest_parity"
             ]
           }
         ]

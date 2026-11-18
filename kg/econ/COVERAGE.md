@@ -5,8 +5,8 @@ work/econ/05_tag/out/. Rebuild with `build.py --graph econ`, then run `python wo
 
 ## Summary
 
-- 44 econ courses (21 core, 23 electives), 1074 leaf skills. First year and the HSS/IDE pool are in kg/common and not counted here.
-- 847 questions and 458 notes linked to econ courses.
+- 44 econ courses (21 core, 23 electives), 1081 leaf skills. First year and the HSS/IDE pool are in kg/common and not counted here.
+- 860 questions and 461 notes linked to econ courses.
 - Material exists only for semesters 3 and 4, plus a few game-theory papers for HSX53. Semesters 5 to 8 are syllabus-only.
 - 9 of 18 core courses with a tree have material.
 - Old 3-digit HS codes, M.Tech/Ph.D. papers and HSS-pool files were left out on purpose (user, 2026-11-18).
@@ -28,13 +28,13 @@ first skill right.
 | Course | Name | Sem | Type | Questions | Notes | Skills | No question | No note |
 |---|---|---|---|---|---|---|---|---|
 | HSX35 | Mathematical Statistics | 3 | Core | 183 | 85 | 40 | 17 | 6 |
-| HSX36 | Fundamentals of Economics | 3 | Core | 38 | 31 | 41 | 5 | 15 |
+| HSX36 | Fundamentals of Economics | 3 | Core | 38 | 33 | 42 | 5 | 15 |
 | HSX37 | Multivariate Analysis and Introductory Econometrics | 3 | Core | 37 | 47 | 30 | 16 | 14 |
 | HSX38 | History of Economic Thought | 3 | Core | 25 | 99 | 30 | 11 | 1 |
 | HSX39 | Probability and Stochastic Processes | 3 | Core | 6 | 0 | 30 | 21 | 29 |
-| HSX40 | Growth and Development | 4 | Core | 76 | 87 | 41 | 12 | 11 |
-| HSX41 | Microeconomic Theory | 4 | Core | 292 | 35 | 38 | 10 | 17 |
-| HSX42 | Macroeconomic Theory | 4 | Core | 124 | 52 | 33 | 9 | 11 |
+| HSX40 | Growth and Development | 4 | Core | 82 | 87 | 42 | 12 | 11 |
+| HSX41 | Microeconomic Theory | 4 | Core | 296 | 36 | 40 | 10 | 17 |
+| HSX42 | Macroeconomic Theory | 4 | Core | 127 | 52 | 36 | 10 | 11 |
 | HSX43 | Econometrics -I | 4 | Core | 38 | 22 | 38 | 27 | 22 |
 | HSX44 | Econometrics - II | 5 | Core | 0 | 0 | 31 | 31 | 31 |
 | HSX45 | Mathematical Economics | 5 | Core | 0 | 0 | 29 | 29 | 29 |
@@ -78,21 +78,18 @@ The taggers named these when no skill fitted (`missing`). They are the first can
 
 Most affected courses:
 - HSX38: 178 notes or questions
-- HSX41: 147 notes or questions
-- HSX42: 111 notes or questions
-- HSX40: 110 notes or questions
+- HSX41: 121 notes or questions
+- HSX42: 106 notes or questions
+- HSX40: 105 notes or questions
 - HSX35: 93 notes or questions
 - HSX43: 70 notes or questions
 - HSX37: 67 notes or questions
-- HSX36: 52 notes or questions
+- HSX36: 51 notes or questions
 - HSX53: 13 notes or questions
 
 Most frequent concepts (course: concept (count)):
-- HSX41: revealed preference and warp (5)
-- HSX41: revealed preference (weak axiom) (4)
-- HSX40: innovation and patents as growth drivers (4)
-- HSX41: subgame perfect equilibrium in repeated play (3)
 - HSX40: basic needs approach to poverty (3)
+- HSX40: endogenous growth (3)
 - HSX40: gender inequality index (3)
 - HSX35: moment generating function (2)
 - HSX35: moment generating functions (2)
@@ -108,8 +105,11 @@ Most frequent concepts (course: concept (count)):
 - HSX38: comparative advantage and free trade (2)
 - HSX38: infant-industry protection and productive power (2)
 - HSX38: time-preference theory of interest (2)
-- HSX42: golden rule of capital accumulation (2)
 - HSX42: hicks, harrod and solow neutral technical progress (2)
-- HSX42: uncovered interest parity (uip) (2)
 - HSX35: arithmetic, geometric and harmonic means of two numbers (2)
-- HSX41: income elasticity of demand (2)
+- HSX41: cost minimisation: mrts equals input price ratio (2)
+- HSX41: short-run versus long-run elasticity of labour demand (2)
+- HSX41: textbook exercise, text not in file (2)
+- HSX41: short-run versus long-run cost comparison (2)
+- HSX41: marginal rate of technical substitution (2)
+- HSX42: investment decision: pdv of earnings against upfront cost (2)

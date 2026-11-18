@@ -56,6 +56,15 @@
       "marshallian_demand",
       "hicks_compensated_demand"
      ]
+    },
+    {
+     "id": "revealed_preference_warp",
+     "name": "Revealed preference and the weak axiom (WARP)",
+     "source": "inferred",
+     "requires": [
+      "consumer_preferences_rationality",
+      "budget_constraint"
+     ]
     }
    ]
   },
@@ -340,6 +349,14 @@
      "requires": [
       "normal_form_games",
       "pure_vs_mixed_strategies"
+     ]
+    },
+    {
+     "id": "subgame_perfection_backward_induction",
+     "name": "Extensive-form games, backward induction and subgame perfection",
+     "source": "inferred",
+     "requires": [
+      "nash_equilibrium"
      ]
     }
    ]

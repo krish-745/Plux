@@ -3106,13 +3106,15 @@
     "teaches_micro": [
       "comparative_statics",
       "elasticity_total_revenue",
+      "income_elasticity_demand",
       "market_equilibrium",
       "price_elasticity_demand",
       "supply_curve",
       "supply_determinants"
     ],
     "requires_micro": [
-      "demand_curve"
+      "demand_curve",
+      "normal_inferior_goods"
     ],
     "sections": [
       {
@@ -3123,7 +3125,8 @@
           "market_equilibrium",
           "comparative_statics",
           "price_elasticity_demand",
-          "elasticity_total_revenue"
+          "elasticity_total_revenue",
+          "income_elasticity_demand"
         ]
       }
     ]
@@ -4229,6 +4232,7 @@
       "balanced_unbalanced_growth",
       "big_push_theory",
       "coordination_failure_poverty_trap",
+      "innovation_endogenous_growth",
       "neoclassical_convergence"
     ],
     "requires_micro": [],
@@ -4239,7 +4243,8 @@
           "big_push_theory",
           "balanced_unbalanced_growth",
           "coordination_failure_poverty_trap",
-          "neoclassical_convergence"
+          "neoclassical_convergence",
+          "innovation_endogenous_growth"
         ]
       }
     ]
@@ -4523,6 +4528,7 @@
       "hicks_compensated_demand",
       "marshallian_demand",
       "quasilinear_utility",
+      "revealed_preference_warp",
       "slutsky_decomposition",
       "utility_function"
     ],
@@ -4540,7 +4546,8 @@
           "budget_constraint",
           "marshallian_demand",
           "hicks_compensated_demand",
-          "slutsky_decomposition"
+          "slutsky_decomposition",
+          "revealed_preference_warp"
         ]
       }
     ]
@@ -4755,7 +4762,8 @@
       "nash_equilibrium",
       "noncooperative_games_definition",
       "normal_form_games",
-      "pure_vs_mixed_strategies"
+      "pure_vs_mixed_strategies",
+      "subgame_perfection_backward_induction"
     ],
     "requires_micro": [],
     "sections": [
@@ -4766,7 +4774,8 @@
           "normal_form_games",
           "pure_vs_mixed_strategies",
           "iterated_deletion_dominated",
-          "nash_equilibrium"
+          "nash_equilibrium",
+          "subgame_perfection_backward_induction"
         ]
       }
     ]
@@ -4816,9 +4825,11 @@
     ],
     "teaches_micro": [
       "ak_model_endogenous_growth",
+      "golden_rule_capital",
       "growth_accounting_empirics",
       "neoclassical_growth_continuous_time",
       "neoclassical_growth_discrete_time",
+      "neutral_technical_progress",
       "solow_model_steady_state"
     ],
     "requires_micro": [
@@ -4834,7 +4845,9 @@
           "growth_accounting_empirics",
           "ak_model_endogenous_growth",
           "neoclassical_growth_continuous_time",
-          "neoclassical_growth_discrete_time"
+          "neoclassical_growth_discrete_time",
+          "golden_rule_capital",
+          "neutral_technical_progress"
         ]
       }
     ]
@@ -5027,7 +5040,8 @@
     "teaches_micro": [
       "fixed_exchange_rate_adjustment",
       "flexible_exchange_rate_adjustment",
-      "foreign_exchange_demand_supply"
+      "foreign_exchange_demand_supply",
+      "uncovered_interest_parity"
     ],
     "requires_micro": [
       "market_equilibrium",
@@ -5039,7 +5053,8 @@
         "micro": [
           "foreign_exchange_demand_supply",
           "fixed_exchange_rate_adjustment",
-          "flexible_exchange_rate_adjustment"
+          "flexible_exchange_rate_adjustment",
+          "uncovered_interest_parity"
         ]
       }
     ]

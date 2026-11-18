@@ -4334,6 +4334,20 @@
       "q_hsx41_tutorial_1161ab_4",
       "q_hsx41_tutorial_1161ab_5"
     ],
+    "revealed_preference_warp": [
+      "q_hsx36_mse2026_fcd6f5_3_b",
+      "q_hsx41_assignment2005_abedc5_4",
+      "q_hsx41_assignment_d2484e_2_a",
+      "q_hsx41_assignment_d2484e_2_b",
+      "q_hsx41_assignment_d2484e_2_c",
+      "q_hsx41_assignment_d2484e_2_d",
+      "q_hsx41_tutorial_1161ab_17_a",
+      "q_hsx41_tutorial_1161ab_17_b",
+      "q_hsx41_tutorial_1161ab_17_c",
+      "q_hsx41_tutorial_1161ab_22_b",
+      "q_hsx41_tutorial_1161ab_18",
+      "q_hsx41_tutorial_1161ab_19"
+    ],
     "profit_maximisation_rule": [
       "q_hsx36_mse2026_fcd6f5_4",
       "q_hsx41_mse2026_667663_4_b",
@@ -4610,6 +4624,15 @@
       "q_hsx40_ese_579e8f_4_e",
       "q_hsx42_mse2026_4c9cbd_2_c",
       "q_hsx42_ese2026_9fc6d8_1"
+    ],
+    "innovation_endogenous_growth": [
+      "q_hsx40_ese_579e8f_4_c",
+      "q_hsx40_assignment_6fc4a1_1",
+      "q_hsx40_assignment_6fc4a1_2",
+      "q_hsx40_assignment_6fc4a1_3",
+      "q_hsx40_assignment_6fc4a1_4",
+      "q_hsx40_assignment_6fc4a1_5",
+      "q_hsx40_assignment_987ab8_5"
     ],
     "baumol_cost_disease": [
       "q_hsx40_ese_579e8f_5_b"
@@ -4912,6 +4935,11 @@
       "q_hsx41_assignment2023_66da77_1_3",
       "q_hsx41_assignment2023_66da77_2_3"
     ],
+    "income_elasticity_demand": [
+      "q_hsx41_assignment2023_5d5418_5_3",
+      "q_hsx41_tutorial_1161ab_8",
+      "q_hsx41_tutorial_1161ab_14"
+    ],
     "slutsky_decomposition": [
       "q_hsx41_assignment2023_5d5418_5_4",
       "q_hsx41_assignment2023_5d5418_6_1",
@@ -4942,6 +4970,21 @@
       "q_hsx41_assignment_cbd588_2",
       "q_hsx53_assignment2016_34daaf_1",
       "q_hsx53_assignment2016_34daaf_2"
+    ],
+    "subgame_perfection_backward_induction": [
+      "q_hsx41_quiz_83962b_9",
+      "q_hsx41_other_85e50f_1",
+      "q_hsx41_other_85e50f_2",
+      "q_hsx41_other_85e50f_3_b",
+      "q_hsx41_other_85e50f_4",
+      "q_hsx41_other_85e50f_5_a",
+      "q_hsx41_other_85e50f_5_b",
+      "q_hsx41_other_85e50f_5_c",
+      "q_hsx41_assignment_e61215_3_a",
+      "q_hsx41_assignment_e61215_4_a",
+      "q_hsx41_assignment_e61215_4_b",
+      "q_hsx41_assignment_0aadd1_1",
+      "q_hsx41_assignment_0aadd1_2_b"
     ],
     "rational_expectations": [
       "q_hsx41_other_85e50f_4",
@@ -5112,6 +5155,12 @@
       "q_hsx42_quiz2026_d26224_4",
       "q_hsx42_assignment2023_f316ee_2_d_3"
     ],
+    "uncovered_interest_parity": [
+      "q_hsx42_assignment2023_5e2382_1_2",
+      "q_hsx42_assignment2023_5e2382_1_3",
+      "q_hsx42_assignment2023_5e2382_1_5",
+      "q_hsx42_assignment2023_949baf_1_1"
+    ],
     "open_economy_income_equilibrium": [
       "q_hsx42_assignment2023_5e2382_2_1",
       "q_hsx42_assignment2023_5e2382_2_2",
@@ -5184,6 +5233,10 @@
     "ak_model_endogenous_growth": [
       "q_hsx42_ese2026_9fc6d8_1",
       "q_hsx42_quiz2026_d26224_3_a"
+    ],
+    "golden_rule_capital": [
+      "q_hsx42_ese2026_9fc6d8_1",
+      "q_hsx42_quiz2026_d26224_2"
     ],
     "adaptive_expectations": [
       "q_hsx42_ese2026_9fc6d8_2",
@@ -7722,6 +7775,15 @@
       "n_hsx36_abe33d_14f1d34c",
       "n_hsx36_abe33d_b940af3a"
     ],
+    "income_elasticity_demand": [
+      "n_hsx36_abe33d_14f1d34c"
+    ],
+    "revealed_preference_warp": [
+      "n_hsx36_abe33d_ef3b0abd",
+      "n_hsx36_abe33d_e493eaa2",
+      "n_hsx36_abe33d_e4585eba",
+      "n_hsx36_abe33d_52bebfd2"
+    ],
     "consumer_surplus": [
       "n_hsx36_abe33d_11ced03a",
       "n_hsx36_abe33d_6d6b1c54",
@@ -8205,6 +8267,9 @@
     "credit_market_imperfections": [
       "n_hsx40_7bc464_587b9ab6"
     ],
+    "innovation_endogenous_growth": [
+      "n_hsx40_7bc464_32bf62ad"
+    ],
     "neoclassical_convergence": [
       "n_hsx40_7e05d7_573d7467",
       "n_hsx40_7e05d7_969772f8",
@@ -8286,6 +8351,12 @@
     ],
     "iterated_deletion_dominated": [
       "n_hsx41_b8a21c_c3eedd98"
+    ],
+    "subgame_perfection_backward_induction": [
+      "n_hsx41_b8a21c_706b79fb",
+      "n_hsx41_b8a21c_161eeb2e",
+      "n_hsx41_b8a21c_6dee977a",
+      "n_hsx41_b8a21c_a60c072a"
     ],
     "monopoly_profit_maximisation": [
       "n_hsx41_b8a21c_d04d303b",
@@ -8379,8 +8450,15 @@
       "n_hsx42_f4f22a_8ecae51b",
       "n_hsx42_f4f22a_c2c0b6d4"
     ],
+    "golden_rule_capital": [
+      "n_hsx42_f4f22a_866cb461"
+    ],
     "ak_model_endogenous_growth": [
       "n_hsx42_f4f22a_da3b7edc"
+    ],
+    "neutral_technical_progress": [
+      "n_hsx42_f4f22a_da3b7edc",
+      "n_hsx42_f4f22a_108ed52e"
     ],
     "is_lm_equilibrium_policy": [
       "n_hsx42_f4f22a_8d584cca",
@@ -8464,6 +8542,9 @@
     "fixed_exchange_rate_adjustment": [
       "n_hsx42_f4f22a_9857b404",
       "n_hsx42_f4f22a_55904d2d"
+    ],
+    "uncovered_interest_parity": [
+      "n_hsx42_f4f22a_a148710d"
     ],
     "real_business_cycle_models": [
       "n_hsx42_f4f22a_4619393b",
@@ -17122,7 +17203,8 @@
     ],
     "q_hsx36_mse2026_fcd6f5_3_b": [
       "budget_constraint",
-      "utility_maximisation_choice"
+      "utility_maximisation_choice",
+      "revealed_preference_warp"
     ],
     "q_hsx36_mse2026_fcd6f5_3_c": [
       "utility_function"
@@ -17579,7 +17661,8 @@
       "neoclassical_convergence"
     ],
     "q_hsx40_ese_579e8f_4_c": [
-      "education_human_capital"
+      "education_human_capital",
+      "innovation_endogenous_growth"
     ],
     "q_hsx40_ese_579e8f_4_d": [
       "neoclassical_convergence",
@@ -17603,6 +17686,21 @@
       "kuznets_curve",
       "income_divergence"
     ],
+    "q_hsx40_assignment_6fc4a1_1": [
+      "innovation_endogenous_growth"
+    ],
+    "q_hsx40_assignment_6fc4a1_2": [
+      "innovation_endogenous_growth"
+    ],
+    "q_hsx40_assignment_6fc4a1_3": [
+      "innovation_endogenous_growth"
+    ],
+    "q_hsx40_assignment_6fc4a1_4": [
+      "innovation_endogenous_growth"
+    ],
+    "q_hsx40_assignment_6fc4a1_5": [
+      "innovation_endogenous_growth"
+    ],
     "q_hsx40_assignment_7c9cc2_1": [
       "multidimensional_poverty_measure"
     ],
@@ -17618,6 +17716,9 @@
     "q_hsx40_assignment_901ff6_3": [
       "import_substitution_export_orientation",
       "globalisation_trade_growth"
+    ],
+    "q_hsx40_assignment_987ab8_5": [
+      "innovation_endogenous_growth"
     ],
     "q_hsx41_assignment2023_25bd6f_1_1": [
       "price_ceilings_floors",
@@ -17943,7 +18044,8 @@
       "price_elasticity_demand"
     ],
     "q_hsx41_assignment2023_5d5418_5_3": [
-      "normal_inferior_goods"
+      "normal_inferior_goods",
+      "income_elasticity_demand"
     ],
     "q_hsx41_assignment2023_5d5418_5_4": [
       "slutsky_decomposition"
@@ -18100,32 +18202,44 @@
       "pure_vs_mixed_strategies"
     ],
     "q_hsx41_quiz_83962b_9": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_quiz_83962b_10": [
       "collusion_prisoners_dilemma"
     ],
+    "q_hsx41_other_85e50f_1": [
+      "subgame_perfection_backward_induction"
+    ],
     "q_hsx41_other_85e50f_2": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_other_85e50f_3_a": [
       "cournot_nash_solution"
+    ],
+    "q_hsx41_other_85e50f_3_b": [
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_other_85e50f_3_c": [
       "nash_equilibrium"
     ],
     "q_hsx41_other_85e50f_4": [
       "rational_expectations",
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_other_85e50f_5_a": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_other_85e50f_5_b": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_other_85e50f_5_c": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_other_85e50f_4b_b": [
       "nash_equilibrium"
@@ -18269,7 +18383,8 @@
       "hicks_compensated_demand"
     ],
     "q_hsx41_assignment2005_abedc5_4": [
-      "monopoly_profit_maximisation"
+      "monopoly_profit_maximisation",
+      "revealed_preference_warp"
     ],
     "q_hsx41_assignment2005_beab11_1_a": [
       "hicks_compensated_demand",
@@ -18395,19 +18510,23 @@
     ],
     "q_hsx41_assignment_d2484e_2_a": [
       "consumer_preferences_rationality",
-      "budget_constraint"
+      "budget_constraint",
+      "revealed_preference_warp"
     ],
     "q_hsx41_assignment_d2484e_2_b": [
       "consumer_preferences_rationality",
-      "budget_constraint"
+      "budget_constraint",
+      "revealed_preference_warp"
     ],
     "q_hsx41_assignment_d2484e_2_c": [
       "consumer_preferences_rationality",
-      "budget_constraint"
+      "budget_constraint",
+      "revealed_preference_warp"
     ],
     "q_hsx41_assignment_d2484e_2_d": [
       "consumer_preferences_rationality",
-      "budget_constraint"
+      "budget_constraint",
+      "revealed_preference_warp"
     ],
     "q_hsx41_assignment_d2484e_2_e": [
       "normal_inferior_goods",
@@ -18449,12 +18568,19 @@
       "nash_equilibrium",
       "pure_vs_mixed_strategies"
     ],
+    "q_hsx41_assignment_e61215_3_a": [
+      "subgame_perfection_backward_induction"
+    ],
     "q_hsx41_assignment_e61215_3_b": [
       "normal_form_games",
       "nash_equilibrium"
     ],
+    "q_hsx41_assignment_e61215_4_a": [
+      "subgame_perfection_backward_induction"
+    ],
     "q_hsx41_assignment_e61215_4_b": [
-      "pure_vs_mixed_strategies"
+      "pure_vs_mixed_strategies",
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_assignment_e61215_4_c": [
       "pure_vs_mixed_strategies"
@@ -18491,13 +18617,15 @@
     ],
     "q_hsx41_assignment_0aadd1_1": [
       "collusion_prisoners_dilemma",
-      "cournot_duopoly_quantity"
+      "cournot_duopoly_quantity",
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_assignment_0aadd1_2_a": [
       "cournot_duopoly_quantity"
     ],
     "q_hsx41_assignment_0aadd1_2_b": [
-      "collusion_prisoners_dilemma"
+      "collusion_prisoners_dilemma",
+      "subgame_perfection_backward_induction"
     ],
     "q_hsx41_assignment_0aadd1_3": [
       "team_production_free_riding",
@@ -18535,7 +18663,8 @@
       "price_elasticity_demand"
     ],
     "q_hsx41_tutorial_1161ab_8": [
-      "normal_inferior_goods"
+      "normal_inferior_goods",
+      "income_elasticity_demand"
     ],
     "q_hsx41_tutorial_1161ab_9": [
       "demand_determinants"
@@ -18554,7 +18683,8 @@
       "slutsky_decomposition"
     ],
     "q_hsx41_tutorial_1161ab_14": [
-      "normal_inferior_goods"
+      "normal_inferior_goods",
+      "income_elasticity_demand"
     ],
     "q_hsx41_tutorial_1161ab_15": [
       "quasilinear_utility",
@@ -18567,13 +18697,16 @@
       "slutsky_decomposition"
     ],
     "q_hsx41_tutorial_1161ab_17_a": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "q_hsx41_tutorial_1161ab_17_b": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "q_hsx41_tutorial_1161ab_17_c": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "q_hsx41_tutorial_1161ab_17_d": [
       "normal_inferior_goods"
@@ -18589,13 +18722,16 @@
       "diminishing_marginal_product"
     ],
     "q_hsx41_tutorial_1161ab_22_b": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "q_hsx41_tutorial_1161ab_18": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "q_hsx41_tutorial_1161ab_19": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "q_hsx41_tutorial_1161ab_23": [
       "production_function"
@@ -18713,6 +18849,15 @@
       "is_lm_equilibrium_policy",
       "keynes_liquidity_preference"
     ],
+    "q_hsx42_assignment2023_5e2382_1_2": [
+      "uncovered_interest_parity"
+    ],
+    "q_hsx42_assignment2023_5e2382_1_3": [
+      "uncovered_interest_parity"
+    ],
+    "q_hsx42_assignment2023_5e2382_1_5": [
+      "uncovered_interest_parity"
+    ],
     "q_hsx42_assignment2023_5e2382_2_1": [
       "open_economy_income_equilibrium",
       "multiplier_analysis_open_economy"
@@ -18774,7 +18919,8 @@
       "phillips_curve"
     ],
     "q_hsx42_assignment2023_949baf_1_1": [
-      "open_economy_is_curve"
+      "open_economy_is_curve",
+      "uncovered_interest_parity"
     ],
     "q_hsx42_assignment2023_949baf_1_2": [
       "open_economy_is_curve"
@@ -18822,7 +18968,8 @@
     "q_hsx42_ese2026_9fc6d8_1": [
       "solow_model_steady_state",
       "ak_model_endogenous_growth",
-      "neoclassical_convergence"
+      "neoclassical_convergence",
+      "golden_rule_capital"
     ],
     "q_hsx42_ese2026_9fc6d8_2": [
       "new_keynesian_approach",
@@ -18948,7 +19095,8 @@
       "is_lm_equilibrium_policy"
     ],
     "q_hsx42_quiz2026_d26224_2": [
-      "solow_model_steady_state"
+      "solow_model_steady_state",
+      "golden_rule_capital"
     ],
     "q_hsx42_quiz2026_d26224_3_a": [
       "ak_model_endogenous_growth"
@@ -21144,6 +21292,9 @@
     "gmm_estimator": [
       "moment_method_estimation"
     ],
+    "golden_rule_capital": [
+      "solow_model_steady_state"
+    ],
     "government_budget_constraint": [
       "fiscal_policy_tools"
     ],
@@ -21311,6 +21462,9 @@
     ],
     "impulse_response_function": [
       "var_stability_condition"
+    ],
+    "income_elasticity_demand": [
+      "normal_inferior_goods"
     ],
     "income_shocks_markov_chain": [
       "dtmc_transition_matrix"
@@ -21911,6 +22065,9 @@
     "neural_valuation_gains_losses": [
       "neuroeconomics_scope"
     ],
+    "neutral_technical_progress": [
+      "solow_model_steady_state"
+    ],
     "new_classical_analysis": [
       "lucas_critique"
     ],
@@ -22447,6 +22604,10 @@
     "resource_rent_user_cost": [
       "hotelling_depletable_extraction"
     ],
+    "revealed_preference_warp": [
+      "budget_constraint",
+      "consumer_preferences_rationality"
+    ],
     "revelation_principle": [
       "dominant_strategy_ic"
     ],
@@ -22766,6 +22927,9 @@
       "backward_induction",
       "nash_equilibrium"
     ],
+    "subgame_perfection_backward_induction": [
+      "nash_equilibrium"
+    ],
     "summarisation_precis": [
       "reading_comprehension"
     ],
@@ -22947,6 +23111,9 @@
     ],
     "unbiased_estimator_definition": [
       "point_estimation_unbiased"
+    ],
+    "uncovered_interest_parity": [
+      "foreign_exchange_demand_supply"
     ],
     "unemployment_business_cycle_dynamics": [
       "unemployment_flows_dynamics"

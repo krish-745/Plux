@@ -242,11 +242,35 @@
   "covers": [
    {
     "skill": "normal_inferior_goods",
-    "w": 0.5
+    "w": 0.455
    },
    {
     "skill": "budget_constraint",
-    "w": 0.3
+    "w": 0.273
+   },
+   {
+    "skill": "income_elasticity_demand",
+    "w": 0.273
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_ef3b0abd",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Weak axiom of revealed preference",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "revealed_preference_warp",
+    "w": 0.6
    }
   ],
   "review": {
@@ -333,6 +357,30 @@
    {
     "skill": "demand_determinants",
     "w": 0.3
+   },
+   {
+    "skill": "revealed_preference_warp",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_abe33d_e4585eba",
+  "course_id": "HSX36",
+  "from_source": "src_abe33d7b3f70",
+  "title": "Mathematical form of revealed preference",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "revealed_preference_warp",
+    "w": 0.6
    }
   ],
   "review": {
@@ -676,6 +724,10 @@
    },
    {
     "skill": "price_elasticity_demand",
+    "w": 0.3
+   },
+   {
+    "skill": "revealed_preference_warp",
     "w": 0.3
    }
   ],

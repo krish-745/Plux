@@ -585,6 +585,7 @@
   "supply_equilibrium_elasticity": [
     "comparative_statics",
     "elasticity_total_revenue",
+    "income_elasticity_demand",
     "market_equilibrium",
     "price_elasticity_demand",
     "supply_curve",
@@ -797,6 +798,7 @@
     "balanced_unbalanced_growth",
     "big_push_theory",
     "coordination_failure_poverty_trap",
+    "innovation_endogenous_growth",
     "neoclassical_convergence"
   ],
   "education_health_nutrition": [
@@ -854,6 +856,7 @@
     "hicks_compensated_demand",
     "marshallian_demand",
     "quasilinear_utility",
+    "revealed_preference_warp",
     "slutsky_decomposition",
     "utility_function"
   ],
@@ -899,7 +902,8 @@
     "nash_equilibrium",
     "noncooperative_games_definition",
     "normal_form_games",
-    "pure_vs_mixed_strategies"
+    "pure_vs_mixed_strategies",
+    "subgame_perfection_backward_induction"
   ],
   "oligopoly_models_as_games": [
     "bertrand_nash_solution",
@@ -908,9 +912,11 @@
   ],
   "growth_neoclassical_model": [
     "ak_model_endogenous_growth",
+    "golden_rule_capital",
     "growth_accounting_empirics",
     "neoclassical_growth_continuous_time",
     "neoclassical_growth_discrete_time",
+    "neutral_technical_progress",
     "solow_model_steady_state"
   ],
   "is_lm_open_economy": [
@@ -951,7 +957,8 @@
   "exchange_rates_fixed_flexible": [
     "fixed_exchange_rate_adjustment",
     "flexible_exchange_rate_adjustment",
-    "foreign_exchange_demand_supply"
+    "foreign_exchange_demand_supply",
+    "uncovered_interest_parity"
   ],
   "clrm_model": [
     "clrm_assumptions",

@@ -156,6 +156,14 @@
      "requires": [
       "price_elasticity_demand"
      ]
+    },
+    {
+     "id": "income_elasticity_demand",
+     "name": "Income elasticity of demand and Engel curves",
+     "source": "inferred",
+     "requires": [
+      "normal_inferior_goods"
+     ]
     }
    ]
   },

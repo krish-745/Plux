@@ -801,11 +801,15 @@
    "tests": [
     {
      "skill": "budget_constraint",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "utility_maximisation_choice",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },

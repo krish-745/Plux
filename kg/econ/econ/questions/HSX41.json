@@ -2586,7 +2586,11 @@
    "tests": [
     {
      "skill": "normal_inferior_goods",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "income_elasticity_demand",
+     "w": 0.3
     }
    ]
   },
@@ -3700,7 +3704,11 @@
    "tests": [
     {
      "skill": "nash_equilibrium",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 0.3
     }
    ]
   },
@@ -3727,6 +3735,28 @@
    ]
   },
   {
+   "id": "q_hsx41_other_85e50f_1",
+   "course_id": "HSX41",
+   "source_kind": "pyq",
+   "from_source": "src_85e50f4d9d28",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx41_other_85e50f_2",
    "course_id": "HSX41",
    "source_kind": "pyq",
@@ -3744,7 +3774,11 @@
    "tests": [
     {
      "skill": "nash_equilibrium",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 0.3
     }
    ]
   },
@@ -3767,6 +3801,29 @@
    "tests": [
     {
      "skill": "cournot_nash_solution",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx41_other_85e50f_3_b",
+   "course_id": "HSX41",
+   "source_kind": "pyq",
+   "from_source": "src_85e50f4d9d28",
+   "exam": "Other",
+   "year": null,
+   "number": "3(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx41_other_85e50f_s3",
+   "tests": [
+    {
+     "skill": "subgame_perfection_backward_induction",
      "w": 1
     }
    ]
@@ -3812,11 +3869,15 @@
    "tests": [
     {
      "skill": "rational_expectations",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "nash_equilibrium",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 0.3
     }
    ]
   },
@@ -3839,7 +3900,11 @@
    "tests": [
     {
      "skill": "nash_equilibrium",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 0.3
     }
    ]
   },
@@ -3862,7 +3927,11 @@
    "tests": [
     {
      "skill": "nash_equilibrium",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 0.3
     }
    ]
   },
@@ -3885,7 +3954,11 @@
    "tests": [
     {
      "skill": "nash_equilibrium",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 0.3
     }
    ]
   },
@@ -4927,7 +5000,11 @@
    "tests": [
     {
      "skill": "monopoly_profit_maximisation",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -5806,11 +5883,15 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "budget_constraint",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -5833,11 +5914,15 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "budget_constraint",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -5860,11 +5945,15 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "budget_constraint",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -5887,11 +5976,15 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "budget_constraint",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -6163,6 +6256,29 @@
    ]
   },
   {
+   "id": "q_hsx41_assignment_e61215_3_a",
+   "course_id": "HSX41",
+   "source_kind": "assignment",
+   "from_source": "src_e61215af7b65",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx41_assignment_e61215_s3",
+   "tests": [
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx41_assignment_e61215_3_b",
    "course_id": "HSX41",
    "source_kind": "assignment",
@@ -6190,6 +6306,29 @@
    ]
   },
   {
+   "id": "q_hsx41_assignment_e61215_4_a",
+   "course_id": "HSX41",
+   "source_kind": "assignment",
+   "from_source": "src_e61215af7b65",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx41_assignment_e61215_s4",
+   "tests": [
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx41_assignment_e61215_4_b",
    "course_id": "HSX41",
    "source_kind": "assignment",
@@ -6208,7 +6347,11 @@
    "tests": [
     {
      "skill": "pure_vs_mixed_strategies",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 0.3
     }
    ]
   },
@@ -6469,11 +6612,15 @@
    "tests": [
     {
      "skill": "collusion_prisoners_dilemma",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "cournot_duopoly_quantity",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 0.3
     }
    ]
   },
@@ -6519,7 +6666,11 @@
    "tests": [
     {
      "skill": "collusion_prisoners_dilemma",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "subgame_perfection_backward_induction",
+     "w": 0.3
     }
    ]
   },
@@ -6793,7 +6944,11 @@
    "tests": [
     {
      "skill": "normal_inferior_goods",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "income_elasticity_demand",
+     "w": 0.3
     }
    ]
   },
@@ -6929,7 +7084,11 @@
    "tests": [
     {
      "skill": "normal_inferior_goods",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "income_elasticity_demand",
+     "w": 0.3
     }
    ]
   },
@@ -7024,7 +7183,11 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -7047,7 +7210,11 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -7070,7 +7237,11 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -7187,7 +7358,11 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -7209,7 +7384,11 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -7231,7 +7410,11 @@
    "tests": [
     {
      "skill": "consumer_preferences_rationality",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "revealed_preference_warp",
+     "w": 0.3
     }
    ]
   },
@@ -7818,41 +8001,6 @@
    "missing": "short-run versus long-run elasticity of labour demand"
   },
   {
-   "id": "q_hsx41_other_85e50f_1",
-   "course_id": "HSX41",
-   "source_kind": "pyq",
-   "from_source": "src_85e50f4d9d28",
-   "exam": "Other",
-   "year": null,
-   "number": "1",
-   "marks": null,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "subgames of an extensive-form game (successor sets of a node)"
-  },
-  {
-   "id": "q_hsx41_other_85e50f_3_b",
-   "course_id": "HSX41",
-   "source_kind": "pyq",
-   "from_source": "src_85e50f4d9d28",
-   "exam": "Other",
-   "year": null,
-   "number": "3(b)",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx41_other_85e50f_s3",
-   "missing": "two-stage game: government sets tariff before the firms (subgame perfection)"
-  },
-  {
    "id": "q_hsx41_other_85e50f_4b_a",
    "course_id": "HSX41",
    "source_kind": "pyq",
@@ -7992,42 +8140,6 @@
     "tagged_by": "claude-sonnet"
    },
    "missing": "MWG 6.B.5 exercise text not in the paper"
-  },
-  {
-   "id": "q_hsx41_assignment_e61215_3_a",
-   "course_id": "HSX41",
-   "source_kind": "assignment",
-   "from_source": "src_e61215af7b65",
-   "exam": "Assignment",
-   "year": null,
-   "number": "3(a)",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx41_assignment_e61215_s3",
-   "missing": "extensive-form game: nodes, information sets, action and payoff functions"
-  },
-  {
-   "id": "q_hsx41_assignment_e61215_4_a",
-   "course_id": "HSX41",
-   "source_kind": "assignment",
-   "from_source": "src_e61215af7b65",
-   "exam": "Assignment",
-   "year": null,
-   "number": "4(a)",
-   "marks": null,
-   "paper_marks": null,
-   "format": "proof",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx41_assignment_e61215_s4",
-   "missing": "perfect recall in extensive-form games"
   },
   {
    "id": "q_hsx41_tutorial_1161ab_22_a",

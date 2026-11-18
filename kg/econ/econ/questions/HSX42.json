@@ -702,6 +702,75 @@
    ]
   },
   {
+   "id": "q_hsx42_assignment2023_5e2382_1_2",
+   "course_id": "HSX42",
+   "source_kind": "assignment",
+   "from_source": "src_5e23824adfa5",
+   "exam": "Assignment",
+   "year": 2023,
+   "number": "1.2",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx42_assignment2023_5e2382_s1",
+   "tests": [
+    {
+     "skill": "uncovered_interest_parity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx42_assignment2023_5e2382_1_3",
+   "course_id": "HSX42",
+   "source_kind": "assignment",
+   "from_source": "src_5e23824adfa5",
+   "exam": "Assignment",
+   "year": 2023,
+   "number": "1.3",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx42_assignment2023_5e2382_s1",
+   "tests": [
+    {
+     "skill": "uncovered_interest_parity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx42_assignment2023_5e2382_1_5",
+   "course_id": "HSX42",
+   "source_kind": "assignment",
+   "from_source": "src_5e23824adfa5",
+   "exam": "Assignment",
+   "year": 2023,
+   "number": "1.5",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx42_assignment2023_5e2382_s1",
+   "tests": [
+    {
+     "skill": "uncovered_interest_parity",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx42_assignment2023_5e2382_2_1",
    "course_id": "HSX42",
    "source_kind": "assignment",
@@ -1129,7 +1198,11 @@
    "tests": [
     {
      "skill": "open_economy_is_curve",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "uncovered_interest_parity",
+     "w": 0.3
     }
    ]
   },
@@ -1455,15 +1528,19 @@
    "tests": [
     {
      "skill": "solow_model_steady_state",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "ak_model_endogenous_growth",
-     "w": 0.25
+     "w": 0.175
     },
     {
      "skill": "neoclassical_convergence",
-     "w": 0.25
+     "w": 0.175
+    },
+    {
+     "skill": "golden_rule_capital",
+     "w": 0.3
     }
    ]
   },
@@ -2390,7 +2467,11 @@
    "tests": [
     {
      "skill": "solow_model_steady_state",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "golden_rule_capital",
+     "w": 0.3
     }
    ]
   },
@@ -3445,42 +3526,6 @@
    "missing": "nominal interest rate from bond prices"
   },
   {
-   "id": "q_hsx42_assignment2023_5e2382_1_2",
-   "course_id": "HSX42",
-   "source_kind": "assignment",
-   "from_source": "src_5e23824adfa5",
-   "exam": "Assignment",
-   "year": 2023,
-   "number": "1.2",
-   "marks": 5,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx42_assignment2023_5e2382_s1",
-   "missing": "uncovered interest parity (UIP)"
-  },
-  {
-   "id": "q_hsx42_assignment2023_5e2382_1_3",
-   "course_id": "HSX42",
-   "source_kind": "assignment",
-   "from_source": "src_5e23824adfa5",
-   "exam": "Assignment",
-   "year": 2023,
-   "number": "1.3",
-   "marks": 4,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx42_assignment2023_5e2382_s1",
-   "missing": "UIP and expected depreciation"
-  },
-  {
    "id": "q_hsx42_assignment2023_5e2382_1_4",
    "course_id": "HSX42",
    "source_kind": "assignment",
@@ -3497,24 +3542,6 @@
    },
    "stem": "q_hsx42_assignment2023_5e2382_s1",
    "missing": "realised returns on foreign bonds"
-  },
-  {
-   "id": "q_hsx42_assignment2023_5e2382_1_5",
-   "course_id": "HSX42",
-   "source_kind": "assignment",
-   "from_source": "src_5e23824adfa5",
-   "exam": "Assignment",
-   "year": 2023,
-   "number": "1.5",
-   "marks": 4,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx42_assignment2023_5e2382_s1",
-   "missing": "UIP holds in expectation, realised returns differ"
   },
   {
    "id": "q_hsx42_assignment2023_be2b6a_2_1",

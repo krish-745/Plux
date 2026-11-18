@@ -1590,7 +1590,11 @@
    "tests": [
     {
      "skill": "education_human_capital",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 0.3
     }
    ]
   },
@@ -1749,6 +1753,116 @@
    ]
   },
   {
+   "id": "q_hsx40_assignment_6fc4a1_1",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_6fc4a1_2",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_6fc4a1_3",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_6fc4a1_4",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_6fc4a1_5",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx40_assignment_7c9cc2_1",
    "course_id": "HSX40",
    "source_kind": "assignment",
@@ -1859,6 +1973,28 @@
     {
      "skill": "globalisation_trade_growth",
      "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_987ab8_5",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_987ab870e523",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
     }
    ]
   }
@@ -2076,91 +2212,6 @@
    "missing": "Solow growth model"
   },
   {
-   "id": "q_hsx40_assignment_6fc4a1_1",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_6fc4a11b67d6",
-   "exam": "Assignment",
-   "year": null,
-   "number": "1",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "innovation and patents as growth drivers"
-  },
-  {
-   "id": "q_hsx40_assignment_6fc4a1_2",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_6fc4a11b67d6",
-   "exam": "Assignment",
-   "year": null,
-   "number": "2",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "innovation and patents as growth drivers"
-  },
-  {
-   "id": "q_hsx40_assignment_6fc4a1_3",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_6fc4a11b67d6",
-   "exam": "Assignment",
-   "year": null,
-   "number": "3",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "innovation and patents as growth drivers"
-  },
-  {
-   "id": "q_hsx40_assignment_6fc4a1_4",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_6fc4a11b67d6",
-   "exam": "Assignment",
-   "year": null,
-   "number": "4",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "innovation and patents as growth drivers"
-  },
-  {
-   "id": "q_hsx40_assignment_6fc4a1_5",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_6fc4a11b67d6",
-   "exam": "Assignment",
-   "year": null,
-   "number": "5",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "Global Innovation Index"
-  },
-  {
    "id": "q_hsx40_assignment_7c9cc2_3",
    "course_id": "HSX40",
    "source_kind": "assignment",
@@ -2278,23 +2329,6 @@
     "tagged_by": "claude-sonnet"
    },
    "missing": "geographical indication filings across countries"
-  },
-  {
-   "id": "q_hsx40_assignment_987ab8_5",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_987ab870e523",
-   "exam": "Assignment",
-   "year": null,
-   "number": "5",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "causal inference on patents, trademarks, designs and GII"
   }
  ]
 }

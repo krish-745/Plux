@@ -1235,6 +1235,11 @@
   "gold standard",
   "gold exchange standard"
  ],
+ "golden_rule_capital": [
+  "golden rule",
+  "golden rule level of capital",
+  "consumption-maximising steady state"
+ ],
  "government_and_markets": [
   "state intervention",
   "state intervention in markets"
@@ -1523,6 +1528,11 @@
   "IRF",
   "impulse response analysis"
  ],
+ "income_elasticity_demand": [
+  "income elasticity",
+  "Engel curve",
+  "income elasticity of demand"
+ ],
  "income_shocks_markov_chain": [
   "Markov income process",
   "Tauchen method"
@@ -1707,6 +1717,12 @@
  "information_exchange_litigation": [
   "pretrial discovery",
   "discovery"
+ ],
+ "innovation_endogenous_growth": [
+  "patents and growth",
+  "R&D-driven growth",
+  "Global Innovation Index",
+  "Schumpeterian growth"
  ],
  "inst_agency_problems_bureaucracy": [
   "bureaucratic agency problems"
@@ -2380,6 +2396,12 @@
   "neuroeconomics",
   "neuro-economics"
  ],
+ "neutral_technical_progress": [
+  "Harrod-neutral",
+  "Hicks-neutral",
+  "Solow-neutral",
+  "labour-augmenting technical progress"
+ ],
  "new_classical_analysis": [
   "new classical economics",
   "new classical macroeconomics",
@@ -2962,6 +2984,12 @@
   "retention program evaluation",
   "retention impact evaluation"
  ],
+ "revealed_preference_warp": [
+  "revealed preference",
+  "WARP",
+  "weak axiom of revealed preference",
+  "SARP"
+ ],
  "revelation_principle": [
   "direct revelation principle",
   "truthful revelation principle"
@@ -3273,6 +3301,12 @@
   "SPE",
   "subgame perfect Nash equilibrium"
  ],
+ "subgame_perfection_backward_induction": [
+  "subgame perfect equilibrium",
+  "SPE",
+  "backward induction",
+  "extensive form game"
+ ],
  "sufficient_statistics_factorization": [
   "Factorization criterion",
   "Fisher-Neyman factorization theorem",
@@ -3436,6 +3470,11 @@
  "unconditional_conditional_grants": [
   "unrestricted grants",
   "general purpose grants"
+ ],
+ "uncovered_interest_parity": [
+  "UIP",
+  "interest parity",
+  "uncovered interest rate parity"
  ],
  "unemployment_business_cycle_dynamics": [
   "cyclical unemployment"

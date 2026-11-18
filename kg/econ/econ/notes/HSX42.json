@@ -242,6 +242,10 @@
    {
     "skill": "solow_model_steady_state",
     "w": 0.6
+   },
+   {
+    "skill": "golden_rule_capital",
+    "w": 0.3
    }
   ],
   "review": {
@@ -330,6 +334,10 @@
    },
    {
     "skill": "ak_model_endogenous_growth",
+    "w": 0.3
+   },
+   {
+    "skill": "neutral_technical_progress",
     "w": 0.3
    }
   ],
@@ -533,6 +541,10 @@
    {
     "skill": "is_lm_equilibrium_policy",
     "w": 0.5
+   },
+   {
+    "skill": "neutral_technical_progress",
+    "w": 0.3
    }
   ],
   "review": {
@@ -981,6 +993,10 @@
    {
     "skill": "open_economy_is_lm_policy",
     "w": 0.4
+   },
+   {
+    "skill": "uncovered_interest_parity",
+    "w": 0.3
    }
   ],
   "review": {

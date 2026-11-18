@@ -52,6 +52,22 @@
      "requires": [
       "solow_model_steady_state"
      ]
+    },
+    {
+     "id": "golden_rule_capital",
+     "name": "The golden rule of capital accumulation",
+     "source": "inferred",
+     "requires": [
+      "solow_model_steady_state"
+     ]
+    },
+    {
+     "id": "neutral_technical_progress",
+     "name": "Hicks-, Harrod- and Solow-neutral technical progress",
+     "source": "inferred",
+     "requires": [
+      "solow_model_steady_state"
+     ]
     }
    ]
   },
@@ -318,6 +334,14 @@
      "id": "flexible_exchange_rate_adjustment",
      "name": "Adjustment under a flexible exchange rate",
      "source": "syllabus",
+     "requires": [
+      "foreign_exchange_demand_supply"
+     ]
+    },
+    {
+     "id": "uncovered_interest_parity",
+     "name": "Uncovered interest parity and expected depreciation",
+     "source": "inferred",
      "requires": [
       "foreign_exchange_demand_supply"
      ]

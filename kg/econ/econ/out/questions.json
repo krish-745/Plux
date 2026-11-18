@@ -23366,7 +23366,8 @@
     "question_type": "short",
     "tested_micro_skills": [
       "budget_constraint",
-      "utility_maximisation_choice"
+      "utility_maximisation_choice",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.6
   },
@@ -24660,10 +24661,11 @@
   },
   {
     "question_id": "q_hsx40_ese_579e8f_4_c",
-    "parent_node_id": "HSX40_M3",
+    "parent_node_id": "HSX40_M2",
     "question_type": "long",
     "tested_micro_skills": [
-      "education_human_capital"
+      "education_human_capital",
+      "innovation_endogenous_growth"
     ],
     "difficulty_weight": 0.4
   },
@@ -24726,6 +24728,51 @@
     "difficulty_weight": 0.6
   },
   {
+    "question_id": "q_hsx40_assignment_6fc4a1_1",
+    "parent_node_id": "HSX40_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "innovation_endogenous_growth"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_hsx40_assignment_6fc4a1_2",
+    "parent_node_id": "HSX40_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "innovation_endogenous_growth"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_hsx40_assignment_6fc4a1_3",
+    "parent_node_id": "HSX40_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "innovation_endogenous_growth"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_hsx40_assignment_6fc4a1_4",
+    "parent_node_id": "HSX40_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "innovation_endogenous_growth"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_hsx40_assignment_6fc4a1_5",
+    "parent_node_id": "HSX40_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "innovation_endogenous_growth"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
     "question_id": "q_hsx40_assignment_7c9cc2_1",
     "parent_node_id": "HSX40_M1",
     "question_type": "long",
@@ -24770,6 +24817,15 @@
       "globalisation_trade_growth"
     ],
     "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_hsx40_assignment_987ab8_5",
+    "parent_node_id": "HSX40_M2",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "innovation_endogenous_growth"
+    ],
+    "difficulty_weight": 0.7
   },
   {
     "question_id": "q_hsx41_assignment2023_25bd6f_1_1",
@@ -25621,7 +25677,8 @@
     "parent_node_id": "HSX36_M3",
     "question_type": "short",
     "tested_micro_skills": [
-      "normal_inferior_goods"
+      "normal_inferior_goods",
+      "income_elasticity_demand"
     ],
     "difficulty_weight": 0.3
   },
@@ -26048,7 +26105,8 @@
     "parent_node_id": "HSX41_M8",
     "question_type": "msq",
     "tested_micro_skills": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 0.7
   },
@@ -26062,11 +26120,21 @@
     "difficulty_weight": 0.8
   },
   {
+    "question_id": "q_hsx41_other_85e50f_1",
+    "parent_node_id": "HSX41_M8",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "subgame_perfection_backward_induction"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
     "question_id": "q_hsx41_other_85e50f_2",
     "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 0.7
   },
@@ -26076,6 +26144,15 @@
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_nash_solution"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_hsx41_other_85e50f_3_b",
+    "parent_node_id": "HSX41_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 0.8
   },
@@ -26094,7 +26171,8 @@
     "question_type": "long",
     "tested_micro_skills": [
       "rational_expectations",
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 0.9
   },
@@ -26103,7 +26181,8 @@
     "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 0.8
   },
@@ -26112,7 +26191,8 @@
     "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 0.8
   },
@@ -26121,7 +26201,8 @@
     "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
-      "nash_equilibrium"
+      "nash_equilibrium",
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 0.8
   },
@@ -26520,10 +26601,11 @@
   },
   {
     "question_id": "q_hsx41_assignment2005_abedc5_4",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M1",
     "question_type": "proof",
     "tested_micro_skills": [
-      "monopoly_profit_maximisation"
+      "monopoly_profit_maximisation",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.7
   },
@@ -26859,7 +26941,8 @@
     "question_type": "short",
     "tested_micro_skills": [
       "consumer_preferences_rationality",
-      "budget_constraint"
+      "budget_constraint",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.5
   },
@@ -26869,7 +26952,8 @@
     "question_type": "short",
     "tested_micro_skills": [
       "consumer_preferences_rationality",
-      "budget_constraint"
+      "budget_constraint",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.5
   },
@@ -26879,7 +26963,8 @@
     "question_type": "short",
     "tested_micro_skills": [
       "consumer_preferences_rationality",
-      "budget_constraint"
+      "budget_constraint",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.5
   },
@@ -26889,7 +26974,8 @@
     "question_type": "short",
     "tested_micro_skills": [
       "consumer_preferences_rationality",
-      "budget_constraint"
+      "budget_constraint",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.4
   },
@@ -26994,6 +27080,15 @@
     "difficulty_weight": 0.9
   },
   {
+    "question_id": "q_hsx41_assignment_e61215_3_a",
+    "parent_node_id": "HSX41_M8",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "subgame_perfection_backward_induction"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
     "question_id": "q_hsx41_assignment_e61215_3_b",
     "parent_node_id": "HSX41_M8",
     "question_type": "short",
@@ -27004,11 +27099,21 @@
     "difficulty_weight": 0.3
   },
   {
+    "question_id": "q_hsx41_assignment_e61215_4_a",
+    "parent_node_id": "HSX41_M8",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "subgame_perfection_backward_induction"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
     "question_id": "q_hsx41_assignment_e61215_4_b",
     "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
-      "pure_vs_mixed_strategies"
+      "pure_vs_mixed_strategies",
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 0.5
   },
@@ -27111,7 +27216,8 @@
     "question_type": "proof",
     "tested_micro_skills": [
       "collusion_prisoners_dilemma",
-      "cournot_duopoly_quantity"
+      "cournot_duopoly_quantity",
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 0.9
   },
@@ -27126,10 +27232,11 @@
   },
   {
     "question_id": "q_hsx41_assignment_0aadd1_2_b",
-    "parent_node_id": "HSX41_M9",
+    "parent_node_id": "HSX41_M8",
     "question_type": "proof",
     "tested_micro_skills": [
-      "collusion_prisoners_dilemma"
+      "collusion_prisoners_dilemma",
+      "subgame_perfection_backward_induction"
     ],
     "difficulty_weight": 1.0
   },
@@ -27239,7 +27346,8 @@
     "parent_node_id": "HSX36_M3",
     "question_type": "short",
     "tested_micro_skills": [
-      "normal_inferior_goods"
+      "normal_inferior_goods",
+      "income_elasticity_demand"
     ],
     "difficulty_weight": 0.4
   },
@@ -27294,7 +27402,8 @@
     "parent_node_id": "HSX36_M3",
     "question_type": "long",
     "tested_micro_skills": [
-      "normal_inferior_goods"
+      "normal_inferior_goods",
+      "income_elasticity_demand"
     ],
     "difficulty_weight": 0.4
   },
@@ -27331,7 +27440,8 @@
     "parent_node_id": "HSX41_M1",
     "question_type": "short",
     "tested_micro_skills": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.8
   },
@@ -27340,7 +27450,8 @@
     "parent_node_id": "HSX41_M1",
     "question_type": "short",
     "tested_micro_skills": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.5
   },
@@ -27349,7 +27460,8 @@
     "parent_node_id": "HSX41_M1",
     "question_type": "short",
     "tested_micro_skills": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.5
   },
@@ -27395,7 +27507,8 @@
     "parent_node_id": "HSX41_M1",
     "question_type": "short",
     "tested_micro_skills": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.4
   },
@@ -27404,7 +27517,8 @@
     "parent_node_id": "HSX41_M1",
     "question_type": "short",
     "tested_micro_skills": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.3
   },
@@ -27413,7 +27527,8 @@
     "parent_node_id": "HSX41_M1",
     "question_type": "short",
     "tested_micro_skills": [
-      "consumer_preferences_rationality"
+      "consumer_preferences_rationality",
+      "revealed_preference_warp"
     ],
     "difficulty_weight": 0.8
   },
@@ -27732,6 +27847,33 @@
     "difficulty_weight": 0.3
   },
   {
+    "question_id": "q_hsx42_assignment2023_5e2382_1_2",
+    "parent_node_id": "HSX42_M7",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "uncovered_interest_parity"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_hsx42_assignment2023_5e2382_1_3",
+    "parent_node_id": "HSX42_M7",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "uncovered_interest_parity"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_hsx42_assignment2023_5e2382_1_5",
+    "parent_node_id": "HSX42_M7",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "uncovered_interest_parity"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
     "question_id": "q_hsx42_assignment2023_5e2382_2_1",
     "parent_node_id": "HSX42_M6",
     "question_type": "long",
@@ -27892,7 +28034,8 @@
     "parent_node_id": "HSX42_M2",
     "question_type": "short",
     "tested_micro_skills": [
-      "open_economy_is_curve"
+      "open_economy_is_curve",
+      "uncovered_interest_parity"
     ],
     "difficulty_weight": 0.6
   },
@@ -28018,7 +28161,8 @@
     "tested_micro_skills": [
       "solow_model_steady_state",
       "ak_model_endogenous_growth",
-      "neoclassical_convergence"
+      "neoclassical_convergence",
+      "golden_rule_capital"
     ],
     "difficulty_weight": 0.6
   },
@@ -28378,7 +28522,8 @@
     "parent_node_id": "HSX42_M1",
     "question_type": "short",
     "tested_micro_skills": [
-      "solow_model_steady_state"
+      "solow_model_steady_state",
+      "golden_rule_capital"
     ],
     "difficulty_weight": 0.3
   },
