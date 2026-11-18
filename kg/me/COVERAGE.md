@@ -1,32 +1,29 @@
 # ME graph coverage (B.Tech in Mechanical Engineering)
 
-Generated 2026-11-16 (Part 18) from kg/me/me/out/coverage.json and graph.json. Rebuild those with `build.py --graph me`, then regenerate this file.
+Generated 2026-11-18 from kg/me/me/out/coverage.json and graph.json. Rebuild those with `build.py --graph me`, then regenerate this file.
 
 ## Summary
 
 - 111 courses (33 core, 78 electives), 1431 leaf skills.
-- 3163 questions and 2456 notes linked to the programme's courses.
-- 952 skills (67%) have no question; 949 (66%) have no note.
-- 139 questions name a topic no skill covers (`unmatched_questions` in coverage.json).
+- 3444 questions and 3285 notes linked to the programme's courses.
+- 863 skills (60%) have no question; 811 (57%) have no note.
+- 163 questions name a topic no skill covers (`unmatched_questions` in coverage.json).
 - 0 untaught prerequisites (gaps.json).
+- Semester 4 (MEX17 to MEX20) and Fluid Mechanics (MEX13) gained questions and notes on 2026-11-17 from the semester-4 Drive export.
+- Lab manuals and lab reports were added as notes on 2026-11-18: 323 notes from 102 lab documents (document kind `lab`), linked to skills like other notes. Students' cover-page names and roll numbers are removed before tagging.
 
 ## Gaps
 
-### Core courses with no material (13)
+### Core courses with no material (8)
 
 Syllabus-only trees: skills exist, nothing to practise or read. More scraping would fill them.
 
 | Course | Name | Sem | Type | Questions | Notes | Skills | Skills with no question | Skills with no note |
 |---|---|---|---|---|---|---|---|---|
 | IKX01 | Indian Knowledge System (IKS) | 2 | Core | 0 | 0 | 0 | 0 | 0 |
-| MEX05 | Dynamics | 3 | Core | 0 | 0 | 32 | 30 | 23 |
+| MEX05 | Dynamics | 3 | Core | 0 | 0 | 32 | 30 | 22 |
 | MEX12 | Thermodynamics | 3 | Core | 0 | 0 | 40 | 37 | 18 |
-| MEX13 | Fluid Mechanics | 3 | Core | 0 | 0 | 41 | 41 | 39 |
-| MEX14 | Engineering Materials | 3 | Core | 0 | 0 | 42 | 40 | 38 |
-| MEX17 | Kinematics and Dynamics of Machines | 4 | Core | 0 | 0 | 39 | 39 | 38 |
-| MEX18 | Heat and Mass Transfer | 4 | Core | 0 | 0 | 40 | 40 | 40 |
-| MEX19 | Mechanics of Solids | 4 | Core | 0 | 0 | 40 | 40 | 28 |
-| MEX20 | Mechanical Measurements and Instrumentation | 4 | Core | 0 | 0 | 39 | 35 | 26 |
+| MEX14 | Engineering Materials | 3 | Core | 0 | 0 | 42 | 40 | 35 |
 | MEX35 | Technical Writing and Presentations | 6 | Core | 0 | 0 | 20 | 20 | 20 |
 | MEX59 | Summer Internship | 7 | Core | 0 | 0 | 0 | 0 | 0 |
 | MEX60 | Project - I | 7 | Core | 0 | 0 | 0 | 0 | 0 |
@@ -46,8 +43,8 @@ HSX03 Literature: Voices and Culture, HSX04 Diasporic Literature from South Asia
 ### Lost at linking
 
 - 6 papers whose course could not be identified were left out.
-- 13 duplicate question ids were dropped (the same paper scanned twice).
-- 193 note chunks got no skill (title pages, indexes, unreadable scans).
+- 14 duplicate question ids were dropped (the same paper scanned twice).
+- 319 note chunks got no skill (title pages, indexes, unreadable scans).
 
 ## Gold sheet
 
@@ -59,6 +56,8 @@ skill right.
   losses, a PCA slide tagged to eigenvalues, a course-admin page, and an isolator question tagged to instruments.
   Boundaries: 19 of 20 notes are one coherent topic (the admin page is not).
 - tech-1 skipped the hand check (2026-11-16): Claude's 26 of 30 stands as the result, below the bar.
+
+- The gold sheet predates the semester-4 material added on 2026-11-17; none of that material was in the sample. It also predates the lab notes added on 2026-11-18.
 
 ## All core courses
 
@@ -75,23 +74,23 @@ skill right.
 | IKX01 | Indian Knowledge System (IKS) | 2 | Core | 0 | 0 | 0 | 0 | 0 |
 | MAX02 | Probability Theory and Ordinary Differential Equations | 2 | Core | 147 | 75 | 29 | 6 | 6 |
 | MEX03 | Mechanical Fabrication | 2 | Core | 55 | 0 | 17 | 2 | 9 |
-| MEX04 | Engineering Mechanics | 2 | Core | 767 | 247 | 21 | 3 | 3 |
-| MEX05 | Dynamics | 3 | Core | 0 | 0 | 32 | 30 | 23 |
+| MEX04 | Engineering Mechanics | 2 | Core | 767 | 247 | 21 | 3 | 2 |
+| MEX05 | Dynamics | 3 | Core | 0 | 0 | 32 | 30 | 22 |
 | MEX12 | Thermodynamics | 3 | Core | 0 | 0 | 40 | 37 | 18 |
-| MEX13 | Fluid Mechanics | 3 | Core | 0 | 0 | 41 | 41 | 39 |
-| MEX14 | Engineering Materials | 3 | Core | 0 | 0 | 42 | 40 | 38 |
-| MEX17 | Kinematics and Dynamics of Machines | 4 | Core | 0 | 0 | 39 | 39 | 38 |
-| MEX18 | Heat and Mass Transfer | 4 | Core | 0 | 0 | 40 | 40 | 40 |
-| MEX19 | Mechanics of Solids | 4 | Core | 0 | 0 | 40 | 40 | 28 |
-| MEX20 | Mechanical Measurements and Instrumentation | 4 | Core | 0 | 0 | 39 | 35 | 26 |
+| MEX13 | Fluid Mechanics | 3 | Core | 99 | 148 | 41 | 14 | 9 |
+| MEX14 | Engineering Materials | 3 | Core | 0 | 0 | 42 | 40 | 35 |
+| MEX17 | Kinematics and Dynamics of Machines | 4 | Core | 113 | 206 | 39 | 14 | 7 |
+| MEX18 | Heat and Mass Transfer | 4 | Core | 18 | 116 | 40 | 29 | 5 |
+| MEX19 | Mechanics of Solids | 4 | Core | 45 | 82 | 40 | 18 | 20 |
+| MEX20 | Mechanical Measurements and Instrumentation | 4 | Core | 6 | 157 | 39 | 31 | 6 |
 | MEX22 | Data Analytics and Machine Learning Tools for Engineers | 5 | Core | 87 | 148 | 21 | 4 | 2 |
-| MEX23 | Design of Machine Elements | 5 | Core | 62 | 178 | 40 | 12 | 8 |
+| MEX23 | Design of Machine Elements | 5 | Core | 62 | 191 | 40 | 12 | 5 |
 | MEX24 | Manufacturing Technology - I | 5 | Core | 82 | 0 | 40 | 20 | 40 |
-| MEX25 | Engineering Software Laboratory | 5 | Core | 21 | 24 | 20 | 12 | 10 |
+| MEX25 | Engineering Software Laboratory | 5 | Core | 21 | 34 | 20 | 12 | 10 |
 | MEX26 | Numerical Methods for Engineers | 5 | Core | 43 | 71 | 30 | 10 | 6 |
-| MEX31 | Applied Thermodynamics and Turbomachinery | 6 | Core | 91 | 129 | 38 | 19 | 10 |
-| MEX32 | System Dynamics and Control | 6 | Core | 135 | 235 | 35 | 9 | 6 |
-| MEX33 | Manufacturing Technology - II | 6 | Core | 171 | 536 | 41 | 22 | 1 |
+| MEX31 | Applied Thermodynamics and Turbomachinery | 6 | Core | 91 | 167 | 38 | 19 | 5 |
+| MEX32 | System Dynamics and Control | 6 | Core | 135 | 250 | 35 | 9 | 6 |
+| MEX33 | Manufacturing Technology - II | 6 | Core | 171 | 580 | 41 | 22 | 0 |
 | MEX34 | Industrial Engineering and Operations Research | 6 | Core | 109 | 142 | 39 | 22 | 12 |
 | MEX35 | Technical Writing and Presentations | 6 | Core | 0 | 0 | 20 | 20 | 20 |
 | MEX59 | Summer Internship | 7 | Core | 0 | 0 | 0 | 0 | 0 |

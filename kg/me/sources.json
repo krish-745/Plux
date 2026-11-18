@@ -8,6 +8,14 @@
   "pages": 2
  },
  {
+  "id": "src_013cfc658517",
+  "sha256": "013cfc658517bec68e534b2e65cd3cc14123166c0f51a4111a69fe4ca1ed4a83",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 53
+ },
+ {
   "id": "src_016d32f129c5",
   "sha256": "016d32f129c549374902c7c63db9e24b83f639d7082f27a6453cb60a02d6abe9",
   "kind": "notes",
@@ -48,12 +56,28 @@
   "pages": 1
  },
  {
+  "id": "src_0373d3b6c2a1",
+  "sha256": "0373d3b6c2a153459b191542f952d33e78c988bd1f613ac110d6d480a56e6cc4",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 8
+ },
+ {
   "id": "src_0401a5ac7d31",
   "sha256": "0401a5ac7d31d4bf6dec3a50849648b70e1543e2308b9a354d029972528cbed3",
   "kind": "exam_paper",
   "course_id": "MEX34",
   "label": "MEX34 ESE 2025",
   "pages": 6
+ },
+ {
+  "id": "src_05298596a69c",
+  "sha256": "05298596a69c09290929a2cb78729610637be51cf15a236e8b2e3d4c180630b0",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 5
  },
  {
   "id": "src_05aa7786384f",
@@ -80,6 +104,14 @@
   "pages": 1
  },
  {
+  "id": "src_05d42b94c530",
+  "sha256": "05d42b94c5304b99b93d9e7d60ff260c041b6d00f7b9d112968112c1b2b03836",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 6
+ },
+ {
   "id": "src_05f66350a4f0",
   "sha256": "05f66350a4f066435ef2ccdf9c3d80bc37a17f01508624f2eb9e6b4f0c9ed60f",
   "kind": "notes",
@@ -94,6 +126,14 @@
   "course_id": "MEX26",
   "label": "MEX26 Lab 2025",
   "pages": 1
+ },
+ {
+  "id": "src_06c31a241afb",
+  "sha256": "06c31a241afb3009be4e08528859a837c229a785b9c985d29b0974c58dbe3632",
+  "kind": "assignment",
+  "course_id": "MEX17",
+  "label": "MEX17 Assignment",
+  "pages": 4
  },
  {
   "id": "src_079be734d08f",
@@ -120,6 +160,14 @@
   "pages": 44
  },
  {
+  "id": "src_091f27d0a77b",
+  "sha256": "091f27d0a77b3400ed09248c35abbbacaa9054faaa81e4cbd59c2a486bc91d11",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 5
+ },
+ {
   "id": "src_0a58ad5434d1",
   "sha256": "0a58ad5434d1742638b1789ff79ef295c3baa74d56879debdfa550203070450b",
   "kind": "tutorial",
@@ -136,12 +184,36 @@
   "pages": 47
  },
  {
+  "id": "src_0ab4ab62799d",
+  "sha256": "0ab4ab62799d09068ff33ae8dea94854ab12b70c5e8386e246b780f66cc626a9",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 6
+ },
+ {
+  "id": "src_0acdd8bd2362",
+  "sha256": "0acdd8bd236299bd2bca24fef659fb211e99c4e5df92e92bdf1d81e38eeb74f1",
+  "kind": "notes",
+  "course_id": "MEX13",
+  "label": "MEX13 notes",
+  "pages": 1
+ },
+ {
   "id": "src_0af27691ee91",
   "sha256": "0af27691ee9158076503747b4a19ec1789caf069d909782c0449abc630603731",
   "kind": "exam_paper",
   "course_id": "MEX24",
   "label": "MEX24 Other",
   "pages": 15
+ },
+ {
+  "id": "src_0bb358941015",
+  "sha256": "0bb358941015b7a461f731ce5e82eeb47bb52a2df4d8678103852ffd76d42a2e",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 11
  },
  {
   "id": "src_0c22316c5529",
@@ -192,6 +264,22 @@
   "pages": 3
  },
  {
+  "id": "src_0f9864b8c64e",
+  "sha256": "0f9864b8c64e82e58ea86b7c8a539c5c9781fd5bdc77470db35f348319af55c2",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 8
+ },
+ {
+  "id": "src_0fbdce4eff91",
+  "sha256": "0fbdce4eff91ac5aff917753576e087aba8be603080ad7855beb9d422467da86",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 MSE 2019",
+  "pages": 1
+ },
+ {
   "id": "src_0fbf351bab6d",
   "sha256": "0fbf351bab6ddad45b692ea0fc2c8ef113a23a93e6011c0e7b22733efda88cd0",
   "kind": "notes",
@@ -200,12 +288,36 @@
   "pages": 3
  },
  {
+  "id": "src_102d79e95005",
+  "sha256": "102d79e95005694ecf8f627197655b7a0709b374554698cce99ad6e5b58a5ee6",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 13
+ },
+ {
+  "id": "src_1047e9e3e2a7",
+  "sha256": "1047e9e3e2a7587329a84652a3a6ba87ebb227637d5d406ebcd5adc3468f6359",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 MSE 2019",
+  "pages": 2
+ },
+ {
   "id": "src_1050ef3b59a8",
   "sha256": "1050ef3b59a84712fc20d7b3fcf7264e7c7ddcbcf7d6bb6a9cf1f195f7a78c29",
   "kind": "notes",
   "course_id": "MEX26",
   "label": "MEX26 notes",
   "pages": 11
+ },
+ {
+  "id": "src_108796fcb3bc",
+  "sha256": "108796fcb3bceef151d596c7169daafb97a064676a5eb3fb4e6f8087a232dc66",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 7
  },
  {
   "id": "src_13338db06beb",
@@ -232,6 +344,14 @@
   "pages": 118
  },
  {
+  "id": "src_1579d34fe802",
+  "sha256": "1579d34fe8028e265a8abd628d6ffd91e662083689eeb1f62ae7e9b81ad4d93a",
+  "kind": "tutorial",
+  "course_id": "MEX13",
+  "label": "MEX13 Tutorial",
+  "pages": 2
+ },
+ {
   "id": "src_157d42a7b52d",
   "sha256": "157d42a7b52dda15cbbbe8ae4d85699de8007ab3aa4820f7219888035fb59066",
   "kind": "notes",
@@ -240,12 +360,28 @@
   "pages": 62
  },
  {
+  "id": "src_1665d0faf835",
+  "sha256": "1665d0faf835d2f7cb6582246cfb85c6a2b41ff570a8355ca9f5fbdd4013a9e0",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 7
+ },
+ {
   "id": "src_175d9fd33e4f",
   "sha256": "175d9fd33e4fdfb3a55f87471f3e1b19509831591e4dabfd2f558d380c5c4627",
   "kind": "notes",
   "course_id": "MEX34",
   "label": "MEX34 notes",
   "pages": 55
+ },
+ {
+  "id": "src_178ac9cbae6f",
+  "sha256": "178ac9cbae6f6d4756cd849acefe3b5e44442426cf5047e04358fb610a6fd52d",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 25
  },
  {
   "id": "src_185af1ee6f7a",
@@ -272,6 +408,14 @@
   "pages": 1
  },
  {
+  "id": "src_198c4c8d305b",
+  "sha256": "198c4c8d305bc272c43e6be6beff41d9500ad83b57ecdac955f43985e8c5f9c5",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 8
+ },
+ {
   "id": "src_19eb097518de",
   "sha256": "19eb097518de37b9e4b11f0f218828a8f9c5c47d5c80f4589cab3ac6ef14d1fc",
   "kind": "notes",
@@ -288,12 +432,52 @@
   "pages": 28
  },
  {
+  "id": "src_1a5a23b133b7",
+  "sha256": "1a5a23b133b708fc804c00b4415266f76d8c7fdb3f4b2ec913767583a55a362c",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 7
+ },
+ {
+  "id": "src_1ac2acd3c918",
+  "sha256": "1ac2acd3c918a35f79dd29ade338d8a08e0b472414c6d3e95a68aa1ef0f0fe02",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 5
+ },
+ {
+  "id": "src_1b251e793afb",
+  "sha256": "1b251e793afbe47593512a3ed5bff91092d778c6b67acfe28a7802c830ee1ae0",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 2
+ },
+ {
+  "id": "src_1babefd6c5a7",
+  "sha256": "1babefd6c5a74c94fbb41db07aa3cccabad0ae993aafa1b13e45dc7125264d17",
+  "kind": "lab",
+  "course_id": "MEX23",
+  "label": "MEX23 lab",
+  "pages": 3
+ },
+ {
   "id": "src_1c777653288c",
   "sha256": "1c777653288c0ad9e4fa1e3c3d97f5bab39ad6416acbef5ddf53e03ff64fd47b",
   "kind": "assignment",
   "course_id": "MEX26",
   "label": "MEX26 Lab 2025",
   "pages": 3
+ },
+ {
+  "id": "src_1d010c92523c",
+  "sha256": "1d010c92523c5f14463a57f91609fe59b0e2a6976671160622452bd73f9e50d6",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 7
  },
  {
   "id": "src_1d3e4f5b16b2",
@@ -304,12 +488,52 @@
   "pages": 22
  },
  {
+  "id": "src_1fc60bea0b25",
+  "sha256": "1fc60bea0b25814c934add9008104562fa2f7d7a25d67e4bcf3ea318cea20ef2",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 7
+ },
+ {
+  "id": "src_2004097bb29a",
+  "sha256": "2004097bb29abe6f4ea1f76b850de25f4b157a07a6cf7080013264a82c59d6a6",
+  "kind": "tutorial",
+  "course_id": "MEX13",
+  "label": "MEX13 Tutorial",
+  "pages": 2
+ },
+ {
+  "id": "src_203d20bc6ffb",
+  "sha256": "203d20bc6ffbaf21878e0479e0259ebb84f0cd614bf4a1f48bd244d8fce9746c",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 65
+ },
+ {
   "id": "src_2049b4911e5d",
   "sha256": "2049b4911e5d5593223ea8a7b21985938916a512cde2a921bd9d2c1aeeb68ba2",
   "kind": "notes",
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 4
+ },
+ {
+  "id": "src_20d92a502245",
+  "sha256": "20d92a50224577e9080d8f8531ac7eb43694274dd9cc55908ebd22c646c80f15",
+  "kind": "exam_paper",
+  "course_id": "MEX13",
+  "label": "MEX13 Quiz 2022",
+  "pages": 1
+ },
+ {
+  "id": "src_216e233c45c1",
+  "sha256": "216e233c45c1639fb90abf1e868b6bb19a5933db34d11f74fcf5bd811f991e6b",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 1
  },
  {
   "id": "src_219540a23ab6",
@@ -344,6 +568,30 @@
   "pages": 6
  },
  {
+  "id": "src_24a6d3695dc3",
+  "sha256": "24a6d3695dc361060d8fcb6c51aaffb00879cf90fedd379f276502ff5cb94036",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 10
+ },
+ {
+  "id": "src_24daa52b00b9",
+  "sha256": "24daa52b00b91a927f95d13311a341ea75ff521dd81aeffef2d8018c38870d09",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 5
+ },
+ {
+  "id": "src_2549d6cd78a2",
+  "sha256": "2549d6cd78a22626b26859f2250b537b79e1716e57c6896f7b84a9fbedd9b34f",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 14
+ },
+ {
   "id": "src_25af76638f4a",
   "sha256": "25af76638f4a08b0cf7ec79b66bf4cb31e773fce83afbdccb2d0d1455efdc00d",
   "kind": "notes",
@@ -352,12 +600,28 @@
   "pages": 11
  },
  {
+  "id": "src_25e1345cb7fe",
+  "sha256": "25e1345cb7fed34ce1aaaee26749690bb6f5ca0826b6dcd43808e146f4d1d881",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 10
+ },
+ {
   "id": "src_26ccc6208742",
   "sha256": "26ccc620874225be1088cd57cfcf5a19373f761f7dacae8335681524eef84030",
   "kind": "notes",
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 9
+ },
+ {
+  "id": "src_26eb204c8f40",
+  "sha256": "26eb204c8f40b35ac7023938e0fa1940afc5900fbd5708a18d19d77016c22d99",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 12
  },
  {
   "id": "src_2706c2c45e4f",
@@ -390,6 +654,14 @@
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 9
+ },
+ {
+  "id": "src_280bd53ae735",
+  "sha256": "280bd53ae735492f006d8f8a4d9a7f602e246d444ebacd7be669b12c794578da",
+  "kind": "lab",
+  "course_id": "MEX32",
+  "label": "MEX32 lab",
+  "pages": 4
  },
  {
   "id": "src_2826dfe82416",
@@ -472,6 +744,14 @@
   "pages": 1
  },
  {
+  "id": "src_2b124def79af",
+  "sha256": "2b124def79afce1a03c48346421595b3113f0ee08fb0dccb3976e35b5c4b68fb",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 17
+ },
+ {
   "id": "src_2b52a8f438e9",
   "sha256": "2b52a8f438e9f1c0ea890f5b96b5b068cc5f94db3039dc3d44de2c6b0fd22155",
   "kind": "assignment",
@@ -552,6 +832,14 @@
   "pages": 10
  },
  {
+  "id": "src_319faedd2ff0",
+  "sha256": "319faedd2ff0ea451d54361aa66ec57148fce631cc33b9da49958ef978729361",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 Other",
+  "pages": 51
+ },
+ {
   "id": "src_3233b7a00528",
   "sha256": "3233b7a005282a22e062e2f42e9306a9db54fdf6d069d27d3680ffd5a513f1d2",
   "kind": "assignment",
@@ -565,6 +853,22 @@
   "kind": "exam_paper",
   "course_id": "MEX22",
   "label": "MEX22 Other",
+  "pages": 2
+ },
+ {
+  "id": "src_32d234a9a434",
+  "sha256": "32d234a9a4349b2cde58dd88084f2eec37235948d855db2ebb8d0efa206c53bc",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 5
+ },
+ {
+  "id": "src_32f115375c0d",
+  "sha256": "32f115375c0d2136cc408d59b0ae40824a65a48895dbfcc8116a0714d6e04b57",
+  "kind": "exam_paper",
+  "course_id": "MEX13",
+  "label": "MEX13 MSE 2017",
   "pages": 2
  },
  {
@@ -632,6 +936,14 @@
   "pages": 1
  },
  {
+  "id": "src_36c445ffe213",
+  "sha256": "36c445ffe21346a8d30de54698b892281b7cf3972b2694fae44f695299b354aa",
+  "kind": "lab",
+  "course_id": "MEX19",
+  "label": "MEX19 lab",
+  "pages": 32
+ },
+ {
   "id": "src_36ca85472a38",
   "sha256": "36ca85472a38d241d00c4113b948da19a44808bd3ecb03bc480ac69919ca889a",
   "kind": "notes",
@@ -662,6 +974,14 @@
   "course_id": "MEX34",
   "label": "MEX34 Quiz",
   "pages": 2
+ },
+ {
+  "id": "src_37d802f4772a",
+  "sha256": "37d802f4772a31d3e5e50d5df75dc99dec3ea19c3402a9c6650e3dd820bdc3d3",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 6
  },
  {
   "id": "src_38bfae052452",
@@ -720,6 +1040,14 @@
   "pages": 47
  },
  {
+  "id": "src_3b787e3789f0",
+  "sha256": "3b787e3789f0c8e979a720065f539ed835ffbc6d3d7d791cf37a4c614580b034",
+  "kind": "lab",
+  "course_id": "MEX23",
+  "label": "MEX23 lab",
+  "pages": 21
+ },
+ {
   "id": "src_3c3bec028ada",
   "sha256": "3c3bec028adafa0af2fa4bdd7f9d22f96efab549c01c5729119facd67ec43cba",
   "kind": "exam_paper",
@@ -736,12 +1064,28 @@
   "pages": 3
  },
  {
+  "id": "src_3d950d55698f",
+  "sha256": "3d950d55698ff698db4c40b7582b515c91a90ca4e6b54436bc2ae390fc58bf21",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 Quiz",
+  "pages": 1
+ },
+ {
   "id": "src_3d9c153b351a",
   "sha256": "3d9c153b351a85ee883b3c6e0a3958673a968ae38e22d871dd7a180815b44819",
   "kind": "tutorial",
   "course_id": "MEX22",
   "label": "MEX22 Tutorial 2025",
   "pages": 9
+ },
+ {
+  "id": "src_3fe1ecc6822c",
+  "sha256": "3fe1ecc6822cfbde40e399cbb01a82bf89af388678cb0f027e6f8b393f764ae8",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 Other",
+  "pages": 1
  },
  {
   "id": "src_4205aa56a8d8",
@@ -760,12 +1104,44 @@
   "pages": 16
  },
  {
+  "id": "src_42844fa6cf51",
+  "sha256": "42844fa6cf51fbe8ee5da261f4b49c055a149d3395a839c4aac51683c08d8230",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 11
+ },
+ {
+  "id": "src_42f38ff2cb15",
+  "sha256": "42f38ff2cb15e2e1528d9e9bf7f4b5f34ff5d73a335c86a00a51b356e63520d6",
+  "kind": "notes",
+  "course_id": "MEX13",
+  "label": "MEX13 notes",
+  "pages": 66
+ },
+ {
+  "id": "src_438f8c993dec",
+  "sha256": "438f8c993dec6f71d08e613563a478e20359a2fe8e29ee06e06cbc6a8a0468e0",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 ESE 2024",
+  "pages": 2
+ },
+ {
   "id": "src_43a9406ea39e",
   "sha256": "43a9406ea39e9def3bf98e3260d908231f02be7882a4c18f750ed8e526c4733a",
   "kind": "exam_paper",
   "course_id": "MEX23",
   "label": "MEX23 Other",
   "pages": 1
+ },
+ {
+  "id": "src_442cb0bab685",
+  "sha256": "442cb0bab685ebc39d7d682c11807ac4abd0c71992b332a6523e05b203687dd6",
+  "kind": "assignment",
+  "course_id": "MEX17",
+  "label": "MEX17 Assignment",
+  "pages": 4
  },
  {
   "id": "src_44626e587c6e",
@@ -782,6 +1158,30 @@
   "course_id": "MEX26",
   "label": "MEX26 MSE 2025",
   "pages": 1
+ },
+ {
+  "id": "src_461503bd2268",
+  "sha256": "461503bd2268cd907300c69209472a7928e7b55b14d4580902eda0046fd8b80b",
+  "kind": "exam_paper",
+  "course_id": "MEX13",
+  "label": "MEX13 ESE 2023",
+  "pages": 2
+ },
+ {
+  "id": "src_46b39d00e68c",
+  "sha256": "46b39d00e68c7916f4e35a63991eaa9a4645ddb780abeb06365822f401f0ca66",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 7
+ },
+ {
+  "id": "src_487d4371a480",
+  "sha256": "487d4371a48047868601b3e0eb3532628e44b501d9ab76376dae536fc524e2a3",
+  "kind": "notes",
+  "course_id": "MEX13",
+  "label": "MEX13 notes",
+  "pages": 11
  },
  {
   "id": "src_48b49e52b852",
@@ -808,6 +1208,14 @@
   "pages": 12
  },
  {
+  "id": "src_4a027206a708",
+  "sha256": "4a027206a7083e2213bf5d0a5a41b3077f7971b4258c39a3a2eaa3e5710a572c",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 8
+ },
+ {
   "id": "src_4aab0715fa08",
   "sha256": "4aab0715fa0830c2a9ee444eb4e684f9d03abf6b801928efce744f3b9468bb33",
   "kind": "assignment",
@@ -832,6 +1240,14 @@
   "pages": 11
  },
  {
+  "id": "src_4ed797526ee3",
+  "sha256": "4ed797526ee37ab90cf0d638cb8e2889572a159a1374ac2364f33d1b98e3a018",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 10
+ },
+ {
   "id": "src_4ef2ab984496",
   "sha256": "4ef2ab984496c768949a7e41a0dd58c89ef9be519075eaf5787b3f25cb125d21",
   "kind": "assignment",
@@ -846,6 +1262,14 @@
   "course_id": "MEX32",
   "label": "MEX32 notes",
   "pages": 21
+ },
+ {
+  "id": "src_4f5b1c3b1f96",
+  "sha256": "4f5b1c3b1f96fa30c9d6aa289bf5bc437125b1f2c199e73b079746172ba047a5",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 3
  },
  {
   "id": "src_4faf4cc0028c",
@@ -864,12 +1288,28 @@
   "pages": 22
  },
  {
+  "id": "src_509d17424f91",
+  "sha256": "509d17424f9178a4819ee66f780a9315fffd1b2560969d7219f67ccee1e10f26",
+  "kind": "lab",
+  "course_id": "MEX25",
+  "label": "MEX25 lab",
+  "pages": 5
+ },
+ {
   "id": "src_51c3085290b3",
   "sha256": "51c3085290b3b46f08ee85b6feff98f51cb77f03bc2ca1de9c9c47c666dedb2f",
   "kind": "exam_paper",
   "course_id": "MEX31",
   "label": "MEX31 Quiz",
   "pages": 1
+ },
+ {
+  "id": "src_527b92130eba",
+  "sha256": "527b92130eba584677cbb0142c0f343713c2e152f101738705af0f6da68c9cf3",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 11
  },
  {
   "id": "src_52a097be0de9",
@@ -896,6 +1336,14 @@
   "pages": 12
  },
  {
+  "id": "src_540352f065c7",
+  "sha256": "540352f065c75eb45b04d2b031a0a8d3a985a2932f316f764a04cee790754582",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 6
+ },
+ {
   "id": "src_546d6da00a79",
   "sha256": "546d6da00a7935d52db7d741db2d2916ba1a238fdd166358dd11591c570cb325",
   "kind": "exam_paper",
@@ -910,6 +1358,22 @@
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 7
+ },
+ {
+  "id": "src_56357c0cdd0a",
+  "sha256": "56357c0cdd0a54f9b9ea6a0eb2e36e345b82f786e3f86f82332e47c0327d1c28",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 10
+ },
+ {
+  "id": "src_563c0de38b97",
+  "sha256": "563c0de38b975f649987f80e9771a8babbf096332c4b21e734f3dc524b4581d5",
+  "kind": "tutorial",
+  "course_id": "MEX19",
+  "label": "MEX19 Tutorial 2025",
+  "pages": 1
  },
  {
   "id": "src_566916afb9c9",
@@ -928,12 +1392,52 @@
   "pages": 91
  },
  {
+  "id": "src_575fd498a484",
+  "sha256": "575fd498a4845f90344638a705350aa0d70a19cd716002fb52d6875ce111ff47",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 5
+ },
+ {
+  "id": "src_5800886d189c",
+  "sha256": "5800886d189c4c19e88b2a0251a65aa6620f05f8c95a1fd23581f12fee0961b6",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 11
+ },
+ {
+  "id": "src_5882218caf17",
+  "sha256": "5882218caf17cfea611ba7edec3179f85a682d53efb91b983de600c06cce0cbe",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 6
+ },
+ {
+  "id": "src_58cf85ccc9f6",
+  "sha256": "58cf85ccc9f6c3a505fcd3d33f3699c7876b0d5d3882ee02d322f73d79481ece",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 MSE 2018",
+  "pages": 2
+ },
+ {
   "id": "src_596b76057c87",
   "sha256": "596b76057c87dd6bef7f7de972cf0c4d95589920510b7c51339f28d9835a81c4",
   "kind": "assignment",
   "course_id": "MEX26",
   "label": "MEX26 Assignment 2025",
   "pages": 2
+ },
+ {
+  "id": "src_5a34606b3138",
+  "sha256": "5a34606b3138202b12d9a108f5d2142cdd277e3af90b572c3ae67b28ffc95740",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 4
  },
  {
   "id": "src_5ad87b08f36a",
@@ -992,6 +1496,22 @@
   "pages": 7
  },
  {
+  "id": "src_5e12e597a1e4",
+  "sha256": "5e12e597a1e4be98fa14374a5e8e9b19f02823bd3dcd6141f870ead89e6f2942",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 Other",
+  "pages": 1
+ },
+ {
+  "id": "src_5f8cce7e8c78",
+  "sha256": "5f8cce7e8c780733384109f811ce6d2dad12d7512c0da30847741373573ed4f8",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 12
+ },
+ {
   "id": "src_5fb16cf3c215",
   "sha256": "5fb16cf3c215584b3ceca78d27b975191b713f19268752993f9b8f3858ad4451",
   "kind": "notes",
@@ -1008,12 +1528,28 @@
   "pages": 35
  },
  {
+  "id": "src_605b819c95e1",
+  "sha256": "605b819c95e18f9a6911b8e897cd0b43ab3da672fbae50c5f6770a446ba542df",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 28
+ },
+ {
   "id": "src_609b1433e9b4",
   "sha256": "609b1433e9b4cb7c93b8cb9509d7cb6175357a5aa00dedc5fe0bc257316bcd57",
   "kind": "exam_paper",
   "course_id": "MEX23",
   "label": "MEX23 Other",
   "pages": 1
+ },
+ {
+  "id": "src_613a5af5e2dd",
+  "sha256": "613a5af5e2dddfa3f0ecf629576e058a5daa1bf00570044d731dbf85f1cd708c",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 33
  },
  {
   "id": "src_618c1df1de19",
@@ -1072,6 +1608,14 @@
   "pages": 16
  },
  {
+  "id": "src_650fec648063",
+  "sha256": "650fec648063727a9fea1359c5a6dbf884a5d7d9e27de219bac54daf218eccd0",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 16
+ },
+ {
   "id": "src_65b7e078fd32",
   "sha256": "65b7e078fd32c869505fb37805dc50bc920062643d7841e80a610869cb15ff51",
   "kind": "exam_paper",
@@ -1096,12 +1640,28 @@
   "pages": 50
  },
  {
+  "id": "src_66af7bf6c4f3",
+  "sha256": "66af7bf6c4f308e44cf6a5d8968fe5b3231ccff84470a280b47f1cae7fe28fe9",
+  "kind": "notes",
+  "course_id": "MEX13",
+  "label": "MEX13 notes",
+  "pages": 12
+ },
+ {
   "id": "src_68bcc4a73717",
   "sha256": "68bcc4a73717b3f7c5eeeb40210db39f3152179c5f7e13333b91a2ae7bf50e12",
   "kind": "notes",
   "course_id": "MEX32",
   "label": "MEX32 notes",
   "pages": 14
+ },
+ {
+  "id": "src_6b3f4cd9aa55",
+  "sha256": "6b3f4cd9aa552300f5add9bae8a2e37553f64cc9a0db5520ce8d5913846b0793",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 11
  },
  {
   "id": "src_6b60051de98d",
@@ -1112,12 +1672,52 @@
   "pages": 33
  },
  {
+  "id": "src_6b71a1b78262",
+  "sha256": "6b71a1b782626e01ac04e5999c83d55278e2fc77eca56b59677a751fb884e6d9",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 8
+ },
+ {
   "id": "src_6b8cdd3e216d",
   "sha256": "6b8cdd3e216d8bff6d14da99bfc19817e2243518b80d823420708e949ffbcc23",
   "kind": "exam_paper",
   "course_id": "MEX33",
   "label": "MEX33 Other",
   "pages": 18
+ },
+ {
+  "id": "src_6bab1f38970b",
+  "sha256": "6bab1f38970b17c95410d92cfd5d95ea26b509da77f9ef06ae78b6f7909ba723",
+  "kind": "lab",
+  "course_id": "MEX32",
+  "label": "MEX32 lab",
+  "pages": 8
+ },
+ {
+  "id": "src_6bedf099f33e",
+  "sha256": "6bedf099f33e421a70424a70f654320c041890ff5fed596fb68043b423a4c401",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 5
+ },
+ {
+  "id": "src_6c16d7cd5e93",
+  "sha256": "6c16d7cd5e93dab53a4df21bab40d7a9df5732a1fa88639c8dfa505dc92c21e2",
+  "kind": "notes",
+  "course_id": "MEX18",
+  "label": "MEX18 notes",
+  "pages": 62
+ },
+ {
+  "id": "src_6d83a55a769d",
+  "sha256": "6d83a55a769d8eabe7a86aa3c453d30ec42938fa39858f702dd8b497b06bee0e",
+  "kind": "lab",
+  "course_id": "MEX25",
+  "label": "MEX25 lab",
+  "pages": 5
  },
  {
   "id": "src_6dc6b5494e8a",
@@ -1168,6 +1768,22 @@
   "pages": 1
  },
  {
+  "id": "src_7113058f601c",
+  "sha256": "7113058f601c489512a3c32595c7223780e30e8d5a06364366468ff4c4e940c6",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 6
+ },
+ {
+  "id": "src_716b19328bc9",
+  "sha256": "716b19328bc98ad6ce0f643d415c15bb4eb1747231790b6b0961f5d08f52fdd9",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 5
+ },
+ {
   "id": "src_73143f3ed218",
   "sha256": "73143f3ed218137482c540507ff6a42430a90e59b5778437bf4ec7b92d83440c",
   "kind": "notes",
@@ -1190,6 +1806,14 @@
   "course_id": "MEX31",
   "label": "MEX31 Assignment",
   "pages": 2
+ },
+ {
+  "id": "src_74aecc2eb323",
+  "sha256": "74aecc2eb323a71c473c5ec6749962deb0157ee59267b8169e33c15ab25ea08b",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 11
  },
  {
   "id": "src_75021812d00c",
@@ -1232,6 +1856,14 @@
   "pages": 46
  },
  {
+  "id": "src_7a53c7f21b5d",
+  "sha256": "7a53c7f21b5daa1773f30a8ae49c8e131917e0965d86626d012d88078c0b64ff",
+  "kind": "notes",
+  "course_id": "MEX13",
+  "label": "MEX13 notes",
+  "pages": 6
+ },
+ {
   "id": "src_7a5a8209237a",
   "sha256": "7a5a8209237a7eb2dd8c9334453362f3c936dbd0913a4e41108280390f1eedbe",
   "kind": "notes",
@@ -1254,6 +1886,14 @@
   "course_id": "MEX26",
   "label": "MEX26 notes",
   "pages": 4
+ },
+ {
+  "id": "src_7da01caa4761",
+  "sha256": "7da01caa4761ce2f74a5784d7e3471064ef93c818c5b001755190679761fd301",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 Quiz 2023",
+  "pages": 1
  },
  {
   "id": "src_7f77136c8a46",
@@ -1280,12 +1920,28 @@
   "pages": 13
  },
  {
+  "id": "src_801ea4f93fa1",
+  "sha256": "801ea4f93fa1467b451b572e4dfd4c352871c639a9603762d1383ebd454edfd8",
+  "kind": "notes",
+  "course_id": "MEX18",
+  "label": "MEX18 notes",
+  "pages": 49
+ },
+ {
   "id": "src_806e0e2c2986",
   "sha256": "806e0e2c2986ef25d8a25805dd532127c4200afd7e589fb14c3b9ff4a42f7a8c",
   "kind": "notes",
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 26
+ },
+ {
+  "id": "src_837d02351880",
+  "sha256": "837d02351880ef3caa705fe46ef972b6b71c641ab0084028b622583cd9238583",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 11
  },
  {
   "id": "src_83e3e20cc6f7",
@@ -1296,11 +1952,51 @@
   "pages": 1
  },
  {
+  "id": "src_8402920c233e",
+  "sha256": "8402920c233ef75369d35c627d38adbff2a57463443308110840230f7e863386",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 50
+ },
+ {
   "id": "src_843fde313b0d",
   "sha256": "843fde313b0d7ea59bff80d9940d928d49836b03959b6c96b2d67c7bdec079cb",
   "kind": "exam_paper",
   "course_id": "MEX25",
   "label": "MEX25 Other",
+  "pages": 1
+ },
+ {
+  "id": "src_850a27df9e49",
+  "sha256": "850a27df9e498916fa3a168a2f1e9d227c2455eb0d9f88277765276268947d9c",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 40
+ },
+ {
+  "id": "src_85a395dc6fec",
+  "sha256": "85a395dc6fecdb9e2eebddc993a79cc27b649084743110b9ec5dd07b6b5c92f2",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 6
+ },
+ {
+  "id": "src_85cb75f57373",
+  "sha256": "85cb75f57373a9ff3041fd982fe76a9cabc65214efc0eb0af020c4eeb3690244",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 79
+ },
+ {
+  "id": "src_85e5d488b75e",
+  "sha256": "85e5d488b75e471e390f574c1b8ffcad2afc3fade919ed7492cb5abbcf361ada",
+  "kind": "exam_paper",
+  "course_id": "MEX18",
+  "label": "MEX18 ESE 2025",
   "pages": 1
  },
  {
@@ -1318,6 +2014,14 @@
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 27
+ },
+ {
+  "id": "src_86e7ce475162",
+  "sha256": "86e7ce475162e2ae5a3962cf88a87b9ab363eb58b0329da3f6b0e1e97f5886ac",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 8
  },
  {
   "id": "src_87a1aab69dca",
@@ -1360,12 +2064,36 @@
   "pages": 40
  },
  {
+  "id": "src_892a5417e2e3",
+  "sha256": "892a5417e2e333df2d96261ed0724de918526b0405d6769414e54d5321ed0de5",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 12
+ },
+ {
+  "id": "src_89e07d3a6f4c",
+  "sha256": "89e07d3a6f4c0b576b2faaa20aba027fdebc84e3e4bf097d19efe932891562b0",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 7
+ },
+ {
   "id": "src_89f742f0dee0",
   "sha256": "89f742f0dee0a49f3e688920645cb3ad83f4d2c4eada3bb7cc9c48995cb4024c",
   "kind": "notes",
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 49
+ },
+ {
+  "id": "src_8a133df9b3bc",
+  "sha256": "8a133df9b3bcc51e00871879283e91864cf34987a6ea31db4be1d98848ed9a21",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 5
  },
  {
   "id": "src_8a36ecc1c314",
@@ -1384,6 +2112,22 @@
   "pages": 4
  },
  {
+  "id": "src_8a72c989ef4d",
+  "sha256": "8a72c989ef4db1ecdf92fddfc1bbc0b06492f2832e30bbbac400e21edde27ac5",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 10
+ },
+ {
+  "id": "src_8afa8095f235",
+  "sha256": "8afa8095f23522e0c4bd6e3a84bddf800937641f25115b6891e175e8aa4d9f40",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 9
+ },
+ {
   "id": "src_8c6784d6feb6",
   "sha256": "8c6784d6feb65d727045c975a0f9b0f35e7dd12af64620731572450fdb0f366c",
   "kind": "assignment",
@@ -1397,6 +2141,22 @@
   "kind": "exam_paper",
   "course_id": "MEX23",
   "label": "MEX23 Other",
+  "pages": 2
+ },
+ {
+  "id": "src_8ccc667ec6ec",
+  "sha256": "8ccc667ec6ece1d317b69283b2eb4f2c902435bdf58959b470902af4ab08823d",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 5
+ },
+ {
+  "id": "src_8ce924fad417",
+  "sha256": "8ce924fad417df6beeaa02c377a8824502f425fd5353f8f460ff048165a633e0",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 ESE 2023",
   "pages": 2
  },
  {
@@ -1440,6 +2200,14 @@
   "pages": 5
  },
  {
+  "id": "src_8ef5811632a6",
+  "sha256": "8ef5811632a68a68ae29892673a5d7c89642574d313fed009786d49045c32679",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 6
+ },
+ {
   "id": "src_8f7e155ccde4",
   "sha256": "8f7e155ccde4ad6cd529b252b9f5cba6a99d0e2e695ddc34587663fb3c03c592",
   "kind": "notes",
@@ -1448,12 +2216,36 @@
   "pages": 37
  },
  {
+  "id": "src_8f85139ea749",
+  "sha256": "8f85139ea749fa123b0701c201c1f2c108220b6c31407c0173529a6c83350d4e",
+  "kind": "exam_paper",
+  "course_id": "MEX13",
+  "label": "MEX13 ESE 2022",
+  "pages": 2
+ },
+ {
   "id": "src_90bd3db3666a",
   "sha256": "90bd3db3666adce36631da4073e858be22f1b804d4fdd9db9ec31e8ff0549d66",
   "kind": "assignment",
   "course_id": "MEX23",
   "label": "MEX23 Lab",
   "pages": 2
+ },
+ {
+  "id": "src_90ccd4a97c80",
+  "sha256": "90ccd4a97c801cf22f7b7e07172da0124a2518209d81a511dccca5e90fc2c8d0",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 16
+ },
+ {
+  "id": "src_90da6c669d02",
+  "sha256": "90da6c669d02987d642fdc2e40a1c77e60ed287e564b46c8c0d97c9506ebe9f9",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 6
  },
  {
   "id": "src_910b32656286",
@@ -1480,12 +2272,44 @@
   "pages": 36
  },
  {
+  "id": "src_9234552a3c84",
+  "sha256": "9234552a3c843ec045625f398f8e3b57a643bda2efc9afb9ea477f3cacaaf0b3",
+  "kind": "lab",
+  "course_id": "MEX19",
+  "label": "MEX19 lab",
+  "pages": 8
+ },
+ {
+  "id": "src_92441323de89",
+  "sha256": "92441323de89e94b00b0b04c3a3ad1e12a8666ae0e9875d57e002e7ede3210ae",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 Quiz 2024",
+  "pages": 1
+ },
+ {
+  "id": "src_9283a6e618c9",
+  "sha256": "9283a6e618c9d812497567e7d38288a186b076b49da409d906801effc744a535",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 4
+ },
+ {
   "id": "src_93ddfc5150bb",
   "sha256": "93ddfc5150bb565913ec1084656c2cf27dac8cb9c82a2741b20523b1f9a7ca08",
   "kind": "exam_paper",
   "course_id": "MEX25",
   "label": "MEX25 Other",
   "pages": 1
+ },
+ {
+  "id": "src_944cc920667c",
+  "sha256": "944cc920667cf45d27104410d02563171f60813d8bf8e452a5f201ad2196dd15",
+  "kind": "lab",
+  "course_id": "MEX32",
+  "label": "MEX32 lab",
+  "pages": 3
  },
  {
   "id": "src_94b64d2f8152",
@@ -1512,6 +2336,14 @@
   "pages": 9
  },
  {
+  "id": "src_959caec552ae",
+  "sha256": "959caec552ae6bc5adcdf75242b0da28adedadc1ea8cfa770389285b2cc9e88d",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 10
+ },
+ {
   "id": "src_95a469c0a61f",
   "sha256": "95a469c0a61fc02eedb42bbeda131fc193c20f18e94e2a6fbbdfa20550499c81",
   "kind": "notes",
@@ -1536,6 +2368,14 @@
   "pages": 21
  },
  {
+  "id": "src_96267852c440",
+  "sha256": "96267852c44030adca9df76640dfb3d627a9fb60b69d4ba15c152d63308855cb",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 12
+ },
+ {
   "id": "src_964017bd388e",
   "sha256": "964017bd388e8ad6d7d328bab417ae0f572809e343f31d59759fdaf7a6daeeab",
   "kind": "notes",
@@ -1550,6 +2390,22 @@
   "course_id": "MEX22",
   "label": "MEX22 notes",
   "pages": 7
+ },
+ {
+  "id": "src_9863e9160945",
+  "sha256": "9863e9160945b5f804a67b8e288d74ef2bc4a26202fde8f3c8bbb007eccbc824",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 8
+ },
+ {
+  "id": "src_9889c75a1d40",
+  "sha256": "9889c75a1d4061a749a41f0ac7ee4cbc35111bfe1c32d4787e8d5ed3745bc790",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 4
  },
  {
   "id": "src_989e27a192b2",
@@ -1568,6 +2424,22 @@
   "pages": 1
  },
  {
+  "id": "src_98e17b155713",
+  "sha256": "98e17b155713986d43660e03258c27621217d45667d048e2ee10426e44e4685f",
+  "kind": "lab",
+  "course_id": "MEX25",
+  "label": "MEX25 lab",
+  "pages": 2
+ },
+ {
+  "id": "src_990c3ede83f7",
+  "sha256": "990c3ede83f71846507500a2ea44bc3b80603532084f0b897b2d341703098d6f",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 3
+ },
+ {
   "id": "src_991a55bd2be1",
   "sha256": "991a55bd2be134adc14357917c412a07bde2f5ba3b874411de4a5fb785c894e3",
   "kind": "exam_paper",
@@ -1576,12 +2448,36 @@
   "pages": 1
  },
  {
+  "id": "src_991f0961f99d",
+  "sha256": "991f0961f99ddfdf95ab0e1f1585f52181dce19754246448d2195f72d5d841d2",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 6
+ },
+ {
   "id": "src_993f540d7486",
   "sha256": "993f540d7486a154f588cef8469ea58f63a2a946b43b73e3dd2cad7fd7a3c8a5",
   "kind": "exam_paper",
   "course_id": "MEX32",
   "label": "MEX32 Other",
   "pages": 18
+ },
+ {
+  "id": "src_99ffde4ec1d8",
+  "sha256": "99ffde4ec1d8bce9ba48bd7d6eb278f658f53303eca7039126f4fe27a2493ba0",
+  "kind": "notes",
+  "course_id": "MEX19",
+  "label": "MEX19 notes",
+  "pages": 27
+ },
+ {
+  "id": "src_9a631a167460",
+  "sha256": "9a631a1674603f5554d07ca4d2788d1f449b3d526269c61513f2e8e9a2a6162c",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 3
  },
  {
   "id": "src_9a81873f42b1",
@@ -1600,12 +2496,28 @@
   "pages": 2
  },
  {
+  "id": "src_9aeb8482545f",
+  "sha256": "9aeb8482545fc240e54b65c0878b71739a32b1cd396ab5ede1fe12a0c1862459",
+  "kind": "lab",
+  "course_id": "MEX32",
+  "label": "MEX32 lab",
+  "pages": 2
+ },
+ {
   "id": "src_9b9107b77f9f",
   "sha256": "9b9107b77f9f6bc9b1601eef67c9ba31a7ac0c295360a08598dfdefd8a690761",
   "kind": "assignment",
   "course_id": "MEX34",
   "label": "MEX34 Assignment",
   "pages": 5
+ },
+ {
+  "id": "src_9c3c7b4f68d0",
+  "sha256": "9c3c7b4f68d08f7d660318046699db65fce9b81995b2a823c65eb9e9a5f9d219",
+  "kind": "exam_paper",
+  "course_id": "MEX13",
+  "label": "MEX13 Other",
+  "pages": 2
  },
  {
   "id": "src_9e0ad66e0353",
@@ -1622,6 +2534,14 @@
   "course_id": "MEX22",
   "label": "MEX22 Tutorial 2025",
   "pages": 4
+ },
+ {
+  "id": "src_9e30e5451afe",
+  "sha256": "9e30e5451afe1a0fdbfe92f62b10dd02d674121656c92a3335a34c5cd3ed0a24",
+  "kind": "exam_paper",
+  "course_id": "MEX13",
+  "label": "MEX13 MSE 2023",
+  "pages": 1
  },
  {
   "id": "src_9e5a686d593d",
@@ -1648,6 +2568,30 @@
   "pages": 11
  },
  {
+  "id": "src_9fd079b92a9c",
+  "sha256": "9fd079b92a9c7165f9fa49542b5b5f5ebeaef5ba5f71de7f5a4f4af2d6d40cb8",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 1
+ },
+ {
+  "id": "src_a05042fbad17",
+  "sha256": "a05042fbad17fee5d9c0cc802861074db0d0e8a15dc3b50ea443cffc09340553",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 ESE 2023",
+  "pages": 1
+ },
+ {
+  "id": "src_a0f7b9a4b900",
+  "sha256": "a0f7b9a4b900d94ebed46576b57159adefd6f207c4c1468d3fbcd6d85dfdf09c",
+  "kind": "lab",
+  "course_id": "MEX19",
+  "label": "MEX19 lab",
+  "pages": 19
+ },
+ {
   "id": "src_a15d9785d08e",
   "sha256": "a15d9785d08e236c4429ca6329eba1a53ba26ca9e8860b2dad02186c7e62921a",
   "kind": "assignment",
@@ -1672,6 +2616,14 @@
   "pages": 8
  },
  {
+  "id": "src_a27e37bbf081",
+  "sha256": "a27e37bbf08162acb1de33f7e4fe8d06538cdb7f65669f7d99db61a493da8b5f",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 ESE",
+  "pages": 2
+ },
+ {
   "id": "src_a2a66bd6de7d",
   "sha256": "a2a66bd6de7df5c1b8fe340747f2b86f9bdcf9e0065817a69d70c84e78e04f34",
   "kind": "notes",
@@ -1680,12 +2632,36 @@
   "pages": 43
  },
  {
+  "id": "src_a2de38084a34",
+  "sha256": "a2de38084a341a9a07afa1597703750d50bacd6ca888c6cc041a10fcdce18550",
+  "kind": "lab",
+  "course_id": "MEX23",
+  "label": "MEX23 lab",
+  "pages": 10
+ },
+ {
+  "id": "src_a38e273052c5",
+  "sha256": "a38e273052c512c4c13b87032c33b1fe2fba3f4ef1e02aeb7e6ec00e9969819f",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 6
+ },
+ {
   "id": "src_a3e489b9809f",
   "sha256": "a3e489b9809f67ce3dd081d5011550df734d065c6210d65875c27fe153bced60",
   "kind": "notes",
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 14
+ },
+ {
+  "id": "src_a66f986d28ad",
+  "sha256": "a66f986d28ad8254f5b81dee33671ae967f482b88cd51fb7625385eab9c0ce79",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 4
  },
  {
   "id": "src_a675462ef20a",
@@ -1704,6 +2680,14 @@
   "pages": 50
  },
  {
+  "id": "src_a6ec70719ca7",
+  "sha256": "a6ec70719ca7329073ba5eeb26da553a30d265c4af296e46f05d9470cd453bf1",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 5
+ },
+ {
   "id": "src_a73e220bc11a",
   "sha256": "a73e220bc11a6ab80159509bb402f5254a6d7322b4eb5901fb9c08039e80edb8",
   "kind": "notes",
@@ -1718,6 +2702,14 @@
   "course_id": "MEX26",
   "label": "MEX26 Other",
   "pages": 1
+ },
+ {
+  "id": "src_a87325392e37",
+  "sha256": "a87325392e37d8d061d2fc0f01a7fff6739950e80891f45d660f5673b36e1643",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 5
  },
  {
   "id": "src_a873fb179305",
@@ -1760,6 +2752,30 @@
   "pages": 2
  },
  {
+  "id": "src_ac9f2b6aa6ce",
+  "sha256": "ac9f2b6aa6cec0b139e3ea9300d4c81e5b3f5fd87f82a38d31a27b6c93d8ca20",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 10
+ },
+ {
+  "id": "src_aca8f5a47ae1",
+  "sha256": "aca8f5a47ae1c80efb337f720c74f753262fd50598a18512d51d511c35641a34",
+  "kind": "tutorial",
+  "course_id": "MEX13",
+  "label": "MEX13 Tutorial",
+  "pages": 6
+ },
+ {
+  "id": "src_ad1b36ae142c",
+  "sha256": "ad1b36ae142c8501aee46a7663bb4e78c7120d8247800db09e5976dcb8ca40ef",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 ESE 2025",
+  "pages": 2
+ },
+ {
   "id": "src_ae4dca5b85a0",
   "sha256": "ae4dca5b85a0209fe3b09de73cdaa3ec6670e57bea221ceda4830425f4a302c1",
   "kind": "notes",
@@ -1776,12 +2792,28 @@
   "pages": 1
  },
  {
+  "id": "src_ae5ee0cba5cb",
+  "sha256": "ae5ee0cba5cb14f5656b0f6d66faecd2261b084e62b9fab21f1a3d08286707c6",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 13
+ },
+ {
   "id": "src_aef74c34faa3",
   "sha256": "aef74c34faa3eea7974dbb8ca5c5425e39fcaa5ec6b053fb9591d71b7a8613b5",
   "kind": "exam_paper",
   "course_id": "MEX23",
   "label": "MEX23 Other",
   "pages": 1
+ },
+ {
+  "id": "src_af1f28e75bf3",
+  "sha256": "af1f28e75bf3ace746838d6cf6251472dc661c1bea4a7396b2f301e8e4a9f447",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 5
  },
  {
   "id": "src_af26c6c3da44",
@@ -1800,6 +2832,14 @@
   "pages": 10
  },
  {
+  "id": "src_afb067581a39",
+  "sha256": "afb067581a393d4b69373d0ea6d8c6076b62fe6f977329c5048eb5b57e418cdd",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 19
+ },
+ {
   "id": "src_afcd764ff068",
   "sha256": "afcd764ff0688ed0212e2c0f9ebe23802604019498057c35ad4b57a6409db48a",
   "kind": "notes",
@@ -1808,12 +2848,28 @@
   "pages": 20
  },
  {
+  "id": "src_afd785aede4d",
+  "sha256": "afd785aede4d2349bde68d5e09a9d8479211ad950fd117905bb5aa22c70c7806",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 11
+ },
+ {
   "id": "src_b07010589092",
   "sha256": "b07010589092d0a9deb487b03b08c0f90c8d29823e738d2239b4f80c5178721d",
   "kind": "notes",
   "course_id": "MEX32",
   "label": "MEX32 notes",
   "pages": 45
+ },
+ {
+  "id": "src_b10cda0ac19b",
+  "sha256": "b10cda0ac19b35e3ce0f5b95d9a31eabf5eea4f5ef2ede8a9e248fe4763c2cf0",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 10
  },
  {
   "id": "src_b1205d1b0763",
@@ -1840,6 +2896,14 @@
   "pages": 3
  },
  {
+  "id": "src_b1b3d19b1809",
+  "sha256": "b1b3d19b1809632d5582f52e545057581394effe9458305ed8041a9f49ffc04b",
+  "kind": "exam_paper",
+  "course_id": "MEX13",
+  "label": "MEX13 MSE 2022",
+  "pages": 7
+ },
+ {
   "id": "src_b222376743dd",
   "sha256": "b222376743dd61d05e7474d0147d74f121bf75d971a47e7886a29fd3ad1bc320",
   "kind": "exam_paper",
@@ -1848,12 +2912,28 @@
   "pages": 27
  },
  {
+  "id": "src_b3f0d7ec5678",
+  "sha256": "b3f0d7ec56782e536bdf2695aa2db8b789278870cf34ec380012c10b6acbbcb6",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 Other",
+  "pages": 3
+ },
+ {
   "id": "src_b4355f64b0b7",
   "sha256": "b4355f64b0b7e5ea4b3c20ad47bd25bad017c7701c9933cfb7f241da2e88caff",
   "kind": "notes",
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 41
+ },
+ {
+  "id": "src_b445c22b308b",
+  "sha256": "b445c22b308bda2895420edcf4115f68788ff95f063d35ba3e61bf67a3984a18",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 3
  },
  {
   "id": "src_b4f691ce172c",
@@ -1872,12 +2952,28 @@
   "pages": 20
  },
  {
+  "id": "src_b583b625f01d",
+  "sha256": "b583b625f01dbcb2a87c8dc79a22a0d3518affbb2337048440674958ba1fea39",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 6
+ },
+ {
   "id": "src_b5b5c8e86855",
   "sha256": "b5b5c8e868552c97fcb0325e2eae4bfd09a72d5ecd68d73b49d062e8bfa12659",
   "kind": "notes",
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 13
+ },
+ {
+  "id": "src_b660f8a918a3",
+  "sha256": "b660f8a918a34866f0b0088c2406b8b6d23703b136c9845beab4702b30bccac0",
+  "kind": "lab",
+  "course_id": "MEX18",
+  "label": "MEX18 lab",
+  "pages": 28
  },
  {
   "id": "src_b66e5d220157",
@@ -1893,6 +2989,14 @@
   "kind": "assignment",
   "course_id": "MEX23",
   "label": "MEX23 Lab",
+  "pages": 4
+ },
+ {
+  "id": "src_b795f9b87215",
+  "sha256": "b795f9b87215fa8ea0b5415d505c96997b85aa1218540271f1ffd3e9ba1b9b82",
+  "kind": "assignment",
+  "course_id": "MEX17",
+  "label": "MEX17 Assignment 2024",
   "pages": 4
  },
  {
@@ -1928,6 +3032,22 @@
   "pages": 1
  },
  {
+  "id": "src_b9932008f0f9",
+  "sha256": "b9932008f0f9f9ff88878d3e38e2a6bfdec60a0b82ffbd0c448b7a9434da1e26",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 21
+ },
+ {
+  "id": "src_bb24de4dc380",
+  "sha256": "bb24de4dc38028e62495f7c94c30bc05e9af20b2bb7d4bdb8c81378e13c0b98b",
+  "kind": "notes",
+  "course_id": "MEX18",
+  "label": "MEX18 notes",
+  "pages": 62
+ },
+ {
   "id": "src_bb62d1230064",
   "sha256": "bb62d12300641cbe4ffd92e53e6a448030cb1f2340f5ad90a0bb6e28b56271ab",
   "kind": "notes",
@@ -1936,12 +3056,28 @@
   "pages": 23
  },
  {
+  "id": "src_bba965b59080",
+  "sha256": "bba965b590807477f4df389abaff79b376b6492ce853867bddcf376fbe172716",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 82
+ },
+ {
   "id": "src_bbe6c3828b57",
   "sha256": "bbe6c3828b57830cc1c509f37b4e66b13b838d8f8c8d1e4462d3fba131a628c1",
   "kind": "notes",
   "course_id": "MEX33",
   "label": "MEX33 notes",
   "pages": 10
+ },
+ {
+  "id": "src_bc2a380c7f17",
+  "sha256": "bc2a380c7f171fe5d5f37f405ebd806d1c0e021ee34b7281b49772dbfc3e30b6",
+  "kind": "lab",
+  "course_id": "MEX18",
+  "label": "MEX18 lab",
+  "pages": 16
  },
  {
   "id": "src_bc3882ab04f9",
@@ -1968,6 +3104,14 @@
   "pages": 13
  },
  {
+  "id": "src_bd0378080b7e",
+  "sha256": "bd0378080b7e671c7ded37fffa7476a06323498b998eb614f597394b11f4ff06",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 10
+ },
+ {
   "id": "src_bd0ee17ce371",
   "sha256": "bd0ee17ce3712a6fd440d347351a0419592f840143d4a249743228d7f9c4e1e1",
   "kind": "notes",
@@ -1976,12 +3120,28 @@
   "pages": 45
  },
  {
+  "id": "src_bd4d6ffb241e",
+  "sha256": "bd4d6ffb241e5c262c792f1214f72d24abcd69cde13ab471fd0f1e933b58f19a",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 6
+ },
+ {
   "id": "src_bd8da3d9dbfc",
   "sha256": "bd8da3d9dbfcd18d92bbe998c62d8cb19277c88b0f06f3feb262bc44b1fc2bfb",
   "kind": "notes",
   "course_id": "MEX31",
   "label": "MEX31 notes",
   "pages": 40
+ },
+ {
+  "id": "src_bdb5dbf91fef",
+  "sha256": "bdb5dbf91fef99a8ed78dc6dbfa70eb471d22f68a6d511c7d9d3fa35f4a10d20",
+  "kind": "notes",
+  "course_id": "MEX13",
+  "label": "MEX13 notes",
+  "pages": 6
  },
  {
   "id": "src_bf9ee96462d1",
@@ -2006,6 +3166,14 @@
   "course_id": "MEX26",
   "label": "MEX26 notes",
   "pages": 14
+ },
+ {
+  "id": "src_c06c00059c87",
+  "sha256": "c06c00059c870fcd9563cc5794632b157b42367bcdda564f967a7a95286f60da",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 6
  },
  {
   "id": "src_c0be550a8bd2",
@@ -2040,12 +3208,44 @@
   "pages": 51
  },
  {
+  "id": "src_c2603fad1c6d",
+  "sha256": "c2603fad1c6d9a1eb3f204c65dd98d0cda104c61877e33acdffb446456d9492a",
+  "kind": "lab",
+  "course_id": "MEX32",
+  "label": "MEX32 lab",
+  "pages": 5
+ },
+ {
   "id": "src_c2ace8c7d6d6",
   "sha256": "c2ace8c7d6d6ccc317dbde1204977a87d84feb569d0d4fca0e2c9d0fbc1b6b51",
   "kind": "notes",
   "course_id": "MEX23",
   "label": "MEX23 notes",
   "pages": 43
+ },
+ {
+  "id": "src_c2c20ec6ba05",
+  "sha256": "c2c20ec6ba05ca55a9b4fcb4ccd405478f626e0a3de299cd55b2a55c760c5e09",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 9
+ },
+ {
+  "id": "src_c2cad56e0865",
+  "sha256": "c2cad56e08653bfc0b176d6625f22ff144bdd03543d49a62d351a75d1d005b2c",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 29
+ },
+ {
+  "id": "src_c329a9356549",
+  "sha256": "c329a935654955a4a19dca7240f0e1736644dec1c24a7cdbd2e2a9c2c0dd5211",
+  "kind": "lab",
+  "course_id": "MEX20",
+  "label": "MEX20 lab",
+  "pages": 5
  },
  {
   "id": "src_c3cd0eef16ae",
@@ -2104,6 +3304,22 @@
   "pages": 19
  },
  {
+  "id": "src_c522c31d36ae",
+  "sha256": "c522c31d36aef2053628de34862f4374432d3c35cd42d9c45d37beaf58f5ac9e",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 25
+ },
+ {
+  "id": "src_c74f06007776",
+  "sha256": "c74f06007776750147206e0023a6ecb70e0e324044a0a73c07a698e97d608536",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 Quiz",
+  "pages": 1
+ },
+ {
   "id": "src_c755e9f5ac2a",
   "sha256": "c755e9f5ac2a03d748f134ed0c594e42f9553d63b8c3d1b21d12aa325f76efef",
   "kind": "exam_paper",
@@ -2136,11 +3352,35 @@
   "pages": 1
  },
  {
+  "id": "src_caf16cc7fcf9",
+  "sha256": "caf16cc7fcf9f526856a2767981b34ec9889d97a8c1f129b8f2e3804aff71182",
+  "kind": "notes",
+  "course_id": "MEX19",
+  "label": "MEX19 notes",
+  "pages": 47
+ },
+ {
+  "id": "src_ccce1c61c9d7",
+  "sha256": "ccce1c61c9d7ed0dd8df73babdb214087539a8383b1ba94233d753a664c2eb53",
+  "kind": "tutorial",
+  "course_id": "MEX13",
+  "label": "MEX13 Tutorial",
+  "pages": 1
+ },
+ {
   "id": "src_ccecd62712ad",
   "sha256": "ccecd62712ad8c647009db045bfc41dedabd6ddfe5e44e04a727bc672d04b666",
   "kind": "assignment",
   "course_id": "MEX26",
   "label": "MEX26 Lab 2025",
+  "pages": 2
+ },
+ {
+  "id": "src_cde54c7c25da",
+  "sha256": "cde54c7c25da9f647fa253ba896d3dce3192f3caa164274c8cd9216387a63a8a",
+  "kind": "lab",
+  "course_id": "MEX32",
+  "label": "MEX32 lab",
   "pages": 2
  },
  {
@@ -2160,6 +3400,14 @@
   "pages": 9
  },
  {
+  "id": "src_ce8fd106aee6",
+  "sha256": "ce8fd106aee6131fc56f0837a9ab1fa3d8fc8f695f8e3fce5bb5cee5f55e142f",
+  "kind": "tutorial",
+  "course_id": "MEX13",
+  "label": "MEX13 Tutorial",
+  "pages": 1
+ },
+ {
   "id": "src_cef2c262cc2f",
   "sha256": "cef2c262cc2fae1d18e3a6019bb18f1fd8a0d08f4a38334c325e09d5f413d083",
   "kind": "exam_paper",
@@ -2174,6 +3422,14 @@
   "course_id": "MEX33",
   "label": "MEX33 MSE 2022",
   "pages": 2
+ },
+ {
+  "id": "src_d001f289e45a",
+  "sha256": "d001f289e45abeab9c236c1d15fc2437660d73abd58b3f0d3cfb54a2e438903d",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 34
  },
  {
   "id": "src_d01632024023",
@@ -2200,6 +3456,22 @@
   "pages": 25
  },
  {
+  "id": "src_d3d1e68559e7",
+  "sha256": "d3d1e68559e77d50f8b8400394a6d8d374f9379739b2204b3b7c55767fcac5c6",
+  "kind": "tutorial",
+  "course_id": "MEX18",
+  "label": "MEX18 Tutorial",
+  "pages": 1
+ },
+ {
+  "id": "src_d3edad46aae3",
+  "sha256": "d3edad46aae39d892de7ce4fe1eb08cabc928eaf653d098d79a2657482a55902",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 1
+ },
+ {
   "id": "src_d42e20dd77b0",
   "sha256": "d42e20dd77b0f4ea437260f4b41a67ca7a278347d195c43d06803371b3875523",
   "kind": "exam_paper",
@@ -2208,12 +3480,28 @@
   "pages": 2
  },
  {
+  "id": "src_d460454a24dd",
+  "sha256": "d460454a24dde0723f958908b05dc2106935c6a2997da89a0a3fd7cd7e5f1be5",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 4
+ },
+ {
   "id": "src_d49abcb7c950",
   "sha256": "d49abcb7c950ee7127f2709282622217df878c486a11fff12a0c1b578dee95ed",
   "kind": "exam_paper",
   "course_id": "MEX23",
   "label": "MEX23 Other",
   "pages": 1
+ },
+ {
+  "id": "src_d518a7d3ebb2",
+  "sha256": "d518a7d3ebb2f8b0dfc39fee5fffa3118b39d9b76ab9df8c9bf3a38f378d8e7b",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 12
  },
  {
   "id": "src_d53d85dc1db3",
@@ -2240,11 +3528,43 @@
   "pages": 9
  },
  {
+  "id": "src_d6011b185dd3",
+  "sha256": "d6011b185dd3e3dba3cda46deecd0cc37413ea556809ee700fe4adefd02c8902",
+  "kind": "lab",
+  "course_id": "MEX33",
+  "label": "MEX33 lab",
+  "pages": 7
+ },
+ {
   "id": "src_d61745f9c225",
   "sha256": "d61745f9c225c71faae703bf496ee3123898a2ebfbc77c9349324f6e0fa53bef",
   "kind": "notes",
   "course_id": "MEX23",
   "label": "MEX23 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_d67fe1542f0a",
+  "sha256": "d67fe1542f0a62340c01567ec71e92e555f1f5cb3fa6359dea06264e9aab37ef",
+  "kind": "notes",
+  "course_id": "MEX19",
+  "label": "MEX19 notes",
+  "pages": 73
+ },
+ {
+  "id": "src_d698a9fa227b",
+  "sha256": "d698a9fa227bea01eb2fb6e4fc9ba3ba7ae74ac073155d63bfc7b3ba7e1395fc",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 ESE",
+  "pages": 1
+ },
+ {
+  "id": "src_d6dfc8058a5a",
+  "sha256": "d6dfc8058a5a3d14fbdf3fb882d65be8f3c4220df4eb15236a8364e16b7bc7dd",
+  "kind": "exam_paper",
+  "course_id": "MEX20",
+  "label": "MEX20 MSE 2025",
   "pages": 1
  },
  {
@@ -2280,6 +3600,14 @@
   "pages": 2
  },
  {
+  "id": "src_da4579985ce2",
+  "sha256": "da4579985ce263b8160eedbf3dc706b00b8cf2c431dfae0fb1addf05e55d1c08",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 20
+ },
+ {
   "id": "src_da64a4af1021",
   "sha256": "da64a4af102134dd1acb71d76988bedd6b2e11b997bee63fec5126799e9dc80b",
   "kind": "notes",
@@ -2304,6 +3632,30 @@
   "pages": 24
  },
  {
+  "id": "src_dc2dff567827",
+  "sha256": "dc2dff56782734b9fc9c1a959a9bf7e73bb7af1f17f27bd7afe251a84d497f44",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 7
+ },
+ {
+  "id": "src_dcdb13124be7",
+  "sha256": "dcdb13124be75bf9108ba5cf2216fc32d4fc3a14b1b643069cb5104dc4b27fa9",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 12
+ },
+ {
+  "id": "src_dce8050e8617",
+  "sha256": "dce8050e86178033eef3dedf0c7f7c6a61f92978ef1d66b52e22860bc2c20aff",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 11
+ },
+ {
   "id": "src_dd11b01da13b",
   "sha256": "dd11b01da13b70cc165d764daea507a7f0e59668e3be2929861ec138c80ac636",
   "kind": "assignment",
@@ -2318,6 +3670,30 @@
   "course_id": "MEX22",
   "label": "MEX22 notes",
   "pages": 23
+ },
+ {
+  "id": "src_df24fd1b594f",
+  "sha256": "df24fd1b594f0229ec2fc8ad8b84c4d455883a5e26924f1ca49b5b04d395212e",
+  "kind": "lab",
+  "course_id": "MEX32",
+  "label": "MEX32 lab",
+  "pages": 3
+ },
+ {
+  "id": "src_df2a08f8e7a0",
+  "sha256": "df2a08f8e7a0d4476179b1a5cc0bde24ee59b82cb2c1325b7b1ae00a7dfa046d",
+  "kind": "tutorial",
+  "course_id": "MEX18",
+  "label": "MEX18 Tutorial",
+  "pages": 1
+ },
+ {
+  "id": "src_df51cd0540d8",
+  "sha256": "df51cd0540d826b171c133168d311a4a48669e6f61ddb295c50076d05af40980",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 Other",
+  "pages": 19
  },
  {
   "id": "src_df7d6fd3b861",
@@ -2342,6 +3718,14 @@
   "course_id": "MEX33",
   "label": "MEX33 Other",
   "pages": 38
+ },
+ {
+  "id": "src_e0f2c507a073",
+  "sha256": "e0f2c507a0735bd69dba68c19f6117d223adac1d704d1338a95326b60082586f",
+  "kind": "exam_paper",
+  "course_id": "MEX13",
+  "label": "MEX13 MSE 2024",
+  "pages": 10
  },
  {
   "id": "src_e18baa5d6e0b",
@@ -2432,6 +3816,22 @@
   "pages": 45
  },
  {
+  "id": "src_eab696edfaf2",
+  "sha256": "eab696edfaf2d445b505651fe05386ae18586cfbbe072e8fe7b4cbad027309ba",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 5
+ },
+ {
+  "id": "src_eadae6f30d5a",
+  "sha256": "eadae6f30d5a3af167021d2f6c3585011ac4190db646ef785c1b4596f33a8787",
+  "kind": "notes",
+  "course_id": "MEX13",
+  "label": "MEX13 notes",
+  "pages": 12
+ },
+ {
   "id": "src_eb4184003744",
   "sha256": "eb4184003744803e15e029aaf3f3d88695009d40a4a7d577686d2036777dbf48",
   "kind": "exam_paper",
@@ -2472,12 +3872,60 @@
   "pages": 5
  },
  {
+  "id": "src_f02db0928f86",
+  "sha256": "f02db0928f869040cac0704f9b78245efa527d1c8032f056cade6a835b40d21c",
+  "kind": "tutorial",
+  "course_id": "MEX18",
+  "label": "MEX18 Tutorial",
+  "pages": 11
+ },
+ {
+  "id": "src_f08b619c1dac",
+  "sha256": "f08b619c1daccffeb9894d0b0eb7a34b33ec0127482108e28ad2a96d30f66507",
+  "kind": "lab",
+  "course_id": "MEX18",
+  "label": "MEX18 lab",
+  "pages": 14
+ },
+ {
+  "id": "src_f0cb34a85c0f",
+  "sha256": "f0cb34a85c0fd2f9346012f0721c6eb150af5ea4bf78d4e4994c9a4320bf7702",
+  "kind": "lab",
+  "course_id": "MEX13",
+  "label": "MEX13 lab",
+  "pages": 5
+ },
+ {
+  "id": "src_f0d379f98396",
+  "sha256": "f0d379f98396c19b8872f29dbb590ec7d0537d5e346657ed558f4c94dad69af0",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 18
+ },
+ {
+  "id": "src_f10732aa6213",
+  "sha256": "f10732aa6213688f67c4e33acb5a6b5c95a9b4be1500c08b5688b17b3ea2ddd1",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 14
+ },
+ {
   "id": "src_f24006c994a6",
   "sha256": "f24006c994a66d01742b7db74a50a20af3178c1bc042a345021fe1a8b6711b17",
   "kind": "notes",
   "course_id": "MEX22",
   "label": "MEX22 notes",
   "pages": 6
+ },
+ {
+  "id": "src_f29d7bf33753",
+  "sha256": "f29d7bf33753f8064542438a3bc373a2c811ff19978ac8be911606c8e35c1600",
+  "kind": "notes",
+  "course_id": "MEX19",
+  "label": "MEX19 notes",
+  "pages": 25
  },
  {
   "id": "src_f2cb0052bc8a",
@@ -2488,6 +3936,14 @@
   "pages": 16
  },
  {
+  "id": "src_f42b5288c36d",
+  "sha256": "f42b5288c36de2363ea704edbe40fff7838c9a2197618e2d70aff2d552020a13",
+  "kind": "lab",
+  "course_id": "MEX23",
+  "label": "MEX23 lab",
+  "pages": 2
+ },
+ {
   "id": "src_f42e6f1f5549",
   "sha256": "f42e6f1f5549ada780ab0a0f289f44a1b64f813dbce41abacf656a6a5346e215",
   "kind": "tutorial",
@@ -2496,12 +3952,44 @@
   "pages": 3
  },
  {
+  "id": "src_f5213db1a39c",
+  "sha256": "f5213db1a39c976a5d6dbe58672edd713b347d03d9faf7627aced3088d86198e",
+  "kind": "lab",
+  "course_id": "MEX18",
+  "label": "MEX18 lab",
+  "pages": 5
+ },
+ {
   "id": "src_f524b9ffa439",
   "sha256": "f524b9ffa439d7b215a7111c601c6e9379a230c04318da46388bd8f4b02ed8b2",
   "kind": "assignment",
   "course_id": "MEX26",
   "label": "MEX26 Lab 2025",
   "pages": 2
+ },
+ {
+  "id": "src_f5635c7b3ffb",
+  "sha256": "f5635c7b3ffbb59d2de01b1faa16b150db238ef3448c012f2188fc6983d64bdc",
+  "kind": "exam_paper",
+  "course_id": "MEX17",
+  "label": "MEX17 Quiz",
+  "pages": 1
+ },
+ {
+  "id": "src_f5fa8a560815",
+  "sha256": "f5fa8a560815a5261a0b4247f357b2fdd9f2ab9557c06f5ac9bc3ce76fe834ad",
+  "kind": "lab",
+  "course_id": "MEX17",
+  "label": "MEX17 lab",
+  "pages": 5
+ },
+ {
+  "id": "src_f69094e79362",
+  "sha256": "f69094e793622433c722e1ddfa8c49961613433e1bae710328aa7b10ea2bb79d",
+  "kind": "exam_paper",
+  "course_id": "MEX19",
+  "label": "MEX19 Quiz 2023",
+  "pages": 1
  },
  {
   "id": "src_f759dfe5c438",
@@ -2520,12 +4008,28 @@
   "pages": 2
  },
  {
+  "id": "src_f805420a329c",
+  "sha256": "f805420a329cc8f64b2a1c0759f7f5611cac480fe837e6b24d4d0786fa96f741",
+  "kind": "notes",
+  "course_id": "MEX20",
+  "label": "MEX20 notes",
+  "pages": 17
+ },
+ {
   "id": "src_f8a2075679b7",
   "sha256": "f8a2075679b7615f9f78baf4f0d6a9f10130db60992126e44c7f26146974aef7",
   "kind": "exam_paper",
   "course_id": "MEX31",
   "label": "MEX31 MSE 2025",
   "pages": 3
+ },
+ {
+  "id": "src_f8c63ef09b97",
+  "sha256": "f8c63ef09b970e30cb0770219417107383191af1dc6a59c58523630c2deda270",
+  "kind": "tutorial",
+  "course_id": "MEX13",
+  "label": "MEX13 Tutorial",
+  "pages": 1
  },
  {
   "id": "src_f9af8e916d0f",
@@ -2560,6 +4064,14 @@
   "pages": 21
  },
  {
+  "id": "src_fc4a31356583",
+  "sha256": "fc4a31356583bb9aa17998bb113f07c4a20aafa5b7ba95353c7b3ae87dec49a9",
+  "kind": "notes",
+  "course_id": "MEX17",
+  "label": "MEX17 notes",
+  "pages": 9
+ },
+ {
   "id": "src_fc9dc56d187c",
   "sha256": "fc9dc56d187cce254f371ee635e59a27b6b6c967a63884ec3ef939ad7888f9f1",
   "kind": "notes",
@@ -2574,6 +4086,38 @@
   "course_id": "MEX33",
   "label": "MEX33 Other",
   "pages": 37
+ },
+ {
+  "id": "src_fd7082ece52f",
+  "sha256": "fd7082ece52fe1b62c7682645739a543392691b2e36eeeb5c5887f3671f67453",
+  "kind": "tutorial",
+  "course_id": "MEX19",
+  "label": "MEX19 Tutorial 2025",
+  "pages": 1
+ },
+ {
+  "id": "src_fdb696735c0d",
+  "sha256": "fdb696735c0db297f45dee274e01da8db67a1d2d01b3ae096b2afd0da1c290d9",
+  "kind": "lab",
+  "course_id": "MEX31",
+  "label": "MEX31 lab",
+  "pages": 8
+ },
+ {
+  "id": "src_fe2e7a30fa99",
+  "sha256": "fe2e7a30fa9972d26a9934922e287c6ce1e0b489f62b76a0b6e0c1c77d8996e5",
+  "kind": "lab",
+  "course_id": "MEX23",
+  "label": "MEX23 lab",
+  "pages": 1
+ },
+ {
+  "id": "src_fe6c7e731991",
+  "sha256": "fe6c7e73199131df2cb7bc7d2233ab84c348c0c5b624076ed23a71ae962c53be",
+  "kind": "tutorial",
+  "course_id": "MEX18",
+  "label": "MEX18 Tutorial",
+  "pages": 1
  },
  {
   "id": "src_fe8c29e99d40",

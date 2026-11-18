@@ -9,7 +9,7 @@ Writes kg/sources.json, kg/<branch>/questions/<COURSE>.json, kg/<branch>/notes/<
 (with FUNDA_SFX set it writes work/kg<sfx> and work/06_text<sfx> instead, so a trial run cannot overwrite kg/)
 (the text itself, kept out of git until the team decides on copyright). Prints what it dropped.
 """
-import hashlib, json, os, re, sys
+import csv, hashlib, json, os, re, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -167,6 +167,8 @@ def main():
         if d["kind"] == "notes":
             chunks.update({(d["sha"], p["pid"]): p for p in d["pieces"]})
     missing_notes = defaultdict(int)
+    inv = WORK / "inventory_final.csv"
+    labs = {r["sha256"] for r in csv.DictReader(inv.open(encoding="utf-8")) if r["kind"] == "lab"} if inv.exists() else set()
     for (sha, pid), (r, cid, tier) in note_tags(TIERS).items():
         piece = chunks.get((sha, pid))
         if piece is None or cid not in branches:
@@ -184,7 +186,8 @@ def main():
         if nid in ntext:
             dropped["duplicate_note_text"] += 1
             continue
-        sid = source(sha, "notes", cid, f"{cid} notes")
+        kind = "lab" if sha in labs else "notes"  # ME lab manuals and reports are notes; their document says lab
+        sid = source(sha, kind, cid, f"{cid} {kind}")
         nfiles[(branches[cid], cid)].append({"id": nid, "course_id": cid, "from_source": sid, "title": piece["title"],
                                              "pages": piece["pages"], "covers": covers,
                                              "review": {"status": "proposed", "tagged_by": r.get("tagged_by", "claude-sonnet"),

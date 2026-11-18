@@ -54,8 +54,9 @@ class Plan(unittest.TestCase):
 
     def test_me_scope(self):
         got = self.plan()
-        self.assertEqual(set(got), {"me_pyq.png", "repaired.png", "old.png", "first_year.png"})  # no M.Tech, lab or CS
+        self.assertEqual(set(got), {"me_pyq.png", "repaired.png", "old.png", "first_year.png", "lab.png"})  # no M.Tech or CS
         self.assertEqual(got["me_pyq.png"]["scope"], "me")
+        self.assertEqual((got["lab.png"]["kind"], got["me_pyq.png"]["kind"]), ("notes", "assessment"))  # ME labs are notes (2026-11-18)
         self.assertEqual(got["first_year.png"]["scope"], "common")
 
     def test_repaired_file_joins_on_catalogue_hash(self):

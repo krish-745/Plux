@@ -1,0 +1,2472 @@
+{
+ "stems": [
+  {
+   "id": "q_mex13_tutorial_1579d3_s1",
+   "from_source": "src_1579d34fe802",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex13_tutorial_200409_s3",
+   "from_source": "src_2004097bb29a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex13_mse2023_9e30e5_s1",
+   "from_source": "src_9e30e5451afe",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_s5",
+   "from_source": "src_aca8f5a47ae1",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex13_mse2024_e0f2c5_s1",
+   "from_source": "src_e0f2c507a073",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_s1",
+   "from_source": "src_f8c63ef09b97",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_s5",
+   "from_source": "src_f8c63ef09b97",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex13_tutorial_1579d3_1_a",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_1579d3_s1",
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_1_b",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_1579d3_s1",
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_1_c",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_1579d3_s1",
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_2",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_3",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_4",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_5",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 0.5
+    },
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_6",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_7",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "buoyancy_floating_stability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_8",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 0.5
+    },
+    {
+     "skill": "buoyancy_floating_stability",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_200409_1",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_2004097bb29a",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_200409_2",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_2004097bb29a",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_200409_3_a",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_2004097bb29a",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_200409_s3",
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_200409_3_b",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_2004097bb29a",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_200409_s3",
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_200409_4",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_2004097bb29a",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_200409_5",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_2004097bb29a",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_200409_6",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_2004097bb29a",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_200409_7",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_2004097bb29a",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_quiz2022_20d92a_1",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_20d92a502245",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pipe_head_loss_networks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_quiz2022_20d92a_2",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_20d92a502245",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bernoulli_streamline_energy",
+     "w": 0.7
+    },
+    {
+     "skill": "pipe_head_loss_networks",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_quiz2022_20d92a_3",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_20d92a502245",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "3",
+   "marks": 4,
+   "paper_marks": 20,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pipe_head_loss_networks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_quiz2022_20d92a_4",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_20d92a502245",
+   "exam": "Quiz",
+   "year": 2022,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_momentum_equation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2017_32f115_1",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_32f115375c0d",
+   "exam": "MSE",
+   "year": 2017,
+   "number": "1",
+   "marks": 2.5,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "couette_flow",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2017_32f115_2",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_32f115375c0d",
+   "exam": "MSE",
+   "year": 2017,
+   "number": "2",
+   "marks": 2.5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2017_32f115_3",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_32f115375c0d",
+   "exam": "MSE",
+   "year": 2017,
+   "number": "3",
+   "marks": 2.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "flow_lines_motion_features",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2017_32f115_4",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_32f115375c0d",
+   "exam": "MSE",
+   "year": 2017,
+   "number": "4",
+   "marks": 2.5,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reynolds_transport_mass",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2017_32f115_5",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_32f115375c0d",
+   "exam": "MSE",
+   "year": 2017,
+   "number": "5",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "material_derivative_acceleration",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2017_32f115_6",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_32f115375c0d",
+   "exam": "MSE",
+   "year": 2017,
+   "number": "6",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "buoyancy_floating_stability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2017_32f115_7",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_32f115375c0d",
+   "exam": "MSE",
+   "year": 2017,
+   "number": "7",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 0.5
+    },
+    {
+     "skill": "buoyancy_floating_stability",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2017_32f115_8",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_32f115375c0d",
+   "exam": "MSE",
+   "year": 2017,
+   "number": "8",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rigid_body_motion_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2023_461503_1",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_461503bd2268",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1",
+   "marks": 7,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_momentum_equation",
+     "w": 0.6
+    },
+    {
+     "skill": "bernoulli_streamline_energy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2023_461503_2",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_461503bd2268",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "2",
+   "marks": 7,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mach_number_regimes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2023_461503_3",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_461503bd2268",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "3",
+   "marks": 7,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "basic_flows_superposition",
+     "w": 0.6
+    },
+    {
+     "skill": "stream_function",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2023_461503_4",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_461503bd2268",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "material_derivative_acceleration",
+     "w": 0.6
+    },
+    {
+     "skill": "differential_mass_momentum",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2023_461503_5",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_461503bd2268",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "5",
+   "marks": 8,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "couette_flow",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2023_461503_6",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_461503bd2268",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "6",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pipe_head_loss_networks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2023_461503_7",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_461503bd2268",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "7",
+   "marks": 7,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "von_karman_momentum_integral",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2023_461503_8",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_461503bd2268",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "8",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "boundary_layer_separation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2022_8f8513_1",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_8f85139ea749",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "von_karman_momentum_integral",
+     "w": 0.7
+    },
+    {
+     "skill": "blasius_flat_plate_solution",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2022_8f8513_2",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_8f85139ea749",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_momentum_equation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2022_8f8513_3",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_8f85139ea749",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "3",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "blasius_flat_plate_solution",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2022_8f8513_4",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_8f85139ea749",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 0.6
+    },
+    {
+     "skill": "buckingham_pi_count",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2022_8f8513_5",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_8f85139ea749",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "5",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "differential_mass_momentum",
+     "w": 0.6
+    },
+    {
+     "skill": "bernoulli_streamline_energy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2022_8f8513_6",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_8f85139ea749",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "6",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pipe_head_loss_networks",
+     "w": 0.6
+    },
+    {
+     "skill": "bernoulli_streamline_energy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2022_8f8513_7",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_8f85139ea749",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "7",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_energy_equation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2022_8f8513_8",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_8f85139ea749",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "8",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mach_number_regimes",
+     "w": 0.6
+    },
+    {
+     "skill": "speed_of_sound_compressibility",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_ese2022_8f8513_9",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_8f85139ea749",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "9",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_momentum_equation",
+     "w": 0.5
+    },
+    {
+     "skill": "mach_number_regimes",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_other_9c3c7b_1",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_9c3c7b4f68d0",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "von_karman_momentum_integral",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2023_9e30e5_1_a",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_9e30e5451afe",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_mse2023_9e30e5_s1",
+   "tests": [
+    {
+     "skill": "buckingham_pi_count",
+     "w": 0.5
+    },
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2023_9e30e5_1_b",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_9e30e5451afe",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "1(b)",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_mse2023_9e30e5_s1",
+   "tests": [
+    {
+     "skill": "similitude_geometric_kinematic_dynamic",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2023_9e30e5_2",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_9e30e5451afe",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2023_9e30e5_3",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_9e30e5451afe",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "3",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "buoyancy_floating_stability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2023_9e30e5_4",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_9e30e5451afe",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 0.5
+    },
+    {
+     "skill": "buoyancy_floating_stability",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2023_9e30e5_5",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_9e30e5451afe",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "5",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "differential_mass_momentum",
+     "w": 0.6
+    },
+    {
+     "skill": "material_derivative_acceleration",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_1",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "material_derivative_acceleration",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_2",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "differential_mass_momentum",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_5_a",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_aca8f5_s5",
+   "tests": [
+    {
+     "skill": "differential_mass_momentum",
+     "w": 0.5
+    },
+    {
+     "skill": "velocity_potential",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_5_b",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_aca8f5_s5",
+   "tests": [
+    {
+     "skill": "differential_mass_momentum",
+     "w": 0.5
+    },
+    {
+     "skill": "velocity_potential",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_5_c",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_aca8f5_s5",
+   "tests": [
+    {
+     "skill": "differential_mass_momentum",
+     "w": 0.5
+    },
+    {
+     "skill": "velocity_potential",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_6",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "flow_lines_motion_features",
+     "w": 0.5
+    },
+    {
+     "skill": "differential_mass_momentum",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_8",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "velocity_potential",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_10",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stream_function",
+     "w": 0.5
+    },
+    {
+     "skill": "velocity_potential",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_11",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stream_function",
+     "w": 0.5
+    },
+    {
+     "skill": "velocity_potential",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_12",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "velocity_potential",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_13",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "13",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "differential_mass_momentum",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_14",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "14",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stream_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_qs",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "qs",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cylinder_doublet_circulation",
+     "w": 0.5
+    },
+    {
+     "skill": "differential_mass_momentum",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2022_b1b3d1_1",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_b1b3d19b1809",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rigid_body_motion_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2022_b1b3d1_2",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_b1b3d19b1809",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "2",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stream_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2022_b1b3d1_3",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_b1b3d19b1809",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "3",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rigid_body_motion_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2022_b1b3d1_4",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_b1b3d19b1809",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2022_b1b3d1_5",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_b1b3d19b1809",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "5",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cylinder_doublet_circulation",
+     "w": 0.6
+    },
+    {
+     "skill": "bernoulli_streamline_energy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2022_b1b3d1_6",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_b1b3d19b1809",
+   "exam": "MSE",
+   "year": 2022,
+   "number": "6",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reynolds_transport_mass",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ccce1c_1",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ccce1c61c9d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_momentum_equation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ccce1c_2",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ccce1c61c9d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_momentum_equation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ccce1c_3",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ccce1c61c9d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_momentum_equation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ccce1c_4",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ccce1c61c9d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_momentum_equation",
+     "w": 0.6
+    },
+    {
+     "skill": "bernoulli_streamline_energy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ccce1c_5",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ccce1c61c9d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reynolds_transport_mass",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ccce1c_6",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ccce1c61c9d7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "integral_energy_equation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ce8fd1_1",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ce8fd106aee6",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fluid_density_specific_weight",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ce8fd1_2",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ce8fd106aee6",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fluid_density_specific_weight",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ce8fd1_3",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ce8fd106aee6",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "newton_viscosity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ce8fd1_4",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ce8fd106aee6",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "newton_viscosity",
+     "w": 0.7
+    },
+    {
+     "skill": "similitude_geometric_kinematic_dynamic",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ce8fd1_5",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ce8fd106aee6",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "newton_viscosity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ce8fd1_6",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ce8fd106aee6",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "newton_viscosity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_ce8fd1_8",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ce8fd106aee6",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2024_e0f2c5_1_a",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_e0f2c507a073",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_mse2024_e0f2c5_s1",
+   "tests": [
+    {
+     "skill": "buckingham_pi_count",
+     "w": 0.4
+    },
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2024_e0f2c5_1_b",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_e0f2c507a073",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_mse2024_e0f2c5_s1",
+   "tests": [
+    {
+     "skill": "similitude_geometric_kinematic_dynamic",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2024_e0f2c5_2",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_e0f2c507a073",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pascal_pressure_variation",
+     "w": 0.7
+    },
+    {
+     "skill": "fluid_density_specific_weight",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2024_e0f2c5_3",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_e0f2c507a073",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "3",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "buoyancy_floating_stability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2024_e0f2c5_4",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_e0f2c507a073",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "plane_surface_centre_of_pressure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_mse2024_e0f2c5_5",
+   "course_id": "MEX13",
+   "source_kind": "pyq",
+   "from_source": "src_e0f2c507a073",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "5",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "differential_mass_momentum",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_1_a",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_f8c63ef09b97",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_f8c63e_s1",
+   "tests": [
+    {
+     "skill": "similitude_geometric_kinematic_dynamic",
+     "w": 0.6
+    },
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_2",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_f8c63ef09b97",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 0.7
+    },
+    {
+     "skill": "buckingham_pi_count",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_3",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_f8c63ef09b97",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "buckingham_pi_count",
+     "w": 0.3
+    },
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 0.7
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_4",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_f8c63ef09b97",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "buckingham_pi_count",
+     "w": 0.4
+    },
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_5_a",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_f8c63ef09b97",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_f8c63e_s5",
+   "tests": [
+    {
+     "skill": "buckingham_pi_count",
+     "w": 0.4
+    },
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_5_b",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_f8c63ef09b97",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_f8c63e_s5",
+   "tests": [
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_6",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_f8c63ef09b97",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pi_groups_repeating_variables",
+     "w": 0.7
+    },
+    {
+     "skill": "buckingham_pi_count",
+     "w": 0.3
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex13_tutorial_1579d3_9",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "hydrostatic force on a semi-cylindrical indentation"
+  },
+  {
+   "id": "q_mex13_tutorial_1579d3_10",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_1579d34fe802",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "moment on a quarter-cylinder revolving gate about its pivot"
+  },
+  {
+   "id": "q_mex13_tutorial_aca8f5_7",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_aca8f5a47ae1",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "circulation as a line integral around a closed curve"
+  },
+  {
+   "id": "q_mex13_tutorial_ce8fd1_7",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_ce8fd106aee6",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "surface tension and capillary rise between tubes"
+  },
+  {
+   "id": "q_mex13_tutorial_f8c63e_1_b",
+   "course_id": "MEX13",
+   "source_kind": "tutorial",
+   "from_source": "src_f8c63ef09b97",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex13_tutorial_f8c63e_s1",
+   "missing": "power from drag force and speed"
+  }
+ ]
+}

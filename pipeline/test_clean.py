@@ -25,6 +25,25 @@ class CleanTest(unittest.TestCase):
         self.assertNotIn(ROLL, out)
         self.assertIn("Heap sort", out)
 
+    def test_name_with_equals_removed_but_code_kept(self):
+        out = clean("Name = Somebody\nname = input()\n")
+        self.assertNotIn("Somebody", out)
+        self.assertIn("name = input()", out)
+
+    def test_lab_cover_names_removed_but_content_kept(self):
+        roll_lower = ROLL.lower()
+        # placeholder "names" (NATO alphabet words), never real ones
+        page = (f"**LAB REPORT**\nSubmitted by\nAlfa Bravo\nCharlie Delta\n{roll_lower} Echo Foxtrot\n{ROLL}(Golf Hotel), {ROLL}(India Juliett)\n"
+                "**Name** = Kilo Lima\nGroup Members:\nMike November\n\nAim\nVenturi Meter calibration with Bernoulli equation\n"
+                f"| Members = | Oscar Papa ({ROLL})<br>Quebec Romeo ({ROLL}) |\n| <u>Name :-</u> | Sierra | {ROLL} |\n"
+                f"Mail [tango\\{AT}dept.example.org] or [tango\\\\_x{AT}dept.example.org]\n")
+        out = clean(page)
+        for name in ("Alfa", "Charlie", "Echo Foxtrot", "Golf", "India Juliett", "Kilo", "Mike", roll_lower, "Oscar Papa",
+                     "Quebec Romeo", "Sierra", "tango"):
+            self.assertNotIn(name, out)
+        for kept in ("LAB REPORT", "Aim", "Venturi Meter calibration with Bernoulli equation"):
+            self.assertIn(kept, out)
+
 
 if __name__ == "__main__":
     unittest.main()
