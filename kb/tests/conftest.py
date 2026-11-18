@@ -16,8 +16,6 @@ def test_dsn():
     with admin:
         admin.execute("DROP DATABASE IF EXISTS kb_test WITH (FORCE)")
         admin.execute("CREATE DATABASE kb_test")
-    with psycopg.connect(TEST_DSN, autocommit=True) as c:
-        c.execute("CREATE EXTENSION IF NOT EXISTS age")  # the server's search_path names ag_catalog, which a new database lacks
     yield TEST_DSN
     with psycopg.connect(ADMIN, autocommit=True) as admin:
         admin.execute("DROP DATABASE IF EXISTS kb_test WITH (FORCE)")

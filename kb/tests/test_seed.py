@@ -1,5 +1,5 @@
-"""kg/<graph>/seed/kg.seed.gz: one whole graph in one file (kg/load_pg.py export_seed and load_seed).
-kg/common/seed holds the first year and the IDE/HSS pool, loaded once; the cs and me seeds load on top of it.
+"""kg/seed/kg.seed.gz: every graph in one file, one block per graph in load order (kg/load_pg.py export_seed and load_seed).
+The common block holds the first year and the IDE/HSS pool, loaded once; the cs and me blocks load on top of it.
 
 - It is anonymous: no private term (.anonymity-local, substring match like scripts/anonymity-check.sh, which skips this
   binary file), no real course code, no email.
@@ -8,6 +8,8 @@ kg/common/seed holds the first year and the IDE/HSS pool, loaded once; the cs an
 - common, cs and me load into one database with no key clash; cs and me refuse to load without common; a cs reset leaves
   common; common refuses a reset under cs; an ME student's courses reach ME and first-year skills (test database
   kb_test, tests/conftest.py; skipped when down).
+- The whole file loads into an empty database in one go and exports back to the same bytes; reloading one graph leaves
+  the others' counts alone.
 """
 import gzip
 import json
@@ -18,18 +20,19 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-SEED = REPO / "kg" / "cs" / "seed" / "kg.seed.gz"  # the CSE graph (D014)
+SEED = REPO / "kg" / "seed" / "kg.seed.gz"
 sys.path.insert(0, str(REPO / "kg"))
 
 pytestmark = pytest.mark.skipif(not SEED.exists(), reason="no seed exported")
 
 
-def seed_path(graph):
-    return REPO / "kg" / graph / "seed" / "kg.seed.gz"
+GRAPHS = ("common", "cs", "me", "founder", "design")
 
 
 def seed_text(graph="cs"):
-    return gzip.decompress(seed_path(graph).read_bytes()).decode("utf-8")
+    """One graph's block of the seed."""
+    blocks = gzip.decompress(SEED.read_bytes()).decode("utf-8").split("\\. graph ")[1:]
+    return next(b.split("\n", 1)[1] for b in blocks if b.split("\n", 1)[0] == graph)
 
 
 @pytest.mark.parametrize("graph", ["cs", "me", "common"])
@@ -102,15 +105,13 @@ def test_seed_has_slots_and_ltpc():
     assert ltpc["CSX29"] == "3-0-0-3" and all(v != r"\N" for k, v in ltpc.items() if not k.startswith(("x_", "des_", "fnd_")))
 
 
-def test_seeds_share_a_database(test_dsn, monkeypatch):
+def test_seeds_share_a_database(test_dsn):
     psycopg = pytest.importorskip("psycopg")
     from kb.db import migrate
-    import load_pg
     from load_pg import load_seed
 
     def load(graph, **kw):
-        monkeypatch.setattr(load_pg, "GRAPH", graph)
-        return load_seed(c, seed_path(graph), **kw)
+        return load_seed(c, SEED, only=[graph], **kw)[graph]
 
     def count(graph):
         return c.execute("SELECT count(*) FROM kg_nodes WHERE graph = %s", (graph,)).fetchone()[0]
@@ -172,14 +173,43 @@ def test_seeds_share_a_database(test_dsn, monkeypatch):
     c.close()
 
 
-@pytest.mark.parametrize("graph", ["cs", "me", "common", "founder", "design"])
+@pytest.mark.parametrize("graph", GRAPHS)
 def test_seed_holds_only_its_graph(graph):
-    """Graphs share one database (kb/migrations/007): every node in a graph's seed is tagged with that graph."""
-    path = seed_path(graph)
+    """Graphs share one database (kb/migrations/007): every node in a graph's block is tagged with that graph."""
     lines, table = [], None
-    for line in gzip.decompress(path.read_bytes()).decode("utf-8").splitlines():
+    for line in seed_text(graph).splitlines():
         if line.startswith(r"\. "):
             table = line.split()[1]
         elif table == "kg_nodes":
             lines.append(line)
     assert lines and {l.split("\t")[-1] for l in lines} == {graph}
+
+
+def test_seed_order():
+    text = gzip.decompress(SEED.read_bytes()).decode("utf-8")
+    assert [l.split()[2] for l in text.splitlines() if l.startswith(r"\. graph ")] == list(GRAPHS)
+
+
+def test_seed_round_trip(test_dsn, tmp_path):
+    """The whole file fills an empty database in one go, every edge lands in its block's graph (kb/migrations/010),
+    the database exports back to the same bytes, and reloading founder leaves every other graph alone."""
+    psycopg = pytest.importorskip("psycopg")
+    from kb.db import migrate
+    from load_pg import export_seed, load_seed
+
+    def counts():
+        return dict(c.execute("SELECT graph, count(*) FROM kg_nodes GROUP BY 1").fetchall()), \
+            dict(c.execute("SELECT graph, count(*) FROM kg_edges GROUP BY 1").fetchall())
+
+    c = psycopg.connect(test_dsn)
+    c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
+    migrate(c)
+    loaded = load_seed(c, SEED)
+    assert list(loaded) == list(GRAPHS)
+    nodes, edges = counts()
+    assert nodes == {g: loaded[g]["kg_nodes"] for g in GRAPHS} and edges == {g: loaded[g]["kg_edges"] for g in GRAPHS}
+    export_seed(c, tmp_path / "again.gz")
+    assert gzip.decompress((tmp_path / "again.gz").read_bytes()) == gzip.decompress(SEED.read_bytes())  # header names the file
+    load_seed(c, SEED, only=["founder"], reset=True)
+    assert counts() == (nodes, edges)
+    c.close()

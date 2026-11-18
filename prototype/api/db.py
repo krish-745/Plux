@@ -21,8 +21,7 @@ MIGRATIONS = ROOT / "kb" / "migrations"
 GRAPHS = ("common", "cs", "me", "founder", "design")  # load order: cs and me sit on common
 
 
-def seed_path(graph: str):
-    return ROOT / "kg" / graph / "seed" / "kg.seed.gz"
+SEED = ROOT / "kg" / "seed" / "kg.seed.gz"  # every graph, in load order (tech-1's kg-retrieval-plan step 2)
 
 P1_SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_shown (
@@ -139,20 +138,19 @@ def graph_loaded(graph: str | None = None) -> bool:
         return bool(cur.fetchone()["x"])
 
 
-def load_graph(graph: str = "cs") -> dict:
-    """Fill one graph's kg_* rows from its seed (tech-1's load_seed, one transaction). A reset drops the volume
-    (`up.sh reset`), since common can't be emptied while cs or me sits on it."""
-    lp = _load_pg(graph)
+def load_graphs(graphs: list[str]) -> dict:
+    """Fill these graphs' kg_* rows from the seed (tech-1's load_seed, one transaction, load order kept). A reset drops
+    the volume (`up.sh reset`), since common can't be emptied while cs or me sits on it."""
+    lp = _load_pg(graphs[0])
     with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
-        counts = lp.load_seed(conn, seed_path(graph))
-        conn.commit()
-    return counts
+        return lp.load_seed(conn, SEED, only=graphs)
 
 
 def ensure_ready() -> dict:
-    """Load every graph that isn't in the database yet, in GRAPHS order (common first). Returns {graph: {table: rows}}."""
+    """Load every graph that isn't in the database yet (common first). Returns {graph: {table: rows}}."""
     migrate()
-    return {g: load_graph(g) for g in GRAPHS if not graph_loaded(g)}
+    missing = [g for g in GRAPHS if not graph_loaded(g)]
+    return load_graphs(missing) if missing else {}
 
 
 def reset_p1_tables() -> None:
