@@ -34028,6 +34028,915 @@
       "status": "proposed"
     },
     {
+      "id": "q_csx17_ese2019_bf22ce_1_a",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 6,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_1_b",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_1_c",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_1_d",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_2_a",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_2_d",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "long",
+      "marks": 10,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_3_a",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_3_b",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_3_c",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "proof",
+      "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_3_d",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_3_e",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2019_bf22ce_3_f",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_a",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_b",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_c",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_d",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_e",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_f",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_h",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_j",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_k",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_l",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_m",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_1_n",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_2_a",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_2_b",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_2_c",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_mse2019_322334_2_d",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_1",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_2",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_3",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_4",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_5",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_6",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_8_a",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_8_b",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_9_a",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_9_b",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_10",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_12_a",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_12_b",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_12_c",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_13",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese2022_cdff1d_14",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q2",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q3",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q5",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q6",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q7",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q10",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q13",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q14",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q15",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q16",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q17",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q18",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q19",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_q20",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_21",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_22",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_23",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_24",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_25",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "short",
+      "marks": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_26",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "long",
+      "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_27",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "long",
+      "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_ese_2f7867_28",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "long",
+      "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_1",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_2",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_3",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_4",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_5",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_6",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_7",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_8",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_9",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_11",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_12",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_13",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_14",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_15",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_16",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_17",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_18",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_19",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_20",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_other_1dda4d_22",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_6",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_7",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "msq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_8",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_9",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_10",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "msq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_13",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_14",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_20",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_21",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_22",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_23",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_25",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_26",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_27",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "q_csx17_quiz_e251b3_28",
+      "type": "question",
+      "course_id": "CSX17",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 1,
+      "status": "proposed"
+    },
+    {
       "id": "q_csx17_mse2024_b1f467_1",
       "type": "question",
       "course_id": "CSX17",
@@ -49169,6 +50078,468 @@
       "status": "proposed"
     },
     {
+      "id": "n_mex03_2a8bf4_225f2d69",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Casting process introduction and definition",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_6f15ee59",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Mould terminology: flask, core, gate, riser",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_becc38d6",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Sand casting steps and pattern functions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_113383f1",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Types of patterns",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_5d78fed9",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Pattern allowances and alloy solidification",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_3499de01",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Moulding sand types and properties",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_c56cc271",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Moulding sand composition and moisture",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3afeea_7204162b",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Lathe introduction and classification",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3afeea_5945122a",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Lathe tool-work motions and size",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3afeea_a86db68b",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Turning operations: straight and step turning",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3afeea_b0f9b948",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Thread cutting principle and exercise questions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_4f32f3e0",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Sheet metal processes and terminology",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_72f52f19",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Punch, die and clearance: cutting analysis",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_c06503fe",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Perforating, notching, slitting and trimming",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_48c527c3",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Shaving, squeezing, coining and spinning",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_ca6bec49",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Hand tools for marking and cutting",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_ad39948a",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Rectangular box with lid job",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_ab6d5483",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Soldering: solders, tools, capillary action, safety",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_b1b8015f",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Soldering defects and applications",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_2221933b",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Welding, soldering and brazing comparison",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_4da032_ff01ca27",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "CNC offsets, program start and profile example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_4da032_94c6d230",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "G and M code milling program example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_4f4cd7_e762df2d",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Indexing head and indexing mechanism",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_5bb4ea_7ca8a449",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Five basic weld joint designs",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_808b9e_53332a3d",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Sheet metal marking, cutting and holding tools",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_808b9e_78fc6c87",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Sheet metal operations, procedure and merits",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_8e7a91_bbf0e6d7",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Moulding tools: shovel, rammer, trowel",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_8e7a91_eeb78e93",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Gating layout, casting terminology and sand",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_8e7a91_27cb7876",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Completing the sand mould procedure",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_afcdae97",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Green sand casting materials and equipment",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_6bffaa17",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Steps of the casting process",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_9ab166f6",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Casting terminology: gate, riser, sprue",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_dcf763e2",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Pattern types, materials and allowances",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_e1ef331e",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Solidification shrinkage and riser design",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_3c509c2f",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Moulding sand composition and binders",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_1feea77d",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Gating system types for castings",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_b3914026",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Casting defect figures and impurity prevention",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_d839020d",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Casting defect categories overview",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_e04137c7",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Mismatch and mould shift defect",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_7996eddb",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Misrun and cold shut defects",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_a4533e8a",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Shrinkage cavity defect and remedies",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_89b253be",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Blow holes from mould gases",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_2bdb668b",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Porosity from trapped gas",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_21851fc6",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Inclusions in cast metal",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_3c42dc47",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Hot tears and hot cracking",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_00756ae3",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Metal penetration into sand",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_780cc1ad",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Pin holes from gas cavities",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_5f224fce",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Swell from localized metal pressure",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_338c3e94",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Drop defect from cope fall",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_3c613788",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Fins and flashes at parting line",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_a2122b51",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Rat tails and buckles in sand",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_e9fb52e4",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Warpage from uneven solidification",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_7408bbe8",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Cracked casting from solid shrinkage",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_f6a36b89",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Bent or twisted casting from cooling",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_fddc5a89",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Open blows and blow holes",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_d262ceb3",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Fusion of sand onto casting",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_e07e02b9",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Runout of molten metal",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_b984caeb",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Crack from locked stresses",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c3d666_e81b083a",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Bolt machining objectives and operations",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c3d666_f3bd97c3",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Lathe procedure for turning and threading",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c3d666_9014f286",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Milling indexing and machine specifications",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c48d2f_c0d28230",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Arc welding objective, process and equipment",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c48d2f_acf40eff",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "V-butt arc welding procedure and precautions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c50365_75df021f",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Machine and work coordinate systems",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c50365_5ccf8e13",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "CNC program input and address letters",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c50365_9d2e6c28",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Important G and M codes with example",
+      "status": "proposed"
+    },
+    {
       "id": "n_mex04_699a1f_ef3f23f0",
       "type": "note",
       "course_id": "MEX04",
@@ -51350,6 +52721,1203 @@
       "type": "note",
       "course_id": "PHX01",
       "title": "Angular momentum and the inertia tensor",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_01cc6e_a26304d3",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Data munging defined",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_01cc6e_8fa71262",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Where data comes from",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_01cc6e_46207ae8",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Cleaning raw data and artifacts",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_01cc6e_2c710331",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Unifying units, names, dates and money",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_01cc6e_da211ffc",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Imputing missing values",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_01cc6e_7b60a08c",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Outlier detection in data",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_2f46a848",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Comments, names and indentation",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_9174422a",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Booleans, truthiness and logical operators",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_613aaed9",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Numbers and string operations",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_de1f60f1",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Tuples: indexing, joining, membership",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_ba2d1a58",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Sets and set operations",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_27063b72",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Dictionaries: read, update, remove",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_acfaea6c",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Lists: indexing, mutation and methods",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_084c4d2f",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "List exercise with append and insert",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_3a177614",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Checking and converting variable types",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_8e125537",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "if, elif, else and ternary expressions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_c7a77089",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "For loops over collections, with break",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_9ef9ea3c",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "continue, range() and for-else",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_955b4b65",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "while loops with break, continue, else",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_7c4212b0",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Nested loops and credit exercise",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_c3586d4a",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Functions: defaults, return and input",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_38c66c38",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Importing variables from a module",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_06e9829a",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Primality check exercise with sqrt",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_f99911ef",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Core Python libraries for data science",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_9b65bf89",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Python classes, objects and self",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_f0666666",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Stacks: LIFO class and exercises",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_961d3ff0",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Queues: FIFO class and exercises",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_66957f63",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Linked list concept and nodes",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_0c473dd7",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "LinkedList class: insert, search, delete",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_4e6ea0_ecc5a2cd",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Linked list exercise: reversing a list",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_716542_cdaa178c",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Why data matters and what it enables",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_716542_530070ec",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Where data comes from and datafication",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_716542_9fbe1bb5",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "What data science is and skill sets",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_716542_5ae4ca88",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Data scientist mindset and asking good questions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_716542_893edaa1",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Questions about sports and demographic data",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_716542_a87b7ca8",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Questions about movie data",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_716542_e902d294",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "NYC taxi data and driver questions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_321dd0b9",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Random variables as functions on outcomes",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_b6d20278",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Random variable examples, exercises and types",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_cf1b7527",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Variance and standard deviation with practice",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_acd23544",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Discrete probability distributions and PMF",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_66f56f2f",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "PMF example table and CDF",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_9b7b5d79",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Worked PMF examples: ships and dice",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_3b18cfc1",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Joint probability distribution definition",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_3cf4785d",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Joint pens example with code",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_b58bea91",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Joint density and marginal distributions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_b436f393",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Marginal distribution examples and code",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_ddb9a166",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Discrete uniform distribution and its moments",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_6ce8200e",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Bernoulli trials and binomial distribution",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_72058b1d",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Binomial probabilities, mean and variance",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_3ac1c3ec",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Simulating and applying binomial draws",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_28c336a0",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "How n and p shape the binomial",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_3402e2ab",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Symmetric binomial shapes for large n",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_5517adfc",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Multinomial distribution definition and example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_ba13a079",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Simulating multinomial counts and plotting",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_fe09e158",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Negative binomial: trials until k successes",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_3a2b20e3",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Simulating negative binomial draws",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_ff41a84e",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Geometric distribution and simulated first success",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_c819b7f6",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Uniform distribution density and example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_1d74e1ed",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Normal distribution pdf and properties",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_89fe23a5",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Normal curve areas and 68-95-99.7 rule",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_e15eaf32",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "68-95-99.7 rule with real data",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_92abfe76",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "SAT example and standard normal Z",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_0d6425e9",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Z-table lookups and practice problem",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_177fc802",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Worked answers to normal problems",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_bf38c037",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Normal model for gauges and data checks",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_00352d9e",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Normal approximation to binomial: thumb rule",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_6a38dfe5",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Continuity correction for binomial approximation",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_e17baf44",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Applying normal approximation to binomial",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_a9aa09e7",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Gamma function and its properties",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_6fd9e013",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Exponential distribution from Poisson waiting times",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_4661e38b",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Gamma distribution pdf and shapes",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_0d0eb527",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Gamma waiting times and chi-squared distribution",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_77ffd6e5",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Introduction to machine learning",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_e820d70b",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Machine learning definition and framework",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_a0c9d62b",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "ML categories, regression and classification",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_05ac6a6e",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Unsupervised learning and clusters",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_65734fca",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Linear hypothesis and cost function",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_d80f189b",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Supervised learning: regression and classification",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_ba40e973",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Regression fits and classification separators",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_13608e09",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Generalization and model complexity",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_0b2b0664",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Unsupervised learning: clustering and reduction",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_216bc549",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Feature vectors and distance measures",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_5130a605",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Nearest neighbour method basics",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_3b7b1487",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "K-nearest neighbours: voting rule",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_5e8d3336",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "K-nearest neighbours: effect of K",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_d0f2359b",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "K-NN regression with small K",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_32e4d133",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "K-NN regression by averaging",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_da664937",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Distance methods summary and preview",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_128995ef",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "KNN code and decision boundary plot",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_99fae7bf",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Decision tree intro: asking questions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_8a4af586",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Decision tree example on 2D data",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_7b09c1b8",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Real-life decision flowcharts and profit",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_264b268a",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Car purchase decision tree example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_e80a32b5",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Tennis play decision tree example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_a3c35480",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Building the tennis tree: outlook first",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_1795b8c7",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Entropy and information gain",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_7827f1ac",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Tennis decision tree recap",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_4707dfe5",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Choosing the root by information gain",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_ed97ffcf",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Growing the tree: next split",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_020c5f92",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Level-two split by information gain",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_4f7e12ab",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Level-two right node split",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_7233b1af",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Stopping criteria and learning algorithm",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_e3072660",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Overfitting and decision tree pruning",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_0166c5c8",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Decision tree variants and trade-offs",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_7d45c6ee",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Learning as regularized risk minimization",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_bbb0416d",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Hyperplane fits and squared loss",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_d82fce5c",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Linear regression model in matrix form",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_469f7394",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Least squares closed-form solution",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_74eb27ae",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Ridge regression and weight shrinkage",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_abc7c5fd",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Linear regression pros, cons and extensions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_af80b91c",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Unsupervised learning as reconstruction optimisation",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_04eaed51",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Likelihood of i.i.d. data",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_bd308f9a",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Log-likelihood and maximum likelihood",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_da230105",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Parameter estimation and likelihood curves",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_179435c1",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "MLE as negative log-likelihood minimisation",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_f3b6e9bc",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "MLE worked example: coin tosses",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_953623c2",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Priors combined with likelihood via Bayes",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_b5489f10",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "MAP estimation with a Beta prior",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_9b61e5c6",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Bayesian inference as online updating",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_6f91d8d8",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Probabilistic linear regression: MLE versus MAP",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_77adb7c4",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Choosing a model: Occam and bias-variance",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_892cdca6",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Baseline models and classifier confusion matrix",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_57ecd803",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Accuracy, precision, recall and F-score",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_511912b7",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Balanced classifiers and disease example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_c0127702",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Confusion matrix and error types",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_272303e8",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "ROC curves and multiclass evaluation",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_7445b219",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Error histograms, MSE and evaluation pipeline",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_abd2505f",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Train and test splits, error measures, cross-validation",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_c1b3eb07",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Choosing a learning method and clustering families",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_30b900b7",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Association, dimensionality reduction and real-world examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_ed7365ec",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "K-means imports, overview and algorithm steps",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_12e2a746",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Worked k-means examples two and three",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_365b43d4",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "K-means Python programs on blobs and iris",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_000debb9",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Elbow method for choosing K",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_2d7583db",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "DBSCAN concepts, neighbourhoods and algorithm",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_12d82415",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "DBSCAN worked example and key terms",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_81ce41d9",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "DBSCAN Python on blobs and iris",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_1da38b70",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Plotting DBSCAN clusters and choosing eps",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_45ea875c",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Dimensionality problem and dimension reduction",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_18d5c338",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "PCA purpose and machine learning target functions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_62eb95e6",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "PCA applications and scikit-learn code examples",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_c007c27e",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Steps of PCA and feature standardisation",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_f2a9ba10",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Covariance and variance of features",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_36a4b889",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Covariance matrix example and eigendecomposition",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_ed5b9118",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Choosing components from variance and eigenvalues",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_7c5dd4dd",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Principal components, PCA steps and variance share",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_37e23379",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Worked PCA example on two features",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_04568390",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Eigenvectors of a two-feature covariance matrix",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_004f5d18",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Mean-adjusted projection and reconstruction with PCA",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_70ee96b6",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "PCA on gene expression and leukemia data",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_8c0b8ad0",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "PCA versus ICA and ICA assumptions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_8dd7dca4",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "GMM motivation and K-means limits",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_7163041d",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "GMM as a mixture of Gaussians",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_d59feab2",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "GMM initialisation and EM steps",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_8f4d0187",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "GMM convergence on two-cluster data",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_858b6108",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "One-dimensional GMM example with three components",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_27ddffbc",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Two-dimensional GMM clustering on blobs",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_2f5be30e",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "GMM for bimodal feature engineering",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_9fc5174b",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Splitting bookstore quantity with GMM",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_cf22e361",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "GMM versus K-means for penguin species",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_45e34005",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Penguin GMM component probabilities",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_00572099",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "GMM for anomaly detection",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_94d330_ea89ff3e",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Wine dataset anomaly detection with GMM",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_a40ac0_2e7d9f61",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Population, sample and the sampling process",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_a40ac0_6f0f25f7",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Sampling frames: types and problems",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_a40ac0_4d013a32",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Probability sampling and simple random sampling",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_a40ac0_204713de",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Systematic sampling with a random start",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_a40ac0_c179f621",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Stratified sampling by strata",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_a40ac0_5a2a5f1d",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Multistage, multiphase and cluster sampling",
+      "status": "proposed"
+    },
+    {
+      "id": "n_csx17_a40ac0_6f48e942",
+      "type": "note",
+      "course_id": "CSX17",
+      "title": "Quota, convenience and snowball sampling",
       "status": "proposed"
     },
     {
@@ -104655,6 +107223,690 @@
       "to": "n_phx01_6e941a_beb1a6a2"
     },
     {
+      "from": "q_csx17_ese2019_bf22ce_1_a",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_1_b",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_1_c",
+      "type": "tests",
+      "to": "test_normal_mean",
+      "w": 0.6
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_1_c",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 0.4
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_1_d",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_2_a",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 0.6
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_2_a",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 0.4
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_2_d",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 0.6
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_2_d",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 0.4
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_3_a",
+      "type": "tests",
+      "to": "conditional_probability_bayes",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_3_b",
+      "type": "tests",
+      "to": "ds_naive_bayes",
+      "w": 0.6
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_3_b",
+      "type": "tests",
+      "to": "conditional_probability_bayes",
+      "w": 0.4
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_3_c",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 0.5
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_3_c",
+      "type": "tests",
+      "to": "conditional_probability_bayes",
+      "w": 0.5
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_3_d",
+      "type": "tests",
+      "to": "maximum_likelihood",
+      "w": 0.7
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_3_d",
+      "type": "tests",
+      "to": "expectation_variance",
+      "w": 0.3
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_3_e",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2019_bf22ce_3_f",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_a",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_b",
+      "type": "tests",
+      "to": "probability_axioms",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_c",
+      "type": "tests",
+      "to": "expectation_variance",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_d",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_e",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_f",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_h",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_j",
+      "type": "tests",
+      "to": "ds_decision_trees",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_k",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_l",
+      "type": "tests",
+      "to": "point_estimation_unbiased",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_m",
+      "type": "tests",
+      "to": "confidence_intervals",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_1_n",
+      "type": "tests",
+      "to": "cdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_2_a",
+      "type": "tests",
+      "to": "central_limit_theorem",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_2_b",
+      "type": "tests",
+      "to": "test_normal_mean",
+      "w": 0.7
+    },
+    {
+      "from": "q_csx17_mse2019_322334_2_b",
+      "type": "tests",
+      "to": "hypotheses_errors",
+      "w": 0.3
+    },
+    {
+      "from": "q_csx17_mse2019_322334_2_c",
+      "type": "tests",
+      "to": "ds_kmeans",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_mse2019_322334_2_d",
+      "type": "tests",
+      "to": "confidence_intervals",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_1",
+      "type": "tests",
+      "to": "cdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_2",
+      "type": "tests",
+      "to": "cdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_3",
+      "type": "tests",
+      "to": "test_normal_mean",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_4",
+      "type": "tests",
+      "to": "chi_square_tests",
+      "w": 0.6
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_4",
+      "type": "tests",
+      "to": "hypotheses_errors",
+      "w": 0.4
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_5",
+      "type": "tests",
+      "to": "confidence_intervals",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_6",
+      "type": "tests",
+      "to": "ds_naive_bayes",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_8_a",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_8_b",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_9_a",
+      "type": "tests",
+      "to": "ds_decision_trees",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_9_b",
+      "type": "tests",
+      "to": "ds_decision_trees",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_10",
+      "type": "tests",
+      "to": "eigenvalues_eigenvectors",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_12_a",
+      "type": "tests",
+      "to": "ds_kmeans",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_12_b",
+      "type": "tests",
+      "to": "ds_kmeans",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_12_c",
+      "type": "tests",
+      "to": "ds_kmeans",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_13",
+      "type": "tests",
+      "to": "adjacency_matrix",
+      "w": 0.6
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_13",
+      "type": "tests",
+      "to": "graph_terminology",
+      "w": 0.4
+    },
+    {
+      "from": "q_csx17_ese2022_cdff1d_14",
+      "type": "tests",
+      "to": "eigenvalues_eigenvectors",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q2",
+      "type": "tests",
+      "to": "ds_gmm",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q3",
+      "type": "tests",
+      "to": "ds_gmm",
+      "w": 0.5
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q3",
+      "type": "tests",
+      "to": "ds_kmeans",
+      "w": 0.5
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q5",
+      "type": "tests",
+      "to": "ds_pca",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q6",
+      "type": "tests",
+      "to": "ds_pca",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q7",
+      "type": "tests",
+      "to": "ds_kmeans",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q10",
+      "type": "tests",
+      "to": "ds_dbscan",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q13",
+      "type": "tests",
+      "to": "ds_gmm",
+      "w": 0.6
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q13",
+      "type": "tests",
+      "to": "maximum_likelihood",
+      "w": 0.4
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q14",
+      "type": "tests",
+      "to": "expectation_variance",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q15",
+      "type": "tests",
+      "to": "ds_knn",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q16",
+      "type": "tests",
+      "to": "ds_decision_trees",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q17",
+      "type": "tests",
+      "to": "python_basics",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q18",
+      "type": "tests",
+      "to": "python_basics",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q19",
+      "type": "tests",
+      "to": "ds_knn",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_q20",
+      "type": "tests",
+      "to": "probability_axioms",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_21",
+      "type": "tests",
+      "to": "ds_gmm",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_22",
+      "type": "tests",
+      "to": "ds_pca",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_23",
+      "type": "tests",
+      "to": "ds_pca",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_24",
+      "type": "tests",
+      "to": "ds_kmeans",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_25",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_26",
+      "type": "tests",
+      "to": "ds_decision_trees",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_27",
+      "type": "tests",
+      "to": "ds_linear_regression",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_ese_2f7867_28",
+      "type": "tests",
+      "to": "data_science_process",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_1",
+      "type": "tests",
+      "to": "probability_axioms",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_2",
+      "type": "tests",
+      "to": "probability_axioms",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_3",
+      "type": "tests",
+      "to": "probability_axioms",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_4",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_5",
+      "type": "tests",
+      "to": "probability_axioms",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_6",
+      "type": "tests",
+      "to": "data_cleaning_pandas",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_7",
+      "type": "tests",
+      "to": "data_cleaning_pandas",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_8",
+      "type": "tests",
+      "to": "data_cleaning_pandas",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_9",
+      "type": "tests",
+      "to": "data_cleaning_pandas",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_11",
+      "type": "tests",
+      "to": "ds_population_sample",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_12",
+      "type": "tests",
+      "to": "ds_population_sample",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_13",
+      "type": "tests",
+      "to": "ds_population_sample",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_14",
+      "type": "tests",
+      "to": "ds_population_sample",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_15",
+      "type": "tests",
+      "to": "ds_population_sample",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_16",
+      "type": "tests",
+      "to": "central_limit_theorem",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_17",
+      "type": "tests",
+      "to": "central_limit_theorem",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_18",
+      "type": "tests",
+      "to": "central_limit_theorem",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_19",
+      "type": "tests",
+      "to": "central_limit_theorem",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_20",
+      "type": "tests",
+      "to": "central_limit_theorem",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_other_1dda4d_22",
+      "type": "tests",
+      "to": "expectation_variance",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_6",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 0.6
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_6",
+      "type": "tests",
+      "to": "probability_axioms",
+      "w": 0.4
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_7",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_8",
+      "type": "tests",
+      "to": "expectation_variance",
+      "w": 0.5
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_8",
+      "type": "tests",
+      "to": "probability_axioms",
+      "w": 0.5
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_9",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_10",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_13",
+      "type": "tests",
+      "to": "expectation_variance",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_14",
+      "type": "tests",
+      "to": "pmf_pdf",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_20",
+      "type": "tests",
+      "to": "ds_knn",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_21",
+      "type": "tests",
+      "to": "ds_knn",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_22",
+      "type": "tests",
+      "to": "ds_decision_trees",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_23",
+      "type": "tests",
+      "to": "ds_decision_trees",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_25",
+      "type": "tests",
+      "to": "ds_decision_trees",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_26",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_27",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 1
+    },
+    {
+      "from": "q_csx17_quiz_e251b3_28",
+      "type": "tests",
+      "to": "ds_model_evaluation",
+      "w": 1
+    },
+    {
       "from": "q_csx17_mse2024_b1f467_1",
       "type": "tests",
       "to": "python_basics",
@@ -119151,6 +122403,594 @@
       "w": 0.5
     },
     {
+      "from": "n_mex03_2a8bf4_225f2d69",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_2a8bf4_6f15ee59",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_2a8bf4_becc38d6",
+      "type": "covers",
+      "to": "wood_pattern_making",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_2a8bf4_becc38d6",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_2a8bf4_113383f1",
+      "type": "covers",
+      "to": "wood_pattern_making",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_2a8bf4_5d78fed9",
+      "type": "covers",
+      "to": "wood_pattern_making",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_2a8bf4_5d78fed9",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_2a8bf4_3499de01",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_2a8bf4_c56cc271",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_3afeea_7204162b",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_3afeea_5945122a",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_3afeea_a86db68b",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3afeea_b0f9b948",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3db2e9_4f32f3e0",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_3db2e9_72f52f19",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3db2e9_c06503fe",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_3db2e9_48c527c3",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_3db2e9_ca6bec49",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_3db2e9_ad39948a",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_3db2e9_ad39948a",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_3db2e9_ab6d5483",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3db2e9_b1b8015f",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3db2e9_2221933b",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_4da032_ff01ca27",
+      "type": "covers",
+      "to": "cnc_setup_offsets",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_4da032_ff01ca27",
+      "type": "covers",
+      "to": "cnc_profile_job",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_4da032_94c6d230",
+      "type": "covers",
+      "to": "cnc_g_m_codes",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_4da032_94c6d230",
+      "type": "covers",
+      "to": "cnc_setup_offsets",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_4f4cd7_e762df2d",
+      "type": "covers",
+      "to": "milling_indexing",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_5bb4ea_7ca8a449",
+      "type": "covers",
+      "to": "weld_joint_types",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_808b9e_53332a3d",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_808b9e_53332a3d",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_808b9e_78fc6c87",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_808b9e_78fc6c87",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_8e7a91_bbf0e6d7",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_8e7a91_eeb78e93",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_8e7a91_27cb7876",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_9706fc_afcdae97",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_9706fc_6bffaa17",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_9706fc_6bffaa17",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_9706fc_9ab166f6",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_9706fc_dcf763e2",
+      "type": "covers",
+      "to": "wood_pattern_making",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_9706fc_e1ef331e",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_9706fc_3c509c2f",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_9706fc_1feea77d",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_9706fc_b3914026",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_9706fc_b3914026",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_a5555b_d839020d",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 1.0
+    },
+    {
+      "from": "n_mex03_a5555b_e04137c7",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_a5555b_e04137c7",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_a5555b_7996eddb",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_a5555b_7996eddb",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_a5555b_a4533e8a",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_a4533e8a",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_89b253be",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_89b253be",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_2bdb668b",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_2bdb668b",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_21851fc6",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_21851fc6",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_3c42dc47",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_3c42dc47",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_00756ae3",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_00756ae3",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_780cc1ad",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_780cc1ad",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_5f224fce",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_5f224fce",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_338c3e94",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_338c3e94",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_3c613788",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_3c613788",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_a2122b51",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_a2122b51",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_e9fb52e4",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_e9fb52e4",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_7408bbe8",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_7408bbe8",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_f6a36b89",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_f6a36b89",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_fddc5a89",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_fddc5a89",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_d262ceb3",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_d262ceb3",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_e07e02b9",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_e07e02b9",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_b984caeb",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_b984caeb",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_c3d666_e81b083a",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_c3d666_e81b083a",
+      "type": "covers",
+      "to": "milling_indexing",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_c3d666_f3bd97c3",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 1.0
+    },
+    {
+      "from": "n_mex03_c3d666_9014f286",
+      "type": "covers",
+      "to": "milling_indexing",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_c48d2f_c0d28230",
+      "type": "covers",
+      "to": "weld_joint_types",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_c48d2f_acf40eff",
+      "type": "covers",
+      "to": "weld_joint_types",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_c50365_75df021f",
+      "type": "covers",
+      "to": "cnc_setup_offsets",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_c50365_75df021f",
+      "type": "covers",
+      "to": "cnc_g_m_codes",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_c50365_5ccf8e13",
+      "type": "covers",
+      "to": "cnc_g_m_codes",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_c50365_9d2e6c28",
+      "type": "covers",
+      "to": "cnc_g_m_codes",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_c50365_9d2e6c28",
+      "type": "covers",
+      "to": "cnc_profile_job",
+      "w": 0.3
+    },
+    {
       "from": "n_mex04_699a1f_ef3f23f0",
       "type": "covers",
       "to": "force_vectors_moments",
@@ -121939,6 +125779,1326 @@
       "type": "covers",
       "to": "inertia_tensor_principal_axes",
       "w": 0.8
+    },
+    {
+      "from": "n_csx17_01cc6e_a26304d3",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_01cc6e_8fa71262",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_01cc6e_46207ae8",
+      "type": "covers",
+      "to": "data_cleaning_pandas",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_01cc6e_2c710331",
+      "type": "covers",
+      "to": "data_cleaning_pandas",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_01cc6e_da211ffc",
+      "type": "covers",
+      "to": "data_cleaning_pandas",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_01cc6e_7b60a08c",
+      "type": "covers",
+      "to": "data_cleaning_pandas",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_4e6ea0_2f46a848",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_9174422a",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_613aaed9",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_de1f60f1",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_ba2d1a58",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_4e6ea0_27063b72",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_acfaea6c",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_084c4d2f",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_3a177614",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_8e125537",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_c7a77089",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_9ef9ea3c",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_955b4b65",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_7c4212b0",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_c3586d4a",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_4e6ea0_38c66c38",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_4e6ea0_06e9829a",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_4e6ea0_f99911ef",
+      "type": "covers",
+      "to": "numpy_arrays",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_4e6ea0_f99911ef",
+      "type": "covers",
+      "to": "pandas_dataframes",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_4e6ea0_f99911ef",
+      "type": "covers",
+      "to": "matplotlib_plots",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_4e6ea0_9b65bf89",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_4e6ea0_f0666666",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_4e6ea0_961d3ff0",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_4e6ea0_66957f63",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_4e6ea0_0c473dd7",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_4e6ea0_ecc5a2cd",
+      "type": "covers",
+      "to": "python_basics",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_716542_cdaa178c",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_716542_530070ec",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_716542_9fbe1bb5",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_716542_5ae4ca88",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_716542_893edaa1",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_716542_a87b7ca8",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_716542_e902d294",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_321dd0b9",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_321dd0b9",
+      "type": "covers",
+      "to": "probability_axioms",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_b6d20278",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_b6d20278",
+      "type": "covers",
+      "to": "simulating_distributions",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_cf1b7527",
+      "type": "covers",
+      "to": "expectation_variance",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_acd23544",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_acd23544",
+      "type": "covers",
+      "to": "probability_axioms",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_66f56f2f",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_66f56f2f",
+      "type": "covers",
+      "to": "cdf",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_9b7b5d79",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_9b7b5d79",
+      "type": "covers",
+      "to": "probability_axioms",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_3b18cfc1",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_3cf4785d",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_3cf4785d",
+      "type": "covers",
+      "to": "simulating_distributions",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_3cf4785d",
+      "type": "covers",
+      "to": "numpy_arrays",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_b58bea91",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_b436f393",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_b436f393",
+      "type": "covers",
+      "to": "numpy_arrays",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_ddb9a166",
+      "type": "covers",
+      "to": "pmf_pdf",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_ddb9a166",
+      "type": "covers",
+      "to": "expectation_variance",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_6ce8200e",
+      "type": "covers",
+      "to": "binomial_distribution",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_72058b1d",
+      "type": "covers",
+      "to": "binomial_distribution",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_72058b1d",
+      "type": "covers",
+      "to": "expectation_variance",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_3ac1c3ec",
+      "type": "covers",
+      "to": "simulating_distributions",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_3ac1c3ec",
+      "type": "covers",
+      "to": "binomial_distribution",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_3ac1c3ec",
+      "type": "covers",
+      "to": "matplotlib_plots",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_28c336a0",
+      "type": "covers",
+      "to": "binomial_distribution",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_3402e2ab",
+      "type": "covers",
+      "to": "binomial_distribution",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_5517adfc",
+      "type": "covers",
+      "to": "binomial_distribution",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_ba13a079",
+      "type": "covers",
+      "to": "simulating_distributions",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_ba13a079",
+      "type": "covers",
+      "to": "matplotlib_plots",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_fe09e158",
+      "type": "covers",
+      "to": "geometric_negative_binomial",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_3a2b20e3",
+      "type": "covers",
+      "to": "simulating_distributions",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_3a2b20e3",
+      "type": "covers",
+      "to": "geometric_negative_binomial",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_ff41a84e",
+      "type": "covers",
+      "to": "geometric_negative_binomial",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_ff41a84e",
+      "type": "covers",
+      "to": "simulating_distributions",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_c819b7f6",
+      "type": "covers",
+      "to": "uniform_exponential",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_1d74e1ed",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_1d74e1ed",
+      "type": "covers",
+      "to": "expectation_variance",
+      "w": 0.1
+    },
+    {
+      "from": "n_csx17_94d330_89fe23a5",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_e15eaf32",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_92abfe76",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_0d6425e9",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_177fc802",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_bf38c037",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_00352d9e",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_00352d9e",
+      "type": "covers",
+      "to": "binomial_distribution",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_6a38dfe5",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_6a38dfe5",
+      "type": "covers",
+      "to": "binomial_distribution",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_e17baf44",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_e17baf44",
+      "type": "covers",
+      "to": "binomial_distribution",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_a9aa09e7",
+      "type": "covers",
+      "to": "beta_gamma",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_6fd9e013",
+      "type": "covers",
+      "to": "uniform_exponential",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_6fd9e013",
+      "type": "covers",
+      "to": "poisson_distribution",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_4661e38b",
+      "type": "covers",
+      "to": "beta_gamma",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_0d0eb527",
+      "type": "covers",
+      "to": "beta_gamma",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_77ffd6e5",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_e820d70b",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_e820d70b",
+      "type": "covers",
+      "to": "data_science_process",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_a0c9d62b",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_05ac6a6e",
+      "type": "covers",
+      "to": "ds_kmeans",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_65734fca",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_d80f189b",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_ba40e973",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_ba40e973",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_13608e09",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_0b2b0664",
+      "type": "covers",
+      "to": "ds_kmeans",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_0b2b0664",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_216bc549",
+      "type": "covers",
+      "to": "pandas_dataframes",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_5130a605",
+      "type": "covers",
+      "to": "ds_knn",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_3b7b1487",
+      "type": "covers",
+      "to": "ds_knn",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_3b7b1487",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_5e8d3336",
+      "type": "covers",
+      "to": "ds_knn",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_d0f2359b",
+      "type": "covers",
+      "to": "ds_knn",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_32e4d133",
+      "type": "covers",
+      "to": "ds_knn",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_da664937",
+      "type": "covers",
+      "to": "ds_knn",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_128995ef",
+      "type": "covers",
+      "to": "ds_knn",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_128995ef",
+      "type": "covers",
+      "to": "scikit_learn_workflow",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_128995ef",
+      "type": "covers",
+      "to": "matplotlib_plots",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_99fae7bf",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_8a4af586",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_7b09c1b8",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_264b268a",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_e80a32b5",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_a3c35480",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_1795b8c7",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_7827f1ac",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_4707dfe5",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_ed97ffcf",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_020c5f92",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_4f7e12ab",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_7233b1af",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_e3072660",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_e3072660",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_0166c5c8",
+      "type": "covers",
+      "to": "ds_decision_trees",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_7d45c6ee",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_bbb0416d",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_d82fce5c",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_469f7394",
+      "type": "covers",
+      "to": "least_squares",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_469f7394",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_74eb27ae",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_abc7c5fd",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_af80b91c",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_04eaed51",
+      "type": "covers",
+      "to": "maximum_likelihood",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_bd308f9a",
+      "type": "covers",
+      "to": "maximum_likelihood",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_da230105",
+      "type": "covers",
+      "to": "maximum_likelihood",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_179435c1",
+      "type": "covers",
+      "to": "maximum_likelihood",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_f3b6e9bc",
+      "type": "covers",
+      "to": "maximum_likelihood",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_953623c2",
+      "type": "covers",
+      "to": "conditional_probability_bayes",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_b5489f10",
+      "type": "covers",
+      "to": "beta_gamma",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_9b61e5c6",
+      "type": "covers",
+      "to": "conditional_probability_bayes",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_6f91d8d8",
+      "type": "covers",
+      "to": "ds_linear_regression",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_6f91d8d8",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_6f91d8d8",
+      "type": "covers",
+      "to": "maximum_likelihood",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_77adb7c4",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_892cdca6",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_57ecd803",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_511912b7",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_c0127702",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_c0127702",
+      "type": "covers",
+      "to": "hypotheses_errors",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_272303e8",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_7445b219",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_abd2505f",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_c1b3eb07",
+      "type": "covers",
+      "to": "ds_kmeans",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_30b900b7",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_ed7365ec",
+      "type": "covers",
+      "to": "ds_kmeans",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_12e2a746",
+      "type": "covers",
+      "to": "ds_kmeans",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_365b43d4",
+      "type": "covers",
+      "to": "ds_kmeans",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_365b43d4",
+      "type": "covers",
+      "to": "scikit_learn_workflow",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_000debb9",
+      "type": "covers",
+      "to": "ds_kmeans",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_2d7583db",
+      "type": "covers",
+      "to": "ds_dbscan",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_12d82415",
+      "type": "covers",
+      "to": "ds_dbscan",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_81ce41d9",
+      "type": "covers",
+      "to": "ds_dbscan",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_81ce41d9",
+      "type": "covers",
+      "to": "scikit_learn_workflow",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_1da38b70",
+      "type": "covers",
+      "to": "ds_dbscan",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_1da38b70",
+      "type": "covers",
+      "to": "matplotlib_plots",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_45ea875c",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_18d5c338",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_62eb95e6",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_c007c27e",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_f2a9ba10",
+      "type": "covers",
+      "to": "expectation_variance",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_36a4b889",
+      "type": "covers",
+      "to": "eigenvalues_eigenvectors",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_36a4b889",
+      "type": "covers",
+      "to": "expectation_variance",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_ed5b9118",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_ed5b9118",
+      "type": "covers",
+      "to": "eigenvalues_eigenvectors",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_7c5dd4dd",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_7c5dd4dd",
+      "type": "covers",
+      "to": "eigenvalues_eigenvectors",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_37e23379",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.6
+    },
+    {
+      "from": "n_csx17_94d330_37e23379",
+      "type": "covers",
+      "to": "expectation_variance",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_04568390",
+      "type": "covers",
+      "to": "eigenvalues_eigenvectors",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_94d330_04568390",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_004f5d18",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_70ee96b6",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.9
+    },
+    {
+      "from": "n_csx17_94d330_8c0b8ad0",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_94d330_8dd7dca4",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_8dd7dca4",
+      "type": "covers",
+      "to": "ds_kmeans",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_94d330_7163041d",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_d59feab2",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_8f4d0187",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_94d330_858b6108",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_858b6108",
+      "type": "covers",
+      "to": "matplotlib_plots",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_27ddffbc",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_27ddffbc",
+      "type": "covers",
+      "to": "matplotlib_plots",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_2f5be30e",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_94d330_9fc5174b",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_9fc5174b",
+      "type": "covers",
+      "to": "pandas_dataframes",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_cf22e361",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_cf22e361",
+      "type": "covers",
+      "to": "ds_kmeans",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_45e34005",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.8
+    },
+    {
+      "from": "n_csx17_94d330_45e34005",
+      "type": "covers",
+      "to": "pandas_dataframes",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_00572099",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_00572099",
+      "type": "covers",
+      "to": "ds_pca",
+      "w": 0.2
+    },
+    {
+      "from": "n_csx17_94d330_ea89ff3e",
+      "type": "covers",
+      "to": "ds_gmm",
+      "w": 0.7
+    },
+    {
+      "from": "n_csx17_94d330_ea89ff3e",
+      "type": "covers",
+      "to": "ds_model_evaluation",
+      "w": 0.3
+    },
+    {
+      "from": "n_csx17_a40ac0_2e7d9f61",
+      "type": "covers",
+      "to": "ds_population_sample",
+      "w": 1.0
+    },
+    {
+      "from": "n_csx17_a40ac0_6f0f25f7",
+      "type": "covers",
+      "to": "ds_population_sample",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_a40ac0_4d013a32",
+      "type": "covers",
+      "to": "ds_population_sample",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_a40ac0_204713de",
+      "type": "covers",
+      "to": "ds_population_sample",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_a40ac0_c179f621",
+      "type": "covers",
+      "to": "ds_population_sample",
+      "w": 0.5
+    },
+    {
+      "from": "n_csx17_a40ac0_5a2a5f1d",
+      "type": "covers",
+      "to": "ds_population_sample",
+      "w": 0.4
+    },
+    {
+      "from": "n_csx17_a40ac0_6f48e942",
+      "type": "covers",
+      "to": "ds_population_sample",
+      "w": 0.4
     },
     {
       "from": "n_mex13_0acdd8_f21935b6",

@@ -1,0 +1,1543 @@
+[
+ {
+  "id": "n_mex03_2a8bf4_225f2d69",
+  "course_id": "MEX03",
+  "from_source": "src_2a8bf4f992b3",
+  "title": "Casting process introduction and definition",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_2a8bf4_6f15ee59",
+  "course_id": "MEX03",
+  "from_source": "src_2a8bf4f992b3",
+  "title": "Mould terminology: flask, core, gate, riser",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_2a8bf4_becc38d6",
+  "course_id": "MEX03",
+  "from_source": "src_2a8bf4f992b3",
+  "title": "Sand casting steps and pattern functions",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "wood_pattern_making",
+    "w": 0.6
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_2a8bf4_113383f1",
+  "course_id": "MEX03",
+  "from_source": "src_2a8bf4f992b3",
+  "title": "Types of patterns",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "wood_pattern_making",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_2a8bf4_5d78fed9",
+  "course_id": "MEX03",
+  "from_source": "src_2a8bf4f992b3",
+  "title": "Pattern allowances and alloy solidification",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "wood_pattern_making",
+    "w": 0.6
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_2a8bf4_3499de01",
+  "course_id": "MEX03",
+  "from_source": "src_2a8bf4f992b3",
+  "title": "Moulding sand types and properties",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_2a8bf4_c56cc271",
+  "course_id": "MEX03",
+  "from_source": "src_2a8bf4f992b3",
+  "title": "Moulding sand composition and moisture",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3afeea_7204162b",
+  "course_id": "MEX03",
+  "from_source": "src_3afeea68e599",
+  "title": "Lathe introduction and classification",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "lathe_operations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3afeea_5945122a",
+  "course_id": "MEX03",
+  "from_source": "src_3afeea68e599",
+  "title": "Lathe tool-work motions and size",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "lathe_operations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3afeea_a86db68b",
+  "course_id": "MEX03",
+  "from_source": "src_3afeea68e599",
+  "title": "Turning operations: straight and step turning",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "lathe_operations",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3afeea_b0f9b948",
+  "course_id": "MEX03",
+  "from_source": "src_3afeea68e599",
+  "title": "Thread cutting principle and exercise questions",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "lathe_operations",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3db2e9_4f32f3e0",
+  "course_id": "MEX03",
+  "from_source": "src_3db2e9504293",
+  "title": "Sheet metal processes and terminology",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "sheet_development_cutting",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3db2e9_72f52f19",
+  "course_id": "MEX03",
+  "from_source": "src_3db2e9504293",
+  "title": "Punch, die and clearance: cutting analysis",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "sheet_development_cutting",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3db2e9_c06503fe",
+  "course_id": "MEX03",
+  "from_source": "src_3db2e9504293",
+  "title": "Perforating, notching, slitting and trimming",
+  "pages": [
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "sheet_development_cutting",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3db2e9_48c527c3",
+  "course_id": "MEX03",
+  "from_source": "src_3db2e9504293",
+  "title": "Shaving, squeezing, coining and spinning",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "sheet_development_cutting",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3db2e9_ca6bec49",
+  "course_id": "MEX03",
+  "from_source": "src_3db2e9504293",
+  "title": "Hand tools for marking and cutting",
+  "pages": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "sheet_development_cutting",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3db2e9_ad39948a",
+  "course_id": "MEX03",
+  "from_source": "src_3db2e9504293",
+  "title": "Rectangular box with lid job",
+  "pages": [
+   41
+  ],
+  "covers": [
+   {
+    "skill": "sheet_development_cutting",
+    "w": 0.5
+   },
+   {
+    "skill": "soldering",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3db2e9_ab6d5483",
+  "course_id": "MEX03",
+  "from_source": "src_3db2e9504293",
+  "title": "Soldering: solders, tools, capillary action, safety",
+  "pages": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "soldering",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3db2e9_b1b8015f",
+  "course_id": "MEX03",
+  "from_source": "src_3db2e9504293",
+  "title": "Soldering defects and applications",
+  "pages": [
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "soldering",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_3db2e9_2221933b",
+  "course_id": "MEX03",
+  "from_source": "src_3db2e9504293",
+  "title": "Welding, soldering and brazing comparison",
+  "pages": [
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "soldering",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_4da032_ff01ca27",
+  "course_id": "MEX03",
+  "from_source": "src_4da03287256a",
+  "title": "CNC offsets, program start and profile example",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "cnc_setup_offsets",
+    "w": 0.4
+   },
+   {
+    "skill": "cnc_profile_job",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_4da032_94c6d230",
+  "course_id": "MEX03",
+  "from_source": "src_4da03287256a",
+  "title": "G and M code milling program example",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "cnc_g_m_codes",
+    "w": 0.6
+   },
+   {
+    "skill": "cnc_setup_offsets",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_4f4cd7_e762df2d",
+  "course_id": "MEX03",
+  "from_source": "src_4f4cd7305435",
+  "title": "Indexing head and indexing mechanism",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "milling_indexing",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_5bb4ea_7ca8a449",
+  "course_id": "MEX03",
+  "from_source": "src_5bb4ea0376d2",
+  "title": "Five basic weld joint designs",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "weld_joint_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_808b9e_53332a3d",
+  "course_id": "MEX03",
+  "from_source": "src_808b9e04f66d",
+  "title": "Sheet metal marking, cutting and holding tools",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "sheet_development_cutting",
+    "w": 0.5
+   },
+   {
+    "skill": "soldering",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_808b9e_78fc6c87",
+  "course_id": "MEX03",
+  "from_source": "src_808b9e04f66d",
+  "title": "Sheet metal operations, procedure and merits",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "sheet_development_cutting",
+    "w": 0.6
+   },
+   {
+    "skill": "soldering",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_8e7a91_bbf0e6d7",
+  "course_id": "MEX03",
+  "from_source": "src_8e7a9142d125",
+  "title": "Moulding tools: shovel, rammer, trowel",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_8e7a91_eeb78e93",
+  "course_id": "MEX03",
+  "from_source": "src_8e7a9142d125",
+  "title": "Gating layout, casting terminology and sand",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_8e7a91_27cb7876",
+  "course_id": "MEX03",
+  "from_source": "src_8e7a9142d125",
+  "title": "Completing the sand mould procedure",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_9706fc_afcdae97",
+  "course_id": "MEX03",
+  "from_source": "src_9706fc40dd0f",
+  "title": "Green sand casting materials and equipment",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_9706fc_6bffaa17",
+  "course_id": "MEX03",
+  "from_source": "src_9706fc40dd0f",
+  "title": "Steps of the casting process",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.4
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_9706fc_9ab166f6",
+  "course_id": "MEX03",
+  "from_source": "src_9706fc40dd0f",
+  "title": "Casting terminology: gate, riser, sprue",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_9706fc_dcf763e2",
+  "course_id": "MEX03",
+  "from_source": "src_9706fc40dd0f",
+  "title": "Pattern types, materials and allowances",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "wood_pattern_making",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_9706fc_e1ef331e",
+  "course_id": "MEX03",
+  "from_source": "src_9706fc40dd0f",
+  "title": "Solidification shrinkage and riser design",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_9706fc_3c509c2f",
+  "course_id": "MEX03",
+  "from_source": "src_9706fc40dd0f",
+  "title": "Moulding sand composition and binders",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_9706fc_1feea77d",
+  "course_id": "MEX03",
+  "from_source": "src_9706fc40dd0f",
+  "title": "Gating system types for castings",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "sand_moulding",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_9706fc_b3914026",
+  "course_id": "MEX03",
+  "from_source": "src_9706fc40dd0f",
+  "title": "Casting defect figures and impurity prevention",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.8
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_d839020d",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Casting defect categories overview",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_e04137c7",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Mismatch and mould shift defect",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.8
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_7996eddb",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Misrun and cold shut defects",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.8
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_a4533e8a",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Shrinkage cavity defect and remedies",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.7
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_89b253be",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Blow holes from mould gases",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_2bdb668b",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Porosity from trapped gas",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_21851fc6",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Inclusions in cast metal",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.7
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_3c42dc47",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Hot tears and hot cracking",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_00756ae3",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Metal penetration into sand",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.7
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_780cc1ad",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Pin holes from gas cavities",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.7
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_5f224fce",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Swell from localized metal pressure",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_338c3e94",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Drop defect from cope fall",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_3c613788",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Fins and flashes at parting line",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_a2122b51",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Rat tails and buckles in sand",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_e9fb52e4",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Warpage from uneven solidification",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_7408bbe8",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Cracked casting from solid shrinkage",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.7
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_f6a36b89",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Bent or twisted casting from cooling",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.7
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_fddc5a89",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Open blows and blow holes",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.7
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_d262ceb3",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Fusion of sand onto casting",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.7
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_e07e02b9",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Runout of molten metal",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "sand_moulding",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_a5555b_b984caeb",
+  "course_id": "MEX03",
+  "from_source": "src_a5555b105505",
+  "title": "Crack from locked stresses",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "casting_defects",
+    "w": 0.6
+   },
+   {
+    "skill": "melting_pouring_solidification",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_c3d666_e81b083a",
+  "course_id": "MEX03",
+  "from_source": "src_c3d666b136cf",
+  "title": "Bolt machining objectives and operations",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "lathe_operations",
+    "w": 0.6
+   },
+   {
+    "skill": "milling_indexing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_c3d666_f3bd97c3",
+  "course_id": "MEX03",
+  "from_source": "src_c3d666b136cf",
+  "title": "Lathe procedure for turning and threading",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "lathe_operations",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_c3d666_9014f286",
+  "course_id": "MEX03",
+  "from_source": "src_c3d666b136cf",
+  "title": "Milling indexing and machine specifications",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "milling_indexing",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_c48d2f_c0d28230",
+  "course_id": "MEX03",
+  "from_source": "src_c48d2fcf1180",
+  "title": "Arc welding objective, process and equipment",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "weld_joint_types",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_c48d2f_acf40eff",
+  "course_id": "MEX03",
+  "from_source": "src_c48d2fcf1180",
+  "title": "V-butt arc welding procedure and precautions",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "weld_joint_types",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_c50365_75df021f",
+  "course_id": "MEX03",
+  "from_source": "src_c503654aca40",
+  "title": "Machine and work coordinate systems",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "cnc_setup_offsets",
+    "w": 0.6
+   },
+   {
+    "skill": "cnc_g_m_codes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_c50365_5ccf8e13",
+  "course_id": "MEX03",
+  "from_source": "src_c503654aca40",
+  "title": "CNC program input and address letters",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "cnc_g_m_codes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex03_c50365_9d2e6c28",
+  "course_id": "MEX03",
+  "from_source": "src_c503654aca40",
+  "title": "Important G and M codes with example",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "cnc_g_m_codes",
+    "w": 0.7
+   },
+   {
+    "skill": "cnc_profile_job",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

@@ -1,5 +1,13 @@
 [
  {
+  "id": "src_01cc6e212243",
+  "sha256": "01cc6e2122436319fd274c23d0a7257e49256293f29dc38975e697dce7bcc18b",
+  "kind": "notes",
+  "course_id": "CSX17",
+  "label": "CSX17 notes",
+  "pages": 27
+ },
+ {
   "id": "src_0201705bffdf",
   "sha256": "0201705bffdf3d211d00606a08ca5136a4047d375565ac2d4119a9597c0e5127",
   "kind": "notes",
@@ -192,6 +200,14 @@
   "pages": 17
  },
  {
+  "id": "src_1dda4df04d0d",
+  "sha256": "1dda4df04d0d3aed5be8a08c8274875aaa84ae330a25947578c6b690874b79f2",
+  "kind": "exam_paper",
+  "course_id": "CSX17",
+  "label": "CSX17 Other",
+  "pages": 7
+ },
+ {
   "id": "src_1e23c5a82db1",
   "sha256": "1e23c5a82db168dc1b190d5a1166d8337f8b18f33d4ef46e238386dae6e92692",
   "kind": "assignment",
@@ -238,6 +254,14 @@
   "course_id": "MEX04",
   "label": "MEX04 Other",
   "pages": 14
+ },
+ {
+  "id": "src_2a8bf4f992b3",
+  "sha256": "2a8bf4f992b3df829611fc6a87adebe65297b3a148894e42cbd39b3e962f5a47",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 18
  },
  {
   "id": "src_2ac9385f718a",
@@ -288,6 +312,14 @@
   "pages": 34
  },
  {
+  "id": "src_2f786742bee8",
+  "sha256": "2f786742bee8736075fdc0c7c56f26678640c624182379b7b9392091bbf87a04",
+  "kind": "exam_paper",
+  "course_id": "CSX17",
+  "label": "CSX17 ESE",
+  "pages": 4
+ },
+ {
   "id": "src_2fe3aa6ce2d2",
   "sha256": "2fe3aa6ce2d2ef8040fc8fc320b9b6515942e537cc6a31cb207b0914ef2d0a2f",
   "kind": "tutorial",
@@ -309,6 +341,14 @@
   "kind": "exam_paper",
   "course_id": "PHX01",
   "label": "PHX01 ESE 2024",
+  "pages": 2
+ },
+ {
+  "id": "src_3223341da255",
+  "sha256": "3223341da2552d1ee66e5e963024d118154835bffda052fff8380c633a2a0385",
+  "kind": "exam_paper",
+  "course_id": "CSX17",
+  "label": "CSX17 MSE 2019",
   "pages": 2
  },
  {
@@ -358,6 +398,22 @@
   "course_id": "HSX01",
   "label": "HSX01 notes",
   "pages": 25
+ },
+ {
+  "id": "src_3afeea68e599",
+  "sha256": "3afeea68e599752c8258bc0e730d7338cac66b8db4a58232b4ad1744a0b51863",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 24
+ },
+ {
+  "id": "src_3db2e9504293",
+  "sha256": "3db2e9504293fc9ffb01a3b9dde8ed46ef95c319486a0259fb8af063b7b2a11a",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 54
  },
  {
   "id": "src_3ecc5d5976df",
@@ -504,12 +560,36 @@
   "pages": 5
  },
  {
+  "id": "src_4da03287256a",
+  "sha256": "4da03287256a88b995ab3254494f74a3b64306e9cccf98c3148b669153632106",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 7
+ },
+ {
+  "id": "src_4e6ea094dd04",
+  "sha256": "4e6ea094dd04c7ba72c48d5bfc8dcfce85a7046287db1f4a1e024420946d6ecd",
+  "kind": "notes",
+  "course_id": "CSX17",
+  "label": "CSX17 notes",
+  "pages": 129
+ },
+ {
   "id": "src_4e958ea9ce8a",
   "sha256": "4e958ea9ce8ab011f4691d7f82ce9720273cde26385860401c1b5e21fa47b5bd",
   "kind": "notes",
   "course_id": "MEX04",
   "label": "MEX04 notes",
   "pages": 34
+ },
+ {
+  "id": "src_4f4cd7305435",
+  "sha256": "4f4cd7305435842a816a1925bc640e4e60e7dba43495f005fffbce0fd14aaf78",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 20
  },
  {
   "id": "src_512892896a21",
@@ -558,6 +638,14 @@
   "course_id": "PHX01",
   "label": "PHX01 notes",
   "pages": 0
+ },
+ {
+  "id": "src_5bb4ea0376d2",
+  "sha256": "5bb4ea0376d2a39833ff296dc77af3d4c07f7478f570fbb64552a326afdef18b",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 23
  },
  {
   "id": "src_5ca1061908e0",
@@ -720,6 +808,14 @@
   "pages": 4
  },
  {
+  "id": "src_716542c85d13",
+  "sha256": "716542c85d1309b031afe872ba2041b89d8e400a0cfa50ad30456ff8a8e83267",
+  "kind": "notes",
+  "course_id": "CSX17",
+  "label": "CSX17 notes",
+  "pages": 38
+ },
+ {
   "id": "src_71739ab7275f",
   "sha256": "71739ab7275faecdc2e3f41a5a22aff3d97b54571bc0f9cad09781415b674b5e",
   "kind": "notes",
@@ -840,6 +936,14 @@
   "pages": 2
  },
  {
+  "id": "src_808b9e04f66d",
+  "sha256": "808b9e04f66db2a47d16c63ca720a6f7d6d0622c07ba2fb4948286248ae5024c",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 6
+ },
+ {
   "id": "src_80980924f419",
   "sha256": "80980924f419e74f7ee7de434b031b64f0caf4b6d0a0fbebcda62f15a43fffdb",
   "kind": "tutorial",
@@ -928,6 +1032,14 @@
   "pages": 4
  },
  {
+  "id": "src_8e7a9142d125",
+  "sha256": "8e7a9142d125f5000623b530f466b48f46751b44b9a34463d8413953b82ee0cc",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 5
+ },
+ {
   "id": "src_8ec2a11bee11",
   "sha256": "8ec2a11bee11c05a1aa4ecd511dbd0f97bdbb9fa57cb2a81dba082962eedfa10",
   "kind": "notes",
@@ -952,12 +1064,28 @@
   "pages": 11
  },
  {
+  "id": "src_94d3308b2365",
+  "sha256": "94d3308b236512504aa3cdafa40538c3cdfdb4a386d794a2f7cfc800cd8232a0",
+  "kind": "notes",
+  "course_id": "CSX17",
+  "label": "CSX17 notes",
+  "pages": 590
+ },
+ {
   "id": "src_9531b40c7692",
   "sha256": "9531b40c769225e1c5f1e25216209c709ee30235de98dc5439cfeab80c2b368d",
   "kind": "exam_paper",
   "course_id": "MEX04",
   "label": "MEX04 Quiz",
   "pages": 6
+ },
+ {
+  "id": "src_9706fc40dd0f",
+  "sha256": "9706fc40dd0f706f106df396fee22de519f1293c3cbf8e4b08dd3bf6c21691bb",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 22
  },
  {
   "id": "src_98d0463b2c32",
@@ -1072,12 +1200,28 @@
   "pages": 4
  },
  {
+  "id": "src_a40ac0954877",
+  "sha256": "a40ac0954877be28ffc9fdbb0f858eb2baeadc65013c676dcba80b0c795a236b",
+  "kind": "notes",
+  "course_id": "CSX17",
+  "label": "CSX17 notes",
+  "pages": 35
+ },
+ {
   "id": "src_a48e887aff9f",
   "sha256": "a48e887aff9fe56deac63d7f5eacd341938277037411b81a5389bcedd126fbbe",
   "kind": "notes",
   "course_id": "MEX04",
   "label": "MEX04 notes",
   "pages": 43
+ },
+ {
+  "id": "src_a5555b105505",
+  "sha256": "a5555b10550584112e49065aebcc73afd406d8e44ff4144e176d52a932cc221e",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 30
  },
  {
   "id": "src_a5c18e15cfec",
@@ -1200,6 +1344,14 @@
   "pages": 1
  },
  {
+  "id": "src_bf22ceceebc0",
+  "sha256": "bf22ceceebc00611bbaae72646184c06b0344b9f45b929dd25ec94458ac7fbc4",
+  "kind": "exam_paper",
+  "course_id": "CSX17",
+  "label": "CSX17 ESE 2019",
+  "pages": 4
+ },
+ {
   "id": "src_bf418dba2cd0",
   "sha256": "bf418dba2cd029a4bbf6aba5ea8af5791589df4216bcd0c351b8e01cd2f6887e",
   "kind": "exam_paper",
@@ -1224,6 +1376,14 @@
   "pages": 4
  },
  {
+  "id": "src_c3d666b136cf",
+  "sha256": "c3d666b136cf2aa86d6b9ea56b3574026aa35f9e470718eed89cb8a26992548f",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 9
+ },
+ {
   "id": "src_c3e82be9efc1",
   "sha256": "c3e82be9efc1feab15f4c8fa910038d7eb34676ed1c0d77d17f6dcf2ea273049",
   "kind": "notes",
@@ -1246,6 +1406,22 @@
   "course_id": "EEX02",
   "label": "EEX02 MSE 2025",
   "pages": 2
+ },
+ {
+  "id": "src_c48d2fcf1180",
+  "sha256": "c48d2fcf118010e1beca606099fd58bcf8851c17fb983899df8c9052fff47c55",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 9
+ },
+ {
+  "id": "src_c503654aca40",
+  "sha256": "c503654aca40b814241721929b6245d20a2366289e5b8ca0e79717f5cf4b4977",
+  "kind": "lab",
+  "course_id": "MEX03",
+  "label": "MEX03 lab",
+  "pages": 21
  },
  {
   "id": "src_c682f0dcb4dc",
@@ -1278,6 +1454,14 @@
   "course_id": "PHX01",
   "label": "PHX01 notes",
   "pages": 0
+ },
+ {
+  "id": "src_cdff1dbd0b99",
+  "sha256": "cdff1dbd0b991222a5c832db604cb2a864cefdc5e09f2b04c9333ee54d9a54aa",
+  "kind": "exam_paper",
+  "course_id": "CSX17",
+  "label": "CSX17 ESE 2022",
+  "pages": 2
  },
  {
   "id": "src_cec4cafc7ecb",
@@ -1438,6 +1622,14 @@
   "course_id": "CSX02",
   "label": "CSX02 MSE",
   "pages": 4
+ },
+ {
+  "id": "src_e251b3c16d37",
+  "sha256": "e251b3c16d370a6186b5d3c4b9e7c0c81dfe69c4537be6875e60ca073e14e53c",
+  "kind": "exam_paper",
+  "course_id": "CSX17",
+  "label": "CSX17 Quiz",
+  "pages": 16
  },
  {
   "id": "src_e295023712d0",

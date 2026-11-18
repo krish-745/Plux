@@ -2050,9 +2050,6 @@
       "q_csx17_ese2019_bf22ce_3_d",
       "q_csx17_mse2019_322334_1_c",
       "q_csx17_ese_2f7867_q14",
-      "q_csx17_other2024_e0e08a_17",
-      "q_csx17_other2024_e0e08a_18",
-      "q_csx17_other2024_e0e08a_24",
       "q_csx17_other_1dda4d_22",
       "q_csx17_quiz_e251b3_8",
       "q_csx17_quiz_e251b3_13",
@@ -2280,7 +2277,6 @@
       "q_csx17_mse2019_322334_1_m",
       "q_csx17_mse2019_322334_2_d",
       "q_csx17_ese2022_cdff1d_5",
-      "q_csx17_other2024_e0e08a_27",
       "q_csx17_mse2024_8bff22_27"
     ],
     "cdf": [
@@ -5389,8 +5385,6 @@
     ],
     "central_limit_theorem": [
       "q_csx17_mse2019_322334_2_a",
-      "q_csx17_other2024_e0e08a_13",
-      "q_csx17_other2024_e0e08a_26",
       "q_csx17_other_1dda4d_16",
       "q_csx17_other_1dda4d_17",
       "q_csx17_other_1dda4d_18",
@@ -5464,11 +5458,6 @@
       "q_csx17_mse2024_8bff22_2"
     ],
     "data_cleaning_pandas": [
-      "q_csx17_other2024_e0e08a_1",
-      "q_csx17_other2024_e0e08a_2",
-      "q_csx17_other2024_e0e08a_3",
-      "q_csx17_other2024_e0e08a_4",
-      "q_csx17_other2024_e0e08a_10",
       "q_csx17_other_1dda4d_6",
       "q_csx17_other_1dda4d_7",
       "q_csx17_other_1dda4d_8",
@@ -5482,14 +5471,7 @@
       "q_csx17_mse2024_8bff22_7",
       "q_csx17_mse2024_8bff22_10"
     ],
-    "pandas_dataframes": [
-      "q_csx17_other2024_e0e08a_8",
-      "q_csx17_mse2024_8bff22_8"
-    ],
     "ds_population_sample": [
-      "q_csx17_other2024_e0e08a_9",
-      "q_csx17_other2024_e0e08a_11",
-      "q_csx17_other2024_e0e08a_12",
       "q_csx17_other_1dda4d_11",
       "q_csx17_other_1dda4d_12",
       "q_csx17_other_1dda4d_13",
@@ -5502,6 +5484,9 @@
     ],
     "scikit_learn_workflow": [
       "q_csx17_mse2024_8bff22_7"
+    ],
+    "pandas_dataframes": [
+      "q_csx17_mse2024_8bff22_8"
     ],
     "transforms_3d": [
       "q_csx24_mse2015_54a6d2_1"
@@ -19527,51 +19512,6 @@
     ],
     "q_csx17_ese_2f7867_28": [
       "data_science_process"
-    ],
-    "q_csx17_other2024_e0e08a_1": [
-      "data_cleaning_pandas"
-    ],
-    "q_csx17_other2024_e0e08a_2": [
-      "data_cleaning_pandas"
-    ],
-    "q_csx17_other2024_e0e08a_3": [
-      "data_cleaning_pandas"
-    ],
-    "q_csx17_other2024_e0e08a_4": [
-      "data_cleaning_pandas"
-    ],
-    "q_csx17_other2024_e0e08a_8": [
-      "pandas_dataframes"
-    ],
-    "q_csx17_other2024_e0e08a_9": [
-      "ds_population_sample"
-    ],
-    "q_csx17_other2024_e0e08a_10": [
-      "data_cleaning_pandas"
-    ],
-    "q_csx17_other2024_e0e08a_11": [
-      "ds_population_sample"
-    ],
-    "q_csx17_other2024_e0e08a_12": [
-      "ds_population_sample"
-    ],
-    "q_csx17_other2024_e0e08a_13": [
-      "central_limit_theorem"
-    ],
-    "q_csx17_other2024_e0e08a_17": [
-      "expectation_variance"
-    ],
-    "q_csx17_other2024_e0e08a_18": [
-      "expectation_variance"
-    ],
-    "q_csx17_other2024_e0e08a_24": [
-      "expectation_variance"
-    ],
-    "q_csx17_other2024_e0e08a_26": [
-      "central_limit_theorem"
-    ],
-    "q_csx17_other2024_e0e08a_27": [
-      "confidence_intervals"
     ],
     "q_csx17_other_1dda4d_1": [
       "probability_axioms"
