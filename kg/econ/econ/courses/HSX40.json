@@ -49,6 +49,19 @@
      "requires": [
       "riemann_integral"
      ]
+    },
+    {
+     "id": "basic_needs_poverty",
+     "name": "The basic needs approach to poverty",
+     "source": "inferred"
+    },
+    {
+     "id": "hdi_gender_indices",
+     "name": "Human development and gender indices: HDI, GDI and GII",
+     "source": "inferred",
+     "requires": [
+      "growth_vs_development"
+     ]
     }
    ]
   },

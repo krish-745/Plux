@@ -127,6 +127,10 @@
    {
     "skill": "multidimensional_poverty_measure",
     "w": 0.3
+   },
+   {
+    "skill": "hdi_gender_indices",
+    "w": 0.3
    }
   ],
   "review": {
@@ -171,6 +175,10 @@
    {
     "skill": "sen_capability_freedom",
     "w": 0.5
+   },
+   {
+    "skill": "basic_needs_poverty",
+    "w": 0.3
    }
   ],
   "review": {
@@ -375,15 +383,19 @@
   "covers": [
    {
     "skill": "growth_definition_classical_to_sen",
-    "w": 0.5
+    "w": 0.417
    },
    {
     "skill": "sen_capability_freedom",
-    "w": 0.2
+    "w": 0.167
    },
    {
     "skill": "multidimensional_poverty_measure",
-    "w": 0.2
+    "w": 0.167
+   },
+   {
+    "skill": "hdi_gender_indices",
+    "w": 0.25
    }
   ],
   "review": {
@@ -501,6 +513,10 @@
    {
     "skill": "gini_inequality_measure",
     "w": 0.5
+   },
+   {
+    "skill": "hdi_gender_indices",
+    "w": 0.3
    }
   ],
   "review": {
@@ -1812,11 +1828,15 @@
   "covers": [
    {
     "skill": "multidimensional_poverty_measure",
-    "w": 0.5
+    "w": 0.455
    },
    {
     "skill": "sen_capability_freedom",
-    "w": 0.3
+    "w": 0.273
+   },
+   {
+    "skill": "hdi_gender_indices",
+    "w": 0.273
    }
   ],
   "review": {
@@ -1973,6 +1993,26 @@
    {
     "skill": "growth_vs_development",
     "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cf287b_11ef8fd4",
+  "course_id": "HSX40",
+  "from_source": "src_cf287bcc2f2c",
+  "title": "Sustainable development",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "basic_needs_poverty",
+    "w": 0.6
    }
   ],
   "review": {

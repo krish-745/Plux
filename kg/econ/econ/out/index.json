@@ -2136,6 +2136,7 @@
       "n_max02_b913de_a607c18e_d1",
       "n_max02_f8f489_f58e96b3_d1",
       "n_max02_f8f489_05abff07_d1",
+      "q_hsx35_tutorial_080930_104",
       "q_hsx35_quiz2025_09a12c_1_a",
       "q_hsx35_tutorial_3531d7_1_iii",
       "q_hsx35_tutorial_3531d7_1_iv",
@@ -3873,6 +3874,8 @@
       "q_hsx35_mse2025_69bbd5_2_b",
       "q_hsx35_quiz2025_9b8692_2",
       "q_hsx35_quiz2025_9b8692_3",
+      "q_hsx35_tutorial_d9be2a_c",
+      "q_hsx35_tutorial_f538bd_6",
       "q_hsx39_tutorial_2f130a_1_a",
       "q_hsx39_tutorial_2f130a_1_b",
       "q_hsx39_tutorial_2f130a_2",
@@ -3944,6 +3947,7 @@
       "q_hsx35_mse2024_5344c6_2",
       "q_hsx35_mse2024_77fd64_2",
       "q_hsx35_quiz2025_9b8692_1",
+      "q_hsx35_tutorial_f538bd_3",
       "q_hsx37_quiz_01724d_2",
       "q_hsx37_ese2025_cc8fca_1",
       "q_hsx37_ese2025_cc8fca_4_b",
@@ -4503,6 +4507,15 @@
       "q_hsx40_mse_215ffa_4_g",
       "q_hsx40_assignment_4cc18c_1"
     ],
+    "hdi_gender_indices": [
+      "q_hsx40_other_188b9f_1_c",
+      "q_hsx40_other_188b9f_6",
+      "q_hsx40_mse_215ffa_3_i",
+      "q_hsx40_assignment_4cc18c_3",
+      "q_hsx40_assignment_7c9cc2_3",
+      "q_hsx40_assignment_7c9cc2_4",
+      "q_hsx40_assignment_7c9cc2_5"
+    ],
     "big_push_theory": [
       "q_hsx40_other_188b9f_1_d"
     ],
@@ -4566,6 +4579,11 @@
     "coordination_failure_poverty_trap": [
       "q_hsx40_mse_215ffa_2_b"
     ],
+    "basic_needs_poverty": [
+      "q_hsx40_mse_215ffa_2_c",
+      "q_hsx40_mse_215ffa_3_c",
+      "q_hsx40_mse_215ffa_3_d"
+    ],
     "growth_definition_classical_to_sen": [
       "q_hsx40_mse_215ffa_3_g",
       "q_hsx40_mse_215ffa_4_a"
@@ -4627,6 +4645,8 @@
     ],
     "innovation_endogenous_growth": [
       "q_hsx40_ese_579e8f_4_c",
+      "q_hsx40_ese_579e8f_4_d",
+      "q_hsx40_ese_579e8f_4_e",
       "q_hsx40_assignment_6fc4a1_1",
       "q_hsx40_assignment_6fc4a1_2",
       "q_hsx40_assignment_6fc4a1_3",
@@ -4892,6 +4912,15 @@
       "q_hsx41_tutorial_1161ab_6",
       "q_hsx41_tutorial_1161ab_11"
     ],
+    "cost_minimisation_mrts": [
+      "q_hsx41_quiz_322434_16",
+      "q_hsx41_assignment2023_66da77_1_1",
+      "q_hsx41_assignment2023_66da77_2_1",
+      "q_hsx41_assignment2023_c8b7ed_3_2",
+      "q_hsx41_assignment2023_c8b7ed_4_1",
+      "q_hsx41_assignment2023_c8b7ed_5_2",
+      "q_hsx41_assignment2023_c8b7ed_5_4"
+    ],
     "bertrand_duopoly_price": [
       "q_hsx41_assignment2023_38cc9f_2_2"
     ],
@@ -4960,6 +4989,17 @@
       "q_hsx41_tutorial_1161ab_15",
       "q_hsx41_tutorial_1161ab_16_a",
       "q_hsx41_tutorial_1161ab_16_b"
+    ],
+    "short_run_long_run_cost": [
+      "q_hsx41_assignment2023_66da77_1_3",
+      "q_hsx41_assignment2023_66da77_1_5",
+      "q_hsx41_assignment2023_c8b7ed_2_1",
+      "q_hsx41_assignment2023_c8b7ed_4_6"
+    ],
+    "shutdown_rule": [
+      "q_hsx41_assignment2023_66da77_3_1",
+      "q_hsx41_tutorial_1161ab_27_b",
+      "q_hsx41_tutorial_1161ab_27_c"
     ],
     "price_discrimination_degrees": [
       "q_hsx41_quiz_83962b_4"
@@ -5242,6 +5282,11 @@
       "q_hsx42_ese2026_9fc6d8_2",
       "q_hsx42_assignment2023_e05636_3_b_2"
     ],
+    "investment_present_value": [
+      "q_hsx42_assignment2023_be7ab2_2_1",
+      "q_hsx42_assignment2023_be7ab2_2_2",
+      "q_hsx42_assignment2023_be7ab2_2_3"
+    ],
     "credit_market_imperfections": [
       "q_hsx42_assignment2023_be7ab2_3_2_a",
       "q_hsx42_assignment2023_be7ab2_3_2_b",
@@ -5397,6 +5442,11 @@
     ],
     "iterated_conditional_dominance": [
       "q_hsx53_assignment_c56263_1"
+    ],
+    "public_perfect_equilibrium": [
+      "q_hsx53_assignment_c56263_4",
+      "q_hsx53_assignment_c56263_5_2",
+      "q_hsx53_assignment_c56263_5_3"
     ],
     "ds_linear_regression": [
       "q_csx17_ese2019_bf22ce_1_a",
@@ -6662,6 +6712,18 @@
       "n_hsx35_9b24ca_a164acf7",
       "n_hsx35_9b24ca_912025c3",
       "n_hsx35_9b24ca_99ba97c4",
+      "n_hsx37_73d738_abd122c4",
+      "n_hsx37_73d738_b67f02fb",
+      "n_hsx37_73d738_4a6db767",
+      "n_hsx37_73d738_1ec3dbc8",
+      "n_hsx37_73d738_099c9573",
+      "n_hsx37_73d738_86503c14",
+      "n_hsx37_cc3e1a_502b1dc8",
+      "n_hsx37_cc3e1a_fe73dc32",
+      "n_hsx37_cc3e1a_849a064b",
+      "n_hsx37_cc3e1a_15b513aa",
+      "n_hsx37_cc3e1a_1a9e245a",
+      "n_hsx37_cc3e1a_55b544ac",
       "n_csx17_94d330_1d74e1ed",
       "n_csx17_94d330_89fe23a5",
       "n_csx17_94d330_e15eaf32",
@@ -7611,6 +7673,8 @@
     ],
     "one_sample_t_test": [
       "n_hsx35_4ac882_47ec2d9b",
+      "n_hsx35_9b24ca_e08ccaf1",
+      "n_hsx35_9b24ca_16d9b03b",
       "n_hsx35_9b24ca_db8de778",
       "n_hsx35_9b24ca_5f2c07d1"
     ],
@@ -7622,10 +7686,24 @@
       "n_hsx35_71b499_4f10017f",
       "n_hsx35_9b24ca_926d0f4a"
     ],
+    "moments_mgf": [
+      "n_hsx35_9b24ca_db057c0c",
+      "n_hsx35_9b24ca_ba5b1f23",
+      "n_hsx35_9b24ca_b431cb8c"
+    ],
     "chi_square_distribution": [
       "n_hsx35_9b24ca_b4dfea72",
       "n_hsx35_9b24ca_b431cb8c",
       "n_hsx35_9b24ca_159fb127"
+    ],
+    "correlation_covariance": [
+      "n_hsx35_9b24ca_12063de0",
+      "n_hsx35_9b24ca_7fb9f65c"
+    ],
+    "transformed_random_variable": [
+      "n_hsx35_9b24ca_7bc37461",
+      "n_hsx35_9b24ca_a164acf7",
+      "n_hsx35_9b24ca_84e84eb2"
     ],
     "t_and_f_distributions": [
       "n_hsx35_9b24ca_912025c3",
@@ -8029,6 +8107,11 @@
       "n_hsx38_2ef84d_76097e14",
       "n_hsx38_7ff53c_1f7c1dc1"
     ],
+    "time_preference_interest": [
+      "n_hsx38_2ef84d_c02e974b",
+      "n_hsx38_7ff53c_812dee83",
+      "n_hsx38_cdb2cd_8cc7f833"
+    ],
     "pareto_efficiency": [
       "n_hsx38_2ef84d_f1b4ff40"
     ],
@@ -8087,6 +8170,10 @@
       "n_hsx38_5d5892_8ebe23f6",
       "n_hsx38_671e25_bc3190b4"
     ],
+    "ricardo_comparative_advantage": [
+      "n_hsx38_5d5892_6a06b9f9",
+      "n_hsx38_671e25_d8b0cd99"
+    ],
     "malthus_population_principle": [
       "n_hsx38_5d5892_90d686f0",
       "n_hsx38_671e25_964a2c8a"
@@ -8094,6 +8181,9 @@
     "say_law_gluts": [
       "n_hsx38_5d64a9_d66c731a",
       "n_hsx38_5d64a9_7f58071b"
+    ],
+    "list_infant_industry": [
+      "n_hsx38_5d64a9_d3d3df9e"
     ],
     "keynes_effective_demand": [
       "n_hsx38_e5b55b_e1d526b9",
@@ -8172,9 +8262,19 @@
       "n_hsx40_3401e3_3d64f10a",
       "n_hsx40_cb5f97_c13f02c5"
     ],
+    "hdi_gender_indices": [
+      "n_hsx40_1137eb_d7a325ee",
+      "n_hsx40_3401e3_3d64f10a",
+      "n_hsx40_427c87_fa7fc81b",
+      "n_hsx40_cb5f97_c13f02c5"
+    ],
     "headcount_poverty_ratio": [
       "n_hsx40_1137eb_736335c3",
       "n_hsx40_427c87_97890a34"
+    ],
+    "basic_needs_poverty": [
+      "n_hsx40_1137eb_99d16fa2",
+      "n_hsx40_cf287b_11ef8fd4"
     ],
     "gini_inequality_measure": [
       "n_hsx40_1137eb_c0a0d644",
@@ -16465,6 +16565,9 @@
     "q_hsx35_tutorial_080930_109": [
       "sampling_distributions"
     ],
+    "q_hsx35_tutorial_080930_104": [
+      "normal_distribution"
+    ],
     "q_hsx35_tutorial_080930_exercise_1": [
       "moments_mgf"
     ],
@@ -17040,7 +17143,8 @@
     ],
     "q_hsx35_tutorial_d9be2a_c": [
       "geometric_negative_binomial",
-      "expectation_variance"
+      "expectation_variance",
+      "moments_mgf"
     ],
     "q_hsx35_tutorial_f538bd_1_a": [
       "pmf_pdf"
@@ -17056,7 +17160,8 @@
       "cdf"
     ],
     "q_hsx35_tutorial_f538bd_3": [
-      "expectation_variance"
+      "expectation_variance",
+      "correlation_covariance"
     ],
     "q_hsx35_tutorial_f538bd_4": [
       "expectation_variance"
@@ -17072,7 +17177,8 @@
       "expectation_variance"
     ],
     "q_hsx35_tutorial_f538bd_6": [
-      "pmf_pdf"
+      "pmf_pdf",
+      "moments_mgf"
     ],
     "q_hsx35_tutorial_f538bd_7": [
       "pmf_pdf",
@@ -17461,6 +17567,9 @@
     "q_hsx40_other_188b9f_1_b": [
       "sen_capability_freedom"
     ],
+    "q_hsx40_other_188b9f_1_c": [
+      "hdi_gender_indices"
+    ],
     "q_hsx40_other_188b9f_1_d": [
       "big_push_theory"
     ],
@@ -17482,6 +17591,9 @@
     ],
     "q_hsx40_other_188b9f_5": [
       "sen_capability_freedom"
+    ],
+    "q_hsx40_other_188b9f_6": [
+      "hdi_gender_indices"
     ],
     "q_hsx40_other_188b9f_7": [
       "ricardo_diminishing_returns_rent"
@@ -17548,13 +17660,20 @@
     ],
     "q_hsx40_mse_215ffa_2_c": [
       "sen_capability_freedom",
-      "multidimensional_poverty_measure"
+      "multidimensional_poverty_measure",
+      "basic_needs_poverty"
     ],
     "q_hsx40_mse_215ffa_3_a": [
       "multidimensional_poverty_measure"
     ],
     "q_hsx40_mse_215ffa_3_b": [
       "multidimensional_poverty_measure"
+    ],
+    "q_hsx40_mse_215ffa_3_c": [
+      "basic_needs_poverty"
+    ],
+    "q_hsx40_mse_215ffa_3_d": [
+      "basic_needs_poverty"
     ],
     "q_hsx40_mse_215ffa_3_e": [
       "sen_capability_freedom"
@@ -17568,6 +17687,9 @@
     "q_hsx40_mse_215ffa_3_h": [
       "growth_vs_development",
       "headcount_poverty_ratio"
+    ],
+    "q_hsx40_mse_215ffa_3_i": [
+      "hdi_gender_indices"
     ],
     "q_hsx40_mse_215ffa_3_j": [
       "multidimensional_poverty_measure",
@@ -17612,6 +17734,9 @@
     ],
     "q_hsx40_assignment_4cc18c_2": [
       "health_nutrition_productivity"
+    ],
+    "q_hsx40_assignment_4cc18c_3": [
+      "hdi_gender_indices"
     ],
     "q_hsx40_assignment_4cc18c_4": [
       "health_nutrition_productivity"
@@ -17666,11 +17791,13 @@
     ],
     "q_hsx40_ese_579e8f_4_d": [
       "neoclassical_convergence",
-      "education_human_capital"
+      "education_human_capital",
+      "innovation_endogenous_growth"
     ],
     "q_hsx40_ese_579e8f_4_e": [
       "neoclassical_convergence",
-      "globalisation_trade_growth"
+      "globalisation_trade_growth",
+      "innovation_endogenous_growth"
     ],
     "q_hsx40_ese_579e8f_5_a": [
       "lewis_dual_economy"
@@ -17706,6 +17833,15 @@
     ],
     "q_hsx40_assignment_7c9cc2_2": [
       "multidimensional_poverty_measure"
+    ],
+    "q_hsx40_assignment_7c9cc2_3": [
+      "hdi_gender_indices"
+    ],
+    "q_hsx40_assignment_7c9cc2_4": [
+      "hdi_gender_indices"
+    ],
+    "q_hsx40_assignment_7c9cc2_5": [
+      "hdi_gender_indices"
     ],
     "q_hsx40_assignment_901ff6_1": [
       "globalisation_trade_growth"
@@ -17878,6 +18014,9 @@
     "q_hsx41_quiz_322434_14": [
       "cost_concepts",
       "diminishing_marginal_product"
+    ],
+    "q_hsx41_quiz_322434_16": [
+      "cost_minimisation_mrts"
     ],
     "q_hsx41_quiz_322434_17": [
       "u_shaped_cost_curves"
@@ -18113,18 +18252,24 @@
     ],
     "q_hsx41_assignment2023_66da77_1_1": [
       "cost_concepts",
-      "profit_maximisation_rule"
+      "profit_maximisation_rule",
+      "cost_minimisation_mrts"
     ],
     "q_hsx41_assignment2023_66da77_1_2": [
       "supply_curve",
       "cost_concepts"
     ],
     "q_hsx41_assignment2023_66da77_1_3": [
-      "supply_determinants"
+      "supply_determinants",
+      "short_run_long_run_cost"
+    ],
+    "q_hsx41_assignment2023_66da77_1_5": [
+      "short_run_long_run_cost"
     ],
     "q_hsx41_assignment2023_66da77_2_1": [
       "profit_maximisation_rule",
-      "supply_curve"
+      "supply_curve",
+      "cost_minimisation_mrts"
     ],
     "q_hsx41_assignment2023_66da77_2_2": [
       "market_equilibrium"
@@ -18140,7 +18285,8 @@
     ],
     "q_hsx41_assignment2023_66da77_3_1": [
       "profit_maximisation_rule",
-      "supply_curve"
+      "supply_curve",
+      "shutdown_rule"
     ],
     "q_hsx41_assignment2023_66da77_3_2": [
       "supply_curve"
@@ -18405,7 +18551,8 @@
       "slutsky_decomposition"
     ],
     "q_hsx41_assignment2023_c8b7ed_2_1": [
-      "cost_concepts"
+      "cost_concepts",
+      "short_run_long_run_cost"
     ],
     "q_hsx41_assignment2023_c8b7ed_2_2": [
       "production_function"
@@ -18426,7 +18573,8 @@
     ],
     "q_hsx41_assignment2023_c8b7ed_3_2": [
       "diminishing_marginal_product",
-      "production_function"
+      "production_function",
+      "cost_minimisation_mrts"
     ],
     "q_hsx41_assignment2023_c8b7ed_3_3": [
       "cost_concepts"
@@ -18437,7 +18585,8 @@
     ],
     "q_hsx41_assignment2023_c8b7ed_4_1": [
       "diminishing_marginal_product",
-      "production_function"
+      "production_function",
+      "cost_minimisation_mrts"
     ],
     "q_hsx41_assignment2023_c8b7ed_4_2": [
       "production_function"
@@ -18455,21 +18604,24 @@
     ],
     "q_hsx41_assignment2023_c8b7ed_4_6": [
       "cost_concepts",
-      "production_function"
+      "production_function",
+      "short_run_long_run_cost"
     ],
     "q_hsx41_assignment2023_c8b7ed_5_1": [
       "production_function",
       "diminishing_marginal_product"
     ],
     "q_hsx41_assignment2023_c8b7ed_5_2": [
-      "production_function"
+      "production_function",
+      "cost_minimisation_mrts"
     ],
     "q_hsx41_assignment2023_c8b7ed_5_3": [
       "production_function",
       "diminishing_marginal_product"
     ],
     "q_hsx41_assignment2023_c8b7ed_5_4": [
-      "production_function"
+      "production_function",
+      "cost_minimisation_mrts"
     ],
     "q_hsx41_assignment2023_c8b7ed_5_5": [
       "production_function"
@@ -18753,11 +18905,13 @@
     ],
     "q_hsx41_tutorial_1161ab_27_b": [
       "perfect_competition_price_taking",
-      "u_shaped_cost_curves"
+      "u_shaped_cost_curves",
+      "shutdown_rule"
     ],
     "q_hsx41_tutorial_1161ab_27_c": [
       "perfect_competition_price_taking",
-      "u_shaped_cost_curves"
+      "u_shaped_cost_curves",
+      "shutdown_rule"
     ],
     "q_hsx41_tutorial_1161ab_27_d": [
       "long_run_zero_profit_entry"
@@ -19022,6 +19176,15 @@
     ],
     "q_hsx42_assignment2023_be2b6a_4_5": [
       "solow_model_steady_state"
+    ],
+    "q_hsx42_assignment2023_be7ab2_2_1": [
+      "investment_present_value"
+    ],
+    "q_hsx42_assignment2023_be7ab2_2_2": [
+      "investment_present_value"
+    ],
+    "q_hsx42_assignment2023_be7ab2_2_3": [
+      "investment_present_value"
     ],
     "q_hsx42_assignment2023_be7ab2_2_5": [
       "is_curve_goods_market"
@@ -19438,7 +19601,8 @@
       "repeated_games_stage_game"
     ],
     "q_hsx53_assignment_c56263_4": [
-      "repeated_games_stage_game"
+      "repeated_games_stage_game",
+      "public_perfect_equilibrium"
     ],
     "q_hsx53_assignment_c56263_5_1": [
       "subgame_perfect_equilibrium",
@@ -19446,11 +19610,13 @@
     ],
     "q_hsx53_assignment_c56263_5_2": [
       "repeated_games_stage_game",
-      "subgame_perfect_equilibrium"
+      "subgame_perfect_equilibrium",
+      "public_perfect_equilibrium"
     ],
     "q_hsx53_assignment_c56263_5_3": [
       "repeated_games_stage_game",
-      "subgame_perfect_equilibrium"
+      "subgame_perfect_equilibrium",
+      "public_perfect_equilibrium"
     ],
     "q_csx17_ese2019_bf22ce_1_a": [
       "ds_linear_regression"
@@ -20692,6 +20858,9 @@
     "cost_effectiveness_policy": [
       "cost_concepts"
     ],
+    "cost_minimisation_mrts": [
+      "production_function"
+    ],
     "cost_of_capital_wacc": [
       "capm_expected_return"
     ],
@@ -21360,6 +21529,9 @@
       "fixed_effects_within",
       "random_effects_gls"
     ],
+    "hdi_gender_indices": [
+      "growth_vs_development"
+    ],
     "health_demand_peculiarities": [
       "demand_curve"
     ],
@@ -21642,6 +21814,9 @@
       "perfect_bayesian_equilibrium",
       "signalling_games"
     ],
+    "investment_present_value": [
+      "is_curve_goods_market"
+    ],
     "is_curve_goods_market": [
       "aggregate_demand_curve"
     ],
@@ -21775,6 +21950,9 @@
     "linked_queue": [
       "queue_operations",
       "singly_linked_list"
+    ],
+    "list_infant_industry": [
+      "mercantilist_state_regulation"
     ],
     "lm_curve_money_market": [
       "keynes_liquidity_preference"
@@ -22460,6 +22638,9 @@
     "public_goods_nonrival_nonexcludable": [
       "externalities_inefficiency"
     ],
+    "public_perfect_equilibrium": [
+      "repeated_games_stage_game"
+    ],
     "pure_mixed_strategies": [
       "zero_sum_saddle_points"
     ],
@@ -22744,8 +22925,14 @@
     "shift_vs_movement_demand": [
       "demand_determinants"
     ],
+    "short_run_long_run_cost": [
+      "cost_minimisation_mrts"
+    ],
     "shortest_length_and_sample_size": [
       "ci_normal_mean"
+    ],
+    "shutdown_rule": [
+      "short_run_long_run_cost"
     ],
     "signalling_games": [
       "bayesian_nash_equilibrium"
@@ -23019,6 +23206,9 @@
     ],
     "time_dilation_length_contraction": [
       "lorentz_transformation"
+    ],
+    "time_preference_interest": [
+      "marginal_utility_subjective_value"
     ],
     "titrations": [
       "coordination_compounds"

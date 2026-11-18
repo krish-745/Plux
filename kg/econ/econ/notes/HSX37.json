@@ -1,5 +1,125 @@
 [
  {
+  "id": "n_hsx37_73d738_abd122c4",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Normal distribution properties and 68-95 rule",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_b67f02fb",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Why the normal model and z-scores",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_4a6db767",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Reading the standard normal table",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_1ec3dbc8",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Interval probabilities under standard normal",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_099c9573",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Applied normal word problems: GRE and income",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_86503c14",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Tax-law interval and binomial approximation intro",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
   "id": "n_hsx37_8a3615_cfd30a75",
   "course_id": "HSX37",
   "from_source": "src_8a3615db82a3",
@@ -974,6 +1094,128 @@
   "covers": [
    {
     "skill": "fa_orthogonal_factor_model",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_502b1dc8",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Normal distribution properties and 68-95 rule",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_fe73dc32",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Reading the standard normal table",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_849a064b",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Interval probabilities and symmetry of the normal",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_15b513aa",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Normal approximation to binomial and continuity",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_1a9e245a",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Binomial versus normal approximation worked example",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_55b544ac",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Normal approximation to the binomial examples",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
     "w": 0.6
    }
   ],

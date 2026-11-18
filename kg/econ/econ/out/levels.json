@@ -4415,6 +4415,11 @@
             "id": "mercantilist_state_regulation",
             "name": "Mercantilist state regulation: protection and colonial trade",
             "home_course": "HSX38"
+          },
+          {
+            "id": "list_infant_industry",
+            "name": "List's national system and infant-industry protection",
+            "home_course": "HSX38"
           }
         ],
         "sections": [
@@ -4423,7 +4428,8 @@
             "micro": [
               "medieval_just_price",
               "mercantilist_bullionism_trade_balance",
-              "mercantilist_state_regulation"
+              "mercantilist_state_regulation",
+              "list_infant_industry"
             ]
           }
         ]
@@ -4554,6 +4560,11 @@
             "id": "say_law_gluts",
             "name": "Say's law and the possibility of general gluts",
             "home_course": "HSX38"
+          },
+          {
+            "id": "ricardo_comparative_advantage",
+            "name": "Ricardo's comparative advantage and the case for free trade",
+            "home_course": "HSX38"
           }
         ],
         "sections": [
@@ -4563,7 +4574,8 @@
               "malthus_population_principle",
               "ricardo_diminishing_returns_rent",
               "ricardo_falling_profit",
-              "say_law_gluts"
+              "say_law_gluts",
+              "ricardo_comparative_advantage"
             ]
           }
         ]
@@ -4625,6 +4637,11 @@
             "id": "pareto_efficiency",
             "name": "Pareto efficiency and optimal allocation",
             "home_course": "HSX38"
+          },
+          {
+            "id": "time_preference_interest",
+            "name": "B\u00f6hm-Bawerk and Fisher: the time-preference theory of interest",
+            "home_course": "HSX38"
           }
         ],
         "sections": [
@@ -4633,7 +4650,8 @@
             "micro": [
               "marginal_utility_subjective_value",
               "walras_general_equilibrium",
-              "pareto_efficiency"
+              "pareto_efficiency",
+              "time_preference_interest"
             ]
           }
         ]
@@ -5174,6 +5192,16 @@
             "id": "gini_inequality_measure",
             "name": "Gini coefficient and the Lorenz curve",
             "home_course": "HSX40"
+          },
+          {
+            "id": "basic_needs_poverty",
+            "name": "The basic needs approach to poverty",
+            "home_course": "HSX40"
+          },
+          {
+            "id": "hdi_gender_indices",
+            "name": "Human development and gender indices: HDI, GDI and GII",
+            "home_course": "HSX40"
           }
         ],
         "sections": [
@@ -5185,7 +5213,9 @@
               "sen_capability_freedom",
               "headcount_poverty_ratio",
               "multidimensional_poverty_measure",
-              "gini_inequality_measure"
+              "gini_inequality_measure",
+              "basic_needs_poverty",
+              "hdi_gender_indices"
             ]
           }
         ]
@@ -5618,8 +5648,40 @@
         ]
       },
       {
-        "id": "theory_of_the_firm_boundaries",
+        "id": "production_and_cost",
         "module_id": "HSX41_M2",
+        "name": "Production and Cost",
+        "micro": [
+          {
+            "id": "cost_minimisation_mrts",
+            "name": "Cost minimisation: MRTS equal to the input price ratio",
+            "home_course": "HSX41"
+          },
+          {
+            "id": "short_run_long_run_cost",
+            "name": "Short-run versus long-run costs and input demand",
+            "home_course": "HSX41"
+          },
+          {
+            "id": "shutdown_rule",
+            "name": "The shutdown rule and the firm's supply curve",
+            "home_course": "HSX41"
+          }
+        ],
+        "sections": [
+          {
+            "heading": null,
+            "micro": [
+              "cost_minimisation_mrts",
+              "short_run_long_run_cost",
+              "shutdown_rule"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "theory_of_the_firm_boundaries",
+        "module_id": "HSX41_M3",
         "name": "Theory of the Firm",
         "micro": [
           {
@@ -5657,7 +5719,7 @@
       },
       {
         "id": "competitive_markets_market_failure",
-        "module_id": "HSX41_M3",
+        "module_id": "HSX41_M4",
         "name": "Competitive Markets and Market Failure",
         "micro": [
           {
@@ -5689,7 +5751,7 @@
       },
       {
         "id": "market_imperfection_monopoly",
-        "module_id": "HSX41_M4",
+        "module_id": "HSX41_M5",
         "name": "Market Imperfection: Monopoly, Price Discrimination and Monopsony",
         "micro": [
           {
@@ -5733,7 +5795,7 @@
       },
       {
         "id": "oligopoly_duopoly_markets",
-        "module_id": "HSX41_M5",
+        "module_id": "HSX41_M6",
         "name": "Oligopoly and Duopoly",
         "micro": [
           {
@@ -5765,7 +5827,7 @@
       },
       {
         "id": "welfare_theories_externalities_public_goods",
-        "module_id": "HSX41_M6",
+        "module_id": "HSX41_M7",
         "name": "Welfare Theories",
         "micro": [
           {
@@ -5809,7 +5871,7 @@
       },
       {
         "id": "uncertainty_expected_utility",
-        "module_id": "HSX41_M7",
+        "module_id": "HSX41_M8",
         "name": "Uncertainty",
         "micro": [
           {
@@ -5853,7 +5915,7 @@
       },
       {
         "id": "noncooperative_games_solution_concepts",
-        "module_id": "HSX41_M8",
+        "module_id": "HSX41_M9",
         "name": "Non-cooperative Games",
         "micro": [
           {
@@ -5903,7 +5965,7 @@
       },
       {
         "id": "oligopoly_models_as_games",
-        "module_id": "HSX41_M9",
+        "module_id": "HSX41_M10",
         "name": "Applications: Oligopoly Models",
         "micro": [
           {
@@ -6027,6 +6089,11 @@
             "id": "open_economy_is_lm_policy",
             "name": "Monetary and fiscal policy in an open economy",
             "home_course": "HSX42"
+          },
+          {
+            "id": "investment_present_value",
+            "name": "The investment decision: present value of returns against cost",
+            "home_course": "HSX42"
           }
         ],
         "sections": [
@@ -6037,7 +6104,8 @@
               "lm_curve_money_market",
               "is_lm_equilibrium_policy",
               "open_economy_is_curve",
-              "open_economy_is_lm_policy"
+              "open_economy_is_lm_policy",
+              "investment_present_value"
             ]
           }
         ]
@@ -10890,6 +10958,11 @@
             "id": "screening_reputation_bargaining",
             "name": "Screening and reputation in bargaining",
             "home_course": "HSX53"
+          },
+          {
+            "id": "public_perfect_equilibrium",
+            "name": "Public perfect equilibrium under imperfect public monitoring",
+            "home_course": "HSX53"
           }
         ],
         "sections": [
@@ -10899,7 +10972,8 @@
               "repeated_games_stage_game",
               "repeated_bargaining",
               "reputation_short_lived_opponents",
-              "screening_reputation_bargaining"
+              "screening_reputation_bargaining",
+              "public_perfect_equilibrium"
             ]
           }
         ]

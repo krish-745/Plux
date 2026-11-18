@@ -677,7 +677,11 @@
    "tests": [
     {
      "skill": "repeated_games_stage_game",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "public_perfect_equilibrium",
+     "w": 0.3
     }
    ]
   },
@@ -727,11 +731,15 @@
    "tests": [
     {
      "skill": "repeated_games_stage_game",
-     "w": 0.6
+     "w": 0.42
     },
     {
      "skill": "subgame_perfect_equilibrium",
-     "w": 0.4
+     "w": 0.28
+    },
+    {
+     "skill": "public_perfect_equilibrium",
+     "w": 0.3
     }
    ]
   },
@@ -754,11 +762,15 @@
    "tests": [
     {
      "skill": "repeated_games_stage_game",
-     "w": 0.6
+     "w": 0.42
     },
     {
      "skill": "subgame_perfect_equilibrium",
-     "w": 0.4
+     "w": 0.28
+    },
+    {
+     "skill": "public_perfect_equilibrium",
+     "w": 0.3
     }
    ]
   }

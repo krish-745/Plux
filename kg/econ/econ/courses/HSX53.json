@@ -250,6 +250,14 @@
       "reputation_short_lived_opponents",
       "signalling_games"
      ]
+    },
+    {
+     "id": "public_perfect_equilibrium",
+     "name": "Public perfect equilibrium under imperfect public monitoring",
+     "source": "inferred",
+     "requires": [
+      "repeated_games_stage_game"
+     ]
     }
    ]
   },

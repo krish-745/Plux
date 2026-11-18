@@ -1914,6 +1914,75 @@
    ]
   },
   {
+   "id": "q_hsx42_assignment2023_be7ab2_2_1",
+   "course_id": "HSX42",
+   "source_kind": "assignment",
+   "from_source": "src_be7ab211efa0",
+   "exam": "Assignment",
+   "year": 2023,
+   "number": "2.1",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx42_assignment2023_be7ab2_s2",
+   "tests": [
+    {
+     "skill": "investment_present_value",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx42_assignment2023_be7ab2_2_2",
+   "course_id": "HSX42",
+   "source_kind": "assignment",
+   "from_source": "src_be7ab211efa0",
+   "exam": "Assignment",
+   "year": 2023,
+   "number": "2.2",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx42_assignment2023_be7ab2_s2",
+   "tests": [
+    {
+     "skill": "investment_present_value",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx42_assignment2023_be7ab2_2_3",
+   "course_id": "HSX42",
+   "source_kind": "assignment",
+   "from_source": "src_be7ab211efa0",
+   "exam": "Assignment",
+   "year": 2023,
+   "number": "2.3",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx42_assignment2023_be7ab2_s2",
+   "tests": [
+    {
+     "skill": "investment_present_value",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx42_assignment2023_be7ab2_2_5",
    "course_id": "HSX42",
    "source_kind": "assignment",
@@ -3704,60 +3773,6 @@
    },
    "stem": "q_hsx42_assignment2023_be7ab2_s1",
    "missing": "temporary vs permanent policy rate changes and asset prices"
-  },
-  {
-   "id": "q_hsx42_assignment2023_be7ab2_2_1",
-   "course_id": "HSX42",
-   "source_kind": "assignment",
-   "from_source": "src_be7ab211efa0",
-   "exam": "Assignment",
-   "year": 2023,
-   "number": "2.1",
-   "marks": 6,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx42_assignment2023_be7ab2_s2",
-   "missing": "present discounted value of a perpetuity"
-  },
-  {
-   "id": "q_hsx42_assignment2023_be7ab2_2_2",
-   "course_id": "HSX42",
-   "source_kind": "assignment",
-   "from_source": "src_be7ab211efa0",
-   "exam": "Assignment",
-   "year": 2023,
-   "number": "2.2",
-   "marks": 6,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx42_assignment2023_be7ab2_s2",
-   "missing": "investment decision: PDV of earnings against upfront cost"
-  },
-  {
-   "id": "q_hsx42_assignment2023_be7ab2_2_3",
-   "course_id": "HSX42",
-   "source_kind": "assignment",
-   "from_source": "src_be7ab211efa0",
-   "exam": "Assignment",
-   "year": 2023,
-   "number": "2.3",
-   "marks": 6,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx42_assignment2023_be7ab2_s2",
-   "missing": "investment decision: PDV of earnings against upfront cost"
   },
   {
    "id": "q_hsx42_assignment2023_be7ab2_2_4",

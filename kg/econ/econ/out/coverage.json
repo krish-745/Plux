@@ -1,5 +1,5 @@
 {
-  "skills": 1493,
+  "skills": 1503,
   "skills_without_questions": [
     "ac_consequences",
     "acf_pacf_identification",
@@ -568,6 +568,7 @@
     "limited_enforcement_borrowing_constraint",
     "limiting_reagent_yield",
     "linear_trend_stock_price",
+    "list_infant_industry",
     "loans_and_advances",
     "log_return_transformation",
     "logistic_mle_fitting",
@@ -785,6 +786,7 @@
     "rhythm_intonation",
     "ricardian_comparative_advantage",
     "ricardian_terms_of_trade",
+    "ricardo_comparative_advantage",
     "ridge_regression_shrinkage",
     "risk_analysis_volatility_forecasts",
     "robust_standard_errors",
@@ -882,6 +884,7 @@
     "terms_of_trade_welfare",
     "tied_matching_grants",
     "time_cost_to_hire",
+    "time_preference_interest",
     "titrations",
     "tobit_model",
     "todaro_migration_model",
@@ -1161,8 +1164,8 @@
     "coordination_compounds",
     "cop24_outcomes",
     "corporate_income_tax_rates",
-    "correlation_covariance",
     "cost_effectiveness_policy",
+    "cost_minimisation_mrts",
     "cost_of_capital_wacc",
     "cost_of_holding_money",
     "court_system_institutions",
@@ -1570,6 +1573,7 @@
     "intervention_analysis_multi_country_index",
     "interviews_nervousness",
     "intuitive_criterion",
+    "investment_present_value",
     "io_big_data_insights",
     "isometric_scale_views",
     "iterated_conditional_dominance",
@@ -1667,7 +1671,6 @@
     "model_optimisation_first_order",
     "model_testable_predictions",
     "modes_of_convergence",
-    "moments_mgf",
     "monetary_account",
     "monetary_policy_effectiveness_india",
     "monetary_policy_goals",
@@ -1796,6 +1799,7 @@
     "public_economics_scope",
     "public_good_provision_level",
     "public_good_vertical_summation",
+    "public_perfect_equilibrium",
     "pure_discount_vs_coupon_bonds",
     "pure_mixed_strategies",
     "put_call_parity",
@@ -1882,6 +1886,8 @@
     "sequential_intro_ee",
     "settlement_bargaining",
     "sharecropping_tenancy",
+    "short_run_long_run_cost",
+    "shutdown_rule",
     "signalling_games",
     "simple_derivative_hedging",
     "simple_regression_ols",
@@ -1973,7 +1979,6 @@
     "transfer_problem",
     "transfer_problem_terms_of_trade",
     "transfer_relative_demand_shift",
-    "transformed_random_variable",
     "transforms_2d",
     "transforms_3d",
     "transient_response",
@@ -2101,14 +2106,14 @@
     "HSX29": 0,
     "HSX30": 0,
     "HSX31": 0,
-    "HSX35": 183,
+    "HSX35": 184,
     "HSX36": 38,
     "HSX37": 37,
     "HSX38": 25,
     "HSX39": 6,
-    "HSX40": 82,
-    "HSX41": 296,
-    "HSX42": 127,
+    "HSX40": 91,
+    "HSX41": 298,
+    "HSX42": 130,
     "HSX43": 38,
     "HSX44": 0,
     "HSX45": 0,
@@ -2213,10 +2218,10 @@
     "HSX31": 0,
     "HSX35": 85,
     "HSX36": 33,
-    "HSX37": 47,
-    "HSX38": 99,
+    "HSX37": 59,
+    "HSX38": 101,
     "HSX39": 0,
-    "HSX40": 87,
+    "HSX40": 88,
     "HSX41": 36,
     "HSX42": 52,
     "HSX43": 22,
@@ -3172,24 +3177,6 @@
     },
     {
       "file": "econ/questions/HSX35.json",
-      "id": "q_hsx35_tutorial_080930_104",
-      "course_id": "HSX35",
-      "source_kind": "tutorial",
-      "from_source": "src_080930a8b0f0",
-      "exam": "Tutorial",
-      "year": null,
-      "number": "104",
-      "marks": null,
-      "paper_marks": null,
-      "format": "short",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "z-scores: comparing values across groups with different means and spreads"
-    },
-    {
-      "file": "econ/questions/HSX35.json",
       "id": "q_hsx35_mse2025_2be104_3_b",
       "course_id": "HSX35",
       "source_kind": "pyq",
@@ -3499,43 +3486,6 @@
     },
     {
       "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_other_188b9f_1_c",
-      "course_id": "HSX40",
-      "source_kind": "pyq",
-      "from_source": "src_188b9fc767af",
-      "exam": "Other",
-      "year": null,
-      "number": "1(C)",
-      "marks": 0.25,
-      "paper_marks": null,
-      "format": "mcq",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx40_other_188b9f_s1",
-      "missing": "Human Development Index composition"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_other_188b9f_6",
-      "course_id": "HSX40",
-      "source_kind": "pyq",
-      "from_source": "src_188b9fc767af",
-      "exam": "Other",
-      "year": null,
-      "number": "6",
-      "marks": 0.25,
-      "paper_marks": null,
-      "format": "mcq",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "Human Development Index components"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
       "id": "q_hsx40_other_188b9f_14",
       "course_id": "HSX40",
       "source_kind": "pyq",
@@ -3590,63 +3540,6 @@
     },
     {
       "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_mse_215ffa_3_c",
-      "course_id": "HSX40",
-      "source_kind": "pyq",
-      "from_source": "src_215ffa1248cb",
-      "exam": "MSE",
-      "year": null,
-      "number": "3(c)",
-      "marks": 0.5,
-      "paper_marks": 30,
-      "format": "mcq",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx40_mse_215ffa_s3",
-      "missing": "basic needs approach to poverty"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_mse_215ffa_3_d",
-      "course_id": "HSX40",
-      "source_kind": "pyq",
-      "from_source": "src_215ffa1248cb",
-      "exam": "MSE",
-      "year": null,
-      "number": "3(d)",
-      "marks": 0.5,
-      "paper_marks": 30,
-      "format": "mcq",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx40_mse_215ffa_s3",
-      "missing": "basic needs approach to poverty"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_mse_215ffa_3_i",
-      "course_id": "HSX40",
-      "source_kind": "pyq",
-      "from_source": "src_215ffa1248cb",
-      "exam": "MSE",
-      "year": null,
-      "number": "3(i)",
-      "marks": 0.5,
-      "paper_marks": 30,
-      "format": "mcq",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx40_mse_215ffa_s3",
-      "missing": "Human Development Index components"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
       "id": "q_hsx40_mse_215ffa_4_e",
       "course_id": "HSX40",
       "source_kind": "pyq",
@@ -3685,24 +3578,6 @@
     },
     {
       "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_4cc18c_3",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_4cc18cb9dc83",
-      "exam": "Assignment",
-      "year": null,
-      "number": "3",
-      "marks": null,
-      "paper_marks": null,
-      "format": "numeric",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "correlation coefficient between HDI and infant mortality"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
       "id": "q_hsx40_ese_579e8f_4_a",
       "course_id": "HSX40",
       "source_kind": "pyq",
@@ -3719,60 +3594,6 @@
       },
       "stem": "q_hsx40_ese_579e8f_s4",
       "missing": "Solow growth model"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_7c9cc2_3",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_7c9cc267ce33",
-      "exam": "Assignment",
-      "year": null,
-      "number": "3",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "gender inequality index"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_7c9cc2_4",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_7c9cc267ce33",
-      "exam": "Assignment",
-      "year": null,
-      "number": "4",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "gender inequality index"
-    },
-    {
-      "file": "econ/questions/HSX40.json",
-      "id": "q_hsx40_assignment_7c9cc2_5",
-      "course_id": "HSX40",
-      "source_kind": "assignment",
-      "from_source": "src_7c9cc267ce33",
-      "exam": "Assignment",
-      "year": null,
-      "number": "5",
-      "marks": null,
-      "paper_marks": null,
-      "format": "long",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "gender inequality index"
     },
     {
       "file": "econ/questions/HSX40.json",
@@ -4035,24 +3856,6 @@
     },
     {
       "file": "econ/questions/HSX41.json",
-      "id": "q_hsx41_quiz_322434_16",
-      "course_id": "HSX41",
-      "source_kind": "pyq",
-      "from_source": "src_3224341f3b55",
-      "exam": "Quiz",
-      "year": null,
-      "number": "16",
-      "marks": null,
-      "paper_marks": null,
-      "format": "mcq",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "missing": "expansion path shape with convex isoquants"
-    },
-    {
-      "file": "econ/questions/HSX41.json",
       "id": "q_hsx41_quiz_322434_18",
       "course_id": "HSX41",
       "source_kind": "pyq",
@@ -4086,25 +3889,6 @@
         "tagged_by": "claude-sonnet"
       },
       "missing": "economies of scope"
-    },
-    {
-      "file": "econ/questions/HSX41.json",
-      "id": "q_hsx41_assignment2023_66da77_1_5",
-      "course_id": "HSX41",
-      "source_kind": "assignment",
-      "from_source": "src_66da77797c80",
-      "exam": "Assignment",
-      "year": 2023,
-      "number": "1.5",
-      "marks": 5,
-      "paper_marks": null,
-      "format": "short",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx41_assignment2023_66da77_s1",
-      "missing": "short-run versus long-run elasticity of labour demand"
     },
     {
       "file": "econ/questions/HSX41.json",
@@ -4691,63 +4475,6 @@
       },
       "stem": "q_hsx42_assignment2023_be7ab2_s1",
       "missing": "temporary vs permanent policy rate changes and asset prices"
-    },
-    {
-      "file": "econ/questions/HSX42.json",
-      "id": "q_hsx42_assignment2023_be7ab2_2_1",
-      "course_id": "HSX42",
-      "source_kind": "assignment",
-      "from_source": "src_be7ab211efa0",
-      "exam": "Assignment",
-      "year": 2023,
-      "number": "2.1",
-      "marks": 6,
-      "paper_marks": null,
-      "format": "numeric",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx42_assignment2023_be7ab2_s2",
-      "missing": "present discounted value of a perpetuity"
-    },
-    {
-      "file": "econ/questions/HSX42.json",
-      "id": "q_hsx42_assignment2023_be7ab2_2_2",
-      "course_id": "HSX42",
-      "source_kind": "assignment",
-      "from_source": "src_be7ab211efa0",
-      "exam": "Assignment",
-      "year": 2023,
-      "number": "2.2",
-      "marks": 6,
-      "paper_marks": null,
-      "format": "numeric",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx42_assignment2023_be7ab2_s2",
-      "missing": "investment decision: PDV of earnings against upfront cost"
-    },
-    {
-      "file": "econ/questions/HSX42.json",
-      "id": "q_hsx42_assignment2023_be7ab2_2_3",
-      "course_id": "HSX42",
-      "source_kind": "assignment",
-      "from_source": "src_be7ab211efa0",
-      "exam": "Assignment",
-      "year": 2023,
-      "number": "2.3",
-      "marks": 6,
-      "paper_marks": null,
-      "format": "numeric",
-      "review": {
-        "status": "proposed",
-        "tagged_by": "claude-sonnet"
-      },
-      "stem": "q_hsx42_assignment2023_be7ab2_s2",
-      "missing": "investment decision: PDV of earnings against upfront cost"
     },
     {
       "file": "econ/questions/HSX42.json",

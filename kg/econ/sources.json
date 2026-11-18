@@ -496,6 +496,14 @@
   "pages": 20
  },
  {
+  "id": "src_73d738b56e35",
+  "sha256": "73d738b56e35cf494a8d190b303b451bf7d3f003d093d783c6e21b8ea4215221",
+  "kind": "notes",
+  "course_id": "HSX37",
+  "label": "HSX37 notes",
+  "pages": 10
+ },
+ {
   "id": "src_745017173f3b",
   "sha256": "745017173f3bb9c55025855e490c99bbb17e14e5f38cdf85eec1e04e38f23148",
   "kind": "notes",
@@ -838,6 +846,14 @@
   "course_id": "HSX41",
   "label": "HSX41 Assignment",
   "pages": 2
+ },
+ {
+  "id": "src_cc3e1a77fc33",
+  "sha256": "cc3e1a77fc33566d5a89fa981b63b6ccd3d98b56bf482dff76bb37f5f895aed0",
+  "kind": "notes",
+  "course_id": "HSX37",
+  "label": "HSX37 notes",
+  "pages": 10
  },
  {
   "id": "src_cc8fca0f7503",

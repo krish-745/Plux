@@ -116,6 +116,14 @@
      "requires": [
       "open_economy_is_curve"
      ]
+    },
+    {
+     "id": "investment_present_value",
+     "name": "The investment decision: present value of returns against cost",
+     "source": "inferred",
+     "requires": [
+      "is_curve_goods_market"
+     ]
     }
    ]
   },

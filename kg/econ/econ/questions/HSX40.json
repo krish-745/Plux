@@ -119,6 +119,29 @@
    ]
   },
   {
+   "id": "q_hsx40_other_188b9f_1_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "1(C)",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_other_188b9f_s1",
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx40_other_188b9f_1_d",
    "course_id": "HSX40",
    "source_kind": "pyq",
@@ -275,6 +298,28 @@
    "tests": [
     {
      "skill": "sen_capability_freedom",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_6",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
      "w": 1
     }
    ]
@@ -757,11 +802,15 @@
    "tests": [
     {
      "skill": "sen_capability_freedom",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "multidimensional_poverty_measure",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "basic_needs_poverty",
+     "w": 0.3
     }
    ]
   },
@@ -807,6 +856,52 @@
    "tests": [
     {
      "skill": "multidimensional_poverty_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(c)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "basic_needs_poverty",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_d",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(d)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "basic_needs_poverty",
      "w": 1
     }
    ]
@@ -904,6 +999,29 @@
     {
      "skill": "headcount_poverty_ratio",
      "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_i",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(i)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
     }
    ]
   },
@@ -1226,6 +1344,28 @@
    "tests": [
     {
      "skill": "health_nutrition_productivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_4cc18c_3",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_4cc18cb9dc83",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
      "w": 1
     }
    ]
@@ -1617,11 +1757,15 @@
    "tests": [
     {
      "skill": "neoclassical_convergence",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "education_human_capital",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 0.3
     }
    ]
   },
@@ -1644,11 +1788,15 @@
    "tests": [
     {
      "skill": "neoclassical_convergence",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "globalisation_trade_growth",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 0.3
     }
    ]
   },
@@ -1907,6 +2055,72 @@
    ]
   },
   {
+   "id": "q_hsx40_assignment_7c9cc2_3",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_7c9cc267ce33",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_7c9cc2_4",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_7c9cc267ce33",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_7c9cc2_5",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_7c9cc267ce33",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx40_assignment_901ff6_1",
    "course_id": "HSX40",
    "source_kind": "assignment",
@@ -2001,41 +2215,6 @@
  ],
  "unmatched": [
   {
-   "id": "q_hsx40_other_188b9f_1_c",
-   "course_id": "HSX40",
-   "source_kind": "pyq",
-   "from_source": "src_188b9fc767af",
-   "exam": "Other",
-   "year": null,
-   "number": "1(C)",
-   "marks": 0.25,
-   "paper_marks": null,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx40_other_188b9f_s1",
-   "missing": "Human Development Index composition"
-  },
-  {
-   "id": "q_hsx40_other_188b9f_6",
-   "course_id": "HSX40",
-   "source_kind": "pyq",
-   "from_source": "src_188b9fc767af",
-   "exam": "Other",
-   "year": null,
-   "number": "6",
-   "marks": 0.25,
-   "paper_marks": null,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "Human Development Index components"
-  },
-  {
    "id": "q_hsx40_other_188b9f_14",
    "course_id": "HSX40",
    "source_kind": "pyq",
@@ -2087,60 +2266,6 @@
    "missing": "sustainable development"
   },
   {
-   "id": "q_hsx40_mse_215ffa_3_c",
-   "course_id": "HSX40",
-   "source_kind": "pyq",
-   "from_source": "src_215ffa1248cb",
-   "exam": "MSE",
-   "year": null,
-   "number": "3(c)",
-   "marks": 0.5,
-   "paper_marks": 30,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx40_mse_215ffa_s3",
-   "missing": "basic needs approach to poverty"
-  },
-  {
-   "id": "q_hsx40_mse_215ffa_3_d",
-   "course_id": "HSX40",
-   "source_kind": "pyq",
-   "from_source": "src_215ffa1248cb",
-   "exam": "MSE",
-   "year": null,
-   "number": "3(d)",
-   "marks": 0.5,
-   "paper_marks": 30,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx40_mse_215ffa_s3",
-   "missing": "basic needs approach to poverty"
-  },
-  {
-   "id": "q_hsx40_mse_215ffa_3_i",
-   "course_id": "HSX40",
-   "source_kind": "pyq",
-   "from_source": "src_215ffa1248cb",
-   "exam": "MSE",
-   "year": null,
-   "number": "3(i)",
-   "marks": 0.5,
-   "paper_marks": 30,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx40_mse_215ffa_s3",
-   "missing": "Human Development Index components"
-  },
-  {
    "id": "q_hsx40_mse_215ffa_4_e",
    "course_id": "HSX40",
    "source_kind": "pyq",
@@ -2177,23 +2302,6 @@
    "missing": "purchasing power parity"
   },
   {
-   "id": "q_hsx40_assignment_4cc18c_3",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_4cc18cb9dc83",
-   "exam": "Assignment",
-   "year": null,
-   "number": "3",
-   "marks": null,
-   "paper_marks": null,
-   "format": "numeric",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "correlation coefficient between HDI and infant mortality"
-  },
-  {
    "id": "q_hsx40_ese_579e8f_4_a",
    "course_id": "HSX40",
    "source_kind": "pyq",
@@ -2210,57 +2318,6 @@
    },
    "stem": "q_hsx40_ese_579e8f_s4",
    "missing": "Solow growth model"
-  },
-  {
-   "id": "q_hsx40_assignment_7c9cc2_3",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_7c9cc267ce33",
-   "exam": "Assignment",
-   "year": null,
-   "number": "3",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "gender inequality index"
-  },
-  {
-   "id": "q_hsx40_assignment_7c9cc2_4",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_7c9cc267ce33",
-   "exam": "Assignment",
-   "year": null,
-   "number": "4",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "gender inequality index"
-  },
-  {
-   "id": "q_hsx40_assignment_7c9cc2_5",
-   "course_id": "HSX40",
-   "source_kind": "assignment",
-   "from_source": "src_7c9cc267ce33",
-   "exam": "Assignment",
-   "year": null,
-   "number": "5",
-   "marks": null,
-   "paper_marks": null,
-   "format": "long",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "gender inequality index"
   },
   {
    "id": "q_hsx40_assignment_987ab8_1",

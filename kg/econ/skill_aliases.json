@@ -192,6 +192,11 @@
   "base rate fallacy",
   "neglect of base rates"
  ],
+ "basic_needs_poverty": [
+  "basic needs approach",
+  "basic needs",
+  "minimum needs"
+ ],
  "baumol_cost_disease": [
   "Baumol effect",
   "unbalanced productivity growth"
@@ -561,6 +566,12 @@
  "cost_effectiveness_policy": [
   "cost effectiveness analysis",
   "least-cost policy"
+ ],
+ "cost_minimisation_mrts": [
+  "cost minimisation",
+  "MRTS",
+  "isoquant",
+  "expansion path"
  ],
  "cost_of_capital_wacc": [
   "WACC",
@@ -1344,6 +1355,13 @@
   "Hausman specification test",
   "FE versus RE test"
  ],
+ "hdi_gender_indices": [
+  "HDI",
+  "Human Development Index",
+  "GII",
+  "Gender Inequality Index",
+  "GDI"
+ ],
  "headcount_poverty_ratio": [
   "HCR",
   "poverty incidence"
@@ -1855,6 +1873,11 @@
  "intuitive_criterion": [
   "Cho-Kreps criterion"
  ],
+ "investment_present_value": [
+  "present discounted value",
+  "PDV",
+  "NPV investment rule"
+ ],
  "io_big_data_insights": [
   "big data in industrial organization",
   "IO big data"
@@ -1987,6 +2010,11 @@
  ],
  "linear_trend_stock_price": [
   "time trend regression"
+ ],
+ "list_infant_industry": [
+  "infant industry argument",
+  "Friedrich List",
+  "national system of political economy"
  ],
  "lm_curve_money_market": [
   "LM curve",
@@ -2832,6 +2860,11 @@
   "public goods",
   "collective consumption goods"
  ],
+ "public_perfect_equilibrium": [
+  "PPE",
+  "perfect public equilibrium",
+  "imperfect public monitoring"
+ ],
  "pure_discount_vs_coupon_bonds": [
   "zero-coupon bonds"
  ],
@@ -3009,6 +3042,11 @@
  "ricardian_terms_of_trade": [
   "Ricardian world price ratio"
  ],
+ "ricardo_comparative_advantage": [
+  "comparative advantage",
+  "Ricardian trade theory",
+  "free trade"
+ ],
  "ricardo_diminishing_returns_rent": [
   "Ricardian rent",
   "differential rent theory"
@@ -3119,10 +3157,20 @@
   "change in quantity demanded",
   "movement along demand curve"
  ],
+ "short_run_long_run_cost": [
+  "short run vs long run cost",
+  "long-run average cost",
+  "short-run labour demand"
+ ],
  "shortest_length_and_sample_size": [
   "Shortest confidence interval",
   "Sample size for confidence interval",
   "Required sample size"
+ ],
+ "shutdown_rule": [
+  "shutdown condition",
+  "price below AVC",
+  "shutdown point"
  ],
  "signalling_games": [
   "signaling games",
@@ -3397,6 +3445,12 @@
  "time_cost_to_hire": [
   "time to hire",
   "cost per hire"
+ ],
+ "time_preference_interest": [
+  "time preference",
+  "Bohm-Bawerk interest theory",
+  "Fisher's theory of interest",
+  "roundabout production"
  ],
  "tobit_model": [
   "censored regression",

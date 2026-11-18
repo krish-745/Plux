@@ -21365,6 +21365,15 @@
     "difficulty_weight": 0.5
   },
   {
+    "question_id": "q_hsx35_tutorial_080930_104",
+    "parent_node_id": "MAX02_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "normal_distribution"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
     "question_id": "q_hsx35_tutorial_080930_exercise_1",
     "parent_node_id": "HSX39_M4",
     "question_type": "numeric",
@@ -22921,7 +22930,8 @@
     "question_type": "proof",
     "tested_micro_skills": [
       "geometric_negative_binomial",
-      "expectation_variance"
+      "expectation_variance",
+      "moments_mgf"
     ],
     "difficulty_weight": 0.7
   },
@@ -22967,7 +22977,8 @@
     "parent_node_id": "MAX02_M1",
     "question_type": "short",
     "tested_micro_skills": [
-      "expectation_variance"
+      "expectation_variance",
+      "correlation_covariance"
     ],
     "difficulty_weight": 0.6
   },
@@ -23013,7 +23024,8 @@
     "parent_node_id": "MAX02_M1",
     "question_type": "short",
     "tested_micro_skills": [
-      "pmf_pdf"
+      "pmf_pdf",
+      "moments_mgf"
     ],
     "difficulty_weight": 0.5
   },
@@ -24089,6 +24101,15 @@
     "difficulty_weight": 0.1
   },
   {
+    "question_id": "q_hsx40_other_188b9f_1_c",
+    "parent_node_id": "HSX40_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "hdi_gender_indices"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
     "question_id": "q_hsx40_other_188b9f_1_d",
     "parent_node_id": "HSX40_M2",
     "question_type": "mcq",
@@ -24149,6 +24170,15 @@
     "question_type": "mcq",
     "tested_micro_skills": [
       "sen_capability_freedom"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_hsx40_other_188b9f_6",
+    "parent_node_id": "HSX40_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "hdi_gender_indices"
     ],
     "difficulty_weight": 0.1
   },
@@ -24341,7 +24371,8 @@
     "question_type": "short",
     "tested_micro_skills": [
       "sen_capability_freedom",
-      "multidimensional_poverty_measure"
+      "multidimensional_poverty_measure",
+      "basic_needs_poverty"
     ],
     "difficulty_weight": 0.5
   },
@@ -24360,6 +24391,24 @@
     "question_type": "mcq",
     "tested_micro_skills": [
       "multidimensional_poverty_measure"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_hsx40_mse_215ffa_3_c",
+    "parent_node_id": "HSX40_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "basic_needs_poverty"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_hsx40_mse_215ffa_3_d",
+    "parent_node_id": "HSX40_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "basic_needs_poverty"
     ],
     "difficulty_weight": 0.1
   },
@@ -24399,6 +24448,15 @@
       "headcount_poverty_ratio"
     ],
     "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_hsx40_mse_215ffa_3_i",
+    "parent_node_id": "HSX40_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "hdi_gender_indices"
+    ],
+    "difficulty_weight": 0.1
   },
   {
     "question_id": "q_hsx40_mse_215ffa_3_j",
@@ -24525,6 +24583,15 @@
     "question_type": "long",
     "tested_micro_skills": [
       "health_nutrition_productivity"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_hsx40_assignment_4cc18c_3",
+    "parent_node_id": "HSX40_M1",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "hdi_gender_indices"
     ],
     "difficulty_weight": 0.6
   },
@@ -24675,7 +24742,8 @@
     "question_type": "long",
     "tested_micro_skills": [
       "neoclassical_convergence",
-      "education_human_capital"
+      "education_human_capital",
+      "innovation_endogenous_growth"
     ],
     "difficulty_weight": 0.6
   },
@@ -24685,7 +24753,8 @@
     "question_type": "long",
     "tested_micro_skills": [
       "neoclassical_convergence",
-      "globalisation_trade_growth"
+      "globalisation_trade_growth",
+      "innovation_endogenous_growth"
     ],
     "difficulty_weight": 0.8
   },
@@ -24791,6 +24860,33 @@
     "difficulty_weight": 0.3
   },
   {
+    "question_id": "q_hsx40_assignment_7c9cc2_3",
+    "parent_node_id": "HSX40_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "hdi_gender_indices"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_hsx40_assignment_7c9cc2_4",
+    "parent_node_id": "HSX40_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "hdi_gender_indices"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_hsx40_assignment_7c9cc2_5",
+    "parent_node_id": "HSX40_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "hdi_gender_indices"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
     "question_id": "q_hsx40_assignment_901ff6_1",
     "parent_node_id": "HSX40_M8",
     "question_type": "short",
@@ -24829,7 +24925,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_25bd6f_1_1",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "price_ceilings_floors",
@@ -24839,7 +24935,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_25bd6f_1_3",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "long_run_zero_profit_entry"
@@ -24848,7 +24944,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_25bd6f_1_4",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "long_run_zero_profit_entry",
@@ -24916,7 +25012,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_25bd6f_3_1",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "perfect_competition_price_taking",
@@ -24937,7 +25033,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_25bd6f_3_3",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "producer_surplus",
@@ -24958,7 +25054,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_25bd6f_3_5",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "long_run_zero_profit_entry",
@@ -25032,7 +25128,7 @@
   },
   {
     "question_id": "q_hsx41_ese2026_27888c_1_a",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "normal_form_games"
@@ -25041,7 +25137,7 @@
   },
   {
     "question_id": "q_hsx41_ese2026_27888c_1_c",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -25051,7 +25147,7 @@
   },
   {
     "question_id": "q_hsx41_ese2026_27888c_1_d",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "proof",
     "tested_micro_skills": [
       "pure_vs_mixed_strategies",
@@ -25061,7 +25157,7 @@
   },
   {
     "question_id": "q_hsx41_ese2026_27888c_2_a",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "monopoly_profit_maximisation"
@@ -25070,7 +25166,7 @@
   },
   {
     "question_id": "q_hsx41_ese2026_27888c_2_d",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "numeric",
     "tested_micro_skills": [
       "monopoly_profit_maximisation",
@@ -25080,7 +25176,7 @@
   },
   {
     "question_id": "q_hsx41_ese2026_27888c_3_d",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "monopoly_profit_maximisation",
@@ -25090,7 +25186,7 @@
   },
   {
     "question_id": "q_hsx41_ese2026_27888c_4_a",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "long",
     "tested_micro_skills": [
       "cournot_nash_solution",
@@ -25100,7 +25196,7 @@
   },
   {
     "question_id": "q_hsx41_ese2026_27888c_4_b",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_duopoly_quantity"
@@ -25233,6 +25329,15 @@
     "difficulty_weight": 0.6
   },
   {
+    "question_id": "q_hsx41_quiz_322434_16",
+    "parent_node_id": "HSX41_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "cost_minimisation_mrts"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
     "question_id": "q_hsx41_quiz_322434_17",
     "parent_node_id": "HSX36_M6",
     "question_type": "mcq",
@@ -25252,7 +25357,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_1_1",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "proof",
     "tested_micro_skills": [
       "monopoly_profit_maximisation"
@@ -25261,7 +25366,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_1_2",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "proof",
     "tested_micro_skills": [
       "monopoly_profit_maximisation"
@@ -25270,7 +25375,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_1_3",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "proof",
     "tested_micro_skills": [
       "monopoly_profit_maximisation"
@@ -25279,7 +25384,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_2_1",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_duopoly_quantity"
@@ -25288,7 +25393,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_2_2",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "bertrand_duopoly_price",
@@ -25298,7 +25403,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_2_3",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "market_failure_causes",
@@ -25308,7 +25413,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_2_4",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "market_failure_causes",
@@ -25318,7 +25423,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_1",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "perfect_competition_price_taking"
@@ -25327,7 +25432,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_2",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "monopoly_profit_maximisation",
@@ -25337,7 +25442,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_3",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "monopoly_deadweight_loss",
@@ -25347,7 +25452,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_4",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_nash_solution",
@@ -25357,7 +25462,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_5",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_duopoly_quantity",
@@ -25367,7 +25472,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_6",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_nash_solution",
@@ -25377,7 +25482,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_7",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "long",
     "tested_micro_skills": [
       "collusion_prisoners_dilemma",
@@ -25387,7 +25492,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_8",
-    "parent_node_id": "HSX41_M9",
+    "parent_node_id": "HSX41_M10",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_nash_solution",
@@ -25397,7 +25502,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_9",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "normal_form_games",
@@ -25407,7 +25512,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_10",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -25417,7 +25522,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_11",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_duopoly_quantity"
@@ -25426,7 +25531,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_12",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_nash_solution",
@@ -25436,7 +25541,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_38cc9f_3_13",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_nash_solution",
@@ -25856,11 +25961,12 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_66da77_1_1",
-    "parent_node_id": "HSX36_M6",
+    "parent_node_id": "HSX41_M2",
     "question_type": "proof",
     "tested_micro_skills": [
       "cost_concepts",
-      "profit_maximisation_rule"
+      "profit_maximisation_rule",
+      "cost_minimisation_mrts"
     ],
     "difficulty_weight": 1.0
   },
@@ -25876,20 +25982,31 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_66da77_1_3",
-    "parent_node_id": "HSX36_M4",
+    "parent_node_id": "HSX41_M2",
     "question_type": "short",
     "tested_micro_skills": [
-      "supply_determinants"
+      "supply_determinants",
+      "short_run_long_run_cost"
     ],
     "difficulty_weight": 0.4
   },
   {
+    "question_id": "q_hsx41_assignment2023_66da77_1_5",
+    "parent_node_id": "HSX41_M2",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "short_run_long_run_cost"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
     "question_id": "q_hsx41_assignment2023_66da77_2_1",
-    "parent_node_id": "HSX36_M6",
+    "parent_node_id": "HSX41_M2",
     "question_type": "long",
     "tested_micro_skills": [
       "profit_maximisation_rule",
-      "supply_curve"
+      "supply_curve",
+      "cost_minimisation_mrts"
     ],
     "difficulty_weight": 0.8
   },
@@ -25931,11 +26048,12 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_66da77_3_1",
-    "parent_node_id": "HSX36_M6",
+    "parent_node_id": "HSX41_M2",
     "question_type": "short",
     "tested_micro_skills": [
       "profit_maximisation_rule",
-      "supply_curve"
+      "supply_curve",
+      "shutdown_rule"
     ],
     "difficulty_weight": 0.5
   },
@@ -25959,7 +26077,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_66da77_3_4",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "long",
     "tested_micro_skills": [
       "long_run_zero_profit_entry"
@@ -26016,7 +26134,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_66da77_4_6",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "long",
     "tested_micro_skills": [
       "long_run_zero_profit_entry"
@@ -26025,7 +26143,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_1",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "mcq",
     "tested_micro_skills": [
       "monopoly_profit_maximisation",
@@ -26035,7 +26153,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_2",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "mcq",
     "tested_micro_skills": [
       "monopoly_profit_maximisation"
@@ -26044,7 +26162,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_3",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "mcq",
     "tested_micro_skills": [
       "cournot_nash_solution",
@@ -26054,7 +26172,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_4",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "mcq",
     "tested_micro_skills": [
       "price_discrimination_degrees",
@@ -26064,7 +26182,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_5",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "mcq",
     "tested_micro_skills": [
       "perfect_competition_price_taking"
@@ -26073,7 +26191,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_6",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "mcq",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26083,7 +26201,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_7",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "mcq",
     "tested_micro_skills": [
       "iterated_deletion_dominated"
@@ -26092,7 +26210,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_8",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "mcq",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26102,7 +26220,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_9",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "msq",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26112,7 +26230,7 @@
   },
   {
     "question_id": "q_hsx41_quiz_83962b_10",
-    "parent_node_id": "HSX41_M9",
+    "parent_node_id": "HSX41_M10",
     "question_type": "mcq",
     "tested_micro_skills": [
       "collusion_prisoners_dilemma"
@@ -26121,7 +26239,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_1",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "subgame_perfection_backward_induction"
@@ -26130,7 +26248,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_2",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26140,7 +26258,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_3_a",
-    "parent_node_id": "HSX41_M9",
+    "parent_node_id": "HSX41_M10",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_nash_solution"
@@ -26149,7 +26267,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_3_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "subgame_perfection_backward_induction"
@@ -26158,7 +26276,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_3_c",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium"
@@ -26167,7 +26285,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_4",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "rational_expectations",
@@ -26178,7 +26296,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_5_a",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26188,7 +26306,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_5_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26198,7 +26316,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_5_c",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26208,7 +26326,7 @@
   },
   {
     "question_id": "q_hsx41_other_85e50f_4b_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium"
@@ -26226,7 +26344,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2005_8a01aa_2_b",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "long",
     "tested_micro_skills": [
       "monopoly_profit_maximisation"
@@ -26235,7 +26353,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2005_8a01aa_2_c",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "long",
     "tested_micro_skills": [
       "monopoly_profit_maximisation"
@@ -26253,7 +26371,7 @@
   },
   {
     "question_id": "q_hsx41_other_989c14_1_a",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium"
@@ -26262,7 +26380,7 @@
   },
   {
     "question_id": "q_hsx41_other_989c14_1_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium"
@@ -26271,7 +26389,7 @@
   },
   {
     "question_id": "q_hsx41_other_989c14_1_c",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26281,7 +26399,7 @@
   },
   {
     "question_id": "q_hsx41_other_989c14_2",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26291,7 +26409,7 @@
   },
   {
     "question_id": "q_hsx41_other_989c14_3_a",
-    "parent_node_id": "HSX41_M9",
+    "parent_node_id": "HSX41_M10",
     "question_type": "proof",
     "tested_micro_skills": [
       "bertrand_nash_solution"
@@ -26300,7 +26418,7 @@
   },
   {
     "question_id": "q_hsx41_other_989c14_3_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "proof",
     "tested_micro_skills": [
       "pure_vs_mixed_strategies",
@@ -26310,7 +26428,7 @@
   },
   {
     "question_id": "q_hsx41_other_989c14_4",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "normal_form_games",
@@ -26330,7 +26448,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_a2c194_1_2",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "market_failure_causes",
@@ -26349,7 +26467,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_a2c194_1_4",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "monopsony_power"
@@ -26358,7 +26476,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_a2c194_2_1",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "perfect_competition_price_taking"
@@ -26367,7 +26485,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_a2c194_2_2",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "monopsony_power"
@@ -26376,7 +26494,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_a2c194_2_3",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "monopsony_power"
@@ -26385,7 +26503,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_a2c194_2_4",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "long",
     "tested_micro_skills": [
       "monopsony_power",
@@ -26395,7 +26513,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_a2c194_2_5",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "long",
     "tested_micro_skills": [
       "monopsony_power",
@@ -26405,7 +26523,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_a2c194_2_6",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "social_optimum_concept",
@@ -26415,7 +26533,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_a2c194_2_7",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "monopsony_power"
@@ -26659,10 +26777,11 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_c8b7ed_2_1",
-    "parent_node_id": "HSX36_M6",
+    "parent_node_id": "HSX41_M2",
     "question_type": "short",
     "tested_micro_skills": [
-      "cost_concepts"
+      "cost_concepts",
+      "short_run_long_run_cost"
     ],
     "difficulty_weight": 0.2
   },
@@ -26677,7 +26796,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_c8b7ed_2_3",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "profit_maximisation_rule",
@@ -26715,11 +26834,12 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_c8b7ed_3_2",
-    "parent_node_id": "HSX36_M6",
+    "parent_node_id": "HSX41_M2",
     "question_type": "short",
     "tested_micro_skills": [
       "diminishing_marginal_product",
-      "production_function"
+      "production_function",
+      "cost_minimisation_mrts"
     ],
     "difficulty_weight": 0.3
   },
@@ -26744,11 +26864,12 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_c8b7ed_4_1",
-    "parent_node_id": "HSX36_M6",
+    "parent_node_id": "HSX41_M2",
     "question_type": "short",
     "tested_micro_skills": [
       "diminishing_marginal_product",
-      "production_function"
+      "production_function",
+      "cost_minimisation_mrts"
     ],
     "difficulty_weight": 0.4
   },
@@ -26782,7 +26903,7 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_c8b7ed_4_5",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "supply_curve",
@@ -26792,11 +26913,12 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_c8b7ed_4_6",
-    "parent_node_id": "HSX36_M6",
+    "parent_node_id": "HSX41_M2",
     "question_type": "long",
     "tested_micro_skills": [
       "cost_concepts",
-      "production_function"
+      "production_function",
+      "short_run_long_run_cost"
     ],
     "difficulty_weight": 0.8
   },
@@ -26812,10 +26934,11 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_c8b7ed_5_2",
-    "parent_node_id": "HSX36_M6",
+    "parent_node_id": "HSX41_M2",
     "question_type": "long",
     "tested_micro_skills": [
-      "production_function"
+      "production_function",
+      "cost_minimisation_mrts"
     ],
     "difficulty_weight": 0.3
   },
@@ -26831,10 +26954,11 @@
   },
   {
     "question_id": "q_hsx41_assignment2023_c8b7ed_5_4",
-    "parent_node_id": "HSX36_M6",
+    "parent_node_id": "HSX41_M2",
     "question_type": "long",
     "tested_micro_skills": [
-      "production_function"
+      "production_function",
+      "cost_minimisation_mrts"
     ],
     "difficulty_weight": 0.4
   },
@@ -26849,7 +26973,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_cbd588_1",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "iterated_deletion_dominated",
@@ -26859,7 +26983,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_cbd588_2",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "proof",
     "tested_micro_skills": [
       "cournot_duopoly_quantity",
@@ -26869,7 +26993,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_cbd588_3_a",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium"
@@ -26878,7 +27002,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_cbd588_3_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -26888,7 +27012,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_cbd588_4",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "normal_form_games",
@@ -26898,7 +27022,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_cbd588_5",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "nash_equilibrium"
@@ -26907,7 +27031,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_cbd588_1_8",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -27001,7 +27125,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e10562_1_a",
-    "parent_node_id": "HSX41_M7",
+    "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
       "expected_utility_lotteries",
@@ -27011,7 +27135,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e10562_1_b",
-    "parent_node_id": "HSX41_M7",
+    "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
       "expected_utility_lotteries",
@@ -27021,7 +27145,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e10562_2_a",
-    "parent_node_id": "HSX41_M7",
+    "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
       "expected_utility_lotteries",
@@ -27031,7 +27155,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e10562_2_b",
-    "parent_node_id": "HSX41_M7",
+    "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
       "expected_utility_lotteries",
@@ -27041,7 +27165,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e10562_2_c",
-    "parent_node_id": "HSX41_M7",
+    "parent_node_id": "HSX41_M8",
     "question_type": "long",
     "tested_micro_skills": [
       "risk_aversion_concave_utility",
@@ -27051,7 +27175,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e10562_4",
-    "parent_node_id": "HSX41_M7",
+    "parent_node_id": "HSX41_M8",
     "question_type": "short",
     "tested_micro_skills": [
       "mean_variance_utility",
@@ -27061,7 +27185,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e61215_1",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "proof",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -27071,7 +27195,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e61215_2",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "proof",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -27081,7 +27205,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e61215_3_a",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "subgame_perfection_backward_induction"
@@ -27090,7 +27214,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e61215_3_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "normal_form_games",
@@ -27100,7 +27224,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e61215_4_a",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "proof",
     "tested_micro_skills": [
       "subgame_perfection_backward_induction"
@@ -27109,7 +27233,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e61215_4_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "pure_vs_mixed_strategies",
@@ -27119,7 +27243,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e61215_4_c",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "short",
     "tested_micro_skills": [
       "pure_vs_mixed_strategies"
@@ -27128,7 +27252,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_e61215_4_d",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "pure_vs_mixed_strategies"
@@ -27212,7 +27336,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_0aadd1_1",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "proof",
     "tested_micro_skills": [
       "collusion_prisoners_dilemma",
@@ -27223,7 +27347,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_0aadd1_2_a",
-    "parent_node_id": "HSX41_M5",
+    "parent_node_id": "HSX41_M6",
     "question_type": "short",
     "tested_micro_skills": [
       "cournot_duopoly_quantity"
@@ -27232,7 +27356,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_0aadd1_2_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "proof",
     "tested_micro_skills": [
       "collusion_prisoners_dilemma",
@@ -27242,7 +27366,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_0aadd1_3",
-    "parent_node_id": "HSX41_M2",
+    "parent_node_id": "HSX41_M3",
     "question_type": "long",
     "tested_micro_skills": [
       "team_production_free_riding",
@@ -27252,7 +27376,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_0aadd1_4",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "nash_equilibrium",
@@ -27262,7 +27386,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_0aadd1_5_a",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "normal_form_games"
@@ -27271,7 +27395,7 @@
   },
   {
     "question_id": "q_hsx41_assignment_0aadd1_5_b",
-    "parent_node_id": "HSX41_M8",
+    "parent_node_id": "HSX41_M9",
     "question_type": "long",
     "tested_micro_skills": [
       "nash_equilibrium"
@@ -27561,7 +27685,7 @@
   },
   {
     "question_id": "q_hsx41_tutorial_1161ab_26_a",
-    "parent_node_id": "HSX41_M7",
+    "parent_node_id": "HSX41_M8",
     "question_type": "long",
     "tested_micro_skills": [
       "expected_utility_lotteries"
@@ -27570,7 +27694,7 @@
   },
   {
     "question_id": "q_hsx41_tutorial_1161ab_26_b",
-    "parent_node_id": "HSX41_M7",
+    "parent_node_id": "HSX41_M8",
     "question_type": "long",
     "tested_micro_skills": [
       "expected_utility_lotteries"
@@ -27588,27 +27712,29 @@
   },
   {
     "question_id": "q_hsx41_tutorial_1161ab_27_b",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M2",
     "question_type": "short",
     "tested_micro_skills": [
       "perfect_competition_price_taking",
-      "u_shaped_cost_curves"
+      "u_shaped_cost_curves",
+      "shutdown_rule"
     ],
     "difficulty_weight": 0.5
   },
   {
     "question_id": "q_hsx41_tutorial_1161ab_27_c",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M2",
     "question_type": "short",
     "tested_micro_skills": [
       "perfect_competition_price_taking",
-      "u_shaped_cost_curves"
+      "u_shaped_cost_curves",
+      "shutdown_rule"
     ],
     "difficulty_weight": 0.3
   },
   {
     "question_id": "q_hsx41_tutorial_1161ab_27_d",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "short",
     "tested_micro_skills": [
       "long_run_zero_profit_entry"
@@ -27617,7 +27743,7 @@
   },
   {
     "question_id": "q_hsx41_tutorial_1161ab_27_e",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "long",
     "tested_micro_skills": [
       "supply_curve",
@@ -27655,7 +27781,7 @@
   },
   {
     "question_id": "q_hsx41_tutorial_1161ab_29",
-    "parent_node_id": "HSX41_M3",
+    "parent_node_id": "HSX41_M4",
     "question_type": "long",
     "tested_micro_skills": [
       "long_run_zero_profit_entry"
@@ -28309,6 +28435,33 @@
     "difficulty_weight": 0.7
   },
   {
+    "question_id": "q_hsx42_assignment2023_be7ab2_2_1",
+    "parent_node_id": "HSX42_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "investment_present_value"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_hsx42_assignment2023_be7ab2_2_2",
+    "parent_node_id": "HSX42_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "investment_present_value"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_hsx42_assignment2023_be7ab2_2_3",
+    "parent_node_id": "HSX42_M2",
+    "question_type": "numeric",
+    "tested_micro_skills": [
+      "investment_present_value"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
     "question_id": "q_hsx42_assignment2023_be7ab2_2_5",
     "parent_node_id": "HSX42_M2",
     "question_type": "short",
@@ -28593,7 +28746,7 @@
   },
   {
     "question_id": "q_hsx42_assignment2023_e05636_1_2",
-    "parent_node_id": "HSX41_M4",
+    "parent_node_id": "HSX41_M5",
     "question_type": "short",
     "tested_micro_skills": [
       "monopoly_profit_maximisation"
@@ -29459,7 +29612,8 @@
     "parent_node_id": "HSX53_M5",
     "question_type": "proof",
     "tested_micro_skills": [
-      "repeated_games_stage_game"
+      "repeated_games_stage_game",
+      "public_perfect_equilibrium"
     ],
     "difficulty_weight": 0.8
   },
@@ -29475,21 +29629,23 @@
   },
   {
     "question_id": "q_hsx53_assignment_c56263_5_2",
-    "parent_node_id": "HSX53_M3",
+    "parent_node_id": "HSX53_M5",
     "question_type": "long",
     "tested_micro_skills": [
       "repeated_games_stage_game",
-      "subgame_perfect_equilibrium"
+      "subgame_perfect_equilibrium",
+      "public_perfect_equilibrium"
     ],
     "difficulty_weight": 0.9
   },
   {
     "question_id": "q_hsx53_assignment_c56263_5_3",
-    "parent_node_id": "HSX53_M3",
+    "parent_node_id": "HSX53_M5",
     "question_type": "long",
     "tested_micro_skills": [
       "repeated_games_stage_game",
-      "subgame_perfect_equilibrium"
+      "subgame_perfect_equilibrium",
+      "public_perfect_equilibrium"
     ],
     "difficulty_weight": 0.9
   },

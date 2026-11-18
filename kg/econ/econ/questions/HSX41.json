@@ -1428,6 +1428,28 @@
    ]
   },
   {
+   "id": "q_hsx41_quiz_322434_16",
+   "course_id": "HSX41",
+   "source_kind": "pyq",
+   "from_source": "src_3224341f3b55",
+   "exam": "Quiz",
+   "year": null,
+   "number": "16",
+   "marks": null,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cost_minimisation_mrts",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx41_quiz_322434_17",
    "course_id": "HSX41",
    "source_kind": "pyq",
@@ -3067,11 +3089,15 @@
    "tests": [
     {
      "skill": "cost_concepts",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "profit_maximisation_rule",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "cost_minimisation_mrts",
+     "w": 0.3
     }
    ]
   },
@@ -3121,6 +3147,33 @@
    "tests": [
     {
      "skill": "supply_determinants",
+     "w": 0.7
+    },
+    {
+     "skill": "short_run_long_run_cost",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx41_assignment2023_66da77_1_5",
+   "course_id": "HSX41",
+   "source_kind": "assignment",
+   "from_source": "src_66da77797c80",
+   "exam": "Assignment",
+   "year": 2023,
+   "number": "1.5",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx41_assignment2023_66da77_s1",
+   "tests": [
+    {
+     "skill": "short_run_long_run_cost",
      "w": 1
     }
    ]
@@ -3144,11 +3197,15 @@
    "tests": [
     {
      "skill": "profit_maximisation_rule",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "supply_curve",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "cost_minimisation_mrts",
+     "w": 0.3
     }
    ]
   },
@@ -3263,11 +3320,15 @@
    "tests": [
     {
      "skill": "profit_maximisation_rule",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "supply_curve",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "shutdown_rule",
+     "w": 0.3
     }
    ]
   },
@@ -5153,7 +5214,11 @@
    "tests": [
     {
      "skill": "cost_concepts",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "short_run_long_run_cost",
+     "w": 0.3
     }
    ]
   },
@@ -5299,11 +5364,15 @@
    "tests": [
     {
      "skill": "diminishing_marginal_product",
-     "w": 0.6
+     "w": 0.42
     },
     {
      "skill": "production_function",
-     "w": 0.4
+     "w": 0.28
+    },
+    {
+     "skill": "cost_minimisation_mrts",
+     "w": 0.3
     }
    ]
   },
@@ -5376,11 +5445,15 @@
    "tests": [
     {
      "skill": "diminishing_marginal_product",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "production_function",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "cost_minimisation_mrts",
+     "w": 0.3
     }
    ]
   },
@@ -5503,11 +5576,15 @@
    "tests": [
     {
      "skill": "cost_concepts",
-     "w": 0.6
+     "w": 0.42
     },
     {
      "skill": "production_function",
-     "w": 0.4
+     "w": 0.28
+    },
+    {
+     "skill": "short_run_long_run_cost",
+     "w": 0.3
     }
    ]
   },
@@ -5557,7 +5634,11 @@
    "tests": [
     {
      "skill": "production_function",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "cost_minimisation_mrts",
+     "w": 0.3
     }
    ]
   },
@@ -5607,7 +5688,11 @@
    "tests": [
     {
      "skill": "production_function",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "cost_minimisation_mrts",
+     "w": 0.3
     }
    ]
   },
@@ -7573,11 +7658,15 @@
    "tests": [
     {
      "skill": "perfect_competition_price_taking",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "u_shaped_cost_curves",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "shutdown_rule",
+     "w": 0.3
     }
    ]
   },
@@ -7600,11 +7689,15 @@
    "tests": [
     {
      "skill": "perfect_competition_price_taking",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "u_shaped_cost_curves",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "shutdown_rule",
+     "w": 0.3
     }
    ]
   },
@@ -7932,23 +8025,6 @@
    "missing": "cost-minimising input mix (equal marginal product per dollar)"
   },
   {
-   "id": "q_hsx41_quiz_322434_16",
-   "course_id": "HSX41",
-   "source_kind": "pyq",
-   "from_source": "src_3224341f3b55",
-   "exam": "Quiz",
-   "year": null,
-   "number": "16",
-   "marks": null,
-   "paper_marks": null,
-   "format": "mcq",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "expansion path shape with convex isoquants"
-  },
-  {
    "id": "q_hsx41_quiz_322434_18",
    "course_id": "HSX41",
    "source_kind": "pyq",
@@ -7981,24 +8057,6 @@
     "tagged_by": "claude-sonnet"
    },
    "missing": "economies of scope"
-  },
-  {
-   "id": "q_hsx41_assignment2023_66da77_1_5",
-   "course_id": "HSX41",
-   "source_kind": "assignment",
-   "from_source": "src_66da77797c80",
-   "exam": "Assignment",
-   "year": 2023,
-   "number": "1.5",
-   "marks": 5,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "stem": "q_hsx41_assignment2023_66da77_s1",
-   "missing": "short-run versus long-run elasticity of labour demand"
   },
   {
    "id": "q_hsx41_other_85e50f_4b_a",

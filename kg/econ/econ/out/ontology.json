@@ -673,6 +673,7 @@
     "ordination_principal_coordinates"
   ],
   "medieval_mercantilist_thought": [
+    "list_infant_industry",
     "medieval_just_price",
     "mercantilist_bullionism_trade_balance",
     "mercantilist_state_regulation"
@@ -695,6 +696,7 @@
   ],
   "malthus_ricardo_population_value_gluts": [
     "malthus_population_principle",
+    "ricardo_comparative_advantage",
     "ricardo_diminishing_returns_rent",
     "ricardo_falling_profit",
     "say_law_gluts"
@@ -708,6 +710,7 @@
   "marginal_revolution_equilibrium": [
     "marginal_utility_subjective_value",
     "pareto_efficiency",
+    "time_preference_interest",
     "walras_general_equilibrium"
   ],
   "marshall_partial_equilibrium_institutionalism": [
@@ -787,9 +790,11 @@
     "stopping_times"
   ],
   "development_concept_measurement": [
+    "basic_needs_poverty",
     "gini_inequality_measure",
     "growth_definition_classical_to_sen",
     "growth_vs_development",
+    "hdi_gender_indices",
     "headcount_poverty_ratio",
     "multidimensional_poverty_measure",
     "sen_capability_freedom"
@@ -860,6 +865,11 @@
     "slutsky_decomposition",
     "utility_function"
   ],
+  "production_and_cost": [
+    "cost_minimisation_mrts",
+    "short_run_long_run_cost",
+    "shutdown_rule"
+  ],
   "theory_of_the_firm_boundaries": [
     "firm_boundaries_make_or_buy",
     "outsourcing_incomplete_contracts",
@@ -920,6 +930,7 @@
     "solow_model_steady_state"
   ],
   "is_lm_open_economy": [
+    "investment_present_value",
     "is_curve_goods_market",
     "is_lm_equilibrium_policy",
     "lm_curve_money_market",
@@ -1488,6 +1499,7 @@
     "stable_equilibrium_refinement"
   ],
   "repeated_games_reputation": [
+    "public_perfect_equilibrium",
     "repeated_bargaining",
     "repeated_games_stage_game",
     "reputation_short_lived_opponents",

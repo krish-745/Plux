@@ -1510,6 +1510,13 @@
       "is_leaf": false
     },
     {
+      "id": "basic_needs_poverty",
+      "name": "The basic needs approach to poverty",
+      "source": "inferred",
+      "course_id": "HSX40",
+      "is_leaf": true
+    },
+    {
       "id": "basis_dimension",
       "name": "Basis and dimension",
       "source": "syllabus",
@@ -3383,6 +3390,13 @@
       "name": "Cost-effectiveness of climate policies",
       "source": "syllabus",
       "course_id": "HSX49",
+      "is_leaf": true
+    },
+    {
+      "id": "cost_minimisation_mrts",
+      "name": "Cost minimisation: MRTS equal to the input price ratio",
+      "source": "inferred",
+      "course_id": "HSX41",
       "is_leaf": true
     },
     {
@@ -6200,6 +6214,13 @@
       "is_leaf": true
     },
     {
+      "id": "hdi_gender_indices",
+      "name": "Human development and gender indices: HDI, GDI and GII",
+      "source": "inferred",
+      "course_id": "HSX40",
+      "is_leaf": true
+    },
+    {
       "id": "headcount_poverty_ratio",
       "name": "Headcount ratio and poverty-gap measures of income poverty",
       "source": "inferred",
@@ -7698,6 +7719,13 @@
       "is_leaf": true
     },
     {
+      "id": "investment_present_value",
+      "name": "The investment decision: present value of returns against cost",
+      "source": "inferred",
+      "course_id": "HSX42",
+      "is_leaf": true
+    },
+    {
       "id": "io_big_data_insights",
       "name": "Using big data to study industrial organisation",
       "source": "syllabus",
@@ -8325,6 +8353,13 @@
       "name": "Linked-list queue",
       "source": "inferred",
       "course_id": "CSX03",
+      "is_leaf": true
+    },
+    {
+      "id": "list_infant_industry",
+      "name": "List's national system and infant-industry protection",
+      "source": "inferred",
+      "course_id": "HSX38",
       "is_leaf": true
     },
     {
@@ -10617,6 +10652,13 @@
       "is_leaf": true
     },
     {
+      "id": "production_and_cost",
+      "name": "Production and Cost",
+      "source": "inferred",
+      "course_id": "HSX41",
+      "is_leaf": false
+    },
+    {
       "id": "production_cost_profit",
       "name": "Theory of Production, Theory of Cost and Profit Maximization",
       "source": "syllabus",
@@ -10818,6 +10860,13 @@
       "source": "syllabus",
       "course_id": "HSX68",
       "is_leaf": false
+    },
+    {
+      "id": "public_perfect_equilibrium",
+      "name": "Public perfect equilibrium under imperfect public monitoring",
+      "source": "inferred",
+      "course_id": "HSX53",
+      "is_leaf": true
     },
     {
       "id": "pure_discount_vs_coupon_bonds",
@@ -11436,6 +11485,13 @@
       "is_leaf": true
     },
     {
+      "id": "ricardo_comparative_advantage",
+      "name": "Ricardo's comparative advantage and the case for free trade",
+      "source": "inferred",
+      "course_id": "HSX38",
+      "is_leaf": true
+    },
+    {
       "id": "ricardo_diminishing_returns_rent",
       "name": "Diminishing returns and Ricardian differential rent",
       "source": "syllabus",
@@ -11849,6 +11905,13 @@
       "is_leaf": true
     },
     {
+      "id": "short_run_long_run_cost",
+      "name": "Short-run versus long-run costs and input demand",
+      "source": "inferred",
+      "course_id": "HSX41",
+      "is_leaf": true
+    },
+    {
       "id": "shortest_length_and_sample_size",
       "name": "Shortest-length intervals and sample size determination",
       "source": "syllabus",
@@ -11861,6 +11924,13 @@
       "source": "syllabus",
       "course_id": "CSX03",
       "is_leaf": false
+    },
+    {
+      "id": "shutdown_rule",
+      "name": "The shutdown rule and the firm's supply curve",
+      "source": "inferred",
+      "course_id": "HSX41",
+      "is_leaf": true
     },
     {
       "id": "signalling_games",
@@ -12854,6 +12924,13 @@
       "name": "Time dilation and length contraction",
       "source": "syllabus",
       "course_id": "PHX01",
+      "is_leaf": true
+    },
+    {
+      "id": "time_preference_interest",
+      "name": "B\u00f6hm-Bawerk and Fisher: the time-preference theory of interest",
+      "source": "inferred",
+      "course_id": "HSX38",
       "is_leaf": true
     },
     {
@@ -34556,6 +34633,15 @@
       "status": "proposed"
     },
     {
+      "id": "q_hsx35_tutorial_080930_104",
+      "type": "question",
+      "course_id": "HSX35",
+      "source_kind": "tutorial",
+      "format": "short",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
       "id": "q_hsx35_tutorial_080930_exercise_1",
       "type": "question",
       "course_id": "HSX35",
@@ -37148,6 +37234,15 @@
       "status": "proposed"
     },
     {
+      "id": "q_hsx40_other_188b9f_1_c",
+      "type": "question",
+      "course_id": "HSX40",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 0.25,
+      "status": "proposed"
+    },
+    {
       "id": "q_hsx40_other_188b9f_1_d",
       "type": "question",
       "course_id": "HSX40",
@@ -37203,6 +37298,15 @@
     },
     {
       "id": "q_hsx40_other_188b9f_5",
+      "type": "question",
+      "course_id": "HSX40",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 0.25,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx40_other_188b9f_6",
       "type": "question",
       "course_id": "HSX40",
       "source_kind": "pyq",
@@ -37418,6 +37522,24 @@
       "status": "proposed"
     },
     {
+      "id": "q_hsx40_mse_215ffa_3_c",
+      "type": "question",
+      "course_id": "HSX40",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 0.5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx40_mse_215ffa_3_d",
+      "type": "question",
+      "course_id": "HSX40",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 0.5,
+      "status": "proposed"
+    },
+    {
       "id": "q_hsx40_mse_215ffa_3_e",
       "type": "question",
       "course_id": "HSX40",
@@ -37446,6 +37568,15 @@
     },
     {
       "id": "q_hsx40_mse_215ffa_3_h",
+      "type": "question",
+      "course_id": "HSX40",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": 0.5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx40_mse_215ffa_3_i",
       "type": "question",
       "course_id": "HSX40",
       "source_kind": "pyq",
@@ -37576,6 +37707,15 @@
       "course_id": "HSX40",
       "source_kind": "assignment",
       "format": "long",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx40_assignment_4cc18c_3",
+      "type": "question",
+      "course_id": "HSX40",
+      "source_kind": "assignment",
+      "format": "numeric",
       "marks": null,
       "status": "proposed"
     },
@@ -37824,6 +37964,33 @@
     },
     {
       "id": "q_hsx40_assignment_7c9cc2_2",
+      "type": "question",
+      "course_id": "HSX40",
+      "source_kind": "assignment",
+      "format": "long",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx40_assignment_7c9cc2_3",
+      "type": "question",
+      "course_id": "HSX40",
+      "source_kind": "assignment",
+      "format": "long",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx40_assignment_7c9cc2_4",
+      "type": "question",
+      "course_id": "HSX40",
+      "source_kind": "assignment",
+      "format": "long",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx40_assignment_7c9cc2_5",
       "type": "question",
       "course_id": "HSX40",
       "source_kind": "assignment",
@@ -38229,6 +38396,15 @@
     },
     {
       "id": "q_hsx41_quiz_322434_14",
+      "type": "question",
+      "course_id": "HSX41",
+      "source_kind": "pyq",
+      "format": "mcq",
+      "marks": null,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx41_quiz_322434_16",
       "type": "question",
       "course_id": "HSX41",
       "source_kind": "pyq",
@@ -38841,6 +39017,15 @@
     },
     {
       "id": "q_hsx41_assignment2023_66da77_1_3",
+      "type": "question",
+      "course_id": "HSX41",
+      "source_kind": "assignment",
+      "format": "short",
+      "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx41_assignment2023_66da77_1_5",
       "type": "question",
       "course_id": "HSX41",
       "source_kind": "assignment",
@@ -41132,6 +41317,33 @@
       "source_kind": "assignment",
       "format": "long",
       "marks": 5,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx42_assignment2023_be7ab2_2_1",
+      "type": "question",
+      "course_id": "HSX42",
+      "source_kind": "assignment",
+      "format": "numeric",
+      "marks": 6,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx42_assignment2023_be7ab2_2_2",
+      "type": "question",
+      "course_id": "HSX42",
+      "source_kind": "assignment",
+      "format": "numeric",
+      "marks": 6,
+      "status": "proposed"
+    },
+    {
+      "id": "q_hsx42_assignment2023_be7ab2_2_3",
+      "type": "question",
+      "course_id": "HSX42",
+      "source_kind": "assignment",
+      "format": "numeric",
+      "marks": 6,
       "status": "proposed"
     },
     {
@@ -52053,6 +52265,48 @@
       "status": "proposed"
     },
     {
+      "id": "n_hsx37_73d738_abd122c4",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Normal distribution properties and 68-95 rule",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_73d738_b67f02fb",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Why the normal model and z-scores",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_73d738_4a6db767",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Reading the standard normal table",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_73d738_1ec3dbc8",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Interval probabilities under standard normal",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_73d738_099c9573",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Applied normal word problems: GRE and income",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_73d738_86503c14",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Tax-law interval and binomial approximation intro",
+      "status": "proposed"
+    },
+    {
       "id": "n_hsx37_8a3615_cfd30a75",
       "type": "note",
       "course_id": "HSX37",
@@ -52379,6 +52633,48 @@
       "type": "note",
       "course_id": "HSX37",
       "title": "Communality, uniqueness and factor count rules",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_cc3e1a_502b1dc8",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Normal distribution properties and 68-95 rule",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_cc3e1a_fe73dc32",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Reading the standard normal table",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_cc3e1a_849a064b",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Interval probabilities and symmetry of the normal",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_cc3e1a_15b513aa",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Normal approximation to binomial and continuity",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_cc3e1a_1a9e245a",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Binomial versus normal approximation worked example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx37_cc3e1a_55b544ac",
+      "type": "note",
+      "course_id": "HSX37",
+      "title": "Normal approximation to the binomial examples",
       "status": "proposed"
     },
     {
@@ -52809,6 +53105,13 @@
       "status": "proposed"
     },
     {
+      "id": "n_hsx38_671e25_d8b0cd99",
+      "type": "note",
+      "course_id": "HSX38",
+      "title": "Comparative advantage and free trade",
+      "status": "proposed"
+    },
+    {
       "id": "n_hsx38_671e25_964a2c8a",
       "type": "note",
       "course_id": "HSX38",
@@ -52946,6 +53249,13 @@
       "type": "note",
       "course_id": "HSX38",
       "title": "Austrian school and Wieser on cost",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx38_7ff53c_812dee83",
+      "type": "note",
+      "course_id": "HSX38",
+      "title": "B\u00f6hm-Bawerk on capital and interest",
       "status": "proposed"
     },
     {
@@ -53667,6 +53977,13 @@
       "type": "note",
       "course_id": "HSX40",
       "title": "Alternative views: modernization and justice",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx40_cf287b_11ef8fd4",
+      "type": "note",
+      "course_id": "HSX40",
+      "title": "Sustainable development",
       "status": "proposed"
     },
     {
@@ -56138,6 +56455,11 @@
       "to": "HSX46"
     },
     {
+      "from": "basic_needs_poverty",
+      "type": "part_of",
+      "to": "development_concept_measurement"
+    },
+    {
       "from": "basis_dimension",
       "type": "part_of",
       "to": "vector_spaces"
@@ -57621,6 +57943,11 @@
       "from": "cost_effectiveness_policy",
       "type": "part_of",
       "to": "energy_efficiency_policies"
+    },
+    {
+      "from": "cost_minimisation_mrts",
+      "type": "part_of",
+      "to": "production_and_cost"
     },
     {
       "from": "cost_of_capital_wacc",
@@ -59853,6 +60180,11 @@
       "to": "panel_error_components"
     },
     {
+      "from": "hdi_gender_indices",
+      "type": "part_of",
+      "to": "development_concept_measurement"
+    },
+    {
       "from": "headcount_poverty_ratio",
       "type": "part_of",
       "to": "development_concept_measurement"
@@ -61003,6 +61335,11 @@
       "to": "imperfect_information_equilibrium_concepts"
     },
     {
+      "from": "investment_present_value",
+      "type": "part_of",
+      "to": "is_lm_open_economy"
+    },
+    {
       "from": "io_big_data_insights",
       "type": "part_of",
       "to": "big_data_io_finance_hft"
@@ -61476,6 +61813,11 @@
       "from": "linked_queue",
       "type": "part_of",
       "to": "queues"
+    },
+    {
+      "from": "list_infant_industry",
+      "type": "part_of",
+      "to": "medieval_mercantilist_thought"
     },
     {
       "from": "lm_curve_money_market",
@@ -63333,6 +63675,11 @@
       "to": "consumer_producer_surplus"
     },
     {
+      "from": "production_and_cost",
+      "type": "part_of",
+      "to": "HSX41"
+    },
+    {
       "from": "production_cost_profit",
       "type": "part_of",
       "to": "HSX36"
@@ -63491,6 +63838,11 @@
       "from": "public_goods_public_sector",
       "type": "part_of",
       "to": "HSX68"
+    },
+    {
+      "from": "public_perfect_equilibrium",
+      "type": "part_of",
+      "to": "repeated_games_reputation"
     },
     {
       "from": "pure_discount_vs_coupon_bonds",
@@ -63948,6 +64300,11 @@
       "to": "basic_models_of_trade"
     },
     {
+      "from": "ricardo_comparative_advantage",
+      "type": "part_of",
+      "to": "malthus_ricardo_population_value_gluts"
+    },
+    {
       "from": "ricardo_diminishing_returns_rent",
       "type": "part_of",
       "to": "malthus_ricardo_population_value_gluts"
@@ -64283,6 +64640,11 @@
       "to": "demand"
     },
     {
+      "from": "short_run_long_run_cost",
+      "type": "part_of",
+      "to": "production_and_cost"
+    },
+    {
       "from": "shortest_length_and_sample_size",
       "type": "part_of",
       "to": "interval_estimation"
@@ -64291,6 +64653,11 @@
       "from": "shortest_paths",
       "type": "part_of",
       "to": "CSX03"
+    },
+    {
+      "from": "shutdown_rule",
+      "type": "part_of",
+      "to": "production_and_cost"
     },
     {
       "from": "signalling_games",
@@ -65036,6 +65403,11 @@
       "from": "time_dilation_length_contraction",
       "type": "part_of",
       "to": "special_relativity"
+    },
+    {
+      "from": "time_preference_interest",
+      "type": "part_of",
+      "to": "marginal_revolution_equilibrium"
     },
     {
       "from": "time_value_of_money_spot",
@@ -67198,6 +67570,11 @@
       "to": "cost_concepts"
     },
     {
+      "from": "cost_minimisation_mrts",
+      "type": "requires",
+      "to": "production_function"
+    },
+    {
       "from": "cost_of_capital_wacc",
       "type": "requires",
       "to": "capm_expected_return"
@@ -68438,6 +68815,11 @@
       "to": "random_effects_gls"
     },
     {
+      "from": "hdi_gender_indices",
+      "type": "requires",
+      "to": "growth_vs_development"
+    },
+    {
       "from": "health_demand_peculiarities",
       "type": "requires",
       "to": "demand_curve"
@@ -68938,6 +69320,11 @@
       "to": "signalling_games"
     },
     {
+      "from": "investment_present_value",
+      "type": "requires",
+      "to": "is_curve_goods_market"
+    },
+    {
       "from": "is_curve_goods_market",
       "type": "requires",
       "to": "aggregate_demand_curve"
@@ -69186,6 +69573,11 @@
       "from": "linked_queue",
       "type": "requires",
       "to": "singly_linked_list"
+    },
+    {
+      "from": "list_infant_industry",
+      "type": "requires",
+      "to": "mercantilist_state_regulation"
     },
     {
       "from": "lm_curve_money_market",
@@ -70478,6 +70870,11 @@
       "to": "externalities_inefficiency"
     },
     {
+      "from": "public_perfect_equilibrium",
+      "type": "requires",
+      "to": "repeated_games_stage_game"
+    },
+    {
       "from": "pure_mixed_strategies",
       "type": "requires",
       "to": "zero_sum_saddle_points"
@@ -71008,9 +71405,19 @@
       "to": "demand_determinants"
     },
     {
+      "from": "short_run_long_run_cost",
+      "type": "requires",
+      "to": "cost_minimisation_mrts"
+    },
+    {
       "from": "shortest_length_and_sample_size",
       "type": "requires",
       "to": "ci_normal_mean"
+    },
+    {
+      "from": "shutdown_rule",
+      "type": "requires",
+      "to": "short_run_long_run_cost"
     },
     {
       "from": "signalling_games",
@@ -71526,6 +71933,11 @@
       "from": "time_dilation_length_contraction",
       "type": "requires",
       "to": "lorentz_transformation"
+    },
+    {
+      "from": "time_preference_interest",
+      "type": "requires",
+      "to": "marginal_utility_subjective_value"
     },
     {
       "from": "titrations",
@@ -94118,6 +94530,12 @@
       "w": 1
     },
     {
+      "from": "q_hsx35_tutorial_080930_104",
+      "type": "tests",
+      "to": "normal_distribution",
+      "w": 1
+    },
+    {
       "from": "q_hsx35_tutorial_080930_exercise_1",
       "type": "tests",
       "to": "moments_mgf",
@@ -95603,13 +96021,19 @@
       "from": "q_hsx35_tutorial_d9be2a_c",
       "type": "tests",
       "to": "geometric_negative_binomial",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx35_tutorial_d9be2a_c",
       "type": "tests",
       "to": "expectation_variance",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx35_tutorial_d9be2a_c",
+      "type": "tests",
+      "to": "moments_mgf",
+      "w": 0.3
     },
     {
       "from": "q_hsx35_tutorial_f538bd_1_a",
@@ -95645,7 +96069,13 @@
       "from": "q_hsx35_tutorial_f538bd_3",
       "type": "tests",
       "to": "expectation_variance",
-      "w": 1
+      "w": 0.7
+    },
+    {
+      "from": "q_hsx35_tutorial_f538bd_3",
+      "type": "tests",
+      "to": "correlation_covariance",
+      "w": 0.3
     },
     {
       "from": "q_hsx35_tutorial_f538bd_4",
@@ -95681,7 +96111,13 @@
       "from": "q_hsx35_tutorial_f538bd_6",
       "type": "tests",
       "to": "pmf_pdf",
-      "w": 1
+      "w": 0.7
+    },
+    {
+      "from": "q_hsx35_tutorial_f538bd_6",
+      "type": "tests",
+      "to": "moments_mgf",
+      "w": 0.3
     },
     {
       "from": "q_hsx35_tutorial_f538bd_7",
@@ -96638,6 +97074,12 @@
       "w": 1
     },
     {
+      "from": "q_hsx40_other_188b9f_1_c",
+      "type": "tests",
+      "to": "hdi_gender_indices",
+      "w": 1
+    },
+    {
       "from": "q_hsx40_other_188b9f_1_d",
       "type": "tests",
       "to": "big_push_theory",
@@ -96683,6 +97125,12 @@
       "from": "q_hsx40_other_188b9f_5",
       "type": "tests",
       "to": "sen_capability_freedom",
+      "w": 1
+    },
+    {
+      "from": "q_hsx40_other_188b9f_6",
+      "type": "tests",
+      "to": "hdi_gender_indices",
       "w": 1
     },
     {
@@ -96827,13 +97275,19 @@
       "from": "q_hsx40_mse_215ffa_2_c",
       "type": "tests",
       "to": "sen_capability_freedom",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx40_mse_215ffa_2_c",
       "type": "tests",
       "to": "multidimensional_poverty_measure",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx40_mse_215ffa_2_c",
+      "type": "tests",
+      "to": "basic_needs_poverty",
+      "w": 0.3
     },
     {
       "from": "q_hsx40_mse_215ffa_3_a",
@@ -96845,6 +97299,18 @@
       "from": "q_hsx40_mse_215ffa_3_b",
       "type": "tests",
       "to": "multidimensional_poverty_measure",
+      "w": 1
+    },
+    {
+      "from": "q_hsx40_mse_215ffa_3_c",
+      "type": "tests",
+      "to": "basic_needs_poverty",
+      "w": 1
+    },
+    {
+      "from": "q_hsx40_mse_215ffa_3_d",
+      "type": "tests",
+      "to": "basic_needs_poverty",
       "w": 1
     },
     {
@@ -96876,6 +97342,12 @@
       "type": "tests",
       "to": "headcount_poverty_ratio",
       "w": 0.5
+    },
+    {
+      "from": "q_hsx40_mse_215ffa_3_i",
+      "type": "tests",
+      "to": "hdi_gender_indices",
+      "w": 1
     },
     {
       "from": "q_hsx40_mse_215ffa_3_j",
@@ -96971,6 +97443,12 @@
       "from": "q_hsx40_assignment_4cc18c_2",
       "type": "tests",
       "to": "health_nutrition_productivity",
+      "w": 1
+    },
+    {
+      "from": "q_hsx40_assignment_4cc18c_3",
+      "type": "tests",
+      "to": "hdi_gender_indices",
       "w": 1
     },
     {
@@ -97103,25 +97581,37 @@
       "from": "q_hsx40_ese_579e8f_4_d",
       "type": "tests",
       "to": "neoclassical_convergence",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx40_ese_579e8f_4_d",
       "type": "tests",
       "to": "education_human_capital",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx40_ese_579e8f_4_d",
+      "type": "tests",
+      "to": "innovation_endogenous_growth",
+      "w": 0.3
     },
     {
       "from": "q_hsx40_ese_579e8f_4_e",
       "type": "tests",
       "to": "neoclassical_convergence",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx40_ese_579e8f_4_e",
       "type": "tests",
       "to": "globalisation_trade_growth",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx40_ese_579e8f_4_e",
+      "type": "tests",
+      "to": "innovation_endogenous_growth",
+      "w": 0.3
     },
     {
       "from": "q_hsx40_ese_579e8f_5_a",
@@ -97199,6 +97689,24 @@
       "from": "q_hsx40_assignment_7c9cc2_2",
       "type": "tests",
       "to": "multidimensional_poverty_measure",
+      "w": 1
+    },
+    {
+      "from": "q_hsx40_assignment_7c9cc2_3",
+      "type": "tests",
+      "to": "hdi_gender_indices",
+      "w": 1
+    },
+    {
+      "from": "q_hsx40_assignment_7c9cc2_4",
+      "type": "tests",
+      "to": "hdi_gender_indices",
+      "w": 1
+    },
+    {
+      "from": "q_hsx40_assignment_7c9cc2_5",
+      "type": "tests",
+      "to": "hdi_gender_indices",
       "w": 1
     },
     {
@@ -97692,6 +98200,12 @@
       "type": "tests",
       "to": "diminishing_marginal_product",
       "w": 0.5
+    },
+    {
+      "from": "q_hsx41_quiz_322434_16",
+      "type": "tests",
+      "to": "cost_minimisation_mrts",
+      "w": 1
     },
     {
       "from": "q_hsx41_quiz_322434_17",
@@ -98309,13 +98823,19 @@
       "from": "q_hsx41_assignment2023_66da77_1_1",
       "type": "tests",
       "to": "cost_concepts",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx41_assignment2023_66da77_1_1",
       "type": "tests",
       "to": "profit_maximisation_rule",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx41_assignment2023_66da77_1_1",
+      "type": "tests",
+      "to": "cost_minimisation_mrts",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_assignment2023_66da77_1_2",
@@ -98333,19 +98853,37 @@
       "from": "q_hsx41_assignment2023_66da77_1_3",
       "type": "tests",
       "to": "supply_determinants",
+      "w": 0.7
+    },
+    {
+      "from": "q_hsx41_assignment2023_66da77_1_3",
+      "type": "tests",
+      "to": "short_run_long_run_cost",
+      "w": 0.3
+    },
+    {
+      "from": "q_hsx41_assignment2023_66da77_1_5",
+      "type": "tests",
+      "to": "short_run_long_run_cost",
       "w": 1
     },
     {
       "from": "q_hsx41_assignment2023_66da77_2_1",
       "type": "tests",
       "to": "profit_maximisation_rule",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx41_assignment2023_66da77_2_1",
       "type": "tests",
       "to": "supply_curve",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx41_assignment2023_66da77_2_1",
+      "type": "tests",
+      "to": "cost_minimisation_mrts",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_assignment2023_66da77_2_2",
@@ -98375,13 +98913,19 @@
       "from": "q_hsx41_assignment2023_66da77_3_1",
       "type": "tests",
       "to": "profit_maximisation_rule",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx41_assignment2023_66da77_3_1",
       "type": "tests",
       "to": "supply_curve",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx41_assignment2023_66da77_3_1",
+      "type": "tests",
+      "to": "shutdown_rule",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_assignment2023_66da77_3_2",
@@ -99047,7 +99591,13 @@
       "from": "q_hsx41_assignment2023_c8b7ed_2_1",
       "type": "tests",
       "to": "cost_concepts",
-      "w": 1
+      "w": 0.7
+    },
+    {
+      "from": "q_hsx41_assignment2023_c8b7ed_2_1",
+      "type": "tests",
+      "to": "short_run_long_run_cost",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_assignment2023_c8b7ed_2_2",
@@ -99095,13 +99645,19 @@
       "from": "q_hsx41_assignment2023_c8b7ed_3_2",
       "type": "tests",
       "to": "diminishing_marginal_product",
-      "w": 0.6
+      "w": 0.42
     },
     {
       "from": "q_hsx41_assignment2023_c8b7ed_3_2",
       "type": "tests",
       "to": "production_function",
-      "w": 0.4
+      "w": 0.28
+    },
+    {
+      "from": "q_hsx41_assignment2023_c8b7ed_3_2",
+      "type": "tests",
+      "to": "cost_minimisation_mrts",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_assignment2023_c8b7ed_3_3",
@@ -99125,13 +99681,19 @@
       "from": "q_hsx41_assignment2023_c8b7ed_4_1",
       "type": "tests",
       "to": "diminishing_marginal_product",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx41_assignment2023_c8b7ed_4_1",
       "type": "tests",
       "to": "production_function",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx41_assignment2023_c8b7ed_4_1",
+      "type": "tests",
+      "to": "cost_minimisation_mrts",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_assignment2023_c8b7ed_4_2",
@@ -99173,13 +99735,19 @@
       "from": "q_hsx41_assignment2023_c8b7ed_4_6",
       "type": "tests",
       "to": "cost_concepts",
-      "w": 0.6
+      "w": 0.42
     },
     {
       "from": "q_hsx41_assignment2023_c8b7ed_4_6",
       "type": "tests",
       "to": "production_function",
-      "w": 0.4
+      "w": 0.28
+    },
+    {
+      "from": "q_hsx41_assignment2023_c8b7ed_4_6",
+      "type": "tests",
+      "to": "short_run_long_run_cost",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_assignment2023_c8b7ed_5_1",
@@ -99197,7 +99765,13 @@
       "from": "q_hsx41_assignment2023_c8b7ed_5_2",
       "type": "tests",
       "to": "production_function",
-      "w": 1
+      "w": 0.7
+    },
+    {
+      "from": "q_hsx41_assignment2023_c8b7ed_5_2",
+      "type": "tests",
+      "to": "cost_minimisation_mrts",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_assignment2023_c8b7ed_5_3",
@@ -99215,7 +99789,13 @@
       "from": "q_hsx41_assignment2023_c8b7ed_5_4",
       "type": "tests",
       "to": "production_function",
-      "w": 1
+      "w": 0.7
+    },
+    {
+      "from": "q_hsx41_assignment2023_c8b7ed_5_4",
+      "type": "tests",
+      "to": "cost_minimisation_mrts",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_assignment2023_c8b7ed_5_5",
@@ -99965,25 +100545,37 @@
       "from": "q_hsx41_tutorial_1161ab_27_b",
       "type": "tests",
       "to": "perfect_competition_price_taking",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx41_tutorial_1161ab_27_b",
       "type": "tests",
       "to": "u_shaped_cost_curves",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx41_tutorial_1161ab_27_b",
+      "type": "tests",
+      "to": "shutdown_rule",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_tutorial_1161ab_27_c",
       "type": "tests",
       "to": "perfect_competition_price_taking",
-      "w": 0.5
+      "w": 0.35
     },
     {
       "from": "q_hsx41_tutorial_1161ab_27_c",
       "type": "tests",
       "to": "u_shaped_cost_curves",
-      "w": 0.5
+      "w": 0.35
+    },
+    {
+      "from": "q_hsx41_tutorial_1161ab_27_c",
+      "type": "tests",
+      "to": "shutdown_rule",
+      "w": 0.3
     },
     {
       "from": "q_hsx41_tutorial_1161ab_27_d",
@@ -100691,6 +101283,24 @@
       "from": "q_hsx42_assignment2023_be2b6a_4_5",
       "type": "tests",
       "to": "solow_model_steady_state",
+      "w": 1
+    },
+    {
+      "from": "q_hsx42_assignment2023_be7ab2_2_1",
+      "type": "tests",
+      "to": "investment_present_value",
+      "w": 1
+    },
+    {
+      "from": "q_hsx42_assignment2023_be7ab2_2_2",
+      "type": "tests",
+      "to": "investment_present_value",
+      "w": 1
+    },
+    {
+      "from": "q_hsx42_assignment2023_be7ab2_2_3",
+      "type": "tests",
+      "to": "investment_present_value",
       "w": 1
     },
     {
@@ -101717,7 +102327,13 @@
       "from": "q_hsx53_assignment_c56263_4",
       "type": "tests",
       "to": "repeated_games_stage_game",
-      "w": 1
+      "w": 0.7
+    },
+    {
+      "from": "q_hsx53_assignment_c56263_4",
+      "type": "tests",
+      "to": "public_perfect_equilibrium",
+      "w": 0.3
     },
     {
       "from": "q_hsx53_assignment_c56263_5_1",
@@ -101735,25 +102351,37 @@
       "from": "q_hsx53_assignment_c56263_5_2",
       "type": "tests",
       "to": "repeated_games_stage_game",
-      "w": 0.6
+      "w": 0.42
     },
     {
       "from": "q_hsx53_assignment_c56263_5_2",
       "type": "tests",
       "to": "subgame_perfect_equilibrium",
-      "w": 0.4
+      "w": 0.28
+    },
+    {
+      "from": "q_hsx53_assignment_c56263_5_2",
+      "type": "tests",
+      "to": "public_perfect_equilibrium",
+      "w": 0.3
     },
     {
       "from": "q_hsx53_assignment_c56263_5_3",
       "type": "tests",
       "to": "repeated_games_stage_game",
-      "w": 0.6
+      "w": 0.42
     },
     {
       "from": "q_hsx53_assignment_c56263_5_3",
       "type": "tests",
       "to": "subgame_perfect_equilibrium",
-      "w": 0.4
+      "w": 0.28
+    },
+    {
+      "from": "q_hsx53_assignment_c56263_5_3",
+      "type": "tests",
+      "to": "public_perfect_equilibrium",
+      "w": 0.3
     },
     {
       "from": "q_csx17_ese2019_bf22ce_1_a",
@@ -111944,6 +112572,12 @@
       "w": 0.3
     },
     {
+      "from": "n_hsx35_9b24ca_db057c0c",
+      "type": "covers",
+      "to": "moments_mgf",
+      "w": 0.3
+    },
+    {
       "from": "n_hsx35_9b24ca_5967f14f",
       "type": "covers",
       "to": "cdf",
@@ -111971,7 +112605,13 @@
       "from": "n_hsx35_9b24ca_ba5b1f23",
       "type": "covers",
       "to": "poisson_distribution",
-      "w": 0.8
+      "w": 0.727
+    },
+    {
+      "from": "n_hsx35_9b24ca_ba5b1f23",
+      "type": "covers",
+      "to": "moments_mgf",
+      "w": 0.273
     },
     {
       "from": "n_hsx35_9b24ca_d157c0ed",
@@ -112064,6 +112704,12 @@
       "w": 0.5
     },
     {
+      "from": "n_hsx35_9b24ca_12063de0",
+      "type": "covers",
+      "to": "correlation_covariance",
+      "w": 0.3
+    },
+    {
       "from": "n_hsx35_9b24ca_6e3535e5",
       "type": "covers",
       "to": "pmf_pdf",
@@ -112085,19 +112731,25 @@
       "from": "n_hsx35_9b24ca_7fb9f65c",
       "type": "covers",
       "to": "pmf_pdf",
-      "w": 0.3
+      "w": 0.273
     },
     {
       "from": "n_hsx35_9b24ca_7fb9f65c",
       "type": "covers",
       "to": "conditional_probability_bayes",
-      "w": 0.3
+      "w": 0.273
     },
     {
       "from": "n_hsx35_9b24ca_7fb9f65c",
       "type": "covers",
       "to": "expectation_variance",
-      "w": 0.2
+      "w": 0.182
+    },
+    {
+      "from": "n_hsx35_9b24ca_7fb9f65c",
+      "type": "covers",
+      "to": "correlation_covariance",
+      "w": 0.273
     },
     {
       "from": "n_hsx35_9b24ca_dc5d1fe2",
@@ -112118,16 +112770,28 @@
       "w": 0.5
     },
     {
+      "from": "n_hsx35_9b24ca_7bc37461",
+      "type": "covers",
+      "to": "transformed_random_variable",
+      "w": 0.3
+    },
+    {
       "from": "n_hsx35_9b24ca_a164acf7",
       "type": "covers",
       "to": "normal_distribution",
-      "w": 0.5
+      "w": 0.455
     },
     {
       "from": "n_hsx35_9b24ca_a164acf7",
       "type": "covers",
       "to": "pmf_pdf",
-      "w": 0.3
+      "w": 0.273
+    },
+    {
+      "from": "n_hsx35_9b24ca_a164acf7",
+      "type": "covers",
+      "to": "transformed_random_variable",
+      "w": 0.273
     },
     {
       "from": "n_hsx35_9b24ca_912025c3",
@@ -112154,16 +112818,28 @@
       "w": 0.3
     },
     {
-      "from": "n_hsx35_9b24ca_b431cb8c",
+      "from": "n_hsx35_9b24ca_84e84eb2",
       "type": "covers",
-      "to": "random_sample_iid",
+      "to": "transformed_random_variable",
       "w": 0.3
     },
     {
       "from": "n_hsx35_9b24ca_b431cb8c",
       "type": "covers",
+      "to": "random_sample_iid",
+      "w": 0.273
+    },
+    {
+      "from": "n_hsx35_9b24ca_b431cb8c",
+      "type": "covers",
       "to": "chi_square_distribution",
-      "w": 0.5
+      "w": 0.455
+    },
+    {
+      "from": "n_hsx35_9b24ca_b431cb8c",
+      "type": "covers",
+      "to": "moments_mgf",
+      "w": 0.273
     },
     {
       "from": "n_hsx35_9b24ca_159fb127",
@@ -112613,13 +113289,25 @@
       "from": "n_hsx35_9b24ca_e08ccaf1",
       "type": "covers",
       "to": "test_normal_mean",
-      "w": 0.8
+      "w": 0.727
+    },
+    {
+      "from": "n_hsx35_9b24ca_e08ccaf1",
+      "type": "covers",
+      "to": "one_sample_t_test",
+      "w": 0.273
     },
     {
       "from": "n_hsx35_9b24ca_16d9b03b",
       "type": "covers",
       "to": "test_normal_mean",
-      "w": 0.9
+      "w": 0.75
+    },
+    {
+      "from": "n_hsx35_9b24ca_16d9b03b",
+      "type": "covers",
+      "to": "one_sample_t_test",
+      "w": 0.25
     },
     {
       "from": "n_hsx35_9b24ca_db8de778",
@@ -113006,6 +113694,42 @@
       "w": 0.3
     },
     {
+      "from": "n_hsx37_73d738_abd122c4",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_73d738_b67f02fb",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_73d738_4a6db767",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_73d738_1ec3dbc8",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_73d738_099c9573",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_73d738_86503c14",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
       "from": "n_hsx37_8a3615_cfd30a75",
       "type": "covers",
       "to": "mvn_sample_mean_covariance",
@@ -113354,6 +114078,42 @@
       "w": 0.6
     },
     {
+      "from": "n_hsx37_cc3e1a_502b1dc8",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_cc3e1a_fe73dc32",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_cc3e1a_849a064b",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_cc3e1a_15b513aa",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_cc3e1a_1a9e245a",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
+      "from": "n_hsx37_cc3e1a_55b544ac",
+      "type": "covers",
+      "to": "normal_distribution",
+      "w": 0.6
+    },
+    {
       "from": "n_hsx38_02366b_62a17972",
       "type": "covers",
       "to": "medieval_just_price",
@@ -113514,6 +114274,12 @@
       "type": "covers",
       "to": "marginal_utility_subjective_value",
       "w": 0.5
+    },
+    {
+      "from": "n_hsx38_2ef84d_c02e974b",
+      "type": "covers",
+      "to": "time_preference_interest",
+      "w": 0.3
     },
     {
       "from": "n_hsx38_2ef84d_f1b4ff40",
@@ -113720,6 +114486,12 @@
       "w": 0.5
     },
     {
+      "from": "n_hsx38_5d5892_6a06b9f9",
+      "type": "covers",
+      "to": "ricardo_comparative_advantage",
+      "w": 0.3
+    },
+    {
       "from": "n_hsx38_5d5892_90d686f0",
       "type": "covers",
       "to": "malthus_population_principle",
@@ -113736,6 +114508,12 @@
       "type": "covers",
       "to": "mercantilist_state_regulation",
       "w": 0.4
+    },
+    {
+      "from": "n_hsx38_5d64a9_d3d3df9e",
+      "type": "covers",
+      "to": "list_infant_industry",
+      "w": 0.3
     },
     {
       "from": "n_hsx38_5d64a9_85fa0506",
@@ -113838,6 +114616,12 @@
       "type": "covers",
       "to": "ricardo_falling_profit",
       "w": 0.4
+    },
+    {
+      "from": "n_hsx38_671e25_d8b0cd99",
+      "type": "covers",
+      "to": "ricardo_comparative_advantage",
+      "w": 0.6
     },
     {
       "from": "n_hsx38_671e25_964a2c8a",
@@ -113972,6 +114756,12 @@
       "w": 0.5
     },
     {
+      "from": "n_hsx38_7ff53c_812dee83",
+      "type": "covers",
+      "to": "time_preference_interest",
+      "w": 0.6
+    },
+    {
       "from": "n_hsx38_a7e210_4809c6ae",
       "type": "covers",
       "to": "smith_diamond_water",
@@ -114018,6 +114808,12 @@
       "type": "covers",
       "to": "quantity_theory_money",
       "w": 0.5
+    },
+    {
+      "from": "n_hsx38_cdb2cd_8cc7f833",
+      "type": "covers",
+      "to": "time_preference_interest",
+      "w": 0.3
     },
     {
       "from": "n_hsx38_cdb2cd_09871986",
@@ -114152,6 +114948,12 @@
       "w": 0.3
     },
     {
+      "from": "n_hsx40_1137eb_d7a325ee",
+      "type": "covers",
+      "to": "hdi_gender_indices",
+      "w": 0.3
+    },
+    {
       "from": "n_hsx40_1137eb_736335c3",
       "type": "covers",
       "to": "headcount_poverty_ratio",
@@ -114168,6 +114970,12 @@
       "type": "covers",
       "to": "sen_capability_freedom",
       "w": 0.5
+    },
+    {
+      "from": "n_hsx40_1137eb_99d16fa2",
+      "type": "covers",
+      "to": "basic_needs_poverty",
+      "w": 0.3
     },
     {
       "from": "n_hsx40_1137eb_e4178ace",
@@ -114239,19 +115047,25 @@
       "from": "n_hsx40_3401e3_3d64f10a",
       "type": "covers",
       "to": "growth_definition_classical_to_sen",
-      "w": 0.5
+      "w": 0.417
     },
     {
       "from": "n_hsx40_3401e3_3d64f10a",
       "type": "covers",
       "to": "sen_capability_freedom",
-      "w": 0.2
+      "w": 0.167
     },
     {
       "from": "n_hsx40_3401e3_3d64f10a",
       "type": "covers",
       "to": "multidimensional_poverty_measure",
-      "w": 0.2
+      "w": 0.167
+    },
+    {
+      "from": "n_hsx40_3401e3_3d64f10a",
+      "type": "covers",
+      "to": "hdi_gender_indices",
+      "w": 0.25
     },
     {
       "from": "n_hsx40_427c87_89f964f4",
@@ -114300,6 +115114,12 @@
       "type": "covers",
       "to": "gini_inequality_measure",
       "w": 0.5
+    },
+    {
+      "from": "n_hsx40_427c87_fa7fc81b",
+      "type": "covers",
+      "to": "hdi_gender_indices",
+      "w": 0.3
     },
     {
       "from": "n_hsx40_427c87_586fdf55",
@@ -114749,13 +115569,19 @@
       "from": "n_hsx40_cb5f97_c13f02c5",
       "type": "covers",
       "to": "multidimensional_poverty_measure",
-      "w": 0.5
+      "w": 0.455
     },
     {
       "from": "n_hsx40_cb5f97_c13f02c5",
       "type": "covers",
       "to": "sen_capability_freedom",
-      "w": 0.3
+      "w": 0.273
+    },
+    {
+      "from": "n_hsx40_cb5f97_c13f02c5",
+      "type": "covers",
+      "to": "hdi_gender_indices",
+      "w": 0.273
     },
     {
       "from": "n_hsx40_cd6085_7cf4c456",
@@ -114810,6 +115636,12 @@
       "type": "covers",
       "to": "growth_vs_development",
       "w": 0.4
+    },
+    {
+      "from": "n_hsx40_cf287b_11ef8fd4",
+      "type": "covers",
+      "to": "basic_needs_poverty",
+      "w": 0.6
     },
     {
       "from": "n_hsx40_cf287b_88fe2cc6",

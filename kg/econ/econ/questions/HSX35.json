@@ -252,6 +252,28 @@
    ]
   },
   {
+   "id": "q_hsx35_tutorial_080930_104",
+   "course_id": "HSX35",
+   "source_kind": "tutorial",
+   "from_source": "src_080930a8b0f0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "104",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "normal_distribution",
+     "w": 1
+    }
+   ]
+  },
+  {
    "id": "q_hsx35_tutorial_080930_exercise_1",
    "course_id": "HSX35",
    "source_kind": "tutorial",
@@ -4257,11 +4279,15 @@
    "tests": [
     {
      "skill": "geometric_negative_binomial",
-     "w": 0.5
+     "w": 0.35
     },
     {
      "skill": "expectation_variance",
-     "w": 0.5
+     "w": 0.35
+    },
+    {
+     "skill": "moments_mgf",
+     "w": 0.3
     }
    ]
   },
@@ -4378,7 +4404,11 @@
    "tests": [
     {
      "skill": "expectation_variance",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.3
     }
    ]
   },
@@ -4495,7 +4525,11 @@
    "tests": [
     {
      "skill": "pmf_pdf",
-     "w": 1
+     "w": 0.7
+    },
+    {
+     "skill": "moments_mgf",
+     "w": 0.3
     }
    ]
   },
@@ -4695,23 +4729,6 @@
    },
    "stem": "q_hsx35_tutorial_080930_s1",
    "missing": "sample mean plus or minus k standard deviations as a spread measure"
-  },
-  {
-   "id": "q_hsx35_tutorial_080930_104",
-   "course_id": "HSX35",
-   "source_kind": "tutorial",
-   "from_source": "src_080930a8b0f0",
-   "exam": "Tutorial",
-   "year": null,
-   "number": "104",
-   "marks": null,
-   "paper_marks": null,
-   "format": "short",
-   "review": {
-    "status": "proposed",
-    "tagged_by": "claude-sonnet"
-   },
-   "missing": "z-scores: comparing values across groups with different means and spreads"
   },
   {
    "id": "q_hsx35_mse2025_2be104_3_b",

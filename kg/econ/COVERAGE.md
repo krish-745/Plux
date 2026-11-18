@@ -5,8 +5,8 @@ work/econ/05_tag/out/. Rebuild with `build.py --graph econ`, then run `python wo
 
 ## Summary
 
-- 44 econ courses (21 core, 23 electives), 1081 leaf skills. First year and the HSS/IDE pool are in kg/common and not counted here.
-- 860 questions and 461 notes linked to econ courses.
+- 44 econ courses (21 core, 23 electives), 1091 leaf skills. First year and the HSS/IDE pool are in kg/common and not counted here.
+- 875 questions and 476 notes linked to econ courses.
 - Material exists only for semesters 3 and 4, plus a few game-theory papers for HSX53. Semesters 5 to 8 are syllabus-only.
 - 9 of 18 core courses with a tree have material.
 - Old 3-digit HS codes, M.Tech/Ph.D. papers and HSS-pool files were left out on purpose (user, 2026-11-18).
@@ -27,14 +27,14 @@ first skill right.
 
 | Course | Name | Sem | Type | Questions | Notes | Skills | No question | No note |
 |---|---|---|---|---|---|---|---|---|
-| HSX35 | Mathematical Statistics | 3 | Core | 183 | 85 | 40 | 17 | 6 |
+| HSX35 | Mathematical Statistics | 3 | Core | 184 | 85 | 40 | 17 | 6 |
 | HSX36 | Fundamentals of Economics | 3 | Core | 38 | 33 | 42 | 5 | 15 |
-| HSX37 | Multivariate Analysis and Introductory Econometrics | 3 | Core | 37 | 47 | 30 | 16 | 14 |
-| HSX38 | History of Economic Thought | 3 | Core | 25 | 99 | 30 | 11 | 1 |
-| HSX39 | Probability and Stochastic Processes | 3 | Core | 6 | 0 | 30 | 21 | 29 |
-| HSX40 | Growth and Development | 4 | Core | 82 | 87 | 42 | 12 | 11 |
-| HSX41 | Microeconomic Theory | 4 | Core | 296 | 36 | 40 | 10 | 17 |
-| HSX42 | Macroeconomic Theory | 4 | Core | 127 | 52 | 36 | 10 | 11 |
+| HSX37 | Multivariate Analysis and Introductory Econometrics | 3 | Core | 37 | 59 | 30 | 16 | 14 |
+| HSX38 | History of Economic Thought | 3 | Core | 25 | 101 | 33 | 14 | 1 |
+| HSX39 | Probability and Stochastic Processes | 3 | Core | 6 | 0 | 30 | 21 | 27 |
+| HSX40 | Growth and Development | 4 | Core | 91 | 88 | 44 | 12 | 11 |
+| HSX41 | Microeconomic Theory | 4 | Core | 298 | 36 | 43 | 10 | 20 |
+| HSX42 | Macroeconomic Theory | 4 | Core | 130 | 52 | 37 | 10 | 12 |
 | HSX43 | Econometrics -I | 4 | Core | 38 | 22 | 38 | 27 | 22 |
 | HSX44 | Econometrics - II | 5 | Core | 0 | 0 | 31 | 31 | 31 |
 | HSX45 | Mathematical Economics | 5 | Core | 0 | 0 | 29 | 29 | 29 |
@@ -48,7 +48,7 @@ first skill right.
 | HSX65 | Summer Internship | 7 | Core | 0 | 0 | 0 | 0 | 0 |
 | HSX66 | Project - I | 7 | Core | 0 | 0 | 0 | 0 | 0 |
 | HSX78 | Project - II | 8 | Core | 0 | 0 | 0 | 0 | 0 |
-| HSX53 | Game Theory | 7 | DE | 28 | 0 | 27 | 13 | 27 |
+| HSX53 | Game Theory | 7 | DE | 28 | 0 | 28 | 13 | 28 |
 | HSX54 | Energy Economics | 7 | DE | 0 | 0 | 26 | 26 | 26 |
 | HSX55 | Labour Economics | 7 | DE | 0 | 0 | 30 | 30 | 30 |
 | HSX56 | Business Law and Economics | 7 | DE | 0 | 0 | 33 | 33 | 33 |
@@ -78,22 +78,17 @@ The taggers named these when no skill fitted (`missing`). They are the first can
 
 Most affected courses:
 - HSX38: 178 notes or questions
-- HSX41: 121 notes or questions
-- HSX42: 106 notes or questions
-- HSX40: 105 notes or questions
-- HSX35: 93 notes or questions
+- HSX41: 107 notes or questions
+- HSX42: 103 notes or questions
+- HSX40: 93 notes or questions
+- HSX35: 89 notes or questions
 - HSX43: 70 notes or questions
 - HSX37: 67 notes or questions
 - HSX36: 51 notes or questions
-- HSX53: 13 notes or questions
+- HSX53: 10 notes or questions
 
 Most frequent concepts (course: concept (count)):
-- HSX40: basic needs approach to poverty (3)
-- HSX40: endogenous growth (3)
-- HSX40: gender inequality index (3)
-- HSX35: moment generating function (2)
 - HSX35: moment generating functions (2)
-- HSX35: covariance and correlation (2)
 - HSX35: jacobian method for bivariate transformations (2)
 - HSX35: p-value of a z test (2)
 - HSX37: univariate normal density and 68-95-99.7 rule (2)
@@ -107,9 +102,14 @@ Most frequent concepts (course: concept (count)):
 - HSX38: time-preference theory of interest (2)
 - HSX42: hicks, harrod and solow neutral technical progress (2)
 - HSX35: arithmetic, geometric and harmonic means of two numbers (2)
-- HSX41: cost minimisation: mrts equals input price ratio (2)
-- HSX41: short-run versus long-run elasticity of labour demand (2)
 - HSX41: textbook exercise, text not in file (2)
-- HSX41: short-run versus long-run cost comparison (2)
-- HSX41: marginal rate of technical substitution (2)
-- HSX42: investment decision: pdv of earnings against upfront cost (2)
+- HSX41: relevant cost for pricing decisions (2)
+- HSX35: ols normal equations and clrm assumptions (1)
+- HSX35: gauss-markov blue property of ols (1)
+- HSX35: variance of the ols intercept (1)
+- HSX35: covariance of ols intercept and slope; log-model elasticity (1)
+- HSX35: multicollinearity and inflated standard errors (1)
+- HSX35: pca, ridge and lasso regularisation; adjusted r-squared (1)
+- HSX35: aic and sbc information criteria; autocorrelation function (1)
+- HSX35: ar(1) error model; durbin-watson test (1)
+- HSX35: cochrane-orcutt and prais-winsten ar(1) correction (1)

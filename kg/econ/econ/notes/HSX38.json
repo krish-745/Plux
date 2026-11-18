@@ -505,6 +505,10 @@
    {
     "skill": "marginal_utility_subjective_value",
     "w": 0.5
+   },
+   {
+    "skill": "time_preference_interest",
+    "w": 0.3
    }
   ],
   "review": {
@@ -967,6 +971,10 @@
    {
     "skill": "ricardo_falling_profit",
     "w": 0.5
+   },
+   {
+    "skill": "ricardo_comparative_advantage",
+    "w": 0.3
    }
   ],
   "review": {
@@ -1030,6 +1038,10 @@
    {
     "skill": "mercantilist_state_regulation",
     "w": 0.4
+   },
+   {
+    "skill": "list_infant_industry",
+    "w": 0.3
    }
   ],
   "review": {
@@ -1351,6 +1363,26 @@
    {
     "skill": "ricardo_falling_profit",
     "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_d8b0cd99",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Comparative advantage and free trade",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_comparative_advantage",
+    "w": 0.6
    }
   ],
   "review": {
@@ -1782,6 +1814,26 @@
   }
  },
  {
+  "id": "n_hsx38_7ff53c_812dee83",
+  "course_id": "HSX38",
+  "from_source": "src_7ff53ce0d138",
+  "title": "B\u00f6hm-Bawerk on capital and interest",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "time_preference_interest",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
   "id": "n_hsx38_a7e210_4809c6ae",
   "course_id": "HSX38",
   "from_source": "src_a7e2102757ff",
@@ -1938,6 +1990,10 @@
    {
     "skill": "quantity_theory_money",
     "w": 0.5
+   },
+   {
+    "skill": "time_preference_interest",
+    "w": 0.3
    }
   ],
   "review": {

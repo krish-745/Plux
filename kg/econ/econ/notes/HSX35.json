@@ -491,6 +491,10 @@
    {
     "skill": "expectation_variance",
     "w": 0.3
+   },
+   {
+    "skill": "moments_mgf",
+    "w": 0.3
    }
   ],
   "review": {
@@ -561,7 +565,11 @@
   "covers": [
    {
     "skill": "poisson_distribution",
-    "w": 0.8
+    "w": 0.727
+   },
+   {
+    "skill": "moments_mgf",
+    "w": 0.273
    }
   ],
   "review": {
@@ -804,6 +812,10 @@
    {
     "skill": "expectation_variance",
     "w": 0.5
+   },
+   {
+    "skill": "correlation_covariance",
+    "w": 0.3
    }
   ],
   "review": {
@@ -860,15 +872,19 @@
   "covers": [
    {
     "skill": "pmf_pdf",
-    "w": 0.3
+    "w": 0.273
    },
    {
     "skill": "conditional_probability_bayes",
-    "w": 0.3
+    "w": 0.273
    },
    {
     "skill": "expectation_variance",
-    "w": 0.2
+    "w": 0.182
+   },
+   {
+    "skill": "correlation_covariance",
+    "w": 0.273
    }
   ],
   "review": {
@@ -917,6 +933,10 @@
    {
     "skill": "pmf_pdf",
     "w": 0.5
+   },
+   {
+    "skill": "transformed_random_variable",
+    "w": 0.3
    }
   ],
   "review": {
@@ -936,11 +956,15 @@
   "covers": [
    {
     "skill": "normal_distribution",
-    "w": 0.5
+    "w": 0.455
    },
    {
     "skill": "pmf_pdf",
-    "w": 0.3
+    "w": 0.273
+   },
+   {
+    "skill": "transformed_random_variable",
+    "w": 0.273
    }
   ],
   "review": {
@@ -994,6 +1018,10 @@
    {
     "skill": "conditional_probability_bayes",
     "w": 0.3
+   },
+   {
+    "skill": "transformed_random_variable",
+    "w": 0.3
    }
   ],
   "review": {
@@ -1017,11 +1045,15 @@
   "covers": [
    {
     "skill": "random_sample_iid",
-    "w": 0.3
+    "w": 0.273
    },
    {
     "skill": "chi_square_distribution",
-    "w": 0.5
+    "w": 0.455
+   },
+   {
+    "skill": "moments_mgf",
+    "w": 0.273
    }
   ],
   "review": {
@@ -2026,7 +2058,11 @@
   "covers": [
    {
     "skill": "test_normal_mean",
-    "w": 0.8
+    "w": 0.727
+   },
+   {
+    "skill": "one_sample_t_test",
+    "w": 0.273
    }
   ],
   "review": {
@@ -2048,7 +2084,11 @@
   "covers": [
    {
     "skill": "test_normal_mean",
-    "w": 0.9
+    "w": 0.75
+   },
+   {
+    "skill": "one_sample_t_test",
+    "w": 0.25
    }
   ],
   "review": {

@@ -69,6 +69,37 @@
    ]
   },
   {
+   "id": "production_and_cost",
+   "name": "Production and Cost",
+   "source": "inferred",
+   "children": [
+    {
+     "id": "cost_minimisation_mrts",
+     "name": "Cost minimisation: MRTS equal to the input price ratio",
+     "source": "inferred",
+     "requires": [
+      "production_function"
+     ]
+    },
+    {
+     "id": "short_run_long_run_cost",
+     "name": "Short-run versus long-run costs and input demand",
+     "source": "inferred",
+     "requires": [
+      "cost_minimisation_mrts"
+     ]
+    },
+    {
+     "id": "shutdown_rule",
+     "name": "The shutdown rule and the firm's supply curve",
+     "source": "inferred",
+     "requires": [
+      "short_run_long_run_cost"
+     ]
+    }
+   ]
+  },
+  {
    "id": "theory_of_the_firm_boundaries",
    "name": "Theory of the Firm",
    "source": "syllabus",

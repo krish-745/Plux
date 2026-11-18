@@ -25,6 +25,14 @@
      "id": "mercantilist_state_regulation",
      "name": "Mercantilist state regulation: protection and colonial trade",
      "source": "inferred"
+    },
+    {
+     "id": "list_infant_industry",
+     "name": "List's national system and infant-industry protection",
+     "source": "inferred",
+     "requires": [
+      "mercantilist_state_regulation"
+     ]
     }
    ]
   },
@@ -135,6 +143,11 @@
      "id": "say_law_gluts",
      "name": "Say's law and the possibility of general gluts",
      "source": "syllabus"
+    },
+    {
+     "id": "ricardo_comparative_advantage",
+     "name": "Ricardo's comparative advantage and the case for free trade",
+     "source": "inferred"
     }
    ]
   },
@@ -195,6 +208,14 @@
      "source": "syllabus",
      "requires": [
       "walras_general_equilibrium"
+     ]
+    },
+    {
+     "id": "time_preference_interest",
+     "name": "Böhm-Bawerk and Fisher: the time-preference theory of interest",
+     "source": "inferred",
+     "requires": [
+      "marginal_utility_subjective_value"
      ]
     }
    ]
