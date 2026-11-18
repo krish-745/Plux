@@ -253,3 +253,26 @@ def test_find_nodes_stays_in_its_graph_and_merges_with_tags():
     assert {"cs", "founder"} >= {r["graph"] for r in both} and len({r["id"] for r in both}) == len(both)
     assert [r["rank"] for r in both] == sorted((r["rank"] for r in both), reverse=True)
     assert retrieve.find_nodes("cs", "") == [] and retrieve.find_nodes("cs", "?!") == []
+
+
+def test_resolve_turns_a_topic_or_course_into_its_skills():
+    t = retrieve.resolve(["cs"], "sorting")
+    under = set(retrieve.skills_under(["cs"], "sorting"))
+    assert (t["level"], t["id"]) == (2, "sorting") and "insertion_sort" in under
+    assert t["skills"] and set(t["skills"]) <= under and len(t["skills"]) == len(set(t["skills"]))
+    assert retrieve.resolve(["cs"], "insertion sort")["skills"][0] == "insertion_sort"
+    assert retrieve.skills_under(["cs"], "insertion_sort") == ["insertion_sort"]
+    c = retrieve.resolve(["cs"], "Algorithm", 500)
+    assert c["level"] == 1 and c["skills"] and set(c["skills"]) <= set(retrieve.skills_under(["cs"], c["id"]))
+    assert retrieve.find_skill(["cs"], "sorting") in under  # a topic's name gives one of its own skills
+    assert retrieve.resolve(["cs"], "zzzqqq") is None and retrieve.skills_under(["founder"], "sorting") == []
+
+
+def test_past_questions_on_a_topic_cover_its_skills():
+    t = _q("""SELECT p.dst AS topic FROM kg_edges e JOIN kg_questions q ON q.id = e.src AND q.source = 'pyq'
+              JOIN kg_edges p ON p.src = e.dst AND p.type = 'part_of' JOIN kg_nodes n ON n.id = p.dst
+              AND n.kind = 'topic' AND n.graph = 'cs' WHERE e.type = 'tests' ORDER BY p.dst LIMIT 1""")[0]["topic"]
+    skills = retrieve.skills_under(["cs"], t)
+    qs = retrieve.past_questions(["cs"], skills, 5)
+    assert qs and len({q["id"] for q in qs}) == len(qs)
+    assert retrieve.past_questions(["cs"], skills[:1], 5) == retrieve.past_questions(["cs"], skills[0], 5)

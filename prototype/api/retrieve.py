@@ -251,8 +251,9 @@ def find_skills(graph: str | list[str], text: str, limit: int = 5, config: str |
 
 
 def find_skill(graph: str | list[str], text: str) -> str | None:
-    rows = find_skills(graph, text, 1)
-    return rows[0]["id"] if rows else None
+    """The one skill the words name: through `resolve`, so a topic's name gives that topic's best skill."""
+    hit = resolve(graph, text, 1)
+    return hit["skills"][0] if hit and hit["skills"] else None
 
 
 # ---------------- Search over all three levels (tech-1, 17 Nov) ----------------
@@ -319,6 +320,34 @@ def find_nodes(graph: str | list[str], text: str, limit: int = 10, config: str |
         sql = _NODE_ROWS.format(cfg=config, rank=NODE_RANK, c="c")
         cur.execute(sql, {"g": list(visible(graph)), "q": q, "k": limit})
         return [{**dict(r), "rank": float(r["rank"])} for r in cur.fetchall()]
+
+
+def skills_under(graph: str | list[str], node: str) -> list[str]:
+    """The skills (L3) under a course, area or topic, in id order; a skill gives itself."""
+    graphs = sorted({v for g in ([graph] if isinstance(graph, str) else graph) for v in visible(g)})
+    # shortcut: id order, as Postgres holds no syllabus order (graph.json sorts its edges); add one if a course-level
+    # question should start at the course's first topic
+    with db.cursor() as cur:  # 4 hops: L1 > L2 > L3, plus pre-sync middle topics (see _NODE_ROWS)
+        cur.execute("""WITH RECURSIVE down (id, d) AS (SELECT %s::text, 0 UNION
+                         SELECT e.src, d.d + 1 FROM down d JOIN kg_edges e ON e.dst = d.id AND e.type = 'part_of'
+                         WHERE d.d < 4)
+                       SELECT DISTINCT n.id FROM down JOIN kg_nodes n ON n.id = down.id AND n.kind = 'skill'
+                       WHERE n.graph = ANY(%s) ORDER BY n.id""", (node, graphs))
+        return [r["id"] for r in cur.fetchall()]
+
+
+def resolve(graph: str | list[str], text: str, limit: int = 20) -> dict | None:
+    """What the student's words name, at any level, and the skills it stands for: {id, level, graph, name, rank,
+    skills}. A skill stands for itself; a topic or course for the skills under it, the ones the words also match
+    first, then the rest in id order. None when nothing matches."""
+    hits = find_nodes(graph, text, 50)
+    if not hits:
+        return None
+    top = hits[0]
+    under = skills_under(graph, top["id"])
+    inside = set(under)
+    matched = [h["id"] for h in hits if h["level"] == 3 and h["id"] in inside]
+    return {**top, "skills": list(dict.fromkeys(matched + under))[:limit]}
 
 
 # ---------------- L6: course facts ----------------
@@ -409,10 +438,12 @@ def asks_past_questions(text: str) -> bool:
     return bool(_PAST.search(text or ""))
 
 
-def past_questions(graph: str | list[str], skill: str, limit: int = 6) -> list[dict]:
-    """Past papers on a skill: pyq, tutorial and assignment questions only, each with its exam and year as a Source."""
+def past_questions(graph: str | list[str], skill: str | list[str], limit: int = 6) -> list[dict]:
+    """Past papers on a skill, or on several (a topic's): pyq, tutorial and assignment questions only, each with its
+    exam and year as a Source."""
     graphs = [graph] if isinstance(graph, str) else list(graph)
-    rows = merge([questions_for(g, skill, limit=limit * 3) for g in graphs])
+    skills = [skill] if isinstance(skill, str) else list(skill)
+    rows = merge([questions_for(g, s, limit=limit * 3) for g in graphs for s in skills])
     keep = [r for r in rows if r["source"] in ("pyq", "tutorial", "assignment")]
     return keep[:limit]
 
@@ -424,17 +455,17 @@ def fact_answer(student, text: str) -> dict | None:
     Code only: no model words these. {'intent', 'text', 'sources', 'cites'}."""
     graphs = graphs_for(student)
     if asks_past_questions(text):
-        hit = find_skills(graphs, re.sub(_PAST, " ", text), 1)
-        if not hit:
+        hit = resolve(graphs, re.sub(_PAST, " ", text))  # a topic's name gives questions on all its skills
+        if not hit or not hit["skills"]:
             return {"intent": "past_questions", "sources": [], "cites": [],
                     "text": "I can't tell which topic you mean, so I won't guess. Name the topic and I'll look for past questions."}
-        qs = past_questions(graphs, hit[0]["id"], 5)
+        qs = past_questions(graphs, hit["skills"], 5)
         if not qs:
             return {"intent": "past_questions", "sources": [], "cites": [],
-                    "text": f"I don't have past-paper questions on {hit[0]['name']} on file."}
+                    "text": f"I don't have past-paper questions on {hit['name']} on file."}
         srcs = sources.flatten([s for q in qs for s in q["sources"]])
         return {"intent": "past_questions", "sources": srcs, "cites": [],
-                "text": f"Past questions on {hit[0]['name']}: " + "; ".join(s["label"] for s in srcs) + ". Open the topic page to try them."}
+                "text": f"Past questions on {hit['name']}: " + "; ".join(s["label"] for s in srcs) + ". Open the topic page to try them."}
     cf = course_facts(graphs, text)
     if cf:
         return {"intent": "course_facts", "text": cf["text"], "sources": cf["sources"], "cites": [cf["course"]["course_code"]]}
