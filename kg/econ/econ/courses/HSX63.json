@@ -1,0 +1,283 @@
+{
+ "course_id": "HSX63",
+ "course_name": "HR Analytics",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "hr_analytics_concept",
+   "name": "HR analytics: concept, need and importance",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hr_analytics_definition",
+     "name": "Defining HR analytics and its place in people management",
+     "source": "syllabus"
+    },
+    {
+     "id": "hr_analytics_need",
+     "name": "Why organisations need people analytics",
+     "source": "syllabus"
+    },
+    {
+     "id": "hr_analytics_importance",
+     "name": "Business value of people analytics for organisational performance",
+     "source": "syllabus"
+    },
+    {
+     "ref": "data_driven_decisions"
+    }
+   ]
+  },
+  {
+   "id": "hr_information_systems_data",
+   "name": "HR information systems and data",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hris_components",
+     "name": "Components of an HR information system",
+     "source": "syllabus"
+    },
+    {
+     "id": "hr_data_sources",
+     "name": "Sources of HR data: core records, surveys and performance systems",
+     "source": "inferred"
+    },
+    {
+     "id": "hr_record_cleaning",
+     "name": "Cleaning HR records: missing values and inconsistent types",
+     "source": "inferred",
+     "requires": [
+      "hr_data_sources"
+     ]
+    },
+    {
+     "id": "hr_record_linking",
+     "name": "Linking employee records across systems with a common employee ID",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "analysis_strategies_continuum",
+   "name": "Analysis strategies and the HR analytics continuum",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hr_analysis_framing",
+     "name": "Framing an HR question as an analysis",
+     "source": "syllabus"
+    },
+    {
+     "ref": "descriptive_statistics"
+    },
+    {
+     "id": "hr_diagnostic_analytics",
+     "name": "Diagnostic analytics: finding why an HR outcome changed",
+     "source": "syllabus"
+    },
+    {
+     "id": "hr_predictive_analytics",
+     "name": "Predictive analytics: estimating future HR outcomes",
+     "source": "syllabus"
+    },
+    {
+     "id": "hr_prescriptive_analytics",
+     "name": "Prescriptive analytics: choosing the HR action",
+     "source": "syllabus",
+     "requires": [
+      "hr_predictive_analytics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diversity_analytics",
+   "name": "Diversity analytics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "workforce_representation_ratios",
+     "name": "Workforce representation ratios across groups",
+     "source": "syllabus"
+    },
+    {
+     "id": "representation_difference_test",
+     "name": "Testing whether representation differs across groups",
+     "source": "inferred",
+     "requires": [
+      "chi_square_tests"
+     ]
+    },
+    {
+     "id": "pay_promotion_gap_analysis",
+     "name": "Pay and promotion gap analysis by group",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "recruitment_selection_analytics",
+   "name": "Recruitment and selection analytics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "recruitment_funnel_metrics",
+     "name": "Recruitment funnel metrics: applicants, shortlists and offers",
+     "source": "syllabus"
+    },
+    {
+     "id": "time_cost_to_hire",
+     "name": "Time-to-hire and cost-per-hire",
+     "source": "inferred"
+    },
+    {
+     "id": "hiring_source_quality",
+     "name": "Comparing hiring sources by quality of hire",
+     "source": "inferred"
+    },
+    {
+     "id": "selection_test_validity",
+     "name": "Checking whether selection tests predict job performance",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "talent_engagement_analytics",
+   "name": "Talent engagement analytics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "engagement_measurement",
+     "name": "Measuring engagement with survey scales",
+     "source": "syllabus"
+    },
+    {
+     "id": "engagement_performance_link",
+     "name": "Relating engagement scores to performance",
+     "source": "inferred"
+    },
+    {
+     "id": "engagement_group_comparison",
+     "name": "Comparing engagement across teams with a hypothesis test",
+     "source": "inferred",
+     "requires": [
+      "test_normal_mean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "analytical_performance_management",
+   "name": "Analytical performance management",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "performance_metric_design",
+     "name": "Designing performance metrics aligned to goals",
+     "source": "syllabus"
+    },
+    {
+     "id": "rating_distribution_reading",
+     "name": "Reading the distribution of performance ratings",
+     "source": "inferred",
+     "requires": [
+      "descriptive_statistics"
+     ]
+    },
+    {
+     "id": "performance_driver_regression",
+     "name": "Identifying drivers of performance with regression",
+     "source": "inferred"
+    },
+    {
+     "id": "appraisal_reliability",
+     "name": "Checking rating-based appraisals for reliability and bias",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "retention_analytics",
+   "name": "Retention analytics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "attrition_measurement",
+     "name": "Defining and measuring employee attrition and turnover",
+     "source": "syllabus"
+    },
+    {
+     "id": "attrition_prediction",
+     "name": "Predicting which employees are likely to leave",
+     "source": "syllabus",
+     "requires": [
+      "hr_predictive_analytics"
+     ]
+    },
+    {
+     "id": "retention_intervention_evaluation",
+     "name": "Evaluating retention interventions",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "advanced_hr_analytics_techniques",
+   "name": "Advanced HR analytics techniques",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "dav_decision_trees"
+    },
+    {
+     "id": "penalised_hr_models",
+     "name": "Selecting predictors with penalised regression",
+     "source": "inferred",
+     "requires": [
+      "regularised_logistic_regression"
+     ]
+    },
+    {
+     "id": "hr_model_validation",
+     "name": "Validating HR models on held-out employee data",
+     "source": "inferred"
+    },
+    {
+     "id": "hr_technique_selection",
+     "name": "Choosing an analytics technique for an HR question",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "hr_analytics_ethics_limitations",
+   "name": "Ethics and limitations of HR analytics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "employee_data_ethics",
+     "name": "Ethical responsibility when using employee data",
+     "source": "syllabus"
+    },
+    {
+     "id": "employee_privacy_consent",
+     "name": "Privacy, consent and access rights for employee data",
+     "source": "inferred"
+    },
+    {
+     "id": "hr_analytics_limitations",
+     "name": "Limits of HR data: bias, small samples and causation",
+     "source": "syllabus",
+     "requires": [
+      "omitted_variable_bias"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -21,7 +21,7 @@ except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without
 HERE = Path(__file__).resolve().parent
 GRAPH = os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
 ROOT = HERE / GRAPH
-assert GRAPH in ("cs", "me", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
+assert GRAPH in ("cs", "me", "econ", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
 TEXT = WORK / "06_text"
 
 
@@ -73,13 +73,13 @@ def _json(p):
 
 def ratings():
     # kg/common items are rated once, on the cs side (tech-1, 2026-11-16); the graph's own ratings win
-    shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH == "me" else {}
+    shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH in ("me", "econ") else {}
     return {**shared, **_json(WORK / "10_difficulty" / "ratings.json")}
 
 
 def skill_aliases():
     # kg/common skills are aliased once, in kg/cs/skill_aliases.json (tech-1, 2026-11-16)
-    shared = {k: v for k, v in _json(HERE / "cs" / "skill_aliases.json").items() if k != "_review"} if GRAPH in ("me", "common") else {}
+    shared = {k: v for k, v in _json(HERE / "cs" / "skill_aliases.json").items() if k != "_review"} if GRAPH in ("me", "econ", "common") else {}
     return {**shared, **_json(ROOT / "skill_aliases.json")}
 
 
@@ -230,12 +230,12 @@ def _loaded(conn, *graphs):
 def _clear(conn, reset):
     """Refuse or empty this graph before a load. cs and me sit on the common graph (kg/common, loaded once): they need
     it first, and common is never emptied under them, since that would cascade away their edges into it."""
-    if GRAPH in ("cs", "me") and not _loaded(conn, "common"):
+    if GRAPH in ("cs", "me", "econ") and not _loaded(conn, "common"):
         raise SystemExit(f"load the common graph first (build.py --graph common --load or --load-seed): {GRAPH} sits on it")
     if _loaded(conn, GRAPH):
         if not reset:
             raise SystemExit(f"the {GRAPH} graph is already loaded: refusing to overwrite admin edits (use --reset to reload)")
-        if GRAPH == "common" and _loaded(conn, "cs", "me"):
+        if GRAPH == "common" and _loaded(conn, "cs", "me", "econ"):
             raise SystemExit("cs or me is loaded on top of common: delete their nodes first, then reset common and reload them")
         conn.execute("DELETE FROM kg_programme_slots WHERE graph = %s", (GRAPH,))  # cs's also point at common courses
         conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (GRAPH,))  # cascades to its kg_* rows and edges; other graphs stay
@@ -246,7 +246,7 @@ def load(conn, data, sources, reset=False):
     cs and me leave out what the common graph already holds: its nodes, and edges with both ends in it. What stays
     of a kg/common item is theirs (the few first-year questions that test only a CS skill, links to their own skills)."""
     _clear(conn, reset)
-    if GRAPH in ("cs", "me"):
+    if GRAPH in ("cs", "me", "econ"):
         have = {r[0] for r in conn.execute("SELECT id FROM kg_nodes WHERE graph = 'common'")}
         data = {k: v if k in ("documents", "slots") else [r for r in v if not (r[0] in have and r[1] in have)] if k == "edges"
                 else [r for r in v if r[0] not in have] for k, v in data.items()}

@@ -1,0 +1,3673 @@
+{
+ "_review": {
+  "status": "proposed",
+  "tagged_by": "claude-haiku"
+ },
+ "ac_consequences": [
+  "autocorrelation consequences",
+  "serial correlation consequences"
+ ],
+ "ac_definition": [
+  "serial correlation",
+  "autocorrelation"
+ ],
+ "acf_pacf_identification": [
+  "correlogram",
+  "autocorrelation and partial autocorrelation plots"
+ ],
+ "active_learning_query_strategies": [
+  "uncertainty sampling"
+ ],
+ "adaptive_expectations": [
+  "backward-looking expectations",
+  "Cagan expectations"
+ ],
+ "additive_multiplicative_models": [
+  "classical decomposition"
+ ],
+ "adf_test": [
+  "ADF test",
+  "ADF unit root test"
+ ],
+ "administrative_data_sources": [
+  "admin data",
+  "government administrative records"
+ ],
+ "adverse_selection_game": [
+  "lemons problem"
+ ],
+ "affine_maximizers": [
+  "affine maximizer mechanisms"
+ ],
+ "aggregate_demand_curve": [
+  "AD curve",
+  "AD"
+ ],
+ "aggregate_supply": [
+  "AS curve",
+  "SRAS",
+  "LRAS"
+ ],
+ "agriculture_structural_transformation": [
+  "agricultural transformation",
+  "agrarian transition"
+ ],
+ "aic_criterion": [
+  "AIC",
+  "Akaike criterion"
+ ],
+ "ak_model_endogenous_growth": [
+  "AK model",
+  "constant returns growth model"
+ ],
+ "allais_paradox": [
+  "common consequence effect",
+  "Allais problem"
+ ],
+ "alternative_economic_systems": [
+  "types of economy",
+  "types of economic system"
+ ],
+ "analyst_forecast_bias": [
+  "analyst optimism",
+  "analyst forecast optimism"
+ ],
+ "anchoring_adjustment": [
+  "anchoring effect",
+  "anchor and adjust heuristic"
+ ],
+ "animal_spirits": [
+  "Keynesian animal spirits"
+ ],
+ "annual_discounting": [
+  "annual compounding",
+  "yearly discounting"
+ ],
+ "appraisal_reliability": [
+  "performance appraisal reliability",
+  "rater reliability"
+ ],
+ "apt_factor_models": [
+  "APT",
+  "multifactor asset pricing"
+ ],
+ "ar1_error_model": [
+  "AR(1) errors",
+  "Prais-Winsten transformation",
+  "Cochrane-Orcutt transformation"
+ ],
+ "ar_process": [
+  "autoregressive process",
+  "AR model"
+ ],
+ "arch_lm_test": [
+  "Engle ARCH test",
+  "ARCH effects test"
+ ],
+ "arch_model": [
+  "autoregressive conditional heteroskedasticity",
+  "Engle ARCH model"
+ ],
+ "arellano_bond_estimator": [
+  "difference GMM",
+  "first-difference GMM"
+ ],
+ "arellano_bover_estimator": [
+  "system GMM",
+  "Blundell-Bond estimator",
+  "levels GMM"
+ ],
+ "arima_model": [
+  "integrated ARMA model",
+  "Box-Jenkins model"
+ ],
+ "arrow_theorem_proof": [
+  "pivotal voter argument"
+ ],
+ "arrow_theorem_statement": [
+  "Arrow theorem",
+  "General Possibility Theorem"
+ ],
+ "asset_price_bubbles": [
+  "speculative bubbles",
+  "price bubbles"
+ ],
+ "attrition_measurement": [
+  "turnover rate",
+  "staff turnover"
+ ],
+ "attrition_prediction": [
+  "turnover prediction",
+  "flight risk model"
+ ],
+ "auctions_incomplete_information": [
+  "Bayesian auctions"
+ ],
+ "autarkic_terms_of_trade": [
+  "autarky relative price",
+  "closed economy relative price"
+ ],
+ "availability_heuristic": [
+  "availability bias",
+  "ease of recall"
+ ],
+ "backward_induction": [
+  "folding back",
+  "Zermelo's algorithm"
+ ],
+ "balance_of_payments_accounts": [
+  "BoP",
+  "external accounts"
+ ],
+ "balanced_surplus_deficit_budget": [
+  "budget balance"
+ ],
+ "balanced_unbalanced_growth": [
+  "Hirschman strategy"
+ ],
+ "bank_evolution_balance_sheet": [
+  "bank balance sheet",
+  "bank assets and liabilities"
+ ],
+ "banker_customer_relationship": [
+  "debtor creditor relationship"
+ ],
+ "banking_crises": [
+  "bank runs",
+  "systemic banking crisis"
+ ],
+ "banking_reforms": [
+  "Narasimham committee",
+  "banking sector reform"
+ ],
+ "bankruptcy_costs": [
+  "bankruptcy cost",
+  "costs of financial distress"
+ ],
+ "bargaining_complete_information": [
+  "Rubinstein bargaining",
+  "alternating-offers bargaining"
+ ],
+ "base_rate_neglect": [
+  "base rate fallacy",
+  "neglect of base rates"
+ ],
+ "baumol_cost_disease": [
+  "Baumol effect",
+  "unbalanced productivity growth"
+ ],
+ "bayes_binomial_beta": [
+  "Beta-binomial posterior",
+  "Bayesian estimate of binomial p",
+  "Beta prior for proportion"
+ ],
+ "bayes_normal_mean": [
+  "Normal-normal conjugate model",
+  "Bayesian estimate of mean"
+ ],
+ "bayes_poisson_exponential_gamma": [
+  "Gamma-Poisson model",
+  "Gamma-exponential model",
+  "Gamma prior for rate"
+ ],
+ "bayesian_games_types_beliefs": [
+  "Harsanyi type space",
+  "games of incomplete information"
+ ],
+ "bayesian_nash_equilibrium": [
+  "BNE",
+  "Bayes-Nash equilibrium"
+ ],
+ "behavioural_economics_challenge": [
+  "behavioral economics",
+  "behavioural finance",
+  "behavioral finance"
+ ],
+ "behavioural_investor_protection": [
+  "behavioral investor protection",
+  "suitability rules"
+ ],
+ "behavioural_market_failure": [
+  "behavioral market failure"
+ ],
+ "behavioural_mean_variance_allocation": [
+  "behavioral portfolio theory"
+ ],
+ "bertrand_duopoly_price": [
+  "Bertrand competition",
+  "Bertrand model"
+ ],
+ "bertrand_nash_solution": [
+  "Bertrand equilibrium",
+  "Bertrand-Nash equilibrium"
+ ],
+ "beta_as_risk_measure": [
+  "beta coefficient",
+  "stock beta"
+ ],
+ "bewley_heterogeneous_agents": [
+  "Aiyagari model",
+  "Bewley model"
+ ],
+ "bewley_stationary_wealth_distribution": [
+  "invariant wealth distribution"
+ ],
+ "bias_variance_tradeoff": [
+  "bias-variance decomposition"
+ ],
+ "big_data_definition": [
+  "3Vs of big data",
+  "volume velocity variety"
+ ],
+ "big_data_limitations_concerns": [
+  "big data pitfalls",
+  "big data concerns"
+ ],
+ "big_data_prediction": [
+  "predictive big data analytics"
+ ],
+ "big_push_theory": [
+  "Rosenstein-Rodan theory",
+  "big push industrialization"
+ ],
+ "binary_multichotomous_variables": [
+  "binary response variable",
+  "dichotomous response"
+ ],
+ "binomial_option_pricing": [
+  "binomial model",
+  "binomial tree option pricing",
+  "BOPM"
+ ],
+ "black_scholes_model": [
+  "Black-Scholes",
+  "BSM",
+  "Black-Scholes-Merton model"
+ ],
+ "bond_basics": [
+  "bond fundamentals",
+  "fixed income basics"
+ ],
+ "bond_pricing_spot_rates": [
+  "bond valuation from spot rates",
+  "pricing bonds with zero rates"
+ ],
+ "box_jenkins_method": [
+  "Box-Jenkins approach",
+  "Box-Jenkins methodology"
+ ],
+ "brownian_motion": [
+  "Wiener process",
+  "BM"
+ ],
+ "budget_constraint": [
+  "budget line",
+  "consumer budget line"
+ ],
+ "budget_deficit_vs_fiscal_deficit": [
+  "fiscal deficit"
+ ],
+ "budget_receipts_expenditure": [
+  "government revenue and spending",
+  "budget receipts"
+ ],
+ "buying_and_shorting_assets": [
+  "long and short positions",
+  "short selling"
+ ],
+ "cap_and_trade": [
+  "emissions trading system",
+  "tradable permits"
+ ],
+ "capm_expected_return": [
+  "CAPM",
+  "SML"
+ ],
+ "carbon_abatement_cost": [
+  "MAC curve",
+  "marginal abatement cost"
+ ],
+ "carbon_pricing_global_warming": [
+  "carbon tax",
+  "emissions pricing"
+ ],
+ "carbon_tax": [
+  "carbon price",
+  "carbon levy"
+ ],
+ "cass_koopmans_ramsey_infinite_horizon": [
+  "Ramsey model",
+  "optimal growth model"
+ ],
+ "categorical_data_nature": [
+  "nominal and ordinal data",
+  "qualitative data"
+ ],
+ "cc_policy_process_elements": [
+  "policy cycle"
+ ],
+ "cca_canonical_variates": [
+  "CCA",
+  "canonical variable pairs"
+ ],
+ "cca_significance_interpretation": [
+  "canonical weights",
+  "Bartlett test for canonical correlations"
+ ],
+ "ccc_garch_model": [
+  "CCC-GARCH",
+  "CCC model"
+ ],
+ "central_bank_balance_sheet_money_supply": [
+  "monetary base",
+  "high-powered money"
+ ],
+ "central_bank_role_functions": [
+  "RBI functions",
+  "central banking functions"
+ ],
+ "central_economic_problem": [
+  "central problem of economics",
+  "what how and for whom",
+  "three fundamental economic questions"
+ ],
+ "certainty_equivalent_risk_premium": [
+  "risk premium"
+ ],
+ "changing_rates_discounting": [
+  "variable rate discounting"
+ ],
+ "characteristic_function": [
+  "CF",
+  "Fourier transform of a distribution"
+ ],
+ "chi_square_degrees_of_freedom": [
+  "Chi-squared degrees of freedom",
+  "df for chi-square test"
+ ],
+ "chi_square_distribution": [
+  "Chi-squared distribution",
+  "Chi-squared sampling distribution"
+ ],
+ "chi_square_test_statistic": [
+  "Pearson chi-squared statistic",
+  "Chi-squared goodness of fit statistic"
+ ],
+ "ci_normal_mean": [
+  "t confidence interval",
+  "CI for mean",
+  "Student t interval"
+ ],
+ "ci_variance_proportion": [
+  "CI for variance",
+  "CI for proportion",
+  "Interval estimate of a proportion"
+ ],
+ "civil_vs_common_law": [
+  "civilian law",
+  "common law system"
+ ],
+ "classification_bayes_rule": [
+  "Bayes classifier",
+  "minimum ECM rule"
+ ],
+ "classification_error_rates": [
+  "misclassification probabilities",
+  "APER",
+  "hold-out error"
+ ],
+ "cleansing_irregular_financial_data": [
+  "data cleaning"
+ ],
+ "climate_change_international_issue": [
+  "transboundary climate problem"
+ ],
+ "climate_change_national_issue": [
+  "domestic climate policy"
+ ],
+ "clrm_assumptions": [
+  "CLRM",
+  "Gauss-Markov assumptions"
+ ],
+ "club_goods": [
+  "excludable public goods"
+ ],
+ "cluster_dbscan_density": [
+  "density-based spatial clustering"
+ ],
+ "cluster_em_mixtures": [
+  "EM algorithm",
+  "expectation maximization"
+ ],
+ "cluster_kmeans_lloyd": [
+  "Lloyd algorithm",
+  "k-means"
+ ],
+ "cluster_kmedoids": [
+  "PAM",
+  "partitioning around medoids"
+ ],
+ "clustering_validity_index_measures": [
+  "clustering quality metrics"
+ ],
+ "coase_theorem": [
+  "Coase bargaining",
+  "Coasean bargaining"
+ ],
+ "cointegration": [
+  "cointegrated series",
+  "common stochastic trend"
+ ],
+ "collapsibility_simpsons_paradox": [
+  "Yule-Simpson effect",
+  "aggregation paradox"
+ ],
+ "collective_investment_schemes": [
+  "CIS",
+  "pooled investment schemes"
+ ],
+ "collusion_prisoners_dilemma": [
+  "prisoner's dilemma",
+  "tacit collusion",
+  "cartel stability"
+ ],
+ "command_and_control_vs_market": [
+  "CAC regulation",
+  "standards versus prices"
+ ],
+ "commitment_first_mover": [
+  "Stackelberg leadership",
+  "first-mover advantage"
+ ],
+ "commodity_price_risk": [
+  "commodity hedging",
+  "commodity futures hedge"
+ ],
+ "communicating_classes_recurrence": [
+  "irreducibility"
+ ],
+ "comparative_statics": [
+  "comparative static analysis",
+  "equilibrium price effects"
+ ],
+ "comparative_statics_envelope": [
+  "Hotelling's lemma"
+ ],
+ "concave_convex_programming": [
+  "convex optimization",
+  "concave maximisation"
+ ],
+ "conditional_expectation": [
+  "conditional mean",
+  "regression function"
+ ],
+ "confirmation_bias": [
+  "myside bias",
+  "confirmatory bias"
+ ],
+ "consistency_estimator": [
+  "Consistent estimator"
+ ],
+ "consumer_preferences_rationality": [
+  "rational preferences",
+  "preference relation",
+  "consumer preference axioms"
+ ],
+ "consumer_surplus": [
+  "CS",
+  "buyer surplus"
+ ],
+ "consumption_business_cycles": [
+  "consumption smoothing",
+  "permanent income hypothesis",
+  "life-cycle consumption"
+ ],
+ "contingency_table_structure": [
+  "cross-tabulation",
+  "crosstab",
+  "two-way table"
+ ],
+ "continuous_compounding": [
+  "continuously compounded rate",
+  "continuous discounting"
+ ],
+ "contract_breach_remedies": [
+  "efficient breach"
+ ],
+ "contract_incomplete_terms": [
+  "default rules"
+ ],
+ "convergence_metric_spaces": [
+  "sequence convergence"
+ ],
+ "coordination_failure_poverty_trap": [
+  "poverty trap",
+  "low-level equilibrium trap"
+ ],
+ "cop24_outcomes": [
+  "COP24",
+  "Katowice climate summit"
+ ],
+ "corporate_income_tax_rates": [
+  "corporate tax rate",
+  "corporation tax rates"
+ ],
+ "cost_concepts": [
+  "ATC",
+  "AVC",
+  "MC",
+  "AFC"
+ ],
+ "cost_effectiveness_policy": [
+  "cost effectiveness analysis",
+  "least-cost policy"
+ ],
+ "cost_of_capital_wacc": [
+  "WACC",
+  "hurdle rate"
+ ],
+ "cost_of_holding_money": [
+  "opportunity cost of cash"
+ ],
+ "cournot_duopoly_quantity": [
+  "Cournot competition",
+  "Cournot model"
+ ],
+ "cournot_nash_solution": [
+  "Cournot equilibrium",
+  "Cournot-Nash equilibrium"
+ ],
+ "coverage_probability_confidence_level": [
+  "Confidence coefficient",
+  "Coverage of a confidence interval"
+ ],
+ "cramer_rao_bound": [
+  "Cramer-Rao lower bound",
+  "CRLB",
+  "Cramer-Rao inequality"
+ ],
+ "credible_threats_promises": [
+  "credible commitment"
+ ],
+ "credit_creation_multipliers": [
+  "money multiplier",
+  "deposit multiplier"
+ ],
+ "credit_market_imperfections": [
+  "credit constraints"
+ ],
+ "crf_global_normalisation": [
+  "CRF",
+  "conditional random field"
+ ],
+ "crime_choice_uncertain_punishment": [
+  "Becker model of crime"
+ ],
+ "cross_validation_model_selection": [
+  "k-fold cross-validation",
+  "CV"
+ ],
+ "ctmc_generator_rates": [
+  "Q matrix",
+  "rate matrix",
+  "intensity matrix"
+ ],
+ "ctmc_stationary_birth_death": [
+  "birth-death chain",
+  "BD process"
+ ],
+ "currency_forwards_cross_market_rates": [
+  "interest rate parity",
+  "covered interest parity"
+ ],
+ "current_capital_account": [
+  "revenue and capital account",
+  "capital account of budget"
+ ],
+ "dcc_garch_model": [
+  "DCC-GARCH",
+  "DCC model"
+ ],
+ "ddm_constant_growth": [
+  "Gordon growth model",
+  "DDM",
+  "constant growth dividend model"
+ ],
+ "debt_sustainability": [
+  "fiscal sustainability",
+  "public debt sustainability"
+ ],
+ "decision_rules_maximin_regret": [
+  "maximin rule",
+  "minimax regret rule",
+  "minimax regret"
+ ],
+ "decision_tree_pruning": [
+  "tree pruning"
+ ],
+ "decision_tree_splitting_impurity": [
+  "information gain",
+  "Gini index"
+ ],
+ "decision_under_risk_vs_uncertainty": [
+  "risk versus uncertainty",
+  "Knightian risk and uncertainty"
+ ],
+ "declining_crime": [
+  "crime drop"
+ ],
+ "defaults_framing_ordering": [
+  "default effect",
+  "choice architecture"
+ ],
+ "demand_curve": [
+  "law of demand",
+  "demand function"
+ ],
+ "demand_determinants": [
+  "factors affecting demand",
+  "demand shifters"
+ ],
+ "deposit_accounts_cheques": [
+  "current account",
+  "savings account"
+ ],
+ "derivative_contract_basics": [
+  "derivative instruments"
+ ],
+ "deseasonalise_detrend_techniques": [
+  "seasonal adjustment",
+  "detrending"
+ ],
+ "development_banks_specialised_finance": [
+  "development finance institutions",
+  "NBFC"
+ ],
+ "df_test": [
+  "DF test",
+  "DF unit root test"
+ ],
+ "diamond_overlapping_generations": [
+  "OLG model"
+ ],
+ "difference_equation_solution": [
+  "particular and homogeneous solution",
+  "iterative solution of difference equations"
+ ],
+ "difference_operator_lag": [
+  "lag operator",
+  "backshift operator"
+ ],
+ "differential_equation_dynamics": [
+  "ordinary differential equations",
+  "ODE dynamics"
+ ],
+ "diminishing_marginal_product": [
+  "law of diminishing returns",
+  "diminishing returns to a variable input"
+ ],
+ "direct_indirect_taxes": [
+  "direct taxation",
+  "indirect taxation"
+ ],
+ "discounting_climate": [
+  "discount rate",
+  "intertemporal discounting"
+ ],
+ "discriminant_fisher_two_groups": [
+  "LDA",
+  "linear discriminant analysis"
+ ],
+ "discriminant_functions_multichotomous": [
+  "LDA",
+  "linear discriminant analysis"
+ ],
+ "disposition_effect": [
+  "disposition bias"
+ ],
+ "distance_similarity_measures": [
+  "dissimilarity measures",
+  "proximity measures"
+ ],
+ "distress_costs_firm_value": [
+  "expected distress costs",
+  "financial distress cost"
+ ],
+ "domain_restriction": [
+  "restricted preference domain",
+  "domain restrictions"
+ ],
+ "dominant_strategy_ic": [
+  "DSIC",
+  "dominant strategy truthfulness",
+  "strategy-proofness"
+ ],
+ "dtmc_stationary_distribution": [
+  "invariant distribution",
+  "steady state distribution"
+ ],
+ "dtmc_transition_matrix": [
+  "transition probability matrix",
+  "Chapman-Kolmogorov equations",
+  "TPM"
+ ],
+ "dual_labour_market_theory": [
+  "primary and secondary labour market"
+ ],
+ "dummy_interaction_terms": [
+  "interaction dummies",
+  "slope dummies"
+ ],
+ "dummy_variable_coding": [
+  "indicator variables",
+  "binary variables"
+ ],
+ "durbin_watson_test": [
+  "DW test",
+  "Durbin-Watson statistic"
+ ],
+ "dynamic_delta_hedging": [
+  "delta rebalancing",
+  "continuous delta hedging"
+ ],
+ "dynamic_panel_nickell_bias": [
+  "dynamic panel bias",
+  "lagged dependent variable bias"
+ ],
+ "dynamic_programming_bellman": [
+  "Bellman equation",
+  "dynamic programming"
+ ],
+ "economic_efficiency_climate": [
+  "optimal climate policy"
+ ],
+ "economic_impacts_climate": [
+  "climate damages"
+ ],
+ "economic_incidence": [
+  "tax incidence",
+  "burden sharing"
+ ],
+ "economic_influences_investment_markets": [
+  "macro drivers of markets"
+ ],
+ "economic_scarcity_choice": [
+  "economic problem",
+  "resource scarcity"
+ ],
+ "education_human_capital": [
+  "human capital theory",
+  "returns to schooling"
+ ],
+ "education_signalling_debate": [
+  "screening hypothesis"
+ ],
+ "education_training_investment": [
+  "human capital investment"
+ ],
+ "effective_punishment": [
+  "certainty and severity of punishment"
+ ],
+ "effective_rate_protection": [
+  "effective protection rate",
+  "ERP"
+ ],
+ "efficiency_wage_theory": [
+  "efficiency wage model",
+  "shirking model"
+ ],
+ "efficient_law_enforcement": [
+  "optimal law enforcement"
+ ],
+ "egarch_model": [
+  "exponential GARCH",
+  "Nelson EGARCH"
+ ],
+ "elasticity_total_revenue": [
+  "revenue elasticity",
+  "total revenue test"
+ ],
+ "electricity_network_industry": [
+  "electric power industry"
+ ],
+ "ellsberg_paradox_ambiguity": [
+  "ambiguity aversion",
+  "Knightian uncertainty"
+ ],
+ "emissions_cap_permit_price": [
+  "tradable emission permits"
+ ],
+ "empirical_data_sample": [
+  "sample selection",
+  "data construction"
+ ],
+ "empirical_evidence_strength": [
+  "evidence quality"
+ ],
+ "empirical_hypothesis_tests": [
+  "p-value",
+  "statistical significance"
+ ],
+ "empirical_identification_strategy": [
+  "causal identification",
+  "natural experiment"
+ ],
+ "empirical_legal_process": [
+  "empirical legal studies"
+ ],
+ "empirical_omitted_variable_bias": [
+  "OVB",
+  "omitted variables bias"
+ ],
+ "empirical_regression_table": [
+  "regression output table",
+  "standard errors"
+ ],
+ "empirical_robustness_checks": [
+  "sensitivity analysis",
+  "robustness tests"
+ ],
+ "employee_data_ethics": [
+  "HR data ethics",
+  "ethics of people analytics"
+ ],
+ "employee_privacy_consent": [
+  "employee data privacy",
+  "consent for employee data"
+ ],
+ "endogenously_incomplete_markets": [
+  "Kehoe-Levine model"
+ ],
+ "energy_carriers_development_stage": [
+  "commercial and non-commercial energy"
+ ],
+ "energy_co2_emissions_link": [
+  "carbon emissions from energy",
+  "energy-related CO2"
+ ],
+ "energy_efficiency_gap": [
+  "energy efficiency paradox"
+ ],
+ "energy_price_risk_hedging": [
+  "commodity price hedging"
+ ],
+ "energy_security_supply_disruption": [
+  "oil supply disruption",
+  "energy supply security"
+ ],
+ "energy_supply_extraction_costs": [
+  "lifting cost"
+ ],
+ "engagement_measurement": [
+  "employee engagement survey",
+  "engagement scale"
+ ],
+ "engagement_performance_link": [
+  "engagement and performance",
+  "engagement-performance relationship"
+ ],
+ "engle_granger_test": [
+  "Engle-Granger method",
+  "EG test",
+  "two-step cointegration test"
+ ],
+ "ensemble_of_realizations": [
+  "ensemble average",
+  "ensemble of sample paths"
+ ],
+ "env_goods_demand_supply": [
+  "environmental goods market",
+  "environmental quality demand"
+ ],
+ "environmental_justice": [
+  "environmental equity"
+ ],
+ "epistemic_foundations_static": [
+  "common knowledge of rationality"
+ ],
+ "equity_efficiency_tradeoff": [
+  "equity versus efficiency",
+  "efficiency versus equity"
+ ],
+ "ergodic_sample_average_convergence": [
+  "ergodicity"
+ ],
+ "error_correction_model": [
+  "ECM",
+  "equilibrium correction model"
+ ],
+ "event_study_abnormal_returns": [
+  "event study"
+ ],
+ "evolution_of_legal_rules": [
+  "Priest-Klein hypothesis"
+ ],
+ "evolutionary_stable_strategy": [
+  "ESS"
+ ],
+ "exchange_rate_domestic_prices": [
+  "currency depreciation terms of trade"
+ ],
+ "exchange_rate_risk": [
+  "currency risk",
+  "FX risk",
+  "foreign exchange risk"
+ ],
+ "expected_utility_lotteries": [
+  "expected utility theory",
+  "von Neumann-Morgenstern utility",
+  "vNM utility"
+ ],
+ "exponential_smoothing_methods": [
+  "ETS"
+ ],
+ "export_subsidy_partial_equilibrium": [
+  "export subsidy analysis"
+ ],
+ "extended_hedging_beyond_delta": [
+  "gamma and vega hedging",
+  "higher-order hedging"
+ ],
+ "extensive_form_game_tree": [
+  "game tree",
+  "decision tree for games"
+ ],
+ "externalities_inefficiency": [
+  "externalities",
+  "external costs and benefits"
+ ],
+ "fa_loading_estimation": [
+  "FA",
+  "ML factor analysis"
+ ],
+ "fa_orthogonal_factor_model": [
+  "common factor model",
+  "FA model"
+ ],
+ "fa_varimax_rotation": [
+  "orthogonal rotation",
+  "Kaiser rotation"
+ ],
+ "factor_price_equalisation": [
+  "FPE",
+  "Samuelson factor price equalization theorem"
+ ],
+ "fat_tails_excess_kurtosis": [
+  "leptokurtosis",
+  "heavy tails"
+ ],
+ "fdi_economic_impact": [
+  "FDI effects",
+  "multinational investment impact"
+ ],
+ "feature_backward_elimination": [
+  "backward elimination",
+  "backward stepwise selection"
+ ],
+ "feature_filter_methods": [
+  "filter feature selection",
+  "univariate feature selection"
+ ],
+ "feature_forward_selection": [
+  "forward stepwise selection",
+  "greedy forward selection"
+ ],
+ "feature_wrapper_methods": [
+  "wrapper feature selection"
+ ],
+ "federal_finance_layers": [
+  "fiscal federalism finance",
+  "federal fiscal structure"
+ ],
+ "federal_tiers_central_state_local": [
+  "three tiers of government",
+  "fiscal federalism tiers"
+ ],
+ "female_participation_determinants": [
+  "female labour supply"
+ ],
+ "fgls_estimator": [
+  "FGLS",
+  "feasible generalized least squares"
+ ],
+ "fii_fdi_gdr_idr": [
+  "FPI",
+  "portfolio investment"
+ ],
+ "filtrations_martingales": [
+  "martingale theory",
+  "filtered probability space"
+ ],
+ "fin_market_vocabulary": [
+  "financial market terminology"
+ ],
+ "finance_big_data_insights": [
+  "big data in finance",
+  "financial big data"
+ ],
+ "financial_access_inclusion": [
+  "banking access",
+  "access to finance"
+ ],
+ "financial_contagion_concept": [
+  "contagion"
+ ],
+ "financial_crises_development": [
+  "financial crashes"
+ ],
+ "financial_intermediation_growth": [
+  "finance-growth nexus",
+  "financial deepening"
+ ],
+ "financial_return_distribution_properties": [
+  "return moments"
+ ],
+ "firm_boundaries_make_or_buy": [
+  "make-or-buy decision",
+  "vertical integration choice"
+ ],
+ "first_difference_transform": [
+  "FD estimator",
+  "first-difference estimator"
+ ],
+ "fiscal_policy_tools": [
+  "government budget policy",
+  "tax and spending policy"
+ ],
+ "fisher_information": [
+  "Fisher info",
+  "Expected Fisher information"
+ ],
+ "fisher_lda_classifier": [
+  "Fisher discriminant analysis",
+  "LDA"
+ ],
+ "fixed_effects_within": [
+  "FE estimator",
+  "within estimator",
+  "LSDV"
+ ],
+ "fixed_exchange_rate_adjustment": [
+  "pegged exchange rate",
+  "fixed exchange rate regime"
+ ],
+ "fixed_point_theorems": [
+  "Banach fixed point theorem",
+  "contraction mapping theorem"
+ ],
+ "flexible_exchange_rate_adjustment": [
+  "floating exchange rate",
+  "flexible exchange rate regime"
+ ],
+ "forecast_accuracy_measures": [
+  "forecast error metrics",
+  "MAPE",
+  "RMSE"
+ ],
+ "forecast_error_variance_decomposition": [
+  "FEVD",
+  "variance decomposition"
+ ],
+ "forecast_over_underreaction": [
+  "overreaction and underreaction",
+  "forecast revision bias"
+ ],
+ "foreign_country_introduction": [
+  "two-country income model",
+  "rest of the world model"
+ ],
+ "foreign_exchange_demand_supply": [
+  "forex market",
+  "FX market"
+ ],
+ "forward_price_time_value": [
+  "forward price cost of carry",
+  "cost of carry pricing"
+ ],
+ "forward_settlement": [
+  "forward contract delivery"
+ ],
+ "free_riding_climate": [
+  "free rider problem"
+ ],
+ "functional_classification_budget": [
+  "COFOG",
+  "budget by function"
+ ],
+ "functional_form_misspecification": [
+  "specification error",
+  "wrong functional form"
+ ],
+ "future_value_compounding": [
+  "FV",
+  "compound interest"
+ ],
+ "futures_vs_forwards": [
+  "forwards versus futures"
+ ],
+ "g2_likelihood_ratio_test": [
+  "G2 test",
+  "likelihood ratio chi-square"
+ ],
+ "garch_model": [
+  "generalized ARCH",
+  "Bollerslev GARCH"
+ ],
+ "gas_deregulation_market_pricing": [
+  "natural gas liberalisation",
+  "gas market liberalization"
+ ],
+ "gas_price_regulation_effects": [
+  "natural gas price controls"
+ ],
+ "gaussian_process": [
+  "Gaussian random process",
+  "normal process"
+ ],
+ "gdp_definition": [
+  "GDP"
+ ],
+ "gdp_three_approaches": [
+  "three methods of GDP",
+  "output income expenditure method"
+ ],
+ "generative_classifier_bayes": [
+  "generative model",
+  "class-conditional model"
+ ],
+ "gibbard_satterthwaite_proof": [
+  "GS theorem proof"
+ ],
+ "gibbard_satterthwaite_statement": [
+  "GS theorem"
+ ],
+ "gig_economy_platform_work": [
+  "gig work"
+ ],
+ "gini_inequality_measure": [
+  "Gini index",
+  "Gini ratio"
+ ],
+ "gjr_garch_model": [
+  "GJR model",
+  "Glosten-Jagannathan-Runkle model"
+ ],
+ "glm_components": [
+  "GLM structure",
+  "linear predictor"
+ ],
+ "glm_exponential_family": [
+  "natural parameter",
+  "canonical link"
+ ],
+ "glm_likelihood_ratio_test": [
+  "deviance difference test",
+  "LR test for GLM"
+ ],
+ "glm_wald_inference": [
+  "Wald test",
+  "Wald confidence interval"
+ ],
+ "globalisation_skill_wage_effects": [
+  "trade and the skill premium"
+ ],
+ "globalisation_trade_growth": [
+  "trade openness",
+  "trade liberalisation"
+ ],
+ "gls_blue": [
+  "GLS efficiency",
+  "Aitken estimator"
+ ],
+ "gls_estimator": [
+  "generalized least squares",
+  "Aitken estimator"
+ ],
+ "gls_spherical_disturbances": [
+  "spherical errors",
+  "error covariance matrix"
+ ],
+ "gmm_estimator": [
+  "GMM",
+  "method of moments estimator"
+ ],
+ "gold_standard_abandonment": [
+  "gold standard",
+  "gold exchange standard"
+ ],
+ "government_and_markets": [
+  "state intervention",
+  "state intervention in markets"
+ ],
+ "government_bonds_securities": [
+  "G-secs",
+  "sovereign bonds"
+ ],
+ "government_budget_constraint": [
+  "fiscal budget constraint",
+  "public sector budget constraint"
+ ],
+ "government_economic_functions": [
+  "Musgrave functions",
+  "three functions of government"
+ ],
+ "government_regulatory_functions": [
+  "regulatory role of government"
+ ],
+ "government_spending_multipliers": [
+  "fiscal multiplier",
+  "government purchases multiplier"
+ ],
+ "government_unitary_federal": [
+  "federal vs unitary system",
+  "unitary state"
+ ],
+ "granger_causality": [
+  "Granger test",
+  "predictive causality"
+ ],
+ "grant_merits_demerits": [
+  "grant design"
+ ],
+ "graphical_game_solution": [
+  "graphical method for games"
+ ],
+ "graphical_models_directed_undirected": [
+  "PGM",
+  "Bayesian networks",
+  "Markov random fields"
+ ],
+ "graphs_categorical_data": [
+  "mosaic plot",
+  "association plot"
+ ],
+ "greek_delta_gamma": [
+  "option delta",
+  "option gamma"
+ ],
+ "greek_theta_rho": [
+  "option theta",
+  "option rho"
+ ],
+ "greek_vega": [
+  "option vega"
+ ],
+ "green_credit": [
+  "green loans",
+  "sustainable lending"
+ ],
+ "gresham_law_evolution_of_money": [
+  "Gresham's law",
+  "bad money drives out good"
+ ],
+ "group_evidence_disagreement": [
+  "constructive disagreement"
+ ],
+ "group_peer_feedback": [
+  "peer review feedback",
+  "peer assessment"
+ ],
+ "group_shared_purpose": [
+  "group norms",
+  "common goal"
+ ],
+ "groves_payments": [
+  "VCG payments",
+  "Groves payment rule"
+ ],
+ "growth_accounting_empirics": [
+  "Solow residual",
+  "cross-country growth regressions"
+ ],
+ "growth_production_frontier": [
+  "outward shift of PPF",
+  "growth and PPF shift"
+ ],
+ "growth_relative_supply_shift": [
+  "relative supply curve shift",
+  "RS shift from growth"
+ ],
+ "growth_terms_of_trade": [
+  "immiserising growth"
+ ],
+ "hamiltonian_pontryagin": [
+  "Pontryagin maximum principle",
+  "PMP",
+  "Hamiltonian method"
+ ],
+ "hausman_test": [
+  "Hausman specification test",
+  "FE versus RE test"
+ ],
+ "headcount_poverty_ratio": [
+  "HCR",
+  "poverty incidence"
+ ],
+ "health_care_as_input": [
+  "health production function"
+ ],
+ "health_daly_qaly": [
+  "DALY and QALY",
+  "disability-adjusted life years",
+  "quality-adjusted life years"
+ ],
+ "health_equity_efficiency": [
+  "equity-efficiency trade-off in health"
+ ],
+ "health_globalisation_experience": [
+  "globalization of health care"
+ ],
+ "health_india_public_expenditure": [
+  "government health spending in India"
+ ],
+ "health_induced_demand": [
+  "supplier-induced demand"
+ ],
+ "health_insurance_public_private": [
+  "public health insurance",
+  "private health insurance"
+ ],
+ "health_morbidity_transition": [
+  "epidemiologic transition"
+ ],
+ "health_notion_of_need": [
+  "medical need"
+ ],
+ "health_pharma_pricing": [
+  "drug pricing",
+  "prescription drug pricing"
+ ],
+ "health_pharma_rd": [
+  "pharmaceutical research and development",
+  "drug R&D"
+ ],
+ "health_physician_payment_schedules": [
+  "physician fee schedule",
+  "fee schedules for doctors"
+ ],
+ "health_private_insurance": [
+  "voluntary health insurance"
+ ],
+ "health_service_market": [
+  "health care market",
+  "health services market"
+ ],
+ "hetero_consequences_ols": [
+  "heteroskedasticity consequences",
+  "incorrect OLS standard errors"
+ ],
+ "hetero_wls": [
+  "WLS",
+  "weighted least squares"
+ ],
+ "hicks_compensated_demand": [
+  "Hicksian demand function",
+  "compensated demand function"
+ ],
+ "hierarchical_clustering_linkage": [
+  "agglomerative clustering"
+ ],
+ "high_frequency_trading_data": [
+  "HFT data",
+  "HFT"
+ ],
+ "hiring_source_quality": [
+  "quality of hire by source",
+  "source of hire analysis"
+ ],
+ "historical_implied_volatility": [
+  "realised volatility",
+  "implied vol",
+  "IV"
+ ],
+ "hmm_baum_welch_training": [
+  "forward-backward training",
+  "EM for HMMs"
+ ],
+ "hmm_forward_algorithm": [
+  "forward recursion",
+  "forward probability"
+ ],
+ "hmm_states_emissions": [
+  "HMM",
+  "hidden Markov model"
+ ],
+ "hmm_viterbi_decoding": [
+  "Viterbi algorithm"
+ ],
+ "hot_analyse_argument": [
+  "argument analysis"
+ ],
+ "hot_apply_concept": [
+  "concept application",
+  "transfer of learning"
+ ],
+ "hot_compare_papers": [
+  "paper comparison",
+  "comparative reading"
+ ],
+ "hot_create_question": [
+  "research question generation",
+  "question formulation"
+ ],
+ "hotelling_depletable_extraction": [
+  "Hotelling rule",
+  "Hotelling model"
+ ],
+ "hotelling_t2_test": [
+  "T2 test",
+  "Hotelling T2"
+ ],
+ "hr_analysis_framing": [
+  "problem framing"
+ ],
+ "hr_analytics_definition": [
+  "people analytics",
+  "workforce analytics"
+ ],
+ "hr_analytics_importance": [
+  "people analytics value"
+ ],
+ "hr_analytics_limitations": [
+  "limits of HR analytics",
+  "pitfalls of people analytics"
+ ],
+ "hr_data_sources": [
+  "HR data",
+  "people data sources"
+ ],
+ "hr_model_validation": [
+  "out-of-sample validation",
+  "holdout validation"
+ ],
+ "hr_predictive_analytics": [
+  "predictive HR analytics",
+  "forecasting HR outcomes"
+ ],
+ "hr_prescriptive_analytics": [
+  "prescriptive HR analytics"
+ ],
+ "hr_record_cleaning": [
+  "HR data cleaning",
+  "data wrangling HR records"
+ ],
+ "hr_record_linking": [
+  "employee record matching",
+  "record linkage",
+  "HR data merging"
+ ],
+ "hr_technique_selection": [
+  "choosing an analytics method"
+ ],
+ "hris_components": [
+  "HRIS",
+  "human resource information system"
+ ],
+ "hyperbolic_discounting": [
+  "present bias",
+  "quasi-hyperbolic discounting",
+  "beta-delta discounting"
+ ],
+ "igarch_integrated_model": [
+  "integrated GARCH"
+ ],
+ "import_quota_partial_equilibrium": [
+  "quantitative trade restriction"
+ ],
+ "import_substitution_export_orientation": [
+  "ISI",
+  "EOI",
+  "export-led growth"
+ ],
+ "impulse_response_function": [
+  "IRF",
+  "impulse response analysis"
+ ],
+ "income_shocks_markov_chain": [
+  "Markov income process",
+  "Tauchen method"
+ ],
+ "independence_expected_counts": [
+  "expected frequencies",
+  "Pearson residuals"
+ ],
+ "independence_of_events_and_variables": [
+  "statistical independence",
+  "stochastic independence"
+ ],
+ "index_futures": [
+  "stock index futures",
+  "equity index futures"
+ ],
+ "index_risk_conditional_volatility": [
+  "GARCH risk forecast"
+ ],
+ "india_1991_reforms": [
+  "LPG reforms",
+  "liberalisation 1991",
+  "economic liberalization India"
+ ],
+ "india_cross_country_inequality": [
+  "global inequality comparison",
+  "Gini across countries"
+ ],
+ "india_demographic_dividend": [
+  "demographic window",
+  "population dividend"
+ ],
+ "india_demographic_trends": [
+  "fertility transition",
+  "age structure India"
+ ],
+ "india_determinants_of_development": [
+  "drivers of development",
+  "development determinants"
+ ],
+ "india_economy_at_independence": [
+  "India's economy in 1947",
+  "initial conditions of India"
+ ],
+ "india_education_enrolment_quality": [
+  "learning outcomes India",
+  "school enrolment India"
+ ],
+ "india_employment_quality": [
+  "decent work India",
+  "good jobs India"
+ ],
+ "india_employment_structure_comparison": [
+  "sectoral employment comparison"
+ ],
+ "india_fiscal_deficits_debt": [
+  "debt to GDP ratio India"
+ ],
+ "india_fiscal_federalism": [
+  "Finance Commission awards",
+  "tax devolution India"
+ ],
+ "india_gdp_limits_welfare": [
+  "GDP as welfare index"
+ ],
+ "india_growth_cross_country": [
+  "GDP growth comparison"
+ ],
+ "india_growth_planned_regime": [
+  "Hindu rate of growth",
+  "pre-1991 growth"
+ ],
+ "india_growth_reform_regime": [
+  "growth acceleration after 1991"
+ ],
+ "india_hdi_indicators": [
+  "HDI",
+  "human development index"
+ ],
+ "india_health_outcomes": [
+  "life expectancy India",
+  "infant mortality India"
+ ],
+ "india_inclusive_growth": [
+  "pro-poor growth",
+  "shared growth"
+ ],
+ "india_inequality_trends": [
+  "income inequality India",
+  "Gini coefficient India"
+ ],
+ "india_informal_labour_market": [
+  "informal sector employment",
+  "unorganised sector India"
+ ],
+ "india_labour_market_reforms": [
+  "labour codes 2020",
+  "four labour codes"
+ ],
+ "india_malnutrition_productivity": [
+  "nutrition and productivity"
+ ],
+ "india_market_and_state": [
+  "state versus market India",
+  "mixed economy India"
+ ],
+ "india_monetary_policy_rbi": [
+  "RBI policy",
+  "repo rate"
+ ],
+ "india_multidimensional_poverty": [
+  "MPI",
+  "multidimensional poverty index"
+ ],
+ "india_national_income": [
+  "National Accounts Statistics",
+  "NAS"
+ ],
+ "india_planning_command_economy": [
+  "Five Year Plans",
+  "planned economy India"
+ ],
+ "india_poverty_headcount": [
+  "headcount ratio",
+  "poverty ratio India"
+ ],
+ "india_ppp_income_comparison": [
+  "PPP",
+  "international dollars"
+ ],
+ "india_saving_investment_rates": [
+  "savings and investment ratio",
+  "gross capital formation India"
+ ],
+ "india_structural_change": [
+  "sectoral shift India",
+  "structural transformation India"
+ ],
+ "india_sustainable_development_limits": [
+  "limits to growth",
+  "sustainability of growth"
+ ],
+ "india_unemployment_measurement": [
+  "PLFS",
+  "NSSO employment survey",
+  "unemployment rate India"
+ ],
+ "india_union_budget_composition": [
+  "Union Budget",
+  "government budget India"
+ ],
+ "indian_commercial_cooperative_private_banks": [
+  "scheduled commercial banks"
+ ],
+ "individual_income_tax_rates": [
+  "personal income tax rates",
+  "personal tax rates"
+ ],
+ "induced_innovation": [
+  "directed technical change",
+  "induced technological change"
+ ],
+ "inflation_control_measures": [
+  "anti-inflation policy",
+  "disinflation measures"
+ ],
+ "inflation_definition": [
+  "price inflation"
+ ],
+ "inflation_types_effects": [
+  "demand-pull and cost-push inflation",
+  "effects of inflation"
+ ],
+ "informal_economy_size_causes": [
+  "informal sector",
+  "unorganised sector"
+ ],
+ "informal_sector_barriers": [
+  "barriers to formalization",
+  "barriers to formal sector entry"
+ ],
+ "information_exchange_litigation": [
+  "pretrial discovery",
+  "discovery"
+ ],
+ "inst_agency_problems_bureaucracy": [
+  "bureaucratic agency problems"
+ ],
+ "inst_agri_contract_risk_incentives": [
+  "risk-incentive tradeoff"
+ ],
+ "inst_bureaucracy_structure": [
+  "Weberian bureaucracy",
+  "bureaucratic organization"
+ ],
+ "inst_economic_organization_forms": [
+  "market hierarchy trichotomy"
+ ],
+ "inst_government_as_organization": [
+  "public sector organizations"
+ ],
+ "inst_institutions_prosperity_evidence": [
+  "institutions and growth",
+  "institutions and development"
+ ],
+ "inst_law_organization_rules": [
+  "legal institutions"
+ ],
+ "inst_measuring_institutions": [
+  "institutional indicators",
+  "institutional quality measures"
+ ],
+ "inst_nie_rules_of_game": [
+  "North institutions",
+  "institutional rules of the game"
+ ],
+ "inst_norm_enforcement_reputation": [
+  "reputation-based enforcement",
+  "reputational sanctions"
+ ],
+ "inst_norms_informal_constraints": [
+  "informal institutions"
+ ],
+ "inst_property_rights_current": [
+  "modern property rights",
+  "property rights today"
+ ],
+ "inst_property_rights_historical": [
+  "historical property rights",
+  "property rights history"
+ ],
+ "inst_property_rights_origins": [
+  "emergence of property rights"
+ ],
+ "inst_regulation_design": [
+  "regulatory design"
+ ],
+ "inst_regulatory_capture": [
+  "capture theory",
+  "regulatory capture theory"
+ ],
+ "inst_social_insurance_contracts": [
+  "social insurance contracts"
+ ],
+ "inst_technology_firm_boundaries": [
+  "firm boundaries"
+ ],
+ "inst_transaction_costs_agriculture": [
+  "agricultural transaction costs",
+  "transaction costs in farming"
+ ],
+ "inst_vertical_integration_strategy": [
+  "vertical integration"
+ ],
+ "inst_welfare_state_growth": [
+  "welfare state expansion"
+ ],
+ "inst_why_firms_exist": [
+  "theory of the firm",
+  "nature of the firm"
+ ],
+ "institutional_quality_growth": [
+  "quality of governance"
+ ],
+ "institutionalism_habits_institutions": [
+  "American institutionalism"
+ ],
+ "insurance_companies": [
+  "insurers",
+  "insurance sector"
+ ],
+ "insurance_risk_transfer": [
+  "risk transfer"
+ ],
+ "interest_rate_and_currency_swaps": [
+  "IRS",
+  "cross-currency swap"
+ ],
+ "interest_rate_determination": [
+  "liquidity preference theory",
+  "loanable funds theory"
+ ],
+ "interest_rate_risk": [
+  "rate risk"
+ ],
+ "interest_rate_structure_india": [
+  "lending rate structure India"
+ ],
+ "interest_rates_compounding": [
+  "effective annual rate",
+  "EAR"
+ ],
+ "interest_tax_deduction": [
+  "debt tax shield",
+  "tax deductibility of interest"
+ ],
+ "intergovernmental_transfers": [
+  "intergovernmental grants",
+  "fiscal transfers"
+ ],
+ "interim_correlated_rationalizability": [
+  "ICR"
+ ],
+ "international_effects_growth": [
+  "growth spillovers in trade",
+  "foreign effects of growth"
+ ],
+ "international_interest_rates": [
+  "global interest rates"
+ ],
+ "intervention_analysis_multi_country_index": [
+  "Box-Tiao intervention model"
+ ],
+ "intuitive_criterion": [
+  "Cho-Kreps criterion"
+ ],
+ "io_big_data_insights": [
+  "big data in industrial organization",
+  "IO big data"
+ ],
+ "is_curve_goods_market": [
+  "IS curve",
+  "investment-saving curve"
+ ],
+ "is_lm_equilibrium_policy": [
+  "IS-LM model",
+  "IS-LM analysis",
+  "IS-LM policy effects"
+ ],
+ "iterated_deletion_dominated": [
+  "iterated dominance",
+  "IDSDS",
+  "iterated elimination of strictly dominated strategies"
+ ],
+ "iterated_weak_dominance": [
+  "iterated elimination of weakly dominated strategies"
+ ],
+ "j_curve_effect": [
+  "J-curve",
+  "trade balance J curve"
+ ],
+ "joint_pmf_pdf_vector": [
+  "joint distribution",
+  "joint density function"
+ ],
+ "kaldor_growth_laws": [
+  "Kaldor laws"
+ ],
+ "karmarkar_algorithm": [
+  "projective scaling algorithm"
+ ],
+ "keynes_effective_demand": [
+  "principle of effective demand"
+ ],
+ "keynes_liquidity_preference": [
+  "liquidity preference theory"
+ ],
+ "kolmogorov_equations": [
+  "Kolmogorov differential equations"
+ ],
+ "kuhn_tucker_conditions": [
+  "KKT conditions",
+  "Karush-Kuhn-Tucker conditions"
+ ],
+ "kuznets_curve": [
+  "Kuznets hypothesis",
+  "inverted U hypothesis"
+ ],
+ "labour_agriculture_wages_employment": [
+  "agricultural wages",
+  "farm wages"
+ ],
+ "labour_force_participation_rate": [
+  "LFPR"
+ ],
+ "labour_market_institutions_europe": [
+  "Eurosclerosis"
+ ],
+ "labour_supply_elasticity_estimation": [
+  "wage elasticity of labour supply"
+ ],
+ "labour_supply_extensive_intensive_margins": [
+  "hours margin",
+  "participation margin"
+ ],
+ "land_inequality_productivity": [
+  "inverse productivity relationship"
+ ],
+ "land_tenure_reform": [
+  "land reform"
+ ],
+ "lasso_variable_selection": [
+  "LASSO",
+  "L1 regularization",
+  "lasso regression"
+ ],
+ "law_econ_analysis_of_law": [
+  "law and economics",
+  "economics of law"
+ ],
+ "law_efficiency_metric": [
+  "Kaldor-Hicks efficiency",
+  "wealth maximization"
+ ],
+ "law_of_one_price": [
+  "no-arbitrage pricing"
+ ],
+ "laws_of_large_numbers": [
+  "LLN",
+  "WLLN",
+  "SLLN"
+ ],
+ "lda_dimensionality_reduction": [
+  "Fisher projection",
+  "linear discriminant projection"
+ ],
+ "learning_paradigms_taxonomy": [
+  "types of machine learning"
+ ],
+ "leontief_paradox": [
+  "Leontief puzzle",
+  "factor content of trade test"
+ ],
+ "leverage_returns": [
+  "financial leverage",
+  "leveraged returns"
+ ],
+ "lewis_dual_economy": [
+  "Lewis model",
+  "unlimited supply of labour"
+ ],
+ "libertarian_paternalism": [
+  "soft paternalism"
+ ],
+ "limited_dependent_panel": [
+  "panel probit",
+  "panel logit",
+  "panel tobit"
+ ],
+ "limited_enforcement_borrowing_constraint": [
+  "limited commitment"
+ ],
+ "lindeberg_levy_clt": [
+  "CLT",
+  "classical central limit theorem"
+ ],
+ "linear_trend_stock_price": [
+  "time trend regression"
+ ],
+ "lm_curve_money_market": [
+  "LM curve",
+  "liquidity-money curve",
+  "money market equilibrium curve"
+ ],
+ "loans_and_advances": [
+  "bank lending",
+  "bank credit"
+ ],
+ "log_return_transformation": [
+  "log returns",
+  "continuously compounded returns"
+ ],
+ "logistic_mle_fitting": [
+  "logit MLE",
+  "iteratively reweighted least squares"
+ ],
+ "long_run_zero_profit_entry": [
+  "zero economic profit",
+  "free entry and exit",
+  "long-run competitive equilibrium"
+ ],
+ "loss_aversion": [
+  "loss aversion bias",
+  "losses loom larger"
+ ],
+ "loss_damage_compensation": [
+  "loss and damage",
+  "climate compensation"
+ ],
+ "lp_degenerate_unbounded_infeasible": [
+  "degenerate LP",
+  "unbounded LP",
+  "infeasible LP"
+ ],
+ "lp_dual_construction": [
+  "LP duality",
+  "dual problem"
+ ],
+ "lp_geometry_graphical": [
+  "graphical method",
+  "feasible region"
+ ],
+ "lp_problem_formulation": [
+  "LP formulation",
+  "LP modelling"
+ ],
+ "lp_standard_form_slack_surplus": [
+  "standard form LP",
+  "slack variables",
+  "surplus variables"
+ ],
+ "lucas_critique": [
+  "policy invariance critique"
+ ],
+ "ma_process": [
+  "moving average process",
+  "MA model"
+ ],
+ "macro_equilibrium": [
+  "AD-AS equilibrium",
+  "output and price level equilibrium"
+ ],
+ "malthus_population_principle": [
+  "Malthusian theory",
+  "Malthusian population theory"
+ ],
+ "manova_ssp_matrices": [
+  "SSP matrices",
+  "B and W matrices",
+  "between and within matrices"
+ ],
+ "manova_wilks_lambda_test": [
+  "Wilks statistic",
+  "MANOVA lambda test"
+ ],
+ "marginal_conditional_distributions": [
+  "marginal density",
+  "conditional density"
+ ],
+ "marginal_utility": [
+  "MU",
+  "law of diminishing marginal utility"
+ ],
+ "marginal_utility_subjective_value": [
+  "marginal utility theory of value",
+  "marginalist theory of value"
+ ],
+ "market_anomalies_calendar_size": [
+  "size effect",
+  "small firm effect"
+ ],
+ "market_equilibrium": [
+  "market clearing"
+ ],
+ "market_failure_causes": [
+  "market failures"
+ ],
+ "market_failure_public_provision": [
+  "public provision of goods",
+  "government provision"
+ ],
+ "market_integration_cointegration": [
+  "cointegration"
+ ],
+ "marshall_lerner_condition": [
+  "Marshall-Lerner criterion",
+  "elasticity condition for devaluation"
+ ],
+ "marshall_rules_derived_demand": [
+  "Hicks-Marshall laws"
+ ],
+ "marshall_supply_demand": [
+  "Marshallian cross",
+  "Marshallian partial equilibrium"
+ ],
+ "marshall_time_periods": [
+  "market period",
+  "short period and long period"
+ ],
+ "marshallian_demand": [
+  "Marshallian demand function",
+  "ordinary demand",
+  "uncompensated demand"
+ ],
+ "marx_crises": [
+  "Marxian crisis theory"
+ ],
+ "marx_organic_composition": [
+  "composition of capital",
+  "c to v ratio"
+ ],
+ "marx_reproduction_schemes": [
+  "Marxian reproduction models"
+ ],
+ "marx_surplus_value": [
+  "Mehrwert",
+  "surplus labour",
+  "s/v ratio"
+ ],
+ "matching_equilibrium_unemployment": [
+  "DMP model",
+  "Diamond-Mortensen-Pissarides model"
+ ],
+ "matching_frictions_business_cycle": [
+  "Shimer puzzle"
+ ],
+ "matching_function_job_finding": [
+  "job finding rate"
+ ],
+ "matrix_game_lp_formulation": [
+  "LP for matrix games",
+  "game as linear program"
+ ],
+ "mean_variance_utility": [
+  "mean-variance preferences",
+  "mean-variance analysis"
+ ],
+ "measuring_income_risk": [
+  "earnings risk"
+ ],
+ "mech_design_problem": [
+  "mechanism design",
+  "incomplete information mechanism design"
+ ],
+ "mech_with_transfers": [
+  "mechanism with money",
+  "quasilinear mechanism design"
+ ],
+ "median_voter_theorem": [
+  "median voter result",
+  "Black median voter theorem"
+ ],
+ "medieval_just_price": [
+  "iustum pretium"
+ ],
+ "memm_label_bias": [
+  "MEMM",
+  "maximum entropy Markov model",
+  "label bias problem"
+ ],
+ "mercantilist_bullionism_trade_balance": [
+  "bullionism",
+  "balance of trade doctrine"
+ ],
+ "mercantilist_state_regulation": [
+  "mercantile system",
+  "mercantilist protectionism"
+ ],
+ "merit_goods": [
+  "merit wants"
+ ],
+ "metric_spaces_continuity": [
+  "continuous functions",
+  "epsilon-delta continuity"
+ ],
+ "microfinance_group_lending": [
+  "microcredit",
+  "joint liability lending"
+ ],
+ "migration_networks": [
+  "chain migration",
+  "migrant networks"
+ ],
+ "migration_remittances": [
+  "remittance flows",
+  "migrant remittances"
+ ],
+ "mle_derivation": [
+  "MLE",
+  "Maximum likelihood estimation",
+  "Maximum likelihood estimator"
+ ],
+ "mle_properties": [
+  "Asymptotic properties of MLE",
+  "Invariance of the MLE"
+ ],
+ "mm_leverage_cost_of_capital": [
+  "MM proposition II",
+  "Modigliani-Miller proposition II",
+  "MM II"
+ ],
+ "mm_no_arbitrage_firm_value": [
+  "MM proposition I",
+  "Modigliani-Miller proposition I",
+  "MM I"
+ ],
+ "model_assumptions_scope": [
+  "scope conditions"
+ ],
+ "model_comparative_statics": [
+  "comparative static analysis"
+ ],
+ "model_optimisation_first_order": [
+  "Lagrange multiplier conditions",
+  "FOC"
+ ],
+ "model_testable_predictions": [
+  "testable hypotheses",
+  "falsifiable prediction"
+ ],
+ "modes_of_convergence": [
+  "stochastic convergence",
+  "weak convergence"
+ ],
+ "moment_method_estimation": [
+  "Method of moments",
+  "MoM",
+  "Method of moments estimator"
+ ],
+ "moments_mgf": [
+  "MGF"
+ ],
+ "monetary_account": [
+  "official reserve transactions",
+  "reserve flows"
+ ],
+ "monetary_policy_effectiveness_india": [
+  "monetary transmission"
+ ],
+ "monetary_policy_goals": [
+  "objectives of monetary policy",
+  "policy targets"
+ ],
+ "monetary_policy_instruments": [
+  "policy tools",
+  "CRR SLR repo rate"
+ ],
+ "money_illusion": [
+  "nominal illusion"
+ ],
+ "money_meaning_functions_classification": [
+  "functions of money"
+ ],
+ "monopoly_deadweight_loss": [
+  "monopoly DWL",
+  "monopoly welfare loss"
+ ],
+ "monopoly_profit_maximisation": [
+  "MR equals MC",
+  "monopolist profit maximisation",
+  "monopoly pricing rule"
+ ],
+ "monopoly_trade_policy": [
+  "monopolist tariff"
+ ],
+ "monopsony_power": [
+  "monopsony",
+  "single buyer market power",
+  "buyer market power"
+ ],
+ "monopsony_wage_employment": [
+  "wage markdown"
+ ],
+ "moral_hazard_game": [
+  "hidden action",
+  "principal-agent model"
+ ],
+ "mse_criterion": [
+  "MSE",
+  "Estimator risk under squared loss"
+ ],
+ "multi_agent_optimal_mechanism": [
+  "multi-bidder optimal auction",
+  "multi-buyer revenue-optimal mechanism"
+ ],
+ "multicategory_logit_interpretation": [
+  "baseline category odds ratio"
+ ],
+ "multicategory_predicted_probabilities": [
+  "fitted category probabilities",
+  "predicted multinomial probabilities"
+ ],
+ "multidimensional_poverty_measure": [
+  "MPI",
+  "Alkire Foster method"
+ ],
+ "multinomial_logit_model": [
+  "multinomial logistic regression",
+  "polytomous logit"
+ ],
+ "multiple_r2_multicollinearity": [
+  "coefficient of determination",
+  "VIF",
+  "variance inflation factor"
+ ],
+ "multiple_regression_matrix_fit": [
+  "normal equations",
+  "matrix OLS"
+ ],
+ "multiple_regression_partial_f": [
+  "extra sum of squares test",
+  "nested model F test"
+ ],
+ "multiplier_analysis_open_economy": [
+  "open economy multiplier",
+  "foreign trade multiplier"
+ ],
+ "multivariate_regression_coefficients": [
+  "multivariate linear model",
+  "multi-response regression"
+ ],
+ "multivariate_regression_tests": [
+  "multi-response regression tests"
+ ],
+ "mutual_funds_money_market_funds": [
+  "MF",
+  "liquid funds"
+ ],
+ "mvn_density_contours": [
+  "multivariate Gaussian",
+  "MVN"
+ ],
+ "mvn_marginals_conditionals": [
+  "normal marginal distributions",
+  "Gaussian conditional distribution"
+ ],
+ "mvn_sample_mean_covariance": [
+  "x-bar and S",
+  "sampling distribution of x-bar"
+ ],
+ "mvue_definition_properties": [
+  "MVUE",
+  "UMVUE",
+  "Uniform minimum variance unbiased estimator"
+ ],
+ "myerson_lemma": [
+  "Myerson payment identity",
+  "envelope formula for payments"
+ ],
+ "naive_bayes_conditional_independence": [
+  "naive Bayes",
+  "NB classifier"
+ ],
+ "nash_bargaining_wage_search": [
+  "Nash bargaining solution"
+ ],
+ "nash_equilibrium": [
+  "Nash",
+  "NE"
+ ],
+ "natural_borrowing_limit": [
+  "no-Ponzi condition"
+ ],
+ "neoclassical_convergence": [
+  "beta convergence",
+  "conditional convergence"
+ ],
+ "neoclassical_growth_continuous_time": [
+  "Ramsey model",
+  "Ramsey-Cass-Koopmans model"
+ ],
+ "neoclassical_growth_discrete_time": [
+  "Ramsey model discrete time",
+  "discrete-time Ramsey model"
+ ],
+ "neoclassical_labour_supply_choice": [
+  "labour-leisure choice",
+  "consumption-leisure trade-off"
+ ],
+ "neural_valuation_gains_losses": [
+  "neural valuation",
+  "neural coding of gains and losses"
+ ],
+ "neuroeconomics_scope": [
+  "neuroeconomics",
+  "neuro-economics"
+ ],
+ "new_classical_analysis": [
+  "new classical economics",
+  "new classical macroeconomics",
+  "market clearing macroeconomics"
+ ],
+ "new_keynesian_approach": [
+  "New Keynesian economics",
+  "NK model",
+  "sticky price model"
+ ],
+ "neyman_pearson_lemma": [
+  "Neyman-Pearson theorem",
+  "NP lemma",
+  "Most powerful test"
+ ],
+ "non_state_actors": [
+  "NSA",
+  "private actors"
+ ],
+ "noncooperative_games_definition": [
+  "non-cooperative game theory",
+  "strategic form games"
+ ],
+ "nonlinear_pricing_tariffs": [
+  "block pricing",
+  "menu pricing",
+  "nonlinear price schedules"
+ ],
+ "nonstationary_panels": [
+  "panel unit root tests"
+ ],
+ "normal_form_games": [
+  "strategic form",
+  "matrix form game"
+ ],
+ "normal_inferior_goods": [
+  "superior goods"
+ ],
+ "npv_investment_criteria": [
+  "NPV",
+  "net present value rule"
+ ],
+ "nudge_concept": [
+  "nudging",
+  "nudge theory"
+ ],
+ "null_alternative_hypotheses": [
+  "H0 and H1",
+  "Hypothesis testing setup"
+ ],
+ "numerical_dynamic_programming": [
+  "value function iteration",
+  "VFI"
+ ],
+ "nutrition_poverty_trap": [
+  "nutrition trap"
+ ],
+ "odds_ratio_association": [
+  "OR",
+  "cross-product ratio"
+ ],
+ "oil_price_shocks_macroeconomy": [
+  "oil shocks"
+ ],
+ "oligopoly_strategic_interdependence": [
+  "oligopoly",
+  "strategic interdependence",
+  "few-firm market"
+ ],
+ "ols_gauss_markov": [
+  "BLUE",
+  "best linear unbiased estimator"
+ ],
+ "ols_ml_equivalence": [
+  "MLE of linear regression",
+  "normal errors maximum likelihood"
+ ],
+ "omitted_variable_bias": [
+  "OVB",
+  "left-out variable bias"
+ ],
+ "one_factor_production_frontier": [
+  "one-factor PPF",
+  "linear production possibility frontier"
+ ],
+ "one_sample_t_test": [
+  "Single sample t-test",
+  "t test for a mean"
+ ],
+ "one_way_error_components": [
+  "individual effects model",
+  "unobserved heterogeneity model"
+ ],
+ "open_data_sources": [
+  "open government data",
+  "public open data"
+ ],
+ "open_economy_income_equilibrium": [
+  "open economy Keynesian cross",
+  "Keynesian cross with trade"
+ ],
+ "open_economy_is_curve": [
+  "Mundell-Fleming IS curve",
+  "IS-NX curve"
+ ],
+ "open_economy_is_lm_policy": [
+  "Mundell-Fleming model",
+  "small open economy policy",
+  "IS-LM-BP model"
+ ],
+ "optimal_control_formulation": [
+  "optimal control theory"
+ ],
+ "optimal_mechanism_design": [
+  "revenue-maximizing mechanism",
+  "optimal auction design"
+ ],
+ "optimal_reserve_price": [
+  "optimal reserve",
+  "Myerson reserve price"
+ ],
+ "optimal_stopping": [
+  "stopping problem"
+ ],
+ "optimal_structure_with_taxes": [
+  "MM with corporate taxes"
+ ],
+ "option_basics": [
+  "options",
+  "puts and calls"
+ ],
+ "option_futures_forward_profit": [
+  "payoff profiles",
+  "profit and loss profiles"
+ ],
+ "option_payoffs_expiration": [
+  "expiry payoff",
+  "payoff at maturity"
+ ],
+ "option_spreads_straddles": [
+  "straddle and strangle"
+ ],
+ "option_style_maturity": [
+  "American and European options",
+  "exercise style"
+ ],
+ "options_futures_derivatives": [
+  "F&O",
+  "derivatives trading"
+ ],
+ "options_insurance_strategies": [
+  "portfolio insurance",
+  "protective put"
+ ],
+ "order_statistics_definition": [
+  "Ordered sample"
+ ],
+ "order_statistics_joint_pdf": [
+  "Joint PDF of order statistics",
+  "Joint density of order statistics"
+ ],
+ "order_statistics_marginal_pdf": [
+  "Marginal PDF of k-th order statistic",
+  "kth order statistic density"
+ ],
+ "ordinal_response_analysis": [
+  "ordinal regression",
+  "ordered response model"
+ ],
+ "ordination_principal_coordinates": [
+  "PCoA",
+  "classical multidimensional scaling",
+  "nonmetric MDS"
+ ],
+ "out_of_sample_stock_forecast": [
+  "out-of-sample forecast evaluation"
+ ],
+ "outsourcing_incomplete_contracts": [
+  "outsourcing",
+  "incomplete contract theory",
+  "contractual incompleteness"
+ ],
+ "overconfidence_bias": [
+  "overconfidence effect",
+  "excess confidence"
+ ],
+ "overseas_markets": [
+  "foreign markets"
+ ],
+ "paired_t_test": [
+  "Matched pairs t-test",
+  "Dependent samples t-test"
+ ],
+ "pareto_efficiency": [
+  "Pareto optimality",
+  "Pareto optimal allocation"
+ ],
+ "parsimony_financial_series": [
+  "principle of parsimony"
+ ],
+ "pay_promotion_gap_analysis": [
+  "pay gap analysis",
+  "promotion gap"
+ ],
+ "payout_policy": [
+  "share buybacks",
+  "dividend policy"
+ ],
+ "payroll_tax_incidence": [
+  "employer payroll tax"
+ ],
+ "pca_population_derivation": [
+  "PCA",
+  "population PCA"
+ ],
+ "pca_sample_components": [
+  "sample PCA",
+  "PCA"
+ ],
+ "pca_variance_loadings": [
+  "proportion of variance explained",
+  "PVE"
+ ],
+ "penalised_hr_models": [
+  "penalized regression",
+  "regularized regression"
+ ],
+ "penalty_choice_cross_validation": [
+  "k-fold cross-validation",
+  "tuning parameter selection"
+ ],
+ "perfect_bayesian_equilibrium": [
+  "PBE"
+ ],
+ "perfect_competition_price_taking": [
+  "price taking",
+  "perfectly competitive market",
+  "competitive market"
+ ],
+ "performance_driver_regression": [
+  "regression of performance",
+  "drivers of performance"
+ ],
+ "performance_metric_design": [
+  "KPI design",
+  "performance indicator design"
+ ],
+ "personal_taxes": [
+  "Miller equilibrium"
+ ],
+ "petty_political_arithmetic": [
+  "political arithmetick"
+ ],
+ "phase_diagrams_linear_systems": [
+  "phase plane",
+  "phase portrait"
+ ],
+ "phillips_curve": [
+  "Phillips relation"
+ ],
+ "pigouvian_tax_externality": [
+  "corrective tax",
+  "externality tax"
+ ],
+ "piketty_capital_inequality": [
+  "r greater than g",
+  "r above g"
+ ],
+ "pivotal_quantities": [
+  "Pivot",
+  "Pivotal statistic",
+  "Pivot method"
+ ],
+ "plfs_wage_rate_data": [
+  "PLFS",
+  "Periodic Labour Force Survey"
+ ],
+ "poisson_process_definition": [
+  "Poisson counting process",
+  "PP"
+ ],
+ "poisson_regression": [
+  "Poisson GLM",
+  "log-linear count model"
+ ],
+ "poisson_superposition_thinning": [
+  "Poisson splitting",
+  "Poisson merging"
+ ],
+ "policy_agenda_climate": [
+  "agenda setting"
+ ],
+ "policy_effectiveness_big_data": [
+  "policy evaluation with big data",
+  "big data policy evaluation"
+ ],
+ "political_economy_corruption": [
+  "graft"
+ ],
+ "pooled_t_test": [
+  "Pooled variance t-test",
+  "Equal variance t-test"
+ ],
+ "portfolio_analysis": [
+  "portfolio theory",
+  "Markowitz portfolio"
+ ],
+ "position_auction_slots": [
+  "position auction allocation",
+  "sponsored search slot auction"
+ ],
+ "positive_normative_economics": [
+  "is versus ought",
+  "positive economics",
+  "normative economics"
+ ],
+ "post_keynes_neoclassical_synthesis": [
+  "IS-LM synthesis",
+  "Hicks-Hansen synthesis"
+ ],
+ "post_keynesian_demand_for_money": [
+  "Keynesian money demand"
+ ],
+ "power_and_significance": [
+  "Power of a test",
+  "Size of a test",
+  "Alpha level"
+ ],
+ "pp_test": [
+  "Phillips-Perron",
+  "PP unit root test"
+ ],
+ "ppc_opportunity_cost": [
+  "PPC",
+  "production possibility frontier",
+  "transformation curve"
+ ],
+ "precautionary_saving_income_risk": [
+  "precautionary savings",
+  "buffer-stock saving"
+ ],
+ "present_value_discounting": [
+  "PV",
+  "discounted cash flow",
+  "DCF"
+ ],
+ "price_adjustment_mechanism": [
+  "adjustment to equilibrium"
+ ],
+ "price_ceilings_floors": [
+  "price controls",
+  "maximum and minimum prices"
+ ],
+ "price_discrimination_degrees": [
+  "price discrimination",
+  "discriminating monopoly"
+ ],
+ "price_elasticity_demand": [
+  "PED",
+  "own-price elasticity of demand"
+ ],
+ "prior_posterior_conjugate": [
+  "Posterior distribution",
+  "Bayesian updating"
+ ],
+ "prisoners_dilemma_climate": [
+  "prisoner's dilemma",
+  "public goods game"
+ ],
+ "probability_weighting": [
+  "decision weights",
+  "probability weighting function"
+ ],
+ "probit_model": [
+  "probit regression",
+  "normal CDF binary model"
+ ],
+ "producer_surplus": [
+  "PS",
+  "seller surplus",
+  "supplier surplus"
+ ],
+ "production_function": [
+  "technology function",
+  "input output relationship"
+ ],
+ "profit_maximisation_rule": [
+  "MR equals MC",
+  "profit maximizing condition"
+ ],
+ "progressive_regressive_tax": [
+  "progressive tax",
+  "regressive tax"
+ ],
+ "property_protection": [
+  "property rules versus liability rules"
+ ],
+ "property_rights_investment": [
+  "tenure security",
+  "investment incentive effect"
+ ],
+ "proportion_test": [
+  "Z-test for proportion",
+  "Binomial proportion test"
+ ],
+ "proportional_odds_assumption": [
+  "parallel lines assumption"
+ ],
+ "prospect_value_function": [
+  "S-shaped value function"
+ ],
+ "pseudo_panels": [
+  "synthetic panels",
+  "cohort panels"
+ ],
+ "public_economics_scope": [
+  "public finance scope",
+  "public economics"
+ ],
+ "public_good_provision_level": [
+  "Samuelson condition",
+  "optimal public good level"
+ ],
+ "public_good_vertical_summation": [
+  "vertical aggregation of demand"
+ ],
+ "public_goods_nonrival_nonexcludable": [
+  "public goods",
+  "collective consumption goods"
+ ],
+ "pure_discount_vs_coupon_bonds": [
+  "zero-coupon bonds"
+ ],
+ "pure_mixed_strategies": [
+  "mixed strategy",
+  "pure strategy"
+ ],
+ "pure_vs_mixed_strategies": [
+  "mixed strategy",
+  "pure strategy"
+ ],
+ "put_call_parity": [
+  "PCP",
+  "call-put parity"
+ ],
+ "quadratic_loss_posterior_mean": [
+  "Squared error loss",
+  "Bayes estimate under squared loss",
+  "Posterior mean estimator"
+ ],
+ "quantiles_median": [
+  "fractiles"
+ ],
+ "quantity_theory_money": [
+  "QTM",
+  "quantity equation",
+  "equation of exchange"
+ ],
+ "quasilinear_utility": [
+  "linear in money utility"
+ ],
+ "quesnay_tableau_economique": [
+  "economic table"
+ ],
+ "ramsey_saddle_path_dynamics": [
+  "saddle path"
+ ],
+ "random_effects_gls": [
+  "RE estimator",
+  "random effects estimator"
+ ],
+ "random_process_classification": [
+  "stochastic process types"
+ ],
+ "random_sample_iid": [
+  "iid sample",
+  "Independent and identically distributed sample",
+  "i.i.d. random sample"
+ ],
+ "rating_distribution_reading": [
+  "rating distribution",
+  "performance rating distribution"
+ ],
+ "rational_expectations": [
+  "rational expectations hypothesis",
+  "model-consistent expectations"
+ ],
+ "rationalizability_static_games": [
+  "iterated elimination of never best responses"
+ ],
+ "rbc_benchmark_unemployment": [
+  "RBC model"
+ ],
+ "real_business_cycle_models": [
+  "RBC model",
+  "RBC theory"
+ ],
+ "real_time_data_sources": [
+  "streaming data",
+  "real-time data feeds"
+ ],
+ "recapitalizing_tax_shield": [
+  "leveraged recapitalization"
+ ],
+ "recruitment_funnel_metrics": [
+  "hiring funnel",
+  "recruiting funnel"
+ ],
+ "reference_dependence": [
+  "reference point effect",
+  "relative gains and losses"
+ ],
+ "reflect_course_design_feedback": [
+  "course evaluation",
+  "teaching feedback"
+ ],
+ "reflect_learning_journal": [
+  "reading log",
+  "reflective journal"
+ ],
+ "reflect_unsettled_assumptions": [
+  "belief revision"
+ ],
+ "regret_aversion": [
+  "fear of regret"
+ ],
+ "regularised_logistic_regression": [
+  "L1 L2 logistic regression",
+  "lasso logistic regression"
+ ],
+ "regulation_market_failure": [
+  "regulatory intervention",
+  "market regulation"
+ ],
+ "reinforcement_learning_basics": [
+  "RL"
+ ],
+ "relative_prices_pattern_of_trade": [
+  "Heckscher-Ohlin trade pattern"
+ ],
+ "renewable_cost_learning": [
+  "learning curve",
+  "experience curve"
+ ],
+ "renewable_support_policies": [
+  "renewable energy subsidies"
+ ],
+ "renewal_function": [
+  "renewal mean function",
+  "expected number of renewals"
+ ],
+ "renewal_process": [
+  "renewal counting process",
+  "renewal point process"
+ ],
+ "repeated_games_stage_game": [
+  "supergame"
+ ],
+ "repercussion_effect": [
+  "international repercussions",
+  "income transmission between countries"
+ ],
+ "representation_difference_test": [
+  "representation hypothesis test"
+ ],
+ "representativeness_heuristic": [
+  "representativeness bias"
+ ],
+ "reputation_short_lived_opponents": [
+  "KMRW reputation"
+ ],
+ "residential_sorting": [
+  "Tiebout sorting"
+ ],
+ "resource_rent_user_cost": [
+  "scarcity rent",
+  "Hotelling rent"
+ ],
+ "retention_intervention_evaluation": [
+  "retention program evaluation",
+  "retention impact evaluation"
+ ],
+ "revelation_principle": [
+  "direct revelation principle",
+  "truthful revelation principle"
+ ],
+ "revised_simplex_method": [
+  "revised simplex",
+  "product form of the inverse"
+ ],
+ "reward_prediction_error": [
+  "RPE",
+  "dopamine prediction error"
+ ],
+ "ricardian_comparative_advantage": [
+  "Ricardian trade model",
+  "labour productivity model of trade"
+ ],
+ "ricardian_terms_of_trade": [
+  "Ricardian world price ratio"
+ ],
+ "ricardo_diminishing_returns_rent": [
+  "Ricardian rent",
+  "differential rent theory"
+ ],
+ "ricardo_falling_profit": [
+  "Ricardo profit theory"
+ ],
+ "ridge_regression_shrinkage": [
+  "ridge regression",
+  "L2 regularization"
+ ],
+ "risk_analysis_volatility_forecasts": [
+  "volatility forecasting"
+ ],
+ "risk_aversion_concave_utility": [
+  "risk aversion",
+  "diminishing marginal utility of wealth"
+ ],
+ "robust_standard_errors": [
+  "White standard errors",
+  "heteroskedasticity-consistent standard errors",
+  "Huber-White standard errors"
+ ],
+ "rotating_panels": [
+  "partial panel survey",
+  "rotating sample design"
+ ],
+ "rybczynski_effect": [
+  "Rybczynski theorem",
+  "factor endowment output effect"
+ ],
+ "saddle_point_theorem": [
+  "saddle point condition"
+ ],
+ "sample_min_max_range": [
+  "Sample minimum and maximum",
+  "Sample range distribution"
+ ],
+ "say_law_gluts": [
+  "law of markets",
+  "Say's identity"
+ ],
+ "sbi_criterion": [
+  "Schwarz criterion",
+  "SBC",
+  "BIC"
+ ],
+ "selection_test_validity": [
+  "predictive validity",
+  "test validity"
+ ],
+ "self_control_savings": [
+  "savings shortfall",
+  "self-control problem"
+ ],
+ "semi_markov_processes": [
+  "SMP",
+  "Markov renewal process"
+ ],
+ "semi_supervised_unlabelled_data": [
+  "SSL"
+ ],
+ "seminal_argument_structure": [
+  "argument mapping",
+  "Toulmin model"
+ ],
+ "seminal_central_question": [
+  "research question",
+  "main claim"
+ ],
+ "seminal_counter_argument": [
+  "steelmanning",
+  "strongest objection"
+ ],
+ "seminal_critical_evaluation": [
+  "critique of a paper",
+  "paper critique"
+ ],
+ "seminal_historical_context": [
+  "intellectual history"
+ ],
+ "seminar_facilitate_participation": [
+  "classroom discussion management"
+ ],
+ "seminar_plan_session": [
+  "seminar design",
+  "lesson plan"
+ ],
+ "seminar_probing_questions": [
+  "Socratic questioning",
+  "follow-up questions"
+ ],
+ "seminar_summarise_debate": [
+  "debate synthesis"
+ ],
+ "sen_capability_freedom": [
+  "capability approach",
+  "development as freedom"
+ ],
+ "settlement_bargaining": [
+  "out-of-court settlement"
+ ],
+ "sharecropping_tenancy": [
+  "share tenancy",
+  "crop sharing"
+ ],
+ "shift_vs_movement_demand": [
+  "change in quantity demanded",
+  "movement along demand curve"
+ ],
+ "shortest_length_and_sample_size": [
+  "Shortest confidence interval",
+  "Sample size for confidence interval",
+  "Required sample size"
+ ],
+ "signalling_games": [
+  "signaling games",
+  "Spence signaling model"
+ ],
+ "simple_regression_inference": [
+  "slope test",
+  "t test for slope"
+ ],
+ "simple_regression_ols": [
+  "simple linear regression",
+  "OLS line",
+  "least squares line"
+ ],
+ "simplex_big_m_two_phase": [
+  "big-M method",
+  "two-phase simplex",
+  "Phase I simplex"
+ ],
+ "simplex_game_solution": [
+  "simplex method for games"
+ ],
+ "simplex_method": [
+  "simplex algorithm",
+  "Dantzig's simplex method"
+ ],
+ "simplex_worst_case_complexity": [
+  "Klee-Minty example",
+  "simplex running time"
+ ],
+ "simultaneous_equations_bias": [
+  "simultaneity bias",
+  "endogeneity bias"
+ ],
+ "single_agent_optimal_mechanism": [
+  "single-buyer optimal mechanism",
+  "monopolist pricing mechanism"
+ ],
+ "single_object_allocation": [
+  "single-item allocation",
+  "single-object auction"
+ ],
+ "single_peaked_preferences": [
+  "single-peakedness",
+  "unimodal preferences"
+ ],
+ "skill_upgradation_decent_work": [
+  "skill development"
+ ],
+ "slutsky_decomposition": [
+  "Slutsky equation",
+  "income and substitution effects",
+  "Slutsky substitution effect"
+ ],
+ "small_count_exact_test": [
+  "exact test for sparse tables",
+  "Fisher test"
+ ],
+ "smith_diamond_water": [
+  "paradox of value"
+ ],
+ "smith_division_of_labour": [
+  "specialisation of labour",
+  "specialization of labour"
+ ],
+ "smith_invisible_hand": [
+  "system of natural liberty"
+ ],
+ "smith_labour_measure_value": [
+  "labour theory of value",
+  "labour commanded"
+ ],
+ "smith_moral_sentiments": [
+  "Theory of Moral Sentiments",
+  "impartial spectator"
+ ],
+ "smith_natural_incomes": [
+  "natural rates of income"
+ ],
+ "smith_role_of_state": [
+  "duties of the sovereign"
+ ],
+ "social_choice_setup": [
+  "social choice model",
+  "preference profile model"
+ ],
+ "social_cost_of_carbon": [
+  "SCC"
+ ],
+ "social_optimum_concept": [
+  "Pareto efficiency",
+  "Pareto optimum",
+  "first-best allocation"
+ ],
+ "social_private_costs_benefits": [
+  "social cost benefit analysis"
+ ],
+ "social_security_coverage": [
+  "social protection coverage"
+ ],
+ "social_security_vs_private_retirement": [
+  "private pension accounts",
+  "Social Security reform"
+ ],
+ "solow_model_steady_state": [
+  "Solow model",
+  "Solow-Swan model",
+  "steady state growth"
+ ],
+ "sparse_models_art_of_sparsity": [
+  "sparse modeling"
+ ],
+ "specialisation_gains_from_trade": [
+  "gains from specialization",
+  "gains from trade"
+ ],
+ "spot_rates_discount_factors": [
+  "zero-coupon yields",
+  "zero rates"
+ ],
+ "stability_steady_state": [
+  "equilibrium stability",
+  "local stability"
+ ],
+ "stable_equilibrium_refinement": [
+  "Kohlberg-Mertens stability"
+ ],
+ "standard_relative_demand": [
+  "relative demand curve",
+  "RD curve"
+ ],
+ "standard_relative_supply": [
+  "relative supply curve",
+  "RS curve"
+ ],
+ "stationary_processes": [
+  "WSS",
+  "covariance stationary",
+  "strictly stationary"
+ ],
+ "stochastic_realization": [
+  "sample path",
+  "time series realization"
+ ],
+ "stock_bond_currency_markets": [
+  "equity, bond and FX markets"
+ ],
+ "stock_price_present_value_dividends": [
+  "dividend discount valuation",
+  "present value of dividends"
+ ],
+ "stock_returns_capital_gains": [
+  "total shareholder return",
+  "capital gains yield"
+ ],
+ "stolper_samuelson_effect": [
+  "Stolper-Samuelson theorem",
+  "output price factor return link"
+ ],
+ "stopping_times": [
+  "Markov times",
+  "optional times"
+ ],
+ "strategy_proofness": [
+  "strategy-proofness",
+  "non-manipulability"
+ ],
+ "structural_break_unit_root": [
+  "Zivot-Andrews test",
+  "Perron unit root test"
+ ],
+ "structural_change_detection": [
+  "structural break detection"
+ ],
+ "subgame_perfect_equilibrium": [
+  "SPE",
+  "subgame perfect Nash equilibrium"
+ ],
+ "sufficient_statistics_factorization": [
+  "Factorization criterion",
+  "Fisher-Neyman factorization theorem",
+  "Neyman factorization criterion"
+ ],
+ "supervised_learning_framework": [
+  "supervised learning",
+  "supervised ML"
+ ],
+ "supply_curve": [
+  "law of supply"
+ ],
+ "supply_determinants": [
+  "factors affecting supply",
+  "supply shifters"
+ ],
+ "sur_model": [
+  "SUR",
+  "Zellner estimator"
+ ],
+ "svm_maximum_margin": [
+  "SVM",
+  "maximal margin classifier"
+ ],
+ "svm_soft_margin_kernel": [
+  "soft-margin SVM",
+  "kernel SVM"
+ ],
+ "swap_options_intro": [
+  "swaption"
+ ],
+ "swap_rate_term_structure": [
+  "swap curve",
+  "par swap rate curve"
+ ],
+ "swap_two_sides_valuation": [
+  "fixed and floating leg valuation",
+  "swap leg valuation"
+ ],
+ "systematic_vs_diversifiable_risk": [
+  "unsystematic risk",
+  "idiosyncratic risk"
+ ],
+ "t2_large_sample_paired": [
+  "paired T2 test",
+  "chi-square approximation for T2"
+ ],
+ "t_and_f_distributions": [
+  "Student t distribution",
+  "Snedecor F distribution"
+ ],
+ "tarch_threshold_model": [
+  "threshold GARCH",
+  "GJR-GARCH"
+ ],
+ "tariff_cost_benefit": [
+  "deadweight loss of tariff",
+  "tariff welfare cost"
+ ],
+ "tariff_quota_equivalence": [
+  "tariff quota equivalence theorem"
+ ],
+ "tariffs_export_subsidies_standard": [
+  "tariff in standard trade model",
+  "export subsidy general equilibrium"
+ ],
+ "task_sharing_domain": [
+  "task sharing problem",
+  "divisible task sharing"
+ ],
+ "taste_based_discrimination": [
+  "Becker discrimination model"
+ ],
+ "team_production_free_riding": [
+  "free riding",
+  "moral hazard in teams"
+ ],
+ "terms_of_trade_welfare": [
+  "terms of trade gain or loss"
+ ],
+ "test_statistic_critical_region": [
+  "Rejection region"
+ ],
+ "tied_matching_grants": [
+  "matching grants",
+  "tied grants"
+ ],
+ "time_cost_to_hire": [
+  "time to hire",
+  "cost per hire"
+ ],
+ "tobit_model": [
+  "censored regression",
+  "Tobin model"
+ ],
+ "todaro_migration_model": [
+  "Harris-Todaro model",
+  "expected income hypothesis"
+ ],
+ "topic_model_inference": [
+  "LDA inference",
+  "topic model fitting"
+ ],
+ "topic_model_lda_dirichlet": [
+  "LDA"
+ ],
+ "tort_liability_economics": [
+  "economics of accident law"
+ ],
+ "tort_negligence_precaution": [
+  "Learned Hand formula"
+ ],
+ "trade_income_distribution": [
+  "trade and wages",
+  "trade and factor incomes"
+ ],
+ "tradeoff_theory": [
+  "trade-off theory of capital structure",
+  "static trade-off theory"
+ ],
+ "trading_assets_and_commodities": [
+  "commodity trading"
+ ],
+ "transaction_cost_theory": [
+  "transaction cost economics",
+  "Williamson transaction costs"
+ ],
+ "transfer_problem": [
+  "Keynes-Ohlin transfer"
+ ],
+ "transfer_problem_terms_of_trade": [
+  "Keynes-Ohlin transfer problem",
+  "transfer paradox"
+ ],
+ "transfer_relative_demand_shift": [
+  "donor and recipient demand shift"
+ ],
+ "transformed_random_variable": [
+  "Jacobian method",
+  "random variable transformation"
+ ],
+ "two_sample_t_test": [
+  "Independent samples t-test",
+  "Unpaired t-test"
+ ],
+ "two_way_error_components": [
+  "two-way fixed effects",
+  "time and individual effects model"
+ ],
+ "u_shaped_cost_curves": [
+  "U-shaped ATC curve"
+ ],
+ "unbalanced_panels": [
+  "incomplete panel",
+  "missing panel observations"
+ ],
+ "unbiased_estimator_definition": [
+  "Unbiasedness",
+  "Unbiased estimation"
+ ],
+ "unconditional_conditional_grants": [
+  "unrestricted grants",
+  "general purpose grants"
+ ],
+ "unemployment_business_cycle_dynamics": [
+  "cyclical unemployment"
+ ],
+ "unemployment_definition": [
+  "jobless rate",
+  "UR"
+ ],
+ "unemployment_flows_dynamics": [
+  "job finding rate",
+  "separation rate",
+  "labour market flows"
+ ],
+ "unemployment_stylised_facts": [
+  "unemployment facts",
+  "unemployment patterns"
+ ],
+ "uniform_rule": [
+  "uniform allocation rule"
+ ],
+ "union_behaviour_model": [
+  "monopoly union model",
+  "right-to-manage model"
+ ],
+ "unit_root_process": [
+  "unit root",
+  "random walk",
+  "integrated process"
+ ],
+ "univariate_anova_one_way": [
+  "single-factor ANOVA",
+  "completely randomized design ANOVA"
+ ],
+ "unsupervised_learning_overview": [
+  "unsupervised ML"
+ ],
+ "utility_function": [
+  "utility index"
+ ],
+ "utility_maximisation_choice": [
+  "consumer equilibrium",
+  "utility maximization",
+  "optimal consumption bundle"
+ ],
+ "value_iteration_contraction_convergence": [
+  "Bellman operator contraction"
+ ],
+ "valuing_interest_tax_shield": [
+  "APV",
+  "adjusted present value",
+  "tax shield value"
+ ],
+ "var_model_specification": [
+  "VAR model",
+  "vector autoregression"
+ ],
+ "var_stability_condition": [
+  "VAR stability",
+  "companion matrix eigenvalues"
+ ],
+ "variance_one_sided_test": [
+  "One-tailed variance test",
+  "One-sided chi-square test for variance"
+ ],
+ "variance_two_sided_test": [
+  "Two-tailed variance test",
+  "Two-sided chi-square test for variance"
+ ],
+ "vcg_combinatorial": [
+  "VCG combinatorial auctions"
+ ],
+ "vcg_internet_advertising": [
+  "VCG advertising auction",
+  "VCG for sponsored search"
+ ],
+ "vcg_mechanism": [
+  "VCG",
+  "generalized Vickrey auction"
+ ],
+ "vcg_strengths_limits": [
+  "VCG drawbacks",
+  "VCG revenue problems"
+ ],
+ "venture_capital_hedge_funds": [
+  "VC funds"
+ ],
+ "vif_diagnostic": [
+  "VIF",
+  "collinearity diagnostic"
+ ],
+ "violation_consequences": [
+  "assumption violations"
+ ],
+ "virtual_values": [
+  "Myerson virtual values",
+  "ironed virtual values"
+ ],
+ "vix_fear_gauge": [
+  "VIX index",
+  "CBOE volatility index"
+ ],
+ "volatility_clustering": [
+  "ARCH effects",
+  "conditional heteroscedasticity"
+ ],
+ "volatility_smile": [
+  "volatility skew"
+ ],
+ "volatility_spillover_between_markets": [
+  "volatility transmission",
+  "spillover effects"
+ ],
+ "voluntary_export_restraint": [
+  "VER",
+  "voluntary restraint agreement"
+ ],
+ "walras_general_equilibrium": [
+  "Walrasian equilibrium",
+  "Walras model"
+ ],
+ "weierstrass_theorem": [
+  "extreme value theorem"
+ ],
+ "wm_asset_classes": [
+  "asset categories"
+ ],
+ "wm_asset_management": [
+  "portfolio management",
+  "fund management"
+ ],
+ "wm_cash_management_objectives": [
+  "liquidity management"
+ ],
+ "wm_client_segments": [
+  "client segmentation"
+ ],
+ "wm_diversification": [
+  "portfolio diversification"
+ ],
+ "wm_estate_planning_objectives": [
+  "estate planning goals"
+ ],
+ "wm_estate_services": [
+  "succession planning",
+  "will writing"
+ ],
+ "wm_gold_investment": [
+  "gold bullion"
+ ],
+ "wm_herding": [
+  "herd mentality"
+ ],
+ "wm_investment_planning": [
+  "goal-based investing",
+  "goal-based planning"
+ ],
+ "wm_investor_risk_perception": [
+  "perceived risk"
+ ],
+ "wm_legal_compliance": [
+  "regulatory compliance"
+ ],
+ "wm_life_stage_planning": [
+  "lifecycle planning",
+  "life-cycle investing"
+ ],
+ "wm_net_worth": [
+  "personal balance sheet"
+ ],
+ "wm_optimism_bias": [
+  "overconfidence bias"
+ ],
+ "wm_planning_services": [
+  "wealth advisory services"
+ ],
+ "wm_regulatory_environment": [
+  "regulatory framework"
+ ],
+ "wm_retirement_corpus": [
+  "retirement nest egg"
+ ],
+ "wm_risk_management": [
+  "personal risk management"
+ ],
+ "wm_risk_return_principles": [
+  "risk-return tradeoff"
+ ],
+ "wm_tax_deductions": [
+  "tax exemptions"
+ ],
+ "wm_tax_planning": [
+  "tax-efficient investing"
+ ],
+ "wm_trust_structures": [
+  "trust vehicles"
+ ],
+ "workforce_representation_ratios": [
+  "representation ratio",
+  "diversity ratio"
+ ],
+ "world_bank_imf_adb_role": [
+  "Bretton Woods institutions",
+  "multilateral lenders"
+ ],
+ "world_oil_market_structure": [
+  "oil cartel",
+  "OPEC"
+ ],
+ "writing_evidence_vs_opinion": [
+  "claim versus evidence",
+  "fact versus opinion"
+ ],
+ "writing_literature_review": [
+  "lit review",
+  "review of literature"
+ ],
+ "writing_paper_abstract": [
+  "research summary",
+  "paper summary"
+ ],
+ "writing_paper_critique": [
+  "paper review"
+ ],
+ "yield_curve": [
+  "term structure of interest rates",
+  "term structure"
+ ],
+ "yield_to_maturity": [
+  "YTM"
+ ],
+ "zero_sum_saddle_points": [
+  "zero-sum game",
+  "maximin strategy"
+ ]
+}

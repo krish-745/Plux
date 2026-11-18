@@ -1,0 +1,1056 @@
+{
+ "stems": [
+  {
+   "id": "q_hsx36_ese2025_e141a9_s5",
+   "from_source": "src_e141a957bb8e",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_s6",
+   "from_source": "src_e141a957bb8e",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_s7",
+   "from_source": "src_e141a957bb8e",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_s8",
+   "from_source": "src_e141a957bb8e",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_s2",
+   "from_source": "src_fcd6f5798732",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_s3",
+   "from_source": "src_fcd6f5798732",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_s5",
+   "from_source": "src_fcd6f5798732",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_hsx36_assignment_d6a198_1",
+   "course_id": "HSX36",
+   "source_kind": "assignment",
+   "from_source": "src_d6a1984c752a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "inflation_definition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2025_6efb2c_1",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_6efb2cc9fb6a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "utility_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2025_6efb2c_2",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_6efb2cc9fb6a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "utility_maximisation_choice",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2025_6efb2c_3",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_6efb2cc9fb6a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "demand_curve",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2025_6efb2c_4",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_6efb2cc9fb6a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "supply_curve",
+     "w": 0.4
+    },
+    {
+     "skill": "diminishing_marginal_product",
+     "w": 0.3
+    },
+    {
+     "skill": "production_function",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2025_6efb2c_5",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_6efb2cc9fb6a",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "elasticity_total_revenue",
+     "w": 0.4
+    },
+    {
+     "skill": "u_shaped_cost_curves",
+     "w": 0.3
+    },
+    {
+     "skill": "cost_concepts",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_1",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "price_ceilings_floors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_2",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "government_and_markets",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_3",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fiscal_policy_tools",
+     "w": 0.5
+    },
+    {
+     "skill": "macro_equilibrium",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_4",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "aggregate_supply",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_5_1",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(1)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s5",
+   "tests": [
+    {
+     "skill": "fiscal_policy_tools",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_5_2",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(2)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s5",
+   "tests": [
+    {
+     "skill": "inflation_causes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_5_3",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(3)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s5",
+   "tests": [
+    {
+     "skill": "aggregate_demand_curve",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_5_4",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(4)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s5",
+   "tests": [
+    {
+     "skill": "price_adjustment_mechanism",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_5_5",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(5)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s5",
+   "tests": [
+    {
+     "skill": "aggregate_supply",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_6_a",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s6",
+   "tests": [
+    {
+     "skill": "gdp_three_approaches",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_6_b",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6(b)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s6",
+   "tests": [
+    {
+     "skill": "gdp_definition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_6_c",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6(c)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s6",
+   "tests": [
+    {
+     "skill": "gdp_definition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_6_e",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6(e)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s6",
+   "tests": [
+    {
+     "skill": "india_national_income",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_7_a",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s7",
+   "tests": [
+    {
+     "skill": "aggregate_demand_curve",
+     "w": 0.5
+    },
+    {
+     "skill": "macro_equilibrium",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_7_b",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(b)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s7",
+   "tests": [
+    {
+     "skill": "aggregate_supply",
+     "w": 0.5
+    },
+    {
+     "skill": "price_adjustment_mechanism",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_7_c",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(c)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s7",
+   "tests": [
+    {
+     "skill": "price_adjustment_mechanism",
+     "w": 0.6
+    },
+    {
+     "skill": "aggregate_supply",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_7_d",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(d)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s7",
+   "tests": [
+    {
+     "skill": "macro_equilibrium",
+     "w": 0.5
+    },
+    {
+     "skill": "aggregate_supply",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_8_a",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8(a)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s8",
+   "tests": [
+    {
+     "skill": "fiscal_policy_tools",
+     "w": 0.5
+    },
+    {
+     "skill": "aggregate_demand_curve",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_8_b",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8(b)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s8",
+   "tests": [
+    {
+     "skill": "phillips_curve",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_1",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "utility_maximisation_choice",
+     "w": 0.5
+    },
+    {
+     "skill": "price_elasticity_demand",
+     "w": 0.3
+    },
+    {
+     "skill": "lagrange_multipliers",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_2_a",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2(a)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s2",
+   "tests": [
+    {
+     "skill": "price_elasticity_demand",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_2_b",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2(b)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s2",
+   "tests": [
+    {
+     "skill": "price_elasticity_demand",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_2_c",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2(c)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s2",
+   "tests": [
+    {
+     "skill": "elasticity_total_revenue",
+     "w": 0.7
+    },
+    {
+     "skill": "price_elasticity_demand",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_3_a",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(a)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s3",
+   "tests": [
+    {
+     "skill": "budget_constraint",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_3_b",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(b)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s3",
+   "tests": [
+    {
+     "skill": "budget_constraint",
+     "w": 0.5
+    },
+    {
+     "skill": "utility_maximisation_choice",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_3_c",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "3(c)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s3",
+   "tests": [
+    {
+     "skill": "utility_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_4",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "profit_maximisation_rule",
+     "w": 0.6
+    },
+    {
+     "skill": "supply_curve",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_5_a",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(a)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s5",
+   "tests": [
+    {
+     "skill": "positive_normative_economics",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_5_b",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s5",
+   "tests": [
+    {
+     "skill": "production_function",
+     "w": 0.6
+    },
+    {
+     "skill": "diminishing_marginal_product",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_5_c",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(c)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s5",
+   "tests": [
+    {
+     "skill": "utility_maximisation_choice",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_5_d",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(d)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s5",
+   "tests": [
+    {
+     "skill": "price_elasticity_demand",
+     "w": 0.6
+    },
+    {
+     "skill": "government_and_markets",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx36_mse2026_fcd6f5_5_e",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_fcd6f5798732",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(e)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_mse2026_fcd6f5_s5",
+   "tests": [
+    {
+     "skill": "cost_concepts",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_hsx36_assignment_d6a198_2",
+   "course_id": "HSX36",
+   "source_kind": "assignment",
+   "from_source": "src_d6a1984c752a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "individual versus average-household inflation (CPI basket)"
+  },
+  {
+   "id": "q_hsx36_assignment_d6a198_3",
+   "course_id": "HSX36",
+   "source_kind": "assignment",
+   "from_source": "src_d6a1984c752a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CPI-U versus CPI-W population coverage"
+  },
+  {
+   "id": "q_hsx36_assignment_d6a198_4",
+   "course_id": "HSX36",
+   "source_kind": "assignment",
+   "from_source": "src_d6a1984c752a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CPI basket composition and expenditure categories"
+  },
+  {
+   "id": "q_hsx36_ese2025_e141a9_6_d",
+   "course_id": "HSX36",
+   "source_kind": "pyq",
+   "from_source": "src_e141a957bb8e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6(d)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx36_ese2025_e141a9_s6",
+   "missing": "per capita real GDP"
+  }
+ ]
+}

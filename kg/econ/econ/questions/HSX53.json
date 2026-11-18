@@ -1,0 +1,804 @@
+{
+ "stems": [
+  {
+   "id": "q_hsx53_assignment2016_34daaf_s4",
+   "from_source": "src_34daafb51a96",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx53_assignment2016_34daaf_s5",
+   "from_source": "src_34daafb51a96",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx53_assignment2016_6bd50e_s2",
+   "from_source": "src_6bd50e02cd20",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx53_assignment_759358_s3",
+   "from_source": "src_7593586b7345",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx53_assignment_759358_s4",
+   "from_source": "src_7593586b7345",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_s2",
+   "from_source": "src_c56263ea38b8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_s5",
+   "from_source": "src_c56263ea38b8",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_hsx53_assignment2016_34daaf_1",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_34daafb51a96",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "iterated_deletion_dominated",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_34daaf_2",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_34daafb51a96",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rationalizability_static_games",
+     "w": 0.6
+    },
+    {
+     "skill": "iterated_deletion_dominated",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_34daaf_3",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_34daafb51a96",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bayesian_nash_equilibrium",
+     "w": 0.6
+    },
+    {
+     "skill": "bayesian_games_types_beliefs",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_34daaf_4_1",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_34daafb51a96",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "4(1)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment2016_34daaf_s4",
+   "tests": [
+    {
+     "skill": "nash_equilibrium",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_34daaf_4_2",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_34daafb51a96",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "4(2)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment2016_34daaf_s4",
+   "tests": [
+    {
+     "skill": "bayesian_games_types_beliefs",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_nash_equilibrium",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_34daaf_4_3",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_34daafb51a96",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "4(3)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment2016_34daaf_s4",
+   "tests": [
+    {
+     "skill": "cournot_duopoly_quantity",
+     "w": 0.4
+    },
+    {
+     "skill": "bayesian_nash_equilibrium",
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_34daaf_5_1",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_34daafb51a96",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "5(1)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment2016_34daaf_s5",
+   "tests": [
+    {
+     "skill": "bayesian_nash_equilibrium",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_expectation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_34daaf_5_2",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_34daafb51a96",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "5(2)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment2016_34daaf_s5",
+   "tests": [
+    {
+     "skill": "conditional_expectation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_6bd50e_1",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_6bd50e02cd20",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "interim_correlated_rationalizability",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_games_types_beliefs",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_6bd50e_2_a",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_6bd50e02cd20",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment2016_6bd50e_s2",
+   "tests": [
+    {
+     "skill": "repeated_games_stage_game",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_6bd50e_2_b",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_6bd50e02cd20",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment2016_6bd50e_s2",
+   "tests": [
+    {
+     "skill": "subgame_perfect_equilibrium",
+     "w": 0.6
+    },
+    {
+     "skill": "backward_induction",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_6bd50e_3",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_6bd50e02cd20",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nash_equilibrium",
+     "w": 0.5
+    },
+    {
+     "skill": "stable_equilibrium_refinement",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_6bd50e_4",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_6bd50e02cd20",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nash_equilibrium",
+     "w": 0.5
+    },
+    {
+     "skill": "stable_equilibrium_refinement",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_6bd50e_5",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_6bd50e02cd20",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "perfect_bayesian_equilibrium",
+     "w": 0.6
+    },
+    {
+     "skill": "extensive_form_game_tree",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment2016_6bd50e_6",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_6bd50e02cd20",
+   "exam": "Assignment",
+   "year": 2016,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bargaining_complete_information",
+     "w": 0.6
+    },
+    {
+     "skill": "subgame_perfect_equilibrium",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_759358_1",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_7593586b7345",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reputation_short_lived_opponents",
+     "w": 0.7
+    },
+    {
+     "skill": "perfect_bayesian_equilibrium",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_759358_2",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_7593586b7345",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "reputation_short_lived_opponents",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_759358_3_3",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_7593586b7345",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3(3)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_759358_s3",
+   "tests": [
+    {
+     "skill": "bayesian_games_types_beliefs",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_759358_4_1",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_7593586b7345",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4(1)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_759358_s4",
+   "tests": [
+    {
+     "skill": "rationalizability_static_games",
+     "w": 0.6
+    },
+    {
+     "skill": "cournot_duopoly_quantity",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_759358_4_2",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_7593586b7345",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4(2)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_759358_s4",
+   "tests": [
+    {
+     "skill": "cournot_nash_solution",
+     "w": 0.5
+    },
+    {
+     "skill": "rationalizability_static_games",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_1",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_c56263ea38b8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "forward_induction",
+     "w": 0.7
+    },
+    {
+     "skill": "iterated_conditional_dominance",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_2_a",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_c56263ea38b8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_c56263_s2",
+   "tests": [
+    {
+     "skill": "subgame_perfect_equilibrium",
+     "w": 0.6
+    },
+    {
+     "skill": "repeated_games_stage_game",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_2_b",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_c56263ea38b8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_c56263_s2",
+   "tests": [
+    {
+     "skill": "repeated_games_stage_game",
+     "w": 0.6
+    },
+    {
+     "skill": "subgame_perfect_equilibrium",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_3",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_c56263ea38b8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "repeated_games_stage_game",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_4",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_c56263ea38b8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "repeated_games_stage_game",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_5_1",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_c56263ea38b8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5(1)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_c56263_s5",
+   "tests": [
+    {
+     "skill": "subgame_perfect_equilibrium",
+     "w": 0.6
+    },
+    {
+     "skill": "repeated_games_stage_game",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_5_2",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_c56263ea38b8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5(2)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_c56263_s5",
+   "tests": [
+    {
+     "skill": "repeated_games_stage_game",
+     "w": 0.6
+    },
+    {
+     "skill": "subgame_perfect_equilibrium",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx53_assignment_c56263_5_3",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_c56263ea38b8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5(3)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_c56263_s5",
+   "tests": [
+    {
+     "skill": "repeated_games_stage_game",
+     "w": 0.6
+    },
+    {
+     "skill": "subgame_perfect_equilibrium",
+     "w": 0.4
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_hsx53_assignment_759358_3_1",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_7593586b7345",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3(1)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_759358_s3",
+   "missing": "lattice of first-order stochastic dominance: join, meet and completeness"
+  },
+  {
+   "id": "q_hsx53_assignment_759358_3_2",
+   "course_id": "HSX53",
+   "source_kind": "assignment",
+   "from_source": "src_7593586b7345",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3(2)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx53_assignment_759358_s3",
+   "missing": "lattice of set partitions under refinement: join, meet and completeness"
+  }
+ ]
+}

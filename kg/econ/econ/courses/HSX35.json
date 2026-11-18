@@ -1,0 +1,400 @@
+{
+ "course_id": "HSX35",
+ "course_name": "Mathematical Statistics",
+ "course_type": "Core",
+ "semester": 3,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "order_statistics",
+   "name": "Order Statistics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "order_statistics_definition",
+     "name": "Order statistics and the sorted sample",
+     "source": "syllabus"
+    },
+    {
+     "id": "order_statistics_joint_pdf",
+     "name": "Joint distribution of order statistics",
+     "source": "syllabus",
+     "requires": [
+      "order_statistics_definition"
+     ]
+    },
+    {
+     "id": "order_statistics_marginal_pdf",
+     "name": "Distribution of the k-th order statistic",
+     "source": "syllabus",
+     "requires": [
+      "order_statistics_joint_pdf"
+     ]
+    },
+    {
+     "id": "sample_min_max_range",
+     "name": "Distributions of the sample minimum, maximum and range",
+     "source": "syllabus",
+     "requires": [
+      "order_statistics_joint_pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "random_sampling_sampling_distributions",
+   "name": "Random Sampling and Sampling Distributions",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "random_sample_iid",
+     "name": "Random samples from a population",
+     "source": "syllabus"
+    },
+    {
+     "id": "chi_square_distribution",
+     "name": "Chi-square law of the sample variance under normal sampling",
+     "source": "syllabus",
+     "requires": [
+      "random_sample_iid",
+      "normal_distribution"
+     ]
+    },
+    {
+     "id": "t_and_f_distributions",
+     "name": "t and F distributions as ratios of chi-square variables",
+     "source": "syllabus",
+     "requires": [
+      "chi_square_distribution"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sufficiency_criteria_estimators",
+   "name": "Sufficiency and Criteria for Estimators",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "sufficient_statistics_factorization",
+     "name": "Sufficient statistics and the factorization theorem",
+     "source": "syllabus"
+    },
+    {
+     "id": "consistency_estimator",
+     "name": "Consistency of estimators",
+     "source": "syllabus"
+    },
+    {
+     "id": "unbiased_estimator_definition",
+     "name": "Unbiased estimators",
+     "source": "syllabus",
+     "requires": [
+      "point_estimation_unbiased"
+     ]
+    },
+    {
+     "id": "mse_criterion",
+     "name": "Mean squared error as a criterion for estimators",
+     "source": "syllabus",
+     "requires": [
+      "unbiased_estimator_definition"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "methods_of_estimation",
+   "name": "Methods of Estimation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "moment_method_estimation",
+     "name": "Moment method of estimation",
+     "source": "syllabus"
+    },
+    {
+     "id": "mle_derivation",
+     "name": "Finding maximum likelihood estimators",
+     "source": "syllabus",
+     "requires": [
+      "maximum_likelihood"
+     ]
+    },
+    {
+     "id": "mle_properties",
+     "name": "Properties of maximum likelihood estimators",
+     "source": "syllabus",
+     "requires": [
+      "mle_derivation",
+      "consistency_estimator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minimum_variance_unbiased_estimation",
+   "name": "Minimum Variance Unbiased Estimation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fisher_information",
+     "name": "Fisher information",
+     "source": "syllabus"
+    },
+    {
+     "id": "cramer_rao_bound",
+     "name": "Rao-Cramer lower bound",
+     "source": "syllabus",
+     "requires": [
+      "fisher_information",
+      "unbiased_estimator_definition"
+     ]
+    },
+    {
+     "id": "mvue_definition_properties",
+     "name": "Minimum variance unbiased estimators and their properties",
+     "source": "syllabus",
+     "requires": [
+      "cramer_rao_bound",
+      "sufficient_statistics_factorization"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interval_estimation",
+   "name": "Interval Estimation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "coverage_probability_confidence_level",
+     "name": "Coverage probability and confidence level",
+     "source": "syllabus"
+    },
+    {
+     "id": "pivotal_quantities",
+     "name": "Pivotal quantities",
+     "source": "syllabus",
+     "requires": [
+      "coverage_probability_confidence_level"
+     ]
+    },
+    {
+     "id": "ci_normal_mean",
+     "name": "Confidence interval for a normal mean with unknown variance",
+     "source": "syllabus",
+     "requires": [
+      "pivotal_quantities",
+      "t_and_f_distributions"
+     ]
+    },
+    {
+     "id": "shortest_length_and_sample_size",
+     "name": "Shortest-length intervals and sample size determination",
+     "source": "syllabus",
+     "requires": [
+      "ci_normal_mean"
+     ]
+    },
+    {
+     "id": "ci_variance_proportion",
+     "name": "Interval estimators for a variance and for a proportion",
+     "source": "syllabus",
+     "requires": [
+      "chi_square_distribution",
+      "binomial_distribution"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hypothesis_testing_concepts",
+   "name": "Hypothesis Testing: Concepts and the Neyman-Pearson Lemma",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "null_alternative_hypotheses",
+     "name": "Null and alternative hypotheses",
+     "source": "syllabus"
+    },
+    {
+     "ref": "hypotheses_errors"
+    },
+    {
+     "id": "test_statistic_critical_region",
+     "name": "Test statistic and critical region",
+     "source": "syllabus",
+     "requires": [
+      "null_alternative_hypotheses"
+     ]
+    },
+    {
+     "id": "power_and_significance",
+     "name": "Power function and level of significance",
+     "source": "syllabus",
+     "requires": [
+      "test_statistic_critical_region",
+      "hypotheses_errors"
+     ]
+    },
+    {
+     "id": "neyman_pearson_lemma",
+     "name": "Neyman-Pearson lemma and most powerful tests",
+     "source": "syllabus",
+     "requires": [
+      "power_and_significance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests_for_mean",
+   "name": "Tests for a Mean",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "one_sample_t_test",
+     "name": "One- and two-sided tests for a mean (one-sample t-test)",
+     "source": "syllabus",
+     "requires": [
+      "test_normal_mean",
+      "t_and_f_distributions"
+     ]
+    },
+    {
+     "id": "two_sample_t_test",
+     "name": "Two-sample t-test for independent samples",
+     "source": "syllabus",
+     "requires": [
+      "one_sample_t_test"
+     ]
+    },
+    {
+     "id": "pooled_t_test",
+     "name": "Pooled t-test under equal variances",
+     "source": "syllabus",
+     "requires": [
+      "two_sample_t_test"
+     ]
+    },
+    {
+     "id": "paired_t_test",
+     "name": "Paired t-test",
+     "source": "syllabus",
+     "requires": [
+      "one_sample_t_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests_for_variance_and_proportions",
+   "name": "Tests for Variance and Proportions",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "variance_one_sided_test",
+     "name": "One-sided tests for a normal variance",
+     "source": "syllabus",
+     "requires": [
+      "chi_square_distribution"
+     ]
+    },
+    {
+     "id": "variance_two_sided_test",
+     "name": "Two-sided tests for a normal variance",
+     "source": "syllabus",
+     "requires": [
+      "variance_one_sided_test"
+     ]
+    },
+    {
+     "id": "proportion_test",
+     "name": "Tests for a proportion",
+     "source": "syllabus",
+     "requires": [
+      "binomial_distribution"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chi_square_test",
+   "name": "Chi-Square Test",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "chi_square_test_statistic",
+     "name": "Chi-square test statistic and its null distribution",
+     "source": "syllabus",
+     "requires": [
+      "chi_square_distribution"
+     ]
+    },
+    {
+     "ref": "chi_square_tests"
+    },
+    {
+     "id": "chi_square_degrees_of_freedom",
+     "name": "Degrees of freedom for chi-square tests",
+     "source": "inferred",
+     "requires": [
+      "chi_square_test_statistic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bayesian_estimation",
+   "name": "Bayesian Estimation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "prior_posterior_conjugate",
+     "name": "Prior and posterior distributions, and conjugate priors",
+     "source": "syllabus",
+     "requires": [
+      "conditional_probability_bayes"
+     ]
+    },
+    {
+     "id": "quadratic_loss_posterior_mean",
+     "name": "Quadratic loss and the posterior mean estimate",
+     "source": "syllabus",
+     "requires": [
+      "prior_posterior_conjugate"
+     ]
+    },
+    {
+     "id": "bayes_normal_mean",
+     "name": "Bayes estimate of a normal mean",
+     "source": "syllabus",
+     "requires": [
+      "prior_posterior_conjugate",
+      "normal_distribution"
+     ]
+    },
+    {
+     "id": "bayes_binomial_beta",
+     "name": "Bayes estimate of a binomial proportion with a beta prior",
+     "source": "syllabus",
+     "requires": [
+      "prior_posterior_conjugate",
+      "beta_gamma"
+     ]
+    },
+    {
+     "id": "bayes_poisson_exponential_gamma",
+     "name": "Bayes estimates for Poisson and exponential rates with gamma priors",
+     "source": "syllabus",
+     "requires": [
+      "beta_gamma",
+      "poisson_distribution"
+     ]
+    }
+   ]
+  }
+ ]
+}

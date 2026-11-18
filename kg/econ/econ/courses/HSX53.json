@@ -1,0 +1,288 @@
+{
+ "course_id": "HSX53",
+ "course_name": "Game Theory",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "static_games_complete_information",
+   "name": "Solution Concepts for Static Games: Complete information",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "normal_form_games"
+    },
+    {
+     "ref": "iterated_deletion_dominated"
+    },
+    {
+     "id": "rationalizability_static_games",
+     "name": "Rationalizability in complete-information games",
+     "source": "syllabus",
+     "requires": [
+      "iterated_deletion_dominated"
+     ]
+    },
+    {
+     "ref": "nash_equilibrium"
+    },
+    {
+     "id": "epistemic_foundations_static",
+     "name": "Epistemic foundations of rationalizability and Nash equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "rationalizability_static_games",
+      "nash_equilibrium"
+     ]
+    },
+    {
+     "id": "evolutionary_stable_strategy",
+     "name": "Evolutionarily stable strategies",
+     "source": "syllabus",
+     "requires": [
+      "nash_equilibrium"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "static_games_incomplete_information",
+   "name": "Solution Concepts for Static Games: Incomplete information",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "bayesian_games_types_beliefs",
+     "name": "Bayesian games: players' types and beliefs over types",
+     "source": "inferred",
+     "requires": [
+      "conditional_probability_bayes"
+     ]
+    },
+    {
+     "id": "bayesian_nash_equilibrium",
+     "name": "Bayesian Nash equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "bayesian_games_types_beliefs",
+      "nash_equilibrium"
+     ]
+    },
+    {
+     "id": "interim_correlated_rationalizability",
+     "name": "Interim correlated rationalizability",
+     "source": "syllabus",
+     "requires": [
+      "bayesian_games_types_beliefs",
+      "rationalizability_static_games"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "extensive_form_solution_concepts",
+   "name": "Solution Concepts for Extensive-form Games",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "extensive_form_game_tree",
+     "name": "Extensive-form games: game trees, information sets and strategies",
+     "source": "inferred",
+     "requires": [
+      "normal_form_games"
+     ]
+    },
+    {
+     "id": "backward_induction",
+     "name": "Backward induction",
+     "source": "syllabus",
+     "requires": [
+      "extensive_form_game_tree"
+     ]
+    },
+    {
+     "id": "subgame_perfect_equilibrium",
+     "name": "Subgame perfect equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "backward_induction",
+      "nash_equilibrium"
+     ]
+    },
+    {
+     "id": "iterated_conditional_dominance",
+     "name": "Iterated conditional dominance",
+     "source": "syllabus",
+     "requires": [
+      "subgame_perfect_equilibrium",
+      "iterated_deletion_dominated"
+     ]
+    },
+    {
+     "id": "commitment_first_mover",
+     "name": "Commitment: moving first to bind future play",
+     "source": "syllabus",
+     "requires": [
+      "subgame_perfect_equilibrium"
+     ]
+    },
+    {
+     "id": "credible_threats_promises",
+     "name": "Credibility: credible threats and promises",
+     "source": "syllabus",
+     "requires": [
+      "subgame_perfect_equilibrium"
+     ]
+    },
+    {
+     "id": "bargaining_complete_information",
+     "name": "Bargaining with complete information",
+     "source": "syllabus",
+     "requires": [
+      "backward_induction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "imperfect_information_equilibrium_concepts",
+   "name": "Equilibrium Concepts for Games with Imperfect Information",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "signalling_games",
+     "name": "Signalling games: separating and pooling equilibria",
+     "source": "syllabus",
+     "requires": [
+      "bayesian_nash_equilibrium"
+     ]
+    },
+    {
+     "id": "perfect_bayesian_equilibrium",
+     "name": "Perfect Bayesian equilibrium: beliefs updated by Bayes' rule",
+     "source": "inferred",
+     "requires": [
+      "signalling_games",
+      "subgame_perfect_equilibrium"
+     ]
+    },
+    {
+     "id": "forward_induction",
+     "name": "Forward induction",
+     "source": "syllabus",
+     "requires": [
+      "perfect_bayesian_equilibrium"
+     ]
+    },
+    {
+     "id": "stable_equilibrium_refinement",
+     "name": "Stable equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "forward_induction"
+     ]
+    },
+    {
+     "id": "intuitive_criterion",
+     "name": "The intuitive criterion",
+     "source": "syllabus",
+     "requires": [
+      "signalling_games",
+      "perfect_bayesian_equilibrium"
+     ]
+    },
+    {
+     "id": "iterated_weak_dominance",
+     "name": "Iterated weak dominance",
+     "source": "syllabus",
+     "requires": [
+      "iterated_deletion_dominated"
+     ]
+    },
+    {
+     "id": "epistemic_foundations_forward_induction",
+     "name": "Epistemic foundations of forward induction",
+     "source": "syllabus",
+     "requires": [
+      "forward_induction",
+      "epistemic_foundations_static"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repeated_games_reputation",
+   "name": "Repeated Games: Bargaining; Reputation Formation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "repeated_games_stage_game",
+     "name": "Repeated games: a stage game played over many periods",
+     "source": "syllabus",
+     "requires": [
+      "nash_equilibrium"
+     ]
+    },
+    {
+     "id": "repeated_bargaining",
+     "name": "Bargaining in repeated games",
+     "source": "syllabus",
+     "requires": [
+      "repeated_games_stage_game",
+      "bargaining_complete_information"
+     ]
+    },
+    {
+     "id": "reputation_short_lived_opponents",
+     "name": "Reputation with short-lived opponents",
+     "source": "syllabus",
+     "requires": [
+      "repeated_games_stage_game",
+      "perfect_bayesian_equilibrium"
+     ]
+    },
+    {
+     "id": "screening_reputation_bargaining",
+     "name": "Screening and reputation in bargaining",
+     "source": "syllabus",
+     "requires": [
+      "reputation_short_lived_opponents",
+      "signalling_games"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incomplete_information_asymmetric_information",
+   "name": "Games of Incomplete Information; Asymmetric Information",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "auctions_incomplete_information",
+     "name": "Auctions as games of incomplete information",
+     "source": "syllabus",
+     "requires": [
+      "bayesian_nash_equilibrium"
+     ]
+    },
+    {
+     "id": "adverse_selection_game",
+     "name": "Adverse selection",
+     "source": "syllabus",
+     "requires": [
+      "bayesian_nash_equilibrium"
+     ]
+    },
+    {
+     "id": "moral_hazard_game",
+     "name": "Moral hazard",
+     "source": "syllabus",
+     "requires": [
+      "bayesian_nash_equilibrium"
+     ]
+    }
+   ]
+  }
+ ]
+}

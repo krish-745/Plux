@@ -1,0 +1,381 @@
+{
+ "course_id": "HSX41",
+ "course_name": "Microeconomic Theory",
+ "course_type": "Core",
+ "semester": 4,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "consumer_behaviour_utility_demand",
+   "name": "Consumer Behaviour",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "consumer_preferences_rationality",
+     "name": "Consumer preferences: completeness, transitivity and indifference curves",
+     "source": "syllabus"
+    },
+    {
+     "ref": "utility_function"
+    },
+    {
+     "id": "quasilinear_utility",
+     "name": "Quasilinear utility and its demand properties",
+     "source": "syllabus",
+     "requires": [
+      "utility_function"
+     ]
+    },
+    {
+     "ref": "budget_constraint"
+    },
+    {
+     "id": "marshallian_demand",
+     "name": "Marshallian demand from utility maximisation",
+     "source": "syllabus",
+     "requires": [
+      "utility_maximisation_choice",
+      "budget_constraint"
+     ]
+    },
+    {
+     "id": "hicks_compensated_demand",
+     "name": "Hicksian (compensated) demand from expenditure minimisation",
+     "source": "syllabus",
+     "requires": [
+      "lagrange_multipliers",
+      "consumer_preferences_rationality"
+     ]
+    },
+    {
+     "id": "slutsky_decomposition",
+     "name": "Slutsky equation: substitution and income effects",
+     "source": "syllabus",
+     "requires": [
+      "marshallian_demand",
+      "hicks_compensated_demand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theory_of_the_firm_boundaries",
+   "name": "Theory of the Firm",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "transaction_cost_theory",
+     "name": "Transaction costs and the choice between market and firm",
+     "source": "syllabus"
+    },
+    {
+     "id": "team_production_free_riding",
+     "name": "Team production and free riding",
+     "source": "syllabus",
+     "requires": [
+      "production_function"
+     ]
+    },
+    {
+     "id": "firm_boundaries_make_or_buy",
+     "name": "Boundaries of the firm: make or buy",
+     "source": "syllabus",
+     "requires": [
+      "transaction_cost_theory"
+     ]
+    },
+    {
+     "id": "outsourcing_incomplete_contracts",
+     "name": "Outsourcing and incomplete contracts",
+     "source": "syllabus",
+     "requires": [
+      "firm_boundaries_make_or_buy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "competitive_markets_market_failure",
+   "name": "Competitive Markets and Market Failure",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "perfect_competition_price_taking",
+     "name": "Perfect competition: price-taking firms and the competitive market",
+     "source": "syllabus",
+     "requires": [
+      "profit_maximisation_rule"
+     ]
+    },
+    {
+     "id": "long_run_zero_profit_entry",
+     "name": "Entry and zero economic profit in the long run",
+     "source": "inferred",
+     "requires": [
+      "perfect_competition_price_taking"
+     ]
+    },
+    {
+     "id": "market_failure_causes",
+     "name": "Sources of market failure",
+     "source": "syllabus",
+     "requires": [
+      "perfect_competition_price_taking"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "market_imperfection_monopoly",
+   "name": "Market Imperfection: Monopoly, Price Discrimination and Monopsony",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "monopoly_profit_maximisation",
+     "name": "Monopoly: choosing output where marginal revenue equals marginal cost",
+     "source": "syllabus",
+     "requires": [
+      "profit_maximisation_rule"
+     ]
+    },
+    {
+     "id": "monopoly_deadweight_loss",
+     "name": "Deadweight loss from monopoly pricing",
+     "source": "inferred",
+     "requires": [
+      "monopoly_profit_maximisation"
+     ]
+    },
+    {
+     "id": "nonlinear_pricing_tariffs",
+     "name": "Non-linear pricing and two-part tariffs",
+     "source": "syllabus",
+     "requires": [
+      "monopoly_profit_maximisation"
+     ]
+    },
+    {
+     "id": "price_discrimination_degrees",
+     "name": "First-, second- and third-degree price discrimination",
+     "source": "syllabus",
+     "requires": [
+      "monopoly_profit_maximisation"
+     ]
+    },
+    {
+     "id": "monopsony_power",
+     "name": "Monopsony: a single buyer's power over input prices",
+     "source": "syllabus",
+     "requires": [
+      "monopoly_profit_maximisation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oligopoly_duopoly_markets",
+   "name": "Oligopoly and Duopoly",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "oligopoly_strategic_interdependence",
+     "name": "Oligopoly: few sellers and strategic interdependence",
+     "source": "syllabus",
+     "requires": [
+      "profit_maximisation_rule"
+     ]
+    },
+    {
+     "id": "cournot_duopoly_quantity",
+     "name": "Cournot duopoly: quantity competition",
+     "source": "syllabus",
+     "requires": [
+      "oligopoly_strategic_interdependence"
+     ]
+    },
+    {
+     "id": "bertrand_duopoly_price",
+     "name": "Bertrand duopoly: price competition",
+     "source": "syllabus",
+     "requires": [
+      "oligopoly_strategic_interdependence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "welfare_theories_externalities_public_goods",
+   "name": "Welfare Theories",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "social_optimum_concept",
+     "name": "Social optimum as a Pareto-efficient allocation",
+     "source": "syllabus",
+     "requires": [
+      "pareto_efficiency"
+     ]
+    },
+    {
+     "id": "equity_efficiency_tradeoff",
+     "name": "Equity-efficiency trade-off",
+     "source": "syllabus",
+     "requires": [
+      "social_optimum_concept"
+     ]
+    },
+    {
+     "id": "externalities_inefficiency",
+     "name": "Externalities and the inefficiency of unregulated markets",
+     "source": "syllabus",
+     "requires": [
+      "social_optimum_concept"
+     ]
+    },
+    {
+     "id": "public_goods_nonrival_nonexcludable",
+     "name": "Public goods: non-rivalry and non-excludability",
+     "source": "syllabus",
+     "requires": [
+      "externalities_inefficiency"
+     ]
+    },
+    {
+     "id": "coase_theorem",
+     "name": "Coase theorem: bargaining and property rights over externalities",
+     "source": "syllabus",
+     "requires": [
+      "externalities_inefficiency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uncertainty_expected_utility",
+   "name": "Uncertainty",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "expected_utility_lotteries",
+     "name": "Expected utility over lotteries",
+     "source": "syllabus",
+     "requires": [
+      "expectation_variance"
+     ]
+    },
+    {
+     "id": "risk_aversion_concave_utility",
+     "name": "Risk aversion and concave utility",
+     "source": "syllabus",
+     "requires": [
+      "expected_utility_lotteries"
+     ]
+    },
+    {
+     "id": "certainty_equivalent_risk_premium",
+     "name": "Certainty equivalent and risk premium",
+     "source": "inferred",
+     "requires": [
+      "risk_aversion_concave_utility"
+     ]
+    },
+    {
+     "id": "mean_variance_utility",
+     "name": "Mean-variance utility",
+     "source": "syllabus",
+     "requires": [
+      "expectation_variance",
+      "risk_aversion_concave_utility"
+     ]
+    },
+    {
+     "id": "ellsberg_paradox_ambiguity",
+     "name": "Ellsberg paradox and ambiguity aversion",
+     "source": "syllabus",
+     "requires": [
+      "expected_utility_lotteries"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noncooperative_games_solution_concepts",
+   "name": "Non-cooperative Games",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "noncooperative_games_definition",
+     "name": "Non-cooperative games: strategic choice without binding agreements",
+     "source": "syllabus"
+    },
+    {
+     "id": "normal_form_games",
+     "name": "Normal-form representation of a game: players, strategies and payoffs",
+     "source": "syllabus",
+     "requires": [
+      "noncooperative_games_definition"
+     ]
+    },
+    {
+     "id": "pure_vs_mixed_strategies",
+     "name": "Pure versus mixed strategies",
+     "source": "syllabus",
+     "requires": [
+      "normal_form_games"
+     ]
+    },
+    {
+     "id": "iterated_deletion_dominated",
+     "name": "Iterated deletion of dominated strategies",
+     "source": "syllabus",
+     "requires": [
+      "normal_form_games"
+     ]
+    },
+    {
+     "id": "nash_equilibrium",
+     "name": "Nash equilibrium as mutual best responses",
+     "source": "syllabus",
+     "requires": [
+      "normal_form_games",
+      "pure_vs_mixed_strategies"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oligopoly_models_as_games",
+   "name": "Applications: Oligopoly Models",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cournot_nash_solution",
+     "name": "Solving the Cournot game for a Nash equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "nash_equilibrium",
+      "cournot_duopoly_quantity"
+     ]
+    },
+    {
+     "id": "bertrand_nash_solution",
+     "name": "Solving the Bertrand game and its Nash equilibrium",
+     "source": "inferred",
+     "requires": [
+      "nash_equilibrium",
+      "bertrand_duopoly_price"
+     ]
+    },
+    {
+     "id": "collusion_prisoners_dilemma",
+     "name": "Collusion in oligopoly as a prisoner's dilemma",
+     "source": "inferred",
+     "requires": [
+      "nash_equilibrium"
+     ]
+    }
+   ]
+  }
+ ]
+}

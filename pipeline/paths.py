@@ -8,13 +8,13 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 GRAPH = os.environ.get("FUNDA_GRAPH", "cs")
-if GRAPH not in ("cs", "me", "founder", "design", "common"):  # founder, design: standalone goal graphs (D016)
-    raise SystemExit(f"FUNDA_GRAPH must be cs, me, founder, design or common, not {GRAPH!r}")
+if GRAPH not in ("cs", "me", "econ", "founder", "design", "common"):  # founder, design: standalone goal graphs (D016)
+    raise SystemExit(f"FUNDA_GRAPH must be cs, me, econ, founder, design or common, not {GRAPH!r}")
 KG_CODE = REPO / "kg"
 KG = KG_CODE / GRAPH
 # kg/common: the first year and the IDE/HSS pool, one copy shared by cs and me (written by the cs run's link.py)
 COMMON = KG_CODE / "common"
-ROOTS = (KG, COMMON) if GRAPH in ("cs", "me") else (KG,)
+ROOTS = (KG, COMMON) if GRAPH in ("cs", "me", "econ") else (KG,)
 
 
 def rel(p):

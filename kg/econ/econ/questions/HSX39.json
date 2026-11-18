@@ -1,0 +1,172 @@
+{
+ "stems": [
+  {
+   "id": "q_hsx39_tutorial_2f130a_s1",
+   "from_source": "src_2f130a23e40f",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_hsx39_tutorial_2f130a_1_a",
+   "course_id": "HSX39",
+   "source_kind": "tutorial",
+   "from_source": "src_2f130a23e40f",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx39_tutorial_2f130a_s1",
+   "tests": [
+    {
+     "skill": "moments_mgf",
+     "w": 0.6
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx39_tutorial_2f130a_1_b",
+   "course_id": "HSX39",
+   "source_kind": "tutorial",
+   "from_source": "src_2f130a23e40f",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx39_tutorial_2f130a_s1",
+   "tests": [
+    {
+     "skill": "moments_mgf",
+     "w": 0.6
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx39_tutorial_2f130a_2",
+   "course_id": "HSX39",
+   "source_kind": "tutorial",
+   "from_source": "src_2f130a23e40f",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "moments_mgf",
+     "w": 0.7
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx39_tutorial_2f130a_3",
+   "course_id": "HSX39",
+   "source_kind": "tutorial",
+   "from_source": "src_2f130a23e40f",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "moments_mgf",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx39_tutorial_2f130a_4",
+   "course_id": "HSX39",
+   "source_kind": "tutorial",
+   "from_source": "src_2f130a23e40f",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "moments_mgf",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx39_tutorial_2f130a_5",
+   "course_id": "HSX39",
+   "source_kind": "tutorial",
+   "from_source": "src_2f130a23e40f",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "moments_mgf",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.5
+    }
+   ]
+  }
+ ],
+ "unmatched": []
+}

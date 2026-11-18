@@ -1,0 +1,1149 @@
+[
+ {
+  "id": "n_hsx42_f4f22a_0cf4b877",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Macro scope, growth and inequality measures",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "gdp_definition",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_cdc7f7fe",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Price indices, base year and inflation",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "inflation_definition",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_7e4cc902",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "GDP approaches and Keynesian consumption function",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "gdp_three_approaches",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_1ec72dc3",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Government spending and tax multipliers",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "government_spending_multipliers",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_1a42d570",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Open economy income and classical theory schools",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_income_equilibrium",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_2d407339",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Labour market and quantity theory of money",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_f7753495",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Keynesian money demand and Baumol-Tobin model",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "keynes_liquidity_preference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_763f0a87",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Baumol-Tobin result and Keynesian motives",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "keynes_liquidity_preference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_a08f3901",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Liquidity trap and loanable funds",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "keynes_liquidity_preference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_efcb121b",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Solow model: production and Cobb-Douglas",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "solow_model_steady_state",
+    "w": 0.6
+   },
+   {
+    "skill": "growth_accounting_empirics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_e9d2cac5",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Solow capital accumulation and steady state",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "solow_model_steady_state",
+    "w": 0.6
+   },
+   {
+    "skill": "neoclassical_growth_continuous_time",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_866cb461",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Steady state and golden rule consumption",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "solow_model_steady_state",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_67b2e571",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Transition dynamics and convergence",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "solow_model_steady_state",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_8ecae51b",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Technological progress and capital deepening",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "neoclassical_growth_continuous_time",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_c2c0b6d4",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Revised Solow model with savings rate",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "neoclassical_growth_continuous_time",
+    "w": 0.5
+   },
+   {
+    "skill": "solow_model_steady_state",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_da3b7edc",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Solow residual and types of technical progress",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "growth_accounting_empirics",
+    "w": 0.4
+   },
+   {
+    "skill": "ak_model_endogenous_growth",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_8d584cca",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Multiple steady states and IS-LM start",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "solow_model_steady_state",
+    "w": 0.6
+   },
+   {
+    "skill": "is_lm_equilibrium_policy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_b3e0eac0",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "LM curve: money market equilibrium",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "lm_curve_money_market",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_a2c9eac7",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "IS curve and national income identities",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "is_curve_goods_market",
+    "w": 0.6
+   },
+   {
+    "skill": "gdp_definition",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_8b037d7e",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Fiscal and monetary policy with crowding effects",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "is_lm_equilibrium_policy",
+    "w": 0.5
+   },
+   {
+    "skill": "government_spending_multipliers",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_f8071d93",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "IS slope and fiscal policy effectiveness",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "is_curve_goods_market",
+    "w": 0.4
+   },
+   {
+    "skill": "is_lm_equilibrium_policy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_807acaa7",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "LM slope and effectiveness of policy",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "lm_curve_money_market",
+    "w": 0.4
+   },
+   {
+    "skill": "is_lm_equilibrium_policy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_4cb3060e",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Fiscal versus monetary policy output effects",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "is_lm_equilibrium_policy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_51420892",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Crowding out and crowding in",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "is_lm_equilibrium_policy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_108ed52e",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Monetary policy effectiveness and neutral technology",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "is_lm_equilibrium_policy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_81b88754",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Solow model in discrete time",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "neoclassical_growth_discrete_time",
+    "w": 0.6
+   },
+   {
+    "skill": "solow_model_steady_state",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_9eebe74c",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Balanced growth and sticky-price demand",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "new_keynesian_approach",
+    "w": 0.4
+   },
+   {
+    "skill": "neoclassical_growth_discrete_time",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_bbdb6280",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Inflation targeting and aggregate supply",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_supply",
+    "w": 0.4
+   },
+   {
+    "skill": "phillips_curve",
+    "w": 0.3
+   },
+   {
+    "skill": "unemployment_definition",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_90781c8f",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Adaptive and rational expectations, Lucas critique",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "adaptive_expectations",
+    "w": 0.4
+   },
+   {
+    "skill": "rational_expectations",
+    "w": 0.3
+   },
+   {
+    "skill": "lucas_critique",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_f743e775",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Menu costs, hysteresis and insider-outsider",
+  "pages": [
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "new_keynesian_approach",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_20a508a5",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Sticky wages, NAIRU and imperfect information",
+  "pages": [
+   43
+  ],
+  "covers": [
+   {
+    "skill": "phillips_curve",
+    "w": 0.4
+   },
+   {
+    "skill": "new_keynesian_approach",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_f4ef37d2",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Keynesian consumption and falling APC",
+  "pages": [
+   44
+  ],
+  "covers": [
+   {
+    "skill": "consumption_business_cycles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_0aa8de4c",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Imperfect information: relative price confusion",
+  "pages": [
+   45
+  ],
+  "covers": [
+   {
+    "skill": "new_classical_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_24d2c38c",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Consumption puzzle and two-period model",
+  "pages": [
+   46
+  ],
+  "covers": [
+   {
+    "skill": "consumption_business_cycles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_0c0138b2",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Life-cycle hypothesis and lifetime budget",
+  "pages": [
+   47
+  ],
+  "covers": [
+   {
+    "skill": "consumption_business_cycles",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_60932bc5",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Permanent income and open-economy identity",
+  "pages": [
+   48
+  ],
+  "covers": [
+   {
+    "skill": "consumption_business_cycles",
+    "w": 0.3
+   },
+   {
+    "skill": "balance_of_payments_accounts",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_f5858a8d",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Real and effective exchange rates",
+  "pages": [
+   49
+  ],
+  "covers": [
+   {
+    "skill": "flexible_exchange_rate_adjustment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_3f7283d4",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Mundell-Fleming IS-LM in open economy",
+  "pages": [
+   50
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.6
+   },
+   {
+    "skill": "open_economy_is_curve",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_567eb11b",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Capital mobility, risk premium and fixed rates",
+  "pages": [
+   51
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_8b788b39",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Impossible trinity and currency crises",
+  "pages": [
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_d8e5e727",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "IS-LM-BoP three-market model",
+  "pages": [
+   54
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.4
+   },
+   {
+    "skill": "balance_of_payments_accounts",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_0b23567a",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "BoP slope and 2008 financial crisis",
+  "pages": [
+   55
+  ],
+  "covers": [
+   {
+    "skill": "balance_of_payments_accounts",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_9857b404",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Asian financial crisis and peg collapse",
+  "pages": [
+   56
+  ],
+  "covers": [
+   {
+    "skill": "fixed_exchange_rate_adjustment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_55904d2d",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Argentina peg collapse and BoP deficits",
+  "pages": [
+   57
+  ],
+  "covers": [
+   {
+    "skill": "fixed_exchange_rate_adjustment",
+    "w": 0.4
+   },
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_a148710d",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Fiscal policy in open economy and UIP",
+  "pages": [
+   58
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_4619393b",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "DSGE models and real business cycle",
+  "pages": [
+   59,
+   60
+  ],
+  "covers": [
+   {
+    "skill": "real_business_cycle_models",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_14f8defd",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "RBC household optimisation and Euler equation",
+  "pages": [
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "real_business_cycle_models",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_5a9d442e",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "RBC firms, competitive equilibrium and log-linearised system",
+  "pages": [
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "real_business_cycle_models",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_2366fdc2",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "IS-LM-BoP adjustment and flexible-rate imperfect mobility",
+  "pages": [
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.6
+   },
+   {
+    "skill": "flexible_exchange_rate_adjustment",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_ff8bffe1",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Perfect capital mobility, flexible rate policy",
+  "pages": [
+   67
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.6
+   },
+   {
+    "skill": "flexible_exchange_rate_adjustment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_9c4dd135",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Perfect mobility multipliers: derivation",
+  "pages": [
+   68
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.6
+   },
+   {
+    "skill": "flexible_exchange_rate_adjustment",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_f4f22a_020fdf4c",
+  "course_id": "HSX42",
+  "from_source": "src_f4f22a86a673",
+  "title": "Real business cycle theory and schools",
+  "pages": [
+   69,
+   70
+  ],
+  "covers": [
+   {
+    "skill": "real_business_cycle_models",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

@@ -1,0 +1,365 @@
+{
+ "course_id": "HSX36",
+ "course_name": "Fundamentals of Economics",
+ "course_type": "Core",
+ "semester": 3,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "why_economics_scarcity",
+   "name": "Why Economics, Scarcity and the Central Economic Problem",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "economic_scarcity_choice",
+     "name": "Scarcity, opportunity cost and the need to choose",
+     "source": "syllabus"
+    },
+    {
+     "id": "positive_normative_economics",
+     "name": "Positive versus normative economic statements",
+     "source": "syllabus"
+    },
+    {
+     "id": "central_economic_problem",
+     "name": "The central economic problem: what, how and for whom to produce",
+     "source": "syllabus"
+    },
+    {
+     "id": "ppc_opportunity_cost",
+     "name": "Production possibility curve and opportunity cost",
+     "source": "syllabus",
+     "requires": [
+      "economic_scarcity_choice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "consumer_behaviour",
+   "name": "Consumer Behaviour: Preferences, Utility, Choice",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "utility_function",
+     "name": "Utility and the utility function",
+     "source": "syllabus"
+    },
+    {
+     "id": "marginal_utility",
+     "name": "Marginal utility and diminishing marginal utility",
+     "source": "inferred",
+     "requires": [
+      "utility_function"
+     ]
+    },
+    {
+     "id": "budget_constraint",
+     "name": "Budget constraint and its slope",
+     "source": "syllabus"
+    },
+    {
+     "id": "utility_maximisation_choice",
+     "name": "Consumer choice: maximising utility within the budget constraint",
+     "source": "syllabus",
+     "requires": [
+      "budget_constraint",
+      "marginal_utility"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "name": "Demand",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "demand_curve",
+     "name": "Demand schedule and the downward-sloping demand curve",
+     "source": "syllabus"
+    },
+    {
+     "id": "demand_determinants",
+     "name": "Determinants of demand: income, prices of related goods, tastes",
+     "source": "syllabus",
+     "requires": [
+      "demand_curve"
+     ]
+    },
+    {
+     "id": "shift_vs_movement_demand",
+     "name": "Shifts of the demand curve versus movement along it",
+     "source": "inferred",
+     "requires": [
+      "demand_determinants"
+     ]
+    },
+    {
+     "id": "normal_inferior_goods",
+     "name": "Normal and inferior goods",
+     "source": "inferred",
+     "requires": [
+      "demand_determinants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "supply_equilibrium_elasticity",
+   "name": "Supply, Equilibrium and Elasticity",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "supply_curve",
+     "name": "Supply schedule and the upward-sloping supply curve",
+     "source": "syllabus"
+    },
+    {
+     "id": "supply_determinants",
+     "name": "Determinants of supply: input prices, technology, number of sellers",
+     "source": "syllabus",
+     "requires": [
+      "supply_curve"
+     ]
+    },
+    {
+     "id": "market_equilibrium",
+     "name": "Market equilibrium where supply meets demand",
+     "source": "syllabus",
+     "requires": [
+      "demand_curve",
+      "supply_curve"
+     ]
+    },
+    {
+     "id": "comparative_statics",
+     "name": "Effect of demand and supply shifts on equilibrium price and quantity",
+     "source": "inferred",
+     "requires": [
+      "market_equilibrium"
+     ]
+    },
+    {
+     "id": "price_elasticity_demand",
+     "name": "Price elasticity of demand and its measurement",
+     "source": "syllabus",
+     "requires": [
+      "demand_curve"
+     ]
+    },
+    {
+     "id": "elasticity_total_revenue",
+     "name": "Elasticity and total revenue",
+     "source": "inferred",
+     "requires": [
+      "price_elasticity_demand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "consumer_producer_surplus",
+   "name": "Consumer's Surplus and Producer's Surplus",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "consumer_surplus",
+     "name": "Consumer's surplus as willingness to pay minus price",
+     "source": "syllabus",
+     "requires": [
+      "demand_curve"
+     ]
+    },
+    {
+     "id": "discrete_good_consumer_surplus",
+     "name": "Consumer's surplus for a discrete good",
+     "source": "syllabus",
+     "requires": [
+      "consumer_surplus"
+     ]
+    },
+    {
+     "id": "producer_surplus",
+     "name": "Producer's surplus",
+     "source": "syllabus",
+     "requires": [
+      "supply_curve"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "production_cost_profit",
+   "name": "Theory of Production, Theory of Cost and Profit Maximization",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "production_function",
+     "name": "Production function: inputs and output",
+     "source": "inferred"
+    },
+    {
+     "id": "diminishing_marginal_product",
+     "name": "Marginal product and diminishing returns to an input",
+     "source": "inferred",
+     "requires": [
+      "production_function"
+     ]
+    },
+    {
+     "id": "cost_concepts",
+     "name": "Fixed, variable, total, average and marginal cost",
+     "source": "syllabus",
+     "requires": [
+      "diminishing_marginal_product"
+     ]
+    },
+    {
+     "id": "u_shaped_cost_curves",
+     "name": "Why average and marginal cost curves are U-shaped",
+     "source": "inferred",
+     "requires": [
+      "cost_concepts"
+     ]
+    },
+    {
+     "id": "profit_maximisation_rule",
+     "name": "Profit maximisation where marginal revenue equals marginal cost",
+     "source": "syllabus",
+     "requires": [
+      "cost_concepts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "markets_systems_government",
+   "name": "Markets: Alternative Economic Systems and Government",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "alternative_economic_systems",
+     "name": "Market, command and mixed economic systems",
+     "source": "syllabus"
+    },
+    {
+     "id": "government_and_markets",
+     "name": "Government intervention and market failure",
+     "source": "syllabus"
+    },
+    {
+     "id": "price_ceilings_floors",
+     "name": "Price ceilings and price floors in a market",
+     "source": "inferred",
+     "requires": [
+      "market_equilibrium"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measuring_economy_india",
+   "name": "Measuring the Economy: how India does it",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "gdp_definition",
+     "name": "Gross domestic product: definition and what it measures",
+     "source": "syllabus"
+    },
+    {
+     "id": "gdp_three_approaches",
+     "name": "Production, income and expenditure approaches to GDP",
+     "source": "inferred",
+     "requires": [
+      "gdp_definition"
+     ]
+    },
+    {
+     "id": "india_national_income",
+     "name": "How India compiles its national income accounts",
+     "source": "syllabus",
+     "requires": [
+      "gdp_three_approaches"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aggregate_demand_supply",
+   "name": "Aggregate Demand and Supply, Price Adjustment Mechanisms",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "aggregate_demand_curve",
+     "name": "Aggregate demand and its components: consumption, investment, government, net exports",
+     "source": "syllabus"
+    },
+    {
+     "id": "aggregate_supply",
+     "name": "Aggregate supply in the short run and the long run",
+     "source": "syllabus"
+    },
+    {
+     "id": "macro_equilibrium",
+     "name": "Short-run macroeconomic equilibrium",
+     "source": "inferred",
+     "requires": [
+      "aggregate_demand_curve",
+      "aggregate_supply"
+     ]
+    },
+    {
+     "id": "price_adjustment_mechanism",
+     "name": "Price adjustment toward macroeconomic equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "macro_equilibrium"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fiscal_inflation_unemployment",
+   "name": "Fiscal Policy, Inflation and Unemployment",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fiscal_policy_tools",
+     "name": "Fiscal policy: government spending and taxation",
+     "source": "syllabus"
+    },
+    {
+     "id": "inflation_definition",
+     "name": "Inflation: a sustained rise in the general price level",
+     "source": "syllabus"
+    },
+    {
+     "id": "inflation_causes",
+     "name": "Demand-pull and cost-push inflation",
+     "source": "inferred",
+     "requires": [
+      "inflation_definition",
+      "aggregate_supply"
+     ]
+    },
+    {
+     "id": "unemployment_definition",
+     "name": "Unemployment: labour force, unemployment rate and types",
+     "source": "syllabus"
+    },
+    {
+     "id": "phillips_curve",
+     "name": "Inflation and unemployment trade-off (Phillips curve)",
+     "source": "inferred",
+     "requires": [
+      "inflation_causes",
+      "unemployment_definition"
+     ]
+    }
+   ]
+  }
+ ]
+}

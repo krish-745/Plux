@@ -1,0 +1,247 @@
+{
+ "course_id": "HSX68",
+ "course_name": "Public Finance and Policy",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "public_economics_intro",
+   "name": "Introduction to public economics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "public_economics_scope",
+     "name": "Nature, scope and significance of public economics",
+     "source": "syllabus"
+    },
+    {
+     "id": "government_unitary_federal",
+     "name": "Unitary and federal forms of government",
+     "source": "syllabus"
+    },
+    {
+     "id": "federal_tiers_central_state_local",
+     "name": "Central, state and local tiers in a federal system",
+     "source": "syllabus"
+    },
+    {
+     "id": "government_economic_functions",
+     "name": "Allocation, distribution and stabilization as economic functions of government",
+     "source": "syllabus"
+    },
+    {
+     "id": "government_regulatory_functions",
+     "name": "Regulatory functions of government and their economic significance",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "federal_finance",
+   "name": "Federal Finance",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "federal_finance_layers",
+     "name": "Layers of government finance in a federation",
+     "source": "syllabus"
+    },
+    {
+     "id": "intergovernmental_transfers",
+     "name": "Intergovernmental transfers between central and state governments",
+     "source": "syllabus"
+    },
+    {
+     "id": "horizontal_vertical_equity",
+     "name": "Horizontal and vertical equity in transfers",
+     "source": "syllabus"
+    },
+    {
+     "id": "unconditional_conditional_grants",
+     "name": "Unconditional versus conditional grants",
+     "source": "syllabus"
+    },
+    {
+     "id": "tied_matching_grants",
+     "name": "Tied and matching grants",
+     "source": "syllabus"
+    },
+    {
+     "id": "grant_merits_demerits",
+     "name": "Merits and demerits of grant types",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "public_goods_public_sector",
+   "name": "Public Goods and Public Sector",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "public_goods_nonrival_nonexcludable"
+    },
+    {
+     "id": "national_local_public_goods",
+     "name": "National versus local public goods",
+     "source": "syllabus"
+    },
+    {
+     "id": "public_good_provision_level",
+     "name": "Determining the level of provision of a public good",
+     "source": "syllabus"
+    },
+    {
+     "id": "public_good_vertical_summation",
+     "name": "Pricing public goods by vertical summation of demand",
+     "source": "syllabus",
+     "requires": [
+      "demand_curve"
+     ]
+    },
+    {
+     "id": "provision_vs_production",
+     "name": "Provision versus production of public goods",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "externality_merit_club_goods",
+   "name": "Externality, merit goods and club goods",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "externalities_inefficiency"
+    },
+    {
+     "id": "social_private_costs_benefits",
+     "name": "Social versus private costs and benefits",
+     "source": "syllabus",
+     "requires": [
+      "externalities_inefficiency"
+     ]
+    },
+    {
+     "id": "merit_goods",
+     "name": "Merit goods and why government provides them",
+     "source": "syllabus"
+    },
+    {
+     "id": "club_goods",
+     "name": "Club goods and excludable public goods",
+     "source": "syllabus"
+    },
+    {
+     "id": "market_failure_public_provision",
+     "name": "Market failure and the case for public provision",
+     "source": "syllabus",
+     "requires": [
+      "market_failure_causes"
+     ]
+    },
+    {
+     "id": "carbon_pricing_global_warming",
+     "name": "Government response to global warming: pricing carbon emissions",
+     "source": "syllabus",
+     "requires": [
+      "externalities_inefficiency"
+     ]
+    },
+    {
+     "id": "health_insurance_public_private",
+     "name": "Government versus private health insurance",
+     "source": "syllabus",
+     "requires": [
+      "market_failure_public_provision"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "government_budget_policy",
+   "name": "Government Budget and Policy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "budget_structure",
+     "name": "Structure of the government budget",
+     "source": "syllabus"
+    },
+    {
+     "id": "budget_receipts_expenditure",
+     "name": "Government receipts and expenditure",
+     "source": "syllabus"
+    },
+    {
+     "id": "current_capital_account",
+     "name": "Current and capital accounts in the budget",
+     "source": "syllabus"
+    },
+    {
+     "id": "balanced_surplus_deficit_budget",
+     "name": "Balanced, surplus and deficit budgets",
+     "source": "syllabus"
+    },
+    {
+     "id": "budget_deficit_vs_fiscal_deficit",
+     "name": "Budget deficit versus fiscal deficit",
+     "source": "syllabus",
+     "requires": [
+      "current_capital_account"
+     ]
+    },
+    {
+     "id": "functional_classification_budget",
+     "name": "Functional classification of the budget",
+     "source": "syllabus"
+    },
+    {
+     "id": "revenue_deficit",
+     "name": "Revenue deficit",
+     "source": "syllabus",
+     "requires": [
+      "current_capital_account"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tax_structure_distribution_stabilization",
+   "name": "Tax Structure, Distribution and Stabilization",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "direct_indirect_taxes",
+     "name": "Direct and indirect taxes",
+     "source": "syllabus"
+    },
+    {
+     "id": "progressive_regressive_tax",
+     "name": "Progressive, proportional and regressive tax structures",
+     "source": "syllabus"
+    },
+    {
+     "id": "individual_income_tax_rates",
+     "name": "Setting income tax rates for individuals",
+     "source": "syllabus"
+    },
+    {
+     "id": "corporate_income_tax_rates",
+     "name": "Setting income tax rates for corporations",
+     "source": "syllabus"
+    },
+    {
+     "ref": "fiscal_policy_tools"
+    },
+    {
+     "id": "social_security_vs_private_retirement",
+     "name": "Social Security versus private retirement savings accounts",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

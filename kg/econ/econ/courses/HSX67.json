@@ -1,0 +1,246 @@
+{
+ "course_id": "HSX67",
+ "course_name": "Institutional Economics",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "inst_nie_property_rights",
+   "name": "The New Institutional Economics and property rights",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "inst_nie_rules_of_game",
+     "name": "Institutions as the rules of the game",
+     "source": "syllabus"
+    },
+    {
+     "id": "inst_property_rights_origins",
+     "name": "Origins of property rights: where it all began",
+     "source": "syllabus"
+    },
+    {
+     "id": "inst_property_rights_historical",
+     "name": "Property rights on historical frontiers",
+     "source": "syllabus"
+    },
+    {
+     "id": "inst_property_rights_current",
+     "name": "Property rights on current frontiers: why we do not get it right",
+     "source": "syllabus",
+     "requires": [
+      "property_rights_investment"
+     ]
+    },
+    {
+     "ref": "coase_theorem"
+    }
+   ]
+  },
+  {
+   "id": "inst_firm_boundaries",
+   "name": "Why firms exist: transaction costs, technology and strategy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "inst_why_firms_exist",
+     "name": "Why do firms exist: the NIE answer",
+     "source": "syllabus"
+    },
+    {
+     "ref": "transaction_cost_theory"
+    },
+    {
+     "ref": "firm_boundaries_make_or_buy"
+    },
+    {
+     "id": "inst_technology_firm_boundaries",
+     "name": "Technology and the boundaries of the firm",
+     "source": "syllabus",
+     "requires": [
+      "firm_boundaries_make_or_buy"
+     ]
+    },
+    {
+     "id": "inst_vertical_integration_strategy",
+     "name": "Vertical integration as a business strategy",
+     "source": "inferred",
+     "requires": [
+      "firm_boundaries_make_or_buy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inst_agri_contracts_welfare",
+   "name": "Transaction costs and contracts in agriculture, and the welfare state",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "inst_transaction_costs_agriculture",
+     "name": "Transaction costs in agricultural exchange",
+     "source": "syllabus"
+    },
+    {
+     "ref": "sharecropping_tenancy"
+    },
+    {
+     "id": "inst_agri_contract_risk_incentives",
+     "name": "Risk sharing versus incentives in agricultural contracts",
+     "source": "inferred"
+    },
+    {
+     "id": "inst_welfare_state_growth",
+     "name": "Agricultural contracts and the growth of the welfare state",
+     "source": "syllabus"
+    },
+    {
+     "id": "inst_social_insurance_contracts",
+     "name": "Social insurance as a long-term contract",
+     "source": "inferred",
+     "requires": [
+      "inst_welfare_state_growth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inst_norms_contracts",
+   "name": "Norms and contracts",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "inst_norms_informal_constraints",
+     "name": "Norms as informal constraints on exchange",
+     "source": "syllabus"
+    },
+    {
+     "ref": "contract_economic_theory"
+    },
+    {
+     "ref": "outsourcing_incomplete_contracts"
+    },
+    {
+     "id": "inst_norm_enforcement_reputation",
+     "name": "Enforcing contracts through norms and reputation",
+     "source": "inferred",
+     "requires": [
+      "inst_norms_informal_constraints"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inst_organization_bureaucracy_state",
+   "name": "Economic organization, bureaucracy and the state",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "inst_economic_organization_forms",
+     "name": "Forms of economic organization: markets, firms and hierarchies",
+     "source": "syllabus"
+    },
+    {
+     "id": "inst_bureaucracy_structure",
+     "name": "Bureaucracy as an organizational form",
+     "source": "syllabus"
+    },
+    {
+     "id": "inst_government_as_organization",
+     "name": "The state and government as organizations",
+     "source": "syllabus"
+    },
+    {
+     "id": "inst_agency_problems_bureaucracy",
+     "name": "Agency problems inside bureaucracies",
+     "source": "inferred",
+     "requires": [
+      "inst_bureaucracy_structure"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inst_law_organization",
+   "name": "Law, economics and organization",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "law_econ_analysis_of_law"
+    },
+    {
+     "ref": "legal_concept_property"
+    },
+    {
+     "ref": "property_protection"
+    },
+    {
+     "id": "inst_law_organization_rules",
+     "name": "How legal rules shape organizations and exchange",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "inst_regulation",
+   "name": "Regulation",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "regulation_market_failure"
+    },
+    {
+     "ref": "command_and_control_vs_market"
+    },
+    {
+     "id": "inst_regulation_design",
+     "name": "Designing regulation: rules, enforcement and institutions",
+     "source": "syllabus",
+     "requires": [
+      "regulation_market_failure"
+     ]
+    },
+    {
+     "id": "inst_regulatory_capture",
+     "name": "Regulatory capture by interest groups",
+     "source": "inferred",
+     "requires": [
+      "inst_regulation_design"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inst_empirical",
+   "name": "Empirical institutional economics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "inst_institutions_prosperity_evidence",
+     "name": "Institutions and prosperity: cross-country evidence",
+     "source": "syllabus"
+    },
+    {
+     "id": "inst_institutional_case_studies",
+     "name": "Case studies of weak or inefficient institutions",
+     "source": "syllabus"
+    },
+    {
+     "id": "inst_measuring_institutions",
+     "name": "Measuring institutions with indicators and proxies",
+     "source": "inferred"
+    },
+    {
+     "id": "inst_institutional_hypothesis_tests",
+     "name": "Testing institutional hypotheses with regression",
+     "source": "inferred",
+     "requires": [
+      "inst_measuring_institutions"
+     ]
+    }
+   ]
+  }
+ ]
+}
