@@ -96,9 +96,9 @@ def test_seed_has_slots_and_ltpc():
     assert ("cse", "DE-I", "CSX29") in slots and ("aids", "IDE-I", "PHX03") in slots  # PHX03 lives in kg/common
     every = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(REPO.glob("kg/*/*/program.json"))]
     want = {(p["program_id"], s, c) for p in every for s, cs in p["electives"].items() for c in cs}
-    assert slots | {(p, s, c) for p, s, c, _ in section("me", "kg_programme_slots")} == want
+    assert slots | {(p, s, c) for g in ("me", "econ") for p, s, c, _ in section(g, "kg_programme_slots")} == want
     assert not section("common", "kg_programme_slots")
-    ltpc = {r[0]: r[10] for g in ("cs", "me", "common") for r in section(g, "kg_courses")}
+    ltpc = {r[0]: r[10] for g in ("cs", "me", "econ", "common") for r in section(g, "kg_courses")}
     assert ltpc["CSX29"] == "3-0-0-3" and all(v != r"\N" for k, v in ltpc.items() if not k.startswith(("x_", "des_", "fnd_")))
 
 
