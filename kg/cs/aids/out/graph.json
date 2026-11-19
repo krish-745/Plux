@@ -55527,6 +55527,468 @@
       "status": "proposed"
     },
     {
+      "id": "n_mex03_2a8bf4_225f2d69",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Casting process introduction and definition",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_6f15ee59",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Mould terminology: flask, core, gate, riser",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_becc38d6",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Sand casting steps and pattern functions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_113383f1",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Types of patterns",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_5d78fed9",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Pattern allowances and alloy solidification",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_3499de01",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Moulding sand types and properties",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_2a8bf4_c56cc271",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Moulding sand composition and moisture",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3afeea_7204162b",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Lathe introduction and classification",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3afeea_5945122a",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Lathe tool-work motions and size",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3afeea_a86db68b",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Turning operations: straight and step turning",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3afeea_b0f9b948",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Thread cutting principle and exercise questions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_4f32f3e0",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Sheet metal processes and terminology",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_72f52f19",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Punch, die and clearance: cutting analysis",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_c06503fe",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Perforating, notching, slitting and trimming",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_48c527c3",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Shaving, squeezing, coining and spinning",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_ca6bec49",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Hand tools for marking and cutting",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_ad39948a",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Rectangular box with lid job",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_ab6d5483",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Soldering: solders, tools, capillary action, safety",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_b1b8015f",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Soldering defects and applications",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_3db2e9_2221933b",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Welding, soldering and brazing comparison",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_4da032_ff01ca27",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "CNC offsets, program start and profile example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_4da032_94c6d230",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "G and M code milling program example",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_4f4cd7_e762df2d",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Indexing head and indexing mechanism",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_5bb4ea_7ca8a449",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Five basic weld joint designs",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_808b9e_53332a3d",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Sheet metal marking, cutting and holding tools",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_808b9e_78fc6c87",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Sheet metal operations, procedure and merits",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_8e7a91_bbf0e6d7",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Moulding tools: shovel, rammer, trowel",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_8e7a91_eeb78e93",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Gating layout, casting terminology and sand",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_8e7a91_27cb7876",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Completing the sand mould procedure",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_afcdae97",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Green sand casting materials and equipment",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_6bffaa17",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Steps of the casting process",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_9ab166f6",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Casting terminology: gate, riser, sprue",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_dcf763e2",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Pattern types, materials and allowances",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_e1ef331e",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Solidification shrinkage and riser design",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_3c509c2f",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Moulding sand composition and binders",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_1feea77d",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Gating system types for castings",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_9706fc_b3914026",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Casting defect figures and impurity prevention",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_d839020d",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Casting defect categories overview",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_e04137c7",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Mismatch and mould shift defect",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_7996eddb",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Misrun and cold shut defects",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_a4533e8a",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Shrinkage cavity defect and remedies",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_89b253be",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Blow holes from mould gases",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_2bdb668b",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Porosity from trapped gas",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_21851fc6",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Inclusions in cast metal",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_3c42dc47",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Hot tears and hot cracking",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_00756ae3",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Metal penetration into sand",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_780cc1ad",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Pin holes from gas cavities",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_5f224fce",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Swell from localized metal pressure",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_338c3e94",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Drop defect from cope fall",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_3c613788",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Fins and flashes at parting line",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_a2122b51",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Rat tails and buckles in sand",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_e9fb52e4",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Warpage from uneven solidification",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_7408bbe8",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Cracked casting from solid shrinkage",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_f6a36b89",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Bent or twisted casting from cooling",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_fddc5a89",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Open blows and blow holes",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_d262ceb3",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Fusion of sand onto casting",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_e07e02b9",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Runout of molten metal",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_a5555b_b984caeb",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Crack from locked stresses",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c3d666_e81b083a",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Bolt machining objectives and operations",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c3d666_f3bd97c3",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Lathe procedure for turning and threading",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c3d666_9014f286",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Milling indexing and machine specifications",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c48d2f_c0d28230",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Arc welding objective, process and equipment",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c48d2f_acf40eff",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "V-butt arc welding procedure and precautions",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c50365_75df021f",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Machine and work coordinate systems",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c50365_5ccf8e13",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "CNC program input and address letters",
+      "status": "proposed"
+    },
+    {
+      "id": "n_mex03_c50365_9d2e6c28",
+      "type": "note",
+      "course_id": "MEX03",
+      "title": "Important G and M codes with example",
+      "status": "proposed"
+    },
+    {
       "id": "n_mex04_699a1f_ef3f23f0",
       "type": "note",
       "course_id": "MEX04",
@@ -129329,6 +129791,594 @@
       "type": "covers",
       "to": "picard_iteration",
       "w": 0.5
+    },
+    {
+      "from": "n_mex03_2a8bf4_225f2d69",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_2a8bf4_6f15ee59",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_2a8bf4_becc38d6",
+      "type": "covers",
+      "to": "wood_pattern_making",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_2a8bf4_becc38d6",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_2a8bf4_113383f1",
+      "type": "covers",
+      "to": "wood_pattern_making",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_2a8bf4_5d78fed9",
+      "type": "covers",
+      "to": "wood_pattern_making",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_2a8bf4_5d78fed9",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_2a8bf4_3499de01",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_2a8bf4_c56cc271",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_3afeea_7204162b",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_3afeea_5945122a",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_3afeea_a86db68b",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3afeea_b0f9b948",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3db2e9_4f32f3e0",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_3db2e9_72f52f19",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3db2e9_c06503fe",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_3db2e9_48c527c3",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_3db2e9_ca6bec49",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_3db2e9_ad39948a",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_3db2e9_ad39948a",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_3db2e9_ab6d5483",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3db2e9_b1b8015f",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_3db2e9_2221933b",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_4da032_ff01ca27",
+      "type": "covers",
+      "to": "cnc_setup_offsets",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_4da032_ff01ca27",
+      "type": "covers",
+      "to": "cnc_profile_job",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_4da032_94c6d230",
+      "type": "covers",
+      "to": "cnc_g_m_codes",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_4da032_94c6d230",
+      "type": "covers",
+      "to": "cnc_setup_offsets",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_4f4cd7_e762df2d",
+      "type": "covers",
+      "to": "milling_indexing",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_5bb4ea_7ca8a449",
+      "type": "covers",
+      "to": "weld_joint_types",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_808b9e_53332a3d",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_808b9e_53332a3d",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_808b9e_78fc6c87",
+      "type": "covers",
+      "to": "sheet_development_cutting",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_808b9e_78fc6c87",
+      "type": "covers",
+      "to": "soldering",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_8e7a91_bbf0e6d7",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_8e7a91_eeb78e93",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_8e7a91_27cb7876",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_9706fc_afcdae97",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_9706fc_6bffaa17",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_9706fc_6bffaa17",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_9706fc_9ab166f6",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_9706fc_dcf763e2",
+      "type": "covers",
+      "to": "wood_pattern_making",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_9706fc_e1ef331e",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_9706fc_3c509c2f",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_9706fc_1feea77d",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.5
+    },
+    {
+      "from": "n_mex03_9706fc_b3914026",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_9706fc_b3914026",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_a5555b_d839020d",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 1.0
+    },
+    {
+      "from": "n_mex03_a5555b_e04137c7",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_a5555b_e04137c7",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_a5555b_7996eddb",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_a5555b_7996eddb",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_a5555b_a4533e8a",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_a4533e8a",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_89b253be",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_89b253be",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_2bdb668b",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_2bdb668b",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_21851fc6",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_21851fc6",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_3c42dc47",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_3c42dc47",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_00756ae3",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_00756ae3",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_780cc1ad",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_780cc1ad",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_5f224fce",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_5f224fce",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_338c3e94",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_338c3e94",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_3c613788",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_3c613788",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_a2122b51",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_a2122b51",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_e9fb52e4",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_e9fb52e4",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_7408bbe8",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_7408bbe8",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_f6a36b89",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_f6a36b89",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_fddc5a89",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_fddc5a89",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_d262ceb3",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_a5555b_d262ceb3",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.3
+    },
+    {
+      "from": "n_mex03_a5555b_e07e02b9",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_e07e02b9",
+      "type": "covers",
+      "to": "sand_moulding",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_a5555b_b984caeb",
+      "type": "covers",
+      "to": "casting_defects",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_a5555b_b984caeb",
+      "type": "covers",
+      "to": "melting_pouring_solidification",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_c3d666_e81b083a",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_c3d666_e81b083a",
+      "type": "covers",
+      "to": "milling_indexing",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_c3d666_f3bd97c3",
+      "type": "covers",
+      "to": "lathe_operations",
+      "w": 1.0
+    },
+    {
+      "from": "n_mex03_c3d666_9014f286",
+      "type": "covers",
+      "to": "milling_indexing",
+      "w": 0.8
+    },
+    {
+      "from": "n_mex03_c48d2f_c0d28230",
+      "type": "covers",
+      "to": "weld_joint_types",
+      "w": 0.4
+    },
+    {
+      "from": "n_mex03_c48d2f_acf40eff",
+      "type": "covers",
+      "to": "weld_joint_types",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_c50365_75df021f",
+      "type": "covers",
+      "to": "cnc_setup_offsets",
+      "w": 0.6
+    },
+    {
+      "from": "n_mex03_c50365_75df021f",
+      "type": "covers",
+      "to": "cnc_g_m_codes",
+      "w": 0.2
+    },
+    {
+      "from": "n_mex03_c50365_5ccf8e13",
+      "type": "covers",
+      "to": "cnc_g_m_codes",
+      "w": 0.9
+    },
+    {
+      "from": "n_mex03_c50365_9d2e6c28",
+      "type": "covers",
+      "to": "cnc_g_m_codes",
+      "w": 0.7
+    },
+    {
+      "from": "n_mex03_c50365_9d2e6c28",
+      "type": "covers",
+      "to": "cnc_profile_job",
+      "w": 0.3
     },
     {
       "from": "n_mex04_699a1f_ef3f23f0",

@@ -1,0 +1,4130 @@
+[
+ {
+  "id": "n_csx17_01cc6e_a26304d3",
+  "course_id": "CSX17",
+  "from_source": "src_01cc6e212243",
+  "title": "Data munging defined",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_01cc6e_8fa71262",
+  "course_id": "CSX17",
+  "from_source": "src_01cc6e212243",
+  "title": "Where data comes from",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_01cc6e_46207ae8",
+  "course_id": "CSX17",
+  "from_source": "src_01cc6e212243",
+  "title": "Cleaning raw data and artifacts",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "data_cleaning_pandas",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_01cc6e_2c710331",
+  "course_id": "CSX17",
+  "from_source": "src_01cc6e212243",
+  "title": "Unifying units, names, dates and money",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "data_cleaning_pandas",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_01cc6e_da211ffc",
+  "course_id": "CSX17",
+  "from_source": "src_01cc6e212243",
+  "title": "Imputing missing values",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "data_cleaning_pandas",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_01cc6e_7b60a08c",
+  "course_id": "CSX17",
+  "from_source": "src_01cc6e212243",
+  "title": "Outlier detection in data",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "data_cleaning_pandas",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_2f46a848",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Comments, names and indentation",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_9174422a",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Booleans, truthiness and logical operators",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_613aaed9",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Numbers and string operations",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_de1f60f1",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Tuples: indexing, joining, membership",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_ba2d1a58",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Sets and set operations",
+  "pages": [
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_27063b72",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Dictionaries: read, update, remove",
+  "pages": [
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_acfaea6c",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Lists: indexing, mutation and methods",
+  "pages": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_084c4d2f",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "List exercise with append and insert",
+  "pages": [
+   48,
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_3a177614",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Checking and converting variable types",
+  "pages": [
+   52,
+   53,
+   54,
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_8e125537",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "if, elif, else and ternary expressions",
+  "pages": [
+   58,
+   59,
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_c7a77089",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "For loops over collections, with break",
+  "pages": [
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_9ef9ea3c",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "continue, range() and for-else",
+  "pages": [
+   72,
+   73,
+   74,
+   75,
+   76
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_955b4b65",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "while loops with break, continue, else",
+  "pages": [
+   77,
+   78,
+   79,
+   80
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_7c4212b0",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Nested loops and credit exercise",
+  "pages": [
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_c3586d4a",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Functions: defaults, return and input",
+  "pages": [
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_38c66c38",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Importing variables from a module",
+  "pages": [
+   97
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_06e9829a",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Primality check exercise with sqrt",
+  "pages": [
+   98,
+   99
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_f99911ef",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Core Python libraries for data science",
+  "pages": [
+   100
+  ],
+  "covers": [
+   {
+    "skill": "numpy_arrays",
+    "w": 0.3
+   },
+   {
+    "skill": "pandas_dataframes",
+    "w": 0.3
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_9b65bf89",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Python classes, objects and self",
+  "pages": [
+   101,
+   102,
+   103,
+   104,
+   105,
+   106
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_f0666666",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Stacks: LIFO class and exercises",
+  "pages": [
+   107,
+   108,
+   109,
+   110,
+   111,
+   112
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_961d3ff0",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Queues: FIFO class and exercises",
+  "pages": [
+   113,
+   114,
+   115,
+   116,
+   117,
+   118
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_66957f63",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Linked list concept and nodes",
+  "pages": [
+   119
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_0c473dd7",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "LinkedList class: insert, search, delete",
+  "pages": [
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_4e6ea0_ecc5a2cd",
+  "course_id": "CSX17",
+  "from_source": "src_4e6ea094dd04",
+  "title": "Linked list exercise: reversing a list",
+  "pages": [
+   127,
+   128,
+   129
+  ],
+  "covers": [
+   {
+    "skill": "python_basics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_716542_cdaa178c",
+  "course_id": "CSX17",
+  "from_source": "src_716542c85d13",
+  "title": "Why data matters and what it enables",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_716542_530070ec",
+  "course_id": "CSX17",
+  "from_source": "src_716542c85d13",
+  "title": "Where data comes from and datafication",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_716542_9fbe1bb5",
+  "course_id": "CSX17",
+  "from_source": "src_716542c85d13",
+  "title": "What data science is and skill sets",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_716542_5ae4ca88",
+  "course_id": "CSX17",
+  "from_source": "src_716542c85d13",
+  "title": "Data scientist mindset and asking good questions",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_716542_893edaa1",
+  "course_id": "CSX17",
+  "from_source": "src_716542c85d13",
+  "title": "Questions about sports and demographic data",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_716542_a87b7ca8",
+  "course_id": "CSX17",
+  "from_source": "src_716542c85d13",
+  "title": "Questions about movie data",
+  "pages": [
+   33
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_716542_e902d294",
+  "course_id": "CSX17",
+  "from_source": "src_716542c85d13",
+  "title": "NYC taxi data and driver questions",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_321dd0b9",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Random variables as functions on outcomes",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.5
+   },
+   {
+    "skill": "probability_axioms",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_b6d20278",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Random variable examples, exercises and types",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.4
+   },
+   {
+    "skill": "simulating_distributions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_cf1b7527",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Variance and standard deviation with practice",
+  "pages": [
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_acd23544",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Discrete probability distributions and PMF",
+  "pages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.6
+   },
+   {
+    "skill": "probability_axioms",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_66f56f2f",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "PMF example table and CDF",
+  "pages": [
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.5
+   },
+   {
+    "skill": "cdf",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_9b7b5d79",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Worked PMF examples: ships and dice",
+  "pages": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.6
+   },
+   {
+    "skill": "probability_axioms",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_3b18cfc1",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Joint probability distribution definition",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_3cf4785d",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Joint pens example with code",
+  "pages": [
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.4
+   },
+   {
+    "skill": "simulating_distributions",
+    "w": 0.3
+   },
+   {
+    "skill": "numpy_arrays",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_b58bea91",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Joint density and marginal distributions",
+  "pages": [
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_b436f393",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Marginal distribution examples and code",
+  "pages": [
+   45,
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.4
+   },
+   {
+    "skill": "numpy_arrays",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_ddb9a166",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Discrete uniform distribution and its moments",
+  "pages": [
+   49,
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.3
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_6ce8200e",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Bernoulli trials and binomial distribution",
+  "pages": [
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_72058b1d",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Binomial probabilities, mean and variance",
+  "pages": [
+   55,
+   56,
+   57,
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.7
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_3ac1c3ec",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Simulating and applying binomial draws",
+  "pages": [
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "simulating_distributions",
+    "w": 0.5
+   },
+   {
+    "skill": "binomial_distribution",
+    "w": 0.2
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_28c336a0",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "How n and p shape the binomial",
+  "pages": [
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_3402e2ab",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Symmetric binomial shapes for large n",
+  "pages": [
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_5517adfc",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Multinomial distribution definition and example",
+  "pages": [
+   67,
+   68,
+   69
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_ba13a079",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Simulating multinomial counts and plotting",
+  "pages": [
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "simulating_distributions",
+    "w": 0.7
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_fe09e158",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Negative binomial: trials until k successes",
+  "pages": [
+   72,
+   73,
+   74,
+   75,
+   76
+  ],
+  "covers": [
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_3a2b20e3",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Simulating negative binomial draws",
+  "pages": [
+   77,
+   78
+  ],
+  "covers": [
+   {
+    "skill": "simulating_distributions",
+    "w": 0.6
+   },
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_ff41a84e",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Geometric distribution and simulated first success",
+  "pages": [
+   79,
+   80,
+   81,
+   82
+  ],
+  "covers": [
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.5
+   },
+   {
+    "skill": "simulating_distributions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_c819b7f6",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Uniform distribution density and example",
+  "pages": [
+   83,
+   84,
+   85
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_1d74e1ed",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Normal distribution pdf and properties",
+  "pages": [
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.8
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_89fe23a5",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Normal curve areas and 68-95-99.7 rule",
+  "pages": [
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_e15eaf32",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "68-95-99.7 rule with real data",
+  "pages": [
+   102,
+   103,
+   104,
+   105,
+   106
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_92abfe76",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "SAT example and standard normal Z",
+  "pages": [
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_0d6425e9",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Z-table lookups and practice problem",
+  "pages": [
+   114,
+   115
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_177fc802",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Worked answers to normal problems",
+  "pages": [
+   116,
+   117,
+   118,
+   119,
+   120,
+   121
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_bf38c037",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Normal model for gauges and data checks",
+  "pages": [
+   122,
+   123,
+   124,
+   125
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_00352d9e",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Normal approximation to binomial: thumb rule",
+  "pages": [
+   126,
+   127,
+   128,
+   129,
+   130,
+   131
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "binomial_distribution",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_6a38dfe5",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Continuity correction for binomial approximation",
+  "pages": [
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.4
+   },
+   {
+    "skill": "binomial_distribution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_e17baf44",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Applying normal approximation to binomial",
+  "pages": [
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "binomial_distribution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_a9aa09e7",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Gamma function and its properties",
+  "pages": [
+   147,
+   148
+  ],
+  "covers": [
+   {
+    "skill": "beta_gamma",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_6fd9e013",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Exponential distribution from Poisson waiting times",
+  "pages": [
+   149,
+   150,
+   151,
+   152,
+   153
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.7
+   },
+   {
+    "skill": "poisson_distribution",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_4661e38b",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Gamma distribution pdf and shapes",
+  "pages": [
+   154,
+   155,
+   156
+  ],
+  "covers": [
+   {
+    "skill": "beta_gamma",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_0d0eb527",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Gamma waiting times and chi-squared distribution",
+  "pages": [
+   157,
+   158,
+   159
+  ],
+  "covers": [
+   {
+    "skill": "beta_gamma",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_77ffd6e5",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Introduction to machine learning",
+  "pages": [
+   161,
+   162,
+   163,
+   164
+  ],
+  "covers": [
+   {
+    "skill": "data_science_process",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_e820d70b",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Machine learning definition and framework",
+  "pages": [
+   169,
+   170,
+   171,
+   172,
+   173
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.3
+   },
+   {
+    "skill": "data_science_process",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_a0c9d62b",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "ML categories, regression and classification",
+  "pages": [
+   174,
+   175,
+   176,
+   177,
+   178,
+   179
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_05ac6a6e",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Unsupervised learning and clusters",
+  "pages": [
+   180,
+   181,
+   182,
+   183
+  ],
+  "covers": [
+   {
+    "skill": "ds_kmeans",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_65734fca",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Linear hypothesis and cost function",
+  "pages": [
+   198
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_d80f189b",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Supervised learning: regression and classification",
+  "pages": [
+   200,
+   201
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_ba40e973",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Regression fits and classification separators",
+  "pages": [
+   202
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_13608e09",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Generalization and model complexity",
+  "pages": [
+   203
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_0b2b0664",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Unsupervised learning: clustering and reduction",
+  "pages": [
+   204,
+   205
+  ],
+  "covers": [
+   {
+    "skill": "ds_kmeans",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_pca",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_216bc549",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Feature vectors and distance measures",
+  "pages": [
+   207,
+   208,
+   209,
+   210
+  ],
+  "covers": [
+   {
+    "skill": "pandas_dataframes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_5130a605",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Nearest neighbour method basics",
+  "pages": [
+   217,
+   218,
+   219,
+   220,
+   221,
+   222
+  ],
+  "covers": [
+   {
+    "skill": "ds_knn",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_3b7b1487",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "K-nearest neighbours: voting rule",
+  "pages": [
+   223,
+   224,
+   225,
+   226
+  ],
+  "covers": [
+   {
+    "skill": "ds_knn",
+    "w": 0.8
+   },
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_5e8d3336",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "K-nearest neighbours: effect of K",
+  "pages": [
+   227,
+   228,
+   229,
+   230
+  ],
+  "covers": [
+   {
+    "skill": "ds_knn",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_d0f2359b",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "K-NN regression with small K",
+  "pages": [
+   231
+  ],
+  "covers": [
+   {
+    "skill": "ds_knn",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_32e4d133",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "K-NN regression by averaging",
+  "pages": [
+   232
+  ],
+  "covers": [
+   {
+    "skill": "ds_knn",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_da664937",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Distance methods summary and preview",
+  "pages": [
+   233,
+   234,
+   235,
+   239,
+   240,
+   241
+  ],
+  "covers": [
+   {
+    "skill": "ds_knn",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_128995ef",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "KNN code and decision boundary plot",
+  "pages": [
+   242,
+   243,
+   244
+  ],
+  "covers": [
+   {
+    "skill": "ds_knn",
+    "w": 0.5
+   },
+   {
+    "skill": "scikit_learn_workflow",
+    "w": 0.3
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_99fae7bf",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Decision tree intro: asking questions",
+  "pages": [
+   245,
+   246,
+   247
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_8a4af586",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Decision tree example on 2D data",
+  "pages": [
+   248,
+   249
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_7b09c1b8",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Real-life decision flowcharts and profit",
+  "pages": [
+   250,
+   251,
+   252
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_264b268a",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Car purchase decision tree example",
+  "pages": [
+   253,
+   254,
+   255,
+   256
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_e80a32b5",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Tennis play decision tree example",
+  "pages": [
+   257
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_a3c35480",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Building the tennis tree: outlook first",
+  "pages": [
+   258
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_1795b8c7",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Entropy and information gain",
+  "pages": [
+   259,
+   260,
+   261
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_7827f1ac",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Tennis decision tree recap",
+  "pages": [
+   264,
+   265
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_4707dfe5",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Choosing the root by information gain",
+  "pages": [
+   270,
+   271
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_ed97ffcf",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Growing the tree: next split",
+  "pages": [
+   272
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_020c5f92",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Level-two split by information gain",
+  "pages": [
+   273
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_4f7e12ab",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Level-two right node split",
+  "pages": [
+   274
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_7233b1af",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Stopping criteria and learning algorithm",
+  "pages": [
+   275,
+   276
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_e3072660",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Overfitting and decision tree pruning",
+  "pages": [
+   277,
+   278
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.5
+   },
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_0166c5c8",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Decision tree variants and trade-offs",
+  "pages": [
+   279,
+   280
+  ],
+  "covers": [
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_7d45c6ee",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Learning as regularized risk minimization",
+  "pages": [
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_bbb0416d",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Hyperplane fits and squared loss",
+  "pages": [
+   288,
+   289
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_d82fce5c",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Linear regression model in matrix form",
+  "pages": [
+   295,
+   296,
+   297,
+   298
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_469f7394",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Least squares closed-form solution",
+  "pages": [
+   299,
+   300
+  ],
+  "covers": [
+   {
+    "skill": "least_squares",
+    "w": 0.6
+   },
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_74eb27ae",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Ridge regression and weight shrinkage",
+  "pages": [
+   301,
+   302,
+   303
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_abc7c5fd",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Linear regression pros, cons and extensions",
+  "pages": [
+   306
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_af80b91c",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Unsupervised learning as reconstruction optimisation",
+  "pages": [
+   307
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_04eaed51",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Likelihood of i.i.d. data",
+  "pages": [
+   313,
+   314,
+   315,
+   316
+  ],
+  "covers": [
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_bd308f9a",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Log-likelihood and maximum likelihood",
+  "pages": [
+   317,
+   318
+  ],
+  "covers": [
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_da230105",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Parameter estimation and likelihood curves",
+  "pages": [
+   325,
+   326,
+   327,
+   328
+  ],
+  "covers": [
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_179435c1",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "MLE as negative log-likelihood minimisation",
+  "pages": [
+   329,
+   330,
+   331,
+   332,
+   333
+  ],
+  "covers": [
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_f3b6e9bc",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "MLE worked example: coin tosses",
+  "pages": [
+   334
+  ],
+  "covers": [
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_953623c2",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Priors combined with likelihood via Bayes",
+  "pages": [
+   335
+  ],
+  "covers": [
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_b5489f10",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "MAP estimation with a Beta prior",
+  "pages": [
+   336,
+   337,
+   338
+  ],
+  "covers": [
+   {
+    "skill": "beta_gamma",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_9b61e5c6",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Bayesian inference as online updating",
+  "pages": [
+   339
+  ],
+  "covers": [
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_6f91d8d8",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Probabilistic linear regression: MLE versus MAP",
+  "pages": [
+   340,
+   341,
+   342,
+   343,
+   344
+  ],
+  "covers": [
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.4
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.3
+   },
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_77adb7c4",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Choosing a model: Occam and bias-variance",
+  "pages": [
+   368,
+   369,
+   370,
+   371,
+   372,
+   373,
+   374
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_892cdca6",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Baseline models and classifier confusion matrix",
+  "pages": [
+   378,
+   379,
+   380,
+   381,
+   382,
+   383,
+   384
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_57ecd803",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Accuracy, precision, recall and F-score",
+  "pages": [
+   385,
+   386,
+   387,
+   388,
+   389,
+   390,
+   391,
+   392,
+   393
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_511912b7",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Balanced classifiers and disease example",
+  "pages": [
+   394,
+   395,
+   396,
+   397,
+   398
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_c0127702",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Confusion matrix and error types",
+  "pages": [
+   400,
+   401,
+   402,
+   403,
+   404
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.6
+   },
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_272303e8",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "ROC curves and multiclass evaluation",
+  "pages": [
+   419,
+   420
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_7445b219",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Error histograms, MSE and evaluation pipeline",
+  "pages": [
+   421,
+   422,
+   423
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_abd2505f",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Train and test splits, error measures, cross-validation",
+  "pages": [
+   424,
+   425,
+   426,
+   427,
+   428
+  ],
+  "covers": [
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_c1b3eb07",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Choosing a learning method and clustering families",
+  "pages": [
+   439,
+   440,
+   441,
+   442,
+   443,
+   444
+  ],
+  "covers": [
+   {
+    "skill": "ds_kmeans",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_30b900b7",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Association, dimensionality reduction and real-world examples",
+  "pages": [
+   445,
+   446,
+   447,
+   448,
+   449
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_ed7365ec",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "K-means imports, overview and algorithm steps",
+  "pages": [
+   450,
+   451,
+   452,
+   453
+  ],
+  "covers": [
+   {
+    "skill": "ds_kmeans",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_12e2a746",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Worked k-means examples two and three",
+  "pages": [
+   457,
+   458,
+   459,
+   460
+  ],
+  "covers": [
+   {
+    "skill": "ds_kmeans",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_365b43d4",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "K-means Python programs on blobs and iris",
+  "pages": [
+   461,
+   462,
+   463,
+   464
+  ],
+  "covers": [
+   {
+    "skill": "ds_kmeans",
+    "w": 0.6
+   },
+   {
+    "skill": "scikit_learn_workflow",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_000debb9",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Elbow method for choosing K",
+  "pages": [
+   465,
+   466,
+   467
+  ],
+  "covers": [
+   {
+    "skill": "ds_kmeans",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_2d7583db",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "DBSCAN concepts, neighbourhoods and algorithm",
+  "pages": [
+   468,
+   469,
+   470,
+   471
+  ],
+  "covers": [
+   {
+    "skill": "ds_dbscan",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_12d82415",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "DBSCAN worked example and key terms",
+  "pages": [
+   472,
+   473,
+   474
+  ],
+  "covers": [
+   {
+    "skill": "ds_dbscan",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_81ce41d9",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "DBSCAN Python on blobs and iris",
+  "pages": [
+   475,
+   476,
+   477,
+   478
+  ],
+  "covers": [
+   {
+    "skill": "ds_dbscan",
+    "w": 0.6
+   },
+   {
+    "skill": "scikit_learn_workflow",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_1da38b70",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Plotting DBSCAN clusters and choosing eps",
+  "pages": [
+   479,
+   480,
+   481
+  ],
+  "covers": [
+   {
+    "skill": "ds_dbscan",
+    "w": 0.7
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_45ea875c",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Dimensionality problem and dimension reduction",
+  "pages": [
+   484,
+   485,
+   486,
+   487
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_18d5c338",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "PCA purpose and machine learning target functions",
+  "pages": [
+   488,
+   489,
+   490,
+   491,
+   492
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_62eb95e6",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "PCA applications and scikit-learn code examples",
+  "pages": [
+   493,
+   494,
+   495,
+   496,
+   497,
+   498,
+   499
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_c007c27e",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Steps of PCA and feature standardisation",
+  "pages": [
+   500,
+   501
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_f2a9ba10",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Covariance and variance of features",
+  "pages": [
+   502,
+   503,
+   504,
+   505
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_36a4b889",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Covariance matrix example and eigendecomposition",
+  "pages": [
+   506,
+   507,
+   508,
+   509
+  ],
+  "covers": [
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.5
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_ed5b9118",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Choosing components from variance and eigenvalues",
+  "pages": [
+   510,
+   511,
+   512,
+   513,
+   514,
+   515
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.5
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_7c5dd4dd",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Principal components, PCA steps and variance share",
+  "pages": [
+   516,
+   517,
+   518,
+   519,
+   520
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.7
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_37e23379",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Worked PCA example on two features",
+  "pages": [
+   521
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.6
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_04568390",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Eigenvectors of a two-feature covariance matrix",
+  "pages": [
+   522,
+   523,
+   524
+  ],
+  "covers": [
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.5
+   },
+   {
+    "skill": "ds_pca",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_004f5d18",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Mean-adjusted projection and reconstruction with PCA",
+  "pages": [
+   525,
+   526,
+   527,
+   528
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_70ee96b6",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "PCA on gene expression and leukemia data",
+  "pages": [
+   529,
+   530,
+   531
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_8c0b8ad0",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "PCA versus ICA and ICA assumptions",
+  "pages": [
+   535,
+   536,
+   537,
+   538,
+   539,
+   540,
+   541
+  ],
+  "covers": [
+   {
+    "skill": "ds_pca",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_8dd7dca4",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "GMM motivation and K-means limits",
+  "pages": [
+   549,
+   550,
+   551
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_kmeans",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_7163041d",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "GMM as a mixture of Gaussians",
+  "pages": [
+   552,
+   553,
+   554,
+   555
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_d59feab2",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "GMM initialisation and EM steps",
+  "pages": [
+   556,
+   557,
+   558,
+   559,
+   560
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_8f4d0187",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "GMM convergence on two-cluster data",
+  "pages": [
+   561
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_858b6108",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "One-dimensional GMM example with three components",
+  "pages": [
+   562,
+   563,
+   564,
+   565,
+   566
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.8
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_27ddffbc",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Two-dimensional GMM clustering on blobs",
+  "pages": [
+   567,
+   568,
+   569
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.8
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_2f5be30e",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "GMM for bimodal feature engineering",
+  "pages": [
+   570,
+   571
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_9fc5174b",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Splitting bookstore quantity with GMM",
+  "pages": [
+   572,
+   573,
+   574
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.8
+   },
+   {
+    "skill": "pandas_dataframes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_cf22e361",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "GMM versus K-means for penguin species",
+  "pages": [
+   575,
+   576,
+   577
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.8
+   },
+   {
+    "skill": "ds_kmeans",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_45e34005",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Penguin GMM component probabilities",
+  "pages": [
+   578,
+   579,
+   580
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.8
+   },
+   {
+    "skill": "pandas_dataframes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_00572099",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "GMM for anomaly detection",
+  "pages": [
+   581,
+   582,
+   583,
+   584,
+   585
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_pca",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_94d330_ea89ff3e",
+  "course_id": "CSX17",
+  "from_source": "src_94d3308b2365",
+  "title": "Wine dataset anomaly detection with GMM",
+  "pages": [
+   586,
+   587,
+   588,
+   589,
+   590
+  ],
+  "covers": [
+   {
+    "skill": "ds_gmm",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_a40ac0_2e7d9f61",
+  "course_id": "CSX17",
+  "from_source": "src_a40ac0954877",
+  "title": "Population, sample and the sampling process",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "ds_population_sample",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_a40ac0_6f0f25f7",
+  "course_id": "CSX17",
+  "from_source": "src_a40ac0954877",
+  "title": "Sampling frames: types and problems",
+  "pages": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "ds_population_sample",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_a40ac0_4d013a32",
+  "course_id": "CSX17",
+  "from_source": "src_a40ac0954877",
+  "title": "Probability sampling and simple random sampling",
+  "pages": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "ds_population_sample",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_a40ac0_204713de",
+  "course_id": "CSX17",
+  "from_source": "src_a40ac0954877",
+  "title": "Systematic sampling with a random start",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "ds_population_sample",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_a40ac0_c179f621",
+  "course_id": "CSX17",
+  "from_source": "src_a40ac0954877",
+  "title": "Stratified sampling by strata",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "ds_population_sample",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_a40ac0_5a2a5f1d",
+  "course_id": "CSX17",
+  "from_source": "src_a40ac0954877",
+  "title": "Multistage, multiphase and cluster sampling",
+  "pages": [
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "ds_population_sample",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx17_a40ac0_6f48e942",
+  "course_id": "CSX17",
+  "from_source": "src_a40ac0954877",
+  "title": "Quota, convenience and snowball sampling",
+  "pages": [
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "ds_population_sample",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

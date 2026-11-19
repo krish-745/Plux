@@ -31,7 +31,7 @@ ROLL = re.compile(r"\b(?:1[5-9]|2\d)\d{2}\s?[A-Z]{2}\d{2,3}\b")  # batch year 15
 EMAIL = re.compile(r"[\w.+\\-]+@[\w-]+(?:\.[\w-]+)+")  # OCR markdown escapes "_" and "@" with backslashes
 TITLED = re.compile(r"\b(?:Dr|Prof|Professor)\.?\s+[A-Z][\w.]*(?:\s+[A-Z][\w.]*){0,3}")  # a titled name mid-line
 # Lab-report cover pages (2026-11-18): names sit beside roll numbers or under a header, one per line.
-ROLL_LINE = re.compile(r"(?i)\b(?:1[5-9]|2\d)\d{2}\s?[a-z]{2}\d{2,3}\b")  # any case: "2201me47" too
+ROLL_LINE = re.compile(r"(?i)\b(?:1[5-9]|2\d)\s?[\do]{2}\s?[a-z]{2}[\do]{2,3}\b")  # any case, and OCR's "o" for 0: "22 o1me23"
 NAME_HEAD = re.compile(r"(?i)^\W*(?:student\s+|group\s+|team\s+)?(?:names?|members?|submitted\s+by|prepared\s+by|presented\s+by|"
                        r"guided\s+by|under\s+the\s+(?:guidance|supervision)\s+of|instructor|faculty)\b")
 KEEP_WORDS = {"lab", "laboratory", "report", "experiment", "exp", "group", "department", "mechanical", "engineering", "of", "the",

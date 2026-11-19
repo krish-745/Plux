@@ -21,7 +21,7 @@ except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without
 HERE = Path(__file__).resolve().parent
 GRAPH = os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
 ROOT = HERE / GRAPH
-assert GRAPH in ("cs", "me", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
+assert GRAPH in ("cs", "me", "econ", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
 TEXT = WORK / "06_text"
 
 
@@ -73,13 +73,13 @@ def _json(p):
 
 def ratings():
     # kg/common items are rated once, on the cs side (tech-1, 2026-11-16); the graph's own ratings win
-    shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH == "me" else {}
+    shared = _json(WORK.parent / "cs" / "10_difficulty" / "ratings.json") if GRAPH in ("me", "econ") else {}
     return {**shared, **_json(WORK / "10_difficulty" / "ratings.json")}
 
 
 def skill_aliases():
     # kg/common skills are aliased once, in kg/cs/skill_aliases.json (tech-1, 2026-11-16)
-    shared = {k: v for k, v in _json(HERE / "cs" / "skill_aliases.json").items() if k != "_review"} if GRAPH in ("me", "common") else {}
+    shared = {k: v for k, v in _json(HERE / "cs" / "skill_aliases.json").items() if k != "_review"} if GRAPH in ("me", "econ", "common") else {}
     return {**shared, **_json(ROOT / "skill_aliases.json")}
 
 
@@ -228,16 +228,16 @@ def _loaded(conn, *graphs):
 
 
 def _clear(conn, reset, graph=None):
-    """Refuse or empty a graph (default: the active one) before a load. cs and me sit on the common graph (kg/common,
+    """Refuse or empty a graph (default: the active one) before a load. cs, me and econ sit on the common graph (kg/common,
     loaded once): they need it first, and common is never emptied under them, since that would cascade away their edges
     into it."""
     graph = graph or GRAPH
-    if graph in ("cs", "me") and not _loaded(conn, "common"):
+    if graph in ("cs", "me", "econ") and not _loaded(conn, "common"):
         raise SystemExit(f"load the common graph first (build.py --graph common --load or --load-seed): {graph} sits on it")
     if _loaded(conn, graph):
         if not reset:
             raise SystemExit(f"the {graph} graph is already loaded: refusing to overwrite admin edits (use --reset to reload)")
-        if graph == "common" and _loaded(conn, "cs", "me"):
+        if graph == "common" and _loaded(conn, "cs", "me", "econ"):
             raise SystemExit("cs or me is loaded on top of common: delete their nodes first, then reset common and reload them")
         conn.execute("DELETE FROM kg_programme_slots WHERE graph = %s", (graph,))  # cs's also point at common courses
         conn.execute("DELETE FROM kg_nodes WHERE graph = %s", (graph,))  # cascades to its kg_* rows and edges; other graphs stay
@@ -248,7 +248,7 @@ def load(conn, data, sources, reset=False):
     cs and me leave out what the common graph already holds: its nodes, and edges with both ends in it. What stays
     of a kg/common item is theirs (the few first-year questions that test only a CS skill, links to their own skills)."""
     _clear(conn, reset)
-    if GRAPH in ("cs", "me"):
+    if GRAPH in ("cs", "me", "econ"):
         have = {r[0] for r in conn.execute("SELECT id FROM kg_nodes WHERE graph = 'common'")}
         data = {k: v if k in ("documents", "slots") else [r for r in v if not (r[0] in have and r[1] in have)] if k == "edges"
                 else [r for r in v if r[0] not in have] for k, v in data.items()}
@@ -291,14 +291,14 @@ def load(conn, data, sources, reset=False):
 
 
 # --- The seed: every graph in one file (kg/seed/kg.seed.gz), so anyone can fill a database without kg/ JSON, work/ or the
-# pipeline. Graphs are written in load order (SEED_ORDER: common first, cs and me sit on it); each block holds only that
+# pipeline. Graphs are written in load order (SEED_ORDER: common first, cs, me and econ sit on it); each block holds only that
 # graph's nodes (kg_nodes.graph) and edges (kg_edges.graph, kb/migrations/010).
 # Format: gzip of blocks "\. graph <name>", each followed by sections "\. <table> <col,col,...>" and that table's rows in
 # Postgres COPY text format.
 # Rows that point at a document carry its sha256, not its uuid, so the seed loads into a database whose documents table
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
 SEED = HERE / "seed" / "kg.seed.gz"
-SEED_ORDER = ("common", "cs", "me", "founder", "design")
+SEED_ORDER = ("common", "cs", "me", "econ", "founder", "design")
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
                   " FROM documents WHERE id IN (SELECT document_id FROM kg_notes WHERE id IN {own}"

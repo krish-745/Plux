@@ -1202,7 +1202,8 @@
       "q_csx03_ese2014_024187_5b",
       "q_csx03_ese2014_024187_5d",
       "n_csx03_a12a25_a734bdc4_d1",
-      "n_csx03_a12a25_d1023b64_d1"
+      "n_csx03_a12a25_d1023b64_d1",
+      "q_csx17_ese2022_cdff1d_13"
     ],
     "graph_terminology": [
       "q_csx03_quiz2011_434010_a36",
@@ -1211,7 +1212,8 @@
       "q_csx03_ese2014_024187_5c",
       "n_csx03_a12a25_6c332825_d1",
       "n_csx03_a12a25_0ce28d5f_d1",
-      "n_csx03_a12a25_c40e63b7_d1"
+      "n_csx03_a12a25_c40e63b7_d1",
+      "q_csx17_ese2022_cdff1d_13"
     ],
     "quick_sort": [
       "q_csx03_quiz2011_434010_a37",
@@ -1872,7 +1874,9 @@
       "n_max01_d2614e_93d31b9a_d1",
       "n_max01_d2614e_aa2c554f_d1",
       "n_max02_cec4ca_2c7f434f_d1",
-      "n_max02_cec4ca_aa748c56_d1"
+      "n_max02_cec4ca_aa748c56_d1",
+      "q_csx17_ese2022_cdff1d_10",
+      "q_csx17_ese2022_cdff1d_14"
     ],
     "diagonalization": [
       "q_max01_ese2025_d21d57_8",
@@ -2000,6 +2004,12 @@
       "n_max02_f8f489_1796f09e_d1",
       "n_max02_f8f489_1adc1af7_d1",
       "n_max02_f8f489_05abff07_d1",
+      "q_csx17_ese2019_bf22ce_3_d",
+      "q_csx17_mse2019_322334_1_c",
+      "q_csx17_ese_2f7867_q14",
+      "q_csx17_other_1dda4d_22",
+      "q_csx17_quiz_e251b3_8",
+      "q_csx17_quiz_e251b3_13",
       "q_csx17_mse2024_8bff22_5",
       "q_csx17_mse2024_8bff22_14",
       "q_csx17_mse2024_8bff22_15",
@@ -2036,6 +2046,16 @@
       "n_max02_f8f489_d589309f_d1",
       "n_max02_f8f489_7d639e9c_d1",
       "n_max02_f8f489_8414641f_d1",
+      "q_csx17_ese2019_bf22ce_3_c",
+      "q_csx17_mse2019_322334_1_d",
+      "q_csx17_mse2019_322334_1_e",
+      "q_csx17_mse2019_322334_1_h",
+      "q_csx17_other_1dda4d_4",
+      "q_csx17_quiz_e251b3_6",
+      "q_csx17_quiz_e251b3_7",
+      "q_csx17_quiz_e251b3_9",
+      "q_csx17_quiz_e251b3_10",
+      "q_csx17_quiz_e251b3_14",
       "q_csx17_mse2024_8bff22_28"
     ],
     "normal_distribution": [
@@ -2069,7 +2089,9 @@
       "q_max02_ese2025_f039a7_5_b",
       "n_max02_341848_8946db6c_d1",
       "n_max02_341848_e436ce07_d1",
-      "n_max02_341848_7a157694_d1"
+      "n_max02_341848_7a157694_d1",
+      "q_csx17_ese2019_bf22ce_3_d",
+      "q_csx17_ese_2f7867_q13"
     ],
     "point_estimation_unbiased": [
       "q_max02_ese2025_f039a7_5_c",
@@ -2091,7 +2113,8 @@
       "n_max02_341848_bfa0f7de_d1",
       "n_max02_341848_a2a8df00_d1",
       "n_max02_341848_ae3740c2_d1",
-      "n_max02_341848_8946db6c_d1"
+      "n_max02_341848_8946db6c_d1",
+      "q_csx17_mse2019_322334_1_l"
     ],
     "binomial_distribution": [
       "q_max02_ese2025_f039a7_6_b",
@@ -2115,7 +2138,9 @@
       "n_max02_341848_1f7d80fa_d1",
       "n_max02_341848_a9d1f7c8_d1",
       "n_max02_341848_25340ac6_d1",
-      "n_max02_341848_0b5ce5c7_d1"
+      "n_max02_341848_0b5ce5c7_d1",
+      "q_csx17_mse2019_322334_2_b",
+      "q_csx17_ese2022_cdff1d_4"
     ],
     "test_normal_mean": [
       "q_max02_ese2025_f039a7_8",
@@ -2126,7 +2151,10 @@
       "n_max02_341848_e9645d3d_d1",
       "n_max02_341848_89c43287_d1",
       "n_max02_341848_7af5d5d6_d1",
-      "n_max02_341848_7f87529b_d1"
+      "n_max02_341848_7f87529b_d1",
+      "q_csx17_ese2019_bf22ce_1_c",
+      "q_csx17_mse2019_322334_2_b",
+      "q_csx17_ese2022_cdff1d_3"
     ],
     "confidence_intervals": [
       "q_max02_ese2025_f039a7_9_a",
@@ -2137,6 +2165,9 @@
       "n_max02_341848_71e6817f_d1",
       "n_max02_341848_be4da6fd_d1",
       "n_max02_341848_a03d4a14_d1",
+      "q_csx17_mse2019_322334_1_m",
+      "q_csx17_mse2019_322334_2_d",
+      "q_csx17_ese2022_cdff1d_5",
       "q_csx17_mse2024_8bff22_27"
     ],
     "cdf": [
@@ -2154,7 +2185,10 @@
       "n_max02_f8f489_d589309f_d1",
       "n_max02_f8f489_7d639e9c_d1",
       "n_max02_f8f489_7b1fe2ce_d1",
-      "n_max02_f8f489_30957d78_d1"
+      "n_max02_f8f489_30957d78_d1",
+      "q_csx17_mse2019_322334_1_n",
+      "q_csx17_ese2022_cdff1d_1",
+      "q_csx17_ese2022_cdff1d_2"
     ],
     "uniform_exponential": [
       "q_max02_tutorial_c31e31_21",
@@ -2192,7 +2226,8 @@
     "chi_square_tests": [
       "q_max02_tutorial_a5c18e_12",
       "q_max02_tutorial_a5c18e_13",
-      "q_max02_tutorial_a5c18e_14"
+      "q_max02_tutorial_a5c18e_14",
+      "q_csx17_ese2022_cdff1d_4"
     ],
     "ode_systems": [
       "n_max02_48e420_9d067875_d1",
@@ -2215,13 +2250,24 @@
     "probability_axioms": [
       "n_max02_f8f489_12d6f5b7_d1",
       "n_max02_f8f489_16848296_d1",
-      "n_max02_f8f489_76435d91_d1"
+      "n_max02_f8f489_76435d91_d1",
+      "q_csx17_mse2019_322334_1_b",
+      "q_csx17_ese_2f7867_q20",
+      "q_csx17_other_1dda4d_1",
+      "q_csx17_other_1dda4d_2",
+      "q_csx17_other_1dda4d_3",
+      "q_csx17_other_1dda4d_5",
+      "q_csx17_quiz_e251b3_6",
+      "q_csx17_quiz_e251b3_8"
     ],
     "conditional_probability_bayes": [
       "n_max02_f8f489_76435d91_d1",
       "n_max02_f8f489_18c548a3_d1",
       "n_max02_f8f489_8c1ae73b_d1",
-      "n_max02_f8f489_d4f88133_d1"
+      "n_max02_f8f489_d4f88133_d1",
+      "q_csx17_ese2019_bf22ce_3_a",
+      "q_csx17_ese2019_bf22ce_3_b",
+      "q_csx17_ese2019_bf22ce_3_c"
     ],
     "melting_pouring_solidification": [
       "q_mex03_quiz_e8bb33_6",
@@ -3668,7 +3714,87 @@
       "n_phx01_d22f0c_c96a0a1a_d1",
       "q_mex17_ese2023_8ce924_6"
     ],
+    "ds_linear_regression": [
+      "q_csx17_ese2019_bf22ce_1_a",
+      "q_csx17_ese2019_bf22ce_1_b",
+      "q_csx17_ese2019_bf22ce_1_c",
+      "q_csx17_ese2019_bf22ce_2_a",
+      "q_csx17_ese2019_bf22ce_2_d",
+      "q_csx17_mse2019_322334_1_a",
+      "q_csx17_mse2019_322334_1_f",
+      "q_csx17_ese2022_cdff1d_8_a",
+      "q_csx17_ese2022_cdff1d_8_b",
+      "q_csx17_ese_2f7867_27"
+    ],
+    "ds_model_evaluation": [
+      "q_csx17_ese2019_bf22ce_1_d",
+      "q_csx17_ese2019_bf22ce_2_a",
+      "q_csx17_ese2019_bf22ce_2_d",
+      "q_csx17_ese2019_bf22ce_3_e",
+      "q_csx17_ese2019_bf22ce_3_f",
+      "q_csx17_mse2019_322334_1_k",
+      "q_csx17_ese_2f7867_25",
+      "q_csx17_quiz_e251b3_26",
+      "q_csx17_quiz_e251b3_27",
+      "q_csx17_quiz_e251b3_28"
+    ],
+    "ds_naive_bayes": [
+      "q_csx17_ese2019_bf22ce_3_b",
+      "q_csx17_ese2022_cdff1d_6"
+    ],
+    "ds_decision_trees": [
+      "q_csx17_mse2019_322334_1_j",
+      "q_csx17_ese2022_cdff1d_9_a",
+      "q_csx17_ese2022_cdff1d_9_b",
+      "q_csx17_ese_2f7867_q16",
+      "q_csx17_ese_2f7867_26",
+      "q_csx17_quiz_e251b3_22",
+      "q_csx17_quiz_e251b3_23",
+      "q_csx17_quiz_e251b3_25"
+    ],
+    "central_limit_theorem": [
+      "q_csx17_mse2019_322334_2_a",
+      "q_csx17_other_1dda4d_16",
+      "q_csx17_other_1dda4d_17",
+      "q_csx17_other_1dda4d_18",
+      "q_csx17_other_1dda4d_19",
+      "q_csx17_other_1dda4d_20",
+      "q_csx17_mse2024_8bff22_13",
+      "q_csx17_mse2024_8bff22_26"
+    ],
+    "ds_kmeans": [
+      "q_csx17_mse2019_322334_2_c",
+      "q_csx17_ese2022_cdff1d_12_a",
+      "q_csx17_ese2022_cdff1d_12_b",
+      "q_csx17_ese2022_cdff1d_12_c",
+      "q_csx17_ese_2f7867_q3",
+      "q_csx17_ese_2f7867_q7",
+      "q_csx17_ese_2f7867_24"
+    ],
+    "ds_gmm": [
+      "q_csx17_ese_2f7867_q2",
+      "q_csx17_ese_2f7867_q3",
+      "q_csx17_ese_2f7867_q13",
+      "q_csx17_ese_2f7867_21"
+    ],
+    "ds_pca": [
+      "q_csx17_ese_2f7867_q5",
+      "q_csx17_ese_2f7867_q6",
+      "q_csx17_ese_2f7867_22",
+      "q_csx17_ese_2f7867_23"
+    ],
+    "ds_dbscan": [
+      "q_csx17_ese_2f7867_q10"
+    ],
+    "ds_knn": [
+      "q_csx17_ese_2f7867_q15",
+      "q_csx17_ese_2f7867_q19",
+      "q_csx17_quiz_e251b3_20",
+      "q_csx17_quiz_e251b3_21"
+    ],
     "python_basics": [
+      "q_csx17_ese_2f7867_q17",
+      "q_csx17_ese_2f7867_q18",
       "q_csx17_mse2024_b1f467_1",
       "q_csx17_mse2024_b1f467_2",
       "q_csx17_mse2024_b1f467_3",
@@ -3695,7 +3821,16 @@
       "q_csx17_mse2024_b1f467_24",
       "q_csx17_mse2024_b1f467_25"
     ],
+    "data_science_process": [
+      "q_csx17_ese_2f7867_28",
+      "q_csx17_mse2024_8bff22_1",
+      "q_csx17_mse2024_8bff22_2"
+    ],
     "data_cleaning_pandas": [
+      "q_csx17_other_1dda4d_6",
+      "q_csx17_other_1dda4d_7",
+      "q_csx17_other_1dda4d_8",
+      "q_csx17_other_1dda4d_9",
       "q_csx17_mse2024_8bff22_1",
       "q_csx17_mse2024_8bff22_2",
       "q_csx17_mse2024_8bff22_3",
@@ -3705,25 +3840,22 @@
       "q_csx17_mse2024_8bff22_7",
       "q_csx17_mse2024_8bff22_10"
     ],
-    "data_science_process": [
-      "q_csx17_mse2024_8bff22_1",
-      "q_csx17_mse2024_8bff22_2"
+    "ds_population_sample": [
+      "q_csx17_other_1dda4d_11",
+      "q_csx17_other_1dda4d_12",
+      "q_csx17_other_1dda4d_13",
+      "q_csx17_other_1dda4d_14",
+      "q_csx17_other_1dda4d_15",
+      "q_csx17_mse2024_8bff22_9",
+      "q_csx17_mse2024_8bff22_11",
+      "q_csx17_mse2024_8bff22_12",
+      "q_csx17_mse2024_8bff22_14"
     ],
     "scikit_learn_workflow": [
       "q_csx17_mse2024_8bff22_7"
     ],
     "pandas_dataframes": [
       "q_csx17_mse2024_8bff22_8"
-    ],
-    "ds_population_sample": [
-      "q_csx17_mse2024_8bff22_9",
-      "q_csx17_mse2024_8bff22_11",
-      "q_csx17_mse2024_8bff22_12",
-      "q_csx17_mse2024_8bff22_14"
-    ],
-    "central_limit_theorem": [
-      "q_csx17_mse2024_8bff22_13",
-      "q_csx17_mse2024_8bff22_26"
     ],
     "transforms_3d": [
       "q_csx24_mse2015_54a6d2_1"
@@ -6768,6 +6900,10 @@
       "n_max01_d2614e_aa2c554f",
       "n_max02_cec4ca_2c7f434f",
       "n_max02_cec4ca_aa748c56",
+      "n_csx17_94d330_36a4b889",
+      "n_csx17_94d330_ed5b9118",
+      "n_csx17_94d330_7c5dd4dd",
+      "n_csx17_94d330_04568390",
       "n_mex22_2ddaf2_eced28ad",
       "n_mex22_989e27_1565e1d7"
     ],
@@ -6803,6 +6939,17 @@
       "n_max02_b913de_bbd59f69",
       "n_max02_b913de_5a4dff7b",
       "n_max02_b913de_a607c18e",
+      "n_csx17_94d330_1d74e1ed",
+      "n_csx17_94d330_89fe23a5",
+      "n_csx17_94d330_e15eaf32",
+      "n_csx17_94d330_92abfe76",
+      "n_csx17_94d330_0d6425e9",
+      "n_csx17_94d330_177fc802",
+      "n_csx17_94d330_bf38c037",
+      "n_csx17_94d330_00352d9e",
+      "n_csx17_94d330_6a38dfe5",
+      "n_csx17_94d330_e17baf44",
+      "n_csx17_94d330_6f91d8d8",
       "n_mex22_362cfb_083ef7a2",
       "n_mex22_bb62d1_ce8eba68",
       "n_mex22_de2ea6_1fccbf4c",
@@ -6822,7 +6969,11 @@
       "n_max02_f8f489_72ed89e1",
       "n_max02_f8f489_93bdd336",
       "n_max02_b913de_169b12d5",
-      "n_max02_b913de_a607c18e"
+      "n_max02_b913de_a607c18e",
+      "n_csx17_94d330_a9aa09e7",
+      "n_csx17_94d330_4661e38b",
+      "n_csx17_94d330_0d0eb527",
+      "n_csx17_94d330_b5489f10"
     ],
     "point_estimation_unbiased": [
       "n_max02_341848_e5be0e65",
@@ -6838,12 +6989,19 @@
       "n_max02_f8f489_7d639e9c",
       "n_max02_f8f489_7b1fe2ce",
       "n_max02_f8f489_30957d78",
-      "n_max02_b913de_10236df0"
+      "n_max02_b913de_10236df0",
+      "n_csx17_94d330_66f56f2f"
     ],
     "maximum_likelihood": [
       "n_max02_341848_8946db6c",
       "n_max02_341848_e436ce07",
-      "n_max02_341848_7a157694"
+      "n_max02_341848_7a157694",
+      "n_csx17_94d330_04eaed51",
+      "n_csx17_94d330_bd308f9a",
+      "n_csx17_94d330_da230105",
+      "n_csx17_94d330_179435c1",
+      "n_csx17_94d330_f3b6e9bc",
+      "n_csx17_94d330_6f91d8d8"
     ],
     "confidence_intervals": [
       "n_max02_341848_c53917c9",
@@ -6860,6 +7018,7 @@
       "n_max02_341848_a9d1f7c8",
       "n_max02_341848_25340ac6",
       "n_max02_341848_0b5ce5c7",
+      "n_csx17_94d330_c0127702",
       "n_mex22_362cfb_091f12af"
     ],
     "test_normal_mean": [
@@ -6895,6 +7054,16 @@
       "n_max02_f8f489_7d639e9c",
       "n_max02_f8f489_8414641f",
       "n_max02_b913de_10236df0",
+      "n_csx17_94d330_321dd0b9",
+      "n_csx17_94d330_b6d20278",
+      "n_csx17_94d330_acd23544",
+      "n_csx17_94d330_66f56f2f",
+      "n_csx17_94d330_9b7b5d79",
+      "n_csx17_94d330_3b18cfc1",
+      "n_csx17_94d330_3cf4785d",
+      "n_csx17_94d330_b58bea91",
+      "n_csx17_94d330_b436f393",
+      "n_csx17_94d330_ddb9a166",
       "n_mex22_362cfb_f0ba4248",
       "n_mex22_bb62d1_ca6c96e1"
     ],
@@ -6910,6 +7079,13 @@
       "n_max02_f8f489_05abff07",
       "n_max02_b913de_10236df0",
       "n_max02_b913de_2e9665a1",
+      "n_csx17_94d330_cf1b7527",
+      "n_csx17_94d330_ddb9a166",
+      "n_csx17_94d330_72058b1d",
+      "n_csx17_94d330_1d74e1ed",
+      "n_csx17_94d330_f2a9ba10",
+      "n_csx17_94d330_36a4b889",
+      "n_csx17_94d330_37e23379",
       "n_mex34_377314_c990d930"
     ],
     "uniform_exponential": [
@@ -6919,6 +7095,8 @@
       "n_max02_b913de_0409cea6",
       "n_max02_b913de_326bed08",
       "n_max02_b913de_169b12d5",
+      "n_csx17_94d330_c819b7f6",
+      "n_csx17_94d330_6fd9e013",
       "n_mex22_362cfb_04510ac4",
       "n_mex22_362cfb_e424aece"
     ],
@@ -6927,7 +7105,16 @@
       "n_max02_b913de_75b12aaa",
       "n_max02_b913de_7c4d1804",
       "n_max02_f8f489_1adc1af7",
-      "n_max02_f8f489_5ec0dd8f"
+      "n_max02_f8f489_5ec0dd8f",
+      "n_csx17_94d330_6ce8200e",
+      "n_csx17_94d330_72058b1d",
+      "n_csx17_94d330_3ac1c3ec",
+      "n_csx17_94d330_28c336a0",
+      "n_csx17_94d330_3402e2ab",
+      "n_csx17_94d330_5517adfc",
+      "n_csx17_94d330_00352d9e",
+      "n_csx17_94d330_6a38dfe5",
+      "n_csx17_94d330_e17baf44"
     ],
     "geometric_negative_binomial": [
       "n_max02_b913de_7c4d1804",
@@ -6935,23 +7122,32 @@
       "n_max02_f8f489_5ec0dd8f",
       "n_max02_f8f489_2e3fbde4",
       "n_max02_b913de_a24c5282",
-      "n_max02_b913de_0a22b55d"
+      "n_max02_b913de_0a22b55d",
+      "n_csx17_94d330_fe09e158",
+      "n_csx17_94d330_3a2b20e3",
+      "n_csx17_94d330_ff41a84e"
     ],
     "probability_axioms": [
       "n_max02_f8f489_12d6f5b7",
       "n_max02_f8f489_16848296",
-      "n_max02_f8f489_76435d91"
+      "n_max02_f8f489_76435d91",
+      "n_csx17_94d330_321dd0b9",
+      "n_csx17_94d330_acd23544",
+      "n_csx17_94d330_9b7b5d79"
     ],
     "conditional_probability_bayes": [
       "n_max02_f8f489_76435d91",
       "n_max02_f8f489_18c548a3",
       "n_max02_f8f489_8c1ae73b",
-      "n_max02_f8f489_d4f88133"
+      "n_max02_f8f489_d4f88133",
+      "n_csx17_94d330_953623c2",
+      "n_csx17_94d330_9b61e5c6"
     ],
     "poisson_distribution": [
       "n_max02_f8f489_5ec0dd8f",
       "n_max02_b913de_0a22b55d",
       "n_max02_b913de_6ae0694e",
+      "n_csx17_94d330_6fd9e013",
       "n_mex22_362cfb_d78dee80"
     ],
     "probability_inequalities": [
@@ -6959,6 +7155,160 @@
     ],
     "picard_iteration": [
       "n_max02_ea9bb3_aed6a399"
+    ],
+    "melting_pouring_solidification": [
+      "n_mex03_2a8bf4_225f2d69",
+      "n_mex03_2a8bf4_5d78fed9",
+      "n_mex03_9706fc_6bffaa17",
+      "n_mex03_9706fc_e1ef331e",
+      "n_mex03_9706fc_b3914026",
+      "n_mex03_a5555b_7996eddb",
+      "n_mex03_a5555b_a4533e8a",
+      "n_mex03_a5555b_2bdb668b",
+      "n_mex03_a5555b_780cc1ad",
+      "n_mex03_a5555b_e9fb52e4",
+      "n_mex03_a5555b_7408bbe8",
+      "n_mex03_a5555b_f6a36b89",
+      "n_mex03_a5555b_b984caeb"
+    ],
+    "sand_moulding": [
+      "n_mex03_2a8bf4_6f15ee59",
+      "n_mex03_2a8bf4_becc38d6",
+      "n_mex03_2a8bf4_3499de01",
+      "n_mex03_2a8bf4_c56cc271",
+      "n_mex03_8e7a91_bbf0e6d7",
+      "n_mex03_8e7a91_eeb78e93",
+      "n_mex03_8e7a91_27cb7876",
+      "n_mex03_9706fc_afcdae97",
+      "n_mex03_9706fc_6bffaa17",
+      "n_mex03_9706fc_9ab166f6",
+      "n_mex03_9706fc_3c509c2f",
+      "n_mex03_9706fc_1feea77d",
+      "n_mex03_a5555b_e04137c7",
+      "n_mex03_a5555b_89b253be",
+      "n_mex03_a5555b_21851fc6",
+      "n_mex03_a5555b_3c42dc47",
+      "n_mex03_a5555b_00756ae3",
+      "n_mex03_a5555b_5f224fce",
+      "n_mex03_a5555b_338c3e94",
+      "n_mex03_a5555b_3c613788",
+      "n_mex03_a5555b_a2122b51",
+      "n_mex03_a5555b_fddc5a89",
+      "n_mex03_a5555b_d262ceb3",
+      "n_mex03_a5555b_e07e02b9"
+    ],
+    "wood_pattern_making": [
+      "n_mex03_2a8bf4_becc38d6",
+      "n_mex03_2a8bf4_113383f1",
+      "n_mex03_2a8bf4_5d78fed9",
+      "n_mex03_9706fc_dcf763e2"
+    ],
+    "lathe_operations": [
+      "n_mex03_3afeea_7204162b",
+      "n_mex03_3afeea_5945122a",
+      "n_mex03_3afeea_a86db68b",
+      "n_mex03_3afeea_b0f9b948",
+      "n_mex03_c3d666_e81b083a",
+      "n_mex03_c3d666_f3bd97c3",
+      "n_mex33_5bd9b7_b13e58cd"
+    ],
+    "sheet_development_cutting": [
+      "n_mex03_3db2e9_4f32f3e0",
+      "n_mex03_3db2e9_72f52f19",
+      "n_mex03_3db2e9_c06503fe",
+      "n_mex03_3db2e9_48c527c3",
+      "n_mex03_3db2e9_ca6bec49",
+      "n_mex03_3db2e9_ad39948a",
+      "n_mex03_808b9e_53332a3d",
+      "n_mex03_808b9e_78fc6c87"
+    ],
+    "soldering": [
+      "n_mex03_3db2e9_ad39948a",
+      "n_mex03_3db2e9_ab6d5483",
+      "n_mex03_3db2e9_b1b8015f",
+      "n_mex03_3db2e9_2221933b",
+      "n_mex03_808b9e_53332a3d",
+      "n_mex03_808b9e_78fc6c87"
+    ],
+    "cnc_setup_offsets": [
+      "n_mex03_4da032_ff01ca27",
+      "n_mex03_4da032_94c6d230",
+      "n_mex03_c50365_75df021f",
+      "n_mex33_6b71a1_96ac50e3",
+      "n_mex33_a87325_c24defcb",
+      "n_mex33_af1f28_5d57d6c0",
+      "n_mex33_af1f28_903237ed",
+      "n_mex33_d6011b_2c22e55f",
+      "n_mex33_c40e1d_337ddcd5",
+      "n_mex33_c40e1d_a7c89137",
+      "n_mex33_edd8e3_6e7efde7",
+      "n_mex33_5bd9b7_3ca5d209"
+    ],
+    "cnc_profile_job": [
+      "n_mex03_4da032_ff01ca27",
+      "n_mex03_c50365_9d2e6c28",
+      "n_mex33_6b71a1_96ac50e3",
+      "n_mex33_af1f28_5d57d6c0",
+      "n_mex33_d6011b_2c22e55f",
+      "n_mex33_d6011b_5ddf1160",
+      "n_mex33_c40e1d_5d3d9c55"
+    ],
+    "cnc_g_m_codes": [
+      "n_mex03_4da032_94c6d230",
+      "n_mex03_c50365_75df021f",
+      "n_mex03_c50365_5ccf8e13",
+      "n_mex03_c50365_9d2e6c28",
+      "n_mex33_d6011b_5ddf1160",
+      "n_mex33_c40e1d_337ddcd5",
+      "n_mex33_c40e1d_5d3d9c55",
+      "n_mex33_c40e1d_a7c89137",
+      "n_mex33_c40e1d_609e7713",
+      "n_mex33_edd8e3_b1fc3132",
+      "n_mex33_5bd9b7_3ca5d209",
+      "n_mex33_5bd9b7_05c5790b"
+    ],
+    "milling_indexing": [
+      "n_mex03_4f4cd7_e762df2d",
+      "n_mex03_c3d666_e81b083a",
+      "n_mex03_c3d666_9014f286",
+      "n_mex33_b7d39b_620cd88d",
+      "n_mex33_b7d39b_60a2852a",
+      "n_mex33_b7d39b_175c0c80",
+      "n_mex33_c40e1d_ebb93a79",
+      "n_mex33_c40e1d_ba880c74",
+      "n_mex33_c40e1d_f3ec6438",
+      "n_mex33_5bd9b7_4f99390b",
+      "n_mex33_5bd9b7_588f0555",
+      "n_mex33_5bd9b7_d57738f3"
+    ],
+    "weld_joint_types": [
+      "n_mex03_5bb4ea_7ca8a449",
+      "n_mex03_c48d2f_c0d28230",
+      "n_mex03_c48d2f_acf40eff"
+    ],
+    "casting_defects": [
+      "n_mex03_9706fc_b3914026",
+      "n_mex03_a5555b_d839020d",
+      "n_mex03_a5555b_e04137c7",
+      "n_mex03_a5555b_7996eddb",
+      "n_mex03_a5555b_a4533e8a",
+      "n_mex03_a5555b_89b253be",
+      "n_mex03_a5555b_2bdb668b",
+      "n_mex03_a5555b_21851fc6",
+      "n_mex03_a5555b_3c42dc47",
+      "n_mex03_a5555b_00756ae3",
+      "n_mex03_a5555b_780cc1ad",
+      "n_mex03_a5555b_5f224fce",
+      "n_mex03_a5555b_338c3e94",
+      "n_mex03_a5555b_3c613788",
+      "n_mex03_a5555b_a2122b51",
+      "n_mex03_a5555b_e9fb52e4",
+      "n_mex03_a5555b_7408bbe8",
+      "n_mex03_a5555b_f6a36b89",
+      "n_mex03_a5555b_fddc5a89",
+      "n_mex03_a5555b_d262ceb3",
+      "n_mex03_a5555b_e07e02b9",
+      "n_mex03_a5555b_b984caeb"
     ],
     "force_vectors_moments": [
       "n_mex04_699a1f_ef3f23f0",
@@ -7576,6 +7926,210 @@
     ],
     "laplacian_curvilinear": [
       "n_phx01_2288f2_2a7b0434"
+    ],
+    "data_science_process": [
+      "n_csx17_01cc6e_a26304d3",
+      "n_csx17_01cc6e_8fa71262",
+      "n_csx17_716542_cdaa178c",
+      "n_csx17_716542_530070ec",
+      "n_csx17_716542_9fbe1bb5",
+      "n_csx17_716542_5ae4ca88",
+      "n_csx17_716542_893edaa1",
+      "n_csx17_716542_a87b7ca8",
+      "n_csx17_716542_e902d294",
+      "n_csx17_94d330_77ffd6e5",
+      "n_csx17_94d330_e820d70b"
+    ],
+    "data_cleaning_pandas": [
+      "n_csx17_01cc6e_46207ae8",
+      "n_csx17_01cc6e_2c710331",
+      "n_csx17_01cc6e_da211ffc",
+      "n_csx17_01cc6e_7b60a08c"
+    ],
+    "python_basics": [
+      "n_csx17_4e6ea0_2f46a848",
+      "n_csx17_4e6ea0_9174422a",
+      "n_csx17_4e6ea0_613aaed9",
+      "n_csx17_4e6ea0_de1f60f1",
+      "n_csx17_4e6ea0_ba2d1a58",
+      "n_csx17_4e6ea0_27063b72",
+      "n_csx17_4e6ea0_acfaea6c",
+      "n_csx17_4e6ea0_084c4d2f",
+      "n_csx17_4e6ea0_3a177614",
+      "n_csx17_4e6ea0_8e125537",
+      "n_csx17_4e6ea0_c7a77089",
+      "n_csx17_4e6ea0_9ef9ea3c",
+      "n_csx17_4e6ea0_955b4b65",
+      "n_csx17_4e6ea0_7c4212b0",
+      "n_csx17_4e6ea0_c3586d4a",
+      "n_csx17_4e6ea0_38c66c38",
+      "n_csx17_4e6ea0_06e9829a",
+      "n_csx17_4e6ea0_9b65bf89",
+      "n_csx17_4e6ea0_f0666666",
+      "n_csx17_4e6ea0_961d3ff0",
+      "n_csx17_4e6ea0_66957f63",
+      "n_csx17_4e6ea0_0c473dd7",
+      "n_csx17_4e6ea0_ecc5a2cd"
+    ],
+    "numpy_arrays": [
+      "n_csx17_4e6ea0_f99911ef",
+      "n_csx17_94d330_3cf4785d",
+      "n_csx17_94d330_b436f393"
+    ],
+    "pandas_dataframes": [
+      "n_csx17_4e6ea0_f99911ef",
+      "n_csx17_94d330_216bc549",
+      "n_csx17_94d330_9fc5174b",
+      "n_csx17_94d330_45e34005"
+    ],
+    "matplotlib_plots": [
+      "n_csx17_4e6ea0_f99911ef",
+      "n_csx17_94d330_3ac1c3ec",
+      "n_csx17_94d330_ba13a079",
+      "n_csx17_94d330_128995ef",
+      "n_csx17_94d330_1da38b70",
+      "n_csx17_94d330_858b6108",
+      "n_csx17_94d330_27ddffbc"
+    ],
+    "simulating_distributions": [
+      "n_csx17_94d330_b6d20278",
+      "n_csx17_94d330_3cf4785d",
+      "n_csx17_94d330_3ac1c3ec",
+      "n_csx17_94d330_ba13a079",
+      "n_csx17_94d330_3a2b20e3",
+      "n_csx17_94d330_ff41a84e"
+    ],
+    "ds_model_evaluation": [
+      "n_csx17_94d330_e820d70b",
+      "n_csx17_94d330_ba40e973",
+      "n_csx17_94d330_13608e09",
+      "n_csx17_94d330_3b7b1487",
+      "n_csx17_94d330_e3072660",
+      "n_csx17_94d330_77adb7c4",
+      "n_csx17_94d330_892cdca6",
+      "n_csx17_94d330_57ecd803",
+      "n_csx17_94d330_511912b7",
+      "n_csx17_94d330_c0127702",
+      "n_csx17_94d330_272303e8",
+      "n_csx17_94d330_7445b219",
+      "n_csx17_94d330_abd2505f",
+      "n_csx17_94d330_ea89ff3e"
+    ],
+    "ds_linear_regression": [
+      "n_csx17_94d330_a0c9d62b",
+      "n_csx17_94d330_65734fca",
+      "n_csx17_94d330_d80f189b",
+      "n_csx17_94d330_ba40e973",
+      "n_csx17_94d330_7d45c6ee",
+      "n_csx17_94d330_bbb0416d",
+      "n_csx17_94d330_d82fce5c",
+      "n_csx17_94d330_469f7394",
+      "n_csx17_94d330_74eb27ae",
+      "n_csx17_94d330_abc7c5fd",
+      "n_csx17_94d330_6f91d8d8"
+    ],
+    "ds_kmeans": [
+      "n_csx17_94d330_05ac6a6e",
+      "n_csx17_94d330_0b2b0664",
+      "n_csx17_94d330_c1b3eb07",
+      "n_csx17_94d330_ed7365ec",
+      "n_csx17_94d330_12e2a746",
+      "n_csx17_94d330_365b43d4",
+      "n_csx17_94d330_000debb9",
+      "n_csx17_94d330_8dd7dca4",
+      "n_csx17_94d330_cf22e361"
+    ],
+    "ds_pca": [
+      "n_csx17_94d330_0b2b0664",
+      "n_csx17_94d330_af80b91c",
+      "n_csx17_94d330_30b900b7",
+      "n_csx17_94d330_45ea875c",
+      "n_csx17_94d330_18d5c338",
+      "n_csx17_94d330_62eb95e6",
+      "n_csx17_94d330_c007c27e",
+      "n_csx17_94d330_ed5b9118",
+      "n_csx17_94d330_7c5dd4dd",
+      "n_csx17_94d330_37e23379",
+      "n_csx17_94d330_04568390",
+      "n_csx17_94d330_004f5d18",
+      "n_csx17_94d330_70ee96b6",
+      "n_csx17_94d330_8c0b8ad0",
+      "n_csx17_94d330_00572099"
+    ],
+    "ds_knn": [
+      "n_csx17_94d330_5130a605",
+      "n_csx17_94d330_3b7b1487",
+      "n_csx17_94d330_5e8d3336",
+      "n_csx17_94d330_d0f2359b",
+      "n_csx17_94d330_32e4d133",
+      "n_csx17_94d330_da664937",
+      "n_csx17_94d330_128995ef"
+    ],
+    "scikit_learn_workflow": [
+      "n_csx17_94d330_128995ef",
+      "n_csx17_94d330_365b43d4",
+      "n_csx17_94d330_81ce41d9"
+    ],
+    "ds_decision_trees": [
+      "n_csx17_94d330_99fae7bf",
+      "n_csx17_94d330_8a4af586",
+      "n_csx17_94d330_7b09c1b8",
+      "n_csx17_94d330_264b268a",
+      "n_csx17_94d330_e80a32b5",
+      "n_csx17_94d330_a3c35480",
+      "n_csx17_94d330_1795b8c7",
+      "n_csx17_94d330_7827f1ac",
+      "n_csx17_94d330_4707dfe5",
+      "n_csx17_94d330_ed97ffcf",
+      "n_csx17_94d330_020c5f92",
+      "n_csx17_94d330_4f7e12ab",
+      "n_csx17_94d330_7233b1af",
+      "n_csx17_94d330_e3072660",
+      "n_csx17_94d330_0166c5c8"
+    ],
+    "least_squares": [
+      "n_csx17_94d330_469f7394",
+      "n_mex22_2ddaf2_596b5df5",
+      "n_mex22_2ddaf2_20cecf23",
+      "n_mex22_2ddaf2_e10cc7c3",
+      "n_mex22_53753e_30c4db4e",
+      "n_mex22_53753e_304efea1",
+      "n_mex22_bb62d1_97abd89e",
+      "n_mex22_bb62d1_a47d9079",
+      "n_mex22_bb62d1_b67b4aca",
+      "n_mex22_bb62d1_962f8e7e",
+      "n_mex22_bb62d1_973a9807",
+      "n_mex34_342997_6b9ca1cf",
+      "n_mex34_377314_e22fe445"
+    ],
+    "ds_dbscan": [
+      "n_csx17_94d330_2d7583db",
+      "n_csx17_94d330_12d82415",
+      "n_csx17_94d330_81ce41d9",
+      "n_csx17_94d330_1da38b70"
+    ],
+    "ds_gmm": [
+      "n_csx17_94d330_8dd7dca4",
+      "n_csx17_94d330_7163041d",
+      "n_csx17_94d330_d59feab2",
+      "n_csx17_94d330_8f4d0187",
+      "n_csx17_94d330_858b6108",
+      "n_csx17_94d330_27ddffbc",
+      "n_csx17_94d330_2f5be30e",
+      "n_csx17_94d330_9fc5174b",
+      "n_csx17_94d330_cf22e361",
+      "n_csx17_94d330_45e34005",
+      "n_csx17_94d330_00572099",
+      "n_csx17_94d330_ea89ff3e"
+    ],
+    "ds_population_sample": [
+      "n_csx17_a40ac0_2e7d9f61",
+      "n_csx17_a40ac0_6f0f25f7",
+      "n_csx17_a40ac0_4d013a32",
+      "n_csx17_a40ac0_204713de",
+      "n_csx17_a40ac0_c179f621",
+      "n_csx17_a40ac0_5a2a5f1d",
+      "n_csx17_a40ac0_6f48e942"
     ],
     "pipe_head_loss_networks": [
       "n_mex13_0acdd8_f21935b6",
@@ -9170,20 +9724,6 @@
       "n_mex22_de2ea6_9d551ac2",
       "n_mex22_de2ea6_fe1835e2",
       "n_mex22_de2ea6_4a04ccc7"
-    ],
-    "least_squares": [
-      "n_mex22_2ddaf2_596b5df5",
-      "n_mex22_2ddaf2_20cecf23",
-      "n_mex22_2ddaf2_e10cc7c3",
-      "n_mex22_53753e_30c4db4e",
-      "n_mex22_53753e_304efea1",
-      "n_mex22_bb62d1_97abd89e",
-      "n_mex22_bb62d1_a47d9079",
-      "n_mex22_bb62d1_b67b4aca",
-      "n_mex22_bb62d1_962f8e7e",
-      "n_mex22_bb62d1_973a9807",
-      "n_mex34_342997_6b9ca1cf",
-      "n_mex34_377314_e22fe445"
     ],
     "linear_fit_evaluation": [
       "n_mex22_2ddaf2_20cecf23",
@@ -11269,24 +11809,6 @@
       "n_mex33_edd8e3_6c06bf99",
       "n_mex33_5bd9b7_d80d84f3"
     ],
-    "cnc_profile_job": [
-      "n_mex33_6b71a1_96ac50e3",
-      "n_mex33_af1f28_5d57d6c0",
-      "n_mex33_d6011b_2c22e55f",
-      "n_mex33_d6011b_5ddf1160",
-      "n_mex33_c40e1d_5d3d9c55"
-    ],
-    "cnc_setup_offsets": [
-      "n_mex33_6b71a1_96ac50e3",
-      "n_mex33_a87325_c24defcb",
-      "n_mex33_af1f28_5d57d6c0",
-      "n_mex33_af1f28_903237ed",
-      "n_mex33_d6011b_2c22e55f",
-      "n_mex33_c40e1d_337ddcd5",
-      "n_mex33_c40e1d_a7c89137",
-      "n_mex33_edd8e3_6e7efde7",
-      "n_mex33_5bd9b7_3ca5d209"
-    ],
     "single_point_tool_grinding_lab": [
       "n_mex33_716b19_c9278eab",
       "n_mex33_716b19_ae6f45d7",
@@ -11308,16 +11830,6 @@
       "n_mex33_5bd9b7_3fa937b1",
       "n_mex33_5bd9b7_ca4ff4e8",
       "n_mex33_5bd9b7_d57738f3"
-    ],
-    "cnc_g_m_codes": [
-      "n_mex33_d6011b_5ddf1160",
-      "n_mex33_c40e1d_337ddcd5",
-      "n_mex33_c40e1d_5d3d9c55",
-      "n_mex33_c40e1d_a7c89137",
-      "n_mex33_c40e1d_609e7713",
-      "n_mex33_edd8e3_b1fc3132",
-      "n_mex33_5bd9b7_3ca5d209",
-      "n_mex33_5bd9b7_05c5790b"
     ],
     "lathe_setting_operations": [
       "n_mex33_7ffebc_7695f9dd",
@@ -11386,17 +11898,6 @@
       "n_mex33_36ca85_f5e97529",
       "n_mex33_36ca85_ea858c05"
     ],
-    "milling_indexing": [
-      "n_mex33_b7d39b_620cd88d",
-      "n_mex33_b7d39b_60a2852a",
-      "n_mex33_b7d39b_175c0c80",
-      "n_mex33_c40e1d_ebb93a79",
-      "n_mex33_c40e1d_ba880c74",
-      "n_mex33_c40e1d_f3ec6438",
-      "n_mex33_5bd9b7_4f99390b",
-      "n_mex33_5bd9b7_588f0555",
-      "n_mex33_5bd9b7_d57738f3"
-    ],
     "usm_edm_parameter_experiments": [
       "n_mex33_bce746_14daf4f6",
       "n_mex33_c40e1d_af5b4fa4",
@@ -11447,9 +11948,6 @@
     "blow_moulding_thermoforming": [
       "n_mex33_30e8bc_a0caaf6f",
       "n_mex33_30e8bc_4d4490cb"
-    ],
-    "lathe_operations": [
-      "n_mex33_5bd9b7_b13e58cd"
     ],
     "product_design_principles_tolerance": [
       "n_mex34_157d42_3fac58f3",
@@ -19348,6 +19846,322 @@
     ],
     "n_phx01_6e941a_beb1a6a2_d1": [
       "orthogonal_coordinates"
+    ],
+    "q_csx17_ese2019_bf22ce_1_a": [
+      "ds_linear_regression"
+    ],
+    "q_csx17_ese2019_bf22ce_1_b": [
+      "ds_linear_regression"
+    ],
+    "q_csx17_ese2019_bf22ce_1_c": [
+      "test_normal_mean",
+      "ds_linear_regression"
+    ],
+    "q_csx17_ese2019_bf22ce_1_d": [
+      "ds_model_evaluation"
+    ],
+    "q_csx17_ese2019_bf22ce_2_a": [
+      "ds_linear_regression",
+      "ds_model_evaluation"
+    ],
+    "q_csx17_ese2019_bf22ce_2_d": [
+      "ds_linear_regression",
+      "ds_model_evaluation"
+    ],
+    "q_csx17_ese2019_bf22ce_3_a": [
+      "conditional_probability_bayes"
+    ],
+    "q_csx17_ese2019_bf22ce_3_b": [
+      "ds_naive_bayes",
+      "conditional_probability_bayes"
+    ],
+    "q_csx17_ese2019_bf22ce_3_c": [
+      "pmf_pdf",
+      "conditional_probability_bayes"
+    ],
+    "q_csx17_ese2019_bf22ce_3_d": [
+      "maximum_likelihood",
+      "expectation_variance"
+    ],
+    "q_csx17_ese2019_bf22ce_3_e": [
+      "ds_model_evaluation"
+    ],
+    "q_csx17_ese2019_bf22ce_3_f": [
+      "ds_model_evaluation"
+    ],
+    "q_csx17_mse2019_322334_1_a": [
+      "ds_linear_regression"
+    ],
+    "q_csx17_mse2019_322334_1_b": [
+      "probability_axioms"
+    ],
+    "q_csx17_mse2019_322334_1_c": [
+      "expectation_variance"
+    ],
+    "q_csx17_mse2019_322334_1_d": [
+      "pmf_pdf"
+    ],
+    "q_csx17_mse2019_322334_1_e": [
+      "pmf_pdf"
+    ],
+    "q_csx17_mse2019_322334_1_f": [
+      "ds_linear_regression"
+    ],
+    "q_csx17_mse2019_322334_1_h": [
+      "pmf_pdf"
+    ],
+    "q_csx17_mse2019_322334_1_j": [
+      "ds_decision_trees"
+    ],
+    "q_csx17_mse2019_322334_1_k": [
+      "ds_model_evaluation"
+    ],
+    "q_csx17_mse2019_322334_1_l": [
+      "point_estimation_unbiased"
+    ],
+    "q_csx17_mse2019_322334_1_m": [
+      "confidence_intervals"
+    ],
+    "q_csx17_mse2019_322334_1_n": [
+      "cdf"
+    ],
+    "q_csx17_mse2019_322334_2_a": [
+      "central_limit_theorem"
+    ],
+    "q_csx17_mse2019_322334_2_b": [
+      "test_normal_mean",
+      "hypotheses_errors"
+    ],
+    "q_csx17_mse2019_322334_2_c": [
+      "ds_kmeans"
+    ],
+    "q_csx17_mse2019_322334_2_d": [
+      "confidence_intervals"
+    ],
+    "q_csx17_ese2022_cdff1d_1": [
+      "cdf"
+    ],
+    "q_csx17_ese2022_cdff1d_2": [
+      "cdf"
+    ],
+    "q_csx17_ese2022_cdff1d_3": [
+      "test_normal_mean"
+    ],
+    "q_csx17_ese2022_cdff1d_4": [
+      "chi_square_tests",
+      "hypotheses_errors"
+    ],
+    "q_csx17_ese2022_cdff1d_5": [
+      "confidence_intervals"
+    ],
+    "q_csx17_ese2022_cdff1d_6": [
+      "ds_naive_bayes"
+    ],
+    "q_csx17_ese2022_cdff1d_8_a": [
+      "ds_linear_regression"
+    ],
+    "q_csx17_ese2022_cdff1d_8_b": [
+      "ds_linear_regression"
+    ],
+    "q_csx17_ese2022_cdff1d_9_a": [
+      "ds_decision_trees"
+    ],
+    "q_csx17_ese2022_cdff1d_9_b": [
+      "ds_decision_trees"
+    ],
+    "q_csx17_ese2022_cdff1d_10": [
+      "eigenvalues_eigenvectors"
+    ],
+    "q_csx17_ese2022_cdff1d_12_a": [
+      "ds_kmeans"
+    ],
+    "q_csx17_ese2022_cdff1d_12_b": [
+      "ds_kmeans"
+    ],
+    "q_csx17_ese2022_cdff1d_12_c": [
+      "ds_kmeans"
+    ],
+    "q_csx17_ese2022_cdff1d_13": [
+      "adjacency_matrix",
+      "graph_terminology"
+    ],
+    "q_csx17_ese2022_cdff1d_14": [
+      "eigenvalues_eigenvectors"
+    ],
+    "q_csx17_ese_2f7867_q2": [
+      "ds_gmm"
+    ],
+    "q_csx17_ese_2f7867_q3": [
+      "ds_gmm",
+      "ds_kmeans"
+    ],
+    "q_csx17_ese_2f7867_q5": [
+      "ds_pca"
+    ],
+    "q_csx17_ese_2f7867_q6": [
+      "ds_pca"
+    ],
+    "q_csx17_ese_2f7867_q7": [
+      "ds_kmeans"
+    ],
+    "q_csx17_ese_2f7867_q10": [
+      "ds_dbscan"
+    ],
+    "q_csx17_ese_2f7867_q13": [
+      "ds_gmm",
+      "maximum_likelihood"
+    ],
+    "q_csx17_ese_2f7867_q14": [
+      "expectation_variance"
+    ],
+    "q_csx17_ese_2f7867_q15": [
+      "ds_knn"
+    ],
+    "q_csx17_ese_2f7867_q16": [
+      "ds_decision_trees"
+    ],
+    "q_csx17_ese_2f7867_q17": [
+      "python_basics"
+    ],
+    "q_csx17_ese_2f7867_q18": [
+      "python_basics"
+    ],
+    "q_csx17_ese_2f7867_q19": [
+      "ds_knn"
+    ],
+    "q_csx17_ese_2f7867_q20": [
+      "probability_axioms"
+    ],
+    "q_csx17_ese_2f7867_21": [
+      "ds_gmm"
+    ],
+    "q_csx17_ese_2f7867_22": [
+      "ds_pca"
+    ],
+    "q_csx17_ese_2f7867_23": [
+      "ds_pca"
+    ],
+    "q_csx17_ese_2f7867_24": [
+      "ds_kmeans"
+    ],
+    "q_csx17_ese_2f7867_25": [
+      "ds_model_evaluation"
+    ],
+    "q_csx17_ese_2f7867_26": [
+      "ds_decision_trees"
+    ],
+    "q_csx17_ese_2f7867_27": [
+      "ds_linear_regression"
+    ],
+    "q_csx17_ese_2f7867_28": [
+      "data_science_process"
+    ],
+    "q_csx17_other_1dda4d_1": [
+      "probability_axioms"
+    ],
+    "q_csx17_other_1dda4d_2": [
+      "probability_axioms"
+    ],
+    "q_csx17_other_1dda4d_3": [
+      "probability_axioms"
+    ],
+    "q_csx17_other_1dda4d_4": [
+      "pmf_pdf"
+    ],
+    "q_csx17_other_1dda4d_5": [
+      "probability_axioms"
+    ],
+    "q_csx17_other_1dda4d_6": [
+      "data_cleaning_pandas"
+    ],
+    "q_csx17_other_1dda4d_7": [
+      "data_cleaning_pandas"
+    ],
+    "q_csx17_other_1dda4d_8": [
+      "data_cleaning_pandas"
+    ],
+    "q_csx17_other_1dda4d_9": [
+      "data_cleaning_pandas"
+    ],
+    "q_csx17_other_1dda4d_11": [
+      "ds_population_sample"
+    ],
+    "q_csx17_other_1dda4d_12": [
+      "ds_population_sample"
+    ],
+    "q_csx17_other_1dda4d_13": [
+      "ds_population_sample"
+    ],
+    "q_csx17_other_1dda4d_14": [
+      "ds_population_sample"
+    ],
+    "q_csx17_other_1dda4d_15": [
+      "ds_population_sample"
+    ],
+    "q_csx17_other_1dda4d_16": [
+      "central_limit_theorem"
+    ],
+    "q_csx17_other_1dda4d_17": [
+      "central_limit_theorem"
+    ],
+    "q_csx17_other_1dda4d_18": [
+      "central_limit_theorem"
+    ],
+    "q_csx17_other_1dda4d_19": [
+      "central_limit_theorem"
+    ],
+    "q_csx17_other_1dda4d_20": [
+      "central_limit_theorem"
+    ],
+    "q_csx17_other_1dda4d_22": [
+      "expectation_variance"
+    ],
+    "q_csx17_quiz_e251b3_6": [
+      "pmf_pdf",
+      "probability_axioms"
+    ],
+    "q_csx17_quiz_e251b3_7": [
+      "pmf_pdf"
+    ],
+    "q_csx17_quiz_e251b3_8": [
+      "expectation_variance",
+      "probability_axioms"
+    ],
+    "q_csx17_quiz_e251b3_9": [
+      "pmf_pdf"
+    ],
+    "q_csx17_quiz_e251b3_10": [
+      "pmf_pdf"
+    ],
+    "q_csx17_quiz_e251b3_13": [
+      "expectation_variance"
+    ],
+    "q_csx17_quiz_e251b3_14": [
+      "pmf_pdf"
+    ],
+    "q_csx17_quiz_e251b3_20": [
+      "ds_knn"
+    ],
+    "q_csx17_quiz_e251b3_21": [
+      "ds_knn"
+    ],
+    "q_csx17_quiz_e251b3_22": [
+      "ds_decision_trees"
+    ],
+    "q_csx17_quiz_e251b3_23": [
+      "ds_decision_trees"
+    ],
+    "q_csx17_quiz_e251b3_25": [
+      "ds_decision_trees"
+    ],
+    "q_csx17_quiz_e251b3_26": [
+      "ds_model_evaluation"
+    ],
+    "q_csx17_quiz_e251b3_27": [
+      "ds_model_evaluation"
+    ],
+    "q_csx17_quiz_e251b3_28": [
+      "ds_model_evaluation"
     ],
     "q_csx17_mse2024_b1f467_1": [
       "python_basics"

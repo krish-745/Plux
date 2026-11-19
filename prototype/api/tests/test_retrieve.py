@@ -276,3 +276,10 @@ def test_past_questions_on_a_topic_cover_its_skills():
     qs = retrieve.past_questions(["cs"], skills, 5)
     assert qs and len({q["id"] for q in qs}) == len(qs)
     assert retrieve.past_questions(["cs"], skills[:1], 5) == retrieve.past_questions(["cs"], skills[0], 5)
+
+
+def test_search_reads_the_prototype_database_and_embedding_is_off_without_a_model(monkeypatch):
+    from kb import db as kb_db
+    assert kb_db._cursor is db.cursor  # kb's find_nodes reads through the prototype's own per-thread cursor
+    monkeypatch.delenv("EMBEDDING_MODEL", raising=False)
+    assert retrieve.embed_on_start() == {"model": None}  # no model: no thread work, no call out

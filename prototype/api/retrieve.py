@@ -254,11 +254,11 @@ def find_skills(graph: str | list[str], text: str, limit: int = 5, config: str |
 # ---------------- Search over all three levels: the kb version ----------------
 # find_nodes, resolve, skills_under and find_skill live in kb/src/kb/retrieve.py (one copy): L1/L2/L3 rows from the
 # kg_search_rows view (kb/migrations/013_vectors.sql), keyword + vectors fused by RRF once vectors exist. kb reads
-# through this module's per-thread cursor, so both use the prototype's database.
+# through the prototype's per-thread cursor (kb.db.use_cursor), so both use the prototype's database.
 sys.path.insert(0, str(ROOT / "kb" / "src"))
 from kb import db as _kb_db, retrieve as _kb  # noqa: E402
 
-_kb_db.cursor = db.cursor
+_kb_db.use_cursor(db.cursor)
 find_nodes, resolve, skills_under, find_skill = _kb.find_nodes, _kb.resolve, _kb.skills_under, _kb.find_skill
 
 
@@ -405,3 +405,26 @@ def skill_graph(skill: str) -> str | None:
         cur.execute("SELECT graph FROM kg_nodes WHERE id = %s AND kind = 'skill'", (skill,))
         r = cur.fetchone()
     return r["graph"] if r else None
+
+
+def embed_on_start() -> dict:
+    """First start, in a background thread: load the vectors seed for EMBEDDING_MODEL (kg/seed/vectors.<model>.gz), then
+    embed only the rows it lacks (an admin rename, a new skill) through LiteLLM. Search runs on word match alone until
+    vectors exist, so nothing waits on this; with no EMBEDDING_MODEL it does nothing. A failure is logged, never raised."""
+    import logging
+
+    import psycopg
+
+    from kb import vectors
+    from prototype.api.config import get_p1_settings
+
+    if not vectors.model_key():
+        return {"model": None}
+    try:
+        with psycopg.connect(get_p1_settings().database_url) as conn:  # tuple rows: kb.vectors reads r[0]
+            out = vectors.ensure(conn)
+        logging.getLogger(__name__).info("vectors ready: %s", out)
+        return out
+    except Exception:  # noqa: BLE001  no key, provider down, over the cap: word match carries on
+        logging.getLogger(__name__).warning("embedding on start failed; search stays on word match", exc_info=True)
+        return {"model": vectors.model_key(), "error": True}

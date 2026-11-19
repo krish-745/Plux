@@ -16,8 +16,8 @@ import re
 
 from kb import db, sources
 
-GRAPHS = ("common", "cs", "me", "founder", "design")
-VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"),
+GRAPHS = ("common", "cs", "me", "econ", "founder", "design")
+VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"), "econ": ("econ", "common"),
            "founder": ("founder",), "design": ("design",)}
 
 
@@ -173,8 +173,8 @@ def skill_courses(graph: str, skill: str) -> list[dict]:
 
 FTS_CONFIG = "english"  # settled by evals/sources/fts_settle.py on 1.1; the gold-set sweep can override it
 FTS_MODE = "any"        # "any": match any word, ranked by how many match; "all": every word required
-RRF_K = 60              # the 2009 paper's value and Elasticsearch's default; the sweep also scores 10 and 30
-KEEP_SKILLS = 10        # skills kept from the first search; the sweep picks the smallest count that catches ~95%
+RRF_K = 30              # the 2026-11-19 sweep: at large@256, k=30 found 2 more right notes of 42 than k=60, never fewer
+KEEP_SKILLS = 10        # skills kept from the first search; the sweep reached 95% at 6 and 97.6% at 18 (large@256)
 POOL = 50               # candidates taken from each list before fusing
 _WORD = re.compile(r"[a-z0-9]+")
 

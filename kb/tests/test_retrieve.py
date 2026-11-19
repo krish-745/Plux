@@ -14,7 +14,7 @@ from kb import db, retrieve, sources  # noqa: E402
 from kb.db import migrate  # noqa: E402
 
 SEED = Path(__file__).resolve().parents[2] / "kg" / "seed" / "kg.seed.gz"
-GRAPHS = ("cs", "me", "founder", "design")
+GRAPHS = ("cs", "me", "econ", "founder", "design")
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -356,3 +356,26 @@ def test_search_rows_match_the_agreed_text():
     if two:  # a skill under two L2s carries both names
         ctx = _q("SELECT ctx FROM kg_search_rows WHERE item_id = %s", two[0]["skill"])[0]["ctx"]
         assert all(n in ctx for n in two[0]["l2s"])
+
+
+def test_use_cursor_routes_reads_through_an_app_cursor():
+    calls = []
+    real = db.cursor
+
+    from contextlib import contextmanager
+
+    @contextmanager
+    def app_cursor():
+        calls.append(1)
+        db.use_cursor(None)  # the app's factory would hold its own connection; here it borrows kb's
+        try:
+            with real() as cur:
+                yield cur
+        finally:
+            db.use_cursor(app_cursor)
+
+    db.use_cursor(app_cursor)
+    try:
+        assert retrieve.skills_under(["cs"], "insertion_sort") == ["insertion_sort"] and calls
+    finally:
+        db.use_cursor(None)

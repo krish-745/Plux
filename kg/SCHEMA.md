@@ -227,7 +227,7 @@ Decided 2026-11-12: the graph is not loaded into Apache AGE. Multi-hop queries (
 
 ### Load the graph (the seed)
 
-`kg/seed/kg.seed.gz` holds every graph in one file, one block per graph in load order (`common`, `cs`, `me`, `founder`, `design`): every `kg_*` table with all text, answers, difficulty, goals, aliases and note parts, plus the `documents` rows they point at (without `dev_path` or `course_raw`). Anyone can fill a database from it, without the JSON, `work/` or the pipeline:
+`kg/seed/kg.seed.gz` holds every graph in one file, one block per graph in load order (`common`, `cs`, `me`, `econ`, `founder`, `design`): every `kg_*` table with all text, answers, difficulty, goals, aliases and note parts, plus the `documents` rows they point at (without `dev_path` or `course_raw`). Anyone can fill a database from it, without the JSON, `work/` or the pipeline:
 
     docker compose -f kb/compose.kb.yaml up -d
     uv sync --project kb
@@ -255,6 +255,6 @@ SDE and AI share the CSE skill pool. External courses, books and web pages sit b
 
 ### Size budget (planning for the strictest reading: data counts toward 5 GB)
 
-- The seed is `kg/seed/kg.seed.gz` (7.6 MB on 2026-11-18, after the 4.1 97e074e merge) plus one vectors file per tested model (`kg/seed/vectors.<model>.gz`). It holds no PDFs or page images, only anonymised text. Target: under 100 MB.
+- The seed is `kg/seed/kg.seed.gz` (8.5 MB on 2026-11-19, with econ) plus one vectors file per tested model (`kg/seed/vectors.<model>.gz`). It holds no PDFs or page images, only anonymised text. Target: under 100 MB.
 - Vectors are `halfvec` at the size the sweep picks (kg-retrieval-plan step 5), with exact search; an index, if ever needed, is partial per model.
 - The text seed passes `scripts/anonymity-check.sh` before it is committed: notes can carry lecturer or institute names.

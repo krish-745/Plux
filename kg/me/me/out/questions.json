@@ -21338,6 +21338,928 @@
     "difficulty_weight": 0.2
   },
   {
+    "question_id": "q_csx17_ese2019_bf22ce_1_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_1_b",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_1_c",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "test_normal_mean",
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_1_d",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_2_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression",
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_2_d",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "ds_linear_regression",
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_a",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "conditional_probability_bayes"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_b",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_naive_bayes",
+      "conditional_probability_bayes"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_c",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "proof",
+    "tested_micro_skills": [
+      "pmf_pdf",
+      "conditional_probability_bayes"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_d",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "maximum_likelihood",
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_e",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese2019_bf22ce_3_f",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_b",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_c",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_d",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_e",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_f",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_h",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_j",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_k",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_l",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "point_estimation_unbiased"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_m",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "confidence_intervals"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_1_n",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "cdf"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_2_a",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_2_b",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "test_normal_mean",
+      "hypotheses_errors"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_2_c",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_mse2019_322334_2_d",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "confidence_intervals"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_1",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "cdf"
+    ],
+    "difficulty_weight": 0.5
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_2",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "cdf"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_3",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "test_normal_mean"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_4",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "chi_square_tests",
+      "hypotheses_errors"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_5",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "confidence_intervals"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_6",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_naive_bayes"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_8_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_8_b",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_9_a",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_9_b",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.9
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_10",
+    "parent_node_id": "MAX01_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "eigenvalues_eigenvectors"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_12_a",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_12_b",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_12_c",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_13",
+    "parent_node_id": "CSX03_M11",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "adjacency_matrix",
+      "graph_terminology"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese2022_cdff1d_14",
+    "parent_node_id": "MAX01_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "eigenvalues_eigenvectors"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q2",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_gmm"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q3",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_gmm",
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q5",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_pca"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q6",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_pca"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q7",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q10",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_dbscan"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q13",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_gmm",
+      "maximum_likelihood"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q14",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q15",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_knn"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q16",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q17",
+    "parent_node_id": "CSX17_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "python_basics"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q18",
+    "parent_node_id": "CSX17_M1",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "python_basics"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q19",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_knn"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_q20",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_21",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_gmm"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_22",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_pca"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_23",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_pca"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_24",
+    "parent_node_id": "CSX17_M6",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_kmeans"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_25",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "short",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_26",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 1.0
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_27",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "ds_linear_regression"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
+    "question_id": "q_csx17_ese_2f7867_28",
+    "parent_node_id": "CSX17_M1",
+    "question_type": "long",
+    "tested_micro_skills": [
+      "data_science_process"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_1",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_2",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_3",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_4",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_5",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_6",
+    "parent_node_id": "CSX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "data_cleaning_pandas"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_7",
+    "parent_node_id": "CSX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "data_cleaning_pandas"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_8",
+    "parent_node_id": "CSX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "data_cleaning_pandas"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_9",
+    "parent_node_id": "CSX17_M2",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "data_cleaning_pandas"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_11",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_12",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_13",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_14",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_15",
+    "parent_node_id": "CSX17_M4",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_population_sample"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_16",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_17",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_18",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_19",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_20",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "central_limit_theorem"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_other_1dda4d_22",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_6",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf",
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_7",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "msq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_8",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance",
+      "probability_axioms"
+    ],
+    "difficulty_weight": 0.8
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_9",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.6
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_10",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "msq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_13",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "expectation_variance"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_14",
+    "parent_node_id": "CSX17_M3",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "pmf_pdf"
+    ],
+    "difficulty_weight": 0.4
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_20",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_knn"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_21",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_knn"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_22",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.2
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_23",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_25",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_decision_trees"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_26",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.1
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_27",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.3
+  },
+  {
+    "question_id": "q_csx17_quiz_e251b3_28",
+    "parent_node_id": "CSX17_M5",
+    "question_type": "mcq",
+    "tested_micro_skills": [
+      "ds_model_evaluation"
+    ],
+    "difficulty_weight": 0.7
+  },
+  {
     "question_id": "q_csx17_mse2024_b1f467_1",
     "parent_node_id": "CSX17_M1",
     "question_type": "mcq",

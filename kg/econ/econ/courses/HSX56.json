@@ -1,0 +1,257 @@
+{
+ "course_id": "HSX56",
+ "course_name": "Business Law and Economics",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "law_econ_introduction",
+   "name": "Introduction to Law and Economics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "law_econ_analysis_of_law",
+     "name": "Economic analysis of law",
+     "source": "syllabus"
+    },
+    {
+     "id": "law_efficiency_metric",
+     "name": "Efficiency as the metric for judging legal rules",
+     "source": "syllabus",
+     "requires": [
+      "social_optimum_concept"
+     ]
+    },
+    {
+     "id": "law_efficiency_vs_equity",
+     "name": "Efficiency versus equity in legal policy",
+     "source": "syllabus"
+    },
+    {
+     "id": "law_econ_examples",
+     "name": "Applying economic reasoning to legal examples",
+     "source": "syllabus"
+    },
+    {
+     "id": "law_econ_principles_theories",
+     "name": "Core principles and theories of law and economics",
+     "source": "syllabus"
+    },
+    {
+     "id": "law_econ_intellectual_history",
+     "name": "Intellectual history of law and economics",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "legal_institutions_rules",
+   "name": "Legal Institutions, Rules and Terminology",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "civil_vs_common_law",
+     "name": "Civil law and common law traditions",
+     "source": "syllabus"
+    },
+    {
+     "id": "court_system_institutions",
+     "name": "Institutions of the court system",
+     "source": "syllabus"
+    },
+    {
+     "id": "nature_of_legal_dispute",
+     "name": "The nature of a legal dispute",
+     "source": "syllabus"
+    },
+    {
+     "id": "evolution_of_legal_rules",
+     "name": "Evolution of legal rules over time",
+     "source": "syllabus"
+    },
+    {
+     "id": "formation_of_law",
+     "name": "How legal rules are formed",
+     "source": "syllabus"
+    },
+    {
+     "id": "legal_terminology",
+     "name": "Core legal terminology",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "legal_process_why_sue",
+   "name": "Why Sue: The Legal Process",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "why_sue_decision",
+     "name": "Why parties sue: the decision to litigate",
+     "source": "syllabus"
+    },
+    {
+     "id": "information_exchange_litigation",
+     "name": "Information exchange between litigants",
+     "source": "syllabus"
+    },
+    {
+     "id": "settlement_bargaining",
+     "name": "Settlement bargaining before trial",
+     "source": "syllabus"
+    },
+    {
+     "id": "trial_and_appeal",
+     "name": "Trial and appeal as stages of dispute resolution",
+     "source": "syllabus"
+    },
+    {
+     "id": "empirical_legal_process",
+     "name": "Empirical assessment of the legal process",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "property_economics",
+   "name": "An Economic Theory of Property",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "legal_concept_property",
+     "name": "The legal concept of property rights",
+     "source": "syllabus"
+    },
+    {
+     "id": "property_bargaining_theory",
+     "name": "Bargaining theory and the division of surplus",
+     "source": "syllabus",
+     "requires": [
+      "nash_equilibrium"
+     ]
+    },
+    {
+     "id": "property_protection",
+     "name": "Protection of property rights by law",
+     "source": "syllabus"
+    },
+    {
+     "ref": "public_goods_nonrival_nonexcludable"
+    },
+    {
+     "ref": "coase_theorem"
+    }
+   ]
+  },
+  {
+   "id": "contract_economics",
+   "name": "An Economic Theory of Contract",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "contract_bargaining_theory",
+     "name": "Bargaining theory applied to contracts",
+     "source": "syllabus",
+     "requires": [
+      "property_bargaining_theory"
+     ]
+    },
+    {
+     "id": "contract_economic_theory",
+     "name": "Economic theory of contract: promises that enable exchange",
+     "source": "syllabus"
+    },
+    {
+     "id": "contract_incomplete_terms",
+     "name": "Incomplete contracts and gap-filling default terms",
+     "source": "inferred",
+     "requires": [
+      "outsourcing_incomplete_contracts"
+     ]
+    },
+    {
+     "id": "contract_breach_remedies",
+     "name": "Efficient breach and expectation damages",
+     "source": "inferred",
+     "requires": [
+      "contract_economic_theory"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tort_economics",
+   "name": "An Economic Theory of Tort Law",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "tort_law_definition",
+     "name": "Defining tort law as civil wrongs and compensation",
+     "source": "syllabus"
+    },
+    {
+     "id": "tort_liability_economics",
+     "name": "Economics of tort liability: accident costs and who bears them",
+     "source": "syllabus"
+    },
+    {
+     "id": "tort_negligence_precaution",
+     "name": "Negligence rule and incentives for precaution",
+     "source": "inferred",
+     "requires": [
+      "cost_concepts"
+     ]
+    },
+    {
+     "id": "tort_strict_liability",
+     "name": "Strict liability and the incentive to reduce accidents",
+     "source": "inferred",
+     "requires": [
+      "tort_negligence_precaution"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crime_punishment_economics",
+   "name": "Crime and Punishment",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "criminal_deterrence_definition",
+     "name": "Defining criminal deterrence",
+     "source": "syllabus"
+    },
+    {
+     "id": "crime_choice_uncertain_punishment",
+     "name": "Crime as a choice under uncertain punishment",
+     "source": "inferred",
+     "requires": [
+      "expected_utility_lotteries"
+     ]
+    },
+    {
+     "id": "effective_punishment",
+     "name": "Effective punishment: probability and severity of sanctions",
+     "source": "syllabus",
+     "requires": [
+      "crime_choice_uncertain_punishment"
+     ]
+    },
+    {
+     "id": "declining_crime",
+     "name": "Explaining declining crime rates",
+     "source": "syllabus"
+    },
+    {
+     "id": "efficient_law_enforcement",
+     "name": "Efficient law enforcement and administration",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

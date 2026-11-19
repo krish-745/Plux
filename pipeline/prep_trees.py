@@ -17,14 +17,18 @@ from codes import to_alias, to_real  # noqa: E402
 from paths import GRAPH, KG, WORK, kg_glob  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-SYLLABUS = {"me": REPO / "Internal Scrapped Data/curriculum/ME/b-tech-in-mechanical-engineering.pdf"}
+SYLLABUS = {"me": REPO / "Internal Scrapped Data/curriculum/ME/b-tech-in-mechanical-engineering.pdf",
+            "econ": REPO / "Internal Scrapped Data/curriculum/ES/HSS_BS_in_Economics_Done.pdf"}
 OUT = WORK / "trees" / "in"
 
 
 def syllabus_pages():
     from pypdf import PdfReader
     text = "\n".join(p.extract_text() or "" for p in PdfReader(SYLLABUS[GRAPH]).pages)
-    return re.sub(r"\b([A-Z]{2}) (\d{4})\b", r"\1\2", text)  # "ME 3102" -> "ME3102"
+    text = re.sub(r"\b([A-Z]{2}) (\d{4})\b", r"\1\2", text)  # "ME 3102" -> "ME3102"
+    if GRAPH == "econ":  # some econ pages print a stale number before the current one, or only a stale one
+        text = re.sub(r"(Course\s+Number\s+)[A-Z]{2}\d{4}\s+([A-Z]{2}\d{4})", r"\1\2", text).replace("HS4173", "HS4111")
+    return text
 
 
 NUMBER = re.compile(r"Course\s+Number\s+([A-Z]{2}\d{4}(?:\s*/\s*[A-Z]{2}\d{4})?)")
@@ -71,6 +75,9 @@ def meta_from(alias, syl, program):
     """Course details for a course with no file yet: name, L-T-P-C and semester from its syllabus page."""
     name = re.search(r"Course (?:Name|Title)\s*(.+)", syl)
     ltpc = re.search(r"L-T-P-Cr?\s*:?\s*([\d.]+)\s*-\s*([\d.]+)\s*-\s*([\d.]+)\s*-\s*([\d.]+)", syl)
+    if not ltpc:  # econ layout "Course Credit 3-1-0-4"; a stale value may come first on the line, so take the last
+        line = re.search(r"Course Credit[^\n]*", syl)
+        ltpc = ([*re.finditer(r"(\d+)-(\d+)-(\d+)-([\d.]+)", line.group())] or [None])[-1] if line else None
     sem = re.search(r"Semester\s*(\w+)", syl)
     core = any(alias in cs for cs in program["semesters"].values())
     real = to_real(alias)
