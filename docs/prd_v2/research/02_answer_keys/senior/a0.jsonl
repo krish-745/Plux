@@ -1,0 +1,50 @@
+{"id": "q_mex04_tutorial_797f57_3", "own_answer": "AI nonzero in all three cases (per embedded solution)", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "medium", "reason": "Depends on truss member layout figure not in text; stored answer matches embedded solution."}
+{"id": "q_csx19_ese_fe54b6_4_d", "own_answer": "DMA: controller transfers data to memory without CPU, interrupts at end", "verdict": "CORRECT", "confidence": "high", "reason": "Correct and complete short note."}
+{"id": "q_csx06_ese2016_838e13_4", "own_answer": "Kruskal, O(E log E), example on Fig 2", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Fig-2 graph missing; key invents edge weights."}
+{"id": "q_csx35_ese_41f10f_2_b", "own_answer": "Centroids (2,3),(9.5,2),(15.33,1.33)", "verdict": "CORRECT", "confidence": "medium", "reason": "Verified by simulation; initial centroids unspecified but key states assumption and natural clusters match."}
+{"id": "q_eex02_quiz2025_350efa_b8", "own_answer": "not determinable", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Fragment referring to unseen circuit/set B."}
+{"id": "q_csx29_other_1166c6_5b", "own_answer": "depends on hash function and rehash rule", "verdict": "AMBIGUOUS", "confidence": "medium", "reason": "Hash function and resize policy unspecified; key assumes both."}
+{"id": "q_hsx01_mse_8d7652_ii_1", "own_answer": "C", "verdict": "CORRECT", "confidence": "high", "reason": "Antonym of acrimonious is gentle."}
+{"id": "q_eex02_mse_66247f_7", "own_answer": "A", "verdict": "CORRECT", "confidence": "medium", "reason": "PIV of bridge diode is Vm, rating >=Vm; option b also loosely true."}
+{"id": "q_mex04_tutorial_2fe3aa_2", "own_answer": "98 pi = 307.9 cm^2", "verdict": "CORRECT", "confidence": "high", "reason": "Zone 80pi plus two discs 18pi verified."}
+{"id": "q_csx11_mse_950b79_a1_d", "own_answer": "True", "verdict": "CORRECT", "confidence": "high", "reason": "Parity DFA exists."}
+{"id": "q_mex04_quiz2026_610164_1_a", "own_answer": "depends on figure", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Coordinates of A and B come from Fig 1, absent."}
+{"id": "n_csx23_9f3a01_e85e14bd_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "Attention is weighted sum of other token vectors."}
+{"id": "n_hsx01_36ac20_78235bbc_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "Ethnocentrism."}
+{"id": "n_csx44_fdb52e_a8f2a7e7_d1", "own_answer": "D", "verdict": "CORRECT", "confidence": "high", "reason": "Altered data invalidates signature."}
+{"id": "q_csx26_ese2024_e90d17_2_iii", "own_answer": "False", "verdict": "CORRECT", "confidence": "medium", "reason": "ReLU is not a regulariser; standard answer false."}
+{"id": "q_csx11_mse2023_77bc55_2_ii_a", "own_answer": "needs grammar G", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Grammar G not given; key invents rules."}
+{"id": "n_csx07_de11ed_2d190980_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Equivalence needs same output and equivalent next states."}
+{"id": "q_eex02_ese2025_784b41_3_iv", "own_answer": "depends on figure, VT assumption", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "medium", "reason": "Circuit figure missing; key assumes VT=26mV and divider layout."}
+{"id": "q_csx19_ese_fc7618_7", "own_answer": "LRU 8, FIFO 10, OPT 7", "verdict": "CORRECT", "confidence": "high", "reason": "Simulated with code, matches."}
+{"id": "q_mex04_ese_67a548_2_b", "own_answer": "Torque T2 uniform, equal reaction at fixed end", "verdict": "CORRECT", "confidence": "medium", "reason": "Consistent with figure description; adequate FBD answer."}
+{"id": "n_hsx01_36ac20_472bae71_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "Selective perception."}
+{"id": "q_csx36_ese_49104f_4_a", "own_answer": "Static 8 6 50; dynamic 207 104 52", "verdict": "CORRECT", "confidence": "high", "reason": "Traced both scoping rules; matches."}
+{"id": "q_csx02_ese2024_cf66a9_25", "own_answer": "B arguably true; official D", "verdict": "AMBIGUOUS", "confidence": "medium", "reason": "Array memory use better than linked list is defensible; key's D is official but B debatable."}
+{"id": "q_csx06_ese2014_f3a064_8", "own_answer": "Reweight via Bellman-Ford, Dijkstra from each vertex, O(VE+V^2 lgV)", "verdict": "CORRECT", "confidence": "high", "reason": "Standard correct."}
+{"id": "n_max02_f8f489_16848296_d1", "own_answer": "0.2", "verdict": "CORRECT", "confidence": "high", "reason": "0.5-0.3."}
+{"id": "q_csx38_mse2014_9bc627_4_d", "own_answer": "Length-8 orthogonal Walsh codes", "verdict": "CORRECT", "confidence": "medium", "reason": "Need length 8; key's five codes orthogonal; earlier part codes assumed."}
+{"id": "n_csx03_e4233f_2fedfdcc_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Head must point to new node."}
+{"id": "q_csx11_mse_950b79_a1_b", "own_answer": "True", "verdict": "CORRECT", "confidence": "high", "reason": "Blocks a,b,c,d in order."}
+{"id": "q_mex04_mse2026_af85dd_2_b", "own_answer": "depends on figure", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Loading cases in Fig 2 and part a absent."}
+{"id": "q_eex02_quiz2025_350efa_a7", "own_answer": "not determinable", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Fragment referring to unseen circuit set A."}
+{"id": "n_eex02_9c01b4_36a0bb2a_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "No independent source gives 0 V."}
+{"id": "q_csx07_mse_bf2d6a_8", "own_answer": "call pushes return addr; ret pops; args on stack; return in EAX", "verdict": "CORRECT", "confidence": "medium", "reason": "Key mixes 16 and 32 bit but covers x86 cdecl correctly."}
+{"id": "n_eex02_72c102_e597d983_d1", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "At resonance Z=R, in phase."}
+{"id": "q_csx06_ese_d3b95f_19_b", "own_answer": "Phi=2i gives amortized <=3", "verdict": "CORRECT", "confidence": "medium", "reason": "Potential argument valid assuming backup every n insertions."}
+{"id": "q_csx11_mse2014_a1b62d_6", "own_answer": "Membership plus reduction via configuration reachability", "verdict": "CORRECT", "confidence": "high", "reason": "Standard proof sketch correct."}
+{"id": "q_max01_ese2022_d6a862_2_a", "own_answer": "C=1,D=4; p=(1,5,13,17); e=(-1,3,-5,3)", "verdict": "CORRECT", "confidence": "high", "reason": "Computed identically."}
+{"id": "q_mex04_ese_07a1ea_2_c", "own_answer": "depends on figure and part b", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Loads and part b result absent."}
+{"id": "q_csx07_mse_67c1a7_2", "own_answer": "NOR(NOR(A,B) twice) then NOR with C", "verdict": "CORRECT", "confidence": "high", "reason": "Three gates; correct."}
+{"id": "q_csx06_quiz2025_dff399_3", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Invariant proves correctness."}
+{"id": "q_max02_tutorial_a5c18e_4", "own_answer": "E[T]=1+mu^2", "verdict": "CORRECT", "confidence": "high", "reason": "Var+mean squared."}
+{"id": "q_hsx01_mse_8d7652_vii_4", "own_answer": "B", "verdict": "CORRECT", "confidence": "high", "reason": "Practices depend on local conditions."}
+{"id": "q_phx01_tutorial2025_e6a978_5_c", "own_answer": "omega=sqrt(2GM/a^3), f=omega/2pi", "verdict": "CORRECT", "confidence": "high", "reason": "Expansion of potential verified."}
+{"id": "n_cex01_9a663a_d0895eec_d1", "own_answer": "82.16 mm", "verdict": "CORRECT", "confidence": "high", "reason": "sqrt(50^2+35^2+55^2)."}
+{"id": "n_chx02_020170_7d3fa7bc_d1", "own_answer": "A", "verdict": "CORRECT", "confidence": "high", "reason": "300-120=+180."}
+{"id": "q_csx38_ese2014_d78467_2_a", "own_answer": "distributed distance-label tree construction", "verdict": "CORRECT", "confidence": "medium", "reason": "Reasonable loop-free distributed algorithm; open question."}
+{"id": "q_csx13_mse2023_f5735f_2_a", "own_answer": "Jensen on concave entropy", "verdict": "CORRECT", "confidence": "medium", "reason": "Proof sound for weighted entropy non-increasing; wording slightly loose."}
+{"id": "q_phx01_tutorial2025_327aa1_1", "own_answer": "k_ts=1.33e-3 N/m, F~1.3pN, E=2e-15 J, dE=6.3e-17 J", "verdict": "CORRECT", "confidence": "high", "reason": "All parts computed and comment given."}
+{"id": "q_csx26_ese2024_e90d17_4_iii", "own_answer": "depends on figure", "verdict": "NEEDS_MISSING_CONTEXT", "confidence": "high", "reason": "Convolution figure absent."}
+{"id": "n_chx02_020170_d9fdad2e_d1", "own_answer": "7.6", "verdict": "CORRECT", "confidence": "high", "reason": "7.92e-8*96485=7.64 mS m2/mol."}
+{"id": "q_csx02_ese2024_cb5a03_1", "own_answer": "C pointer program, longest word programming, 11", "verdict": "CORRECT", "confidence": "medium", "reason": "Code logic correct by inspection; compile test failed due to path issue."}

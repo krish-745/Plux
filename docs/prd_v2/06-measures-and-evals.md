@@ -1,0 +1,127 @@
+---
+part: 06
+title: Measures and evals
+owner: tech-pm (evals), product-lead (metrics)
+read_when: "You write a metric, an eval, a benchmark, or climb a score"
+depends_on: "01 §1.7; research/03a_engine_math.md; research/03b_evals_lab.md; .claude/skills/engineering/references/evals.md"
+---
+
+# 6. Measures and evals
+
+The PS scores "success metrics" and "the evaluation process" under Product Thinking (§3), and the judges said the working prototype is primary. So measures come in two kinds: **product metrics** we can only report once real students use Plux, and **evals** we can run today on simulated students and on the build. Every target is [untested] until a run or a person measures it.
+
+## 6.1 The metric tree
+
+```
+North star: proofs that survive their first review, per active student-week   (reported; needs real use)
+├── Activation
+│   ├── M-20 time to a stable first plan (minutes from sign-up)          target < 10        [untested]
+│   ├── M-21 first "it found something I didn't know" moment              target < 5 min     [untested]
+│   └── M-22 first proven card in the first session                       target ≥ 60% of students who claim something true
+├── Engagement (the binding constraint, NBER w35620)
+│   ├── M-23 proof-days per active week                                    report
+│   ├── M-24 share of students active 4+ of the last 8 weeks (PS's "follow the plan 4+ weeks")   report
+│   └── M-25 return within 7 days after a lapse                           report
+├── Learning quality
+│   ├── M-26 calibration error (predicted vs true mastery, simulated)     target ≤ 0.15 MAE
+│   ├── M-27 false Proven (true mastery < 0.8 when marked Proven)          target ≤ 5% of proofs, both cohorts
+│   └── M-28 share of proofs surviving their first review                 report
+├── Plan quality
+│   ├── M-03 plans valid against every rule                               100%   (v0.2)
+│   ├── M-04 recommendations that exist in the knowledge base             100%   (v0.2)
+│   ├── M-05 mastered content reassigned                                  0      (v0.2)
+│   ├── M-06 same input, same plan                                        100%   (v0.2)
+│   └── M-29 oracle share on plan readiness by deadline                   bar 0.9; we expect to sit below it
+└── Trust
+    ├── M-30 grounded to-dos and citations (entity, date, link check out)  100%
+    ├── M-31 answer keys wrong in the live bank (sampled per release)     ≤ 3% of the sample
+    └── M-32 flags per hundred lessons                                    report (v0.2 M-13)
+```
+
+**Guardrails** (v0.2 M-13, kept): the share of next steps the student chose over the suggested one (autonomy), the share of sessions ending in a check (Plux mustn't become a reading app), and flags per hundred lessons. **Not success measures:** streak length and time in app.
+
+## 6.2 Starting numbers we already have
+
+| Fact | Number | Source |
+| --- | --- | --- |
+| Code-only route latency | today p50 65 ms; semester plan 16 ms; practice submit with a re-plan 0.4 s | I-503 A29 |
+| Model-written replies | 1.5 to 3.8 s | I-503 A30 |
+| Image size | 2.36 GB of 5 GB | I-503 A5 |
+| Goal topics with no quick question | 61% Software, 64% AI | D019 |
+| Software goal-needed skills at R3 (2+ gradable in the practice unit) | 55%; AI 42% | `research/02` §3.2 |
+| Stored answer keys, stratified model-checked sample | About 1% wrong keys; about 9% not usable as they are (missing figure or context, ambiguous, broken): about 15% of past-paper items, about 3% of generated items | `research/02` §5.4 and `research/02_answer_keys/`, 19 Nov |
+| Proof rules on simulated students | V7 gate: 19 to 33 false Proven per run; bar + Elo: 0 but 16.5 to 17.1 checks per proof; fast-K: 0 to 5 false, 8.8 to 10.4 checks | D019 (e12) |
+
+## 6.3 Eval suites
+
+Code checks first, everywhere. A model grades a model only for tutor quality and open answers, and only after it agrees with people (κ ≥ 0.6 on about 50 labelled replies) (`research/03b` §3.5).
+
+| Suite | Checks | Verifier | Bar | Req |
+| --- | --- | --- | --- | --- |
+| **Metamorphic levers** (the centrepiece) | For every lever and change, the plan moves the right way: fewer hours → lower weekly load or a stated infeasibility with options; a better score on a prerequisite → that card proven and the dependent card earlier; a removed course → a valid swap with the trade-off; a goal switch → readiness recomputed, mastered skills kept; a nearer exam → sprint | Code, one relation per lever in `evals/metamorphic/relations.yaml` | 100% on all 120 dev students | R-050 |
+| Invariants | Plan valid, knowledge-base only, nothing mastered reassigned, re-run same, claims never prove, works without a model, style twins identical | Code | All pass | R-008, R-013 |
+| Engine accuracy | Mastery error vs hidden truth, false Proven, levels correct, time to a stable plan, reviews catch faded skills | Code, on two cohorts (one mis-specified) | M-26, M-27 | R-025, R-170 |
+| Plux turns | Explain, clarify, outside the knowledge base, injection, leak, side-and-return, memory, plan change (LLM_v2 §14: 30 cases, pass 3 of 3 runs) | Code on outcomes | As LLM_v2 | R-010, R-011 |
+| Persona | Consistency, abuse, sycophancy, dependence, disclosure | Code plus the blind fresh-eyes reviewer | `03b` §8 | R-041, R-123 |
+| Board | Validity, fallback, time to first beat, pointer precision, no answers in the bundle, taste | Code plus fresh-eyes | `04b` A.7 | R-043 to R-045 |
+| To-dos | Grounded, eligible, stale, relevant | Code plus a rating set | `04b` B.6 | R-038, R-125 |
+| Bank | Questions per unit per band; keys verified; sampled error | Code plus a human sample | M-31; R3 for deep goals | R-026, R-027, R-131 |
+| Voice | Word error on the team's 30-sentence set, first audio latency, barge-in | Code | `05b` R-100 to R-102 | R-100 |
+| Latency and cost | First sentence p50 under 2 s, p95 under 4 s; cost per turn by call type | Code from traces | As stated | R-042 |
+
+## 6.4 Benchmarks: same model, three systems, twelve cells
+
+Every team is judged on the same GPT-5.x family, so our claim must be **lift on the same model**, not a better model.
+
+- **Step zero, probe every cell.** One call per model × effort × tools on or off through the pinned LiteLLM; record what's accepted. LiteLLM's docs say `reasoning_effort` can be dropped on newer GPT-5 models when tools are present; if that holds, the effort axis collapses for tool turns and the matrix shrinks (`research/03b` §3.7).
+- **The grid:** {Luna, Terra, Sol} × {none, low, medium, high}, per call type (Plux turn, onboarding parse, scene writing, question generation, open-answer grading, red team, judge).
+- **Three systems on the same suites:** ours; **plain model** (the same cell with profile and notes in one prompt, no engine: roughly what a weaker entry is); **no model** (our engine alone).
+- **Report:** a quality, latency and cost frontier per call type; the default per call type; the lift over the plain model per suite. The claim we want: *every cell meets the bar*, so Plux works on whatever GPT-5.x setting a judge picks.
+- **Prices.** The evals thread read Luna $0.20 in / $1.20 out per million tokens, Terra $2 / $12, Sol $4 / $20 from OpenAI's pricing page on 19 Nov; the voice thread found sources that disagree. Re-check on the pricing page before any price goes in the README. Either way, Sol at high effort is the costliest cell; use it for the red team only (Q-SOL).
+
+## 6.5 The loop that climbs: red team, system, referee
+
+The brief's "like a GAN, but not a GAN" (`research/03b` §3.5):
+
+1. **Red team** (Sol, high effort) writes students, event sequences and messages meant to break the system, told which suites passed and which levers are under-covered. Output must validate against the profile schema and stay in the declared scope.
+2. **System under test**: the build at its default (Luna, low).
+3. **Referee**: code first (relations, invariants, leak and number checks); a calibrated judge only for tutor quality, never sharing a config with the system.
+4. **Curator**: dedupes, then **shrinks** each failure to the smallest lever set that still fails. Shrunk cases become dev regression tests.
+5. **Climber**: Claude Code reads shrunk failures and traces (through the dev MCP server, R-175), changes engine, prompts or config, re-runs dev, then held-out.
+
+**Three tiers of test data:** dev (free to inspect), held-out (aggregates only, hash in the repo, opened at most once a day), fresh (generated each round, then retired). **A climb counts only if held-out rises too.** Cases every version passes are retired so the set never saturates (each case gets an IRT difficulty from its pass history). Cap of 8 rounds before a person looks.
+
+## 6.6 Langfuse, within D015
+
+Self-hosted on the team network, off without keys, no keys in the submission, no prompt text by default, synthetic data only when content is on (D015).
+
+| Object | Use |
+| --- | --- |
+| Dataset per suite and tier | Dev and fresh cases; held-out stays outside Langfuse, only its aggregates go in |
+| Experiment run | One per build commit × config version × model × effort |
+| Scores | Every code check as a boolean or number; judge scores named `judge.*` so they never mix with code scores |
+| Trace tags | Config version, bank version, persona version, model, effort, cohort |
+| Score fetch | A script pulls a run's scores by API so Claude Code can climb without the UI |
+
+## 6.7 Tuning sweeps: finding the maxima
+
+The brief: don't anchor on any number. Each setting starts at a guess and is swept on both cohorts, three seeds, dev then held-out. A value changes only when held-out improves and no hard gate breaks. Values picked after looking at a sweep are marked in-sample until a fresh run confirms them.
+
+| Setting | Start | Sweep | Objective | Guard |
+| --- | --- | --- | --- | --- |
+| Practice target (chance of a right answer) | 0.75 | 0.60 to 0.90 | Proofs per study hour that survive their first review | False Proven ≤ 5% |
+| Proven bar, cautious z | 0.80, 0.674 | 0.70 to 0.90; 0.5 to 1.0 | Correct skip, learn and locked decisions | False Proven ≤ 5% |
+| Level cuts | b_ref ± 0.5 | ± 0.5 to ± 1.5 | Agreement with true ability bands | Intermediate = Proven |
+| Diagnostic budget | 8 (rapid fire) | 3 to 15 | Time to a stable plan, decision accuracy | M-07 |
+| Bite length | 5 min | 3 to 12 | Bites finished per week | Minutes per proof doesn't rise |
+| Revision share | 10% | 5 to 30% | Exam mark 45 days after term (I-505) | Topics learned don't fall |
+| Points multiplier | 2 − P | 1 + k(1 − P), k 0.5 to 2 | Spread between easy and hard proof | No grind path |
+| Pack thresholds | 2/3, 4/7, 12/30 proof-days | ± 1 | A daily persona fills 100% of packs, an irregular one about 70% | Nothing paid for logins |
+| Deck length | 3 to 5 cards | 2 to 7 | Deck completion and next-day return | Never over 15 minutes |
+| Calibration display | after 20 swipes | 10 to 50 | Stability of the shown ratio | Feeds the loop only after 50 |
+
+## 6.8 How we'll test with people
+
+- **Hallway tests**, 5 students per round (v0.2 testing cadence): onboarding to first proof, a mock, a Board lesson, Just talk. Measures M-20 to M-22 and the avatar question (R-124).
+- **Third interview round** (Q-INT): about 10 students covering first-years, a current backlog, a design hopeful and 2 or 3 more UPSC aspirants; plus four new questions (how streaks or apps made you feel, when and on what device you study, a 3-item AI-worry check, what you'd need to see before paying for coaching).
+- Everything a person says goes into `ops/insights/` as counts and paraphrase, never names.
