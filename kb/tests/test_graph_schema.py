@@ -136,3 +136,35 @@ def test_programme_slots(conn):
     conn.execute("ROLLBACK TO SAVEPOINT s")
     conn.execute("DELETE FROM kg_nodes WHERE id = 'CS1201'")
     assert conn.execute("SELECT count(*) FROM kg_programme_slots").fetchone()[0] == 1
+
+
+# --- Graphs can't merge (kb/migrations/010): the database refuses an edge across graphs, whoever writes it.
+
+def gnode(conn, id, graph):
+    conn.execute("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'skill', %s)", (id, graph))
+
+
+@pytest.mark.parametrize("src, dst", [("cs", "founder"), ("founder", "common"), ("me", "cs"), ("design", "founder"),
+                                      ("common", "design")])
+def test_cross_graph_edge_refused(conn, src, dst):
+    gnode(conn, "s", src)
+    gnode(conn, "d", dst)
+    with pytest.raises(psycopg.errors.CheckViolation):
+        edge(conn, "s", "d", "requires")
+
+
+@pytest.mark.parametrize("src, dst, graph", [("cs", "common", "cs"), ("common", "cs", "cs"), ("me", "common", "me"),
+                                             ("common", "common", "common"), ("founder", "founder", "founder")])
+def test_allowed_edge_gets_its_graph(conn, src, dst, graph):
+    gnode(conn, "s", src)
+    gnode(conn, "d", dst)
+    edge(conn, "s", "d", "requires")
+    assert conn.execute("SELECT graph, src_graph, dst_graph FROM kg_edges").fetchone() == (graph, src, dst)
+
+
+def test_moving_a_node_across_graphs_refused(conn):
+    gnode(conn, "s", "cs")
+    gnode(conn, "d", "common")
+    edge(conn, "s", "d", "requires")
+    with pytest.raises(psycopg.errors.CheckViolation):  # common -> founder would leave a cs edge into founder
+        conn.execute("UPDATE kg_nodes SET graph = 'founder' WHERE id = 'd'")
