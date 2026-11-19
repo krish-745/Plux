@@ -35,6 +35,13 @@ PROMPTS = {
                 "Devanagari script and English words in Latin script, for example: आपका payment successful हो गया है. "
                 "Never write Hindi in Roman letters." + COMMON,
 }
+# Hinglish variant: English words are also written in Devanagari (the way Hindi speakers spell loanwords),
+# which the Hindi-trained voices read in their own accent instead of guessing at Latin spelling.
+PROMPTS["hinglish-deva"] = (
+    "You are a friendly voice assistant in a live spoken conversation. Reply in natural Hinglish, the way a young "
+    "urban Indian talks: Hindi sentence structure with common English words mixed in. Write EVERY word, Hindi and "
+    "English alike, in Devanagari script, spelling English words the way they sound, for example: आपका पेमेंट "
+    "सक्सेसफुल हो गया है. Never use Roman letters." + COMMON)
 WARM = {"en": "Warming up the voice.", "hi": "नमस्ते, कैसे हैं आप।"}
 
 POOL = ThreadPoolExecutor(1)  # one TTS job at a time: engines are not thread-safe
@@ -89,9 +96,15 @@ def clean(s):
     return re.sub(r"[*_`#~>|]+", "", s).strip()
 
 
-async def llm_stream(history, mode, t0, timing):
+def prompt_for(mode, opts):
+    if mode == "hinglish" and (opts or {}).get("cm") == "deva":
+        return PROMPTS["hinglish-deva"]
+    return PROMPTS[mode]
+
+
+async def llm_stream(history, prompt, t0, timing):
     body = {
-        "model": LLM_MODEL, "messages": [{"role": "system", "content": PROMPTS[mode]}] + history,
+        "model": LLM_MODEL, "messages": [{"role": "system", "content": prompt}] + history,
         "stream": True, "max_tokens": 200, "reasoning": {"effort": "none"},
         "provider": {"sort": "latency"},
     }
@@ -133,14 +146,20 @@ def split_ready(buf, first, cut_words=False):
     return out, buf
 
 
-async def run_turn(ws, history, text, cfg, cancel):
+async def canned_stream(text):
+    yield text
+
+
+async def run_turn(ws, history, text, cfg, cancel, canned=False):
+    """canned=True speaks `text` as-is (the hello line when a combo is picked) and skips the LLM."""
     loop = asyncio.get_running_loop()
     eng = T.ENGINES[cfg["engine"]]
     mode, voice = cfg["mode"], cfg["voice"]
     t0 = time.perf_counter()
     timing, audio = {}, {"s": 0.0, "synth": 0.0}
     cpu0 = sum(PROC.cpu_times()[:2])
-    history.append({"role": "user", "content": text})
+    if not canned:
+        history.append({"role": "user", "content": text})
     q = asyncio.Queue()
     await ws.send_text(json.dumps({"type": "format", "rate": eng.rate}))
 
@@ -171,7 +190,7 @@ async def run_turn(ws, history, text, cfg, cancel):
     worker = asyncio.create_task(tts_worker())
     reply, buf, first = "", "", True
     try:
-        async for d in llm_stream(history, mode, t0, timing):
+        async for d in (canned_stream(text) if canned else llm_stream(history, prompt_for(mode, cfg.get("opts")), t0, timing)):
             if cancel.is_set():
                 break
             reply += d; buf += d
@@ -186,8 +205,9 @@ async def run_turn(ws, history, text, cfg, cancel):
         await ws.send_text(json.dumps({"type": "error", "text": str(e)}))
     await q.put(None)
     await worker
-    history.append({"role": "assistant", "content": reply})
-    del history[:-20]
+    if not canned:
+        history.append({"role": "assistant", "content": reply})
+        del history[:-20]
     cpu_s = sum(PROC.cpu_times()[:2]) - cpu0
     await ws.send_text(json.dumps({"type": "done", "timing": {
         **{k: round(v) for k, v in timing.items()},
@@ -222,7 +242,8 @@ async def ws_endpoint(ws: WebSocket):
     async def apply_config(msg):
         eng = T.ENGINES[msg["engine"]]
         ACTIVE[0] = msg["engine"]
-        cfg.update(mode=msg["mode"], engine=msg["engine"], voice=msg["voice"], ready=False)
+        eng.opts = msg.get("opts") or {}
+        cfg.update(mode=msg["mode"], engine=msg["engine"], voice=msg["voice"], opts=eng.opts, ready=False)
         history.clear()
         was_loaded = eng.loaded
         await ws.send_text(json.dumps({"type": "status", "text": "warming up…" if was_loaded else f"loading {eng.label}…"}))
@@ -239,7 +260,7 @@ async def ws_endpoint(ws: WebSocket):
     try:
         while True:
             msg = json.loads(await ws.receive_text())
-            if msg["type"] in ("user", "cancel", "config"):
+            if msg["type"] in ("user", "greet", "cancel", "config"):
                 cancel.set()
                 if task:
                     await task
@@ -253,6 +274,9 @@ async def ws_endpoint(ws: WebSocket):
                     task = asyncio.create_task(run_turn(ws, history, msg["text"].strip(), cfg, cancel))
                 else:
                     await ws.send_text(json.dumps({"type": "error", "text": "voice model still loading, try again in a moment"}))
+            elif msg["type"] == "greet" and cfg["ready"] and msg["text"].strip():
+                cancel = asyncio.Event()
+                task = asyncio.create_task(run_turn(ws, history, msg["text"].strip(), cfg, cancel, canned=True))
             elif msg["type"] == "reset_peak":
                 STATS["cpu_peak"], STATS["rss_peak"] = STATS["cpu"], STATS["rss"]
     except WebSocketDisconnect:

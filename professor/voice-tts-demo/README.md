@@ -22,6 +22,14 @@ cp .env.example .env   # then set OPENROUTER_API_KEY
 
 Open http://localhost:7860 in Chrome or Edge. Speech recognition needs Chrome or Edge.
 
+## Using it
+
+- **Left sidebar:** 16 combinations (4 languages × 4 models), grouped by language with Hinglish first. Clicking one loads that model, says a short hello in that language, then starts listening. A green dot marks models already in memory; tags show which combinations suit which model.
+- **Hinglish tuning** (bottom of the sidebar), for English words inside Hindi:
+  - *English words are written in:* Latin letters (default) or Devanagari. Devanagari asks the LLM to spell every word, English ones too, in Hindi script, so the Hindi-trained voices say them in their own accent.
+  - *Indus: steadier voice:* lowers Indus's sampling temperature (0.3) so words come out more consistently.
+  - *Mithi: English words through the English path:* Mithi reads each English run with its English phonemiser and each Hindi run with its Hindi one, then joins them.
+
 ## Notes
 
 - Indus is the only model that streams audio, and it was trained on Hindi and Hinglish. The other three wait for a chunk of text to finish.

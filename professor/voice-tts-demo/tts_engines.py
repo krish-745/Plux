@@ -3,7 +3,7 @@
 Every engine exposes: label, rate, streams, voices(mode), load(), speak(text, voice, mode) -> float32 chunks.
 Modes: en (English), en-in (Indian English), hi (Hindi), hinglish.
 """
-import os, sys, threading
+import os, re, sys, threading
 import numpy as np
 import torch
 
@@ -32,6 +32,7 @@ class Engine:
     streams = False
     _lock = threading.Lock()
     loaded = False
+    opts = {}  # per-session tuning switches from the page: cm / steady / split
 
     @property
     def threads(self):
@@ -60,11 +61,14 @@ class Indus(Engine):
         import speak
         self._speak = speak
         self.model, self.voice = speak.load(int8=True, threads=self.threads)
+        self._temp0 = self.model.temp
 
     def voices(self, mode):
         return [("inaya", "Inaya (female, Indian)", True)]
 
     def speak(self, text, voice, mode):
+        # "steadier voice": lower sampling randomness, so words come out more consistently
+        self.model.temp = 0.3 if self.opts.get("steady") else self._temp0
         for c in self._speak.stream(self.model, self.voice, text, normalize_text=IS_HI(mode)):
             yield _np(c)
 
@@ -128,6 +132,17 @@ class Mithi(Engine):
         return [("satvik", "Satvik (male, Indian)", True), ("charvi", "Charvi (female, Indian)", True)]
 
     def speak(self, text, voice, mode):
+        if self.opts.get("split") and mode == "hinglish":
+            # read each English run with the English path and each Hindi run with the Hindi path
+            from mithi_tts import frontend as fe
+            gap = np.zeros(int(0.04 * self.rate), np.float32)
+            for run in fe.LATIN_RUN.split(text):
+                run = run.strip()
+                if not run or not re.search(r"\w", run):
+                    continue
+                yield _np(self.m.synthesize(run, lang="en" if fe.LATIN_RUN.fullmatch(run) else "hi", voice=voice))
+                yield gap
+            return
         yield _np(self.m.synthesize(text, lang=MODES[mode]["lang"], voice=voice))
 
 

@@ -4,36 +4,88 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voice Demo</title>
 <style>
-:root{--bg:#fff;--fg:#1a1a1a;--mut:#777;--line:#e5e5e5;--acc:#2a6df4}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mut:#888;--line:#2a2a2a;--acc:#6c9bff}}
+:root{--bg:#fff;--side:#f7f7f8;--fg:#1a1a1a;--mut:#777;--line:#e5e5e5;--acc:#2a6df4;--accbg:#e8f0ff;--ok:#16a34a;--warn:#c2410c;--err:#d33}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--side:#171717;--fg:#eee;--mut:#8a8a8a;--line:#2a2a2a;--acc:#6c9bff;--accbg:#1b2540;--ok:#4ade80;--warn:#fb923c;--err:#f87171}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;display:flex;height:100vh}
+button{font:inherit;cursor:pointer}
+/* ---- left sidebar ---- */
+aside{width:292px;flex:none;background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:14px 12px 18px}
+aside h1{font-size:15px;margin:2px 4px 2px;font-weight:600}
+aside .sub{font-size:13px;color:var(--mut);margin:0 4px 10px}
+.opt{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin:0 4px 6px;cursor:pointer}
+.tune{border:1px dashed var(--line);border-radius:10px;padding:2px 8px 8px;margin:8px 0 4px}
+.opt2{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);margin:4px 4px 8px}
+.opt2 select{max-width:none;width:100%;font-size:13px}
+.tune .hint{font-size:12px;color:var(--mut);margin:4px 4px 0}
+.grp{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:16px 4px 6px}
+.combo{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.combo:hover{border-color:var(--acc)}
+.combo .t{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px}
+.combo .d{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.combo.mem .d{background:var(--ok)}
+.combo .st{margin-left:auto;font-size:11px;font-weight:500;color:var(--mut)}
+.combo .h{font-size:12.5px;color:var(--mut);margin-top:1px}
+.combo .tag{font-weight:600}
+.tag.rec{color:var(--ok)}.tag.off{color:var(--warn)}
+.combo.sel{border-color:var(--acc);background:var(--accbg)}
+.combo.loading .st{color:var(--warn);animation:p 1s infinite}
+.combo.live{border-color:var(--ok)}
+.combo.live .st{color:var(--ok)}
+.combo.err{border-color:var(--err)}.combo.err .st{color:var(--err)}
+@keyframes p{50%{opacity:.35}}
+aside .foot{font-size:12px;color:var(--mut);margin:14px 4px 0}
+/* ---- main ---- */
+main{flex:1;min-width:0;display:flex;flex-direction:column}
 header{padding:12px 16px;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-button{font:inherit;padding:8px 20px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
-button.off{background:none;color:var(--acc)}
+#go,#reset{padding:8px 20px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:#fff}
+#go.off,#reset{background:none;color:var(--acc)}
 select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:260px}
+#now{font-weight:600}
 #status{color:var(--mut);flex-basis:100%;font-size:14px}
 #log{flex:1;overflow:auto;padding:16px;max-width:760px;width:100%;margin:0 auto}
-.u{color:var(--mut)}.a{margin-bottom:14px}.e{color:#d33}
+.u{color:var(--mut)}.a{margin-bottom:14px}.e{color:var(--err)}
+#empty{color:var(--mut);margin-top:12vh;text-align:center}
 #m{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
 #m div{background:var(--bg);padding:6px 12px}
 #m b{display:block;font-size:12px;font-weight:400;color:var(--mut)}
 #m span{font-variant-numeric:tabular-nums}
+@media (max-width:760px){body{flex-direction:column}aside{width:100%;max-height:38vh;border-right:0;border-bottom:1px solid var(--line)}}
 </style>
+<aside>
+  <h1>Language × voice model</h1>
+  <p class="sub">Click one: the model loads, says hello, then listens.</p>
+  <label class="opt"><input type="checkbox" id="greet" checked> Say hello after loading</label>
+  <div class="tune">
+    <div class="grp" style="margin-top:8px">Hinglish tuning (try and compare)</div>
+    <label class="opt2">English words are written in
+      <select id="cm"><option value="latin">Latin letters (as now)</option><option value="deva">Devanagari (Hindi spelling)</option></select>
+    </label>
+    <label class="opt"><input type="checkbox" id="steady"> Indus: steadier voice (less random)</label>
+    <label class="opt"><input type="checkbox" id="split"> Mithi: English words through the English path</label>
+    <p class="hint">Applies to Hinglish. Changing one reloads the voice and keeps listening. Try the same sentence with each setting.</p>
+  </div>
+  <div id="combos"></div>
+  <p class="foot"><span style="color:var(--ok)">●</span> already in memory, so switching is quick. A model not yet loaded takes a while the first time. Tags come from each model's notes, not a listening test.</p>
+</aside>
+<main>
 <header>
   <button id="go" class="off">Start talking</button>
-  <select id="mode" title="Language mode"></select>
-  <select id="engine" title="TTS model"></select>
+  <span id="now">–</span>
+  <select id="mode" hidden></select>
+  <select id="engine" hidden></select>
   <select id="voice" title="Voice"></select>
-  <button id="reset" class="off">Reset peaks</button>
+  <button id="reset">Reset peaks</button>
   <span id="status">idle</span>
 </header>
-<div id="log"></div>
+<div id="log"><div id="empty">Pick a combination on the left to begin.</div></div>
 <div id="m"></div>
+</main>
 <script>
 const $ = id => document.getElementById(id);
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const getSR = () => window.SpeechRecognition || window.webkitSpeechRecognition;
 let ws, ac, rec, on = false, nextT = 0, sources = [], turnDone = true, tSent = 0, gotAudio = false, aiEl, youEl, wantListen = false, ready = false, rate = 24000, CAT;
+let cur = null, loading = false, failed = null, greetPending = false, isGreet = false, inMem = [];
 const FIELDS = [["cpu","CPU now (1 core = 100%)"],["cpu_peak","CPU peak (since switch)"],["rss","RAM now"],["rss_peak","RAM peak"],
   ["image","Docker image size"],["e2e","You stop → first audio"],["ttft","LLM first token"],["tts_first","TTS first audio"],
   ["rtf","TTS speed (x real-time)"],["cpus","CPU-sec per audio-sec"],["tts_threads","TTS threads"],["loaded","Models loaded"],["model","LLM"]];
@@ -43,7 +95,67 @@ const mb = b => (b / 1048576).toFixed(0) + " MB";
 const status = s => $("status").textContent = s;
 const opt = (v, t) => Object.assign(document.createElement("option"), { value: v, textContent: t });
 
+// ---- the combinations ----
+const SHORT = { indus: "Indus", kokoro: "Kokoro", supertonic: "Supertonic", mithi: "Mithi" };
+const LANGS = { hinglish: "Hinglish", en: "English", "en-in": "Indian English", hi: "Hindi" };
+// [tag kind, hint] per language x model, taken from each model's own notes
+const HINT = {
+  en: { kokoro: ["rec", "Recommended", "Native English voices, 28 to pick from"], supertonic: ["", "Works", "10 preset voices, no stated accent"],
+        mithi: ["", "Works", "Indian-trained model reading English"], indus: ["off", "Off-domain", "Trained on Hindi; English is outside that"] },
+  "en-in": { mithi: ["rec", "Recommended", "Indian-trained voices, Satvik and Charvi"], indus: ["off", "Off-domain", "Indian voice, but English is off-domain"],
+        kokoro: ["off", "No Indian voice", "No Indian-English voice exists for it"], supertonic: ["", "Try it", "No stated accent"] },
+  hi: { indus: ["rec", "Recommended", "Trained on Hindi, streams audio"], mithi: ["", "Works", "Indian-trained, two voices"],
+        kokoro: ["", "Works", "Hindi voices hf_ and hm_"], supertonic: ["", "Try it", "10 preset voices"] },
+  hinglish: { indus: ["rec", "Recommended", "Hindi and Hinglish trained, streams audio"], mithi: ["", "Works", "Indian-trained, two voices"],
+        kokoro: ["off", "Try it", "Hindi voice; English words may sound off"], supertonic: ["", "Try it", "Hindi mode, 10 preset voices"] },
+};
+const GREET = {
+  en: "Hi! I'm ready. Go ahead and ask me anything.",
+  "en-in": "Hello! I'm ready whenever you are. Please go ahead and ask me anything.",
+  hi: "नमस्ते! मैं तैयार हूँ। आप मुझसे कुछ भी पूछ सकते हैं।",
+  hinglish: "नमस्ते! मैं ready हूँ। आप मुझसे कुछ भी पूछ सकते हैं।",
+};
+const key = (m, e) => m + "|" + e;
+
+function buildCombos() {
+  const box = $("combos"); box.replaceChildren();
+  for (const [m, lname] of Object.entries(LANGS)) {
+    const g = document.createElement("div"); g.className = "grp"; g.textContent = lname; box.appendChild(g);
+    for (const e of Object.keys(CAT.engines)) {
+      const [kind, tag, hint] = HINT[m][e];
+      const b = document.createElement("button");
+      b.className = "combo"; b.dataset.key = key(m, e); b.dataset.engine = e;
+      b.innerHTML = `<div class="t"><span class="d"></span>${lname} × ${SHORT[e]}<span class="st"></span></div>` +
+                    `<div class="h"><span class="tag ${kind}">${tag}</span> · ${hint}</div>`;
+      b.onclick = () => pick(m, e);
+      box.appendChild(b);
+    }
+  }
+}
+function renderCombos() {
+  document.querySelectorAll(".combo").forEach(b => {
+    const sel = b.dataset.key === cur, live = sel && on && ready && !loading;
+    b.className = "combo" + (inMem.includes(b.dataset.engine) ? " mem" : "") + (sel ? " sel" : "") +
+      (sel && loading ? " loading" : "") + (live ? " live" : "") + (b.dataset.key === failed ? " err" : "");
+    b.querySelector(".st").textContent = b.dataset.key === failed ? "failed" : sel && loading ? "loading…" : live ? "live" : "";
+  });
+  $("now").textContent = cur ? $("mode").selectedOptions[0].text + " × " + SHORT[$("engine").value] : "–";
+}
+
+function pick(m, e) {
+  if (!CAT) return;
+  if (on && cur === key(m, e) && ready && !loading) { listen(); return; }
+  $("mode").value = m; $("engine").value = e; fillVoices();
+  const d = CAT.defaults[m];
+  if (d[0] === e) $("voice").value = d[1];  // else the first preferred voice fillVoices already chose
+  cur = key(m, e); failed = null; greetPending = $("greet").checked;
+  stopAudio(); engineNote();
+  if (on) sendConfig(); else { loading = true; start(); }
+  renderCombos();
+}
+
 function log(cls, text) {
+  $("empty")?.remove();
   const d = document.createElement("div"); d.className = cls; d.textContent = text;
   $("log").appendChild(d); $("log").scrollTop = 1e9; return d;
 }
@@ -58,21 +170,25 @@ function engineNote() {
 }
 function sendConfig() {
   ready = false;
-  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "config", mode: $("mode").value, engine: $("engine").value, voice: $("voice").value }));
+  if (ws && ws.readyState === 1) {
+    loading = true;
+    ws.send(JSON.stringify({ type: "config", mode: $("mode").value, engine: $("engine").value, voice: $("voice").value,
+      opts: { cm: $("cm").value, steady: $("steady").checked, split: $("split").checked } }));
+  }
   if (rec) { rec.lang = CAT.modes[$("mode").value].stt; if (on) { try { rec.abort(); } catch (e) {} } }
+  renderCombos();
 }
-$("mode").onchange = () => {
-  const [eng, voice] = CAT.defaults[$("mode").value];
-  $("engine").value = eng; fillVoices(); $("voice").value = voice; engineNote(); sendConfig();
-};
-$("engine").onchange = () => { fillVoices(); engineNote(); sendConfig(); };
-$("voice").onchange = () => { stopAudio(); sendConfig(); };
+$("voice").onchange = () => { stopAudio(); greetPending = false; sendConfig(); };
+for (const id of ["cm", "steady", "split"]) $(id).onchange = () => { stopAudio(); greetPending = false; if (on) sendConfig(); };
+const greetText = () => $("mode").value === "hinglish" && $("cm").value === "deva"
+  ? "नमस्ते! मैं रेडी हूँ। आप मुझसे कुछ भी पूछ सकते हैं।" : GREET[$("mode").value];
 
 fetch("/catalog").then(r => r.json()).then(c => {
   CAT = c;
   $("mode").replaceChildren(...Object.entries(c.modes).map(([k, v]) => opt(k, v.label)));
   $("engine").replaceChildren(...Object.entries(c.engines).map(([k, v]) => opt(k, v.label)));
-  $("mode").value = "en"; $("mode").onchange();
+  $("mode").value = "en"; $("engine").value = c.defaults.en[0]; fillVoices(); $("voice").value = c.defaults.en[1];
+  buildCombos(); renderCombos();
 });
 
 function listen() {
@@ -91,7 +207,7 @@ function playPcm(buf) {
   nextT = Math.max(ac.currentTime + 0.02, nextT); s.start(nextT); nextT += ab.duration;
   sources.push(s);
   s.onended = () => { sources = sources.filter(x => x !== s); maybeResume(); };
-  if (!gotAudio) { gotAudio = true; set("e2e", Math.round(performance.now() - tSent) + " ms"); status("speaking… (click transcript to interrupt)"); }
+  if (!gotAudio) { gotAudio = true; if (!isGreet) set("e2e", Math.round(performance.now() - tSent) + " ms"); status("speaking… (click transcript to interrupt)"); }
 }
 function maybeResume() { if (turnDone && !sources.length && on) listen(); }
 function stopAudio() { sources.forEach(s => { s.onended = null; try { s.stop(); } catch (e) {} }); sources = []; nextT = 0; }
@@ -108,27 +224,37 @@ function connect() {
       set("rss", mb(m.rss)); set("rss_peak", mb(m.rss_peak)); set("tts_threads", m.tts_threads); set("model", m.model);
       set("loaded", m.loaded.join(", ") || "none"); set("image", m.image_bytes ? mb(m.image_bytes) : "not in Docker");
       if (!m.has_key && !ready) status("no OPENROUTER_API_KEY set on server");
+      if (m.loaded.join() !== inMem.join()) { inMem = m.loaded.slice(); renderCombos(); }
     } else if (m.type === "status") { status(m.text);
-    } else if (m.type === "ready") { ready = true; turnDone = true; engineNote(); log("u", `[${$("engine").selectedOptions[0].text} · ${$("voice").selectedOptions[0].text} · ready in ${m.load_s}s]`); if (on) listen();
+    } else if (m.type === "ready") {
+      ready = true; loading = false; turnDone = true; engineNote(); renderCombos();
+      log("u", `[${$("mode").selectedOptions[0].text} × ${$("engine").selectedOptions[0].text} · ${$("voice").selectedOptions[0].text} · ready in ${m.load_s}s]`);
+      if (on && greetPending) {
+        greetPending = false; isGreet = true; turnDone = false; gotAudio = false; aiEl = null;
+        status("saying hello…"); ws.send(JSON.stringify({ type: "greet", text: greetText() }));
+      } else if (on) listen();
     } else if (m.type === "format") { rate = m.rate;
     } else if (m.type === "token") { if (!aiEl) aiEl = log("a", ""); aiEl.textContent += m.text;
-    } else if (m.type === "error") { log("e", m.text); turnDone = true; maybeResume();
+    } else if (m.type === "error") {
+      log("e", m.text); turnDone = true; isGreet = false;
+      if (loading) { loading = false; failed = cur; renderCombos(); }
+      maybeResume();
     } else if (m.type === "done") {
       const t = m.timing; if (t.llm_ttft) set("ttft", t.llm_ttft + " ms"); if (t.tts_first) set("tts_first", t.tts_first + " ms");
       set("rtf", t.rtf + "x"); set("cpus", t.cpu_s_per_audio_s);
-      turnDone = true; aiEl = null; maybeResume();
+      turnDone = true; aiEl = null; isGreet = false; maybeResume();
     }
   };
   ws.onclose = () => { if (on) setTimeout(connect, 500); };
 }
 
 function send(text) {
-  unlisten(); stopAudio(); turnDone = false; gotAudio = false; aiEl = null; tSent = performance.now();
+  unlisten(); stopAudio(); turnDone = false; gotAudio = false; aiEl = null; isGreet = false; tSent = performance.now();
   status("thinking…"); ws.send(JSON.stringify({ type: "user", text }));
 }
 
 function setupRec() {
-  rec = new SR(); rec.lang = CAT.modes[$("mode").value].stt; rec.continuous = true; rec.interimResults = true;
+  rec = new (getSR())(); rec.lang = CAT.modes[$("mode").value].stt; rec.continuous = true; rec.interimResults = true;
   rec.onresult = e => {
     let interim = "";
     for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -143,16 +269,16 @@ function setupRec() {
 }
 
 async function start() {
-  if (!SR) { log("e", "Use Chrome or Edge (speech recognition not supported here)."); return; }
+  if (!getSR()) { log("e", "Use Chrome or Edge (speech recognition not supported here)."); loading = false; renderCombos(); return; }
   ac = new AudioContext(); await ac.resume();
   on = true; connect(); setupRec(); wantListen = true;
   $("go").textContent = "Stop"; $("go").classList.remove("off");
 }
 function stop() {
-  on = false; unlisten(); stopAudio(); try { ws.close(); } catch (e) {}
-  $("go").textContent = "Start talking"; $("go").classList.add("off"); status("idle");
+  on = false; loading = false; greetPending = false; isGreet = false; unlisten(); stopAudio(); try { ws.close(); } catch (e) {}
+  $("go").textContent = "Start talking"; $("go").classList.add("off"); status("idle"); renderCombos();
 }
-$("go").onclick = () => on ? stop() : start();
+$("go").onclick = () => on ? stop() : pick($("mode").value, $("engine").value);
 $("reset").onclick = () => ws && ws.readyState === 1 && ws.send(JSON.stringify({ type: "reset_peak" }));
-$("log").onclick = () => { if (on && sources.length) { ws.send(JSON.stringify({ type: "cancel" })); stopAudio(); turnDone = true; listen(); } };
+$("log").onclick = () => { if (on && sources.length) { ws.send(JSON.stringify({ type: "cancel" })); stopAudio(); turnDone = true; isGreet = false; listen(); } };
 </script>
