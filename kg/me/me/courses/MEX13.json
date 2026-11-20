@@ -1,0 +1,383 @@
+{
+ "course_id": "MEX13",
+ "course_name": "Fluid Mechanics",
+ "course_type": "Core",
+ "semester": 3,
+ "ltpc": "3-1-2-5",
+ "credits": 5,
+ "topics": [
+  {
+   "id": "fluids_introduction",
+   "name": "Introduction",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fluid_classification",
+     "name": "Fluids versus solids and classification of fluids",
+     "source": "syllabus"
+    },
+    {
+     "id": "continuum_hypothesis",
+     "name": "Fluid as a continuum and the validity of the continuum model",
+     "source": "syllabus"
+    },
+    {
+     "id": "fluid_density_specific_weight",
+     "name": "Density, specific weight and specific gravity",
+     "source": "syllabus"
+    },
+    {
+     "id": "newton_viscosity",
+     "name": "Viscosity and Newton's law of viscosity",
+     "source": "syllabus",
+     "requires": [
+      "normal_shear_stress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dimensional_analysis_similitude",
+   "name": "Dimensional analysis and similitude",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "buckingham_pi_count",
+     "name": "Buckingham pi theorem: counting dimensionless groups",
+     "source": "syllabus",
+     "requires": [
+      "matrix_rank"
+     ]
+    },
+    {
+     "id": "pi_groups_repeating_variables",
+     "name": "Forming pi groups with repeating variables",
+     "source": "syllabus",
+     "requires": [
+      "buckingham_pi_count"
+     ]
+    },
+    {
+     "id": "similitude_geometric_kinematic_dynamic",
+     "name": "Geometric, kinematic and dynamic similarity with Reynolds and Froude numbers",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "fluid_statics",
+   "name": "Fluid statics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "pascal_pressure_variation",
+     "name": "Pascal's law and pressure variation with depth",
+     "source": "syllabus"
+    },
+    {
+     "id": "plane_surface_centre_of_pressure",
+     "name": "Hydrostatic force and centre of pressure on plane submerged surfaces",
+     "source": "syllabus",
+     "requires": [
+      "centroids",
+      "area_moment_of_inertia"
+     ]
+    },
+    {
+     "id": "buoyancy_floating_stability",
+     "name": "Buoyant force and stability of floating and submerged bodies",
+     "source": "syllabus",
+     "requires": [
+      "area_moment_of_inertia"
+     ]
+    },
+    {
+     "id": "rigid_body_motion_pressure",
+     "name": "Pressure and free surface in rigid-body motion",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "fluid_kinematics",
+   "name": "Fluid kinematics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "lagrangian_eulerian",
+     "name": "Lagrangian and Eulerian descriptions of fluid motion",
+     "source": "syllabus"
+    },
+    {
+     "id": "flow_lines_motion_features",
+     "name": "Streamlines, pathlines and steady, unsteady or rotational flow",
+     "source": "syllabus"
+    },
+    {
+     "id": "material_derivative_acceleration",
+     "name": "Material derivative and fluid particle acceleration",
+     "source": "inferred",
+     "requires": [
+      "multivariable_chain_rule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "potential_flows",
+   "name": "Potential flows",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "stream_function",
+     "name": "Stream function and its physical meaning",
+     "source": "syllabus",
+     "requires": [
+      "partial_derivatives"
+     ]
+    },
+    {
+     "id": "velocity_potential",
+     "name": "Velocity potential for irrotational flow",
+     "source": "syllabus",
+     "requires": [
+      "gradient_divergence_curl"
+     ]
+    },
+    {
+     "id": "basic_flows_superposition",
+     "name": "Uniform, source, sink and vortex flows and their superposition into blunt-body shapes",
+     "source": "syllabus",
+     "requires": [
+      "stream_function"
+     ]
+    },
+    {
+     "id": "cylinder_doublet_circulation",
+     "name": "Flow past a stationary and rotating cylinder from doublet and circulation",
+     "source": "syllabus",
+     "requires": [
+      "basic_flows_superposition"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conservation_equations",
+   "name": "Conservation equations",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "reynolds_transport_mass",
+     "name": "Reynolds transport theorem and integral mass conservation",
+     "source": "syllabus",
+     "requires": [
+      "multiple_integrals"
+     ]
+    },
+    {
+     "id": "integral_momentum_equation",
+     "name": "Integral momentum equation for a control volume",
+     "source": "syllabus",
+     "requires": [
+      "system_of_particles_momentum"
+     ]
+    },
+    {
+     "id": "integral_energy_equation",
+     "name": "Integral energy equation for a control volume",
+     "source": "syllabus"
+    },
+    {
+     "id": "differential_mass_momentum",
+     "name": "Differential mass and momentum equations",
+     "source": "syllabus",
+     "requires": [
+      "gradient_divergence_curl"
+     ]
+    },
+    {
+     "id": "bernoulli_streamline_energy",
+     "name": "Bernoulli equation as energy conservation along a streamline",
+     "source": "inferred",
+     "requires": [
+      "work_energy_conservation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steady_viscous_internal_flows",
+   "name": "Steady incompressible viscous flows",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "couette_flow",
+     "name": "Couette flow between a moving and a fixed plate",
+     "source": "syllabus",
+     "requires": [
+      "newton_viscosity"
+     ]
+    },
+    {
+     "id": "plane_poiseuille_flow",
+     "name": "Plane Poiseuille flow between fixed parallel plates",
+     "source": "syllabus",
+     "requires": [
+      "newton_viscosity"
+     ]
+    },
+    {
+     "id": "hagen_poiseuille_flow",
+     "name": "Hagen-Poiseuille flow in a circular pipe",
+     "source": "syllabus",
+     "requires": [
+      "newton_viscosity"
+     ]
+    },
+    {
+     "id": "pipe_head_loss_networks",
+     "name": "Head loss in pipes and pipe networks",
+     "source": "syllabus",
+     "requires": [
+      "hagen_poiseuille_flow"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boundary_layer_flow",
+   "name": "Boundary layer flow",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "prandtl_boundary_layer_equations",
+     "name": "Prandtl boundary layer equations and their order-of-magnitude scaling",
+     "source": "syllabus",
+     "requires": [
+      "differential_mass_momentum"
+     ]
+    },
+    {
+     "id": "blasius_flat_plate_solution",
+     "name": "Blasius solution for the laminar flat-plate boundary layer",
+     "source": "syllabus",
+     "requires": [
+      "prandtl_boundary_layer_equations"
+     ]
+    },
+    {
+     "id": "von_karman_momentum_integral",
+     "name": "von Karman momentum integral equation for boundary layers",
+     "source": "syllabus",
+     "requires": [
+      "integral_momentum_equation"
+     ]
+    },
+    {
+     "id": "boundary_layer_separation",
+     "name": "Adverse pressure gradient and boundary layer separation",
+     "source": "syllabus",
+     "requires": [
+      "prandtl_boundary_layer_equations"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turbulent_flows",
+   "name": "Turbulent flows",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "turbulence_character",
+     "name": "Character of turbulence: irregular, diffusive and dissipative motion",
+     "source": "syllabus"
+    },
+    {
+     "id": "rans_reynolds_stress",
+     "name": "Reynolds-averaged Navier-Stokes equations and Reynolds stress",
+     "source": "syllabus",
+     "requires": [
+      "differential_mass_momentum"
+     ]
+    },
+    {
+     "id": "turbulent_boundary_layer_anatomy",
+     "name": "Viscous sublayer, buffer and log layers of a turbulent boundary layer",
+     "source": "syllabus",
+     "requires": [
+      "turbulence_character"
+     ]
+    },
+    {
+     "id": "prandtl_mixing_length",
+     "name": "Prandtl mixing length model for turbulent shear stress",
+     "source": "syllabus",
+     "requires": [
+      "rans_reynolds_stress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compressible_flows",
+   "name": "Introduction to compressible flows",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "speed_of_sound_compressibility",
+     "name": "Speed of sound from fluid compressibility and bulk modulus",
+     "source": "syllabus"
+    },
+    {
+     "id": "mach_number_regimes",
+     "name": "Mach number and subsonic, sonic and supersonic flow",
+     "source": "syllabus",
+     "requires": [
+      "speed_of_sound_compressibility"
+     ]
+    },
+    {
+     "id": "incompressible_limit",
+     "name": "When density change can be neglected at low Mach number",
+     "source": "inferred",
+     "requires": [
+      "mach_number_regimes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laboratory_fluid_measurements",
+   "name": "Laboratory measurements in fluid flow",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "metacentric_height_measurement",
+     "name": "Metacentric height from a floating-body test",
+     "source": "syllabus",
+     "requires": [
+      "buoyancy_floating_stability"
+     ]
+    },
+    {
+     "id": "centre_of_pressure_measurement",
+     "name": "Locating the centre of pressure on a submerged plate",
+     "source": "syllabus",
+     "requires": [
+      "plane_surface_centre_of_pressure"
+     ]
+    },
+    {
+     "id": "venturi_orifice_discharge",
+     "name": "Discharge coefficients of venturimeter and orificemeter",
+     "source": "syllabus",
+     "requires": [
+      "bernoulli_streamline_energy"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_learncpp",
+  "name": "learncpp (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:learncpp"
+ },
+ "resources": [
+  {
+   "id": "r_92aee7c56044",
+   "title": "LearnCpp.com",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.learncpp.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_cpp_stl",
+     "w": 0.3
+    },
+    {
+     "skill": "x_cpp_templates",
+     "w": 0.3
+    },
+    {
+     "skill": "x_pointers_and_memory",
+     "w": 0.2
+    },
+    {
+     "skill": "x_cpp_raii",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

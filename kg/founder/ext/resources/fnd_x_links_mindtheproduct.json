@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "fnd_x_links_mindtheproduct",
+  "name": "mindtheproduct (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:mindtheproduct"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_6da1c0da79a0",
+   "title": "Mind the Product",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.mindtheproduct.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

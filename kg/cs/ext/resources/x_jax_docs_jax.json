@@ -1,0 +1,2960 @@
+{
+ "course": {
+  "id": "x_jax_docs_jax",
+  "name": "JAX documentation",
+  "url": null,
+  "licence": null,
+  "item": "jax_docs:jax"
+ },
+ "resources": [
+  {
+   "id": "r_ed958bff6b58",
+   "title": "arrays",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/arrays.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ed958bff6b58",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.6
+    },
+    {
+     "skill": "x_vectors_and_matrices",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13c54da1085a",
+   "title": "convolutions",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/convolutions.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_13c54da1085a",
+   "covers": [
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24b812522e06",
+   "title": "default dtypes",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/default_dtypes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_24b812522e06",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb41ea57e170",
+   "title": "errors",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/errors.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cb41ea57e170",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac2d0293c0ff",
+   "title": "pytrees",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/pytrees.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ac2d0293c0ff",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c948e077545",
+   "title": "random",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/random.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3c948e077545",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95e487d4371d",
+   "title": "rank promotion warning",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/rank_promotion_warning.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_95e487d4371d",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20d438818645",
+   "title": "state",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/state.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_20d438818645",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a3eb4f9f726",
+   "title": "transformations",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/transformations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7a3eb4f9f726",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aff60457bb0d",
+   "title": "type promotion",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/101/type_promotion.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_aff60457bb0d",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2e1e65514ed",
+   "title": "aot",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/aot.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c2e1e65514ed",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e567b3f23fc7",
+   "title": "callbacks",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/callbacks.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e567b3f23fc7",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f4ca8db3ec5",
+   "title": "control flow",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/control-flow.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8f4ca8db3ec5",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73ad82248926",
+   "title": "controlling xla",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/controlling-xla.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_73ad82248926",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9283f522eec",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/debugging.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a9283f522eec",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d66cf7633922",
+   "title": "gpu memory",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/gpu-memory.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d66cf7633922",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_100dae160fa1",
+   "title": "jit",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/jit.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_100dae160fa1",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b114a7bc8a9",
+   "title": "memory spaces",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/memory-spaces.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9b114a7bc8a9",
+   "covers": [
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5b51faab4b8",
+   "title": "placement",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/placement.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e5b51faab4b8",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2af8b299c7fb",
+   "title": "precision",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/precision.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2af8b299c7fb",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88ca7e6aa127",
+   "title": "profiling",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/profiling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_88ca7e6aa127",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c66395b93ede",
+   "title": "shard map",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/shard-map.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c66395b93ede",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca939135865e",
+   "title": "sharding",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/sharding.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ca939135865e",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_851371cc4158",
+   "title": "slow compilation",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/201/slow-compilation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_851371cc4158",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb150c689c8d",
+   "title": "cookbook",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/301/cookbook.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bb150c689c8d",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    },
+    {
+     "skill": "x_jacobian_hessian",
+     "w": 0.4
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8488827ecc6",
+   "title": "custom derivatives",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/301/custom-derivatives.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a8488827ecc6",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d71d214a09df",
+   "title": "custom jvp vjp",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/301/custom-jvp-vjp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d71d214a09df",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4703fe273d7",
+   "title": "hijax types",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/301/hijax-types.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e4703fe273d7",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b6f283637d0",
+   "title": "refs",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/301/refs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0b6f283637d0",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_610db60a897c",
+   "title": "sharding ad",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/301/sharding-ad.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_610db60a897c",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f3fc8e922b2",
+   "title": "vjp objects",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/301/vjp-objects.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4f3fc8e922b2",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93471d2e80fb",
+   "title": "compilation cache",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/501/compilation-cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_93471d2e80fb",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58992051091e",
+   "title": "data loading",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/501/data-loading.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_58992051091e",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf6da7cbe771",
+   "title": "export",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/501/export.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cf6da7cbe771",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_783502cea8fd",
+   "title": "fault tolerance",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/501/fault-tolerance.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_783502cea8fd",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae6e3b9f2a30",
+   "title": "multiprocess",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/501/multiprocess.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ae6e3b9f2a30",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_442b93284154",
+   "title": "transfer guard",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/501/transfer-guard.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_442b93284154",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bd92369d615",
+   "title": "jax primitives",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/601/jax-primitives.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8bd92369d615",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b597e704bb8e",
+   "title": "jaxpr",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/601/jaxpr.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b597e704bb8e",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3a3c116ae24",
+   "title": "aot",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/aot.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a3a3c116ae24",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_628dec9fd754",
+   "title": "api compatibility",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/api_compatibility.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_628dec9fd754",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5a61bd12963",
+   "title": "array refs",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/array_refs.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c5a61bd12963",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c97795196176",
+   "title": "array refs",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/array_refs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c97795196176",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c15b6237a159",
+   "title": "async dispatch",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/async_dispatch.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c15b6237a159",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0b1dc1b1eed",
+   "title": "autodidax",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/autodidax.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f0b1dc1b1eed",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_488206c2f919",
+   "title": "autodidax",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/autodidax.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_488206c2f919",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab83f9f17edb",
+   "title": "autodidax2 part1",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/autodidax2_part1.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ab83f9f17edb",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd59bd4315f2",
+   "title": "autodidax2 part1",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/autodidax2_part1.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dd59bd4315f2",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4b51a655b65",
+   "title": "automatic differentiation",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/automatic-differentiation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b4b51a655b65",
+   "covers": [
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.3
+    },
+    {
+     "skill": "x_gradient_descent",
+     "w": 0.3
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1040355919a9",
+   "title": "automatic vectorization",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/automatic-vectorization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1040355919a9",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91b894295371",
+   "title": "benchmarking",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/benchmarking.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_91b894295371",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a28e28ca14f8",
+   "title": "buffer donation",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/buffer_donation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a28e28ca14f8",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a76599c28e1b",
+   "title": "complex differentiation",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/complex-differentiation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a76599c28e1b",
+   "covers": [
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.4
+    },
+    {
+     "skill": "x_jacobian_hessian",
+     "w": 0.3
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e50412ff2915",
+   "title": "concurrency",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/concurrency.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e50412ff2915",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.6
+    },
+    {
+     "skill": "x_race_conditions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_075027750daf",
+   "title": "config options",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/config_options.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_075027750daf",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff082ad08baa",
+   "title": "control flow",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/control-flow.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ff082ad08baa",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25ae0a197474",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/debugging.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_25ae0a197474",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38d4314a2d50",
+   "title": "checkify guide",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/debugging/checkify_guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_38d4314a2d50",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3617d2251caf",
+   "title": "flags",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/debugging/flags.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3617d2251caf",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc1d902c8f80",
+   "title": "print breakpoint",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/debugging/print_breakpoint.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fc1d902c8f80",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_000e199b53f0",
+   "title": "slow tracing compilation",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/debugging/slow_tracing_compilation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_000e199b53f0",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c05ab7e7ce4",
+   "title": "xla metadata",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/debugging/xla_metadata.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c05ab7e7ce4",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b38a404d0b2",
+   "title": "device memory profiling",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/device_memory_profiling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9b38a404d0b2",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fd326ce8a14",
+   "title": "direct linearize migration",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/direct_linearize_migration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4fd326ce8a14",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99dea1fa734b",
+   "title": "distributed data loading",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/distributed_data_loading.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_99dea1fa734b",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef082e52ddd7",
+   "title": "errors",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/errors.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ef082e52ddd7",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eacaf1b11e76",
+   "title": "export",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/export/export.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eacaf1b11e76",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_072c76404ada",
+   "title": "external callbacks",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/external-callbacks.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_072c76404ada",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4250c33dfd4b",
+   "title": "faq",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/faq.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4250c33dfd4b",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9460469f5bc3",
+   "title": "fault tolerance",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/fault_tolerance.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9460469f5bc3",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e126104687e2",
+   "title": "ffi",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/ffi.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e126104687e2",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aaca5616b11c",
+   "title": "ffi",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/ffi.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_aaca5616b11c",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_955b721fadce",
+   "title": "glossary",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/glossary.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_955b721fadce",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5b3f696c6c2",
+   "title": "gpu memory allocation",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/gpu_memory_allocation.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f5b3f696c6c2",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a040bb83b70c",
+   "title": "gpu performance tips",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/gpu_performance_tips.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a040bb83b70c",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e11323f75c9",
+   "title": "gradient checkpointing",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/gradient-checkpointing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0e11323f75c9",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32de0e795148",
+   "title": "higher order",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/higher-order.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_32de0e795148",
+   "covers": [
+    {
+     "skill": "x_jacobian_hessian",
+     "w": 0.5
+    },
+    {
+     "skill": "x_calculus_derivatives",
+     "w": 0.3
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f849c9a163d9",
+   "title": "hijax custom derivatives",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/hijax_custom_derivatives.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f849c9a163d9",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92fa870da5ed",
+   "title": "hijax custom derivatives",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/hijax_custom_derivatives.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_92fa870da5ed",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40ca9030575a",
+   "title": "hijax types",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/hijax_types.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_40ca9030575a",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bde51d308275",
+   "title": "hijax types",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/hijax_types.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bde51d308275",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d79e87a08561",
+   "title": "installation",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/installation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d79e87a08561",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_176a24731716",
+   "title": "constants",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/internals/constants.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_176a24731716",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbb93116559d",
+   "title": "jacobian vector products",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jacobian-vector-products.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fbb93116559d",
+   "covers": [
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.4
+    },
+    {
+     "skill": "x_jacobian_hessian",
+     "w": 0.3
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f6fb2b2b1f4",
+   "title": "jax.debug",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.debug.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7f6fb2b2b1f4",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_017a178ad31c",
+   "title": "jax.example libraries",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.example_libraries.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_017a178ad31c",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c079cbc70b7",
+   "title": "jax.experimental.pallas.fuser",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.experimental.pallas.fuser.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3c079cbc70b7",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1718c76d7589",
+   "title": "jax.experimental.pallas.mosaic gpu",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.experimental.pallas.mosaic_gpu.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1718c76d7589",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4d0a42514b8",
+   "title": "jax.experimental.pallas",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.experimental.pallas.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e4d0a42514b8",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91f024543b67",
+   "title": "jax.experimental.pallas.tpu",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.experimental.pallas.tpu.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_91f024543b67",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e213fe3778dc",
+   "title": "jax.export",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.export.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e213fe3778dc",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4dddc9ca53c",
+   "title": "jax.extend.core",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.extend.core.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b4dddc9ca53c",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_378b19db3865",
+   "title": "jax.lax",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.lax.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_378b19db3865",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77a3f1cf741b",
+   "title": "jax.nn.initializers",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.nn.initializers.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_77a3f1cf741b",
+   "covers": [
+    {
+     "skill": "x_weight_initialization",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6938df90d28c",
+   "title": "jax.nn",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.nn.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6938df90d28c",
+   "covers": [
+    {
+     "skill": "x_activation_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_654b2fb10589",
+   "title": "jax.numpy",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.numpy.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_654b2fb10589",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_538dee9514f2",
+   "title": "jax.ops",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.ops.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_538dee9514f2",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43c6839db919",
+   "title": "jax.profiler",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.profiler.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_43c6839db919",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b44c009e16d",
+   "title": "jax.random",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.random.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5b44c009e16d",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_606603410c3b",
+   "title": "jax.stages",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.stages.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_606603410c3b",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c17ff087c51",
+   "title": "jax.tree util",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax.tree_util.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c17ff087c51",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9167a2406276",
+   "title": "jax array migration",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jax_array_migration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9167a2406276",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fc41a22c283",
+   "title": "jit compilation",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/jit-compilation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0fc41a22c283",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3647bb6fd6d1",
+   "title": "key concepts",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/key-concepts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3647bb6fd6d1",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3fc33547930f",
+   "title": "migrate pmap",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/migrate_pmap.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3fc33547930f",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_beccff92f2bc",
+   "title": "multi process",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/multi_process.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_beccff92f2bc",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_574c85b210f4",
+   "title": "Common Gotchas in JAX",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/Common_Gotchas_in_JAX.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_574c85b210f4",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_198713edd693",
+   "title": "Common Gotchas in JAX",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/Common_Gotchas_in_JAX.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_198713edd693",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ce56e0967b0",
+   "title": "Custom derivative rules for Python code",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/Custom_derivative_rules_for_Python_code.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9ce56e0967b0",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a59d1e896be",
+   "title": "Custom derivative rules for Python code",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/Custom_derivative_rules_for_Python_code.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1a59d1e896be",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0be419b91ccd",
+   "title": "Neural Network and Data Loading",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/Neural_Network_and_Data_Loading.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0be419b91ccd",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.3
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a863ff4ff076",
+   "title": "Neural Network and Data Loading",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/Neural_Network_and_Data_Loading.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a863ff4ff076",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.3
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a84feda9c4c",
+   "title": "Writing custom interpreters in Jax",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/Writing_custom_interpreters_in_Jax.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5a84feda9c4c",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b14136427637",
+   "title": "Writing custom interpreters in Jax",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/Writing_custom_interpreters_in_Jax.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b14136427637",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2eaf80b1988",
+   "title": "autodiff cookbook",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/autodiff_cookbook.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b2eaf80b1988",
+   "covers": [
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.4
+    },
+    {
+     "skill": "x_jacobian_hessian",
+     "w": 0.3
+    },
+    {
+     "skill": "x_gradient_descent",
+     "w": 0.2
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbdd794668a0",
+   "title": "autodiff cookbook",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/autodiff_cookbook.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dbdd794668a0",
+   "covers": [
+    {
+     "skill": "x_calculus_gradients",
+     "w": 0.4
+    },
+    {
+     "skill": "x_jacobian_hessian",
+     "w": 0.3
+    },
+    {
+     "skill": "x_gradient_descent",
+     "w": 0.2
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d5fa38fc582",
+   "title": "autodiff remat",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/autodiff_remat.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9d5fa38fc582",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a395c5de8be8",
+   "title": "autodiff remat",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/autodiff_remat.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a395c5de8be8",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d3766ff2840",
+   "title": "layout",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/layout.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7d3766ff2840",
+   "covers": [
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b24d1c2dea10",
+   "title": "layout",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/layout.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b24d1c2dea10",
+   "covers": [
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86c510242bc4",
+   "title": "neural network with tfds data",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/neural_network_with_tfds_data.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_86c510242bc4",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_397567c29d23",
+   "title": "neural network with tfds data",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/neural_network_with_tfds_data.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_397567c29d23",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fbb6b9d15ea",
+   "title": "shard map",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/shard_map.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6fbb6b9d15ea",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9a538ee3e5a",
+   "title": "shard map",
+   "role": "teach",
+   "ord": 205,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/shard_map.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a9a538ee3e5a",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c573b0ae3cd",
+   "title": "thinking in jax",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/thinking_in_jax.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5c573b0ae3cd",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f1cce251edd",
+   "title": "thinking in jax",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/thinking_in_jax.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7f1cce251edd",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25889ccd10d9",
+   "title": "vmapped log probs",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/vmapped_log_probs.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_25889ccd10d9",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3703fad78b4f",
+   "title": "vmapped log probs",
+   "role": "teach",
+   "ord": 209,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/notebooks/vmapped_log_probs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3703fad78b4f",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dec67cefc1fb",
+   "title": "parallel",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/parallel.ipynb",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dec67cefc1fb",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61e6dd3eb807",
+   "title": "parallel",
+   "role": "teach",
+   "ord": 211,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/parallel.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_61e6dd3eb807",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.5
+    },
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e944a4651b67",
+   "title": "profiling",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/profiling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e944a4651b67",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.7
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75ac5c8f294d",
+   "title": "pytrees",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/pytrees.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_75ac5c8f294d",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4540b66d540",
+   "title": "stateful computations",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/stateful-computations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d4540b66d540",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5942d0e01a2d",
+   "title": "the training cookbook",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/the-training-cookbook.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5942d0e01a2d",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b11eebeb0e6",
+   "title": "tracing",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://github.com/jax-ml/jax/blob/7ea7895a44687accd31c66a17ff8baa5c046b12a/docs/tracing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7b11eebeb0e6",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

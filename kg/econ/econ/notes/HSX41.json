@@ -1,0 +1,947 @@
+[
+ {
+  "id": "n_hsx41_b8a21c_ce3c649b",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Game setup and payoff table",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_form_games",
+    "w": 0.6
+   },
+   {
+    "skill": "noncooperative_games_definition",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_8dec0779",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Best responses and Nash equilibrium",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_form_games",
+    "w": 0.2
+   },
+   {
+    "skill": "social_optimum_concept",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_e627b708",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Coordination games and battle of sexes",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_form_games",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_9df811d5",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Cournot duopoly equilibrium with strategic substitutes",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "cournot_nash_solution",
+    "w": 0.6
+   },
+   {
+    "skill": "cournot_duopoly_quantity",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_e25a7dd8",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Cournot payoffs and matching pennies",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "pure_vs_mixed_strategies",
+    "w": 0.4
+   },
+   {
+    "skill": "cournot_nash_solution",
+    "w": 0.3
+   },
+   {
+    "skill": "collusion_prisoners_dilemma",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_c3eedd98",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Mixed-strategy equilibria worked examples",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "pure_vs_mixed_strategies",
+    "w": 0.6
+   },
+   {
+    "skill": "nash_equilibrium",
+    "w": 0.2
+   },
+   {
+    "skill": "iterated_deletion_dominated",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_706b79fb",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Extensive-form game representation",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "normal_form_games",
+    "w": 0.2
+   },
+   {
+    "skill": "subgame_perfection_backward_induction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_161eeb2e",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Entry game and backward induction",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "subgame_perfection_backward_induction",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_d04d303b",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Monopoly marginal revenue and elasticity",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "monopoly_profit_maximisation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_8e62e1f9",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Monopoly equilibrium, surplus and deadweight loss",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "monopoly_profit_maximisation",
+    "w": 0.4
+   },
+   {
+    "skill": "monopoly_deadweight_loss",
+    "w": 0.3
+   },
+   {
+    "skill": "consumer_surplus",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_bbf5e85a",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Unit tax and monopoly Lerner index",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "monopoly_profit_maximisation",
+    "w": 0.5
+   },
+   {
+    "skill": "monopoly_deadweight_loss",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_c4f634db",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Third-degree discrimination and elasticities",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "price_discrimination_degrees",
+    "w": 0.7
+   },
+   {
+    "skill": "monopoly_profit_maximisation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_6dee977a",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Subgame perfect equilibrium by backward induction",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 0.3
+   },
+   {
+    "skill": "subgame_perfection_backward_induction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_a60c072a",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Subgame perfect equilibrium and its limits",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "nash_equilibrium",
+    "w": 0.3
+   },
+   {
+    "skill": "subgame_perfection_backward_induction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_6fd04435",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Social cost of monopsony power",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "monopsony_power",
+    "w": 0.6
+   },
+   {
+    "skill": "monopoly_deadweight_loss",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_af4c79d1",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Repeated games and tit-for-tat cooperation",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "collusion_prisoners_dilemma",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_2a3ffadb",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "First- and second-degree price discrimination",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "price_discrimination_degrees",
+    "w": 0.5
+   },
+   {
+    "skill": "nonlinear_pricing_tariffs",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_dba6a75e",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Third-degree pricing, bundling, anchoring",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "price_discrimination_degrees",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_217aa96a",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Cournot duopoly and conjectural variation",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "cournot_duopoly_quantity",
+    "w": 0.5
+   },
+   {
+    "skill": "oligopoly_strategic_interdependence",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_ee68b961",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Stackelberg leader-follower duopoly solution",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "oligopoly_strategic_interdependence",
+    "w": 0.5
+   },
+   {
+    "skill": "cournot_duopoly_quantity",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_c795df85",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Collusive duopoly and monopolistic competition",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "collusion_prisoners_dilemma",
+    "w": 0.4
+   },
+   {
+    "skill": "long_run_zero_profit_entry",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_cc2369d1",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Market concentration, pricing rules and inefficiency",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "monopoly_deadweight_loss",
+    "w": 0.3
+   },
+   {
+    "skill": "long_run_zero_profit_entry",
+    "w": 0.2
+   },
+   {
+    "skill": "perfect_competition_price_taking",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_b8a21c_eb9b28c7",
+  "course_id": "HSX41",
+  "from_source": "src_b8a21c08f5b9",
+  "title": "Bertrand model and monopoly regulation",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "bertrand_duopoly_price",
+    "w": 0.4
+   },
+   {
+    "skill": "bertrand_nash_solution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_224e378d",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Monopolistic competition: short and long run",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "long_run_zero_profit_entry",
+    "w": 0.5
+   },
+   {
+    "skill": "monopoly_deadweight_loss",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_964746d9",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Brand elasticity and monopoly power",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "price_elasticity_demand",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_2c261a25",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Oligopoly features and Cournot setup",
+  "pages": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "oligopoly_strategic_interdependence",
+    "w": 0.6
+   },
+   {
+    "skill": "nash_equilibrium",
+    "w": 0.2
+   },
+   {
+    "skill": "cournot_duopoly_quantity",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_d92ca2a0",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Reaction curves and Cournot equilibrium",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "cournot_nash_solution",
+    "w": 0.5
+   },
+   {
+    "skill": "cournot_duopoly_quantity",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_fe63c617",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Duopoly numeric example and collusion",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "cournot_nash_solution",
+    "w": 0.4
+   },
+   {
+    "skill": "collusion_prisoners_dilemma",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_95914d67",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Stackelberg first-mover model",
+  "pages": [
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "oligopoly_strategic_interdependence",
+    "w": 0.4
+   },
+   {
+    "skill": "cournot_duopoly_quantity",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_5f892c56",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Bertrand price competition and critics",
+  "pages": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "bertrand_duopoly_price",
+    "w": 0.5
+   },
+   {
+    "skill": "bertrand_nash_solution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_b4c629c6",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Differentiated-product price competition",
+  "pages": [
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "bertrand_nash_solution",
+    "w": 0.4
+   },
+   {
+    "skill": "bertrand_duopoly_price",
+    "w": 0.3
+   },
+   {
+    "skill": "collusion_prisoners_dilemma",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_9d46d56f",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "P&G pricing game and prisoners' dilemma",
+  "pages": [
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "collusion_prisoners_dilemma",
+    "w": 0.5
+   },
+   {
+    "skill": "bertrand_nash_solution",
+    "w": 0.3
+   },
+   {
+    "skill": "normal_form_games",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_c5f6d30c",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Price rigidity and kinked demand",
+  "pages": [
+   56,
+   57,
+   58,
+   59,
+   60
+  ],
+  "covers": [
+   {
+    "skill": "oligopoly_strategic_interdependence",
+    "w": 0.5
+   },
+   {
+    "skill": "collusion_prisoners_dilemma",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_75f4d982",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Price leadership and dominant firm",
+  "pages": [
+   61,
+   62,
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "collusion_prisoners_dilemma",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_e7e873_2049fddb",
+  "course_id": "HSX41",
+  "from_source": "src_e7e8730b47e1",
+  "title": "Cartels: success conditions and OPEC",
+  "pages": [
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74
+  ],
+  "covers": [
+   {
+    "skill": "collusion_prisoners_dilemma",
+    "w": 0.5
+   },
+   {
+    "skill": "oligopoly_strategic_interdependence",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx41_f1702f_dd22f2b6",
+  "course_id": "HSX41",
+  "from_source": "src_f1702fe485dc",
+  "title": "Externalities and public goods basics",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "externalities_inefficiency",
+    "w": 0.5
+   },
+   {
+    "skill": "public_goods_nonrival_nonexcludable",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

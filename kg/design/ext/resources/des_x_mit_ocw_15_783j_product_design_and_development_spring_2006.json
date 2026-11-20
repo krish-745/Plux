@@ -1,0 +1,106 @@
+{
+ "course": {
+  "id": "des_x_mit_ocw_15_783j_product_design_and_development_spring_2006",
+  "name": "Product Design and Development",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-783j-product-design-and-development-spring-2006"
+ },
+ "resources": [
+  {
+   "id": "des_r_e99321ddfb6e",
+   "title": "Sample Assignment 1 - Design Project Proposal I",
+   "role": "practice",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/resources/smp_dgn_prj_pro1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e99321ddfb6e",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_a93c853d9d2c",
+   "title": "Sample Assignment 1 - Design Project Proposal II",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/resources/smp_dgn_prj_pro2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a93c853d9d2c",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_00083aeaa884",
+   "title": "Sample Assignment 1 - Design Project Proposal III",
+   "role": "practice",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/resources/smp_dgn_prj_pro3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_00083aeaa884",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_421aef14c722",
+   "title": "Sample Assignment 1 - Design Project Proposal IV",
+   "role": "practice",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/resources/smp_dgn_prjpro4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_421aef14c722",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e45cf5f6fd8d",
+   "title": "Sample Assignment 5",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/resources/sample_assignm_5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e45cf5f6fd8d",
+   "covers": [
+    {
+     "skill": "des_decisions_and_trade_offs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

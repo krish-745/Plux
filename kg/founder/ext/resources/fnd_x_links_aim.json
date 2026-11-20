@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_aim",
+  "name": "aim (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:aim"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_b29f5e3a418f",
+   "title": "Atal Innovation Mission",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://aim.gov.in/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_pitching_to_a_panel",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

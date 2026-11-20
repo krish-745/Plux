@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_geeksforgeeks",
+  "name": "geeksforgeeks (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:geeksforgeeks"
+ },
+ "resources": [
+  {
+   "id": "r_e19fd355a74d",
+   "title": "GeeksforGeeks company-wise interview experiences",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.geeksforgeeks.org/interview-experiences/experienced-interview-experiences-company-wise/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.3
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    },
+    {
+     "skill": "dp_principles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

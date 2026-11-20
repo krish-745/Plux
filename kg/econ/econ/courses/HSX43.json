@@ -1,0 +1,388 @@
+{
+ "course_id": "HSX43",
+ "course_name": "Econometrics -I",
+ "course_type": "Core",
+ "semester": 4,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "clrm_model",
+   "name": "Classical Linear Regression Model",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "clrm_assumptions",
+     "name": "The classical linear model: assumptions on regressors and errors",
+     "source": "syllabus"
+    },
+    {
+     "id": "ols_gauss_markov",
+     "name": "Gauss-Markov theorem: OLS is BLUE under the classical assumptions",
+     "source": "syllabus",
+     "requires": [
+      "clrm_assumptions"
+     ]
+    },
+    {
+     "id": "ols_ml_equivalence",
+     "name": "Maximum likelihood for the normal linear model equals least squares",
+     "source": "syllabus",
+     "requires": [
+      "maximum_likelihood"
+     ]
+    },
+    {
+     "ref": "simple_regression_ols"
+    },
+    {
+     "ref": "multiple_regression_matrix_fit"
+    }
+   ]
+  },
+  {
+   "id": "violations_of_clrm",
+   "name": "Assumptions and Violations",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "violation_consequences",
+     "name": "Bias, inefficiency and invalid inference when OLS assumptions fail",
+     "source": "syllabus",
+     "requires": [
+      "clrm_assumptions"
+     ]
+    },
+    {
+     "id": "omitted_variable_bias",
+     "name": "Omitted variable bias when a relevant regressor is left out",
+     "source": "inferred",
+     "requires": [
+      "clrm_assumptions"
+     ]
+    },
+    {
+     "id": "functional_form_misspecification",
+     "name": "Functional-form misspecification and its effect on estimates",
+     "source": "inferred",
+     "requires": [
+      "violation_consequences"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heteroscedasticity",
+   "name": "Heteroscedasticity",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hetero_consequences_ols",
+     "name": "Heteroscedastic errors: OLS stays unbiased but its standard errors are wrong",
+     "source": "syllabus",
+     "requires": [
+      "violation_consequences"
+     ]
+    },
+    {
+     "id": "robust_standard_errors",
+     "name": "Heteroscedasticity-robust (White) standard errors",
+     "source": "inferred",
+     "requires": [
+      "hetero_consequences_ols"
+     ]
+    },
+    {
+     "id": "hetero_wls",
+     "name": "Weighted least squares when the error variance form is known",
+     "source": "syllabus",
+     "requires": [
+      "hetero_consequences_ols",
+      "gls_estimator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autocorrelation",
+   "name": "Autocorrelation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "ac_definition",
+     "name": "Serially correlated disturbances in time-series data",
+     "source": "syllabus",
+     "requires": [
+      "clrm_assumptions"
+     ]
+    },
+    {
+     "id": "ac_consequences",
+     "name": "OLS under autocorrelation: unbiased but inefficient, with misstated standard errors",
+     "source": "syllabus",
+     "requires": [
+      "ac_definition"
+     ]
+    },
+    {
+     "id": "durbin_watson_test",
+     "name": "Durbin-Watson test for first-order autocorrelation",
+     "source": "inferred",
+     "requires": [
+      "ac_consequences"
+     ]
+    },
+    {
+     "id": "ar1_error_model",
+     "name": "AR(1) errors and the transformation that removes them",
+     "source": "inferred",
+     "requires": [
+      "ac_definition",
+      "gls_estimator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gls_and_fgls",
+   "name": "GLS and FGLS Estimators",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "gls_spherical_disturbances",
+     "name": "Non-spherical disturbances: a general error covariance matrix",
+     "source": "syllabus",
+     "requires": [
+      "clrm_assumptions"
+     ]
+    },
+    {
+     "id": "gls_estimator",
+     "name": "The GLS estimator as OLS on transformed data",
+     "source": "syllabus",
+     "requires": [
+      "gls_spherical_disturbances"
+     ]
+    },
+    {
+     "id": "gls_blue",
+     "name": "GLS is BLUE when the error covariance matrix is known",
+     "source": "syllabus",
+     "requires": [
+      "gls_estimator",
+      "ols_gauss_markov"
+     ]
+    },
+    {
+     "id": "fgls_estimator",
+     "name": "Feasible GLS: estimating the error covariance matrix from residuals",
+     "source": "syllabus",
+     "requires": [
+      "gls_estimator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dummy_variables_multicollinearity",
+   "name": "Dummy Variables and Multicollinearity",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "dummy_variable_coding",
+     "name": "Dummy variables for categories and the dummy-variable trap",
+     "source": "syllabus"
+    },
+    {
+     "id": "dummy_interaction_terms",
+     "name": "Interaction terms between dummy and continuous regressors",
+     "source": "syllabus",
+     "requires": [
+      "dummy_variable_coding"
+     ]
+    },
+    {
+     "ref": "multiple_r2_multicollinearity"
+    },
+    {
+     "id": "vif_diagnostic",
+     "name": "Variance inflation factor as a multicollinearity diagnostic",
+     "source": "inferred",
+     "requires": [
+      "multiple_r2_multicollinearity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panel_error_components",
+   "name": "Error Components, Fixed and Random Effects",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "one_way_error_components",
+     "name": "One-way error components: individual effects in panel data",
+     "source": "syllabus"
+    },
+    {
+     "id": "two_way_error_components",
+     "name": "Two-way error components: individual and time effects",
+     "source": "syllabus",
+     "requires": [
+      "one_way_error_components"
+     ]
+    },
+    {
+     "id": "fixed_effects_within",
+     "name": "Fixed effects and the within transformation",
+     "source": "syllabus",
+     "requires": [
+      "one_way_error_components"
+     ]
+    },
+    {
+     "id": "random_effects_gls",
+     "name": "Random effects as GLS with a composite error term",
+     "source": "syllabus",
+     "requires": [
+      "one_way_error_components",
+      "gls_estimator"
+     ]
+    },
+    {
+     "id": "hausman_test",
+     "name": "Hausman test for choosing between fixed and random effects",
+     "source": "syllabus",
+     "requires": [
+      "fixed_effects_within",
+      "random_effects_gls"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sur_and_simultaneous_systems",
+   "name": "Seemingly Unrelated Regression and Simultaneous Equations",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "sur_model",
+     "name": "Seemingly unrelated regressions: equations linked by correlated errors",
+     "source": "syllabus",
+     "requires": [
+      "gls_estimator"
+     ]
+    },
+    {
+     "id": "simultaneous_equations_bias",
+     "name": "Simultaneity bias when a regressor is determined inside the system",
+     "source": "inferred",
+     "requires": [
+      "clrm_assumptions"
+     ]
+    },
+    {
+     "id": "system_estimation_error_components",
+     "name": "System estimation of simultaneous equations with error components",
+     "source": "syllabus",
+     "requires": [
+      "sur_model",
+      "simultaneous_equations_bias"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dynamic_panels_gmm",
+   "name": "Dynamic Panels and GMM",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "dynamic_panel_nickell_bias",
+     "name": "Lagged dependent variable in a panel and the Nickell bias",
+     "source": "inferred",
+     "requires": [
+      "fixed_effects_within"
+     ]
+    },
+    {
+     "id": "first_difference_transform",
+     "name": "First differencing to remove individual effects",
+     "source": "inferred",
+     "requires": [
+      "fixed_effects_within"
+     ]
+    },
+    {
+     "id": "gmm_estimator",
+     "name": "Generalised method of moments estimation",
+     "source": "syllabus",
+     "requires": [
+      "moment_method_estimation"
+     ]
+    },
+    {
+     "id": "arellano_bond_estimator",
+     "name": "Arellano-Bond difference GMM with lagged instruments",
+     "source": "syllabus",
+     "requires": [
+      "first_difference_transform",
+      "gmm_estimator"
+     ]
+    },
+    {
+     "id": "arellano_bover_estimator",
+     "name": "Arellano-Bover system GMM using levels as instruments",
+     "source": "syllabus",
+     "requires": [
+      "arellano_bond_estimator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unbalanced_limited_nonstationary_panels",
+   "name": "Unbalanced, Limited and Non-stationary Panels",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "unbalanced_panels",
+     "name": "Unbalanced panels: missing observations across periods",
+     "source": "syllabus",
+     "requires": [
+      "fixed_effects_within"
+     ]
+    },
+    {
+     "id": "rotating_panels",
+     "name": "Rotating panels: samples that partly change over time",
+     "source": "syllabus",
+     "requires": [
+      "unbalanced_panels"
+     ]
+    },
+    {
+     "id": "pseudo_panels",
+     "name": "Pseudo panels: cohorts tracked across repeated cross-sections",
+     "source": "syllabus"
+    },
+    {
+     "id": "limited_dependent_panel",
+     "name": "Limited dependent variables in panel data",
+     "source": "syllabus",
+     "requires": [
+      "maximum_likelihood"
+     ]
+    },
+    {
+     "id": "nonstationary_panels",
+     "name": "Unit roots and non-stationarity in panel data",
+     "source": "syllabus",
+     "requires": [
+      "stationary_processes"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "stems": [],
+ "questions": [
+  {
+   "id": "q_csx35_ese_41f10f_1",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "1",
+   "marks": 20,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bagging",
+     "w": 0.4
+    },
+    {
+     "skill": "boosting",
+     "w": 0.4
+    },
+    {
+     "skill": "stacking_voting",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_2_a",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(a)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ml_definition_tasks",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_2_b",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(b)",
+   "marks": 8,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "kmeans_algorithm",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_2_c",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(c)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "kmedoids",
+     "w": 0.5
+    },
+    {
+     "skill": "kmeans_algorithm",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_3_a",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(a)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "dbscan",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_3_b",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(b)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "dbscan",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_4_a",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(a)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_4_b",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(b)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_4_c",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(c)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_5_a",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "cluster_validity_indices",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx35_ese_41f10f_5_b",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cluster_validity_indices",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_csx35_ese_41f10f_6_a",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "6(a)",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "multi-objective optimisation, Pareto front"
+  },
+  {
+   "id": "q_csx35_ese_41f10f_6_b",
+   "course_id": "CSX35",
+   "source_kind": "pyq",
+   "from_source": "src_41f10fe3a925",
+   "exam": "ESE",
+   "year": null,
+   "number": "6(b)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "point symmetry distance"
+  }
+ ]
+}

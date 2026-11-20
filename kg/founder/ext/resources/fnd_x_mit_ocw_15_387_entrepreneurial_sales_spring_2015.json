@@ -1,0 +1,198 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_387_entrepreneurial_sales_spring_2015",
+  "name": "Entrepreneurial Sales",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-387-entrepreneurial-sales-spring-2015"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_695b10394db1",
+   "title": "Lecture 3: Prospecting - Pill Caddy - 15.387 Spring 2015",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/15-387-entrepreneurial-sales-spring-2015/resources/mit15_387s15_lecture3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_695b10394db1",
+   "covers": [
+    {
+     "skill": "fnd_cold_outreach",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_a293dc54ff89",
+   "title": "Lecture 7: Channel Conflict - Formprint - 15.387 Spring 2015",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/15-387-entrepreneurial-sales-spring-2015/resources/mit15_387s15_lecture7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a293dc54ff89",
+   "covers": [
+    {
+     "skill": "fnd_channel_selection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_7640ef7fc894",
+   "title": "Lecture 16: Complex Sales Situations - Edge Analytics - 15.387 Spring 2015",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/15-387-entrepreneurial-sales-spring-2015/resources/mit15_387s15_lecture16/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7640ef7fc894",
+   "covers": [
+    {
+     "skill": "fnd_pre_post_money_valuation",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_1fa32c77bbdc",
+   "title": "Lecture 17: Evolution of a Sales Model - Jive Software - 15.387 Spring 2015",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/15-387-entrepreneurial-sales-spring-2015/resources/mit15_387s15_lecture17/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1fa32c77bbdc",
+   "covers": [
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.6
+    },
+    {
+     "skill": "fnd_pre_post_money_valuation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_804f5fe6728a",
+   "title": "Lecture 18: Freemium Sales Models - Dropbox - 15.387 Spring 2015",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/15-387-entrepreneurial-sales-spring-2015/resources/mit15_387s15_lecture18/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_804f5fe6728a",
+   "covers": [
+    {
+     "skill": "fnd_pricing_models_freemium_subscription_usage",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_98d76c9b1736",
+   "title": "Case: Delphi Software - 15.387 Spring 2015",
+   "role": "practice",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/15-387-entrepreneurial-sales-spring-2015/resources/mit15_387s15_delphi_soft/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_98d76c9b1736",
+   "covers": [
+    {
+     "skill": "fnd_handling_q_and_a",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_88f5c0368b73",
+   "title": "Case: LuLu Instruments - 15.387 Spring 2015",
+   "role": "practice",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/15-387-entrepreneurial-sales-spring-2015/resources/mit15_387s15_lulu_instrum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_88f5c0368b73",
+   "covers": [
+    {
+     "skill": "fnd_channel_selection",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_content_and_seo",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_199618d5084f",
+   "title": "Case: Pill Caddy - 15.387 Spring 2015",
+   "role": "practice",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/15-387-entrepreneurial-sales-spring-2015/resources/mit15_387s15_pill_caddy/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_199618d5084f",
+   "covers": [
+    {
+     "skill": "fnd_cold_outreach",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_6fc1b1c60d02",
+   "title": "Edge Analytics – 15.387 Spring 2015",
+   "role": "practice",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/15-387-entrepreneurial-sales-spring-2015/resources/mit15_387s15_edge_anlytics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6fc1b1c60d02",
+   "covers": [
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_pre_post_money_valuation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

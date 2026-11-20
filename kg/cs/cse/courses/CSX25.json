@@ -1,0 +1,43 @@
+{
+  "course_id": "CSX25",
+  "course_name": "Cyber Security",
+  "course_type": "Core",
+  "semester": 6,
+  "ltpc": "3-0-2-4",
+  "credits": 4,
+  "topics": [
+    {"id": "cybersecurity_intro", "name": "Introduction to cyber security", "source": "syllabus", "children": [
+      {"id": "cia_triad", "name": "Basic concepts: confidentiality, integrity, availability, threats and attacks", "source": "syllabus"},
+      {"id": "cybercrime_types", "name": "Types of cybercrime", "source": "syllabus", "requires": ["cia_triad"]},
+      {"id": "cyber_law", "name": "Legal issues and cyber law", "source": "syllabus", "requires": ["cybercrime_types"]},
+      {"id": "risk_analysis", "name": "Risk analysis and security management", "source": "syllabus", "requires": ["cia_triad"]},
+      {"id": "phishing", "name": "Phishing and social engineering", "source": "syllabus", "requires": ["cybercrime_types"]}
+    ]},
+    {"id": "crypto_basics", "name": "Cryptography basics", "source": "syllabus", "children": [
+      {"id": "symmetric_crypto_basics", "name": "Symmetric encryption: block ciphers and AES at a high level", "source": "syllabus", "requires": ["cia_triad"]},
+      {"id": "public_key_basics", "name": "Public-key encryption and RSA at a high level", "source": "syllabus", "requires": ["symmetric_crypto_basics", "fermat_euler"]},
+      {"id": "hashes_macs_signatures", "name": "Hash functions, MACs and digital signatures", "source": "syllabus", "requires": ["public_key_basics"]}
+    ]},
+    {"id": "authn_authz", "name": "Authentication and authorisation", "source": "syllabus", "children": [
+      {"id": "password_authentication", "name": "Passwords, salting and multi-factor authentication", "source": "syllabus", "requires": ["hashes_macs_signatures"]},
+      {"id": "access_control_models", "name": "Access control: DAC, MAC and RBAC", "source": "syllabus", "requires": ["cia_triad"]},
+      {"id": "kerberos", "name": "Kerberos", "source": "syllabus", "requires": ["symmetric_crypto_basics", "password_authentication"]},
+      {"id": "pki_certificates", "name": "PKI, certificates and certificate authorities", "source": "syllabus", "requires": ["hashes_macs_signatures"]}
+    ]},
+    {"id": "software_vulnerabilities", "name": "Vulnerabilities in code and countermeasures", "source": "syllabus", "children": [
+      {"id": "buffer_overflow", "name": "Buffer overflows and memory-safety bugs", "source": "syllabus", "requires": ["c_pointer_array_relation", "runtime_environment"]},
+      {"id": "injection_attacks", "name": "SQL injection and command injection", "source": "syllabus", "requires": ["sql_select_where"]},
+      {"id": "web_vulnerabilities", "name": "XSS and CSRF", "requires": ["http"]},
+      {"id": "secure_programming", "name": "Secure programming: input validation, least privilege, safe APIs", "source": "syllabus", "requires": ["buffer_overflow", "injection_attacks"]}
+    ]},
+    {"id": "network_security", "name": "Network threats and defence", "source": "syllabus", "children": [
+      {"id": "network_attacks", "name": "Network attacks: sniffing, spoofing, DoS, MITM", "source": "syllabus", "requires": ["tcp_connection_management", "lan_ethernet_switching"]},
+      {"id": "firewalls_ids", "name": "Firewalls and intrusion detection", "source": "syllabus", "requires": ["network_attacks"]},
+      {"id": "tls_vpn", "name": "TLS and VPNs", "requires": ["pki_certificates", "tcp_connection_management"]},
+      {"id": "email_security", "name": "Email security: spam, spoofing, PGP, SPF and DKIM", "source": "syllabus", "requires": ["email_protocols", "hashes_macs_signatures"]},
+      {"id": "social_network_security", "name": "Social network security issues and countermeasures", "source": "syllabus", "requires": ["phishing"]},
+      {"id": "hardware_security", "name": "Hardware security: side channels, trusted execution, hardware trojans", "source": "syllabus", "requires": ["cache_basics"]},
+      {"id": "mobile_security", "name": "Mobile security: app permissions, sandboxing and malware", "source": "syllabus", "requires": ["access_control_models"]}
+    ]}
+  ]
+}

@@ -1,0 +1,236 @@
+{
+ "course": {
+  "id": "x_opendp_docs_opendp",
+  "name": "OpenDP documentation (getting started)",
+  "url": null,
+  "licence": null,
+  "item": "opendp_docs:opendp"
+ },
+ "resources": [
+  {
+   "id": "r_99f8b96216c0",
+   "title": "typical workflow context",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/code/typical-workflow-context.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_99f8b96216c0",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.6
+    },
+    {
+     "skill": "x_data_privacy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9e22f77913e",
+   "title": "index",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/statistical-modeling/index.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_d9e22f77913e",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b3f50438c6c",
+   "title": "pca",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/statistical-modeling/pca.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_0b3f50438c6c",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.5
+    },
+    {
+     "skill": "pca",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_848a231f1dea",
+   "title": "synthetic data",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/statistical-modeling/synthetic-data.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_848a231f1dea",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a44f7f40a21b",
+   "title": "essential statistics",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/tabular-data/essential-statistics.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_a44f7f40a21b",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe4f4d42b855",
+   "title": "grouping",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/tabular-data/grouping.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_fe4f4d42b855",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_879ed48a5795",
+   "title": "identifier truncation",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/tabular-data/identifier-truncation.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_879ed48a5795",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae24f1b79196",
+   "title": "index",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/tabular-data/index.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_ae24f1b79196",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e6d64453529",
+   "title": "preparing microdata",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/tabular-data/preparing-microdata.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_5e6d64453529",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.6
+    },
+    {
+     "skill": "x_data_cleaning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30c44a9778a1",
+   "title": "typical workflow",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/typical-workflow.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_30c44a9778a1",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22bdaaecbbd5",
+   "title": "utility",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/utility.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_22bdaaecbbd5",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.5
+    },
+    {
+     "skill": "x_confidence_intervals",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

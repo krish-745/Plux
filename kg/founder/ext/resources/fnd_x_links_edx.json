@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "fnd_x_links_edx",
+  "name": "edx (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:edx"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_909dd3baddee",
+   "title": "MITx: Becoming an Entrepreneur (edX)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.edx.org/learn/entrepreneurship",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_beachhead_market",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

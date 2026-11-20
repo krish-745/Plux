@@ -1,0 +1,3343 @@
+{
+ "course": {
+  "id": "x_keras_io_keras_io",
+  "name": "Keras guides and examples",
+  "url": null,
+  "licence": null,
+  "item": "keras_io:keras-io"
+ },
+ "resources": [
+  {
+   "id": "r_ca96672f545d",
+   "title": "conditional gan",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/conditional_gan.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ca96672f545d",
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "gan_minimax_loss",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c4b7ceed5b1",
+   "title": "cyclegan",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/cyclegan.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0c4b7ceed5b1",
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5517dfc8226a",
+   "title": "dcgan overriding train step",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/dcgan_overriding_train_step.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5517dfc8226a",
+   "covers": [
+    {
+     "skill": "dcgan",
+     "w": 0.6
+    },
+    {
+     "skill": "gan_minimax_loss",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f98ade1bd16a",
+   "title": "ddim",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/ddim.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f98ade1bd16a",
+   "covers": [
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.5
+    },
+    {
+     "skill": "forward_reverse_diffusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd9a9009d55b",
+   "title": "ddpm",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/ddpm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fd9a9009d55b",
+   "covers": [
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.6
+    },
+    {
+     "skill": "forward_reverse_diffusion",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53473ebbbb6d",
+   "title": "dreambooth",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/dreambooth.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_53473ebbbb6d",
+   "covers": [
+    {
+     "skill": "x_diffusion_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a9e8a6e9a8a",
+   "title": "fine tune via textual inversion",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/fine_tune_via_textual_inversion.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5a9e8a6e9a8a",
+   "covers": [
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93a368e233fc",
+   "title": "finetune stable diffusion",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/finetune_stable_diffusion.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_93a368e233fc",
+   "covers": [
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7caca22dd6d",
+   "title": "gan ada",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/gan_ada.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e7caca22dd6d",
+   "covers": [
+    {
+     "skill": "gan_training_problems",
+     "w": 0.5
+    },
+    {
+     "skill": "data_augmentation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a09c67d8ab2",
+   "title": "gaugan",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/gaugan.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6a09c67d8ab2",
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13a6df13cb7f",
+   "title": "gpt2 text generation with keras hub",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/gpt2_text_generation_with_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_13a6df13cb7f",
+   "covers": [
+    {
+     "skill": "decoder_only_transformer",
+     "w": 0.4
+    },
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e36fdf7a7657",
+   "title": "lstm character level text generation",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/lstm_character_level_text_generation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e36fdf7a7657",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_547c291511b2",
+   "title": "midi generation with transformer",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/midi_generation_with_transformer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_547c291511b2",
+   "covers": [
+    {
+     "skill": "decoder_only_transformer",
+     "w": 0.5
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d0bbd18c51c",
+   "title": "molecule generation",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/molecule_generation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4d0bbd18c51c",
+   "covers": [
+    {
+     "skill": "vae_applications",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd42931a5dc9",
+   "title": "random walks with stable diffusion",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/random_walks_with_stable_diffusion.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dd42931a5dc9",
+   "covers": [
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04144faf662c",
+   "title": "random walks with stable diffusion 3",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/random_walks_with_stable_diffusion_3.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_04144faf662c",
+   "covers": [
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94066a026189",
+   "title": "stylegan",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/stylegan.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_94066a026189",
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6909486287f0",
+   "title": "text generation fnet",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/text_generation_fnet.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6909486287f0",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68b212ad58f6",
+   "title": "text generation gpt",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/text_generation_gpt.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_68b212ad58f6",
+   "covers": [
+    {
+     "skill": "decoder_only_transformer",
+     "w": 0.6
+    },
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45138cbfff1f",
+   "title": "text generation with miniature gpt",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/text_generation_with_miniature_gpt.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_45138cbfff1f",
+   "covers": [
+    {
+     "skill": "decoder_only_transformer",
+     "w": 0.6
+    },
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89bd75c26abd",
+   "title": "vae",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/vae.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_89bd75c26abd",
+   "covers": [
+    {
+     "skill": "vae_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b45d503af733",
+   "title": "vq vae",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/vq_vae.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b45d503af733",
+   "covers": [
+    {
+     "skill": "vae_variants",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67079b110105",
+   "title": "wgan graphs",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/wgan-graphs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_67079b110105",
+   "covers": [
+    {
+     "skill": "gan_training_problems",
+     "w": 0.5
+    },
+    {
+     "skill": "gan_architecture",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86c295c358a6",
+   "title": "wgan gp",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/generative/md/wgan_gp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_86c295c358a6",
+   "covers": [
+    {
+     "skill": "gan_training_problems",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8867d2fb4144",
+   "title": "abstractive summarization with bart",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/abstractive_summarization_with_bart.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8867d2fb4144",
+   "covers": [
+    {
+     "skill": "text_summarization",
+     "w": 0.6
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4871d51c6830",
+   "title": "active learning review classification",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/active_learning_review_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4871d51c6830",
+   "covers": [
+    {
+     "skill": "active_learning",
+     "w": 0.7
+    },
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a25be3763c34",
+   "title": "addition rnn",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/addition_rnn.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a25be3763c34",
+   "covers": [
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccf21ca8d20f",
+   "title": "bidirectional lstm imdb",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/bidirectional_lstm_imdb.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ccf21ca8d20f",
+   "covers": [
+    {
+     "skill": "nlp_sentiment_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "lstm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d75d1bd34a9a",
+   "title": "data parallel training with keras hub",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/data_parallel_training_with_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d75d1bd34a9a",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a232ca70fdc1",
+   "title": "fnet classification with keras hub",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/fnet_classification_with_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a232ca70fdc1",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3546f689a5be",
+   "title": "lstm seq2seq",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/lstm_seq2seq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3546f689a5be",
+   "covers": [
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "machine_translation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06ad0bc71d83",
+   "title": "masked language modeling",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/masked_language_modeling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_06ad0bc71d83",
+   "covers": [
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47edb0405f68",
+   "title": "multi label classification",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/multi_label_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_47edb0405f68",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a78ca46126f5",
+   "title": "multimodal entailment",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/multimodal_entailment.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a78ca46126f5",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.6
+    },
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b0040b6f38f",
+   "title": "multiple choice task with transfer learning",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/multiple_choice_task_with_transfer_learning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0b0040b6f38f",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf280b82ee2e",
+   "title": "ner transformers",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/ner_transformers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cf280b82ee2e",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd132bf58cef",
+   "title": "neural machine translation with keras hub",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/neural_machine_translation_with_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cd132bf58cef",
+   "covers": [
+    {
+     "skill": "machine_translation",
+     "w": 0.7
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3063f7f50210",
+   "title": "neural machine translation with transformer",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/neural_machine_translation_with_transformer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3063f7f50210",
+   "covers": [
+    {
+     "skill": "machine_translation",
+     "w": 0.6
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_530a04f2a49f",
+   "title": "parameter efficient finetuning of gpt2 with lora",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/parameter_efficient_finetuning_of_gpt2_with_lora.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_530a04f2a49f",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eddd171bf7f1",
+   "title": "pretrained word embeddings",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/pretrained_word_embeddings.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eddd171bf7f1",
+   "covers": [
+    {
+     "skill": "glove",
+     "w": 0.7
+    },
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c1d13bfa842",
+   "title": "semantic similarity with bert",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/semantic_similarity_with_bert.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2c1d13bfa842",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c0194918773",
+   "title": "semantic similarity with keras hub",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/semantic_similarity_with_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8c0194918773",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8ab154a5f72",
+   "title": "sentence embeddings with sbert",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/sentence_embeddings_with_sbert.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8ab154a5f72",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e3325eb2912",
+   "title": "text classification from scratch",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/text_classification_from_scratch.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8e3325eb2912",
+   "covers": [
+    {
+     "skill": "nlp_sentiment_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_948a7622cdb3",
+   "title": "text classification with switch transformer",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/text_classification_with_switch_transformer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_948a7622cdb3",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.4
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3eec2e86b976",
+   "title": "text classification with transformer",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/text_classification_with_transformer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3eec2e86b976",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a1e87746a81",
+   "title": "text extraction with bert",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/text_extraction_with_bert.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9a1e87746a81",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0349ec455a02",
+   "title": "tweet classification using tfdf",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/nlp/md/tweet-classification-using-tfdf.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0349ec455a02",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "boosting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3fd18cc77f0",
+   "title": "3D image classification",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/3D_image_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3fd18cc77f0",
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2618cc4903ca",
+   "title": "autoencoder",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/autoencoder.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2618cc4903ca",
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.6
+    },
+    {
+     "skill": "image_restoration",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6bbf2e838352",
+   "title": "basnet segmentation",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/basnet_segmentation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6bbf2e838352",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2ca41a10196",
+   "title": "bit",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/bit.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e2ca41a10196",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecfcc699314d",
+   "title": "brain tumor segmentation",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/brain_tumor_segmentation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ecfcc699314d",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba28b1ff9bd4",
+   "title": "cait",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/cait.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ba28b1ff9bd4",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.6
+    },
+    {
+     "skill": "x_self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff988e51a4bb",
+   "title": "captcha ocr",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/captcha_ocr.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ff988e51a4bb",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a604efeb9173",
+   "title": "cct",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/cct.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a604efeb9173",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09a473fed1e8",
+   "title": "conv lstm",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/conv_lstm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_09a473fed1e8",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_455d3f9c8e1a",
+   "title": "convmixer",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/convmixer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_455d3f9c8e1a",
+   "covers": [
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9439a3f9fb06",
+   "title": "cutmix",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/cutmix.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9439a3f9fb06",
+   "covers": [
+    {
+     "skill": "data_augmentation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_processing_augmentation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df1f59708743",
+   "title": "deeplabv3 plus",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/deeplabv3_plus.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_df1f59708743",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.6
+    },
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0a711e548e5",
+   "title": "deit",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/deit.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e0a711e548e5",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa2f59c144c4",
+   "title": "eanet",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/eanet.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fa2f59c144c4",
+   "covers": [
+    {
+     "skill": "x_self_attention",
+     "w": 0.5
+    },
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d600cc694881",
+   "title": "fixres",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/fixres.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d600cc694881",
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_processing_augmentation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_006462144edf",
+   "title": "focal modulation network",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/focal_modulation_network.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_006462144edf",
+   "covers": [
+    {
+     "skill": "x_self_attention",
+     "w": 0.5
+    },
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d5bb5614a44",
+   "title": "fully convolutional network",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/fully_convolutional_network.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5d5bb5614a44",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89967d01da0a",
+   "title": "gradient centralization",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/gradient_centralization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_89967d01da0a",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25bd101bfa50",
+   "title": "handwriting recognition",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/handwriting_recognition.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_25bd101bfa50",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.6
+    },
+    {
+     "skill": "lstm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffdc129a8289",
+   "title": "image captioning",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/image_captioning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ffdc129a8289",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.5
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d409f3daf367",
+   "title": "image classification efficientnet fine tuning",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/image_classification_efficientnet_fine_tuning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d409f3daf367",
+   "covers": [
+    {
+     "skill": "x_cnns_efficientnet",
+     "w": 0.5
+    },
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5fdd3eb0e390",
+   "title": "image classification from scratch",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/image_classification_from_scratch.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5fdd3eb0e390",
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.6
+    },
+    {
+     "skill": "x_image_processing_augmentation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf83582fddde",
+   "title": "image classification using global context vision transformer",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/image_classification_using_global_context_vision_transformer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bf83582fddde",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_235b8a413975",
+   "title": "image classification with vision transformer",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/image_classification_with_vision_transformer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_235b8a413975",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.6
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_946cb9f1b6b5",
+   "title": "integrated gradients",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/integrated_gradients.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_946cb9f1b6b5",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a7370cc7a74",
+   "title": "involution",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/involution.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4a7370cc7a74",
+   "covers": [
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_557a112b6111",
+   "title": "keypoint detection",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/keypoint_detection.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_557a112b6111",
+   "covers": [
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.5
+    },
+    {
+     "skill": "object_detection_cv",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6df91092a58d",
+   "title": "knowledge distillation",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/knowledge_distillation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6df91092a58d",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_677f8bb34920",
+   "title": "masked image modeling",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/masked_image_modeling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_677f8bb34920",
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.6
+    },
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1f5fc4542ef",
+   "title": "mirnet",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/mirnet.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b1f5fc4542ef",
+   "covers": [
+    {
+     "skill": "image_restoration",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec647cf39031",
+   "title": "mixup",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/mixup.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ec647cf39031",
+   "covers": [
+    {
+     "skill": "data_augmentation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e346cf3d077",
+   "title": "mlp image classification",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/mlp_image_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7e346cf3d077",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.6
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5b134d553c6",
+   "title": "mnist convnet",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/mnist_convnet.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d5b134d553c6",
+   "covers": [
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9066a057b1ed",
+   "title": "mobilevit",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/mobilevit.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9066a057b1ed",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbf1c488c2b3",
+   "title": "nl image search",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/nl_image_search.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fbf1c488c2b3",
+   "covers": [
+    {
+     "skill": "x_multimodal_clip",
+     "w": 0.6
+    },
+    {
+     "skill": "multimodal_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04823e1bd756",
+   "title": "object detection using vision transformer",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/object_detection_using_vision_transformer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_04823e1bd756",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.5
+    },
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c3f9256003c",
+   "title": "oxford pets image segmentation",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/oxford_pets_image_segmentation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c3f9256003c",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f01707b60585",
+   "title": "patch convnet",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/patch_convnet.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f01707b60585",
+   "covers": [
+    {
+     "skill": "x_self_attention",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eecc69bc945c",
+   "title": "perceiver image classification",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/perceiver_image_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eecc69bc945c",
+   "covers": [
+    {
+     "skill": "x_self_attention",
+     "w": 0.4
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6abb71252d12",
+   "title": "probing vits",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/probing_vits.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6abb71252d12",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_attention_visualization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56d8f57dad83",
+   "title": "randaugment",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/randaugment.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_56d8f57dad83",
+   "covers": [
+    {
+     "skill": "data_augmentation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_processing_augmentation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e83dd639710",
+   "title": "reptile",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/reptile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3e83dd639710",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d1c5cc2a530",
+   "title": "retinanet",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/retinanet.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1d1c5cc2a530",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.5
+    },
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82eba9c9cebc",
+   "title": "semantic image clustering",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/semantic_image_clustering.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_82eba9c9cebc",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_598554ce1f2c",
+   "title": "shiftvit",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/shiftvit.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_598554ce1f2c",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1022d43f8692",
+   "title": "supervised contrastive learning",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/supervised-contrastive-learning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1022d43f8692",
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.6
+    },
+    {
+     "skill": "x_loss_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b5fcfc4712e",
+   "title": "swin transformers",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/swin_transformers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2b5fcfc4712e",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.6
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5f8af2e93b2",
+   "title": "temporal latent bottleneck",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/temporal_latent_bottleneck.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b5f8af2e93b2",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9051fdfccf08",
+   "title": "token learner",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/token_learner.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9051fdfccf08",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.6
+    },
+    {
+     "skill": "x_self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4cea8cdfba8",
+   "title": "video classification",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/video_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a4cea8cdfba8",
+   "covers": [
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.4
+    },
+    {
+     "skill": "lstm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddb3db9f801a",
+   "title": "video transformers",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/video_transformers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ddb3db9f801a",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7fdbd2258b52",
+   "title": "vit small ds",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/vit_small_ds.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7fdbd2258b52",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2eb321e63a80",
+   "title": "vivit",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/vivit.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2eb321e63a80",
+   "covers": [
+    {
+     "skill": "x_transformers_vit",
+     "w": 0.6
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_775c6c40cdbd",
+   "title": "xray classification with tpus",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/xray_classification_with_tpus.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_775c6c40cdbd",
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bee441deba21",
+   "title": "yolov8",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/yolov8.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bee441deba21",
+   "covers": [
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a942d208c6a7",
+   "title": "zero dce",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/zero_dce.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a942d208c6a7",
+   "covers": [
+    {
+     "skill": "histogram_enhancement",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9f86feba9c4",
+   "title": "awq quantization in keras",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/awq_quantization_in_keras.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b9f86feba9c4",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b794748ac719",
+   "title": "customizing quantization",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/customizing_quantization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b794748ac719",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_973253fd5be3",
+   "title": "distributed training",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/distributed_training.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_973253fd5be3",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_321ff466f3c5",
+   "title": "distributed training with jax",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/distributed_training_with_jax.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_321ff466f3c5",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc12ad89d21d",
+   "title": "distributed training with tensorflow",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/distributed_training_with_tensorflow.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dc12ad89d21d",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_abc8fa6634c3",
+   "title": "distributed training with torch",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/distributed_training_with_torch.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_abc8fa6634c3",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2080a0159a9a",
+   "title": "distribution",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/distribution.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2080a0159a9a",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc5495b55634",
+   "title": "functional api",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/functional_api.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bc5495b55634",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.6
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e87160d43fbe",
+   "title": "gptq quantization in keras",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/gptq_quantization_in_keras.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e87160d43fbe",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d987eafcfa6",
+   "title": "int4 quantization in keras",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/int4_quantization_in_keras.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6d987eafcfa6",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c052d4b3d4d",
+   "title": "int8 quantization in keras",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/int8_quantization_in_keras.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0c052d4b3d4d",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eafd36123dbc",
+   "title": "intro to keras for engineers",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/intro_to_keras_for_engineers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eafd36123dbc",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16044824e8c3",
+   "title": "intro to keras for researchers",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/intro_to_keras_for_researchers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_16044824e8c3",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5763b762f9f5",
+   "title": "coco metrics",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_cv/coco_metrics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5763b762f9f5",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8419d9e5ecba",
+   "title": "custom image augmentations",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_cv/custom_image_augmentations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8419d9e5ecba",
+   "covers": [
+    {
+     "skill": "x_image_processing_augmentation",
+     "w": 0.7
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3aa552f54354",
+   "title": "cut mix mix up and rand augment",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_cv/cut_mix_mix_up_and_rand_augment.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3aa552f54354",
+   "covers": [
+    {
+     "skill": "data_augmentation",
+     "w": 0.6
+    },
+    {
+     "skill": "x_image_processing_augmentation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2fb95e070ab",
+   "title": "object detection keras cv",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_cv/object_detection_keras_cv.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a2fb95e070ab",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.7
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48faa3f02967",
+   "title": "classification with keras hub",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/classification_with_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_48faa3f02967",
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.7
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b50194d87af",
+   "title": "function calling with keras hub",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/function_calling_with_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5b50194d87af",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88965f339381",
+   "title": "function gemma with keras",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/function_gemma_with_keras.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_88965f339381",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6127c35f55d6",
+   "title": "gemma4 multimodal and agentic workflows",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/gemma4_multimodal_and_agentic_workflows.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6127c35f55d6",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac4f5345c853",
+   "title": "getting started",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/getting_started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ac4f5345c853",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e43010699fa0",
+   "title": "hugging face keras integration",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/hugging_face_keras_integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e43010699fa0",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00b72692197b",
+   "title": "object detection retinanet",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/object_detection_retinanet.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_00b72692197b",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.6
+    },
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a0868a2a14e",
+   "title": "rag pipeline with keras hub",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/rag_pipeline_with_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6a0868a2a14e",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.7
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7b1b5036cae",
+   "title": "segment anything in keras hub",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/segment_anything_in_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b7b1b5036cae",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9b842fb95a0",
+   "title": "semantic segmentation deeplab v3",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/semantic_segmentation_deeplab_v3.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a9b842fb95a0",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bec6408bbec",
+   "title": "serving with vllm",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/serving_with_vllm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7bec6408bbec",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_111ccb21b6cc",
+   "title": "stable diffusion 3 in keras hub",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/stable_diffusion_3_in_keras_hub.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_111ccb21b6cc",
+   "covers": [
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2bc31b8dc6d",
+   "title": "transformer pretraining",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/transformer_pretraining.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d2bc31b8dc6d",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.6
+    },
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e4262dc6484",
+   "title": "upload",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_hub/upload.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4e4262dc6484",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52cfe107aecd",
+   "title": "keras nnx guide",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_nnx_guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_52cfe107aecd",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb5056651a35",
+   "title": "custom tuner",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_tuner/custom_tuner.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bb5056651a35",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_292c2751541e",
+   "title": "distributed tuning",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_tuner/distributed_tuning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_292c2751541e",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29ca5f704350",
+   "title": "failed trials",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_tuner/failed_trials.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_29ca5f704350",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d468f380319e",
+   "title": "getting started",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_tuner/getting_started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d468f380319e",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_accd8a1ff295",
+   "title": "tailor the search space",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_tuner/tailor_the_search_space.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_accd8a1ff295",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afe72c49561b",
+   "title": "visualize tuning",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/keras_tuner/visualize_tuning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_afe72c49561b",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b636b24e49ad",
+   "title": "making new layers and models via subclassing",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/making_new_layers_and_models_via_subclassing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b636b24e49ad",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a7a21cb7236",
+   "title": "migrating to keras 3",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/migrating_to_keras_3.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0a7a21cb7236",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fe08380bb6e",
+   "title": "preprocessing layers",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/preprocessing_layers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8fe08380bb6e",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.6
+    },
+    {
+     "skill": "feature_engineering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6147f430b00",
+   "title": "quantization overview",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/quantization_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c6147f430b00",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a81be898ac6",
+   "title": "sequential model",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/sequential_model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8a81be898ac6",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b11039ccab2",
+   "title": "training with built in methods",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/training_with_built_in_methods.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4b11039ccab2",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.7
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1617c19f1105",
+   "title": "transfer learning",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/transfer_learning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1617c19f1105",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0577870318f3",
+   "title": "working with rnns",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/working_with_rnns.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0577870318f3",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.4
+    },
+    {
+     "skill": "lstm",
+     "w": 0.3
+    },
+    {
+     "skill": "gru",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13fb7aca9a24",
+   "title": "writing a custom training loop in jax",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/writing_a_custom_training_loop_in_jax.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_13fb7aca9a24",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dl_frameworks_jax",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d726f766da91",
+   "title": "writing a custom training loop in tensorflow",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/writing_a_custom_training_loop_in_tensorflow.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d726f766da91",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.6
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48367874a6ce",
+   "title": "writing a custom training loop in torch",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/writing_a_custom_training_loop_in_torch.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_48367874a6ce",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.6
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_202544d63753",
+   "title": "writing a training loop from scratch",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/writing_a_training_loop_from_scratch.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_202544d63753",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.6
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e2367043855",
+   "title": "writing quantization compatible layers",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/writing_quantization_compatible_layers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7e2367043855",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d06593b69ce",
+   "title": "writing your own callbacks",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/guides/md/writing_your_own_callbacks.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2d06593b69ce",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.6
+    },
+    {
+     "skill": "early_stopping",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

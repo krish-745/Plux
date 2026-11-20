@@ -1,0 +1,198 @@
+{
+ "experiment": "ROUND3",
+ "stage": "all",
+ "baseline": "P-asbuilt",
+ "harness": "sim-1@47df556 (sim1)",
+ "arms": {
+  "P-asbuilt": {
+   "complexity": 3,
+   "metrics": {
+    "false_proven": [
+     0.3408,
+     0.3329,
+     0.3325
+    ],
+    "checks_to_proven": [
+     3.4838,
+     3.4789,
+     3.451
+    ],
+    "diagnosis_usable": [
+     0.4571,
+     0.4402,
+     0.4413
+    ],
+    "diagnosis_questions": [
+     4,
+     4,
+     4
+    ],
+    "reviews_per_card": [
+     0,
+     0,
+     0
+    ],
+    "strong_vs_weak_differs": 1,
+    "rerun_same": 1.0
+   }
+  },
+  "P-A_rules": {
+   "complexity": 4,
+   "metrics": {
+    "false_proven": [
+     0.3638,
+     0.3513,
+     0.3541
+    ],
+    "checks_to_proven": [
+     3.5244,
+     3.4577,
+     3.5787
+    ],
+    "diagnosis_usable": [
+     0.4614,
+     0.4635,
+     0.4275
+    ],
+    "diagnosis_questions": [
+     5,
+     5,
+     5
+    ],
+    "reviews_per_card": [
+     6.5296,
+     6.7577,
+     6.6053
+    ],
+    "strong_vs_weak_differs": 1,
+    "rerun_same": 1.0
+   }
+  },
+  "P-B_classic": {
+   "complexity": 8,
+   "metrics": {
+    "false_proven": [
+     0,
+     0,
+     0
+    ],
+    "checks_to_proven": [
+     9.6091,
+     9.605,
+     8.9429
+    ],
+    "diagnosis_usable": [
+     0.7683,
+     0.7672,
+     0.7503
+    ],
+    "diagnosis_questions": [
+     6,
+     6,
+     6
+    ],
+    "calibration_ece": [
+     0.1526,
+     0.1525,
+     0.1557
+    ],
+    "belief_rmse": [
+     0.2548,
+     0.2552,
+     0.2537
+    ],
+    "reviews_per_card": [
+     1.6818,
+     1.6218,
+     1.8381
+    ],
+    "strong_vs_weak_differs": 1,
+    "rerun_same": 1.0
+   }
+  },
+  "P-C_frontier": {
+   "complexity": 10,
+   "metrics": {
+    "false_proven": [
+     0.5,
+     0.4651,
+     0.3333
+    ],
+    "checks_to_proven": [
+     0.3947,
+     0.5349,
+     0.4333
+    ],
+    "diagnosis_usable": [
+     0.7566,
+     0.7556,
+     0.7619
+    ],
+    "diagnosis_questions": [
+     6,
+     6,
+     6
+    ],
+    "calibration_ece": [
+     0.1204,
+     0.1189,
+     0.1221
+    ],
+    "belief_rmse": [
+     0.1413,
+     0.1413,
+     0.1421
+    ],
+    "reviews_per_card": [
+     1.9474,
+     2.0698,
+     2.0667
+    ],
+    "strong_vs_weak_differs": 1,
+    "rerun_same": 1.0
+   }
+  },
+  "P-best": {
+   "complexity": 6,
+   "metrics": {
+    "false_proven": [
+     0.0057,
+     0,
+     0.003
+    ],
+    "checks_to_proven": [
+     7.8543,
+     7.5298,
+     7.5934
+    ],
+    "diagnosis_usable": [
+     0.4614,
+     0.4635,
+     0.4275
+    ],
+    "diagnosis_questions": [
+     5,
+     5,
+     5
+    ],
+    "calibration_ece": [
+     0.1232,
+     0.1214,
+     0.122
+    ],
+    "belief_rmse": [
+     0.0992,
+     0.0995,
+     0.0992
+    ],
+    "reviews_per_card": [
+     3.2657,
+     3.3304,
+     3.3404
+    ],
+    "strong_vs_weak_differs": 1,
+    "rerun_same": 1.0
+   }
+  }
+ }
+}

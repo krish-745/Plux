@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "x_links_berkeley",
+  "name": "berkeley (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:berkeley"
+ },
+ "resources": [
+  {
+   "id": "r_19716c82f038",
+   "title": "Berkeley CS61B Data Structures",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://sp24.datastructur.es/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b132262000a",
+   "title": "Berkeley CS61A Structure and Interpretation of Computer Programs",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://cs61a.org/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    },
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.3
+    },
+    {
+     "skill": "compiler_vs_interpreter",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

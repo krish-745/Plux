@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_incompleteideas",
+  "name": "incompleteideas (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:incompleteideas"
+ },
+ "resources": [
+  {
+   "id": "r_e85005a6851a",
+   "title": "Reinforcement Learning: An Introduction, 2nd ed. (Sutton & Barto)",
+   "role": "teach",
+   "ord": 0,
+   "url": "http://incompleteideas.net/book/the-book-2nd.html",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.4
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.3
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

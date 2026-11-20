@@ -1,0 +1,270 @@
+{
+ "course": {
+  "id": "x_seaborn_docs_seaborn",
+  "name": "seaborn tutorial",
+  "url": null,
+  "licence": null,
+  "item": "seaborn_docs:seaborn"
+ },
+ "resources": [
+  {
+   "id": "r_4c9cac0cf582",
+   "title": "aesthetics",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/aesthetics.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_4c9cac0cf582",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd3356b32e40",
+   "title": "axis grids",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/axis_grids.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_bd3356b32e40",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e9d07a87255",
+   "title": "categorical",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/categorical.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_8e9d07a87255",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02d7759ea7e0",
+   "title": "color palettes",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/color_palettes.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_02d7759ea7e0",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a67556fba071",
+   "title": "data structure",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/data_structure.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_a67556fba071",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_pandas",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5e652468735",
+   "title": "distributions",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/distributions.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f5e652468735",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9236f215225e",
+   "title": "error bars",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/error_bars.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_9236f215225e",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.6
+    },
+    {
+     "skill": "x_confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60cfd769aeca",
+   "title": "function overview",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/function_overview.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_60cfd769aeca",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb38ffbf523f",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/introduction.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_cb38ffbf523f",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1642be2cee4",
+   "title": "objects interface",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/objects_interface.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e1642be2cee4",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f6fce2c0d8d",
+   "title": "properties",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/properties.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_0f6fce2c0d8d",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ac4c01c5881",
+   "title": "regression",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/regression.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2ac4c01c5881",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.5
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74095fd8738e",
+   "title": "relational",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/doc/_tutorial/relational.ipynb",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_74095fd8738e",
+   "covers": [
+    {
+     "skill": "x_visualization_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

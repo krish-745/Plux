@@ -1,0 +1,256 @@
+{
+ "course_id": "HSX57",
+ "course_name": "Advanced Macroeconomics",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "dynamic_economies_dynamic_programming_growth",
+   "name": "Tools for Studying Dynamic Economies: Dynamic Programming and Growth",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "dynamic_programming_bellman"
+    },
+    {
+     "id": "numerical_dynamic_programming",
+     "name": "Numerical dynamic programming: value function iteration on a grid",
+     "source": "syllabus",
+     "requires": [
+      "dynamic_programming_bellman"
+     ]
+    },
+    {
+     "id": "value_iteration_contraction_convergence",
+     "name": "Contraction mappings and convergence of value function iteration",
+     "source": "inferred",
+     "requires": [
+      "fixed_point_theorems"
+     ]
+    },
+    {
+     "ref": "neoclassical_growth_discrete_time"
+    },
+    {
+     "ref": "solow_model_steady_state"
+    },
+    {
+     "id": "cass_koopmans_ramsey_infinite_horizon",
+     "name": "Cass-Koopmans-Ramsey model with an infinite horizon",
+     "source": "syllabus",
+     "requires": [
+      "dynamic_programming_bellman",
+      "neoclassical_growth_discrete_time"
+     ]
+    },
+    {
+     "id": "ramsey_saddle_path_dynamics",
+     "name": "Saddle-path dynamics of the Ramsey model",
+     "source": "inferred",
+     "requires": [
+      "cass_koopmans_ramsey_infinite_horizon",
+      "phase_diagrams_linear_systems"
+     ]
+    },
+    {
+     "id": "diamond_overlapping_generations",
+     "name": "Diamond overlapping generations model",
+     "source": "syllabus",
+     "requires": [
+      "solow_model_steady_state"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dynamic_economies_search_efficiency_wages",
+   "name": "Tools for Studying Dynamic Economies: Search and Efficiency Wages",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "matching_function_job_finding",
+     "name": "Matching function and the job-finding rate",
+     "source": "syllabus",
+     "requires": [
+      "unemployment_flows_dynamics"
+     ]
+    },
+    {
+     "id": "matching_equilibrium_unemployment",
+     "name": "Equilibrium unemployment in the matching model",
+     "source": "syllabus",
+     "requires": [
+      "matching_function_job_finding"
+     ]
+    },
+    {
+     "id": "nash_bargaining_wage_search",
+     "name": "Nash bargaining wage in a search market",
+     "source": "inferred",
+     "requires": [
+      "matching_equilibrium_unemployment"
+     ]
+    },
+    {
+     "ref": "efficiency_wage_theory"
+    }
+   ]
+  },
+  {
+   "id": "self_insurance_incomplete_markets",
+   "name": "Self Insurance and Incomplete Markets",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "precautionary_saving_income_risk",
+     "name": "Precautionary saving under income risk",
+     "source": "syllabus",
+     "requires": [
+      "risk_aversion_concave_utility"
+     ]
+    },
+    {
+     "id": "self_insurance_partial_equilibrium",
+     "name": "Self insurance in partial equilibrium with a borrowing limit",
+     "source": "syllabus",
+     "requires": [
+      "precautionary_saving_income_risk"
+     ]
+    },
+    {
+     "id": "income_shocks_markov_chain",
+     "name": "Income shocks as a Markov chain",
+     "source": "inferred",
+     "requires": [
+      "dtmc_transition_matrix"
+     ]
+    },
+    {
+     "id": "natural_borrowing_limit",
+     "name": "Natural borrowing limit",
+     "source": "inferred",
+     "requires": [
+      "self_insurance_partial_equilibrium"
+     ]
+    },
+    {
+     "id": "bewley_heterogeneous_agents",
+     "name": "Bewley model with heterogeneous agents and incomplete markets",
+     "source": "syllabus",
+     "requires": [
+      "self_insurance_partial_equilibrium",
+      "income_shocks_markov_chain"
+     ]
+    },
+    {
+     "id": "bewley_stationary_wealth_distribution",
+     "name": "Stationary wealth distribution in the Bewley economy",
+     "source": "inferred",
+     "requires": [
+      "bewley_heterogeneous_agents",
+      "dtmc_stationary_distribution"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inequality_in_macroeconomy",
+   "name": "Inequality in the Macroeconomy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "measuring_income_risk",
+     "name": "Measuring income risk from earnings data",
+     "source": "syllabus",
+     "requires": [
+      "ar_process"
+     ]
+    },
+    {
+     "ref": "gini_inequality_measure"
+    },
+    {
+     "id": "endogenously_incomplete_markets",
+     "name": "Endogenously incomplete markets",
+     "source": "syllabus",
+     "requires": [
+      "bewley_heterogeneous_agents"
+     ]
+    },
+    {
+     "id": "limited_enforcement_borrowing_constraint",
+     "name": "Limited enforcement and endogenous borrowing constraints",
+     "source": "inferred",
+     "requires": [
+      "endogenously_incomplete_markets"
+     ]
+    },
+    {
+     "id": "wealth_inequality_aggregate_savings",
+     "name": "Wealth inequality and aggregate savings",
+     "source": "inferred",
+     "requires": [
+      "limited_enforcement_borrowing_constraint"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equilibrium_unemployment_theory",
+   "name": "Equilibrium Unemployment Theory",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "european_unemployment_persistence",
+     "name": "Persistence of European unemployment",
+     "source": "syllabus",
+     "requires": [
+      "unemployment_stylised_facts"
+     ]
+    },
+    {
+     "id": "hysteresis_unemployment",
+     "name": "Hysteresis in unemployment",
+     "source": "inferred",
+     "requires": [
+      "european_unemployment_persistence"
+     ]
+    },
+    {
+     "id": "unemployment_business_cycle_dynamics",
+     "name": "Unemployment dynamics over the business cycle",
+     "source": "syllabus",
+     "requires": [
+      "unemployment_flows_dynamics"
+     ]
+    },
+    {
+     "id": "matching_frictions_business_cycle",
+     "name": "Matching frictions and business cycle fluctuations in unemployment",
+     "source": "syllabus",
+     "requires": [
+      "matching_equilibrium_unemployment"
+     ]
+    },
+    {
+     "id": "rbc_benchmark_unemployment",
+     "name": "Real business cycle benchmark for unemployment",
+     "source": "inferred",
+     "requires": [
+      "real_business_cycle_models"
+     ]
+    },
+    {
+     "id": "labour_market_institutions_europe",
+     "name": "Labour market institutions and European unemployment",
+     "source": "inferred",
+     "requires": [
+      "efficiency_wage_theory"
+     ]
+    }
+   ]
+  }
+ ]
+}

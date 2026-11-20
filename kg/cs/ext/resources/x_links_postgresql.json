@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_postgresql",
+  "name": "postgresql (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:postgresql"
+ },
+ "resources": [
+  {
+   "id": "r_b4be854d43b2",
+   "title": "PostgreSQL documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.postgresql.org/docs/current/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_indexing",
+     "w": 0.2
+    },
+    {
+     "skill": "acid_properties",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

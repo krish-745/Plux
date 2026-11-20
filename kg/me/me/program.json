@@ -1,0 +1,156 @@
+{
+  "program_id": "me",
+  "program_name": "B.Tech in Mechanical Engineering",
+  "department": "Mechanical Engineering",
+  "semesters": {
+    "1": [
+      "MAX01",
+      "CSX02",
+      "PHX01",
+      "CEX01",
+      "EEX02",
+      "HSX01"
+    ],
+    "2": [
+      "MAX02",
+      "CSX03",
+      "CHX02",
+      "MEX03",
+      "MEX04",
+      "IKX01"
+    ],
+    "3": [
+      "MEX05",
+      "MEX12",
+      "MEX13",
+      "MEX14"
+    ],
+    "4": [
+      "MEX17",
+      "MEX18",
+      "MEX19",
+      "MEX20"
+    ],
+    "5": [
+      "MEX22",
+      "MEX23",
+      "MEX24",
+      "MEX25",
+      "MEX26"
+    ],
+    "6": [
+      "MEX31",
+      "MEX32",
+      "MEX33",
+      "MEX34",
+      "MEX35"
+    ],
+    "7": [
+      "MEX59",
+      "MEX60"
+    ],
+    "8": [
+      "MEX61"
+    ]
+  },
+  "electives": {
+    "DE-I": [
+      "MEX39",
+      "MEX40",
+      "MEX62"
+    ],
+    "DE-II": [
+      "MEX42",
+      "MEX43",
+      "MEX44"
+    ],
+    "DE-III": [
+      "MEX45",
+      "MEX46",
+      "MEX47"
+    ],
+    "DE-IV": [
+      "MEX48",
+      "MEX49",
+      "MEX50"
+    ],
+    "DE-V": [
+      "MEX51",
+      "MEX52",
+      "MEX53"
+    ],
+    "HSS-I": [
+      "HSX03",
+      "HSX04",
+      "HSX05",
+      "HSX06",
+      "HSX07",
+      "HSX08",
+      "HSX09",
+      "HSX10",
+      "HSX11",
+      "HSX12",
+      "HSX13"
+    ],
+    "HSS-II": [
+      "HSX25",
+      "HSX26",
+      "HSX27",
+      "HSX28",
+      "HSX29",
+      "HSX30",
+      "HSX31"
+    ],
+    "IDE-I": [
+      "CEX04",
+      "EEX04",
+      "MMX01",
+      "HSX14",
+      "HSX15",
+      "HSX16",
+      "HSX17",
+      "HSX18",
+      "MAX04",
+      "MAX05",
+      "PHX03",
+      "PHX04",
+      "PHX05",
+      "CBX01",
+      "CHX03",
+      "CSX17"
+    ],
+    "IDE-II": [
+      "CEX05",
+      "ECX01",
+      "MMX02",
+      "HSX19",
+      "HSX20",
+      "HSX21",
+      "HSX22",
+      "HSX23",
+      "HSX24",
+      "MAX06",
+      "MAX07",
+      "PHX06",
+      "PHX07",
+      "CBX02",
+      "CHX04",
+      "CSX24"
+    ],
+    "IDE-III": [
+      "CEX06",
+      "CEX07",
+      "ECX02",
+      "MMX03",
+      "HSX32",
+      "HSX33",
+      "HSX34",
+      "MAX08",
+      "MAX09",
+      "PHX08",
+      "CBX03",
+      "CHX05",
+      "CSX47"
+    ]
+  }
+}

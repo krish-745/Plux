@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_sql_mysteries_sql_mysteries",
+  "name": "SQL Murder Mystery",
+  "url": null,
+  "licence": null,
+  "item": "sql_mysteries:sql-mysteries"
+ },
+ "resources": [
+  {
+   "id": "r_5e6e8e5ec556",
+   "title": "README",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/NUKnightLab/sql-mysteries/blob/a7aa22701bd41b24e905be387fb17326db982df9/README.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5e6e8e5ec556",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

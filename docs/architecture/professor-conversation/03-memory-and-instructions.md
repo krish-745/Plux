@@ -258,7 +258,7 @@ or any rule of the plan.
 | Where in the prompt | S1, after the fixed rules. A change bumps `version`, which is in the door's cache key through the message text | Stable for caching; visible in traces |
 | Does tone map to the existing choice? | Yes. Onboarding's `voice` step writes `tone` (`brief` maps to `crisp`). The code keeps saying `tone`; the label on screen is the product lead's | "Voice" will mean speech in part 5 |
 | Per-board instructions? | Not now. A `learning` memory ("on tree problems, make me try first") covers it | One more scope to explain to the student |
-| Speech settings | `speech_on`, `speech_lang`, `speech_voice` join this table if part 5 is built | One settings row per student |
+| Speech settings | `speech_on`, `speech_lang`, `speech_voice`, `speech_light` join this table when part 5 is built | One settings row per student |
 
 Routes: `GET` and `PUT /api/students/{sid}/instructions`; `POST /api/students/{sid}/instructions/preview` returns one sample reply to a fixed question under the draft settings (one cached call, so the student sees the effect before saving).
 

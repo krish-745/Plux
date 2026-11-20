@@ -1,0 +1,207 @@
+{
+ "course": {
+  "id": "x_links_stanford",
+  "name": "stanford (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:stanford"
+ },
+ "resources": [
+  {
+   "id": "r_03b999219d27",
+   "title": "Stanford CS 336: Language Modeling from Scratch",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://cs336.stanford.edu/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.4
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0647bb9de95d",
+   "title": "Convex Optimization (Boyd & Vandenberghe)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://web.stanford.edu/~boyd/cvxbook/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "constrained_optimization_kkt",
+     "w": 0.5
+    },
+    {
+     "skill": "convex_functions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d6b477cd59c",
+   "title": "Stanford CS 236: Deep Generative Models",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://deepgenerativemodels.github.io/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "genai_history_scope",
+     "w": 0.4
+    },
+    {
+     "skill": "elbo",
+     "w": 0.3
+    },
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36c4d0c67054",
+   "title": "Stanford CS 229 Machine Learning",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://cs229.stanford.edu/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ec2b0f4f9ef",
+   "title": "Speech and Language Processing, 3rd ed. draft (Jurafsky & Martin)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://web.stanford.edu/~jurafsky/slp3/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_n_grams",
+     "w": 0.2
+    },
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.2
+    },
+    {
+     "skill": "x_embeddings_word2vec",
+     "w": 0.2
+    },
+    {
+     "skill": "x_self_attention",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ed6b7ecf24c",
+   "title": "Stanford CS231n Deep Learning for Computer Vision",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://cs231n.stanford.edu/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.4
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa5b9c1e53d2",
+   "title": "Stanford CS224n NLP with Deep Learning",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://web.stanford.edu/class/cs224n/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.4
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e73a9c22e79c",
+   "title": "Stanford CS329S: Machine Learning Systems Design",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://stanford-cs329s.github.io/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_online_offline_evaluation",
+     "w": 0.3
+    },
+    {
+     "skill": "x_model_performance_monitoring",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ci_cd_for_ml",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

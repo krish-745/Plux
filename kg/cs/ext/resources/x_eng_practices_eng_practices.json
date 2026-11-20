@@ -1,0 +1,248 @@
+{
+ "course": {
+  "id": "x_eng_practices_eng_practices",
+  "name": "Google Engineering Practices: code review",
+  "url": null,
+  "licence": null,
+  "item": "eng_practices:eng-practices"
+ },
+ "resources": [
+  {
+   "id": "r_f1231472e676",
+   "title": "cl descriptions",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/developer/cl-descriptions.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_f1231472e676",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db3cab260f17",
+   "title": "handling comments",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/developer/handling-comments.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_db3cab260f17",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6bc55ce9a752",
+   "title": "small cls",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/developer/small-cls.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_6bc55ce9a752",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6123a06a6a8",
+   "title": "emergencies",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/emergencies.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_f6123a06a6a8",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1f1f98dde14",
+   "title": "index",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/index.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_c1f1f98dde14",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.6
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35118ebf2eec",
+   "title": "comments",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/comments.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_35118ebf2eec",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a6643fc4ce2",
+   "title": "looking for",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_0a6643fc4ce2",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6742ba45208e",
+   "title": "navigate",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/navigate.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_6742ba45208e",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6eeefeee0f7",
+   "title": "pushback",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/pushback.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_a6eeefeee0f7",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06d02508ad74",
+   "title": "speed",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/speed.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_06d02508ad74",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.6
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c37144f9f888",
+   "title": "standard",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/standard.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_c37144f9f888",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

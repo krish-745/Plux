@@ -1,0 +1,856 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_introduction_to_software_engineering",
+  "name": "Wikibooks: Introduction to Software Engineering",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Introduction_to_Software_Engineering"
+ },
+ "resources": [
+  {
+   "id": "r_2a075a2beb1d",
+   "title": "Introduction to Software Engineering/History",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/History",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2a075a2beb1d",
+   "covers": [
+    {
+     "skill": "software_crisis",
+     "w": 0.3
+    },
+    {
+     "skill": "pl_history_evolution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fd14aa1b80c",
+   "title": "Introduction to Software Engineering",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6fd14aa1b80c",
+   "covers": [
+    {
+     "skill": "software_crisis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7d2cc48a0d1",
+   "title": "Introduction to Software Engineering/Introduction",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Introduction",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f7d2cc48a0d1",
+   "covers": [
+    {
+     "skill": "software_crisis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae55c6e65e1e",
+   "title": "Introduction to Software Engineering/UML/Examples",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/UML/Examples",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ae55c6e65e1e",
+   "covers": [
+    {
+     "skill": "uml_class_diagrams",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01bd45de153c",
+   "title": "Introduction to Software Engineering/Process/Methodology",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Process/Methodology",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_01bd45de153c",
+   "covers": [
+    {
+     "skill": "process_models",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cea55b279598",
+   "title": "Introduction to Software Engineering/UML",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/UML",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_cea55b279598",
+   "covers": [
+    {
+     "skill": "uml_class_diagrams",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61eaaa8db9ac",
+   "title": "Introduction to Software Engineering/Process",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Process",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_61eaaa8db9ac",
+   "covers": [
+    {
+     "skill": "sdlc_phases",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0043a2eb50b",
+   "title": "Introduction to Software Engineering/Process/Life Cycle",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Process/Life_Cycle",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b0043a2eb50b",
+   "covers": [
+    {
+     "skill": "sdlc_phases",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7f4e3fb6bc7",
+   "title": "Introduction to Software Engineering/Process/V-Model",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Process/V-Model",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e7f4e3fb6bc7",
+   "covers": [
+    {
+     "skill": "process_models",
+     "w": 0.6
+    },
+    {
+     "skill": "testing_levels",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9f8576d6d50",
+   "title": "Introduction to Software Engineering/Process/Agile Model",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Process/Agile_Model",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e9f8576d6d50",
+   "covers": [
+    {
+     "skill": "agile_manifesto",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f3fe3caf460",
+   "title": "Introduction to Software Engineering/Process/Rapid Application Development",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Process/Rapid_Application_Development",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1f3fe3caf460",
+   "covers": [
+    {
+     "skill": "process_models",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_deb960454031",
+   "title": "Introduction to Software Engineering/Process/Extreme Programming",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Process/Extreme_Programming",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_deb960454031",
+   "covers": [
+    {
+     "skill": "agile_manifesto",
+     "w": 0.4
+    },
+    {
+     "skill": "pair_programming",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6efb57865cf",
+   "title": "Introduction to Software Engineering/Planning/Requirements",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Planning/Requirements",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b6efb57865cf",
+   "covers": [
+    {
+     "skill": "requirements_elicitation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_374106a866a6",
+   "title": "Introduction to Software Engineering/Planning/Requirements Management",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Planning/Requirements_Management",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_374106a866a6",
+   "covers": [
+    {
+     "skill": "requirements_elicitation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1eb0a88632d",
+   "title": "Introduction to Software Engineering/Planning/Specification",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Planning/Specification",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c1eb0a88632d",
+   "covers": [
+    {
+     "skill": "srs_specification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01c2be44d8df",
+   "title": "Introduction to Software Engineering/Architecture",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Architecture",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_01c2be44d8df",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f31c6de0ae0f",
+   "title": "Introduction to Software Engineering/Architecture/Design",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Architecture/Design",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f31c6de0ae0f",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6380291ad23f",
+   "title": "Introduction to Software Engineering/Process/Standards",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Process/Standards",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6380291ad23f",
+   "covers": [
+    {
+     "skill": "sqa",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84052605ab00",
+   "title": "Introduction to Software Engineering/Implementation/Code Convention",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Implementation/Code_Convention",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_84052605ab00",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_831f890e3035",
+   "title": "Introduction to Software Engineering/Implementation/Documentation",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Implementation/Documentation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_831f890e3035",
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_470aa06394fb",
+   "title": "Introduction to Software Engineering/Testing",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_470aa06394fb",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.4
+    },
+    {
+     "skill": "black_white_box_testing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34be5022f6f1",
+   "title": "Introduction to Software Engineering/Testing/Unit Tests",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing/Unit_Tests",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_34be5022f6f1",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.5
+    },
+    {
+     "skill": "black_white_box_testing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a5ffe1958b0",
+   "title": "Introduction to Software Engineering/Testing/Profiling",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing/Profiling",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8a5ffe1958b0",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67cd9a4c2b5c",
+   "title": "Introduction to Software Engineering/Testing/Test-driven Development",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing/Test-driven_Development",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_67cd9a4c2b5c",
+   "covers": [
+    {
+     "skill": "tdd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5229ada44216",
+   "title": "Introduction to Software Engineering/Quality",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Quality",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5229ada44216",
+   "covers": [
+    {
+     "skill": "sqa",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d76fca41a2b",
+   "title": "Introduction to Software Engineering/Quality/Metrics",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Quality/Metrics",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9d76fca41a2b",
+   "covers": [
+    {
+     "skill": "complexity_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1484bc6058b",
+   "title": "Introduction to Software Engineering/Quality/Metrics2",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Quality/Metrics2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e1484bc6058b",
+   "covers": [
+    {
+     "skill": "coupling_cohesion",
+     "w": 0.6
+    },
+    {
+     "skill": "complexity_metrics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e5acb590a48",
+   "title": "Introduction to Software Engineering/Quality/Code Review",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Quality/Code_Review",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3e5acb590a48",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e8f954bc838",
+   "title": "Introduction to Software Engineering/Quality/Code Inspection",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Quality/Code_Inspection",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2e8f954bc838",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4db80648f779",
+   "title": "Introduction to Software Engineering/Deployment",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Deployment",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4db80648f779",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41801a523575",
+   "title": "Introduction to Software Engineering/Project Management/Software Estimation",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Project_Management/Software_Estimation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_41801a523575",
+   "covers": [
+    {
+     "skill": "software_estimation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9011b66b7137",
+   "title": "Introduction to Software Engineering/Project Management/Cost Estimation",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Project_Management/Cost_Estimation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9011b66b7137",
+   "covers": [
+    {
+     "skill": "software_estimation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f3a36ebb040",
+   "title": "Introduction to Software Engineering/Tools/Compiler",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Tools/Compiler",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4f3a36ebb040",
+   "covers": [
+    {
+     "skill": "compiler_vs_interpreter",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4371c848a87f",
+   "title": "Introduction to Software Engineering/Tools/Debugger",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Tools/Debugger",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4371c848a87f",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71d0853eb9c0",
+   "title": "Introduction to Software Engineering/Tools/GUI Builder",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Tools/GUI_Builder",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_71d0853eb9c0",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53fc6b27efdb",
+   "title": "Introduction to Software Engineering/Tools/Source Control",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Tools/Source_Control",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_53fc6b27efdb",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8da8714dff2",
+   "title": "Introduction to Software Engineering/Tools/Build Tools",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Tools/Build_Tools",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f8da8714dff2",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_702dc9f19988",
+   "title": "Introduction to Software Engineering/Tools/Software Documentation",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Tools/Software_Documentation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_702dc9f19988",
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5442bfb309b9",
+   "title": "Introduction to Software Engineering/Tools/Profiling",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Tools/Profiling",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5442bfb309b9",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b2d10b68e13",
+   "title": "Introduction to Software Engineering/Tools/Continuous Integration",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Tools/Continuous_Integration",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0b2d10b68e13",
+   "covers": [
+    {
+     "skill": "continuous_integration_refactoring",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d841f98ea22",
+   "title": "Introduction to Software Engineering/UML/Introduction",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/UML/Introduction",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4d841f98ea22",
+   "covers": [
+    {
+     "skill": "uml_class_diagrams",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcf5f971d9f0",
+   "title": "Introduction to Software Engineering/Architecture/Labs",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Architecture/Labs",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_fcf5f971d9f0",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ddc4a3c450f",
+   "title": "Introduction to Software Engineering/Project Management/Development Speed",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Project_Management/Development_Speed",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9ddc4a3c450f",
+   "covers": [
+    {
+     "skill": "agile_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

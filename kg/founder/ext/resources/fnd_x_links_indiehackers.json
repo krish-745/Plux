@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_links_indiehackers",
+  "name": "indiehackers (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:indiehackers"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_6f08c3c34d53",
+   "title": "Indie Hackers",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.indiehackers.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_getting_users_communities",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_early_adopters",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

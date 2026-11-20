@@ -1,0 +1,257 @@
+{
+ "course_id": "MEX62",
+ "course_name": "Industrial Automation",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "fundamentals_of_automation",
+   "name": "Fundamental concepts and types of automation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "automation_types_fixed_programmable_flexible",
+     "name": "Fixed, programmable and flexible automation",
+     "source": "syllabus"
+    },
+    {
+     "id": "automation_strategies_integration",
+     "name": "Automation strategies: specialisation, combination and integration of operations",
+     "source": "syllabus"
+    },
+    {
+     "id": "automation_benefits_tradeoffs",
+     "name": "Cost, quality and throughput trade-offs of automating a process",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "fluid_power_basics_actuators",
+   "name": "Basic elements of pneumatics and hydraulics; cylinders and actuators",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fluid_power_basic_elements",
+     "name": "Power source, control, actuator and conductor elements of a fluid-power system",
+     "source": "syllabus"
+    },
+    {
+     "id": "cylinder_single_double_acting",
+     "name": "Single-acting and double-acting cylinders: construction and working",
+     "source": "syllabus"
+    },
+    {
+     "id": "cylinder_mounting_styles",
+     "name": "Cylinder mounting styles: flange, foot, clevis and trunnion",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "fluid_control_valves",
+   "name": "Pneumatic and hydraulic valves for direction, pressure and flow control",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "valve_port_switching_notation",
+     "name": "Ports and switching positions of 3/2, 4/2 and 5/2 directional valves",
+     "source": "syllabus"
+    },
+    {
+     "id": "pressure_relief_reducing_valves",
+     "name": "Pressure relief and pressure reducing valves",
+     "source": "syllabus"
+    },
+    {
+     "id": "flow_control_meter_in_out",
+     "name": "Flow control valves: meter-in and meter-out throttling",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "electro_fluid_control_devices",
+   "name": "Electro-pneumatic and electro-hydraulic devices",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "solenoid_valve_actuation",
+     "name": "Solenoid-operated valves: coil, armature and spool shift",
+     "source": "syllabus"
+    },
+    {
+     "id": "electro_pneumatic_signal_chain",
+     "name": "Electrical signal to cylinder motion in an electro-pneumatic system",
+     "source": "syllabus",
+     "requires": [
+      "solenoid_valve_actuation"
+     ]
+    },
+    {
+     "id": "electro_hydraulic_proportional_valves",
+     "name": "Electro-hydraulic proportional valves and their control signal",
+     "source": "syllabus",
+     "requires": [
+      "solenoid_valve_actuation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feedback_sensors_gates",
+   "name": "Feedback systems and gates",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "limit_switch_position_feedback",
+     "name": "Limit switches and reed sensors for cylinder end-position feedback",
+     "source": "syllabus"
+    },
+    {
+     "id": "open_closed_loop_feedback",
+     "name": "Open-loop and closed-loop (feedback) control of an actuator",
+     "source": "syllabus"
+    },
+    {
+     "id": "and_or_logic_fluid_gates",
+     "name": "AND and OR logic in pneumatic signals: two-pressure and shuttle valves",
+     "source": "syllabus",
+     "requires": [
+      "logic_gates"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "circuit_symbols",
+   "name": "Pneumatic and hydraulic element symbols",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "graphic_symbols_actuators_valves",
+     "name": "Graphic symbols for cylinders, motors and valves",
+     "source": "syllabus"
+    },
+    {
+     "id": "graphic_symbols_sensors_signals",
+     "name": "Graphic symbols for sensors, switches and signal elements",
+     "source": "inferred"
+    },
+    {
+     "id": "circuit_diagram_reading",
+     "name": "Reading a complete circuit diagram from its symbols",
+     "source": "inferred",
+     "requires": [
+      "graphic_symbols_actuators_valves"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sequence_circuit_design",
+   "name": "Circuit design for sequences of operations",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "sequence_motion_notation",
+     "name": "Writing a motion sequence in signal notation (A+ B+ A- B-)",
+     "source": "inferred"
+    },
+    {
+     "id": "two_cylinder_sequence_design",
+     "name": "Designing a two-cylinder sequence with limit switches",
+     "source": "syllabus",
+     "requires": [
+      "sequence_motion_notation"
+     ]
+    },
+    {
+     "id": "cascade_method_grouping",
+     "name": "Cascade method: grouping steps and their control valves",
+     "source": "inferred",
+     "requires": [
+      "sequence_motion_notation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "control_circuits_clamp_count_safety",
+   "name": "Control circuits for clamping, releasing, counting, stopping and safety",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "clamping_release_circuit",
+     "name": "Clamping and releasing a workpiece with a control circuit",
+     "source": "syllabus",
+     "requires": [
+      "clamping_principles"
+     ]
+    },
+    {
+     "id": "counting_circuit_cycles",
+     "name": "Counting cycles with a counter circuit",
+     "source": "syllabus",
+     "requires": [
+      "sequential_intro_ee"
+     ]
+    },
+    {
+     "id": "emergency_stop_safety_circuit",
+     "name": "Emergency-stop and safety interlock circuits",
+     "source": "syllabus",
+     "requires": [
+      "and_or_logic_fluid_gates"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feeding_orientation_transfer_devices",
+   "name": "Automatic transfer, feeding and orientation devices",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "vibratory_bowl_feeder_orientation",
+     "name": "Vibratory bowl feeders and track orientation of parts",
+     "source": "syllabus"
+    },
+    {
+     "id": "pick_and_place_transfer",
+     "name": "Pick-and-place transfer of parts between stations",
+     "source": "syllabus"
+    },
+    {
+     "id": "part_orientation_gates_slots",
+     "name": "Part orientation with slots, gates and rotary devices",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "transfer_lines_storage_group_technology",
+   "name": "Automatic transfer machines, transfer lines, storage and retrieval, group technology",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "transfer_lines_buffer_storage",
+     "name": "Automated transfer lines with and without buffer storage",
+     "source": "syllabus"
+    },
+    {
+     "id": "asrs_stacker_crane_structure",
+     "name": "Automatic storage and retrieval system: racks, aisles and stacker cranes",
+     "source": "syllabus"
+    },
+    {
+     "id": "group_technology_part_families",
+     "name": "Part families and classification and coding in group technology",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

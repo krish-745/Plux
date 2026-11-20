@@ -23,9 +23,13 @@ Who decides, per package (the repo's plan format asks for it): WP 0 to 5, 7 and 
 | 10 | Tool loop | 1 | 2, 8 | Agentic depth |
 | 11 | Onboarding guide | 1 | 4, 7 | Onboarding experience |
 | 12 | Nudges | 0.5 | 3 | PROF-11 |
-| 13 | Speech tier 1 | 2 to 3 | 7, and the leads' decision in part 5 | Not scored by the PS |
+| 13 | Speech input, English, in the browser (part 5 v2 input side) | 2 | 7 | Not scored by the PS |
+| 13b | Hindi speech spike | 1 | 13, and decision 5 | Not scored by the PS |
+| 14 | `voice` container, Indus Pocket TTS, audio route (part 5 v3) | 1.5 | 13 | Not scored by the PS |
+| 15 | Voice agent: grammar, confirm step, voice tools (part 5 v3) | 2 | 8b to 8d, 10, 14 | Agentic depth |
+| 16 | Hands-free, barge-in (part 5 v3) | 1 | 15 | Not scored by the PS |
 
-WP 0 to 9 are about 8.5 days and cover every PS line in part 1's gap matrix. WP 10 to 13 are the agent surfaces from the brief; build them in that order after the first block is green. If time runs short, the proposed cuts, each with what it costs, are: WP 13 (speech: no rubric line), WP 12 (the session-start line can ship as a template in WP 3), WP 10 (the rules path already handles the demo's plan requests). Cutting any of these is the product lead's call.
+WP 0 to 9 are about 8.5 days and cover every PS line in part 1's gap matrix. WP 10 to 16 are the agent surfaces from the brief; build them in that order after the first block is green. If time runs short, the proposed cuts, each with what it costs, are: WP 16 then 15 then 14 then 13 (speech: no rubric line; part 5 v3 §5.12 gives the order inside), WP 12 (the session-start line can ship as a template in WP 3), WP 10 (the rules path already handles the demo's plan requests). Cutting any of these is the product lead's call.
 
 WP 4, 6, 7 and 8 do not depend on each other and can run in parallel sessions once WP 2 is merged. They touch different files except `professor.py` and `main.py`; keep those edits small and merge in the order listed.
 
@@ -118,10 +122,19 @@ WP 4, 6, 7 and 8 do not depend on each other and can run in parallel sessions on
 
 ### WP 13. Speech tier 1
 
-- Blocked on the decision in part 5 §5.2.
-- Files: `prototype/api/speech/port.py`, `adapters/off.py`, `adapters/provider.py`, `adapters/sarvam.py`, `normalise.py`, `main.py` (three routes), door call types `stt` and `tts`, `prototype/web/lib/use-speech.ts`, `prototype/web/app/api/[...path]/route.ts` (binary bodies), dock mic and speaker, You settings, `.env.example`, `prototype/api/tests/test_egress.py`.
-- Check first: the seven tests in part 5 §5.4.
-- Done when: they pass; with `SPEECH=off` nothing in the product mentions speech and the egress test is green.
+- Input side only (part 5 v3 §5.1): Kokoro, `kokoro-js`, its patch and `phonemizer` are dropped.
+- Files: `prototype/api/speech/normalise.py` (`speakable`), the `say` field on `sentence` events, `GET /api/speech/config` in `main.py`, the listening line in `context.py`, speech columns on `p1_instructions`; `prototype/web/lib/speech/worker.ts`, `client.ts`, `use-speech.ts`, `components/funda/speech-download-sheet.tsx`, dock mic, You card; `prototype/web/scripts/fetch-speech-models.sh`, `speech-models.lock`, a build stage in `prototype/web/Dockerfile`, `.gitignore`; COOP and COEP headers in `next.config.ts`; Playwright in `prototype/web` devDependencies; `.env.example`; `evals/speech/`.
+- Check first: tests 1, 2, 3, 5 and 9 in part 5 v2 §5.6, and T13 in part 5 v3 §5.10 (it replaces v2's test 6; v2's test 4 is replaced by v3's T2). Tests 7 and 8 set the model default and the latency bars.
+- Done when: they pass; with `SPEECH=off` nothing in the product mentions speech; the Playwright egress test is green with real models; an image built with `SPEECH_MODELS=none` offers no speech.
+
+### WP 13b. Hindi speech spike
+
+- Export `collabora/whisper-base-hindi` to ONNX q8 with Optimum; load it in the worker; run 20 Hindi sentences; count devices among the team's that carry a local `hi-IN` browser voice.
+- Done when: `evals/speech/hindi.md` records size, WER and voice coverage, and the product lead has the numbers for decision 5. Ship Hindi input only under the bar in part 5 §5.2.
+
+### WP 14 to 16. Voice output and the voice agent
+
+Files, checks first and cut order are in part 5 v3 §5.12. Done when: v3's tests for that WP pass, the voice service egress test (v3 T5) is green, and with `VOICE=off` the product is exactly WP 13's.
 
 ## 7.3 Evals: new suites and first bars
 
@@ -154,7 +167,7 @@ The PS asks teams to justify which parts the model handles and how much context 
 | `onboard_fill` | Maps a sentence to one of the offered options | Offers the options, validates, reads back | Under 500 | The form |
 | `nudge` | Words one line about a stated cause | Decides the moment, the budget, checks the words | Under 400 | Template |
 | Tool rounds | Chooses which read to make; drafts a proposal | Runs tools, enforces tiers, dry-runs every change | As `reply`, plus up to 1,500 per tool result | Handler template |
-| `stt`, `tts` | Transcribes; reads a sentence aloud | Normalises text for speech; never lets speech approve anything | The clip; one sentence | Typed input; text only |
+| Speech (local models; not a model-door call) | Moonshine transcribes in the browser; Indus Pocket TTS reads a sentence aloud in the `voice` container | `speakable()` makes the spoken form; the grammar, the read-back and the confirm step decide every spoken action (part 5 v3 §5.5) | The clip; one sentence | Typed input; text only |
 
 Never the model: when to compact, what the budget is, whether a change is valid, what counts as proof, whether a memory may be stored, when the Professor may speak first, which thread a message belongs to, whether a message is an aside.
 

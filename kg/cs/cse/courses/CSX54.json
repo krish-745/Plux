@@ -1,0 +1,36 @@
+{
+  "course_id": "CSX54",
+  "course_name": "Drone Data Processing",
+  "course_type": "DE",
+  "semester": 8,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "drone_design_comms", "name": "Drone design and communication systems", "source": "syllabus", "children": [
+      {"id": "uas_history_components", "name": "UAS history and components: air vehicle, data links, command and control, payload, launch and recovery", "source": "syllabus"},
+      {"id": "drone_types_missions", "name": "Types, categories and missions of drones", "source": "syllabus", "requires": ["uas_history_components"]},
+      {"id": "drone_flight_dynamics", "name": "Airframes, propulsion and flight control basics", "source": "syllabus", "requires": ["uas_history_components"]},
+      {"id": "drone_data_links", "name": "Command and data links", "source": "syllabus", "requires": ["data_communication_basics"]},
+      {"id": "drone_sensors_payloads", "name": "Sensors and payloads: RGB, multispectral, LiDAR", "source": "syllabus", "requires": ["sensor_types"]}
+    ]},
+    {"id": "conops_risk", "name": "Concepts of operations and risk assessment", "source": "syllabus", "children": [
+      {"id": "conops", "name": "Concepts of operations and crew roles", "source": "syllabus", "requires": ["drone_types_missions"]},
+      {"id": "drone_risk_assessment", "name": "Operational risk assessment", "source": "syllabus", "requires": ["conops"]},
+      {"id": "drone_regulations", "name": "Regulatory requirements and guidelines", "source": "syllabus", "requires": ["conops"]}
+    ]},
+    {"id": "geospatial_photogrammetry", "name": "Geospatial data and photogrammetry", "source": "syllabus", "children": [
+      {"id": "coordinate_systems_projections", "name": "Coordinate systems, datums and map projections", "source": "syllabus"},
+      {"id": "photogrammetry_basics", "name": "Photogrammetry: overlap, ground sampling distance, structure from motion", "source": "syllabus", "requires": ["coordinate_systems_projections", "c_2d_arrays"]},
+      {"id": "orthomosaic_dem", "name": "Orthomosaics and digital elevation models", "source": "syllabus", "requires": ["photogrammetry_basics"]},
+      {"id": "gis_analysis", "name": "GIS layers and spatial analysis", "source": "syllabus", "requires": ["coordinate_systems_projections"]},
+      {"id": "geospatial_accuracy", "name": "Accuracy standards, ground control points and error estimation", "source": "syllabus", "requires": ["orthomosaic_dem", "expectation_variance"]}
+    ]},
+    {"id": "drone_mission_planning", "name": "Mission planning and control", "source": "syllabus", "children": [
+      {"id": "area_study_route_design", "name": "Studying area maps and designing flight routes", "source": "syllabus", "requires": ["gis_analysis", "photogrammetry_basics"]},
+      {"id": "sensor_calibration", "name": "Sensor selection and calibration", "source": "syllabus", "requires": ["drone_sensors_payloads"]},
+      {"id": "flight_operations", "name": "Operational fundamentals of flight execution", "source": "syllabus", "requires": ["area_study_route_design", "drone_risk_assessment"]},
+      {"id": "drone_application_domains", "name": "Drones in agriculture, construction, environment and disaster response", "source": "syllabus", "requires": ["orthomosaic_dem"]},
+      {"id": "drone_challenges", "name": "Operational and data-processing challenges", "source": "syllabus", "requires": ["flight_operations"]}
+    ]}
+  ]
+}

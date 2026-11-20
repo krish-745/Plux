@@ -1,0 +1,44 @@
+{
+  "course_id": "CSX52",
+  "course_name": "Cloud Computing",
+  "course_type": "DE",
+  "semester": 8,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "cloud_intro", "name": "Introduction to cloud computing", "source": "syllabus", "children": [
+      {"id": "cloud_principles", "name": "Key principles: elasticity, on-demand provisioning, pay-as-you-go", "source": "syllabus", "requires": ["cloud_service_models"]},
+      {"id": "cloud_deployment_models", "name": "Public, private, hybrid and community clouds", "source": "syllabus", "requires": ["cloud_service_models"]},
+      {"ref": "client_server_p2p"},
+      {"ref": "middleware_distributed_objects"},
+      {"ref": "failure_timing_models"},
+      {"id": "cloud_economics_tco", "name": "Cloud pricing models and total cost of ownership", "source": "syllabus", "requires": ["cloud_principles"]}
+    ]},
+    {"id": "cloud_storage_virtualization", "name": "Cloud storage and virtualisation", "source": "syllabus", "children": [
+      {"id": "key_value_stores", "name": "Key-value stores", "source": "syllabus", "requires": ["hash_functions", "database_models"]},
+      {"id": "nosql_data_models", "name": "NoSQL databases: document, column-family, graph", "source": "syllabus", "requires": ["key_value_stores"]},
+      {"id": "hypervisors_vm_management", "name": "Hypervisors, VM migration and resource management", "source": "syllabus", "requires": ["virtualization_basics", "memory_management"]}
+    ]},
+    {"id": "cloud_distributed_algorithms", "name": "Distributed algorithms in the cloud", "source": "syllabus", "children": [
+      {"ref": "consensus_paxos_raft"},
+      {"ref": "leader_election"},
+      {"ref": "logical_clocks"},
+      {"ref": "distributed_mutual_exclusion"}
+    ]},
+    {"id": "cloud_platforms", "name": "Industry systems and cloud platforms", "source": "syllabus", "children": [
+      {"id": "zookeeper", "name": "Distributed coordination service (ZooKeeper)", "source": "syllabus", "requires": ["leader_election"]},
+      {"id": "hbase", "name": "Column-family stores on a distributed file system (HBase)", "source": "syllabus", "requires": ["nosql_data_models"]},
+      {"id": "spark", "name": "In-memory cluster computing: RDDs and DataFrames (Spark)", "source": "syllabus", "requires": ["mapreduce"]},
+      {"ref": "containers_docker"},
+      {"ref": "kubernetes_orchestration"},
+      {"id": "public_cloud_services", "name": "Deploying on AWS, Azure and Google Cloud", "source": "syllabus", "requires": ["cloud_deployment_models"]}
+    ]},
+    {"id": "cloud_advanced", "name": "Advanced topics", "source": "syllabus", "children": [
+      {"ref": "mapreduce"},
+      {"id": "cassandra", "name": "Wide-column stores: partitioning and tunable consistency (Cassandra)", "source": "syllabus", "requires": ["nosql_data_models", "hash_functions"]},
+      {"id": "serverless", "name": "Serverless architectures", "source": "syllabus", "requires": ["cloud_principles"]},
+      {"id": "cloud_to_edge", "name": "Edge computing as an emerging trend", "source": "syllabus", "requires": ["fog_computing"]},
+      {"id": "cloud_security_compliance", "name": "Cloud security, privacy and compliance", "source": "syllabus", "requires": ["access_control_models", "cloud_deployment_models"]}
+    ]}
+  ]
+}

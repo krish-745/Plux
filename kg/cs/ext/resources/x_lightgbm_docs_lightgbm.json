@@ -1,0 +1,160 @@
+{
+ "course": {
+  "id": "x_lightgbm_docs_lightgbm",
+  "name": "LightGBM documentation",
+  "url": null,
+  "licence": null,
+  "item": "lightgbm_docs:lightgbm"
+ },
+ "resources": [
+  {
+   "id": "r_68fd70465bcd",
+   "title": "Advanced Topics",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/lightgbm-org/LightGBM/blob/53350cd896c6fd76d2cc03354f452f18646830e9/docs/Advanced-Topics.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_68fd70465bcd",
+   "covers": [
+    {
+     "skill": "x_missing_values",
+     "w": 0.3
+    },
+    {
+     "skill": "x_encoding_one_hot_target",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ba8be6b3774",
+   "title": "Features",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/lightgbm-org/LightGBM/blob/53350cd896c6fd76d2cc03354f452f18646830e9/docs/Features.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_5ba8be6b3774",
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ml_libraries_lightgbm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0d738e934df",
+   "title": "GPU Performance",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/lightgbm-org/LightGBM/blob/53350cd896c6fd76d2cc03354f452f18646830e9/docs/GPU-Performance.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_a0d738e934df",
+   "covers": [
+    {
+     "skill": "x_ml_libraries_lightgbm",
+     "w": 0.4
+    },
+    {
+     "skill": "boosting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d11f4dc37532",
+   "title": "Parallel Learning Guide",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/lightgbm-org/LightGBM/blob/53350cd896c6fd76d2cc03354f452f18646830e9/docs/Parallel-Learning-Guide.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_d11f4dc37532",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ff80b194778",
+   "title": "Parameters Tuning",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/lightgbm-org/LightGBM/blob/53350cd896c6fd76d2cc03354f452f18646830e9/docs/Parameters-Tuning.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_3ff80b194778",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    },
+    {
+     "skill": "x_model_evaluation_overfitting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fea4a53fbb2",
+   "title": "Python Intro",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/lightgbm-org/LightGBM/blob/53350cd896c6fd76d2cc03354f452f18646830e9/docs/Python-Intro.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_8fea4a53fbb2",
+   "covers": [
+    {
+     "skill": "x_ml_libraries_lightgbm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12b5a6d674fa",
+   "title": "Quick Start",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/lightgbm-org/LightGBM/blob/53350cd896c6fd76d2cc03354f452f18646830e9/docs/Quick-Start.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_12b5a6d674fa",
+   "covers": [
+    {
+     "skill": "x_ml_libraries_lightgbm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

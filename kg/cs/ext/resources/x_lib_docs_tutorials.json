@@ -1,0 +1,1775 @@
+{
+ "course": {
+  "id": "x_lib_docs_tutorials",
+  "name": "PyTorch tutorials",
+  "url": null,
+  "licence": null,
+  "item": "lib_docs:tutorials"
+ },
+ "resources": [
+  {
+   "id": "r_cdcd73aa6697",
+   "title": "autogradqs tutorial",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/basics/autogradqs_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_cdcd73aa6697",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.6
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5c3abf918cd",
+   "title": "buildmodel tutorial",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/basics/buildmodel_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d5c3abf918cd",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae54687a9b95",
+   "title": "optimization tutorial",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/basics/optimization_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_ae54687a9b95",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.5
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4b0008511ad",
+   "title": "quickstart tutorial",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/basics/quickstart_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e4b0008511ad",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.4
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.2
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc8d96bc7cb6",
+   "title": "saveloadrun tutorial",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/basics/saveloadrun_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_fc8d96bc7cb6",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a15124c490a9",
+   "title": "tensorqs tutorial",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/basics/tensorqs_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_a15124c490a9",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75d653d071a9",
+   "title": "transforms tutorial",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/basics/transforms_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_75d653d071a9",
+   "covers": [
+    {
+     "skill": "data_transformation_normalization",
+     "w": 0.5
+    },
+    {
+     "skill": "data_augmentation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e15791eeaaae",
+   "title": "autograd tutorial",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/blitz/autograd_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e15791eeaaae",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.7
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccd6fe44e98f",
+   "title": "cifar10 tutorial",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/blitz/cifar10_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_ccd6fe44e98f",
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.4
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a75fa1bcbf7",
+   "title": "data parallel tutorial",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/blitz/data_parallel_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3a75fa1bcbf7",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c7ceb23fc8c",
+   "title": "neural networks tutorial",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/blitz/neural_networks_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_4c7ceb23fc8c",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.3
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.3
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7879df82a7e",
+   "title": "tensor tutorial",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/blitz/tensor_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f7879df82a7e",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c47d5ed0d444",
+   "title": "chatbot tutorial",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/chatbot_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c47d5ed0d444",
+   "covers": [
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "gru",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1b6786df0aa",
+   "title": "dcgan faces tutorial",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/dcgan_faces_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_b1b6786df0aa",
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "dcgan",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d52db8fab62e",
+   "title": "ddp series intro",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/ddp_series_intro.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d52db8fab62e",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e31219dde81",
+   "title": "ddp series multigpu",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/ddp_series_multigpu.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1e31219dde81",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87623755e484",
+   "title": "ddp series theory",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/ddp_series_theory.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_87623755e484",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c7430199ace",
+   "title": "deep learning 60min blitz",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/deep_learning_60min_blitz.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_5c7430199ace",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.3
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.3
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e937d598119",
+   "title": "polynomial autograd",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/examples_autograd/polynomial_autograd.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1e937d598119",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.6
+    },
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c67813fd400d",
+   "title": "polynomial custom function",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/examples_autograd/polynomial_custom_function.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c67813fd400d",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c94fc1deefa",
+   "title": "dynamic net",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/examples_nn/dynamic_net.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_6c94fc1deefa",
+   "covers": [
+    {
+     "skill": "computational_graphs",
+     "w": 0.6
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75f22bc88656",
+   "title": "polynomial module",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/examples_nn/polynomial_module.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_75f22bc88656",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a253c5dbbf2",
+   "title": "polynomial nn",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/examples_nn/polynomial_nn.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_7a253c5dbbf2",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.3
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33a52805b236",
+   "title": "polynomial optim",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/examples_nn/polynomial_optim.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_33a52805b236",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.4
+    },
+    {
+     "skill": "adaptive_lr_methods",
+     "w": 0.3
+    },
+    {
+     "skill": "momentum_nag",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d54a0dc8050",
+   "title": "polynomial numpy",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/examples_tensor/polynomial_numpy.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_5d54a0dc8050",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa4f0b90460b",
+   "title": "polynomial tensor",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/examples_tensor/polynomial_tensor.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_fa4f0b90460b",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d12d5bbb6be",
+   "title": "fgsm tutorial",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/fgsm_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_5d12d5bbb6be",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0277712ac78",
+   "title": "hta intro tutorial",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/hta_intro_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f0277712ac78",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_209665091539",
+   "title": "hta trace diff tutorial",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/hta_trace_diff_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_209665091539",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87ec736fd79a",
+   "title": "hyperparameter tuning tutorial",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/hyperparameter_tuning_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_87ec736fd79a",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92b84310ec65",
+   "title": "autogradyt tutorial",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/introyt/autogradyt_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_92b84310ec65",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.6
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcc07e817868",
+   "title": "captumyt",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/introyt/captumyt.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_dcc07e817868",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4242a32c8608",
+   "title": "introyt1 tutorial",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/introyt/introyt1_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_4242a32c8608",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c82d4fda453b",
+   "title": "modelsyt tutorial",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/introyt/modelsyt_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c82d4fda453b",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.6
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_484f287309e0",
+   "title": "tensors deeper tutorial",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/introyt/tensors_deeper_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_484f287309e0",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f36f7285edd3",
+   "title": "trainingyt",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/introyt/trainingyt.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f36f7285edd3",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.4
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c41bd581e64",
+   "title": "mosaic memory profiling tutorial",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/mosaic_memory_profiling_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3c41bd581e64",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3d7718a3ef9",
+   "title": "advanced tutorial",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/nlp/advanced_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c3d7718a3ef9",
+   "covers": [
+    {
+     "skill": "maxent_crf_tagging",
+     "w": 0.4
+    },
+    {
+     "skill": "lstm",
+     "w": 0.3
+    },
+    {
+     "skill": "pos_tagging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1197f82b8843",
+   "title": "deep learning tutorial",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/nlp/deep_learning_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1197f82b8843",
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 0.4
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.3
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_319c23a2c7a5",
+   "title": "pytorch tutorial",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/nlp/pytorch_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_319c23a2c7a5",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab3753a3a6ea",
+   "title": "sequence models tutorial",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/nlp/sequence_models_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_ab3753a3a6ea",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95410d44d986",
+   "title": "word embeddings tutorial",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/nlp/word_embeddings_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_95410d44d986",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.5
+    },
+    {
+     "skill": "distributional_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3395af77a25",
+   "title": "nn tutorial",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/nn_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_b3395af77a25",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.4
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.3
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b49b3636727",
+   "title": "export control flow model to onnx tutorial",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/onnx/export_control_flow_model_to_onnx_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2b49b3636727",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16b58bfed98e",
+   "title": "export simple model to onnx tutorial",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/onnx/export_simple_model_to_onnx_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_16b58bfed98e",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32384dfbb230",
+   "title": "intro onnx",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/onnx/intro_onnx.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_32384dfbb230",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11988edc4478",
+   "title": "profiler",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/profiler.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_11988edc4478",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fbe150e01a3",
+   "title": "pytorch with examples",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/pytorch_with_examples.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1fbe150e01a3",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.4
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bfd1ba0da517",
+   "title": "saving loading models",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/saving_loading_models.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_bfd1ba0da517",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b42a2f077430",
+   "title": "transfer learning tutorial",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/transfer_learning_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_b42a2f077430",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96ffdbe67188",
+   "title": "understanding leaf vs nonleaf tutorial",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/beginner_source/understanding_leaf_vs_nonleaf_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_96ffdbe67188",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a666097ba78",
+   "title": "FSDP1 tutorial",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/FSDP1_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1a666097ba78",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35608c1ef404",
+   "title": "FSDP advanced tutorial",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/FSDP_advanced_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_35608c1ef404",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8338c0a5b6d",
+   "title": "FSDP tutorial",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/FSDP_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_a8338c0a5b6d",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0cae640912a9",
+   "title": "TP tutorial",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/TP_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_0cae640912a9",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3efc9ecaab7",
+   "title": "char rnn classification tutorial",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/char_rnn_classification_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d3efc9ecaab7",
+   "covers": [
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93ac737e7698",
+   "title": "char rnn generation tutorial",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/char_rnn_generation_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_93ac737e7698",
+   "covers": [
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50b98407aacc",
+   "title": "compiled autograd tutorial",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/compiled_autograd_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_50b98407aacc",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_707907895d79",
+   "title": "custom function conv bn tutorial",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/custom_function_conv_bn_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_707907895d79",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_375fc7d98e40",
+   "title": "custom function double backward tutorial",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/custom_function_double_backward_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_375fc7d98e40",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb8f145d55dd",
+   "title": "ddp series minGPT",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/ddp_series_minGPT.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_bb8f145d55dd",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_776f91213993",
+   "title": "ddp series multinode",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/ddp_series_multinode.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_776f91213993",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_573819e41f43",
+   "title": "ddp tutorial",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/ddp_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_573819e41f43",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8712a899952d",
+   "title": "debug hangs with flight recorder",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/debug_hangs_with_flight_recorder.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_8712a899952d",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67a81fefa390",
+   "title": "dist tuto",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/dist_tuto.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_67a81fefa390",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d55a636ee56a",
+   "title": "dqn with rnn tutorial",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/dqn_with_rnn_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d55a636ee56a",
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.6
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ab0426938d4",
+   "title": "fx profiling tutorial",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/fx_profiling_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2ab0426938d4",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e349b24d853",
+   "title": "inductor debug cpu",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/inductor_debug_cpu.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_5e349b24d853",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_711a5613a374",
+   "title": "jacobians hessians",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/jacobians_hessians.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_711a5613a374",
+   "covers": [
+    {
+     "skill": "jacobians",
+     "w": 0.6
+    },
+    {
+     "skill": "critical_points_hessian_test",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a3e2b164837",
+   "title": "mario rl tutorial",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/mario_rl_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_9a3e2b164837",
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.6
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c19188e197f5",
+   "title": "pinmem nonblock",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/pinmem_nonblock.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c19188e197f5",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e1f40c658bb",
+   "title": "pipelining tutorial",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/pipelining_tutorial.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_7e1f40c658bb",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74c4d66841e7",
+   "title": "reinforcement ppo",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/reinforcement_ppo.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_74c4d66841e7",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d05138085275",
+   "title": "reinforcement q learning",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/reinforcement_q_learning.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d05138085275",
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.6
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32c9e1877727",
+   "title": "scaled dot product attention tutorial",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/scaled_dot_product_attention_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_32c9e1877727",
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3805b884b7c4",
+   "title": "seq2seq translation tutorial",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/seq2seq_translation_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3805b884b7c4",
+   "covers": [
+    {
+     "skill": "machine_translation",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b797fef3a76e",
+   "title": "spatial transformer tutorial",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/spatial_transformer_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_b797fef3a76e",
+   "covers": [
+    {
+     "skill": "geometric_image_transforms",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd2ec3181823",
+   "title": "torch compile conv bn fuser",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/torch_compile_conv_bn_fuser.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_cd2ec3181823",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0380e4d9c2b",
+   "title": "torch compile full example",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/torch_compile_full_example.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c0380e4d9c2b",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6cbbf9de72b1",
+   "title": "torch compile tutorial",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/torch_compile_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_6cbbf9de72b1",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c83a4b31b37a",
+   "title": "torchvision tutorial",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/torchvision_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c83a4b31b37a",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.7
+    },
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7fa59fc2e12",
+   "title": "transformer building blocks",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/transformer_building_blocks.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c7fa59fc2e12",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.6
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eba7f9b21a69",
+   "title": "variable length attention tutorial",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/variable_length_attention_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_eba7f9b21a69",
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42c9739594b3",
+   "title": "visualizing gradients tutorial",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/intermediate_source/visualizing_gradients_tutorial.py",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_42c9739594b3",
+   "covers": [
+    {
+     "skill": "vanishing_exploding_gradients",
+     "w": 0.6
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

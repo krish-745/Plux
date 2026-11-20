@@ -1,0 +1,335 @@
+{
+ "course_id": "HSX40",
+ "course_name": "Growth and Development",
+ "course_type": "Core",
+ "semester": 4,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "development_concept_measurement",
+   "name": "Concept and measurement of development",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "growth_vs_development",
+     "name": "Distinction between growth and development",
+     "source": "syllabus"
+    },
+    {
+     "id": "growth_definition_classical_to_sen",
+     "name": "Changing definitions of growth: classical to Sen",
+     "source": "syllabus",
+     "requires": [
+      "growth_vs_development"
+     ]
+    },
+    {
+     "id": "sen_capability_freedom",
+     "name": "Development as capability and freedom",
+     "source": "syllabus",
+     "requires": [
+      "growth_definition_classical_to_sen"
+     ]
+    },
+    {
+     "id": "headcount_poverty_ratio",
+     "name": "Headcount ratio and poverty-gap measures of income poverty",
+     "source": "inferred"
+    },
+    {
+     "id": "multidimensional_poverty_measure",
+     "name": "Multidimensional poverty measurement",
+     "source": "syllabus"
+    },
+    {
+     "id": "gini_inequality_measure",
+     "name": "Gini coefficient and the Lorenz curve",
+     "source": "inferred",
+     "requires": [
+      "riemann_integral"
+     ]
+    },
+    {
+     "id": "basic_needs_poverty",
+     "name": "The basic needs approach to poverty",
+     "source": "inferred"
+    },
+    {
+     "id": "hdi_gender_indices",
+     "name": "Human development and gender indices: HDI, GDI and GII",
+     "source": "inferred",
+     "requires": [
+      "growth_vs_development"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "growth_theories_big_push",
+   "name": "Different theories of growth, Big Push, Balanced-unbalanced growth",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "big_push_theory",
+     "name": "Big Push: complementarities across industries",
+     "source": "syllabus"
+    },
+    {
+     "id": "balanced_unbalanced_growth",
+     "name": "Balanced and unbalanced growth strategies",
+     "source": "syllabus"
+    },
+    {
+     "id": "coordination_failure_poverty_trap",
+     "name": "Coordination failure and persistent poverty",
+     "source": "syllabus",
+     "requires": [
+      "big_push_theory"
+     ]
+    },
+    {
+     "id": "neoclassical_convergence",
+     "name": "Neoclassical convergence and why it can fail",
+     "source": "inferred"
+    },
+    {
+     "id": "innovation_endogenous_growth",
+     "name": "Innovation, patents and endogenous growth",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "education_health_nutrition",
+   "name": "Education; Health and Nutrition",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "education_human_capital",
+     "name": "Education as human capital and its returns",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_nutrition_productivity",
+     "name": "Health, nutrition and labour productivity",
+     "source": "syllabus"
+    },
+    {
+     "id": "nutrition_poverty_trap",
+     "name": "Nutrition-poverty trap",
+     "source": "inferred",
+     "requires": [
+      "health_nutrition_productivity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structural_change_inequality",
+   "name": "Structural Changes and Inequality",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "kuznets_curve",
+     "name": "Kuznets curve: inequality over the course of development",
+     "source": "syllabus"
+    },
+    {
+     "id": "piketty_capital_inequality",
+     "name": "Piketty's r > g and the concentration of wealth",
+     "source": "syllabus",
+     "requires": [
+      "kuznets_curve"
+     ]
+    },
+    {
+     "id": "lewis_dual_economy",
+     "name": "Lewis model of surplus labour in a dual economy",
+     "source": "syllabus"
+    },
+    {
+     "id": "todaro_migration_model",
+     "name": "Todaro model of rural-urban migration and expected income",
+     "source": "syllabus",
+     "requires": [
+      "lewis_dual_economy",
+      "expectation_variance"
+     ]
+    },
+    {
+     "id": "baumol_cost_disease",
+     "name": "Baumol's cost disease in services",
+     "source": "syllabus"
+    },
+    {
+     "id": "kaldor_growth_laws",
+     "name": "Kaldor's three laws of growth",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "credit_income_divergence",
+   "name": "Credit, Inequality in the Divergence of Incomes",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "credit_market_imperfections",
+     "name": "Credit market imperfections and collateral constraints",
+     "source": "syllabus"
+    },
+    {
+     "id": "income_divergence",
+     "name": "Divergence of incomes across regions and groups",
+     "source": "syllabus"
+    },
+    {
+     "id": "microfinance_group_lending",
+     "name": "Microfinance and group lending",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "property_informal_economy",
+   "name": "Property Rights and Investment Incentives; Informal Economy and Development barriers",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "property_rights_investment",
+     "name": "Property rights and investment incentives",
+     "source": "syllabus"
+    },
+    {
+     "id": "informal_economy_size_causes",
+     "name": "Informal economy: size and causes",
+     "source": "syllabus"
+    },
+    {
+     "id": "informal_sector_barriers",
+     "name": "Barriers that keep firms informal",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "land_agriculture",
+   "name": "Land and Agriculture in the realm of development",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "land_tenure_reform",
+     "name": "Land tenure and agrarian reform",
+     "source": "syllabus"
+    },
+    {
+     "id": "agriculture_structural_transformation",
+     "name": "Agriculture's role in structural transformation",
+     "source": "inferred"
+    },
+    {
+     "id": "sharecropping_tenancy",
+     "name": "Sharecropping and tenancy contracts",
+     "source": "inferred"
+    },
+    {
+     "id": "land_inequality_productivity",
+     "name": "Land inequality and agricultural productivity",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "globalisation_policy_regulation",
+   "name": "Globalization and Development Policy; Role of Regulation in Development",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "globalisation_trade_growth",
+     "name": "Globalization, trade and growth",
+     "source": "syllabus"
+    },
+    {
+     "id": "import_substitution_export_orientation",
+     "name": "Import substitution and export orientation",
+     "source": "inferred"
+    },
+    {
+     "id": "regulation_market_failure",
+     "name": "Regulation as a response to market failure",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "institutions_political_economy",
+   "name": "The Role of Institutions in Development; Political Economy and Corruption",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "role_of_institutions",
+     "name": "Institutions and their role in development",
+     "source": "syllabus"
+    },
+    {
+     "id": "institutional_quality_growth",
+     "name": "Institutional quality and long-run growth",
+     "source": "inferred",
+     "requires": [
+      "role_of_institutions"
+     ]
+    },
+    {
+     "id": "political_economy_corruption",
+     "name": "Political economy and corruption",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "social_networks_migration",
+   "name": "Social Networks and Social Capital with reference to migration",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "social_capital_definition",
+     "name": "Social capital and social networks",
+     "source": "syllabus"
+    },
+    {
+     "id": "migration_networks",
+     "name": "Migration networks and chain migration",
+     "source": "inferred"
+    },
+    {
+     "id": "migration_remittances",
+     "name": "Remittances and their effect on home communities",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "financial_institutions_development",
+   "name": "Financial Institutions and their role in development",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "financial_intermediation_growth",
+     "name": "Financial intermediation and growth",
+     "source": "syllabus"
+    },
+    {
+     "id": "financial_access_inclusion",
+     "name": "Financial access and inclusion",
+     "source": "inferred"
+    },
+    {
+     "id": "financial_crises_development",
+     "name": "Financial crises and their development cost",
+     "source": "inferred"
+    }
+   ]
+  }
+ ]
+}

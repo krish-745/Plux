@@ -1,0 +1,289 @@
+{
+ "course": {
+  "id": "x_hf_peft_docs_peft",
+  "name": "Hugging Face PEFT documentation",
+  "url": null,
+  "licence": null,
+  "item": "hf_peft_docs:peft"
+ },
+ "resources": [
+  {
+   "id": "r_b0277800628d",
+   "title": "deepspeed",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/accelerate/deepspeed.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b0277800628d",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5356d6f9812c",
+   "title": "fsdp",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/accelerate/fsdp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5356d6f9812c",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9fff92a556da",
+   "title": "checkpoint",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/developer_guides/checkpoint.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9fff92a556da",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_787be944660a",
+   "title": "custom models",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/developer_guides/custom_models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_787be944660a",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4763f7c02c2f",
+   "title": "low level api",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/developer_guides/low_level_api.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4763f7c02c2f",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff1d514ae036",
+   "title": "memory efficient training",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/developer_guides/memory_efficient_training.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ff1d514ae036",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5390ad771d5",
+   "title": "mixed models",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/developer_guides/mixed_models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e5390ad771d5",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2cfbfd012e2a",
+   "title": "quantization",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/developer_guides/quantization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2cfbfd012e2a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.7
+    },
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_969c0cb894a1",
+   "title": "torch compile",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/developer_guides/torch_compile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_969c0cb894a1",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b847a6785dc",
+   "title": "troubleshooting",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/developer_guides/troubleshooting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4b847a6785dc",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a6e2817aded",
+   "title": "peft integrations",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/guides/peft_integrations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0a6e2817aded",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.4
+    },
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cffd12cb1726",
+   "title": "peft model config",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/guides/peft_model_config.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cffd12cb1726",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71c41d8284c6",
+   "title": "overview",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/methods/overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_71c41d8284c6",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_090248e07406",
+   "title": "quicktour",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/huggingface/peft/blob/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/docs/source/quicktour.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_090248e07406",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

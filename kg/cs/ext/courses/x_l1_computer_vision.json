@@ -1,0 +1,74 @@
+{
+ "course_id": "x_l1_computer_vision",
+ "course_name": "Computer Vision",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_image_processing",
+   "name": "Image Processing",
+   "children": [
+    {
+     "id": "x_image_processing_opencv",
+     "name": "OpenCV"
+    },
+    {
+     "id": "x_image_processing_augmentation",
+     "name": "Augmentation"
+    },
+    {
+     "id": "x_image_processing_filters",
+     "name": "Filters"
+    },
+    {
+     "id": "x_color_spaces",
+     "name": "Color spaces"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_cv_tasks",
+   "name": "CV Tasks",
+   "children": [
+    {
+     "id": "x_image_classification",
+     "name": "Image classification",
+     "requires": [
+      "x_cnns_convolutions"
+     ]
+    },
+    {
+     "id": "x_object_detection_yolo_faster_r_cnn",
+     "name": "Object detection (YOLO, Faster R-CNN)"
+    },
+    {
+     "id": "x_segmentation_u_net_mask_r_cnn",
+     "name": "Segmentation (U-Net, Mask R-CNN)",
+     "requires": [
+      "x_image_classification"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_multimodal",
+   "name": "Multimodal",
+   "children": [
+    {
+     "id": "x_multimodal_clip",
+     "name": "CLIP"
+    },
+    {
+     "ref": "multimodal_models"
+    },
+    {
+     "id": "x_multimodal_ocr",
+     "name": "OCR"
+    }
+   ]
+  }
+ ]
+}

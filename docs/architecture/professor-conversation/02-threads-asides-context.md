@@ -127,7 +127,7 @@ Who writes board notes: `prototype/api/behaviour.py` already records `session_st
 | `GET /api/threads/{tid}` | `before?`, `limit=40`, `asides=true` | Thread row plus turns, newest last. Summary text included for the "earlier messages" divider |
 | `POST /api/threads/{tid}/close` | `{reason}` | Closes and queues the close job |
 | `POST /api/threads/{tid}/compact` | `{focus?}` | Runs compaction now (the `/compact` command) |
-| `POST /api/professor/turn` | adds `thread_id?`, `mode?`, `client_turn_id?`, `modality?` | Unchanged shape plus `thread_id`, `turn_id` |
+| `POST /api/professor/turn` | adds `thread_id?`, `mode?`, `client_turn_id?`, `modality?`, `voice?` (part 5 v3 §5.9) | Unchanged shape plus `thread_id`, `turn_id` |
 
 `POST /api/professor/turn` stays backward compatible. Resolution order: `thread_id` if given; else `session_id` as a legacy key (above); else the board thread when `screen='practise'` and `topic` is set; else the student's open dock thread. `GET /api/students/{sid}/conversation` keeps working and returns the open dock thread.
 
@@ -326,10 +326,11 @@ Targets already written down: acknowledge in about 400 ms, first words about 1.5
 | --- | --- | --- |
 | `ack` | `{turn_id, thread_id, kind, intent, route}` | After guard and route. Rules-routed turns reach here in milliseconds |
 | `status` | `{code}` from a fixed list: `reading_notes`, `checking_plan`, `thinking` | Before retrieval, before the model call, while reasoning tokens arrive |
-| `sentence` | `{n, text}` | Each sentence, after it passes the checks |
+| `sentence` | `{n, text}`, plus `say` and `say_ref` when speech is on (part 5 v3 §5.9) | Each sentence, after it passes the checks |
+| `focus`, `confirm` | Speech turns only (part 5 v3 §5.9) | When the voice agent points at an item or opens a confirm step |
 | `final` | The full reply object (today's shape plus `thread_id`, `turn_id`, `resume`, `context`, `memory_saved`, `proposal`) | Always sent, also after a failure, with the template text |
 
-Why sentences and not tokens: the reply is checked before the student sees it (`N.check` for invented codes and numbers, `leak` on practice, `rag.check_cites`). Streaming raw tokens would show text that a check then withdraws. Buffering to a sentence boundary costs a fraction of a second and keeps the guarantee. The same sentence events drive speech (part 5). oh-my-pi's stream rules abort and retry a stream when a pattern appears [docs: oh-my-pi docs/ttsr-injection-lifecycle.md]; this is the same idea at sentence grain.
+Why sentences and not tokens: the reply is checked before the student sees it (`N.check` for invented codes and numbers, `leak` on practice, `rag.check_cites`). Streaming raw tokens would show text that a check then withdraws. Buffering to a sentence boundary costs a fraction of a second and keeps the guarantee. The same sentence events drive speech: each carries a `say` field, the spoken form, when speech is on (part 5). oh-my-pi's stream rules abort and retry a stream when a pattern appears [docs: oh-my-pi docs/ttsr-injection-lifecycle.md]; this is the same idea at sentence grain.
 
 - A sentence that fails a check ends the model stream. The server sends the template's remaining text as sentences and marks `source: "template"` in `final`.
 - Template-only intents (`what_next`, `is_ready`) and cached replies send their sentences at once.
@@ -369,7 +370,7 @@ Compaction, thread close, memory extraction and consolidation run after the repl
 ```sql
 CREATE TABLE IF NOT EXISTS p1_jobs (
   id         bigserial PRIMARY KEY,
-  kind       text NOT NULL,          -- compact | thread_close | memory_extract | memory_tidy | speech_cleanup
+  kind       text NOT NULL,          -- compact | thread_close | memory_extract | memory_tidy | spoken_cleanup
   key        text NOT NULL,          -- e.g. thread id; one pending job per (kind, key)
   payload    jsonb NOT NULL DEFAULT '{}',
   status     text NOT NULL DEFAULT 'pending',   -- pending | running | done | failed

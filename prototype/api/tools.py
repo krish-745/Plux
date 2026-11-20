@@ -1,0 +1,305 @@
+"""The Professor's tools (Part 4 §4.2, decision PC-11). A fixed list of seven, the same bytes on every call; the
+executor refuses in code instead of removing a tool (Manus), and every result is a fact from records.
+
+Tiers: read (always allowed) · propose · write (the student's own notes, through the memory gate) · UI.
+Non-read tools are refused when guard() flagged the turn untrusted, on an onboarding thread, and in an aside: an agent
+that reads untrusted text must not also act ("rule of two"). A refusal is a normal result the model can act on.
+No tool sets mastery, proof, grades or eligibility, approves a proposal, or reverts a change: those tools don't exist.
+Every exception becomes {"error": ...}; results are cut to 1,500 tokens; every call is logged in p1_tool_calls.
+Each definition keeps MCP's shape (name, description, JSON Schema input), so an MCP wrapper later is a loop.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import dataclass, field
+from typing import Any
+
+from psycopg.types.json import Jsonb
+
+from prototype.api import db
+
+RESULT_TOKENS = 1500
+KINDS = ["change_goal", "choose_option", "reject_course", "set_hours"]
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS p1_tool_calls (
+  id         bigserial PRIMARY KEY,
+  turn_id    text,
+  thread_id  text,
+  student_id text NOT NULL,
+  name       text NOT NULL,
+  args       jsonb,
+  ok         boolean NOT NULL,
+  error      text,
+  ms         int,
+  at         timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS p1_tool_calls_student ON p1_tool_calls (student_id, id);
+"""
+TABLES = ("p1_tool_calls",)
+
+TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "check_change": "read",
+        "propose_change": "propose", "remember": "write", "show": "ui",
+        "list_open": "read", "request_decision": "propose"}  # the last two only on speech turns (Part 5 v3 §5.7)
+
+_PAYLOAD = {"type": "object", "description": "reject_course: {code}; choose_option: {choice: A|B, topic}; "
+            "set_hours: {hours_per_week}; change_goal: {goal_id}"}
+
+DEFINITIONS = sorted([
+    {"name": "check_change", "description": "Dry-run a plan change on a copy of the student: is it allowed, what would "
+     "it change, and would the student be asked first. Changes nothing.",
+     "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, "payload": _PAYLOAD},
+                      "required": ["kind", "payload"]}},
+    {"name": "look_up", "description": "Read a record: a course by code, this week's plan, the semester plan, the "
+     "plan's change log, readiness for the goal, or one change by version number.",
+     "input_schema": {"type": "object", "properties": {
+         "what": {"type": "string", "enum": ["course", "plan_week", "plan_semester", "plan_history", "readiness",
+                                             "change"]},
+         "id": {"type": "string", "description": "course code, or plan version for 'change'"}},
+         "required": ["what"]}},
+    {"name": "propose_change", "description": "Put one checked plan change in front of the student as a Change card. "
+     "Ends the turn. Use only after check_change says it is valid.",
+     "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, "payload": _PAYLOAD,
+                                                       "reason": {"type": "string"}},
+                      "required": ["kind", "payload", "reason"]}},
+    {"name": "recall", "description": "Search what the student told you in earlier sessions: memories and session notes.",
+     "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+    {"name": "remember", "description": "Save one durable fact the student said about themselves (how they learn, a "
+     "limit on their time, a dated target, a source they use). Code may refuse it.",
+     "input_schema": {"type": "object", "properties": {
+         "type": {"type": "string", "enum": ["about", "learning", "goals", "pointers"]},
+         "name": {"type": "string"}, "description": {"type": "string"}, "body": {"type": "string"}},
+         "required": ["type", "name", "description", "body"]}},
+    {"name": "search_notes", "description": "Search the student's course notes. Returns up to 4 passages with ids "
+     "N1..N4 and their source.",
+     "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+    {"name": "show", "description": "Put a button in the reply that opens something on screen. Ends the turn.",
+     "input_schema": {"type": "object", "properties": {
+         "kind": {"type": "string", "enum": ["card", "step", "change", "check", "source"]},
+         "ref": {"type": "string", "description": "a topic id, a plan version or a course code"}},
+         "required": ["kind", "ref"]}},
+], key=lambda d: d["name"])
+
+
+SPEECH_DEFINITIONS = sorted(DEFINITIONS + [
+    {"name": "list_open", "description": "What is waiting on the student's screen right now: up to 3 numbered items "
+     "(open proposals, the latest change that can be put back, a nudge), as the screen shows them.",
+     "input_schema": {"type": "object", "properties": {}}},
+    {"name": "request_decision", "description": "Ask the student to confirm a decision on an item list_open returned "
+     "or the card in focus. Code reads it back and applies it only after they confirm. Ends the turn. Never say it is "
+     "done.",
+     "input_schema": {"type": "object", "properties": {
+         "target_kind": {"type": "string", "enum": ["proposal", "log_entry", "undo", "objection"]},
+         "target_id": {"type": "string"},
+         "decision": {"type": "string", "enum": ["approve", "decline", "put_back", "undo", "object"]},
+         "note": {"type": "string"}},
+         "required": ["target_kind", "target_id", "decision"]}},
+], key=lambda d: d["name"])
+
+
+def openai_tools(speech: bool = False) -> list[dict]:
+    """The definitions in the provider's function format, byte-stable and sorted (they head the cached prefix).
+    Speech turns get a second, equally stable list with the two voice tools."""
+    defs = SPEECH_DEFINITIONS if speech else DEFINITIONS
+    return [{"type": "function", "function": {"name": d["name"], "description": d["description"],
+                                              "parameters": d["input_schema"]}} for d in defs]
+
+
+@dataclass
+class Ctx:
+    w: Any
+    sid: str
+    thread: dict | None = None
+    turn_key: str | None = None
+    untrusted: bool = False
+    aside: bool = False
+    origin: str = "professor"  # student_request when the student asked for a change this turn
+    request_text: str = ""
+    results: dict = field(default_factory=dict)  # merged into the turn's facts
+    actions: list = field(default_factory=list)
+    sources: list = field(default_factory=list)
+    proposal: dict | None = None
+    ended: bool = False
+    passages: list = field(default_factory=list)
+    modality: str = "text"
+    focused: dict | None = None
+    voice: dict | None = None  # a pending decision request_decision made
+
+
+def allowed(name: str, ctx: Ctx) -> str | None:
+    """None if the call may run, else why not (an error the model can read)."""
+    tier = TIER.get(name)
+    if name in ("list_open", "request_decision") and ctx.modality != "speech":
+        tier = None
+    if tier is None:
+        return f"there is no tool called {name}; the tools are {', '.join(TIER)}"
+    if tier == "read":
+        return None
+    if ctx.untrusted:
+        return "not available on this turn: the message contains pasted text"
+    if ctx.thread and ctx.thread.get("kind") == "onboarding":
+        return "not available during onboarding: only reading tools work here"
+    if ctx.aside:
+        return "not available in a side question"
+    return None
+
+
+def _cut(obj: Any) -> Any:
+    text = json.dumps(obj, ensure_ascii=False, default=str)
+    if len(text) <= RESULT_TOKENS * 4:
+        return obj
+    return {"truncated": text[: RESULT_TOKENS * 4 - 200],
+            "note": "cut to fit; ask look_up for one item by id to see the rest"}
+
+
+def run(ctx: Ctx, name: str, args: dict) -> dict:
+    """Run one tool call. Never raises."""
+    t0 = time.monotonic()
+    err = allowed(name, ctx)
+    out: dict
+    if err is None and "_unparsed" in (args or {}):
+        err = "the arguments were not a JSON object; send them as an object matching the schema"
+    if err is None:
+        try:
+            out = _cut(getattr(_Impl, name)(ctx, **(args or {})))
+        except TypeError as e:
+            out = {"error": f"bad arguments for {name}: {e}"}
+        except Exception as e:  # noqa: BLE001 - a tool failure is a result, never a 500
+            out = {"error": f"{name} failed: {type(e).__name__}: {str(e)[:200]}"}
+    else:
+        out = {"error": err}
+    ms = int((time.monotonic() - t0) * 1000)
+    try:
+        with db.cursor() as cur:
+            cur.execute("INSERT INTO p1_tool_calls (turn_id, thread_id, student_id, name, args, ok, error, ms) "
+                        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
+                        (ctx.turn_key, (ctx.thread or {}).get("id"), ctx.sid, name, Jsonb(args or {}),
+                         "error" not in out, out.get("error") if isinstance(out, dict) else None, ms))
+    except Exception:  # noqa: BLE001 - the log never breaks a turn
+        pass
+    ctx.results.setdefault(name, []).append(out)
+    return out
+
+
+class _Impl:
+    @staticmethod
+    def search_notes(ctx: Ctx, query: str) -> dict:
+        from prototype.api import retrieval_port
+
+        ps = retrieval_port.passages(ctx.w.profile(ctx.sid), str(query)[:300], 4)
+        ctx.passages += ps
+        for p in ps:
+            ctx.sources += p.get("sources") or []
+        return {"passages": [{"id": f"N{i}", "text": p["text"], "source": (p.get("sources") or [{}])[0].get("label")}
+                             for i, p in enumerate(ps, 1)]} if ps else {"passages": [], "note": "no notes match"}
+
+    @staticmethod
+    def look_up(ctx: Ctx, what: str, id: str | None = None) -> dict:  # noqa: A002
+        from prototype.api import planlog, views
+
+        w, sid = ctx.w, ctx.sid
+        if what == "course":
+            code = (id or "").upper()
+            c = w.kg.courses.get(code)
+            if c is None:
+                return {"error": f"no course {id!r}; give a course code like CSX06"}
+            _, plan = w.latest(sid)
+            sem = next((s for s, cs in plan.get("semesters", {}).items() if code in cs), None)
+            return {"code": code, "title": getattr(c, "title", None), "credits": getattr(c, "credits", None),
+                    "in_plan_semester": sem, "required": code in plan.get("programme", {}).get("required", []),
+                    "rejected": code in (w.profile(sid).locked_out_nodes or [])}
+        if what == "plan_week":
+            _, plan = w.latest(sid)
+            return {"week": [{"topic": b["micro"], "minutes": round(sum(i["minutes"] for i in b["items"])),
+                              "reason": b.get("reason")} for b in plan.get("week", {}).get("blocks", [])][:12]}
+        if what == "plan_semester":
+            v, plan = w.latest(sid)
+            return {"version": v, "semesters": plan.get("semesters", {}),
+                    "current_semester": w.profile(sid).current_semester}
+        if what == "plan_history":
+            return {"entries": [{k: e[k] for k in ("version", "who", "what", "why", "status")}
+                                for e in planlog.view(w, sid, limit=6)["entries"]]}
+        if what == "readiness":
+            return views.readiness(w, sid)
+        if what == "change":
+            try:
+                return views.change_card(w, sid, int(id or 0)) or {"error": f"no plan version {id}"}
+            except ValueError:
+                return {"error": "give the plan version as a number"}
+        return {"error": f"unknown record {what!r}"}
+
+    @staticmethod
+    def recall(ctx: Ctx, query: str = "", ids: list | None = None) -> dict:
+        from prototype.api import memory_store
+
+        return {"found": memory_store.search(ctx.sid, query or "")}
+
+    @staticmethod
+    def check_change(ctx: Ctx, kind: str, payload: dict) -> dict:
+        from prototype.api import control, proposals
+
+        if kind not in KINDS:
+            return {"error": f"kind must be one of {KINDS}"}
+        pv = ctx.w.preview(ctx.sid, kind, payload or {})
+        if not pv["valid"]:
+            return {"valid": False, "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest")}
+        ctl, found = control.decide(kind, ctx.origin, ctx.request_text, payload, pv)
+        return {"valid": True, "preview": control.preview_summary(pv.get("delta"), proposals._name),
+                "control": ctl, "surprise": control.surprise_words(kind, payload, found, proposals._name)}
+
+    @staticmethod
+    def propose_change(ctx: Ctx, kind: str, payload: dict, reason: str) -> dict:
+        from prototype.api import proposals
+
+        if kind not in KINDS:
+            return {"error": f"kind must be one of {KINDS}"}
+        out = proposals.create(ctx.w, ctx.sid, kind, payload or {}, origin=ctx.origin, reason=str(reason)[:200],
+                               thread_id=(ctx.thread or {}).get("id"), request_text=ctx.request_text,
+                               untrusted=ctx.untrusted)
+        ctx.proposal = out
+        ctx.ended = out["status"] in ("proposed", "applied")
+        return {k: v for k, v in out.items() if k in ("status", "id", "blocked_by", "nearest", "version")}
+
+    @staticmethod
+    def remember(ctx: Ctx, type: str, name: str, description: str, body: str) -> dict:  # noqa: A002
+        from prototype.api import memory_store
+
+        row, why = memory_store.save(ctx.sid, {"type": type, "name": name, "description": description, "body": body},
+                                     origin="inferred", actor="professor", thread_id=(ctx.thread or {}).get("id"))
+        if row is None:
+            return {"status": "refused", "why": why}
+        return {"status": "proposed" if row["action"] == "proposed" else "saved", "id": row["id"]}
+
+    @staticmethod
+    def list_open(ctx: Ctx) -> dict:
+        from prototype.api.voice import pending
+
+        return {"items": pending.list_open(ctx.w, ctx.sid, ctx.thread)}
+
+    @staticmethod
+    def request_decision(ctx: Ctx, target_kind: str, target_id: str, decision: str, note: str | None = None) -> dict:
+        from prototype.api import threads
+        from prototype.api.voice import pending
+
+        th = threads.get(ctx.thread["id"]) if ctx.thread else None  # fresh state: what list_open just stored
+        out = pending.request(ctx.w, ctx.sid, target_kind, str(target_id), decision, thread=th,
+                              turn_id=ctx.turn_key, note=note, focused=ctx.focused)
+        ctx.voice = out
+        ctx.ended = out.get("status") in ("pending", "applied") or bool(out.get("focus"))
+        return {k: v for k, v in out.items() if k in ("status", "pending_id", "readback", "say", "say_tpl")}
+
+    @staticmethod
+    def show(ctx: Ctx, kind: str, ref: str) -> dict:
+        ref = str(ref)
+        if kind in ("step", "check") and ref in ctx.w.kg.micro:
+            ctx.actions.append({"type": "practise", "label": "Open it", "payload": {"topic": ref}})
+        elif kind == "change":
+            ctx.actions.append({"type": "open", "label": "See the change", "target": "plan?tab=history"})
+        elif kind == "card" and ref in ctx.w.kg.micro:
+            ctx.actions.append({"type": "practise", "label": "Open the card", "payload": {"topic": ref}})
+        else:
+            return {"error": f"nothing to show for {kind} {ref!r}"}
+        ctx.ended = True
+        return {"shown": True}

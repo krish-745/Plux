@@ -1,0 +1,321 @@
+{
+ "course_id": "MEX24",
+ "course_name": "Manufacturing Technology - I",
+ "course_type": "Core",
+ "semester": 5,
+ "ltpc": "3-0-2-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "moulding_materials_patterns",
+   "name": "Moulding materials and patterns",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "moulding_sand_requirements",
+     "name": "Requirements, types and composition of moulding sand",
+     "source": "syllabus"
+    },
+    {
+     "id": "sand_testing",
+     "name": "Testing moulding sand and core sand",
+     "source": "syllabus"
+    },
+    {
+     "id": "pattern_types_allowances",
+     "name": "Pattern types and pattern allowances",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "casting_processes",
+   "name": "Casting processes",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "expendable_mould_casting",
+     "name": "Sand, shell, sodium silicate, no-bake, plaster and ceramic shell moulding",
+     "source": "syllabus"
+    },
+    {
+     "id": "die_casting_gravity_pressure",
+     "name": "Gravity and pressure die casting",
+     "source": "syllabus"
+    },
+    {
+     "id": "special_casting_processes",
+     "name": "Investment, centrifugal, continuous and thin roll casting",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "solidification_of_casting",
+   "name": "Solidification of casting",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "nucleation_undercooling"
+    },
+    {
+     "id": "grain_growth_solidification",
+     "name": "Grain growth during solidification",
+     "source": "syllabus",
+     "requires": [
+      "nucleation_undercooling"
+     ]
+    },
+    {
+     "id": "solidification_heat_transfer_phase_change",
+     "name": "Heat transfer, phase change and directional solidification",
+     "source": "syllabus",
+     "requires": [
+      "semi_infinite_solid_surface_heating"
+     ]
+    },
+    {
+     "ref": "coring_segregation"
+    }
+   ]
+  },
+  {
+   "id": "gating_risering_systems",
+   "name": "Gating and risering systems",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "casting_terminology_flask",
+     "name": "Casting terminology and flask design",
+     "source": "syllabus"
+    },
+    {
+     "id": "sprue_runner_gate_design",
+     "name": "Sprue, runner and gate design, gating ratio and CFR",
+     "source": "syllabus",
+     "requires": [
+      "casting_terminology_flask"
+     ]
+    },
+    {
+     "id": "fluidity_risers_chills_chaplets",
+     "name": "Fluidity of molten metal, risers, chills and chaplets",
+     "source": "syllabus",
+     "requires": [
+      "solidification_heat_transfer_phase_change"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "casting_defects_remedies",
+   "name": "Casting defects and their remedies",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "gas_shrinkage_defects",
+     "name": "Gas porosity and shrinkage cavities, with remedies",
+     "source": "syllabus"
+    },
+    {
+     "id": "sand_related_casting_defects",
+     "name": "Sand inclusions, blowholes and mould-wall defects, with remedies",
+     "source": "syllabus"
+    },
+    {
+     "id": "misrun_cold_shut_hot_tear",
+     "name": "Misruns, cold shuts and hot tears, with remedies",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "fusion_welding",
+   "name": "Fusion welding",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "mmaw_saw_principles",
+     "name": "Manual metal arc and submerged arc welding: principle and parameters",
+     "source": "syllabus"
+    },
+    {
+     "id": "mig_tig_principles",
+     "name": "MIG and TIG welding: principle and parameters",
+     "source": "syllabus"
+    },
+    {
+     "id": "arc_welding_power_characteristics",
+     "name": "Power characteristics of arc welding sources",
+     "source": "syllabus"
+    },
+    {
+     "id": "resistance_seam_spot_projection_welding",
+     "name": "Resistance seam, spot and projection welding",
+     "source": "syllabus"
+    },
+    {
+     "id": "electroslag_thermit_gas_welding",
+     "name": "Electroslag, thermit and gas welding",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "solid_state_welding",
+   "name": "Solid-state welding",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "diffusion_adhesive_welding",
+     "name": "Diffusion and adhesive welding",
+     "source": "syllabus"
+    },
+    {
+     "id": "friction_welding_principle",
+     "name": "Friction welding: heat from rubbing surfaces",
+     "source": "syllabus"
+    },
+    {
+     "id": "ultrasonic_explosive_welding",
+     "name": "Ultrasonic and explosive welding",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "brazing_unconventional_welding",
+   "name": "Brazing, soldering and unconventional welding",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "brazing_soldering_filler_metals",
+     "name": "Brazing and soldering: filler metals below the melting point of the base",
+     "source": "syllabus"
+    },
+    {
+     "id": "electron_beam_welding",
+     "name": "Electron beam welding",
+     "source": "syllabus"
+    },
+    {
+     "id": "laser_beam_welding",
+     "name": "Laser beam welding",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "joining_selection_defects_testing",
+   "name": "Relative advantages, welding defects, inspection and testing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "joining_process_selection",
+     "name": "Choosing a joining process by advantages and limitations",
+     "source": "syllabus"
+    },
+    {
+     "id": "weld_defects_causes",
+     "name": "Welding defects and their causes",
+     "source": "syllabus"
+    },
+    {
+     "id": "weld_inspection_testing",
+     "name": "Radiographic, ultrasonic and destructive weld testing",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "bulk_deformation_processes",
+   "name": "Bulk deformation processes",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "plastic_deformation_flow_stress",
+     "name": "Plastic deformation and flow stress of metals",
+     "source": "syllabus",
+     "requires": [
+      "tensile_yield_uts_elongation"
+     ]
+    },
+    {
+     "id": "bulk_forging_rolling_swaging",
+     "name": "Forging, rolling and swaging",
+     "source": "syllabus"
+    },
+    {
+     "id": "drawing_extrusion_processes",
+     "name": "Drawing and extrusion",
+     "source": "syllabus"
+    },
+    {
+     "id": "bulk_load_slab_method",
+     "name": "Load analysis of bulk deformation by the slab method",
+     "source": "syllabus",
+     "requires": [
+      "plastic_deformation_flow_stress"
+     ]
+    },
+    {
+     "id": "metal_forming_defects",
+     "name": "Forming defects and their remedies",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "sheet_metal_forming_operations",
+   "name": "Sheet metal working",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "blanking_punching",
+     "name": "Blanking and punching",
+     "source": "syllabus"
+    },
+    {
+     "id": "sheet_bending_deep_drawing_spinning",
+     "name": "Bending, deep drawing and spinning of sheet",
+     "source": "syllabus"
+    },
+    {
+     "id": "sheet_metal_load_analysis",
+     "name": "Load analysis for blanking, bending and deep drawing",
+     "source": "syllabus",
+     "requires": [
+      "bulk_load_slab_method"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "powder_metallurgy",
+   "name": "Powder metallurgy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "metal_powder_production_properties",
+     "name": "Powder production and powder properties: shape factor and aspect ratio",
+     "source": "syllabus"
+    },
+    {
+     "id": "powder_blending_compaction",
+     "name": "Blending, mixing and compaction of metal powders",
+     "source": "syllabus"
+    },
+    {
+     "id": "powder_sintering",
+     "name": "Sintering and post-sintering treatment",
+     "source": "syllabus"
+    },
+    {
+     "id": "powder_metallurgy_applications",
+     "name": "Advantages, limitations and applications of powder metallurgy",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

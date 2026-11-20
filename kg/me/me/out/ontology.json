@@ -1,0 +1,2274 @@
+{
+  "drawing_fundamentals": [
+    "drafting_tools_sheets",
+    "drawing_scales",
+    "geometric_constructions",
+    "line_types_dimensioning"
+  ],
+  "engineering_curves": [
+    "conic_sections",
+    "cycloidal_curves"
+  ],
+  "orthographic_projection": [
+    "projection_planes",
+    "projection_points_lines",
+    "projection_principles",
+    "projection_solids"
+  ],
+  "sections_development": [
+    "sectional_views",
+    "surface_development",
+    "true_shape_of_section"
+  ],
+  "isometric_projection": [
+    "isometric_scale_views",
+    "orthographic_to_isometric"
+  ],
+  "cad_intro": [
+    "autocad_basics",
+    "autocad_isometric"
+  ],
+  "chem_thermodynamics": [
+    "basic_electrochemistry",
+    "chemical_equilibrium",
+    "conductance_kohlrausch",
+    "phase_change_third_law",
+    "second_law_entropy",
+    "zeroth_first_law"
+  ],
+  "inorganic_chemistry": [
+    "bioinorganic_chemistry",
+    "coordination_compounds",
+    "crystal_field_theory",
+    "organometallic_chemistry"
+  ],
+  "organic_chemistry": [
+    "axial_chirality",
+    "chirality_in_biology",
+    "conformational_analysis",
+    "organic_photochemistry",
+    "spectroscopic_elucidation",
+    "stereo_regio_chemistry"
+  ],
+  "chem_lab": [
+    "chemical_kinetics",
+    "chromatography",
+    "lab_safety_reporting",
+    "limiting_reagent_yield",
+    "ph_conductivity_measurement",
+    "synthesis_characterization",
+    "titrations"
+  ],
+  "c_programming_basics": [
+    "c_data_types",
+    "c_formatted_io",
+    "c_program_structure",
+    "programming_paradigms_overview"
+  ],
+  "c_expressions": [
+    "c_arithmetic_operators",
+    "c_bitwise_operators",
+    "c_operator_precedence",
+    "c_relational_logical_operators",
+    "c_type_conversion"
+  ],
+  "c_control_flow": [
+    "c_break_continue",
+    "c_for_loop",
+    "c_if_else",
+    "c_nested_loops",
+    "c_switch",
+    "c_while_do_while"
+  ],
+  "c_functions": [
+    "c_function_definition_call",
+    "c_pass_by_value",
+    "c_scope_lifetime"
+  ],
+  "c_arrays": [
+    "c_1d_arrays",
+    "c_arrays_in_functions"
+  ],
+  "c_recursion": [
+    "recursion_base_and_recursive_case",
+    "recursion_call_stack",
+    "recursion_vs_iteration"
+  ],
+  "c_pointers": [
+    "c_pass_by_reference",
+    "c_pointer_arithmetic",
+    "c_pointer_array_relation",
+    "c_pointer_basics"
+  ],
+  "c_2d_arrays_pointers": [
+    "c_2d_array_pointer_indexing",
+    "c_2d_arrays",
+    "c_array_of_pointers"
+  ],
+  "c_structures": [
+    "c_enums",
+    "c_struct_arrays_nesting",
+    "c_struct_basics",
+    "c_struct_pointers",
+    "c_unions"
+  ],
+  "c_strings": [
+    "c_string_char_arrays",
+    "c_string_io",
+    "c_string_library"
+  ],
+  "c_dynamic_memory": [
+    "c_free_and_leaks",
+    "c_malloc_calloc",
+    "c_realloc"
+  ],
+  "c_file_handling": [
+    "c_file_binary_io",
+    "c_file_open_close",
+    "c_file_text_io"
+  ],
+  "c_debugging": [
+    "c_compile_errors",
+    "c_error_handling",
+    "c_runtime_debugging"
+  ],
+  "complexity_basics": [
+    "big_o",
+    "big_omega",
+    "big_theta",
+    "case_analysis",
+    "growth_rate_ordering",
+    "space_complexity",
+    "step_counting"
+  ],
+  "abstract_data_types": [
+    "adt_interface_vs_implementation",
+    "ds_classification"
+  ],
+  "linked_lists": [
+    "array_vs_linked_list",
+    "circular_linked_list",
+    "doubly_linked_list",
+    "singly_linked_list"
+  ],
+  "stacks": [
+    "stack_applications",
+    "stack_implementations",
+    "stack_operations"
+  ],
+  "queues": [
+    "circular_queue",
+    "deque",
+    "linked_queue",
+    "queue_operations"
+  ],
+  "recursion_unfolding": [
+    "recursion_tracing",
+    "recursion_with_explicit_stack"
+  ],
+  "trees": [
+    "binary_heap",
+    "binary_tree_representation",
+    "priority_queue_adt",
+    "tree_terminology"
+  ],
+  "tree_traversals": [
+    "inorder_traversal",
+    "level_order_traversal",
+    "postorder_traversal",
+    "preorder_traversal",
+    "tree_from_traversals"
+  ],
+  "searching": [
+    "binary_search",
+    "linear_search"
+  ],
+  "sorting": [
+    "bubble_sort",
+    "heap_sort",
+    "insertion_sort",
+    "merge_sort",
+    "quick_sort",
+    "selection_sort",
+    "sort_properties"
+  ],
+  "graphs": [
+    "adjacency_list",
+    "adjacency_matrix",
+    "graph_terminology"
+  ],
+  "graph_traversal": [
+    "bfs",
+    "dfs",
+    "topological_sort"
+  ],
+  "minimum_spanning_tree": [
+    "disjoint_set_union",
+    "kruskal_mst",
+    "prim_mst"
+  ],
+  "shortest_paths": [
+    "bellman_ford",
+    "bfs_unweighted_shortest_path",
+    "dijkstra"
+  ],
+  "balanced_trees": [
+    "avl_insert_delete",
+    "avl_rotations",
+    "b_trees",
+    "bst_delete",
+    "bst_search_insert",
+    "red_black_trees",
+    "splay_trees"
+  ],
+  "circuit_analysis": [
+    "circuit_elements",
+    "kirchhoff_laws",
+    "nodal_mesh_analysis",
+    "superposition_source_transformation",
+    "thevenin_norton",
+    "transient_response"
+  ],
+  "ac_circuits": [
+    "ac_power",
+    "impedance_admittance",
+    "phasors",
+    "rlc_resonance"
+  ],
+  "electronic_devices": [
+    "clippers_clampers",
+    "pn_diode_zener",
+    "rectifiers",
+    "semiconductor_carriers"
+  ],
+  "transistors": [
+    "bjt_operation_biasing",
+    "mosfet",
+    "multistage_amplifiers",
+    "small_signal_amplifiers",
+    "ujt"
+  ],
+  "op_amps": [
+    "active_filters_oscillators",
+    "instrumentation_amplifier",
+    "opamp_ideal_model",
+    "opamp_integrator_differentiator",
+    "opamp_linear_circuits"
+  ],
+  "digital_basics_ee": [
+    "base_conversion",
+    "combinational_design_process",
+    "encoders_decoders",
+    "mux_demux",
+    "sequential_intro_ee"
+  ],
+  "boolean_logic": [
+    "boolean_algebra_laws",
+    "kmap_minimization",
+    "logic_gates",
+    "sop_pos_forms"
+  ],
+  "magnetics_machines": [
+    "electromechanical_conversion",
+    "magnetic_circuits",
+    "rotating_machines",
+    "three_phase_circuits",
+    "transformers"
+  ],
+  "professional_communication_intro": [
+    "active_passive_voice",
+    "advanced_vocabulary",
+    "lsrw_skills",
+    "persuasion_negotiation",
+    "phonetics_sounds",
+    "rhythm_intonation",
+    "sentence_construction_agreement",
+    "tenses"
+  ],
+  "technical_communication": [
+    "communication_barriers",
+    "communication_types_forms",
+    "intercultural_neutral_language",
+    "nonverbal_communication"
+  ],
+  "comprehension_composition": [
+    "active_listening",
+    "business_letters",
+    "cv_resume",
+    "e_communication",
+    "reading_comprehension",
+    "summarisation_precis"
+  ],
+  "academic_professional_writing": [
+    "group_discussions",
+    "interviews_nervousness",
+    "presentations",
+    "project_reports",
+    "research_proposals_abstracts",
+    "statement_of_purpose"
+  ],
+  "differential_calculus": [
+    "continuity_one_var",
+    "limit_epsilon_delta"
+  ],
+  "two_variable_functions": [
+    "critical_points_hessian_test",
+    "jacobians",
+    "lagrange_multipliers",
+    "limits_two_var",
+    "multivariable_chain_rule",
+    "partial_derivatives",
+    "tangent_plane_normal",
+    "taylor_two_var"
+  ],
+  "integral_calculus": [
+    "area_volume_applications",
+    "change_order_integration",
+    "change_variables_integration",
+    "multiple_integrals",
+    "riemann_integral"
+  ],
+  "vector_spaces": [
+    "basis_dimension",
+    "linear_map_definition",
+    "matrix_of_linear_map",
+    "range_null_space",
+    "rank_nullity",
+    "span_linear_independence",
+    "vector_space_axioms"
+  ],
+  "matrix_algebra": [
+    "determinants",
+    "elementary_row_operations",
+    "linear_systems",
+    "matrix_inverse",
+    "matrix_operations",
+    "matrix_rank",
+    "special_matrices"
+  ],
+  "eigen": [
+    "cayley_hamilton",
+    "diagonalization",
+    "eigenvalues_eigenvectors"
+  ],
+  "orthogonality": [
+    "gram_schmidt_qr",
+    "least_squares",
+    "orthogonal_subspaces_projection"
+  ],
+  "random_variables": [
+    "cdf",
+    "conditional_probability_bayes",
+    "expectation_variance",
+    "pmf_pdf",
+    "probability_axioms",
+    "probability_inequalities"
+  ],
+  "discrete_distributions": [
+    "binomial_distribution",
+    "geometric_negative_binomial",
+    "poisson_distribution"
+  ],
+  "continuous_distributions": [
+    "beta_gamma",
+    "normal_distribution",
+    "uniform_exponential"
+  ],
+  "statistics": [
+    "chi_square_tests",
+    "confidence_intervals",
+    "hypotheses_errors",
+    "maximum_likelihood",
+    "point_estimation_unbiased",
+    "sampling_distributions",
+    "test_normal_mean"
+  ],
+  "ordinary_differential_equations": [
+    "exact_equations_integrating_factor",
+    "picard_iteration",
+    "separable_linear_first_order"
+  ],
+  "higher_order_linear_odes": [
+    "euler_cauchy_reduction_of_order",
+    "homogeneous_constant_coeff",
+    "ode_systems",
+    "variation_of_parameters"
+  ],
+  "power_series_solutions": [
+    "bessel_functions",
+    "legendre_polynomials",
+    "power_series_method"
+  ],
+  "pattern_making_foundry": [
+    "casting_defects",
+    "melting_pouring_solidification",
+    "sand_moulding",
+    "sheet_development_cutting",
+    "soldering",
+    "wood_pattern_making"
+  ],
+  "joining_welding": [
+    "dye_penetrant_testing",
+    "gmaw",
+    "weld_joint_types"
+  ],
+  "cnc_machining": [
+    "cnc_g_m_codes",
+    "cnc_profile_job",
+    "cnc_setup_offsets",
+    "lathe_operations",
+    "milling_indexing"
+  ],
+  "additive_manufacturing": [
+    "fff_modelling_slicing",
+    "fff_printing",
+    "process_selection_assembly"
+  ],
+  "rigid_body_statics": [
+    "equilibrium_equations",
+    "equivalent_force_systems",
+    "force_vectors_moments",
+    "free_body_diagrams",
+    "static_indeterminacy"
+  ],
+  "structures": [
+    "beams_frames_loading",
+    "sfd_bmd",
+    "truss_method_of_joints",
+    "truss_method_of_sections"
+  ],
+  "friction": [
+    "area_moment_of_inertia",
+    "belt_friction",
+    "centroids",
+    "disk_bearing_friction",
+    "dry_friction",
+    "rolling_resistance",
+    "wedge_screw_friction"
+  ],
+  "stress_strain": [
+    "axially_loaded_members",
+    "cauchy_formula",
+    "normal_shear_stress",
+    "stress_strain_relation",
+    "torsion_circular_shafts"
+  ],
+  "math_preliminaries_physics": [
+    "generalised_coordinates_phase_space",
+    "gradient_divergence_curl",
+    "laplacian_curvilinear",
+    "orthogonal_coordinates",
+    "vector_algebra"
+  ],
+  "central_force": [
+    "central_force_conservation",
+    "kepler_orbits"
+  ],
+  "rigid_body_dynamics": [
+    "angular_velocity_vector",
+    "euler_equations_rigid",
+    "fictitious_forces",
+    "gyroscopic_motion",
+    "inertia_tensor_principal_axes",
+    "moment_of_inertia"
+  ],
+  "oscillations": [
+    "coupled_oscillations_normal_modes",
+    "damped_forced_oscillations",
+    "oscillator_phase_space",
+    "potential_equilibrium",
+    "simple_harmonic_oscillator"
+  ],
+  "waves": [
+    "longitudinal_transverse_waves",
+    "wave_equation",
+    "waves_2d_3d"
+  ],
+  "special_relativity": [
+    "lorentz_transformation",
+    "michelson_morley_postulates",
+    "relativity_applications",
+    "time_dilation_length_contraction"
+  ],
+  "particle_dynamics": [
+    "collisions_cm_frame",
+    "system_of_particles_momentum",
+    "variable_mass_systems",
+    "work_energy_conservation"
+  ],
+  "quantum_basics": [
+    "de_broglie_wave_particle",
+    "wavefunction_expectation"
+  ],
+  "ds_python_intro": [
+    "data_science_process",
+    "python_basics"
+  ],
+  "ds_eda_tools": [
+    "data_cleaning_pandas",
+    "matplotlib_plots",
+    "numpy_arrays",
+    "pandas_dataframes",
+    "scikit_learn_workflow"
+  ],
+  "ds_probability_python": [
+    "cdf",
+    "central_limit_theorem",
+    "conditional_probability_bayes",
+    "expectation_variance",
+    "pmf_pdf",
+    "probability_axioms",
+    "probability_inequalities",
+    "simulating_distributions"
+  ],
+  "ds_inferential_statistics": [
+    "chi_square_tests",
+    "confidence_intervals",
+    "ds_population_sample",
+    "hypotheses_errors",
+    "maximum_likelihood",
+    "point_estimation_unbiased",
+    "test_normal_mean"
+  ],
+  "ds_supervised": [
+    "ds_decision_trees",
+    "ds_knn",
+    "ds_linear_regression",
+    "ds_model_evaluation",
+    "ds_naive_bayes"
+  ],
+  "ds_unsupervised": [
+    "ds_dbscan",
+    "ds_gmm",
+    "ds_kmeans",
+    "ds_pca"
+  ],
+  "graphics_pipeline_displays": [
+    "display_devices",
+    "raster_scan_basics",
+    "rendering_pipeline"
+  ],
+  "geometric_transformations": [
+    "homogeneous_coordinates",
+    "projections_vanishing_points",
+    "transforms_2d",
+    "transforms_3d",
+    "viewing_transformation"
+  ],
+  "rasterization": [
+    "aliasing_antialiasing",
+    "bresenham",
+    "dda_line",
+    "polygon_filling",
+    "windowing_clipping"
+  ],
+  "solid_modelling": [
+    "b_rep",
+    "csg_solids",
+    "graph_based_models",
+    "quadtree_octree"
+  ],
+  "curves_surfaces": [
+    "bezier_curves",
+    "curve_continuity",
+    "fractals",
+    "parametric_curves",
+    "surface_modelling"
+  ],
+  "hidden_surface_removal": [
+    "back_face_culling",
+    "bsp_trees",
+    "illumination_models",
+    "painters_algorithm",
+    "scanline_vsd",
+    "z_buffer"
+  ],
+  "dav_intro": [
+    "data_driven_decisions",
+    "dav_preprocessing_tasks"
+  ],
+  "dav_tools": [
+    "r_basics",
+    "tableau_basics"
+  ],
+  "dav_eda": [
+    "chart_choice_principles",
+    "correlation_covariance",
+    "dav_missing_values",
+    "descriptive_statistics",
+    "distributions_outliers",
+    "ggplot2_grammar"
+  ],
+  "dav_statistical_modelling": [
+    "dav_multiple_regression",
+    "dav_simple_regression"
+  ],
+  "dav_supervised": [
+    "dav_decision_trees",
+    "dav_evaluation",
+    "dav_knn",
+    "dav_lda",
+    "dav_logistic_regression",
+    "dav_naive_bayes",
+    "dav_svm"
+  ],
+  "dav_unsupervised": [
+    "dav_case_studies",
+    "dav_cluster_evaluation",
+    "dav_dbscan",
+    "dav_hierarchical",
+    "dav_kmeans"
+  ],
+  "kinematics_of_particles": [
+    "constrained_motion_particles",
+    "curvilinear_rectangular_components",
+    "normal_tangential_components",
+    "polar_cylindrical_motion",
+    "rectilinear_motion_kinematics",
+    "relative_motion_particles",
+    "spherical_space_curvilinear_motion"
+  ],
+  "kinetics_of_particles": [
+    "central_force_conservation",
+    "impact_restitution",
+    "impulse_momentum_particle",
+    "particle_newton_second_law",
+    "work_energy_conservation",
+    "work_variable_force_power"
+  ],
+  "kinetics_of_particle_system": [
+    "angular_momentum_rate_system",
+    "linear_momentum_conservation_system",
+    "system_internal_external_forces",
+    "system_of_particles_momentum"
+  ],
+  "centre_of_gravity_moment_of_inertia": [
+    "cg_composite_bodies",
+    "inertia_tensor_principal_axes",
+    "moment_of_inertia",
+    "product_of_inertia",
+    "radius_of_gyration",
+    "second_moment_of_mass"
+  ],
+  "conservation_euler_eulerian_angles": [
+    "conservation_principle_choice",
+    "euler_equations_application",
+    "euler_equations_rigid",
+    "eulerian_angles_definition",
+    "eulerian_angles_equations_of_motion",
+    "potential_energy_conservation"
+  ],
+  "variational_lagrange_hamilton": [
+    "generalised_coordinates_phase_space",
+    "hamilton_principle",
+    "lagrange_equations",
+    "lagrangian_function",
+    "variational_principle_intro"
+  ],
+  "spring_mass_dashpot_vibration": [
+    "damped_forced_oscillations",
+    "forced_harmonic_response",
+    "free_vibration_damping",
+    "linear_stability_equilibrium",
+    "magnification_amplitude_phase_plots",
+    "sdof_equation_of_motion",
+    "simple_harmonic_oscillator"
+  ],
+  "thermo_systems_zeroth_law": [
+    "thermo_control_volume",
+    "thermo_macro_micro_view",
+    "thermo_processes_cycles",
+    "thermo_states_properties",
+    "zeroth_law_thermal_equilibrium"
+  ],
+  "pure_substance_steam": [
+    "heat_boundary_work",
+    "mollier_diagram_reading",
+    "saturation_phase_change",
+    "steam_quality_wetness",
+    "steam_tables_use"
+  ],
+  "first_law": [
+    "enthalpy_definition",
+    "first_law_closed_applications",
+    "first_law_closed_energy_balance",
+    "first_law_control_volume",
+    "sssf_energy_equation",
+    "usuf_energy_equation"
+  ],
+  "carnot_entropy_second_law": [
+    "carnot_corollaries",
+    "carnot_cycle_efficiency",
+    "clausius_inequality",
+    "entropy_generation_increase",
+    "entropy_property_reversible",
+    "kelvin_planck_clausius_statements"
+  ],
+  "second_law_applications": [
+    "availability_reversible_work",
+    "exergy_destruction",
+    "irreversibility_lost_work",
+    "rankine_cycle_efficiency",
+    "second_law_closed_open_systems",
+    "vapour_compression_cop"
+  ],
+  "thermo_relations_third_law": [
+    "absolute_entropy_reference",
+    "maxwell_relations",
+    "tds_property_relations",
+    "third_law_absolute_zero"
+  ],
+  "ideal_gas_mixtures": [
+    "dalton_partial_pressure",
+    "mixture_composition_fractions",
+    "mixture_u_h_s"
+  ],
+  "psychrometry": [
+    "humidity_ratio_relative",
+    "moist_air_enthalpy",
+    "psychrometric_chart_reading",
+    "psychrometric_processes",
+    "wet_bulb_adiabatic_saturation"
+  ],
+  "fluids_introduction": [
+    "continuum_hypothesis",
+    "fluid_classification",
+    "fluid_density_specific_weight",
+    "newton_viscosity"
+  ],
+  "dimensional_analysis_similitude": [
+    "buckingham_pi_count",
+    "pi_groups_repeating_variables",
+    "similitude_geometric_kinematic_dynamic"
+  ],
+  "fluid_statics": [
+    "buoyancy_floating_stability",
+    "pascal_pressure_variation",
+    "plane_surface_centre_of_pressure",
+    "rigid_body_motion_pressure"
+  ],
+  "fluid_kinematics": [
+    "flow_lines_motion_features",
+    "lagrangian_eulerian",
+    "material_derivative_acceleration"
+  ],
+  "potential_flows": [
+    "basic_flows_superposition",
+    "cylinder_doublet_circulation",
+    "stream_function",
+    "velocity_potential"
+  ],
+  "conservation_equations": [
+    "bernoulli_streamline_energy",
+    "differential_mass_momentum",
+    "integral_energy_equation",
+    "integral_momentum_equation",
+    "reynolds_transport_mass"
+  ],
+  "steady_viscous_internal_flows": [
+    "couette_flow",
+    "hagen_poiseuille_flow",
+    "pipe_head_loss_networks",
+    "plane_poiseuille_flow"
+  ],
+  "boundary_layer_flow": [
+    "blasius_flat_plate_solution",
+    "boundary_layer_separation",
+    "prandtl_boundary_layer_equations",
+    "von_karman_momentum_integral"
+  ],
+  "turbulent_flows": [
+    "prandtl_mixing_length",
+    "rans_reynolds_stress",
+    "turbulence_character",
+    "turbulent_boundary_layer_anatomy"
+  ],
+  "compressible_flows": [
+    "incompressible_limit",
+    "mach_number_regimes",
+    "speed_of_sound_compressibility"
+  ],
+  "laboratory_fluid_measurements": [
+    "centre_of_pressure_measurement",
+    "metacentric_height_measurement",
+    "venturi_orifice_discharge"
+  ],
+  "crystal_imperfections": [
+    "bond_types_metallic_bonding",
+    "dislocation_edge_screw_burgers",
+    "dislocation_generation_frank_read",
+    "point_defects_vacancies_interstitials",
+    "surface_defects_grain_boundaries"
+  ],
+  "deformation_strengthening_mechanisms": [
+    "grain_size_hall_petch",
+    "precipitation_dispersion_strengthening",
+    "slip_systems_crss",
+    "solid_solution_strengthening"
+  ],
+  "phase_diagrams": [
+    "iron_carbon_phase_diagram",
+    "isomorphous_binary_systems",
+    "lever_rule_phase_fractions",
+    "phase_rule_gibbs"
+  ],
+  "principles_of_solidification": [
+    "coring_segregation",
+    "grain_structure_castings",
+    "nucleation_undercooling"
+  ],
+  "heat_treatment_steels_cct": [
+    "bainitic_transformation",
+    "cct_diagrams",
+    "martensitic_transformation",
+    "pearlitic_transformation_lamellar",
+    "tti_isothermal_transformation"
+  ],
+  "hot_cold_working_metals": [
+    "grain_growth_after_recrystallization",
+    "hot_vs_cold_working",
+    "recovery_recrystallization"
+  ],
+  "fracture_fatigue_creep_metals": [
+    "creep_curve_stages",
+    "ductile_brittle_fracture_modes",
+    "fatigue_sn_curve_metals"
+  ],
+  "alloy_tool_stainless_cast_nonferrous": [
+    "alloy_steel_alloying_elements",
+    "cast_iron_graphite_forms",
+    "nonferrous_alloy_families",
+    "stainless_steel_passive_film",
+    "tool_steel_hot_hardness"
+  ],
+  "non_metals_new_materials": [
+    "band_gap_electronic_2d_materials",
+    "ceramic_bonding_brittleness",
+    "composite_rule_of_mixtures",
+    "polymer_thermoplastic_thermoset"
+  ],
+  "lab_list_of_experiments": [
+    "charpy_impact_transition",
+    "grain_size_phase_fraction_micrographs",
+    "hardness_scales_conversion",
+    "haz_welded_steel_microstructure",
+    "tensile_yield_uts_elongation",
+    "torsion_shear_strength_test"
+  ],
+  "kinematic_chains_mobility": [
+    "grashof_criterion_four_bar",
+    "kinematic_pair_types",
+    "mobility_kutzbach_gruebler"
+  ],
+  "graphical_kinematic_analysis": [
+    "acceleration_polygon_method",
+    "coriolis_acceleration_sliding",
+    "graphical_displacement_positions",
+    "instantaneous_centres_kennedy",
+    "relative_velocity_link_points",
+    "velocity_polygon_method"
+  ],
+  "analytical_kinematic_analysis": [
+    "analytical_position_four_bar",
+    "analytical_velocity_acceleration",
+    "loop_closure_vector_equations",
+    "spatial_rotation_matrices_links"
+  ],
+  "synthesis_of_mechanisms": [
+    "function_generation_synthesis",
+    "motion_generation_precision_positions",
+    "path_generation_coupler_curve"
+  ],
+  "special_mechanisms_steering_hooke": [
+    "ackermann_steering_geometry",
+    "double_hookes_joint_uniform_speed",
+    "hookes_joint_velocity_ratio"
+  ],
+  "cams": [
+    "analytical_cam_profile",
+    "cam_classification",
+    "cam_pressure_angle",
+    "cam_terminology",
+    "follower_motion_types",
+    "graphical_cam_profile"
+  ],
+  "gear_trains": [
+    "epicyclic_gear_train_tabular",
+    "epicyclic_torque_train_value",
+    "gearbox_speed_ratio_design",
+    "reverted_gear_train",
+    "simple_compound_gear_train_ratio"
+  ],
+  "force_analysis_friction_joints": [
+    "disk_bearing_friction",
+    "dynamic_force_dalembert",
+    "friction_circle_pin_joint",
+    "static_force_analysis_linkage",
+    "transmission_angle_force"
+  ],
+  "balancing_gyroscope": [
+    "gyroscopic_couple_vehicles",
+    "gyroscopic_motion",
+    "reciprocating_primary_shaking",
+    "reciprocating_secondary_shaking",
+    "rotating_mass_dynamic_balance",
+    "rotating_mass_static_balance"
+  ],
+  "conduction": [
+    "conduction_fourier_law_1d",
+    "conduction_resistance_network",
+    "conduction_shape_factor_2d3d",
+    "fin_efficiency_effectiveness",
+    "fin_temperature_heat_loss",
+    "lumped_capacitance_biot",
+    "semi_infinite_solid_surface_heating",
+    "transient_conduction_plane_wall"
+  ],
+  "convection": [
+    "convection_dimensionless_groups",
+    "convection_newton_cooling",
+    "forced_convection_external",
+    "forced_convection_internal",
+    "free_convection_grashof",
+    "hydrodynamic_boundary_layer",
+    "prandtl_boundary_layer_equations",
+    "thermal_boundary_layer"
+  ],
+  "heat_exchangers": [
+    "hx_effectiveness_ntu",
+    "hx_lmtd_method",
+    "hx_overall_heat_transfer_coefficient"
+  ],
+  "radiation": [
+    "emissivity_absorptivity",
+    "kirchhoff_law_radiation",
+    "planck_spectral_emission",
+    "radiant_exchange_black_surfaces",
+    "radiation_network_analysis",
+    "stefan_boltzmann_law",
+    "view_factor"
+  ],
+  "phase_change": [
+    "critical_heat_flux",
+    "dropwise_condensation",
+    "filmwise_condensation",
+    "pool_boiling_regimes"
+  ],
+  "mass_transfer": [
+    "binary_species_composition",
+    "ficks_law_diffusion",
+    "heat_mass_transfer_analogy",
+    "molecular_diffusion_mechanism",
+    "species_diffusion_stagnant_film"
+  ],
+  "heat_transfer_lab": [
+    "lab_boiling_condensation",
+    "lab_conductivity_solids_liquids",
+    "lab_convection_coefficients",
+    "lab_double_pipe_exchanger",
+    "lab_emissivity_measurement",
+    "lab_shell_tube_exchanger"
+  ],
+  "stress_as_tensor": [
+    "strain_compatibility_relations",
+    "strain_tensor_components",
+    "stress_equilibrium_equations",
+    "stress_tensor_cauchy"
+  ],
+  "constitutive_relations_failure_theories": [
+    "generalised_hookes_law_isotropic",
+    "rankine_max_normal_stress",
+    "tresca_max_shear_theory",
+    "von_mises_distortion_energy"
+  ],
+  "stress_strain_tensor_properties": [
+    "airy_stress_function",
+    "elasticity_solution_uniqueness",
+    "plane_stress_plane_strain",
+    "principal_stresses_strains",
+    "stress_strain_invariants"
+  ],
+  "polar_coordinates_2d_problems": [
+    "rotating_disks_cylinders_stress",
+    "thick_cylinder_lame",
+    "thin_walled_cylinder_stress"
+  ],
+  "torsion_circular_noncircular_bars": [
+    "hollow_thin_tube_torsion",
+    "noncircular_section_torsion",
+    "saint_venant_prandtl_torsion",
+    "shaft_cutout_torsion",
+    "torsion_circular_shafts"
+  ],
+  "beam_bending_advanced": [
+    "curved_beam_bending_stress",
+    "flexure_composite_pure_bending",
+    "shear_flow_shear_centre",
+    "unsymmetrical_bending_stress"
+  ],
+  "elastic_stability_buckling": [
+    "beam_column_bent_buckling",
+    "euler_column_buckling",
+    "mechanism_buckling"
+  ],
+  "energy_methods": [
+    "castigliano_reciprocity",
+    "strain_energy_axial_torsion",
+    "strain_energy_bending",
+    "strain_energy_transverse_shear"
+  ],
+  "contact_stresses": [
+    "contact_deflection_point_line",
+    "contact_surface_geometry",
+    "hertz_contact_stress"
+  ],
+  "stress_concentration_plate_hole": [
+    "finite_width_hole_correction",
+    "hole_peak_stress_kt3",
+    "hole_plate_stress_distribution"
+  ],
+  "plate_theory_kirchhoff": [
+    "kirchhoff_plate_assumptions",
+    "plate_biharmonic_equation",
+    "plate_moments_curvature"
+  ],
+  "measurement_fundamentals": [
+    "measurement_standards_traceability",
+    "measurement_system_elements",
+    "signal_types_analog_digital"
+  ],
+  "static_performance_characteristics": [
+    "static_accuracy_precision",
+    "static_resolution_range",
+    "static_sensitivity_linearity_hysteresis"
+  ],
+  "dynamic_performance_instrument_types": [
+    "first_order_time_constant",
+    "instrument_transfer_function",
+    "second_order_natural_damping",
+    "zero_order_static_gain"
+  ],
+  "standard_input_response": [
+    "impulse_response_instrument",
+    "magnification_amplitude_phase_plots",
+    "ramp_response_steady_error",
+    "step_response_instrument"
+  ],
+  "treatment_of_uncertainties": [
+    "error_classification_systematic_random",
+    "repeated_readings_statistics",
+    "uncertainty_propagation_expression"
+  ],
+  "displacement_velocity_force_measurement": [
+    "angular_speed_sensing",
+    "force_load_cell_measurement",
+    "linear_displacement_sensing"
+  ],
+  "strain_torque_pressure_temperature_flow": [
+    "pressure_sensing_transducers",
+    "strain_torque_gauge_bridge",
+    "temperature_thermocouple_rtd",
+    "venturi_orifice_discharge"
+  ],
+  "metrology": [
+    "cmm_point_measurement",
+    "gear_tooth_thickness_profile",
+    "straightness_flatness_alignment",
+    "surface_roughness_measurement",
+    "thread_three_wire_measurement"
+  ],
+  "digitisation_data_acquisition": [
+    "aliasing_anti_aliasing",
+    "analog_to_digital_conversion",
+    "sampling_rate_nyquist"
+  ],
+  "spectral_analysis_fft": [
+    "dft_sampled_signal",
+    "fft_frequency_spectrum",
+    "spectral_leakage_windowing"
+  ],
+  "internet_of_things_sensing": [
+    "iot_measurement_node_components",
+    "sensor_wireless_transmission",
+    "signal_recovery_from_samples"
+  ],
+  "laboratory_sensor_calibration": [
+    "accelerometer_vibration_measurement",
+    "calibrate_strain_gauge_known_loads",
+    "calibrate_thermocouple_reference"
+  ],
+  "data_and_evaluating_data": [
+    "array_data_management",
+    "statistical_visualisation",
+    "summary_statistics_central_dispersion"
+  ],
+  "distributions": [
+    "normal_distribution",
+    "poisson_distribution",
+    "uniform_exponential",
+    "weibull_distribution"
+  ],
+  "distribution_fitting_confidence_intervals": [
+    "chi_square_tests",
+    "confidence_intervals",
+    "distribution_fitting_to_data"
+  ],
+  "random_variates": [
+    "halton_quasi_random_sequence",
+    "pseudorandom_number_generation",
+    "uniform_normal_random_variates"
+  ],
+  "me_regression": [
+    "least_squares",
+    "linear_fit_evaluation",
+    "linear_regression_model"
+  ],
+  "optimization_tools": [
+    "optimisation_methods_local_global",
+    "optimisation_objective_constraints",
+    "optimisation_result_evaluation"
+  ],
+  "experimental_data_analysis": [
+    "error_classification_systematic_random",
+    "static_accuracy_precision",
+    "uncertainty_propagation_expression"
+  ],
+  "fundamentals_of_machine_learning": [
+    "artificial_neuron_network",
+    "mlp_training_backpropagation",
+    "overfitting_confronting",
+    "supervised_learning_tasks"
+  ],
+  "deep_learning_clustering_case_studies": [
+    "cnn_deep_learning",
+    "kmeans_clustering",
+    "knn_classification",
+    "ml_case_studies_mechanical"
+  ],
+  "limits_fits_tolerances": [
+    "fit_clearance_interference",
+    "hole_shaft_basis_systems",
+    "limits_tolerance_grades"
+  ],
+  "principles_mechanical_design": [
+    "factor_of_safety_design",
+    "fracture_wear_failure_design",
+    "material_selection_design",
+    "strength_rigidity_design"
+  ],
+  "stress_concentration_design_fatigue": [
+    "endurance_limit_marin_factors",
+    "fatigue_stress_concentration_kf",
+    "goodman_fluctuating_stress",
+    "sn_curve_endurance_limit",
+    "stress_concentration_factor_kt"
+  ],
+  "bolted_welded_joints": [
+    "bolt_preload_joint_stiffness",
+    "bolted_joint_external_load",
+    "fillet_weld_stress",
+    "welded_joint_bending_torsion"
+  ],
+  "shafts": [
+    "shaft_combined_bending_torsion",
+    "shaft_fatigue_design",
+    "torsion_circular_shafts"
+  ],
+  "keys": [
+    "key_shear_crushing_design",
+    "key_size_selection",
+    "keyway_stress_concentration"
+  ],
+  "clutches": [
+    "clutch_uniform_pressure_uniform_wear",
+    "cone_clutch_torque",
+    "friction_clutch_torque_capacity"
+  ],
+  "brakes": [
+    "band_brake_torque",
+    "brake_heat_generation",
+    "internal_expanding_shoe_brake"
+  ],
+  "springs": [
+    "helical_spring_deflection_stiffness",
+    "helical_spring_stress_wahl",
+    "leaf_spring_bending_stress"
+  ],
+  "gears": [
+    "gear_dynamic_load_buckingham",
+    "gear_surface_wear_endurance",
+    "gear_tooth_bending_lewis",
+    "spur_gear_tooth_forces"
+  ],
+  "bearing_lubrication": [
+    "lubrication_regimes_stribeck",
+    "rolling_bearing_life_rating",
+    "rolling_bearing_selection"
+  ],
+  "laboratory_design_tribology": [
+    "gearbox_subassembly_design",
+    "screw_jack_design",
+    "tribology_friction_wear_test"
+  ],
+  "moulding_materials_patterns": [
+    "moulding_sand_requirements",
+    "pattern_types_allowances",
+    "sand_testing"
+  ],
+  "casting_processes": [
+    "die_casting_gravity_pressure",
+    "expendable_mould_casting",
+    "special_casting_processes"
+  ],
+  "solidification_of_casting": [
+    "coring_segregation",
+    "grain_growth_solidification",
+    "nucleation_undercooling",
+    "solidification_heat_transfer_phase_change"
+  ],
+  "gating_risering_systems": [
+    "casting_terminology_flask",
+    "fluidity_risers_chills_chaplets",
+    "sprue_runner_gate_design"
+  ],
+  "casting_defects_remedies": [
+    "gas_shrinkage_defects",
+    "misrun_cold_shut_hot_tear",
+    "sand_related_casting_defects"
+  ],
+  "fusion_welding": [
+    "arc_welding_power_characteristics",
+    "electroslag_thermit_gas_welding",
+    "mig_tig_principles",
+    "mmaw_saw_principles",
+    "resistance_seam_spot_projection_welding"
+  ],
+  "solid_state_welding": [
+    "diffusion_adhesive_welding",
+    "friction_welding_principle",
+    "ultrasonic_explosive_welding"
+  ],
+  "brazing_unconventional_welding": [
+    "brazing_soldering_filler_metals",
+    "electron_beam_welding",
+    "laser_beam_welding"
+  ],
+  "joining_selection_defects_testing": [
+    "joining_process_selection",
+    "weld_defects_causes",
+    "weld_inspection_testing"
+  ],
+  "bulk_deformation_processes": [
+    "bulk_forging_rolling_swaging",
+    "bulk_load_slab_method",
+    "drawing_extrusion_processes",
+    "metal_forming_defects",
+    "plastic_deformation_flow_stress"
+  ],
+  "sheet_metal_forming_operations": [
+    "blanking_punching",
+    "sheet_bending_deep_drawing_spinning",
+    "sheet_metal_load_analysis"
+  ],
+  "powder_metallurgy": [
+    "metal_powder_production_properties",
+    "powder_blending_compaction",
+    "powder_metallurgy_applications",
+    "powder_sintering"
+  ],
+  "cad_transformations_curves_surfaces": [
+    "cad_2d_3d_transformations",
+    "cad_bezier_curves",
+    "cad_bspline_curves",
+    "cad_surface_patches"
+  ],
+  "fem_model_and_mesh": [
+    "fem_element_types",
+    "fem_mesh_quality",
+    "fem_model_chunking",
+    "fem_solid_model_creation"
+  ],
+  "fem_analysis_types_and_convergence": [
+    "fem_dynamic_transient_response",
+    "fem_electromagnetic_acoustic_analysis",
+    "fem_error_convergence",
+    "fem_static_structural",
+    "fem_substructuring_condensation",
+    "fem_thermal_analysis"
+  ],
+  "cfd_method_and_codes": [
+    "cfd_discretisation_methods",
+    "cfd_governing_equations_boundary_conditions",
+    "cfd_grid_generation",
+    "cfd_laminar_turbulent_heat_transfer_codes",
+    "cfd_postprocessing_validation_grid_independence",
+    "cfd_solution_schemes_solvers"
+  ],
+  "approximation_and_errors": [
+    "error_propagation_arithmetic",
+    "round_off_error_binary",
+    "truncation_error_series"
+  ],
+  "direct_linear_systems": [
+    "cramers_rule_small_systems",
+    "gauss_elimination_pivoting",
+    "lu_decomposition_inversion"
+  ],
+  "iterative_linear_systems": [
+    "eigenvalues_power_method",
+    "jacobi_gauss_seidel_iteration",
+    "sor_relaxation_factor"
+  ],
+  "algebraic_equations_roots": [
+    "bisection_method",
+    "fixed_point_iteration",
+    "newton_raphson_method",
+    "regula_falsi_method",
+    "secant_method"
+  ],
+  "numerical_differentiation_integration": [
+    "composite_trapezoid_simpson",
+    "difference_error_analysis",
+    "finite_difference_formulae",
+    "gauss_quadrature"
+  ],
+  "regression_interpolation": [
+    "cubic_spline_interpolation",
+    "linear_regression_least_squares",
+    "newton_difference_interpolation",
+    "total_least_squares"
+  ],
+  "ode_initial_value_problems": [
+    "euler_forward_method",
+    "ivp_systems_multivariable",
+    "predictor_corrector_method",
+    "runge_kutta_fourth_order",
+    "stiff_odes_stability"
+  ],
+  "ode_boundary_value_problems": [
+    "finite_difference_bvp",
+    "shooting_method",
+    "sor_boundary_value"
+  ],
+  "vapour_power_cycles": [
+    "cogeneration_fuel_utilisation",
+    "rankine_cycle_efficiency",
+    "regenerative_feedwater_heating",
+    "reheat_rankine_cycle"
+  ],
+  "steam_turbines": [
+    "impulse_reaction_stages",
+    "steam_nozzle_exit_velocity",
+    "steam_turbine_efficiency",
+    "steam_velocity_triangles",
+    "velocity_pressure_compounding"
+  ],
+  "refrigeration_psychrometry": [
+    "carnot_refrigeration_cop",
+    "psychrometric_processes",
+    "refrigerant_properties",
+    "vapour_compression_cop"
+  ],
+  "gas_power_cycles": [
+    "axial_turbine_blade_work",
+    "brayton_cycle_efficiency",
+    "combined_gas_steam_cycle",
+    "gas_turbine_intercooling_reheat",
+    "gas_turbine_regeneration",
+    "turbojet_turbofan_thrust"
+  ],
+  "ic_engines": [
+    "air_standard_cycles",
+    "engine_combustion_injection",
+    "engine_efficiencies_sfc",
+    "engine_emissions",
+    "ic_engine_classification",
+    "mep_torque_power",
+    "real_engine_cycles"
+  ],
+  "compressors": [
+    "axial_compressor_stage_loading",
+    "centrifugal_compressor_work_slip",
+    "compressor_surge_stall",
+    "reciprocating_compressor_work"
+  ],
+  "hydraulic_turbines": [
+    "francis_turbine_design",
+    "kaplan_turbine_design",
+    "pelton_wheel_work",
+    "turbine_specific_speed"
+  ],
+  "centrifugal_reciprocating_pumps": [
+    "centrifugal_pump_head_power",
+    "npsh_cavitation_pumps",
+    "pump_characteristic_curves",
+    "reciprocating_pump_slip_power"
+  ],
+  "turbomachinery_lab_testing": [
+    "impact_of_jet_force",
+    "pump_performance_test",
+    "turbine_performance_test"
+  ],
+  "fundamentals_of_system": [
+    "first_order_time_constant",
+    "free_vibration_damping",
+    "magnification_amplitude_phase_plots",
+    "second_order_natural_damping",
+    "zero_order_static_gain"
+  ],
+  "transfer_function_responses": [
+    "instrument_transfer_function",
+    "motion_sensor_transfer_functions",
+    "sdof_forced_transfer_function",
+    "shaft_whirling_critical_speed",
+    "vibration_isolation_transmissibility"
+  ],
+  "feedback_system_block_diagrams": [
+    "block_diagram_signal_flow",
+    "pid_application_control_system",
+    "pid_controller_introduction",
+    "state_space_model_representation"
+  ],
+  "stability_analysis_controller_design": [
+    "bode_diagram_construction",
+    "lead_lag_compensator_design",
+    "nyquist_stability_criterion",
+    "pi_pd_controller_design",
+    "root_locus_construction",
+    "routh_hurwitz_relative_stability"
+  ],
+  "passive_two_multi_dof_systems": [
+    "coordinate_coupling_two_dof",
+    "flexibility_matrix_multi_dof",
+    "multi_dof_forced_harmonic",
+    "reciprocity_theorem_flexibility",
+    "stiffness_matrix_multi_dof",
+    "vibration_absorber_tuned"
+  ],
+  "normal_mode_vibration_summation": [
+    "coupled_oscillations_normal_modes",
+    "modal_matrix_decoupling",
+    "mode_shape_orthogonality",
+    "natural_frequencies_mode_shapes",
+    "normal_mode_summation"
+  ],
+  "state_space_control": [
+    "controllability_test",
+    "observability_test",
+    "state_feedback_pole_placement",
+    "state_space_stability_eigenvalues"
+  ],
+  "control_lab_experiments": [
+    "daq_sensor_signal_acquisition",
+    "free_decay_damping_natural_frequency",
+    "inverted_pendulum_state_feedback",
+    "magnetic_levitation_control",
+    "plc_ladder_logic_sequencing",
+    "servomotor_position_control",
+    "system_identification_from_data"
+  ],
+  "metal_cutting_fundamentals": [
+    "cutting_temperature_causes_control",
+    "cutting_tool_materials",
+    "machinability_measures",
+    "merchant_circle_cutting_forces",
+    "orthogonal_cutting_chip_formation",
+    "taylor_tool_life_economics",
+    "tool_failure_wear_modes",
+    "tool_geometry_ors_asa"
+  ],
+  "machine_tool_classification_surface_generation": [
+    "classification_machine_tools",
+    "generatrix_directrix_surface_generation",
+    "primary_secondary_motions"
+  ],
+  "machine_tool_operations": [
+    "drilling_setting_operations",
+    "gear_cutting_machines",
+    "grinding_setting_operations",
+    "lathe_setting_operations",
+    "milling_setting_operations",
+    "reciprocating_shaper_planer_broaching"
+  ],
+  "machine_tool_mechanisms": [
+    "pawl_ratchet_indexing_mechanism",
+    "quick_return_mechanism",
+    "thread_cutting_mechanism"
+  ],
+  "finishing_cnc_machine_tools": [
+    "cnc_drives_feedback",
+    "cnc_machine_principle",
+    "honing_lapping_finish"
+  ],
+  "tooling": [
+    "clamping_principles",
+    "drill_jig_design",
+    "fixture_design",
+    "workpiece_location_321"
+  ],
+  "unconventional_machining": [
+    "abrasive_jet_awj_machining",
+    "ecm_principle_parameters_mrr",
+    "edm_principle_parameters_mrr",
+    "laser_electron_beam_machining",
+    "usm_principle_parameters_mrr"
+  ],
+  "plastics_manufacturing": [
+    "blow_moulding_thermoforming",
+    "fff_printing",
+    "injection_moulding",
+    "plastic_properties_processing",
+    "polymer_extrusion"
+  ],
+  "machining_laboratory_work": [
+    "drill_bit_resharpening",
+    "single_point_tool_grinding_lab",
+    "turning_forces_temperature_measurement",
+    "usm_edm_parameter_experiments",
+    "wedm_surface_grinding_experiment"
+  ],
+  "introduction_ie_or": [
+    "ie_history_scope",
+    "or_modelling_method",
+    "organisation_theory_structure"
+  ],
+  "product_design_development": [
+    "product_design_principles_tolerance",
+    "product_life_cycle",
+    "standardisation_simplification"
+  ],
+  "engineering_economy_costing": [
+    "break_even_elasticity",
+    "cost_elements_depreciation",
+    "job_evaluation_wage_incentives"
+  ],
+  "production_planning_control": [
+    "aggregate_master_scheduling",
+    "forecast_causal_time_series",
+    "forecast_smoothing_trend_seasonality",
+    "mrp_mrp2_erp_cim",
+    "push_pull_lean_jit"
+  ],
+  "inventory_control": [
+    "eoq_epq_quantity_discounts",
+    "inventory_functions_costs_abc_ved",
+    "perpetual_periodic_control"
+  ],
+  "work_study_productivity": [
+    "method_study_motion_economy",
+    "productivity_measurement",
+    "taylor_gilbreth_scientific_management"
+  ],
+  "work_measurement_ergonomics": [
+    "ergonomics_objectives_types",
+    "learning_curve",
+    "time_study_standard_time",
+    "work_sampling_pmts"
+  ],
+  "facility_design": [
+    "assembly_line_balancing",
+    "facility_location_evaluation",
+    "plant_layout_process_charts"
+  ],
+  "reliability_maintenance": [
+    "maintenance_policies_tpm",
+    "reliability_availability_mtbf",
+    "system_reliability_models"
+  ],
+  "quality_engineering": [
+    "control_charts_capability",
+    "quality_dimensions_costs_loss",
+    "six_sigma_tqm_iso"
+  ],
+  "linear_integer_programming": [
+    "integer_programming_branch_bound",
+    "lp_formulation_graphical",
+    "simplex_dual_simplex_sensitivity",
+    "transportation_assignment"
+  ],
+  "network_models_queuing": [
+    "kruskal_mst",
+    "markovian_queue_models",
+    "pert_cpm_critical_path",
+    "prim_mst"
+  ],
+  "technical_writing_abstracts": [
+    "abstract_extended_formats_templates",
+    "technical_heading_organization",
+    "technical_intro_conclusion_writing",
+    "technical_title_writing"
+  ],
+  "technical_writing_craft": [
+    "citation_referencing_standards",
+    "clear_concise_writing_pitfalls",
+    "technical_draft_revision",
+    "technical_grammar_style_editing"
+  ],
+  "technical_presentations": [
+    "audience_analysis_technical",
+    "audience_engagement_strategies",
+    "handling_questions_feedback",
+    "public_speaking_technical",
+    "technical_slide_design",
+    "technical_talk_structure"
+  ],
+  "technical_writing_specialized_topic": [
+    "specialized_abstract_extended_writing",
+    "specialized_topic_scoping",
+    "specialized_writeup_revision"
+  ],
+  "technical_presentation_specialized_topic": [
+    "specialized_talk_delivery",
+    "specialized_talk_feedback_revision",
+    "specialized_talk_structure"
+  ],
+  "tribology_introduction": [
+    "surface_engineering_need",
+    "tribology_economic_benefits",
+    "tribology_history_significance"
+  ],
+  "surface_characteristics": [
+    "real_contact_rough_surfaces",
+    "surface_roughness_measurement",
+    "surface_topography_roughness_origin"
+  ],
+  "friction_mechanisms": [
+    "adhesion_abrasion_friction_theories",
+    "dry_friction",
+    "friction_coefficient_test_interpretation",
+    "rolling_friction_contact_deformation",
+    "stick_slip_motion"
+  ],
+  "wear_modes": [
+    "abrasive_wear_two_three_body",
+    "adhesive_wear_archard",
+    "chemical_wear_corrosive_oxidative",
+    "delamination_wear_subsurface_cracks",
+    "erosive_wear_particle_impact",
+    "fretting_wear_oscillatory_slip",
+    "wear_mechanism_maps"
+  ],
+  "lubrication_and_lubricants": [
+    "boundary_mixed_lubrication",
+    "ehl_film_thickness",
+    "hydrodynamic_film_reynolds",
+    "lubricant_additives",
+    "lubricant_types_properties",
+    "viscosity_temperature_pressure"
+  ],
+  "tribology_applications": [
+    "hard_coatings_wear_resistance",
+    "journal_bearing_film_design",
+    "rolling_contact_fatigue_pitting",
+    "sliding_contact_low_wear_design",
+    "soft_coatings_solid_lubricants",
+    "surface_treatment_texture_selection"
+  ],
+  "cfd_concepts_governing_equations": [
+    "cfd_boundary_conditions_flow",
+    "cfd_method_criteria",
+    "cfd_solution_steps",
+    "cfd_solution_techniques_tradeoffs",
+    "differential_mass_momentum",
+    "navier_stokes_newtonian_flow",
+    "pde_classification_elliptic_parabolic_hyperbolic",
+    "pde_physical_behaviour"
+  ],
+  "fdm_method": [
+    "difference_error_analysis",
+    "fdm_explicit_scheme",
+    "fdm_implicit_scheme",
+    "fdm_steady_linear_system",
+    "fdm_thomas_direct_solver",
+    "fdm_unsteady_discretisation",
+    "fdm_von_neumann_stability",
+    "jacobi_gauss_seidel_iteration"
+  ],
+  "fvm_method": [
+    "fvm_control_volume_balance",
+    "fvm_convection_peclet",
+    "fvm_convection_schemes",
+    "fvm_diffusion_flux",
+    "fvm_simple_algorithm",
+    "fvm_simple_family_variants",
+    "fvm_staggered_grid",
+    "fvm_unsteady_terms"
+  ],
+  "introduction_vehicle_dynamics": [
+    "power_limited_acceleration",
+    "traction_limited_acceleration",
+    "vehicle_axle_loads_accelerating",
+    "vehicle_axle_loads_parked",
+    "vehicle_coordinate_systems"
+  ],
+  "tire_models": [
+    "tire_construction_terminology",
+    "tire_lateral_force_slip_angle",
+    "tire_longitudinal_force_slip"
+  ],
+  "aerodynamic_effects": [
+    "aero_drag_coefficient_frontal_area",
+    "aero_drag_force",
+    "aero_wake_flow_separation"
+  ],
+  "braking_performance": [
+    "braking_constant_deceleration",
+    "braking_wheel_lock_traction_limit",
+    "braking_wind_resistance_deceleration"
+  ],
+  "steering_cornering": [
+    "ackermann_steering_geometry",
+    "steady_cornering_understeer",
+    "steering_geometry_error",
+    "steering_system_model"
+  ],
+  "suspension_ride": [
+    "active_suspension_control",
+    "quarter_car_suspension_model",
+    "roll_center_analysis",
+    "suspension_types_solid_independent"
+  ],
+  "rider_excitation_comfort": [
+    "human_vibration_comfort_limits",
+    "road_input_base_excitation",
+    "vibration_isolation_transmissibility"
+  ],
+  "rollover": [
+    "quasi_static_rollover_rigid",
+    "quasi_static_rollover_suspended",
+    "tripping_rollover_standards",
+    "yaw_roll_transient_rollover"
+  ],
+  "introduction_math_modelling_cad": [
+    "cad_overview_applications",
+    "geometric_model_types",
+    "math_modelling_importance"
+  ],
+  "coordinate_systems_transformations": [
+    "cad_2d_3d_transformations",
+    "composite_transformations",
+    "homogeneous_point_coordinates"
+  ],
+  "curves_in_cad": [
+    "cad_bezier_curves",
+    "cad_bspline_curves",
+    "nurbs_curves",
+    "parametric_polynomial_curves"
+  ],
+  "me_surface_modelling": [
+    "cad_surface_patches",
+    "parametric_surface_representation",
+    "surface_surface_intersection"
+  ],
+  "me_solid_modelling": [
+    "brep_representation",
+    "csg_boolean_operations",
+    "euler_operators"
+  ],
+  "geometric_interrogation": [
+    "curve_surface_fitting",
+    "distance_angle_surface_evaluation",
+    "intersection_algorithms"
+  ],
+  "numerical_methods_cad": [
+    "composite_trapezoid_simpson",
+    "finite_difference_formulae",
+    "gauss_elimination_pivoting",
+    "gradient_optimisation",
+    "newton_raphson_method"
+  ],
+  "advanced_curve_surface_modelling": [
+    "implicit_surfaces",
+    "mesh_generation_smoothing",
+    "subdivision_surfaces"
+  ],
+  "computer_graphics_cad": [
+    "lighting_shading_models",
+    "projection_hidden_surface_removal",
+    "raster_scan_conversion"
+  ],
+  "hydel_power_plants": [
+    "hydel_plant_layout",
+    "hydel_power_output",
+    "turbine_specific_speed"
+  ],
+  "steam_nuclear_power_plants": [
+    "fission_chain_reaction",
+    "nuclear_plant_steam_cycle",
+    "rankine_cycle_efficiency",
+    "reactor_moderator_coolant_control",
+    "reactor_types_water_cooled",
+    "steam_plant_layout"
+  ],
+  "gas_diesel_power_plants": [
+    "brayton_cycle_efficiency",
+    "diesel_plant_layout",
+    "gas_turbine_plant_layout"
+  ],
+  "plant_energy_exergy_economics": [
+    "exergy_destruction",
+    "load_capacity_factors",
+    "plant_cost_of_generation"
+  ],
+  "solar_energy_applications": [
+    "flat_plate_collector_water_heating",
+    "solar_pv_cell_operation",
+    "solar_radiation_daily_seasonal"
+  ],
+  "wind_ocean_geothermal_biomass": [
+    "biomass_fuel_conversion",
+    "geothermal_flash_steam_plant",
+    "ocean_thermal_energy_conversion",
+    "tidal_wave_energy",
+    "wind_power_betz_limit"
+  ],
+  "energy_conversion_principles_types": [
+    "direct_indirect_energy_conversion",
+    "energy_conversion_chain_limits",
+    "generator_electromechanical_conversion"
+  ],
+  "renewable_exergy_carbon_footprint": [
+    "carbon_emissions_per_kwh",
+    "life_cycle_carbon_footprint",
+    "solar_collector_exergy"
+  ],
+  "fem_basic_concepts": [
+    "fem_variational_formulation",
+    "fem_weak_and_bilinear_forms",
+    "fem_weighted_residual_galerkin"
+  ],
+  "fem_one_dimensional_problems": [
+    "fem_1d_solid_heat_fluid",
+    "fem_assembly_global_stiffness",
+    "fem_linear_quadratic_shape_functions",
+    "fem_penalty_multipoint_bcs",
+    "fem_second_order_1d_bvp"
+  ],
+  "fem_trusses_beams_frames": [
+    "fem_euler_bernoulli_beam_element",
+    "fem_frame_element",
+    "fem_plane_truss_element",
+    "fem_truss_stress_thermal"
+  ],
+  "fem_eigenvalue_time_dependent": [
+    "fem_eigenvalue_formulation",
+    "fem_semidiscrete_models",
+    "fem_time_approximation_schemes",
+    "fem_time_step_stability"
+  ],
+  "fem_two_dimensional_problems": [
+    "fem_constant_strain_triangle",
+    "fem_error_convergence",
+    "fem_isoparametric_elements",
+    "fem_single_variable_2d",
+    "gauss_quadrature"
+  ],
+  "fem_scalar_field_problems": [
+    "fem_essential_bcs_2d",
+    "fem_heat_conduction_thin_fins",
+    "fem_potential_flow",
+    "fem_torsion_prandtl"
+  ],
+  "fem_elasticity_viscous_flow": [
+    "fem_lmm_pm_incompressibility",
+    "fem_velocity_pressure_formulation",
+    "generalised_hookes_law_isotropic",
+    "plane_stress_plane_strain",
+    "strain_tensor_components"
+  ],
+  "refrigerants_overview": [
+    "common_refrigerant_families",
+    "refrigerant_classification_nomenclature",
+    "refrigerant_environmental_impact",
+    "refrigerant_properties"
+  ],
+  "refrigeration_systems": [
+    "air_refrigeration_reversed_brayton",
+    "thermoelectric_refrigeration_peltier",
+    "vapour_absorption_refrigeration",
+    "vapour_compression_cop"
+  ],
+  "capacity_control_techniques": [
+    "capacity_cylinder_loading",
+    "capacity_hot_gas_bypass",
+    "capacity_suction_gas_throttling"
+  ],
+  "cryogenics_introduction_properties": [
+    "cryogen_properties_common_fluids",
+    "cryogen_ts_diagram",
+    "cryogenic_temperature_applications",
+    "helium_isotopes_superfluid"
+  ],
+  "gas_liquefaction_systems": [
+    "ideal_liquefaction_cycle",
+    "jt_adiabatic_expansion_real_gas",
+    "linde_hampson_liquefier",
+    "liquefaction_low_temperature_production"
+  ],
+  "gas_separation_storage_transport": [
+    "cryogen_storage_transport",
+    "gas_separation_basics",
+    "ideal_gas_separation_system"
+  ],
+  "cryocoolers": [
+    "cryocooler_classification_applications",
+    "cryocooler_comparison",
+    "gm_cryocooler",
+    "pulse_tube_cryocooler",
+    "stirling_cryocooler"
+  ],
+  "cryogenic_insulation_vacuum": [
+    "cryogenic_insulation_types",
+    "heat_leak_cryogenic_vessel",
+    "vacuum_technology_basics"
+  ],
+  "composite_introduction_definitions": [
+    "composite_advantages_limitations",
+    "composite_classification_matrix_reinforcement",
+    "composite_definition_constituents"
+  ],
+  "composite_constituent_materials": [
+    "fibre_reinforcement_materials",
+    "lamina_laminate_layup_ply_orientation",
+    "polymer_thermoplastic_thermoset"
+  ],
+  "composite_micromechanics": [
+    "composite_rule_of_mixtures",
+    "fibre_matrix_load_transfer_shear",
+    "matrix_fibre_property_roles",
+    "micromechanics_stiffness_strength"
+  ],
+  "composite_laminae_mechanics": [
+    "lamina_behaviour_material_axes",
+    "orthotropic_stress_strain_indicial",
+    "plane_stress_off_axis_transformation"
+  ],
+  "composite_laminated_plates": [
+    "hygrothermal_laminate_curvature",
+    "kirchhoff_plate_assumptions",
+    "laminate_bending_buckling_vibration",
+    "laminate_force_moment_abd",
+    "laminate_symmetry_classification"
+  ],
+  "composite_strength_failure": [
+    "failure_theory_comparison_survivability",
+    "max_strain_criterion_lamina",
+    "max_stress_criterion_lamina",
+    "tsai_hill_tsai_wu_interactive"
+  ],
+  "composite_open_mould_curing": [
+    "autoclave_curing_cycle",
+    "dsc_cure_monitoring",
+    "hand_spray_wet_layup_bagging"
+  ],
+  "composite_closed_mould_recycling_hybrids": [
+    "composite_recycling_methods",
+    "filament_winding_hollow_parts",
+    "hybrid_composites_two_fibres",
+    "pultrusion_continuous_profiles",
+    "rtm_compression_moulding"
+  ],
+  "introduction_mechanical_behaviour": [
+    "deformation_twinning",
+    "elastic_plastic_deformation",
+    "grain_size_hall_petch",
+    "slip_systems_crss",
+    "temperature_rate_environment_flow"
+  ],
+  "monotonic_tests": [
+    "compression_torsional_shear_behaviour",
+    "hardness_wear_measurement",
+    "hydrogen_embrittlement_evaluation",
+    "notch_bend_flexure_behaviour",
+    "tensile_yield_uts_elongation"
+  ],
+  "fatigue": [
+    "basquin_coffin_manson_laws",
+    "cyclic_stress_strain_hardening",
+    "fatigue_regimes_endurance_limit",
+    "fatigue_stress_concentration_kf",
+    "hydrogen_defect_fatigue",
+    "strain_energy_life_prediction",
+    "thermo_mechanical_rolling_contact_fatigue"
+  ],
+  "fracture": [
+    "charpy_impact_transition",
+    "fcgr_paris_law",
+    "fracture_toughness_k1c_j1c",
+    "short_crack_threshold_kth",
+    "stress_concentration_factor_kt",
+    "stress_intensity_griffith_energy"
+  ],
+  "creep": [
+    "creep_crack_growth",
+    "creep_curve_stages",
+    "stress_relaxation_creep_fatigue"
+  ],
+  "sheet_metal_forming": [
+    "deep_drawing_ratio",
+    "forming_limit_diagram",
+    "hole_expansion_springback",
+    "planar_anisotropy_r_ratio"
+  ],
+  "engine_intro_performance": [
+    "engine_efficiencies_sfc",
+    "ic_engine_classification",
+    "mep_torque_power"
+  ],
+  "conventional_alternative_fuels": [
+    "alcohol_gaseous_alternative_fuels",
+    "biofuels_vegetable_oil_emulsions",
+    "petroleum_fuel_characteristics"
+  ],
+  "combustion_si_ci_engines": [
+    "ci_combustion_stages",
+    "combustion_chamber_design",
+    "knock_si_ci_engines",
+    "modern_ic_engine_developments",
+    "si_flame_propagation_stages",
+    "stoichiometric_adiabatic_flame_temp"
+  ],
+  "ignition_cooling_lubrication": [
+    "battery_ignition_systems",
+    "engine_friction_lubrication",
+    "engine_heat_transfer_parameters"
+  ],
+  "fuel_injection_systems": [
+    "diesel_injection_systems",
+    "ecu_engine_control",
+    "efi_components_injectors"
+  ],
+  "engine_performance_measurement": [
+    "angular_speed_sensing",
+    "dynamometer_power_endurance_testing",
+    "fuel_air_flow_measurement"
+  ],
+  "air_pollution_control": [
+    "emission_formation_engine_parameters",
+    "emission_measurement_standards",
+    "emission_reduction_technologies"
+  ],
+  "optical_diagnostics_ic_engines": [
+    "optical_engine_constant_volume_measurement",
+    "optical_imaging_droplet_sizing",
+    "piv_plif_laser_diagnostics"
+  ],
+  "hybrid_electric_vehicles": [
+    "energy_storage_battery_thermal",
+    "hybrid_drivetrain_power_flow",
+    "vehicle_power_plant_transmission"
+  ],
+  "introduction_micro_manufacturing": [
+    "micro_component_applications",
+    "micro_manufacturing_definition_need",
+    "micro_process_classification",
+    "size_effect_micro_scale"
+  ],
+  "micro_machining_mechanical_abrasive": [
+    "abrasive_micro_finishing",
+    "diamond_micro_machining",
+    "micro_diamond_grinding",
+    "micro_drilling_technique",
+    "micro_milling_tools_technique",
+    "ultrasonic_micro_machining"
+  ],
+  "micro_machining_thermal_electrochemical_beam": [
+    "electron_beam_micro_machining",
+    "focused_ion_beam_milling",
+    "laser_beam_micro_machining",
+    "micro_ecm_anodic_dissolution",
+    "micro_edm_spark_erosion"
+  ],
+  "micro_fabrication_deposition": [
+    "cvd_thin_films",
+    "epitaxial_growth_thin_layers",
+    "liga_lithography_microfabrication",
+    "sputter_deposition_thin_films"
+  ],
+  "sensors_actuators_metrology_micro": [
+    "micro_actuators_electromechanical",
+    "micro_dimensional_metrology",
+    "micro_measurement_uncertainty",
+    "micro_sensors_process_monitoring",
+    "micro_surface_quality_assessment"
+  ],
+  "introduction_mathematical_preliminaries": [
+    "continuum_momentum_balance",
+    "displacement_deformation_gradient",
+    "generalised_hookes_law_isotropic",
+    "strain_tensor_components",
+    "stress_tensor_cauchy",
+    "tensor_fields_differentiation_divergence",
+    "tensor_invariants_principal_values",
+    "tensor_operations_properties"
+  ],
+  "variational_calculus": [
+    "euler_equation_one_variable",
+    "euler_equation_two_variables",
+    "functionals_extremum_principles",
+    "variational_operator_variation"
+  ],
+  "fundamentals_energy_methods": [
+    "betti_maxwell_reciprocity",
+    "minimum_complementary_potential_energy",
+    "minimum_total_potential_energy",
+    "principle_virtual_work",
+    "work_and_strain_energy"
+  ],
+  "energy_methods_static_analysis": [
+    "bar_potential_energy_equilibrium",
+    "beam_potential_energy",
+    "galerkin_method",
+    "natural_essential_boundary_conditions",
+    "plate_potential_energy",
+    "ritz_method"
+  ],
+  "energy_methods_dynamics": [
+    "euler_lagrange_equation",
+    "hamilton_principle",
+    "hamilton_principle_continuum",
+    "hamilton_principle_rigid_bodies",
+    "longitudinal_vibration_rod",
+    "transverse_vibration_string_beam"
+  ],
+  "key_sources_of_failure": [
+    "design_deficiency_failure",
+    "improper_service_conditions",
+    "material_processing_faults",
+    "residual_stress_failure"
+  ],
+  "tools_for_failure_analysis": [
+    "fault_tree_gates",
+    "fmea_failure_modes_rpn",
+    "pareto_diagram_ranking",
+    "weibull_distribution"
+  ],
+  "common_practices_failure_analysis": [
+    "failure_analysis_objectives_background",
+    "failure_report_standards",
+    "failure_sample_handling",
+    "root_cause_determination"
+  ],
+  "examination_fractured_components": [
+    "failure_records_preservation",
+    "initial_fracture_examination",
+    "preliminary_examination_equipment"
+  ],
+  "identification_failure_modes": [
+    "ductile_brittle_fracture_modes",
+    "failure_mode_classification",
+    "fracture_mode_factors_defects"
+  ],
+  "analysis_failure_causes": [
+    "optical_microscopy_sections",
+    "physical_chemical_analysis_failed_part",
+    "sem_fractography",
+    "xrd_phase_identification"
+  ],
+  "applying_fracture_mechanics": [
+    "charpy_impact_transition",
+    "fracture_toughness_kic_jic_ctod",
+    "paris_law_crack_growth",
+    "remaining_life_assessment"
+  ],
+  "case_studies": [
+    "pressure_vessel_pipeline_failure_case",
+    "rail_chassis_wheel_failure_case",
+    "shaft_failure_case",
+    "spring_failure_case"
+  ],
+  "hydraulic_machines_introduction": [
+    "euler_turbomachine_equation",
+    "heads_efficiencies_hydraulic",
+    "hydraulic_machine_classification",
+    "jet_force_vanes"
+  ],
+  "impulse_turbines": [
+    "impulse_reaction_turbine_classification",
+    "pelton_components",
+    "pelton_governing_mechanism",
+    "pelton_velocity_triangles",
+    "pelton_wheel_work"
+  ],
+  "reaction_turbines": [
+    "francis_turbine_design",
+    "kaplan_propeller_components",
+    "reaction_governing_mechanism",
+    "reaction_velocity_triangles"
+  ],
+  "turbine_performance_characteristics": [
+    "muschel_characteristics",
+    "turbine_main_characteristics",
+    "turbine_operating_characteristics"
+  ],
+  "rotodynamic_pumps": [
+    "centrifugal_pump_components",
+    "centrifugal_pump_head_power",
+    "centrifugal_velocity_triangles",
+    "npsh_cavitation_pumps",
+    "pump_characteristic_curves",
+    "pump_main_characteristics",
+    "pump_similitude_scaling"
+  ],
+  "positive_displacement_pumps": [
+    "friction_reciprocating_pump",
+    "piston_acceleration_discharge",
+    "reciprocating_pump_components",
+    "reciprocating_pump_slip_power"
+  ],
+  "miscellaneous_fluid_machines": [
+    "fluid_coupling_torque_converter",
+    "hydraulic_crane_working",
+    "hydraulic_ram_working"
+  ],
+  "fundamentals_of_automation": [
+    "automation_benefits_tradeoffs",
+    "automation_strategies_integration",
+    "automation_types_fixed_programmable_flexible"
+  ],
+  "fluid_power_basics_actuators": [
+    "cylinder_mounting_styles",
+    "cylinder_single_double_acting",
+    "fluid_power_basic_elements"
+  ],
+  "fluid_control_valves": [
+    "flow_control_meter_in_out",
+    "pressure_relief_reducing_valves",
+    "valve_port_switching_notation"
+  ],
+  "electro_fluid_control_devices": [
+    "electro_hydraulic_proportional_valves",
+    "electro_pneumatic_signal_chain",
+    "solenoid_valve_actuation"
+  ],
+  "feedback_sensors_gates": [
+    "and_or_logic_fluid_gates",
+    "limit_switch_position_feedback",
+    "open_closed_loop_feedback"
+  ],
+  "circuit_symbols": [
+    "circuit_diagram_reading",
+    "graphic_symbols_actuators_valves",
+    "graphic_symbols_sensors_signals"
+  ],
+  "sequence_circuit_design": [
+    "cascade_method_grouping",
+    "sequence_motion_notation",
+    "two_cylinder_sequence_design"
+  ],
+  "control_circuits_clamp_count_safety": [
+    "clamping_release_circuit",
+    "counting_circuit_cycles",
+    "emergency_stop_safety_circuit"
+  ],
+  "feeding_orientation_transfer_devices": [
+    "part_orientation_gates_slots",
+    "pick_and_place_transfer",
+    "vibratory_bowl_feeder_orientation"
+  ],
+  "transfer_lines_storage_group_technology": [
+    "asrs_stacker_crane_structure",
+    "group_technology_part_families",
+    "transfer_lines_buffer_storage"
+  ]
+}

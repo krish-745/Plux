@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_sigcomm",
+  "name": "sigcomm (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:sigcomm"
+ },
+ "resources": [
+  {
+   "id": "r_1acc1996a509",
+   "title": "How to Read a Paper (S. Keshav)",
+   "role": "teach",
+   "ord": 0,
+   "url": "http://ccr.sigcomm.org/online/files/p83-keshavA.pdf",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_reading_arxiv_papers",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

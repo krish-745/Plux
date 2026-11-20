@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "des_x_links_abbycovert",
+  "name": "abbycovert (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:abbycovert"
+ },
+ "resources": [
+  {
+   "id": "des_r_27bba2c2f467",
+   "title": "How to Make Sense of Any Mess (Abby Covert)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://abbycovert.com/make-sense/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

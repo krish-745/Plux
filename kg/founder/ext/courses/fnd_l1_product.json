@@ -1,0 +1,111 @@
+{
+ "course_id": "fnd_l1_product",
+ "course_name": "Product",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "fnd_l2_metrics",
+   "name": "Metrics",
+   "children": [
+    {
+     "id": "fnd_north_star_metric",
+     "name": "North Star metric"
+    },
+    {
+     "id": "fnd_aarrr_funnel",
+     "name": "AARRR funnel"
+    },
+    {
+     "id": "fnd_metrics_activation",
+     "name": "Activation"
+    },
+    {
+     "id": "fnd_retention_and_cohorts",
+     "name": "Retention & cohorts"
+    },
+    {
+     "id": "fnd_vanity_vs_actionable_metrics",
+     "name": "Vanity vs actionable metrics"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_prioritising",
+   "name": "Prioritising",
+   "children": [
+    {
+     "id": "fnd_prioritising_rice",
+     "name": "RICE"
+    },
+    {
+     "id": "fnd_prioritising_moscow",
+     "name": "MoSCoW"
+    },
+    {
+     "id": "fnd_impact_vs_effort",
+     "name": "Impact vs effort"
+    },
+    {
+     "id": "fnd_kano_model",
+     "name": "Kano model"
+    },
+    {
+     "id": "fnd_prioritising_roadmaps",
+     "name": "Roadmaps"
+    },
+    {
+     "id": "fnd_saying_no",
+     "name": "Saying no"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_prototyping",
+   "name": "Prototyping",
+   "children": [
+    {
+     "id": "fnd_paper_prototypes",
+     "name": "Paper prototypes"
+    },
+    {
+     "id": "fnd_clickable_mockups_figma",
+     "name": "Clickable mockups (Figma)"
+    },
+    {
+     "id": "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+     "name": "MVP types (landing page, concierge, Wizard of Oz)"
+    },
+    {
+     "id": "fnd_no_code_tools",
+     "name": "No-code tools"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_pricing_tests",
+   "name": "Pricing tests",
+   "children": [
+    {
+     "id": "fnd_willingness_to_pay",
+     "name": "Willingness to pay"
+    },
+    {
+     "id": "fnd_van_westendorp_survey",
+     "name": "Van Westendorp survey"
+    },
+    {
+     "id": "fnd_pricing_models_freemium_subscription_usage",
+     "name": "Pricing models (freemium, subscription, usage)"
+    },
+    {
+     "id": "fnd_fake_door_tests",
+     "name": "Fake-door tests"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_distill_post_circuits_equivariance",
+  "name": "Distill: circuits equivariance",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--circuits-equivariance"
+ },
+ "resources": [
+  {
+   "id": "r_5870112481c8",
+   "title": "index template",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/distillpub/post--circuits-equivariance/blob/ddf6f8818f892348ca25d97ab01d6c4765b61870/index_template.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5870112481c8",
+   "covers": [
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d83bec9b490",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--circuits-equivariance/blob/ddf6f8818f892348ca25d97ab01d6c4765b61870/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1d83bec9b490",
+   "covers": [
+    {
+     "skill": "x_cnns_convolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

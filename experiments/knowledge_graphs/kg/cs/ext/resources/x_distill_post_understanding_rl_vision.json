@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_understanding_rl_vision",
+  "name": "Distill: understanding rl vision",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--understanding-rl-vision"
+ },
+ "resources": [
+  {
+   "id": "r_27407ce11e40",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--understanding-rl-vision/blob/330fbbd105cee53f1cdddb4f889f027ae001f3be/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_27407ce11e40",
+   "covers": [
+    {
+     "skill": "x_saliency_attribution",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_coursera",
+  "name": "coursera (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:coursera"
+ },
+ "resources": [
+  {
+   "id": "r_2127f1c847d3",
+   "title": "Machine Learning Specialization (Andrew Ng, Coursera)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_regression_gradient_descent",
+     "w": 0.2
+    },
+    {
+     "skill": "sigmoid_log_loss",
+     "w": 0.2
+    },
+    {
+     "skill": "kmeans_algorithm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

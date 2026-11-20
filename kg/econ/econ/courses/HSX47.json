@@ -1,0 +1,303 @@
+{
+ "course_id": "HSX47",
+ "course_name": "Debates in Indian Economy",
+ "course_type": "Core",
+ "semester": 5,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "issues_growth_development_sustainability",
+   "name": "Issues in growth, development and sustainability",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "growth_vs_development"
+    },
+    {
+     "ref": "sen_capability_freedom"
+    },
+    {
+     "id": "india_sustainable_development_limits",
+     "name": "Sustainable development and limits to present growth",
+     "source": "syllabus"
+    },
+    {
+     "id": "india_determinants_of_development",
+     "name": "Determinants of development: institutions, human capital and capital accumulation",
+     "source": "syllabus",
+     "requires": [
+      "role_of_institutions"
+     ]
+    },
+    {
+     "id": "india_gdp_limits_welfare",
+     "name": "Limits of GDP as a measure of welfare",
+     "source": "inferred",
+     "requires": [
+      "gdp_definition"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economic_development_since_independence",
+   "name": "Economic development since independence",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "india_economy_at_independence",
+     "name": "Major features of the Indian economy at independence",
+     "source": "syllabus"
+    },
+    {
+     "id": "india_planning_command_economy",
+     "name": "Planning and the command economy in India",
+     "source": "syllabus",
+     "requires": [
+      "alternative_economic_systems"
+     ]
+    },
+    {
+     "id": "india_market_and_state",
+     "name": "Role of the market and the state in India's development",
+     "source": "syllabus",
+     "requires": [
+      "government_and_markets"
+     ]
+    },
+    {
+     "id": "india_1991_reforms",
+     "name": "The 1991 economic reforms and the shift toward markets",
+     "source": "syllabus",
+     "requires": [
+      "india_market_and_state"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "population_economic_development",
+   "name": "Population and economic development",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "india_demographic_trends",
+     "name": "Demographic trends: population growth, fertility and age structure",
+     "source": "syllabus"
+    },
+    {
+     "id": "india_demographic_dividend",
+     "name": "Demographic dividend and the conditions for it",
+     "source": "inferred",
+     "requires": [
+      "india_demographic_trends"
+     ]
+    },
+    {
+     "id": "india_education_enrolment_quality",
+     "name": "Education in India: enrolment, quality and returns",
+     "source": "syllabus",
+     "requires": [
+      "education_human_capital"
+     ]
+    },
+    {
+     "id": "india_health_outcomes",
+     "name": "Health outcomes in India: life expectancy and child mortality",
+     "source": "syllabus",
+     "requires": [
+      "health_nutrition_productivity"
+     ]
+    },
+    {
+     "id": "india_malnutrition_productivity",
+     "name": "Malnutrition and its link to productivity",
+     "source": "syllabus",
+     "requires": [
+      "nutrition_poverty_trap"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "growth_policy_regimes",
+   "name": "Growth and development under different policy regimes",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "india_growth_planned_regime",
+     "name": "Growth under the planned, controlled policy regime",
+     "source": "syllabus",
+     "requires": [
+      "solow_model_steady_state"
+     ]
+    },
+    {
+     "id": "india_growth_reform_regime",
+     "name": "Growth after the reforms and the post-1991 regime",
+     "source": "syllabus",
+     "requires": [
+      "india_growth_planned_regime"
+     ]
+    },
+    {
+     "id": "india_structural_change",
+     "name": "Structural change: shifting shares of agriculture, industry and services",
+     "source": "syllabus",
+     "requires": [
+      "agriculture_structural_transformation"
+     ]
+    },
+    {
+     "ref": "income_divergence"
+    },
+    {
+     "id": "india_saving_investment_rates",
+     "name": "Saving and investment rates in India",
+     "source": "syllabus",
+     "requires": [
+      "solow_model_steady_state"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monetary_fiscal_federal_policy",
+   "name": "Monetary, fiscal and budgetary developments, and fiscal federalism",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "india_monetary_policy_rbi",
+     "name": "Monetary policy and the central bank's role in India",
+     "source": "syllabus",
+     "requires": [
+      "lm_curve_money_market"
+     ]
+    },
+    {
+     "id": "india_fiscal_deficits_debt",
+     "name": "Fiscal deficits and public debt in India",
+     "source": "syllabus",
+     "requires": [
+      "government_budget_constraint"
+     ]
+    },
+    {
+     "id": "india_union_budget_composition",
+     "name": "Composition of Union government revenue and expenditure",
+     "source": "syllabus",
+     "requires": [
+      "government_budget_constraint"
+     ]
+    },
+    {
+     "id": "india_fiscal_federalism",
+     "name": "Fiscal federalism: centre-state transfers and finance commissions",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "assessment_development_experience",
+   "name": "Assessment of Indian development experience",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "india_poverty_headcount",
+     "name": "Estimating poverty in India: headcount ratio",
+     "source": "syllabus",
+     "requires": [
+      "headcount_poverty_ratio"
+     ]
+    },
+    {
+     "id": "india_multidimensional_poverty",
+     "name": "Multidimensional poverty in India",
+     "source": "syllabus",
+     "requires": [
+      "multidimensional_poverty_measure"
+     ]
+    },
+    {
+     "id": "india_inequality_trends",
+     "name": "Inequality trends in India",
+     "source": "syllabus",
+     "requires": [
+      "gini_inequality_measure"
+     ]
+    },
+    {
+     "id": "india_unemployment_measurement",
+     "name": "Measuring unemployment in India: labour force surveys",
+     "source": "syllabus",
+     "requires": [
+      "unemployment_definition"
+     ]
+    },
+    {
+     "id": "india_informal_labour_market",
+     "name": "Labour market and informal employment",
+     "source": "syllabus",
+     "requires": [
+      "informal_economy_size_causes"
+     ]
+    },
+    {
+     "id": "india_employment_quality",
+     "name": "Quality of employment and the jobless growth debate",
+     "source": "syllabus"
+    },
+    {
+     "id": "india_inclusive_growth",
+     "name": "Inclusive growth: who benefits from growth",
+     "source": "syllabus",
+     "requires": [
+      "sen_capability_freedom"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "international_comparisons_india",
+   "name": "Comparative picture of the Indian economy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "india_growth_cross_country",
+     "name": "Comparing India's growth rates with other economies",
+     "source": "syllabus",
+     "requires": [
+      "neoclassical_convergence"
+     ]
+    },
+    {
+     "id": "india_hdi_indicators",
+     "name": "Human development indicators: health, education and income across countries",
+     "source": "syllabus"
+    },
+    {
+     "id": "india_cross_country_inequality",
+     "name": "Comparing poverty and inequality across countries",
+     "source": "syllabus",
+     "requires": [
+      "gini_inequality_measure"
+     ]
+    },
+    {
+     "id": "india_employment_structure_comparison",
+     "name": "Comparing employment structures across economies",
+     "source": "syllabus"
+    },
+    {
+     "id": "india_ppp_income_comparison",
+     "name": "Purchasing power parity and comparing income levels",
+     "source": "inferred",
+     "requires": [
+      "gdp_definition"
+     ]
+    }
+   ]
+  }
+ ]
+}

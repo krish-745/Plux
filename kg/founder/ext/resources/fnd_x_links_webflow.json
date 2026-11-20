@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_links_webflow",
+  "name": "webflow (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:webflow"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_01172cf8491c",
+   "title": "Webflow University",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://university.webflow.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+     "w": 0.6
+    },
+    {
+     "skill": "fnd_no_code_tools",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

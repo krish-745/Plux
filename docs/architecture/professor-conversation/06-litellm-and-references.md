@@ -26,7 +26,7 @@ The proxy becomes worth it when there are several services or teams sharing keys
 | 2 | Streaming: `stream=True`, `stream_options={"include_usage": True}` | [pkg] both option names present | **Use** | part 2 §2.7, §2.8 |
 | 3 | `stream_chunk_builder(chunks, messages=…)` rebuilds one response from the pieces, with usage | [pkg] `litellm_core_utils/streaming_chunk_builder_utils.py` | **Use** for the log row, cost and thinking after a stream | part 2 §2.8 |
 | 4 | Tool calling in one format: `tools`, `tool_choice`, `parallel_tool_calls` | [pkg]; A already calls it [code] | **Use** in the bounded loop | part 4 §4.2 |
-| 5 | Capability checks: `supports_function_calling`, `supports_response_schema`, `supports_prompt_caching`, `supports_reasoning`, `supports_vision`, `supports_audio_input` | [pkg] `utils.py` | **Use** to switch features off per model instead of failing. This is how the "any provider" promise is kept | parts 2, 4, 5 |
+| 5 | Capability checks: `supports_function_calling`, `supports_response_schema`, `supports_prompt_caching`, `supports_reasoning`, `supports_vision`, `supports_audio_input` | [pkg] `utils.py` | **Use** to switch features off per model instead of failing. This is how the "any provider" promise is kept | parts 2, 4 |
 | 6 | Structured output: `response_format` with a JSON schema | in use [code] | **Use** (in use) for routing, summaries, extraction, onboarding fill. Not for streamed replies | part 2 §2.7 |
 | 7 | Client-side schema validation: `enable_json_schema_validation` | [pkg] name present | **Skip**. The door already validates and repairs once | - |
 | 8 | Reasoning controls: `reasoning_effort`; reading `reasoning_content` and `thinking_blocks` | in use [code] | **Use** (in use). Wire the dock's effort switch that B has and never calls | part 1 port map |
@@ -36,7 +36,7 @@ The proxy becomes worth it when there are several services or teams sharing keys
 | 12 | Model facts from a local map: `get_model_info`, `get_max_tokens`, `model_cost`; `register_model` for a model the map lacks | [pkg]; the image already sets the local-map flag [code] | **Use** for the context window. Fall back to `LLM_CONTEXT_WINDOW` | part 2 §2.5 |
 | 13 | Token counting: `token_counter` | [pkg]. For some models it selects a Hugging Face tokenizer, which can mean a download | **Skip by default**. Use the character estimate corrected by real usage. Opt in with `LLM_TOKENIZER=litellm` | part 2 §2.5 |
 | 14 | `trim_messages` | [pkg] | **Skip**. It trims oldest first with no notion of our sections | part 2 §2.5 |
-| 15 | Cost: `completion_cost`, `_hidden_params["response_cost"]` | in use [code] | **Use** (in use). Add `tts` and `stt` call types | part 5 |
+| 15 | Cost: `completion_cost`, `_hidden_params["response_cost"]` | in use [code] | **Use** (in use) | - |
 | 16 | Typed errors: `ContextWindowExceededError`, `RateLimitError`, `Timeout`, and others | [pkg] `exceptions.py`; the door matches by name [code] | **Use**: one tighter re-assemble on a window error | part 2 §2.5 |
 | 17 | `drop_params` | in use [code] | **Use** (in use) | - |
 | 18 | Retries inside LiteLLM: `num_retries`, `RetryPolicy` | [pkg] | **Skip**. The door owns retries so that each attempt is logged and `Retry-After` is honoured (`num_retries = 0` today) | - |
@@ -44,11 +44,11 @@ The proxy becomes worth it when there are several services or teams sharing keys
 | 20 | Response cache: `litellm.Cache` (memory, Redis, disk, semantic) | [docs] | **Skip**. The door's SQLite cache is exact-match, auditable and already there. A semantic cache could return another student's answer | - |
 | 21 | Testing aids: `mock_response`, `mock_tool_calls` | [pkg] | **Use in tests** of the tool loop where the real LiteLLM path should run. Keep `LLM_FAKE` and `completion_fn` as the main fakes | part 4 |
 | 22 | Embeddings: `litellm.embedding` | in use in `app/llm/client.py` [code] | **Later**, only if session notes get vectors | part 3 §3.3 |
-| 23 | Speech to text: `transcription`, `atranscription` | [pkg] `main.py` | **Use** in the `provider` speech adapter | part 5 §5.3 |
-| 24 | Text to speech: `speech`, `aspeech` (whole clip, no audio stream) | [pkg]; the limit is [docs] | **Use** in the `provider` adapter, one sentence per call | part 5 §5.3 |
-| 25 | Custom provider: `CustomLLM`, `custom_provider_map` | [pkg] `llms/custom_llm.py` | **Use** to carry Sarvam speech through the library, if the leads allow Sarvam at all | part 5 §5.3 |
-| 26 | JSON-defined OpenAI-compatible providers, including `sarvam` (chat only) | [pkg] `llms/openai_like/providers.json` | **Note**. Sarvam chat works as `sarvam/<model>`; its listed window is 8,192 tokens | part 5 §5.1 |
-| 27 | Realtime sockets | [pkg] `realtime_api/`; providers [docs, page not read] | **Later**, tier 2 speech | part 5 §5.6 |
+| 23 | Speech to text: `transcription`, `atranscription` | [pkg] `main.py` | **Skip**. Speech runs on local models (part 5 v2 input, v3 output) | part 5 §5.1 |
+| 24 | Text to speech: `speech`, `aspeech` (whole clip, no audio stream) | [pkg]; the limit is [docs] | **Skip**, same reason | part 5 §5.1 |
+| 25 | Custom provider: `CustomLLM`, `custom_provider_map` | [pkg] `llms/custom_llm.py` | **Skip**. It was for Sarvam speech, which v2 drops | part 5 §5.1 |
+| 26 | JSON-defined OpenAI-compatible providers, including `sarvam` (chat only) | [pkg] `llms/openai_like/providers.json` | **Note**. Sarvam chat works as `sarvam/<model>`; its listed window is 8,192 tokens | part 2 §2.5 |
+| 27 | Realtime sockets | [pkg] `realtime_api/`; providers [docs, page not read] | **Skip**. Tier 2 speech is local too | part 5 §5.5 |
 | 28 | Responses API with `previous_response_id` | [pkg] `responses/` | **Skip**. It keeps conversation state at the provider, which hides the context we must justify, and differs by provider | - |
 | 29 | Provider-side compaction and context editing passed through | [pkg] `llms/compaction.py` dispatches Anthropic's native compaction; context editing is [docs] | **Skip**. Works on one provider family. Ours must work on any | part 2 §2.6 |
 | 30 | MCP: `experimental_mcp_client.load_mcp_tools` in the SDK; a gateway in the proxy | [pkg]; [docs] | **Skip in the product**. See part 4 §4.2 | - |
@@ -57,7 +57,7 @@ The proxy becomes worth it when there are several services or teams sharing keys
 | 33 | Guardrails, virtual keys, per-customer budgets, pass-through routes | [docs], proxy only; some are paid | **Skip** with the proxy | §6.1 |
 | 34 | Web search, vector stores, files, batches, agent-to-agent | [docs] | **Skip**. Each is an outbound call or a second store | - |
 
-Of the 34: 18 to use or keep, 3 noted for later, 13 reasoned skips.
+Of the 34: 15 to use or keep, 2 noted for later, 17 reasoned skips. Rows 23, 24, 25 and 27 became skips when speech moved to the browser (part 5 v2).
 
 **Supply chain.** A reading agent reported a compromised LiteLLM release on PyPI in March 2026 (two versions, credential theft) [docs: snyk.io/articles/poisoned-security-scanner-backdooring-litellm; not verified here]. Whatever the details, the practice is the one the repo already follows: an exact pin in `prototype/api/requirements.lock`. Add `--require-hashes` to the image build, and check the pinned version against the advisory before the submission build.
 

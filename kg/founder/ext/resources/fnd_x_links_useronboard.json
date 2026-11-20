@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_useronboard",
+  "name": "useronboard (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:useronboard"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_fa3fe9b3e294",
+   "title": "UserOnboard teardowns",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.useronboard.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_a_first_version_onboarding",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

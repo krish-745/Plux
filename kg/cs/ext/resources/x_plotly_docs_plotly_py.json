@@ -1,0 +1,3062 @@
+{
+ "course": {
+  "id": "x_plotly_docs_plotly_py",
+  "name": "Plotly Python documentation",
+  "url": null,
+  "licence": null,
+  "item": "plotly_docs:plotly.py"
+ },
+ "resources": [
+  {
+   "id": "r_faec78a1ae80",
+   "title": "2D Histogram",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/2D-Histogram.md",
+   "licence": "MIT",
+   "from_source": "xsrc_faec78a1ae80",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65d77482dfe5",
+   "title": "2d histogram contour",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/2d-histogram-contour.md",
+   "licence": "MIT",
+   "from_source": "xsrc_65d77482dfe5",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b92a1d5de4a3",
+   "title": "3d axes",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-axes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b92a1d5de4a3",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7a096d87d07",
+   "title": "3d bubble charts",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-bubble-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d7a096d87d07",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98176066c8cb",
+   "title": "3d camera controls",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-camera-controls.md",
+   "licence": "MIT",
+   "from_source": "xsrc_98176066c8cb",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9fc8eaac9ad",
+   "title": "3d isosurface plots",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-isosurface-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d9fc8eaac9ad",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e69b9012977e",
+   "title": "3d line plots",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-line-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e69b9012977e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d89b2fea73e",
+   "title": "3d mesh",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-mesh.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8d89b2fea73e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3db81b39c1f8",
+   "title": "3d scatter plots",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-scatter-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3db81b39c1f8",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0834a25d87c0",
+   "title": "3d subplots",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-subplots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0834a25d87c0",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eab1e0f64e83",
+   "title": "3d surface plots",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-surface-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_eab1e0f64e83",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_075a32824579",
+   "title": "3d volume",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/3d-volume.md",
+   "licence": "MIT",
+   "from_source": "xsrc_075a32824579",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5d79bf6be12",
+   "title": "LaTeX",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/LaTeX.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f5d79bf6be12",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c43b752ed2d",
+   "title": "animations",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/animations.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5c43b752ed2d",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1c9ce4585f5",
+   "title": "annotated heatmap",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/annotated-heatmap.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d1c9ce4585f5",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13beacd22bfe",
+   "title": "axes",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/axes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_13beacd22bfe",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_090152662e26",
+   "title": "bar charts",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/bar-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_090152662e26",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4567294c1f02",
+   "title": "bio clustergram",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/bio-clustergram.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4567294c1f02",
+   "covers": [
+    {
+     "skill": "dav_hierarchical",
+     "w": 0.5
+    },
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fe305a9e4e0",
+   "title": "bio volcano plot",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/bio-volcano-plot.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0fe305a9e4e0",
+   "covers": [
+    {
+     "skill": "x_p_values",
+     "w": 0.5
+    },
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26c245e619cd",
+   "title": "box plots",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/box-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_26c245e619cd",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb5f68a8b3d0",
+   "title": "bubble charts",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/bubble-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fb5f68a8b3d0",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a763abc5f55",
+   "title": "bubble maps",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/bubble-maps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4a763abc5f55",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d36b8441b382",
+   "title": "builtin colorscales",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/builtin-colorscales.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d36b8441b382",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7961ea2033ad",
+   "title": "bullet charts",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/bullet-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7961ea2033ad",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af255a301b1c",
+   "title": "candlestick charts",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/candlestick-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_af255a301b1c",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e76c77f6432e",
+   "title": "carpet contour",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/carpet-contour.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e76c77f6432e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0882a27821ff",
+   "title": "carpet plot",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/carpet-plot.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0882a27821ff",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12b5e24cceb2",
+   "title": "carpet scatter",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/carpet-scatter.md",
+   "licence": "MIT",
+   "from_source": "xsrc_12b5e24cceb2",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4db8ab3689b2",
+   "title": "categorical axes",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/categorical-axes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4db8ab3689b2",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_492455b57cb2",
+   "title": "choropleth maps",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/choropleth-maps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_492455b57cb2",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86a580c77f11",
+   "title": "click events",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/click-events.md",
+   "licence": "MIT",
+   "from_source": "xsrc_86a580c77f11",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_092e0828f117",
+   "title": "colorscales",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/colorscales.md",
+   "licence": "MIT",
+   "from_source": "xsrc_092e0828f117",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d0688dab99f",
+   "title": "cone plot",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/cone-plot.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9d0688dab99f",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bb6e2a27971",
+   "title": "configuration options",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/configuration-options.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8bb6e2a27971",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1daa11c0517f",
+   "title": "continuous error bars",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/continuous-error-bars.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1daa11c0517f",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.6
+    },
+    {
+     "skill": "x_confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2eefed2c2ab9",
+   "title": "contour plots",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/contour-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2eefed2c2ab9",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35b63242ffde",
+   "title": "creating and updating figures",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/creating-and-updating-figures.md",
+   "licence": "MIT",
+   "from_source": "xsrc_35b63242ffde",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed05f239826a",
+   "title": "custom buttons",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/custom-buttons.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ed05f239826a",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7cce80841e0",
+   "title": "dash",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/dash.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d7cce80841e0",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a487fc444a7e",
+   "title": "dendrogram",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/dendrogram.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a487fc444a7e",
+   "covers": [
+    {
+     "skill": "dav_hierarchical",
+     "w": 0.5
+    },
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d030e8e1879d",
+   "title": "density heatmaps",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/density-heatmaps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d030e8e1879d",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33ab62b152e6",
+   "title": "discrete color",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/discrete-color.md",
+   "licence": "MIT",
+   "from_source": "xsrc_33ab62b152e6",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7dcbc0afad4e",
+   "title": "distplot",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/distplot.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7dcbc0afad4e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffd8fad4de7e",
+   "title": "dot plots",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/dot-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ffd8fad4de7e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e788b6634dcf",
+   "title": "dropdowns",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/dropdowns.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e788b6634dcf",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ef78dd2266c",
+   "title": "dumbbell plots",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/dumbbell-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1ef78dd2266c",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4076f68e90ad",
+   "title": "ecdf plots",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ecdf-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4076f68e90ad",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0f7be73abd9",
+   "title": "error bars",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/error-bars.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b0f7be73abd9",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ec5ffdeb9bb",
+   "title": "facet plots",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/facet-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0ec5ffdeb9bb",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c1db5f74091",
+   "title": "figure factories",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/figure-factories.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6c1db5f74091",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b4fa2b84c80",
+   "title": "figure factory subplots",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/figure-factory-subplots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0b4fa2b84c80",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_630ad28a41e8",
+   "title": "figure factory table",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/figure-factory-table.md",
+   "licence": "MIT",
+   "from_source": "xsrc_630ad28a41e8",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ac7b5d7c376",
+   "title": "figure introspection",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/figure-introspection.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6ac7b5d7c376",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_829d65f6502a",
+   "title": "figure labels",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/figure-labels.md",
+   "licence": "MIT",
+   "from_source": "xsrc_829d65f6502a",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36ac6f9b898e",
+   "title": "figure structure",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/figure-structure.md",
+   "licence": "MIT",
+   "from_source": "xsrc_36ac6f9b898e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_401834dfa960",
+   "title": "figurewidget app",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/figurewidget-app.md",
+   "licence": "MIT",
+   "from_source": "xsrc_401834dfa960",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1106699afe7d",
+   "title": "figurewidget",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/figurewidget.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1106699afe7d",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d921e8a15ab3",
+   "title": "filled area plots",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/filled-area-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d921e8a15ab3",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45c8f5164445",
+   "title": "filled area tile maps",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/filled-area-tile-maps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_45c8f5164445",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c948cc539501",
+   "title": "funnel charts",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/funnel-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c948cc539501",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bd2cbba2a60",
+   "title": "gantt",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/gantt.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2bd2cbba2a60",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_193c9186e490",
+   "title": "gauge charts",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/gauge-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_193c9186e490",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2be6c932144b",
+   "title": "getting started",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/getting-started.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2be6c932144b",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8feec51a2bc",
+   "title": "graph objects",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/graph-objects.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f8feec51a2bc",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6267f46c58e5",
+   "title": "graphing multiple chart types",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/graphing-multiple-chart-types.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6267f46c58e5",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68adf873da5d",
+   "title": "heatmaps",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/heatmaps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_68adf873da5d",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a23a8a22baf5",
+   "title": "hexbin map",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/hexbin-map.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a23a8a22baf5",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43a0c9ce437a",
+   "title": "histograms",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/histograms.md",
+   "licence": "MIT",
+   "from_source": "xsrc_43a0c9ce437a",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78c8acfde875",
+   "title": "horizontal bar charts",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/horizontal-bar-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_78c8acfde875",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32d8a7509c53",
+   "title": "horizontal vertical shapes",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/horizontal-vertical-shapes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_32d8a7509c53",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07d7f6dec810",
+   "title": "hover text and formatting",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/hover-text-and-formatting.md",
+   "licence": "MIT",
+   "from_source": "xsrc_07d7f6dec810",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f71ac5018ba",
+   "title": "icicle charts",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/icicle-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3f71ac5018ba",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebf7e6ffeb90",
+   "title": "images",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/images.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ebf7e6ffeb90",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d83cea69ff0c",
+   "title": "imshow",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/imshow.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d83cea69ff0c",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.6
+    },
+    {
+     "skill": "x_color_spaces",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1e9fb6c4533",
+   "title": "indicator",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/indicator.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a1e9fb6c4533",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06c54c6a84fa",
+   "title": "interactive html export",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/interactive-html-export.md",
+   "licence": "MIT",
+   "from_source": "xsrc_06c54c6a84fa",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77d4d9b7a5d2",
+   "title": "ipython vs python",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ipython-vs-python.md",
+   "licence": "MIT",
+   "from_source": "xsrc_77d4d9b7a5d2",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5ae7a4926b5",
+   "title": "jupyter lab tools",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/jupyter-lab-tools.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c5ae7a4926b5",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.5
+    },
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5b88f3958f9",
+   "title": "legend",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/legend.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a5b88f3958f9",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05e47e26c574",
+   "title": "line and scatter",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/line-and-scatter.md",
+   "licence": "MIT",
+   "from_source": "xsrc_05e47e26c574",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfec9e5ce7ab",
+   "title": "line charts",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/line-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_dfec9e5ce7ab",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f7140d9c3ce",
+   "title": "linear fits",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/linear-fits.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6f7140d9c3ce",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.5
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8762d47a278",
+   "title": "lines on maps",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/lines-on-maps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a8762d47a278",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ce5b2a51f7c",
+   "title": "lines on tile maps",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/lines-on-tile-maps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4ce5b2a51f7c",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c3cdc9e3b5c",
+   "title": "location mode",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/location-mode.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4c3cdc9e3b5c",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_192d4f241c8f",
+   "title": "log plot",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/log-plot.md",
+   "licence": "MIT",
+   "from_source": "xsrc_192d4f241c8f",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6eaaf5bc9bfa",
+   "title": "map configuration",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/map-configuration.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6eaaf5bc9bfa",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1e8383908e2",
+   "title": "map subplots and small multiples",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/map-subplots-and-small-multiples.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c1e8383908e2",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd9518258203",
+   "title": "marginal plots",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/marginal-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cd9518258203",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf367142ab68",
+   "title": "marker style",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/marker-style.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bf367142ab68",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_deaf9735339c",
+   "title": "migrate to maplibre",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/migrate-to-maplibre.md",
+   "licence": "MIT",
+   "from_source": "xsrc_deaf9735339c",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8afcbf57d6e1",
+   "title": "mixed subplots",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/mixed-subplots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8afcbf57d6e1",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4d98c0d772d",
+   "title": "ml knn",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ml-knn.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d4d98c0d772d",
+   "covers": [
+    {
+     "skill": "knn",
+     "w": 0.5
+    },
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80215a6cf038",
+   "title": "ml pca",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ml-pca.md",
+   "licence": "MIT",
+   "from_source": "xsrc_80215a6cf038",
+   "covers": [
+    {
+     "skill": "pca",
+     "w": 0.5
+    },
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_418f55f5f1d3",
+   "title": "ml regression",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ml-regression.md",
+   "licence": "MIT",
+   "from_source": "xsrc_418f55f5f1d3",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.5
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_191fec020857",
+   "title": "ml roc pr",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ml-roc-pr.md",
+   "licence": "MIT",
+   "from_source": "xsrc_191fec020857",
+   "covers": [
+    {
+     "skill": "x_roc_auc",
+     "w": 0.4
+    },
+    {
+     "skill": "x_pr_auc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_875668191804",
+   "title": "ml tsne umap projections",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ml-tsne-umap-projections.md",
+   "licence": "MIT",
+   "from_source": "xsrc_875668191804",
+   "covers": [
+    {
+     "skill": "x_t_sne",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dimensionality_reduction_umap",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30ba72818124",
+   "title": "ml apps",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ml_apps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_30ba72818124",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e92b52cc04c1",
+   "title": "multiple axes",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/multiple-axes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e92b52cc04c1",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2543c66b5170",
+   "title": "network graphs",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/network-graphs.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2543c66b5170",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d938201d27cd",
+   "title": "ohlc charts",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ohlc-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d938201d27cd",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_983b1ad67a02",
+   "title": "pandas backend",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/pandas-backend.md",
+   "licence": "MIT",
+   "from_source": "xsrc_983b1ad67a02",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_pandas",
+     "w": 0.5
+    },
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb0f45413f5e",
+   "title": "parallel categories diagram",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/parallel-categories-diagram.md",
+   "licence": "MIT",
+   "from_source": "xsrc_eb0f45413f5e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70f3b5c74bd5",
+   "title": "parallel coordinates plot",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/parallel-coordinates-plot.md",
+   "licence": "MIT",
+   "from_source": "xsrc_70f3b5c74bd5",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30c75ebd9c39",
+   "title": "pattern hatching texture",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/pattern-hatching-texture.md",
+   "licence": "MIT",
+   "from_source": "xsrc_30c75ebd9c39",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecfd2f5249d8",
+   "title": "performance",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/performance.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ecfd2f5249d8",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_518a2856ec3e",
+   "title": "pie charts",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/pie-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_518a2856ec3e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95e25ae64cd0",
+   "title": "plot data from csv",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/plot-data-from-csv.md",
+   "licence": "MIT",
+   "from_source": "xsrc_95e25ae64cd0",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.5
+    },
+    {
+     "skill": "x_python_for_ml_pandas",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90645318d0c2",
+   "title": "plotly express",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/plotly-express.md",
+   "licence": "MIT",
+   "from_source": "xsrc_90645318d0c2",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b182368a7a85",
+   "title": "polar chart",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/polar-chart.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b182368a7a85",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08162a118d37",
+   "title": "px arguments",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/px-arguments.md",
+   "licence": "MIT",
+   "from_source": "xsrc_08162a118d37",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.7
+    },
+    {
+     "skill": "x_python_for_ml_pandas",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a1feb79ed21",
+   "title": "quiver plots",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/quiver-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0a1feb79ed21",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbc179f48d67",
+   "title": "radar chart",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/radar-chart.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bbc179f48d67",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de1e85480a04",
+   "title": "random walk",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/random-walk.md",
+   "licence": "MIT",
+   "from_source": "xsrc_de1e85480a04",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a94e32cebcae",
+   "title": "range slider",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/range-slider.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a94e32cebcae",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec67e3141090",
+   "title": "renderers",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/renderers.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ec67e3141090",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f18aca0abd2",
+   "title": "sankey diagram",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/sankey-diagram.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9f18aca0abd2",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc6eed93b8e4",
+   "title": "scatter plots on maps",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/scatter-plots-on-maps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cc6eed93b8e4",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac667e274256",
+   "title": "selections",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/selections.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ac667e274256",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80ffed9fe025",
+   "title": "setting graph size",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/setting-graph-size.md",
+   "licence": "MIT",
+   "from_source": "xsrc_80ffed9fe025",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca940fa1efff",
+   "title": "shapes",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/shapes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ca940fa1efff",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_188085d33851",
+   "title": "sliders",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/sliders.md",
+   "licence": "MIT",
+   "from_source": "xsrc_188085d33851",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb0ece685ad6",
+   "title": "smith charts",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/smith-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bb0ece685ad6",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6453256c0be6",
+   "title": "smoothing",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/smoothing.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6453256c0be6",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d57566580690",
+   "title": "splom",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/splom.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d57566580690",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_688a1bfa4118",
+   "title": "static image export",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/static-image-export.md",
+   "licence": "MIT",
+   "from_source": "xsrc_688a1bfa4118",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2aa01e55958e",
+   "title": "static image generation migration",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/static-image-generation-migration.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2aa01e55958e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00c669ab913c",
+   "title": "streamline plots",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/streamline-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_00c669ab913c",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63d8fc87e504",
+   "title": "streamtube plot",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/streamtube-plot.md",
+   "licence": "MIT",
+   "from_source": "xsrc_63d8fc87e504",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fa853b4203e",
+   "title": "strip charts",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/strip-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6fa853b4203e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b27d21cde440",
+   "title": "styling plotly express",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/styling-plotly-express.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b27d21cde440",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d33f7f764801",
+   "title": "subplots",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/subplots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d33f7f764801",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1175a5bed13a",
+   "title": "sunburst charts",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/sunburst-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1175a5bed13a",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce3d639f0a60",
+   "title": "supported colors",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/supported-colors.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ce3d639f0a60",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45de9fa3e40e",
+   "title": "table subplots",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/table-subplots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_45de9fa3e40e",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f95daafdb2d",
+   "title": "table",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/table.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1f95daafdb2d",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4de1d483dbcd",
+   "title": "templates",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/templates.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4de1d483dbcd",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95fee22a4a56",
+   "title": "ternary contour",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ternary-contour.md",
+   "licence": "MIT",
+   "from_source": "xsrc_95fee22a4a56",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da0ae22b23de",
+   "title": "ternary plots",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ternary-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_da0ae22b23de",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_420e0edb9a8b",
+   "title": "ternary scatter contour",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/ternary-scatter-contour.md",
+   "licence": "MIT",
+   "from_source": "xsrc_420e0edb9a8b",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_865752de9bd1",
+   "title": "text and annotations",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/text-and-annotations.md",
+   "licence": "MIT",
+   "from_source": "xsrc_865752de9bd1",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7055378e9b51",
+   "title": "tick formatting",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/tick-formatting.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7055378e9b51",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1701e9d25270",
+   "title": "tile county choropleth",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/tile-county-choropleth.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1701e9d25270",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf71bcda183d",
+   "title": "tile map layers",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/tile-map-layers.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bf71bcda183d",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4dc0234b0497",
+   "title": "tile scatter maps",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/tile-scatter-maps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4dc0234b0497",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb663093ca7b",
+   "title": "time series",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/time-series.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fb663093ca7b",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f8b7cd368e0",
+   "title": "tree plots",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/tree-plots.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2f8b7cd368e0",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9cb4dcc15ff0",
+   "title": "treemaps",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/treemaps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9cb4dcc15ff0",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92f90c154248",
+   "title": "trisurf",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/trisurf.md",
+   "licence": "MIT",
+   "from_source": "xsrc_92f90c154248",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ae61503a94d",
+   "title": "troubleshooting",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/troubleshooting.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2ae61503a94d",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08ea6a0931d9",
+   "title": "v4 migration",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/v4-migration.md",
+   "licence": "MIT",
+   "from_source": "xsrc_08ea6a0931d9",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e4e14fba438",
+   "title": "v6 changes",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/v6-changes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2e4e14fba438",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc6e1afc8b1c",
+   "title": "v7 changes",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/v7-changes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fc6e1afc8b1c",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ecfd1d07c55",
+   "title": "violin",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/violin.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9ecfd1d07c55",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02201c6f02d3",
+   "title": "waterfall charts",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/waterfall-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_02201c6f02d3",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7295a5d16f7",
+   "title": "wide form",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/wide-form.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e7295a5d16f7",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c31d7c58ec0f",
+   "title": "wind rose charts",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/plotly/plotly.py/blob/3c1aeba0a90ef6f7a32fd35a48338ef7ee349d93/doc/python/wind-rose-charts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c31d7c58ec0f",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

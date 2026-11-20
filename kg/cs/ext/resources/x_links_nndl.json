@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_nndl",
+  "name": "nndl (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:nndl"
+ },
+ "resources": [
+  {
+   "id": "r_d119f19bf314",
+   "title": "Neural Networks and Deep Learning (Michael Nielsen)",
+   "role": "teach",
+   "ord": 0,
+   "url": "http://neuralnetworksanddeeplearning.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

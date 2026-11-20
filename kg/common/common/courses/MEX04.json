@@ -1,0 +1,39 @@
+{
+  "course_id": "MEX04",
+  "course_name": "Engineering Mechanics",
+  "course_type": "Core",
+  "semester": 2,
+  "ltpc": "3-1-0-4",
+  "credits": 4,
+  "topics": [
+    {"id": "rigid_body_statics", "name": "Rigid body statics", "source": "syllabus", "children": [
+      {"id": "force_vectors_moments", "name": "Force vectors, moments and couples", "requires": ["matrix_operations"]},
+      {"id": "equivalent_force_systems", "name": "Equivalent force systems", "source": "syllabus", "requires": ["force_vectors_moments"]},
+      {"id": "free_body_diagrams", "name": "Free body diagrams and support reactions", "source": "syllabus", "requires": ["force_vectors_moments"]},
+      {"id": "equilibrium_equations", "name": "Equations of equilibrium", "source": "syllabus", "requires": ["free_body_diagrams", "linear_systems"]},
+      {"id": "static_indeterminacy", "name": "Static indeterminacy", "source": "syllabus", "requires": ["equilibrium_equations", "matrix_rank"]}
+    ]},
+    {"id": "structures", "name": "Structures", "source": "syllabus", "children": [
+      {"id": "truss_method_of_joints", "name": "2D trusses: method of joints", "source": "syllabus", "requires": ["equilibrium_equations"]},
+      {"id": "truss_method_of_sections", "name": "2D trusses: method of sections", "source": "syllabus", "requires": ["truss_method_of_joints"]},
+      {"id": "beams_frames_loading", "name": "Beams and frames: types of loading and supports", "source": "syllabus", "requires": ["equilibrium_equations"]},
+      {"id": "sfd_bmd", "name": "Axial force, shear force, bending moment and torque diagrams", "source": "syllabus", "requires": ["beams_frames_loading", "riemann_integral"]}
+    ]},
+    {"id": "friction", "name": "Friction", "source": "syllabus", "children": [
+      {"id": "dry_friction", "name": "Static and kinetic dry friction", "source": "syllabus", "requires": ["equilibrium_equations"]},
+      {"id": "wedge_screw_friction", "name": "Wedge and square-threaded screw friction", "source": "syllabus", "requires": ["dry_friction"]},
+      {"id": "belt_friction", "name": "Belt friction", "source": "syllabus", "requires": ["dry_friction", "separable_linear_first_order"]},
+      {"id": "disk_bearing_friction", "name": "Disk friction, thrust and journal bearings", "source": "syllabus", "requires": ["dry_friction", "multiple_integrals"]},
+      {"id": "rolling_resistance", "name": "Wheel friction and rolling resistance", "source": "syllabus", "requires": ["dry_friction"]},
+      {"id": "centroids", "name": "Centroids of areas and composite shapes", "source": "syllabus", "requires": ["multiple_integrals"]},
+      {"id": "area_moment_of_inertia", "name": "Area moments of inertia and the parallel-axis theorem", "source": "syllabus", "requires": ["centroids"]}
+    ]},
+    {"id": "stress_strain", "name": "Introduction to stress and strain", "source": "syllabus", "children": [
+      {"id": "normal_shear_stress", "name": "Normal and shear stress", "source": "syllabus", "requires": ["free_body_diagrams"]},
+      {"id": "stress_strain_relation", "name": "Strain and the stress-strain relation (Hooke's law)", "source": "syllabus", "requires": ["normal_shear_stress"]},
+      {"id": "cauchy_formula", "name": "Cauchy's formula and the stress tensor", "source": "syllabus", "requires": ["normal_shear_stress", "matrix_operations"]},
+      {"id": "axially_loaded_members", "name": "Stress and deformation in axially loaded members", "source": "syllabus", "requires": ["stress_strain_relation"]},
+      {"id": "torsion_circular_shafts", "name": "Torsion of axisymmetric shafts", "source": "syllabus", "requires": ["stress_strain_relation", "area_moment_of_inertia"]}
+    ]}
+  ]
+}

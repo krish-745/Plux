@@ -1,0 +1,763 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_algorithms",
+  "name": "Wikibooks: Algorithms",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Algorithms"
+ },
+ "resources": [
+  {
+   "id": "r_125c364e32f7",
+   "title": "Algorithms/Mathematical Background",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Mathematical_Background",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_125c364e32f7",
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f55bd8ff7c2",
+   "title": "Algorithms/Divide and Conquer",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Divide_and_Conquer",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2f55bd8ff7c2",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17d64d820046",
+   "title": "Algorithms/Randomization",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Randomization",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_17d64d820046",
+   "covers": [
+    {
+     "skill": "las_vegas_monte_carlo",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c754ae2ee88",
+   "title": "Algorithms/Backtracking",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Backtracking",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3c754ae2ee88",
+   "covers": [
+    {
+     "skill": "state_space_tree",
+     "w": 0.4
+    },
+    {
+     "skill": "branch_and_bound",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3d2d3b89e17",
+   "title": "Algorithms/Dynamic Programming",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Dynamic_Programming",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b3d2d3b89e17",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.5
+    },
+    {
+     "skill": "memoization_vs_tabulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0751684f9c1",
+   "title": "Algorithms/Greedy Algorithms",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Greedy_Algorithms",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e0751684f9c1",
+   "covers": [
+    {
+     "skill": "greedy_choice_property",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffbd56346d30",
+   "title": "Algorithms/Find maximum",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ffbd56346d30",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49e85b886df2",
+   "title": "Algorithms/Find maximum/Java findMax method 1",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/Java_findMax_method_1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_49e85b886df2",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea79bc38abe3",
+   "title": "Algorithms/Find maximum/vb script method 1",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/vb_script_method_1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ea79bc38abe3",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_282839b365b7",
+   "title": "Algorithms/Find maximum/java script method 1",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/java_script_method_1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_282839b365b7",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0cd8ecef6aba",
+   "title": "Algorithms/Find maximum/jscript",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/jscript",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0cd8ecef6aba",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c6719e2bd67",
+   "title": "Algorithms/Find maximum/Java findMax method 2",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/Java_findMax_method_2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8c6719e2bd67",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ceeead607db8",
+   "title": "Algorithms/Find maximum/java script method 2",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/java_script_method_2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ceeead607db8",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_270a9603ae61",
+   "title": "Algorithms/Find maximum/jscript 2",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/jscript_2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_270a9603ae61",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9630138d1e9a",
+   "title": "Algorithms/Find maximum/vb script method 2",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/vb_script_method_2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9630138d1e9a",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_601ad670dc47",
+   "title": "Algorithms/Find maximum/Java findMax method 3",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/Java_findMax_method_3",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_601ad670dc47",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7b67c61a16a",
+   "title": "Algorithms/Find maximum/java script method 3",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/java_script_method_3",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d7b67c61a16a",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf51366b819e",
+   "title": "Algorithms/Find maximum/jscript 3",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/jscript_3",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_cf51366b819e",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b522affc4c37",
+   "title": "Algorithms/Find maximum/vb script method 3",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/vb_script_method_3",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b522affc4c37",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc269c3590ec",
+   "title": "Algorithms/Find maximum/Java findMax method 5",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/Java_findMax_method_5",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_dc269c3590ec",
+   "covers": [
+    {
+     "skill": "bubble_sort",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83d5e5de13e9",
+   "title": "Algorithms/Find maximum/java script method 5",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/java_script_method_5",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_83d5e5de13e9",
+   "covers": [
+    {
+     "skill": "bubble_sort",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ab7267b6a25",
+   "title": "Algorithms/Find maximum/jscript 5",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/jscript_5",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1ab7267b6a25",
+   "covers": [
+    {
+     "skill": "bubble_sort",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8487e82abf4",
+   "title": "Algorithms/Find maximum/vb script method 5",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/vb_script_method_5",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d8487e82abf4",
+   "covers": [
+    {
+     "skill": "bubble_sort",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ade9ad4324d",
+   "title": "Algorithms/Find maximum/Php method 1",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/Php_method_1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5ade9ad4324d",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f3eb753ad73",
+   "title": "Algorithms/Find maximum/visual basic method 1",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/visual_basic_method_1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8f3eb753ad73",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b9c9a66e650",
+   "title": "Algorithms/Unweighted Graph Algorithms",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Unweighted_Graph_Algorithms",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2b9c9a66e650",
+   "covers": [
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.5
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc93af63a707",
+   "title": "Algorithms/Sorting-bubble sort",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Sorting-bubble_sort",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_cc93af63a707",
+   "covers": [
+    {
+     "skill": "bubble_sort",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b076e6651fc",
+   "title": "Algorithms/Find maximum/c method 1",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/c_method_1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5b076e6651fc",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2eaccc512ca3",
+   "title": "Algorithms/Sorting-bubble sort/c method 1",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Sorting-bubble_sort/c_method_1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2eaccc512ca3",
+   "covers": [
+    {
+     "skill": "bubble_sort",
+     "w": 0.8
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd18872a0bf1",
+   "title": "Algorithms/Find maximum/Python method 1",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/Python_method_1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_fd18872a0bf1",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7daf196f7cda",
+   "title": "Algorithms/Find maximum/perl method 1",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/perl_method_1",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7daf196f7cda",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d03b2a1faf75",
+   "title": "Algorithms/Find maximum/perl method2",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/perl_method2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d03b2a1faf75",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0815463c68e1",
+   "title": "Algorithms/Find maximum/visual basic method 2",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/visual_basic_method_2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0815463c68e1",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f62871eebce6",
+   "title": "Algorithms/Find maximum/Python method 2",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_maximum/Python_method_2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f62871eebce6",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e260ed7e850",
+   "title": "Algorithms/Left rotation",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Left_rotation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5e260ed7e850",
+   "covers": [
+    {
+     "skill": "avl_rotations",
+     "w": 0.6
+    },
+    {
+     "skill": "binary_heap",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6847a605cc58",
+   "title": "Algorithms/Find average",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://en.wikibooks.org/wiki/Algorithms/Find_average",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6847a605cc58",
+   "covers": [
+    {
+     "skill": "c_type_conversion",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

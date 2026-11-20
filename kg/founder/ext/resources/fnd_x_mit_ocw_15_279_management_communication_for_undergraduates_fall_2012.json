@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_279_management_communication_for_undergraduates_fall_2012",
+  "name": "Management Communication for Undergraduates",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-279-management-communication-for-undergraduates-fall-2012"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_9a3663cfdcfd",
+   "title": "Presentation with Q&A",
+   "role": "practice",
+   "ord": 58,
+   "url": "https://ocw.mit.edu/courses/15-279-management-communication-for-undergraduates-fall-2012/resources/mit15_279f12_pres_qa/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9a3663cfdcfd",
+   "covers": [
+    {
+     "skill": "fnd_handling_q_and_a",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

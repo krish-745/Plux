@@ -1,0 +1,11049 @@
+[
+ {
+  "id": "goal_software_engineer",
+  "name": "Software engineer",
+  "skills": [
+   {
+    "skill": "acid_properties",
+    "w": 1.0
+   },
+   {
+    "skill": "array_vs_linked_list",
+    "w": 1.0
+   },
+   {
+    "skill": "bfs",
+    "w": 1.0
+   },
+   {
+    "skill": "big_o",
+    "w": 1.0
+   },
+   {
+    "skill": "binary_search",
+    "w": 1.0
+   },
+   {
+    "skill": "bst_search_insert",
+    "w": 1.0
+   },
+   {
+    "skill": "cap_theorem",
+    "w": 1.0
+   },
+   {
+    "skill": "classes_objects_methods",
+    "w": 1.0
+   },
+   {
+    "skill": "coupling_cohesion",
+    "w": 1.0
+   },
+   {
+    "skill": "critical_section_problem",
+    "w": 1.0
+   },
+   {
+    "skill": "defining_classes",
+    "w": 1.0
+   },
+   {
+    "skill": "dfs",
+    "w": 1.0
+   },
+   {
+    "skill": "divide_and_conquer_pattern",
+    "w": 1.0
+   },
+   {
+    "skill": "dp_principles",
+    "w": 1.0
+   },
+   {
+    "skill": "dynamic_binding",
+    "w": 1.0
+   },
+   {
+    "skill": "hash_functions",
+    "w": 1.0
+   },
+   {
+    "skill": "http",
+    "w": 1.0
+   },
+   {
+    "skill": "imperative_paradigm",
+    "w": 1.0
+   },
+   {
+    "skill": "inheritance_basics",
+    "w": 1.0
+   },
+   {
+    "skill": "interfaces",
+    "w": 1.0
+   },
+   {
+    "skill": "merge_sort",
+    "w": 1.0
+   },
+   {
+    "skill": "method_overriding",
+    "w": 1.0
+   },
+   {
+    "skill": "mutex_semaphores",
+    "w": 1.0
+   },
+   {
+    "skill": "oop_paradigm_pl",
+    "w": 1.0
+   },
+   {
+    "skill": "osi_tcpip_layers",
+    "w": 1.0
+   },
+   {
+    "skill": "quick_sort",
+    "w": 1.0
+   },
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 1.0
+   },
+   {
+    "skill": "recursion_tracing",
+    "w": 1.0
+   },
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 1.0
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 1.0
+   },
+   {
+    "skill": "software_architecture_styles",
+    "w": 1.0
+   },
+   {
+    "skill": "solid_principles",
+    "w": 1.0
+   },
+   {
+    "skill": "sql_aggregation",
+    "w": 1.0
+   },
+   {
+    "skill": "sql_indexing",
+    "w": 1.0
+   },
+   {
+    "skill": "sql_joins",
+    "w": 1.0
+   },
+   {
+    "skill": "sql_select_where",
+    "w": 1.0
+   },
+   {
+    "skill": "sql_subqueries",
+    "w": 1.0
+   },
+   {
+    "skill": "threads_vs_processes",
+    "w": 1.0
+   },
+   {
+    "skill": "version_control_git",
+    "w": 1.0
+   },
+   {
+    "skill": "web_architecture",
+    "w": 1.0
+   },
+   {
+    "skill": "x_big_o",
+    "w": 1.0
+   },
+   {
+    "skill": "x_hashmap_hashset",
+    "w": 1.0
+   },
+   {
+    "skill": "x_sql_joins",
+    "w": 1.0
+   },
+   {
+    "skill": "a_star_search",
+    "w": 0.7
+   },
+   {
+    "skill": "abstract_classes",
+    "w": 0.7
+   },
+   {
+    "skill": "access_control_lists_capabilities",
+    "w": 0.7
+   },
+   {
+    "skill": "access_modifiers",
+    "w": 0.7
+   },
+   {
+    "skill": "adjacency_list",
+    "w": 0.7
+   },
+   {
+    "skill": "adjacency_matrix",
+    "w": 0.7
+   },
+   {
+    "skill": "adt_interface_vs_implementation",
+    "w": 0.7
+   },
+   {
+    "skill": "algorithm_specification",
+    "w": 0.7
+   },
+   {
+    "skill": "amortized_analysis",
+    "w": 0.7
+   },
+   {
+    "skill": "b_trees",
+    "w": 0.7
+   },
+   {
+    "skill": "bcnf",
+    "w": 0.7
+   },
+   {
+    "skill": "bfs_search_ai",
+    "w": 0.7
+   },
+   {
+    "skill": "bfs_unweighted_shortest_path",
+    "w": 0.7
+   },
+   {
+    "skill": "bigdata_nosql",
+    "w": 0.7
+   },
+   {
+    "skill": "bigdata_scalability_tuning",
+    "w": 0.7
+   },
+   {
+    "skill": "bigdata_stack_components",
+    "w": 0.7
+   },
+   {
+    "skill": "binary_heap",
+    "w": 0.7
+   },
+   {
+    "skill": "binary_tree_representation",
+    "w": 0.7
+   },
+   {
+    "skill": "black_white_box_testing",
+    "w": 0.7
+   },
+   {
+    "skill": "block_cipher_modes",
+    "w": 0.7
+   },
+   {
+    "skill": "bst_delete",
+    "w": 0.7
+   },
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.7
+   },
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "c_error_handling",
+    "w": 0.7
+   },
+   {
+    "skill": "c_free_and_leaks",
+    "w": 0.7
+   },
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.7
+   },
+   {
+    "skill": "c_malloc_calloc",
+    "w": 0.7
+   },
+   {
+    "skill": "c_pass_by_reference",
+    "w": 0.7
+   },
+   {
+    "skill": "c_pointer_arithmetic",
+    "w": 0.7
+   },
+   {
+    "skill": "c_pointer_array_relation",
+    "w": 0.7
+   },
+   {
+    "skill": "c_pointer_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "c_runtime_debugging",
+    "w": 0.7
+   },
+   {
+    "skill": "c_string_char_arrays",
+    "w": 0.7
+   },
+   {
+    "skill": "c_struct_arrays_nesting",
+    "w": 0.7
+   },
+   {
+    "skill": "c_struct_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "c_struct_pointers",
+    "w": 0.7
+   },
+   {
+    "skill": "cache_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "case_analysis",
+    "w": 0.7
+   },
+   {
+    "skill": "classic_sync_problems",
+    "w": 0.7
+   },
+   {
+    "skill": "client_server_p2p",
+    "w": 0.7
+   },
+   {
+    "skill": "cloud_principles",
+    "w": 0.7
+   },
+   {
+    "skill": "cloud_service_models",
+    "w": 0.7
+   },
+   {
+    "skill": "coding_standards_reviews",
+    "w": 0.7
+   },
+   {
+    "skill": "comparison_sort_lower_bound",
+    "w": 0.7
+   },
+   {
+    "skill": "concurrency_control_locking",
+    "w": 0.7
+   },
+   {
+    "skill": "consensus_paxos_raft",
+    "w": 0.7
+   },
+   {
+    "skill": "constructors_destructors",
+    "w": 0.7
+   },
+   {
+    "skill": "containers_docker",
+    "w": 0.7
+   },
+   {
+    "skill": "context_switching",
+    "w": 0.7
+   },
+   {
+    "skill": "continuous_integration_refactoring",
+    "w": 0.7
+   },
+   {
+    "skill": "data_design",
+    "w": 0.7
+   },
+   {
+    "skill": "database_models",
+    "w": 0.7
+   },
+   {
+    "skill": "dc_performance_measurement",
+    "w": 0.7
+   },
+   {
+    "skill": "deadlock_conditions",
+    "w": 0.7
+   },
+   {
+    "skill": "deque",
+    "w": 0.7
+   },
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.7
+   },
+   {
+    "skill": "dijkstra",
+    "w": 0.7
+   },
+   {
+    "skill": "disjoint_set_union",
+    "w": 0.7
+   },
+   {
+    "skill": "distributed_caching",
+    "w": 0.7
+   },
+   {
+    "skill": "distributed_databases_nosql",
+    "w": 0.7
+   },
+   {
+    "skill": "distributed_system_characteristics",
+    "w": 0.7
+   },
+   {
+    "skill": "distributed_transactions_2pc",
+    "w": 0.7
+   },
+   {
+    "skill": "dns",
+    "w": 0.7
+   },
+   {
+    "skill": "doubly_linked_list",
+    "w": 0.7
+   },
+   {
+    "skill": "e_communication",
+    "w": 0.7
+   },
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.7
+   },
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.7
+   },
+   {
+    "skill": "er_to_relational",
+    "w": 0.7
+   },
+   {
+    "skill": "etl_pipeline",
+    "w": 0.7
+   },
+   {
+    "skill": "exceptions",
+    "w": 0.7
+   },
+   {
+    "skill": "factory_pattern",
+    "w": 0.7
+   },
+   {
+    "skill": "failure_detection_recovery",
+    "w": 0.7
+   },
+   {
+    "skill": "failure_timing_models",
+    "w": 0.7
+   },
+   {
+    "skill": "fcfs_sjf_srtf",
+    "w": 0.7
+   },
+   {
+    "skill": "first_shell_script",
+    "w": 0.7
+   },
+   {
+    "skill": "generics_templates",
+    "w": 0.7
+   },
+   {
+    "skill": "getters_setters_invariants",
+    "w": 0.7
+   },
+   {
+    "skill": "graph_terminology",
+    "w": 0.7
+   },
+   {
+    "skill": "greedy_choice_property",
+    "w": 0.7
+   },
+   {
+    "skill": "growth_rate_ordering",
+    "w": 0.7
+   },
+   {
+    "skill": "heap_sort",
+    "w": 0.7
+   },
+   {
+    "skill": "higher_order_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "immutability_purity",
+    "w": 0.7
+   },
+   {
+    "skill": "injection_attacks",
+    "w": 0.7
+   },
+   {
+    "skill": "inorder_traversal",
+    "w": 0.7
+   },
+   {
+    "skill": "integrity_constraints",
+    "w": 0.7
+   },
+   {
+    "skill": "interviews_nervousness",
+    "w": 0.7
+   },
+   {
+    "skill": "inverted_index",
+    "w": 0.7
+   },
+   {
+    "skill": "ipc",
+    "w": 0.7
+   },
+   {
+    "skill": "ipv4_subnetting_cidr",
+    "w": 0.7
+   },
+   {
+    "skill": "kafka",
+    "w": 0.7,
+    "group": "x_l2_message_queues"
+   },
+   {
+    "skill": "key_value_stores",
+    "w": 0.7
+   },
+   {
+    "skill": "knapsack_01",
+    "w": 0.7
+   },
+   {
+    "skill": "kubernetes_orchestration",
+    "w": 0.7
+   },
+   {
+    "skill": "level_order_traversal",
+    "w": 0.7
+   },
+   {
+    "skill": "load_balancing",
+    "w": 0.7
+   },
+   {
+    "skill": "longest_common_subsequence",
+    "w": 0.7
+   },
+   {
+    "skill": "loop_invariants",
+    "w": 0.7
+   },
+   {
+    "skill": "m_way_search_trees",
+    "w": 0.7
+   },
+   {
+    "skill": "mapreduce_jobs",
+    "w": 0.7
+   },
+   {
+    "skill": "master_theorem",
+    "w": 0.7
+   },
+   {
+    "skill": "maximum_subarray",
+    "w": 0.7
+   },
+   {
+    "skill": "memoization_vs_tabulation",
+    "w": 0.7
+   },
+   {
+    "skill": "message_passing_dc",
+    "w": 0.7
+   },
+   {
+    "skill": "method_overloading",
+    "w": 0.7
+   },
+   {
+    "skill": "modular_design",
+    "w": 0.7
+   },
+   {
+    "skill": "monitors_condition_variables",
+    "w": 0.7
+   },
+   {
+    "skill": "multiparadigm_languages",
+    "w": 0.7
+   },
+   {
+    "skill": "multiple_inheritance",
+    "w": 0.7
+   },
+   {
+    "skill": "nonmalicious_program_errors",
+    "w": 0.7
+   },
+   {
+    "skill": "normal_forms_1nf_3nf",
+    "w": 0.7
+   },
+   {
+    "skill": "nosql_data_models",
+    "w": 0.7
+   },
+   {
+    "skill": "object_lifecycle_memory",
+    "w": 0.7
+   },
+   {
+    "skill": "observer_pattern",
+    "w": 0.7
+   },
+   {
+    "skill": "oop_multithreading",
+    "w": 0.7
+   },
+   {
+    "skill": "open_addressing",
+    "w": 0.7
+   },
+   {
+    "skill": "page_replacement",
+    "w": 0.7
+   },
+   {
+    "skill": "paging",
+    "w": 0.7
+   },
+   {
+    "skill": "parameter_passing_modes",
+    "w": 0.7
+   },
+   {
+    "skill": "pattern_matching_adts",
+    "w": 0.7
+   },
+   {
+    "skill": "pl_concurrency",
+    "w": 0.7
+   },
+   {
+    "skill": "pl_memory_management",
+    "w": 0.7
+   },
+   {
+    "skill": "postorder_traversal",
+    "w": 0.7
+   },
+   {
+    "skill": "preorder_traversal",
+    "w": 0.7
+   },
+   {
+    "skill": "presentations",
+    "w": 0.7
+   },
+   {
+    "skill": "priority_queue_adt",
+    "w": 0.7
+   },
+   {
+    "skill": "priority_round_robin",
+    "w": 0.7
+   },
+   {
+    "skill": "process_concept",
+    "w": 0.7
+   },
+   {
+    "skill": "process_creation",
+    "w": 0.7
+   },
+   {
+    "skill": "process_models",
+    "w": 0.7
+   },
+   {
+    "skill": "programming_paradigms_overview",
+    "w": 0.7
+   },
+   {
+    "skill": "pthreads",
+    "w": 0.7
+   },
+   {
+    "skill": "public_cloud_services",
+    "w": 0.7
+   },
+   {
+    "skill": "python_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "query_optimization",
+    "w": 0.7
+   },
+   {
+    "skill": "queue_operations",
+    "w": 0.7
+   },
+   {
+    "skill": "randomized_quicksort",
+    "w": 0.7
+   },
+   {
+    "skill": "recurrence_from_code",
+    "w": 0.7
+   },
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.7
+   },
+   {
+    "skill": "recursion_with_explicit_stack",
+    "w": 0.7
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.7
+   },
+   {
+    "skill": "relational_algebra",
+    "w": 0.7
+   },
+   {
+    "skill": "relations_keys",
+    "w": 0.7
+   },
+   {
+    "skill": "replication_consistency_models",
+    "w": 0.7
+   },
+   {
+    "skill": "replication_redundancy",
+    "w": 0.7
+   },
+   {
+    "skill": "requirements_elicitation",
+    "w": 0.7
+   },
+   {
+    "skill": "rpc",
+    "w": 0.7
+   },
+   {
+    "skill": "scalability_patterns",
+    "w": 0.7
+   },
+   {
+    "skill": "scheduling_criteria",
+    "w": 0.7
+   },
+   {
+    "skill": "schema_design_practice",
+    "w": 0.7
+   },
+   {
+    "skill": "scrum_artifacts",
+    "w": 0.7
+   },
+   {
+    "skill": "scrum_events",
+    "w": 0.7
+   },
+   {
+    "skill": "secure_programming",
+    "w": 0.7
+   },
+   {
+    "skill": "separate_chaining",
+    "w": 0.7
+   },
+   {
+    "skill": "shell_commands_utilities",
+    "w": 0.7
+   },
+   {
+    "skill": "singleton_pattern",
+    "w": 0.7
+   },
+   {
+    "skill": "socket_programming",
+    "w": 0.7
+   },
+   {
+    "skill": "sort_properties",
+    "w": 0.7
+   },
+   {
+    "skill": "space_complexity",
+    "w": 0.7
+   },
+   {
+    "skill": "spark_core_rdds",
+    "w": 0.7
+   },
+   {
+    "skill": "spark_sql_dataframes",
+    "w": 0.7
+   },
+   {
+    "skill": "sql_ddl",
+    "w": 0.7
+   },
+   {
+    "skill": "sql_dml",
+    "w": 0.7
+   },
+   {
+    "skill": "sql_views",
+    "w": 0.7
+   },
+   {
+    "skill": "stack_applications",
+    "w": 0.7
+   },
+   {
+    "skill": "stack_implementations",
+    "w": 0.7
+   },
+   {
+    "skill": "stack_operations",
+    "w": 0.7
+   },
+   {
+    "skill": "static_dynamic_typing",
+    "w": 0.7
+   },
+   {
+    "skill": "static_members",
+    "w": 0.7
+   },
+   {
+    "skill": "static_vs_dynamic_analysis",
+    "w": 0.7
+   },
+   {
+    "skill": "step_counting",
+    "w": 0.7
+   },
+   {
+    "skill": "structural_induction_recursion",
+    "w": 0.7
+   },
+   {
+    "skill": "sysadmin_network_scripts",
+    "w": 0.7
+   },
+   {
+    "skill": "system_calls_dual_mode",
+    "w": 0.7
+   },
+   {
+    "skill": "tcp_congestion_control",
+    "w": 0.7
+   },
+   {
+    "skill": "tcp_connection_management",
+    "w": 0.7
+   },
+   {
+    "skill": "tdd",
+    "w": 0.7
+   },
+   {
+    "skill": "testing_levels",
+    "w": 0.7
+   },
+   {
+    "skill": "testing_methodologies",
+    "w": 0.7
+   },
+   {
+    "skill": "thread_synchronization",
+    "w": 0.7
+   },
+   {
+    "skill": "tls_handshake_detail",
+    "w": 0.7
+   },
+   {
+    "skill": "topological_sort",
+    "w": 0.7
+   },
+   {
+    "skill": "tree_from_traversals",
+    "w": 0.7
+   },
+   {
+    "skill": "trees_properties",
+    "w": 0.7
+   },
+   {
+    "skill": "udp",
+    "w": 0.7
+   },
+   {
+    "skill": "uml_class_diagrams",
+    "w": 0.7
+   },
+   {
+    "skill": "unix_filesystem_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "user_stories",
+    "w": 0.7
+   },
+   {
+    "skill": "web_vulnerabilities",
+    "w": 0.7
+   },
+   {
+    "skill": "x_advanced_trie",
+    "w": 0.7
+   },
+   {
+    "skill": "x_apis_rest",
+    "w": 0.7
+   },
+   {
+    "skill": "x_auth_jwt",
+    "w": 0.7
+   },
+   {
+    "skill": "x_auth_security_rbac",
+    "w": 0.7
+   },
+   {
+    "skill": "x_bfs_dfs",
+    "w": 0.7
+   },
+   {
+    "skill": "x_blue_green_deploys",
+    "w": 0.7
+   },
+   {
+    "skill": "x_component_lifecycle",
+    "w": 0.7
+   },
+   {
+    "skill": "x_concurrency_semaphores",
+    "w": 0.7
+   },
+   {
+    "skill": "x_css_flexbox_grid",
+    "w": 0.7
+   },
+   {
+    "skill": "x_data_structures",
+    "w": 0.7,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_dom_manipulation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_github_actions",
+    "w": 0.7,
+    "group": "x_l2_ci_cd"
+   },
+   {
+    "skill": "x_html_semantics",
+    "w": 0.7
+   },
+   {
+    "skill": "x_http_https",
+    "w": 0.7
+   },
+   {
+    "skill": "x_javascript_and_dom_events",
+    "w": 0.7
+   },
+   {
+    "skill": "x_javascript_typescript_closures",
+    "w": 0.7,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_kadane_s_algorithm",
+    "w": 0.7
+   },
+   {
+    "skill": "x_lis_lcs",
+    "w": 0.7
+   },
+   {
+    "skill": "x_memoization_vs_tabulation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_monitoring_prometheus_grafana",
+    "w": 0.7
+   },
+   {
+    "skill": "x_node_js_express",
+    "w": 0.7,
+    "group": "x_l2_frameworks"
+   },
+   {
+    "skill": "x_normalization_1nf_bcnf",
+    "w": 0.7
+   },
+   {
+    "skill": "x_oop_principles_encapsulation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_oop_principles_inheritance",
+    "w": 0.7
+   },
+   {
+    "skill": "x_operating_systems_deadlocks",
+    "w": 0.7
+   },
+   {
+    "skill": "x_pattern_recognition",
+    "w": 0.7
+   },
+   {
+    "skill": "x_process_documentation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_processes_and_threads",
+    "w": 0.7
+   },
+   {
+    "skill": "x_promises_async_await",
+    "w": 0.7,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_python_generators",
+    "w": 0.7,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_race_conditions",
+    "w": 0.7
+   },
+   {
+    "skill": "x_react_next_js_hooks",
+    "w": 0.7
+   },
+   {
+    "skill": "x_recursion_and_backtracking_subsets",
+    "w": 0.7
+   },
+   {
+    "skill": "x_requirement_gathering",
+    "w": 0.7
+   },
+   {
+    "skill": "x_sessions_and_cookies",
+    "w": 0.7
+   },
+   {
+    "skill": "x_solid_srp",
+    "w": 0.7
+   },
+   {
+    "skill": "x_sql_subqueries",
+    "w": 0.7
+   },
+   {
+    "skill": "x_testing_integration",
+    "w": 0.7
+   },
+   {
+    "skill": "x_testing_tdd",
+    "w": 0.7
+   },
+   {
+    "skill": "x_testing_unit",
+    "w": 0.7
+   },
+   {
+    "skill": "x_trade_offs",
+    "w": 0.7
+   },
+   {
+    "skill": "x_web_security_csrf",
+    "w": 0.7
+   },
+   {
+    "skill": "x_web_security_xss",
+    "w": 0.7
+   },
+   {
+    "skill": "x_window_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "abstract_interpretation",
+    "w": 0.4
+   },
+   {
+    "skill": "access_control_models",
+    "w": 0.4
+   },
+   {
+    "skill": "active_listening",
+    "w": 0.4
+   },
+   {
+    "skill": "activity_selection",
+    "w": 0.4
+   },
+   {
+    "skill": "aes_internals",
+    "w": 0.4
+   },
+   {
+    "skill": "agile_manifesto",
+    "w": 0.4
+   },
+   {
+    "skill": "agile_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "agile_testing_quadrants",
+    "w": 0.4
+   },
+   {
+    "skill": "agile_vs_waterfall",
+    "w": 0.4
+   },
+   {
+    "skill": "amat",
+    "w": 0.4
+   },
+   {
+    "skill": "android_app_deployment",
+    "w": 0.4
+   },
+   {
+    "skill": "android_databases_content_providers",
+    "w": 0.4
+   },
+   {
+    "skill": "android_networking",
+    "w": 0.4
+   },
+   {
+    "skill": "android_testing_debugging",
+    "w": 0.4
+   },
+   {
+    "skill": "ast_construction",
+    "w": 0.4
+   },
+   {
+    "skill": "avl_insert_delete",
+    "w": 0.4
+   },
+   {
+    "skill": "avl_rotations",
+    "w": 0.4
+   },
+   {
+    "skill": "backup_recovery",
+    "w": 0.4
+   },
+   {
+    "skill": "bankers_algorithm",
+    "w": 0.4
+   },
+   {
+    "skill": "base_conversion",
+    "w": 0.4
+   },
+   {
+    "skill": "bdd_acceptance_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "bellman_ford",
+    "w": 0.4
+   },
+   {
+    "skill": "bft_consensus",
+    "w": 0.4
+   },
+   {
+    "skill": "big_data_warehousing",
+    "w": 0.4
+   },
+   {
+    "skill": "big_omega",
+    "w": 0.4
+   },
+   {
+    "skill": "big_theta",
+    "w": 0.4
+   },
+   {
+    "skill": "bigdata_vs_traditional",
+    "w": 0.4
+   },
+   {
+    "skill": "binary_arithmetic",
+    "w": 0.4
+   },
+   {
+    "skill": "binding_lifetime",
+    "w": 0.4
+   },
+   {
+    "skill": "bipartite_matching",
+    "w": 0.4
+   },
+   {
+    "skill": "block_structure_scope",
+    "w": 0.4
+   },
+   {
+    "skill": "bloom_filter",
+    "w": 0.4
+   },
+   {
+    "skill": "bm25",
+    "w": 0.4
+   },
+   {
+    "skill": "boolean_query_processing",
+    "w": 0.4
+   },
+   {
+    "skill": "branch_and_bound",
+    "w": 0.4
+   },
+   {
+    "skill": "brute_force",
+    "w": 0.4
+   },
+   {
+    "skill": "bubble_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "bucket_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "buffer_overflow",
+    "w": 0.4
+   },
+   {
+    "skill": "byte_ordering_endianness",
+    "w": 0.4
+   },
+   {
+    "skill": "c_2d_array_pointer_indexing",
+    "w": 0.4
+   },
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.4
+   },
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.4
+   },
+   {
+    "skill": "c_array_of_pointers",
+    "w": 0.4
+   },
+   {
+    "skill": "c_bitwise_operators",
+    "w": 0.4
+   },
+   {
+    "skill": "c_compile_errors",
+    "w": 0.4
+   },
+   {
+    "skill": "c_data_types",
+    "w": 0.4
+   },
+   {
+    "skill": "c_enums",
+    "w": 0.4
+   },
+   {
+    "skill": "c_file_binary_io",
+    "w": 0.4
+   },
+   {
+    "skill": "c_file_open_close",
+    "w": 0.4
+   },
+   {
+    "skill": "c_file_text_io",
+    "w": 0.4
+   },
+   {
+    "skill": "c_for_loop",
+    "w": 0.4
+   },
+   {
+    "skill": "c_if_else",
+    "w": 0.4
+   },
+   {
+    "skill": "c_nested_loops",
+    "w": 0.4
+   },
+   {
+    "skill": "c_pass_by_value",
+    "w": 0.4
+   },
+   {
+    "skill": "c_realloc",
+    "w": 0.4
+   },
+   {
+    "skill": "c_relational_logical_operators",
+    "w": 0.4
+   },
+   {
+    "skill": "c_scope_lifetime",
+    "w": 0.4
+   },
+   {
+    "skill": "c_string_io",
+    "w": 0.4
+   },
+   {
+    "skill": "c_string_library",
+    "w": 0.4
+   },
+   {
+    "skill": "c_type_conversion",
+    "w": 0.4
+   },
+   {
+    "skill": "c_unions",
+    "w": 0.4
+   },
+   {
+    "skill": "c_while_do_while",
+    "w": 0.4
+   },
+   {
+    "skill": "cache_mapping",
+    "w": 0.4
+   },
+   {
+    "skill": "cache_memory",
+    "w": 0.4
+   },
+   {
+    "skill": "cache_replacement",
+    "w": 0.4
+   },
+   {
+    "skill": "cache_write_policy",
+    "w": 0.4
+   },
+   {
+    "skill": "cassandra",
+    "w": 0.4
+   },
+   {
+    "skill": "centrality_measures",
+    "w": 0.4
+   },
+   {
+    "skill": "cia_triad",
+    "w": 0.4
+   },
+   {
+    "skill": "circular_linked_list",
+    "w": 0.4
+   },
+   {
+    "skill": "circular_queue",
+    "w": 0.4
+   },
+   {
+    "skill": "class_np",
+    "w": 0.4
+   },
+   {
+    "skill": "class_p",
+    "w": 0.4
+   },
+   {
+    "skill": "clock_synchronization",
+    "w": 0.4
+   },
+   {
+    "skill": "closest_pair_of_points",
+    "w": 0.4
+   },
+   {
+    "skill": "cloud_bigdata_services",
+    "w": 0.4
+   },
+   {
+    "skill": "cloud_data_warehouse",
+    "w": 0.4
+   },
+   {
+    "skill": "cloud_deployment_models",
+    "w": 0.4
+   },
+   {
+    "skill": "cloud_latency_rtt_limits",
+    "w": 0.4
+   },
+   {
+    "skill": "cloud_security_compliance",
+    "w": 0.4
+   },
+   {
+    "skill": "colouring_applications",
+    "w": 0.4
+   },
+   {
+    "skill": "communication_barriers",
+    "w": 0.4
+   },
+   {
+    "skill": "compiler_phases",
+    "w": 0.4
+   },
+   {
+    "skill": "compiler_vs_interpreter",
+    "w": 0.4
+   },
+   {
+    "skill": "complexity_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "contiguous_allocation",
+    "w": 0.4
+   },
+   {
+    "skill": "continuous_improvement",
+    "w": 0.4
+   },
+   {
+    "skill": "control_hazards_branch_prediction",
+    "w": 0.4
+   },
+   {
+    "skill": "cosine_similarity_ranking",
+    "w": 0.4
+   },
+   {
+    "skill": "counting_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "cpu_performance_power",
+    "w": 0.4
+   },
+   {
+    "skill": "csp_backtracking",
+    "w": 0.4
+   },
+   {
+    "skill": "cv_resume",
+    "w": 0.4
+   },
+   {
+    "skill": "da_etl",
+    "w": 0.4
+   },
+   {
+    "skill": "da_numpy_pandas",
+    "w": 0.4
+   },
+   {
+    "skill": "data_cleaning_integration",
+    "w": 0.4
+   },
+   {
+    "skill": "data_cleaning_pandas",
+    "w": 0.4
+   },
+   {
+    "skill": "data_communication_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "data_cube_computation",
+    "w": 0.4
+   },
+   {
+    "skill": "data_flow_diagrams",
+    "w": 0.4
+   },
+   {
+    "skill": "data_hazards_forwarding",
+    "w": 0.4
+   },
+   {
+    "skill": "data_transformation_normalization",
+    "w": 0.4
+   },
+   {
+    "skill": "dataflow_framework",
+    "w": 0.4
+   },
+   {
+    "skill": "db_architecture",
+    "w": 0.4
+   },
+   {
+    "skill": "db_security_users",
+    "w": 0.4
+   },
+   {
+    "skill": "dbms_vs_files",
+    "w": 0.4
+   },
+   {
+    "skill": "deadlock_detection_recovery",
+    "w": 0.4
+   },
+   {
+    "skill": "deadlock_prevention",
+    "w": 0.4
+   },
+   {
+    "skill": "defense_methods",
+    "w": 0.4
+   },
+   {
+    "skill": "delay_throughput",
+    "w": 0.4
+   },
+   {
+    "skill": "demand_paging",
+    "w": 0.4
+   },
+   {
+    "skill": "denormalization",
+    "w": 0.4
+   },
+   {
+    "skill": "dfa",
+    "w": 0.4
+   },
+   {
+    "skill": "diffie_hellman",
+    "w": 0.4
+   },
+   {
+    "skill": "direct_contrapositive_proof",
+    "w": 0.4
+   },
+   {
+    "skill": "disk_scheduling",
+    "w": 0.4
+   },
+   {
+    "skill": "distance_vector_routing",
+    "w": 0.4
+   },
+   {
+    "skill": "distributed_file_systems",
+    "w": 0.4
+   },
+   {
+    "skill": "distributed_mutual_exclusion",
+    "w": 0.4
+   },
+   {
+    "skill": "distributed_system_examples",
+    "w": 0.4
+   },
+   {
+    "skill": "divisibility_gcd",
+    "w": 0.4
+   },
+   {
+    "skill": "dominators_loops",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_classification",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_model_evaluation",
+    "w": 0.4
+   },
+   {
+    "skill": "dsa_ecdsa",
+    "w": 0.4
+   },
+   {
+    "skill": "edge_architecture_models",
+    "w": 0.4
+   },
+   {
+    "skill": "edge_pipelines_mqtt_kafka",
+    "w": 0.4
+   },
+   {
+    "skill": "edge_security_privacy",
+    "w": 0.4
+   },
+   {
+    "skill": "edge_storage_kv",
+    "w": 0.4
+   },
+   {
+    "skill": "email_protocols",
+    "w": 0.4
+   },
+   {
+    "skill": "equivalence_relations",
+    "w": 0.4
+   },
+   {
+    "skill": "er_weak_entities_specialization",
+    "w": 0.4
+   },
+   {
+    "skill": "error_detection",
+    "w": 0.4
+   },
+   {
+    "skill": "extendible_hashing",
+    "w": 0.4
+   },
+   {
+    "skill": "file_allocation_methods",
+    "w": 0.4
+   },
+   {
+    "skill": "file_manipulation_scripts",
+    "w": 0.4
+   },
+   {
+    "skill": "finite_automaton_matching",
+    "w": 0.4
+   },
+   {
+    "skill": "five_vs",
+    "w": 0.4
+   },
+   {
+    "skill": "flink_storm_overview",
+    "w": 0.4
+   },
+   {
+    "skill": "floating_point_ieee754",
+    "w": 0.4
+   },
+   {
+    "skill": "flow_networks",
+    "w": 0.4
+   },
+   {
+    "skill": "floyd_warshall",
+    "w": 0.4
+   },
+   {
+    "skill": "ford_fulkerson_edmonds_karp",
+    "w": 0.4
+   },
+   {
+    "skill": "fractional_knapsack",
+    "w": 0.4
+   },
+   {
+    "skill": "frame_allocation_thrashing",
+    "w": 0.4
+   },
+   {
+    "skill": "functional_dependencies",
+    "w": 0.4
+   },
+   {
+    "skill": "functions_discrete",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_colouring",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_partitioning",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_types",
+    "w": 0.4
+   },
+   {
+    "skill": "greedy_best_first",
+    "w": 0.4
+   },
+   {
+    "skill": "group_discussions",
+    "w": 0.4
+   },
+   {
+    "skill": "hash_security_properties",
+    "w": 0.4
+   },
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.4
+   },
+   {
+    "skill": "hbase",
+    "w": 0.4
+   },
+   {
+    "skill": "hdfs_yarn",
+    "w": 0.4
+   },
+   {
+    "skill": "hive",
+    "w": 0.4
+   },
+   {
+    "skill": "hmac",
+    "w": 0.4
+   },
+   {
+    "skill": "hmm_tagging_viterbi",
+    "w": 0.4
+   },
+   {
+    "skill": "huffman_encoding",
+    "w": 0.4
+   },
+   {
+    "skill": "hypervisors_vm_management",
+    "w": 0.4
+   },
+   {
+    "skill": "icmp",
+    "w": 0.4
+   },
+   {
+    "skill": "image_representation",
+    "w": 0.4
+   },
+   {
+    "skill": "ingestion_tools",
+    "w": 0.4
+   },
+   {
+    "skill": "insertion_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "intercultural_neutral_language",
+    "w": 0.4
+   },
+   {
+    "skill": "internet_app_privacy",
+    "w": 0.4
+   },
+   {
+    "skill": "interrupts",
+    "w": 0.4
+   },
+   {
+    "skill": "ip_forwarding_datagram",
+    "w": 0.4
+   },
+   {
+    "skill": "ipsec",
+    "w": 0.4
+   },
+   {
+    "skill": "ipv6",
+    "w": 0.4
+   },
+   {
+    "skill": "ir_terminology",
+    "w": 0.4
+   },
+   {
+    "skill": "kanban_boards_wip",
+    "w": 0.4
+   },
+   {
+    "skill": "kmp",
+    "w": 0.4
+   },
+   {
+    "skill": "knn",
+    "w": 0.4
+   },
+   {
+    "skill": "kotlin_java_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "kruskal_mst",
+    "w": 0.4
+   },
+   {
+    "skill": "lan_ethernet_switching",
+    "w": 0.4
+   },
+   {
+    "skill": "lazy_evaluation",
+    "w": 0.4
+   },
+   {
+    "skill": "leader_election",
+    "w": 0.4
+   },
+   {
+    "skill": "leaky_token_bucket",
+    "w": 0.4
+   },
+   {
+    "skill": "lightweight_edge_clouds",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_homogeneous_recurrences",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_regression_gradient_descent",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_search",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_systems",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_time_selection",
+    "w": 0.4
+   },
+   {
+    "skill": "link_prediction",
+    "w": 0.4
+   },
+   {
+    "skill": "link_state_routing",
+    "w": 0.4
+   },
+   {
+    "skill": "linked_queue",
+    "w": 0.4
+   },
+   {
+    "skill": "logical_clocks",
+    "w": 0.4
+   },
+   {
+    "skill": "logical_equivalence",
+    "w": 0.4
+   },
+   {
+    "skill": "logical_physical_addresses",
+    "w": 0.4
+   },
+   {
+    "skill": "lsrw_skills",
+    "w": 0.4
+   },
+   {
+    "skill": "mapreduce",
+    "w": 0.4
+   },
+   {
+    "skill": "mathematical_induction",
+    "w": 0.4
+   },
+   {
+    "skill": "matrix_chain_multiplication",
+    "w": 0.4
+   },
+   {
+    "skill": "matrix_inverse",
+    "w": 0.4
+   },
+   {
+    "skill": "matrix_operations",
+    "w": 0.4
+   },
+   {
+    "skill": "matroids",
+    "w": 0.4
+   },
+   {
+    "skill": "md5_sha",
+    "w": 0.4
+   },
+   {
+    "skill": "memory_hierarchy",
+    "w": 0.4
+   },
+   {
+    "skill": "min_cost_perfect_matching",
+    "w": 0.4
+   },
+   {
+    "skill": "mips_branches_procedures",
+    "w": 0.4
+   },
+   {
+    "skill": "modelling_with_recurrences",
+    "w": 0.4
+   },
+   {
+    "skill": "modular_arithmetic_ops",
+    "w": 0.4
+   },
+   {
+    "skill": "mqtt",
+    "w": 0.4
+   },
+   {
+    "skill": "multilevel_queue_scheduling",
+    "w": 0.4
+   },
+   {
+    "skill": "multiplexing_ports",
+    "w": 0.4
+   },
+   {
+    "skill": "n_queens",
+    "w": 0.4
+   },
+   {
+    "skill": "naive_string_matching",
+    "w": 0.4
+   },
+   {
+    "skill": "nat_dhcp",
+    "w": 0.4
+   },
+   {
+    "skill": "network_edge_core",
+    "w": 0.4
+   },
+   {
+    "skill": "network_routing_fault_tolerance",
+    "w": 0.4
+   },
+   {
+    "skill": "nfv",
+    "w": 0.4
+   },
+   {
+    "skill": "np_complete",
+    "w": 0.4
+   },
+   {
+    "skill": "np_hard",
+    "w": 0.4
+   },
+   {
+    "skill": "oltp_vs_olap",
+    "w": 0.4
+   },
+   {
+    "skill": "on_device_inference",
+    "w": 0.4
+   },
+   {
+    "skill": "oop_file_io",
+    "w": 0.4
+   },
+   {
+    "skill": "os_objectives",
+    "w": 0.4
+   },
+   {
+    "skill": "page_table_structures",
+    "w": 0.4
+   },
+   {
+    "skill": "pair_programming",
+    "w": 0.4
+   },
+   {
+    "skill": "pandas_dataframes",
+    "w": 0.4
+   },
+   {
+    "skill": "parallel_divide_conquer",
+    "w": 0.4
+   },
+   {
+    "skill": "parallel_performance_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "password_authentication",
+    "w": 0.4
+   },
+   {
+    "skill": "paths_components",
+    "w": 0.4
+   },
+   {
+    "skill": "performance_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "permutations_combinations",
+    "w": 0.4
+   },
+   {
+    "skill": "persuasion_negotiation",
+    "w": 0.4
+   },
+   {
+    "skill": "peterson_hardware_sync",
+    "w": 0.4
+   },
+   {
+    "skill": "pipeline_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "pki_certificates",
+    "w": 0.4
+   },
+   {
+    "skill": "pl_design_criteria",
+    "w": 0.4
+   },
+   {
+    "skill": "precision_recall_f",
+    "w": 0.4
+   },
+   {
+    "skill": "prim_mst",
+    "w": 0.4
+   },
+   {
+    "skill": "privacy_preserving_dm",
+    "w": 0.4
+   },
+   {
+    "skill": "privacy_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "problem_formulation",
+    "w": 0.4
+   },
+   {
+    "skill": "procedural_data_abstraction",
+    "w": 0.4
+   },
+   {
+    "skill": "procedural_vs_oop",
+    "w": 0.4
+   },
+   {
+    "skill": "project_reports",
+    "w": 0.4
+   },
+   {
+    "skill": "protection_mechanisms",
+    "w": 0.4
+   },
+   {
+    "skill": "public_key_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "quadtree_octree",
+    "w": 0.4
+   },
+   {
+    "skill": "rabin_karp",
+    "w": 0.4
+   },
+   {
+    "skill": "radix_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "raid",
+    "w": 0.4
+   },
+   {
+    "skill": "reading_comprehension",
+    "w": 0.4
+   },
+   {
+    "skill": "recommender_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "recursion_tree_method",
+    "w": 0.4
+   },
+   {
+    "skill": "recursive_descent",
+    "w": 0.4
+   },
+   {
+    "skill": "red_black_trees",
+    "w": 0.4
+   },
+   {
+    "skill": "reflection_metadata",
+    "w": 0.4
+   },
+   {
+    "skill": "release_sprint_planning",
+    "w": 0.4
+   },
+   {
+    "skill": "reliable_data_transfer",
+    "w": 0.4
+   },
+   {
+    "skill": "risc_vs_cisc",
+    "w": 0.4
+   },
+   {
+    "skill": "risk_management",
+    "w": 0.4
+   },
+   {
+    "skill": "rsa_details",
+    "w": 0.4
+   },
+   {
+    "skill": "rsa_signatures",
+    "w": 0.4
+   },
+   {
+    "skill": "run_length_lzw",
+    "w": 0.4
+   },
+   {
+    "skill": "runtime_environment",
+    "w": 0.4
+   },
+   {
+    "skill": "scrum_roles",
+    "w": 0.4
+   },
+   {
+    "skill": "sdlc_phases",
+    "w": 0.4
+   },
+   {
+    "skill": "sdn",
+    "w": 0.4
+   },
+   {
+    "skill": "secret_key_distribution",
+    "w": 0.4
+   },
+   {
+    "skill": "selection_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "serializability",
+    "w": 0.4
+   },
+   {
+    "skill": "serverless",
+    "w": 0.4
+   },
+   {
+    "skill": "set_operations",
+    "w": 0.4
+   },
+   {
+    "skill": "shell_control_structures",
+    "w": 0.4
+   },
+   {
+    "skill": "shell_debugging_errors",
+    "w": 0.4
+   },
+   {
+    "skill": "shell_functions_arrays",
+    "w": 0.4
+   },
+   {
+    "skill": "signed_number_representation",
+    "w": 0.4
+   },
+   {
+    "skill": "smart_contracts_solidity",
+    "w": 0.4
+   },
+   {
+    "skill": "sn_as_graphs",
+    "w": 0.4
+   },
+   {
+    "skill": "software_estimation",
+    "w": 0.4
+   },
+   {
+    "skill": "software_reliability",
+    "w": 0.4
+   },
+   {
+    "skill": "spark",
+    "w": 0.4
+   },
+   {
+    "skill": "spark_streaming",
+    "w": 0.4
+   },
+   {
+    "skill": "sqa",
+    "w": 0.4
+   },
+   {
+    "skill": "sql_functions_procedures",
+    "w": 0.4
+   },
+   {
+    "skill": "srs_specification",
+    "w": 0.4
+   },
+   {
+    "skill": "stable_matching",
+    "w": 0.4
+   },
+   {
+    "skill": "state_space_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "static_dynamic_scoping",
+    "w": 0.4
+   },
+   {
+    "skill": "story_points_estimation",
+    "w": 0.4
+   },
+   {
+    "skill": "streaming_protocols",
+    "w": 0.4
+   },
+   {
+    "skill": "strings_languages",
+    "w": 0.4
+   },
+   {
+    "skill": "subset_sum_recursive",
+    "w": 0.4
+   },
+   {
+    "skill": "substitution_method",
+    "w": 0.4
+   },
+   {
+    "skill": "summarisation_precis",
+    "w": 0.4
+   },
+   {
+    "skill": "symbol_tables",
+    "w": 0.4
+   },
+   {
+    "skill": "symmetric_crypto_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "tcp_flow_control",
+    "w": 0.4
+   },
+   {
+    "skill": "team_structures",
+    "w": 0.4
+   },
+   {
+    "skill": "text_processing_tools",
+    "w": 0.4
+   },
+   {
+    "skill": "tf_idf",
+    "w": 0.4
+   },
+   {
+    "skill": "threat_attack_taxonomy",
+    "w": 0.4
+   },
+   {
+    "skill": "time_space_complexity_tm",
+    "w": 0.4
+   },
+   {
+    "skill": "tlb",
+    "w": 0.4
+   },
+   {
+    "skill": "tls_vpn",
+    "w": 0.4
+   },
+   {
+    "skill": "tokenization_normalization",
+    "w": 0.4
+   },
+   {
+    "skill": "tokens_lexemes_patterns",
+    "w": 0.4
+   },
+   {
+    "skill": "travelling_salesman",
+    "w": 0.4
+   },
+   {
+    "skill": "tree_terminology",
+    "w": 0.4
+   },
+   {
+    "skill": "type_checking",
+    "w": 0.4
+   },
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.4
+   },
+   {
+    "skill": "use_case_modeling",
+    "w": 0.4
+   },
+   {
+    "skill": "values_types",
+    "w": 0.4
+   },
+   {
+    "skill": "vertex_colouring",
+    "w": 0.4
+   },
+   {
+    "skill": "vertex_edge_connectivity",
+    "w": 0.4
+   },
+   {
+    "skill": "virtualization_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "von_neumann_components",
+    "w": 0.4
+   },
+   {
+    "skill": "vv_strategies",
+    "w": 0.4
+   },
+   {
+    "skill": "web_search_link_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "x_1d_2d_dp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_agile_scrum",
+    "w": 0.4
+   },
+   {
+    "skill": "x_api_gateway",
+    "w": 0.4
+   },
+   {
+    "skill": "x_api_versioning",
+    "w": 0.4
+   },
+   {
+    "skill": "x_apis_graphql",
+    "w": 0.4
+   },
+   {
+    "skill": "x_apis_grpc",
+    "w": 0.4
+   },
+   {
+    "skill": "x_apis_pagination",
+    "w": 0.4
+   },
+   {
+    "skill": "x_auth_sso",
+    "w": 0.4
+   },
+   {
+    "skill": "x_aws_ec2",
+    "w": 0.4
+   },
+   {
+    "skill": "x_b_tree_indexes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bash_scripting",
+    "w": 0.4
+   },
+   {
+    "skill": "x_binary_search",
+    "w": 0.4
+   },
+   {
+    "skill": "x_binary_search_on_answer",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bitmask_dp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_browser_rendering",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bst_insert_delete",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cache_aside",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cache_invalidation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_caching_and_cdn_memcached",
+    "w": 0.4,
+    "group": "x_l2_caching_and_cdn"
+   },
+   {
+    "skill": "x_capacity_estimation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cdn_edge_caching",
+    "w": 0.4
+   },
+   {
+    "skill": "x_chat_app",
+    "w": 0.4,
+    "group": "x_l2_design_problems"
+   },
+   {
+    "skill": "x_ci_cd_jenkins",
+    "w": 0.4,
+    "group": "x_l2_ci_cd"
+   },
+   {
+    "skill": "x_circuit_breaker",
+    "w": 0.4
+   },
+   {
+    "skill": "x_class_design",
+    "w": 0.4
+   },
+   {
+    "skill": "x_class_diagrams",
+    "w": 0.4
+   },
+   {
+    "skill": "x_class_uml_design_relationships",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cloud_iam",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cloud_lambda",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cloud_rds",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cloud_s3",
+    "w": 0.4
+   },
+   {
+    "skill": "x_code_splitting",
+    "w": 0.4
+   },
+   {
+    "skill": "x_computer_architecture_pipelining",
+    "w": 0.4
+   },
+   {
+    "skill": "x_computer_networks_dns",
+    "w": 0.4
+   },
+   {
+    "skill": "x_concurrency_multithreading",
+    "w": 0.4
+   },
+   {
+    "skill": "x_consensus_raft_paxos",
+    "w": 0.4
+   },
+   {
+    "skill": "x_consistency_models",
+    "w": 0.4
+   },
+   {
+    "skill": "x_consistent_hashing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_containers_dockerfiles",
+    "w": 0.4
+   },
+   {
+    "skill": "x_context_api",
+    "w": 0.4,
+    "group": "x_l2_state_management"
+   },
+   {
+    "skill": "x_core_web_vitals",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cpp_raii",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_cpp_stl",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_cpp_templates",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_cryptography_hashing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cryptography_tls",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cycle_detection",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_distribution_partitioning",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_distribution_replication",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_distribution_sharding",
+    "w": 0.4
+   },
+   {
+    "skill": "x_debugging_debuggers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_debugging_profilers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_design_patterns_adapter",
+    "w": 0.4
+   },
+   {
+    "skill": "x_design_patterns_builder",
+    "w": 0.4
+   },
+   {
+    "skill": "x_design_patterns_decorator",
+    "w": 0.4
+   },
+   {
+    "skill": "x_design_patterns_strategy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_design_problems_uber",
+    "w": 0.4,
+    "group": "x_l2_design_problems"
+   },
+   {
+    "skill": "x_design_problems_youtube",
+    "w": 0.4,
+    "group": "x_l2_design_problems"
+   },
+   {
+    "skill": "x_django_fastapi",
+    "w": 0.4,
+    "group": "x_l2_frameworks"
+   },
+   {
+    "skill": "x_docker_compose",
+    "w": 0.4
+   },
+   {
+    "skill": "x_dp_on_grids_and_trees",
+    "w": 0.4
+   },
+   {
+    "skill": "x_er_modelling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_event_driven_design",
+    "w": 0.4
+   },
+   {
+    "skill": "x_event_loop",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_exchange_argument",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fast_and_slow_pointers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fenwick_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_frequency_counting",
+    "w": 0.4
+   },
+   {
+    "skill": "x_git_branching",
+    "w": 0.4
+   },
+   {
+    "skill": "x_go_channels",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_go_goroutines",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_go_interfaces",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_graphs_dijkstra",
+    "w": 0.4
+   },
+   {
+    "skill": "x_horizontal_vs_vertical_scaling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_iac_cloudformation",
+    "w": 0.4,
+    "group": "x_l2_iac"
+   },
+   {
+    "skill": "x_iac_terraform",
+    "w": 0.4,
+    "group": "x_l2_iac"
+   },
+   {
+    "skill": "x_indexing_and_transactions_locking",
+    "w": 0.4
+   },
+   {
+    "skill": "x_isolation_levels",
+    "w": 0.4
+   },
+   {
+    "skill": "x_java_collections",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_java_generics",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_java_streams",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_jump_game",
+    "w": 0.4
+   },
+   {
+    "skill": "x_jvm_and_gc",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_l4_vs_l7",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lazy_loading",
+    "w": 0.4
+   },
+   {
+    "skill": "x_leadership_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "x_linked_lists_reversal",
+    "w": 0.4
+   },
+   {
+    "skill": "x_linux_and_shell_processes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lld_problems_bookmyshow",
+    "w": 0.4,
+    "group": "x_l2_lld_problems"
+   },
+   {
+    "skill": "x_lld_problems_elevator",
+    "w": 0.4,
+    "group": "x_l2_lld_problems"
+   },
+   {
+    "skill": "x_lld_problems_splitwise",
+    "w": 0.4,
+    "group": "x_l2_lld_problems"
+   },
+   {
+    "skill": "x_locks_and_mutexes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_log_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "x_machine_coding",
+    "w": 0.4
+   },
+   {
+    "skill": "x_median_of_stream",
+    "w": 0.4
+   },
+   {
+    "skill": "x_memory_hierarchy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_memory_management",
+    "w": 0.4
+   },
+   {
+    "skill": "x_merge_k_sorted",
+    "w": 0.4
+   },
+   {
+    "skill": "x_merge_lists",
+    "w": 0.4
+   },
+   {
+    "skill": "x_message_queues_rabbitmq",
+    "w": 0.4,
+    "group": "x_l2_message_queues"
+   },
+   {
+    "skill": "x_monotonic_stack",
+    "w": 0.4
+   },
+   {
+    "skill": "x_mst_kruskal_prim",
+    "w": 0.4
+   },
+   {
+    "skill": "x_news_feed",
+    "w": 0.4,
+    "group": "x_l2_design_problems"
+   },
+   {
+    "skill": "x_next_greater_element",
+    "w": 0.4
+   },
+   {
+    "skill": "x_nosql_cassandra",
+    "w": 0.4,
+    "group": "x_l2_nosql"
+   },
+   {
+    "skill": "x_nosql_dynamodb",
+    "w": 0.4,
+    "group": "x_l2_nosql"
+   },
+   {
+    "skill": "x_nosql_mongodb",
+    "w": 0.4,
+    "group": "x_l2_nosql"
+   },
+   {
+    "skill": "x_nosql_redis",
+    "w": 0.4,
+    "group": "x_l2_caching_and_cdn"
+   },
+   {
+    "skill": "x_oauth_2_0",
+    "w": 0.4
+   },
+   {
+    "skill": "x_observability_logging",
+    "w": 0.4
+   },
+   {
+    "skill": "x_observability_tracing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_oop_principles_abstraction",
+    "w": 0.4
+   },
+   {
+    "skill": "x_oop_principles_polymorphism",
+    "w": 0.4
+   },
+   {
+    "skill": "x_operating_systems_scheduling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_orchestration_deployments",
+    "w": 0.4
+   },
+   {
+    "skill": "x_orchestration_helm",
+    "w": 0.4
+   },
+   {
+    "skill": "x_orchestration_kubernetes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_orchestration_pods",
+    "w": 0.4
+   },
+   {
+    "skill": "x_osi_model",
+    "w": 0.4
+   },
+   {
+    "skill": "x_owasp_top_10",
+    "w": 0.4
+   },
+   {
+    "skill": "x_parking_lot",
+    "w": 0.4,
+    "group": "x_l2_lld_problems"
+   },
+   {
+    "skill": "x_password_hashing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_performance_and_a11y_aria",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pointers_and_memory",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_pr_workflow",
+    "w": 0.4
+   },
+   {
+    "skill": "x_prefix_sum",
+    "w": 0.4
+   },
+   {
+    "skill": "x_project_deep_dives",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pub_sub",
+    "w": 0.4
+   },
+   {
+    "skill": "x_python_decorators",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_python_gil",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_query_optimization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_quick_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "x_rate_limiter",
+    "w": 0.4,
+    "group": "x_l2_lld_problems"
+   },
+   {
+    "skill": "x_react_next_js_routing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_react_query",
+    "w": 0.4,
+    "group": "x_l2_state_management"
+   },
+   {
+    "skill": "x_rebase_vs_merge",
+    "w": 0.4
+   },
+   {
+    "skill": "x_recursion_and_backtracking_permutations",
+    "w": 0.4
+   },
+   {
+    "skill": "x_recursion_and_backtracking_sudoku",
+    "w": 0.4
+   },
+   {
+    "skill": "x_relational_dbs_mysql",
+    "w": 0.4,
+    "group": "x_l2_relational_dbs"
+   },
+   {
+    "skill": "x_relational_dbs_postgresql",
+    "w": 0.4,
+    "group": "x_l2_relational_dbs"
+   },
+   {
+    "skill": "x_responsive_design",
+    "w": 0.4
+   },
+   {
+    "skill": "x_rolling_hash",
+    "w": 0.4
+   },
+   {
+    "skill": "x_round_robin",
+    "w": 0.4
+   },
+   {
+    "skill": "x_saga_pattern",
+    "w": 0.4
+   },
+   {
+    "skill": "x_schema_design_denormalization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_segment_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sequence_diagrams",
+    "w": 0.4
+   },
+   {
+    "skill": "x_service_discovery",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sliding_window",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sliding_window_max",
+    "w": 0.4
+   },
+   {
+    "skill": "x_solid_dip",
+    "w": 0.4
+   },
+   {
+    "skill": "x_solid_isp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_solid_lsp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_solid_ocp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_space_time_trade_offs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_spring_boot",
+    "w": 0.4,
+    "group": "x_l2_frameworks"
+   },
+   {
+    "skill": "x_sql_aggregations",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sql_injection",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ssr_ssg",
+    "w": 0.4
+   },
+   {
+    "skill": "x_star_method",
+    "w": 0.4
+   },
+   {
+    "skill": "x_state_management_redux",
+    "w": 0.4,
+    "group": "x_l2_state_management"
+   },
+   {
+    "skill": "x_state_management_zustand",
+    "w": 0.4,
+    "group": "x_l2_state_management"
+   },
+   {
+    "skill": "x_stateless_services",
+    "w": 0.4
+   },
+   {
+    "skill": "x_string_matching_kmp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_symmetric_asymmetric_encryption",
+    "w": 0.4
+   },
+   {
+    "skill": "x_tcp_ip",
+    "w": 0.4
+   },
+   {
+    "skill": "x_testing_e2e",
+    "w": 0.4
+   },
+   {
+    "skill": "x_testing_mocking",
+    "w": 0.4
+   },
+   {
+    "skill": "x_timed_dsa",
+    "w": 0.4
+   },
+   {
+    "skill": "x_token_security",
+    "w": 0.4
+   },
+   {
+    "skill": "x_top_k",
+    "w": 0.4
+   },
+   {
+    "skill": "x_topological_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trees_and_bst_diameter",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trees_and_bst_lca",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trees_and_bst_serialization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trees_and_bst_traversals",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ttl_and_eviction_lru",
+    "w": 0.4
+   },
+   {
+    "skill": "x_two_pointers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_type_system",
+    "w": 0.4,
+    "group": "x_l1_languages"
+   },
+   {
+    "skill": "x_url_shortener",
+    "w": 0.4,
+    "group": "x_l2_design_problems"
+   },
+   {
+    "skill": "x_write_through",
+    "w": 0.4
+   },
+   {
+    "skill": "zookeeper",
+    "w": 0.4
+   },
+   {
+    "skill": "abstraction_approximation",
+    "w": 0.2
+   },
+   {
+    "skill": "acquisition_validation_hashing",
+    "w": 0.2
+   },
+   {
+    "skill": "active_passive_voice",
+    "w": 0.2
+   },
+   {
+    "skill": "activity_lifecycle_events",
+    "w": 0.2
+   },
+   {
+    "skill": "adders_subtractors",
+    "w": 0.2
+   },
+   {
+    "skill": "addressing_modes",
+    "w": 0.2
+   },
+   {
+    "skill": "adhoc_routing",
+    "w": 0.2
+   },
+   {
+    "skill": "advanced_vocabulary",
+    "w": 0.2
+   },
+   {
+    "skill": "agent_types",
+    "w": 0.2
+   },
+   {
+    "skill": "agile_tools_case_studies",
+    "w": 0.2
+   },
+   {
+    "skill": "ai_application_case_studies",
+    "w": 0.2
+   },
+   {
+    "skill": "ai_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "ai_ethics_societal",
+    "w": 0.2
+   },
+   {
+    "skill": "ai_ml_dl_ds_relations",
+    "w": 0.2
+   },
+   {
+    "skill": "alpha_beta_pruning",
+    "w": 0.2
+   },
+   {
+    "skill": "alu_design",
+    "w": 0.2
+   },
+   {
+    "skill": "android_os_overview",
+    "w": 0.2
+   },
+   {
+    "skill": "android_studio_first_app",
+    "w": 0.2
+   },
+   {
+    "skill": "android_ui_xml_layouts",
+    "w": 0.2
+   },
+   {
+    "skill": "ap_configuration",
+    "w": 0.2
+   },
+   {
+    "skill": "approximation_ratio",
+    "w": 0.2
+   },
+   {
+    "skill": "apriori",
+    "w": 0.2
+   },
+   {
+    "skill": "arithmetic_coding",
+    "w": 0.2
+   },
+   {
+    "skill": "assembly_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "assembly_line_scheduling",
+    "w": 0.2
+   },
+   {
+    "skill": "assignment_problem",
+    "w": 0.2
+   },
+   {
+    "skill": "attention_in_generative_models",
+    "w": 0.2
+   },
+   {
+    "skill": "attention_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "attribute_grammars_sdd",
+    "w": 0.2
+   },
+   {
+    "skill": "audio_compression_mp3",
+    "w": 0.2
+   },
+   {
+    "skill": "audio_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "authenticated_key_agreement",
+    "w": 0.2
+   },
+   {
+    "skill": "autoregressive_pretraining",
+    "w": 0.2
+   },
+   {
+    "skill": "available_expressions",
+    "w": 0.2
+   },
+   {
+    "skill": "b_rep",
+    "w": 0.2
+   },
+   {
+    "skill": "back_face_culling",
+    "w": 0.2
+   },
+   {
+    "skill": "backpropagation",
+    "w": 0.2
+   },
+   {
+    "skill": "bag_of_words_ngrams",
+    "w": 0.2
+   },
+   {
+    "skill": "bagging",
+    "w": 0.2
+   },
+   {
+    "skill": "balanced_trees_parallel",
+    "w": 0.2
+   },
+   {
+    "skill": "basic_blocks_cfg",
+    "w": 0.2
+   },
+   {
+    "skill": "basis_dimension",
+    "w": 0.2
+   },
+   {
+    "skill": "bayes_classifier",
+    "w": 0.2
+   },
+   {
+    "skill": "bezier_curves",
+    "w": 0.2
+   },
+   {
+    "skill": "bga_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "bga_simulation",
+    "w": 0.2
+   },
+   {
+    "skill": "bgp",
+    "w": 0.2
+   },
+   {
+    "skill": "bias_variance_decomposition",
+    "w": 0.2
+   },
+   {
+    "skill": "bigdata_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "bigdata_time_series_text",
+    "w": 0.2
+   },
+   {
+    "skill": "binomial_theorem",
+    "w": 0.2
+   },
+   {
+    "skill": "bio_big_data_algorithms",
+    "w": 0.2
+   },
+   {
+    "skill": "bitcoin_network_mining",
+    "w": 0.2
+   },
+   {
+    "skill": "bitcoin_transaction_structure",
+    "w": 0.2
+   },
+   {
+    "skill": "bitcoin_transactions_utxo",
+    "w": 0.2
+   },
+   {
+    "skill": "blockchain_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "blockchain_attacks",
+    "w": 0.2
+   },
+   {
+    "skill": "blockchain_elements_features",
+    "w": 0.2
+   },
+   {
+    "skill": "blockchain_privacy",
+    "w": 0.2
+   },
+   {
+    "skill": "blockchain_research_topics",
+    "w": 0.2
+   },
+   {
+    "skill": "blockchain_types",
+    "w": 0.2
+   },
+   {
+    "skill": "blocks_chaining",
+    "w": 0.2
+   },
+   {
+    "skill": "bnf_syntax",
+    "w": 0.2
+   },
+   {
+    "skill": "boolean_algebra_laws",
+    "w": 0.2
+   },
+   {
+    "skill": "boolean_model",
+    "w": 0.2
+   },
+   {
+    "skill": "boosting",
+    "w": 0.2
+   },
+   {
+    "skill": "bresenham",
+    "w": 0.2
+   },
+   {
+    "skill": "bsp_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "buses",
+    "w": 0.2
+   },
+   {
+    "skill": "business_letters",
+    "w": 0.2
+   },
+   {
+    "skill": "byzantine_fault_tolerance",
+    "w": 0.2
+   },
+   {
+    "skill": "c_break_continue",
+    "w": 0.2
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.2
+   },
+   {
+    "skill": "c_operator_precedence",
+    "w": 0.2
+   },
+   {
+    "skill": "c_program_structure",
+    "w": 0.2
+   },
+   {
+    "skill": "c_switch",
+    "w": 0.2
+   },
+   {
+    "skill": "cda_lossless",
+    "w": 0.2
+   },
+   {
+    "skill": "cda_missing_corrupted",
+    "w": 0.2
+   },
+   {
+    "skill": "cdma_ofdm",
+    "w": 0.2
+   },
+   {
+    "skill": "cfg_design",
+    "w": 0.2
+   },
+   {
+    "skill": "cheeger_inequality",
+    "w": 0.2
+   },
+   {
+    "skill": "chomsky_hierarchy",
+    "w": 0.2
+   },
+   {
+    "skill": "chromatic_polynomial",
+    "w": 0.2
+   },
+   {
+    "skill": "church_turing_thesis",
+    "w": 0.2
+   },
+   {
+    "skill": "class_nc",
+    "w": 0.2
+   },
+   {
+    "skill": "classification_metrics",
+    "w": 0.2
+   },
+   {
+    "skill": "clique_problem",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_economics_tco",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_forensics",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_sla",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_to_edge",
+    "w": 0.2
+   },
+   {
+    "skill": "clr_lalr",
+    "w": 0.2
+   },
+   {
+    "skill": "clustering_coefficient",
+    "w": 0.2
+   },
+   {
+    "skill": "cnc_g_m_codes",
+    "w": 0.2
+   },
+   {
+    "skill": "cnn_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "coap",
+    "w": 0.2
+   },
+   {
+    "skill": "codes_bcd_gray_parity",
+    "w": 0.2
+   },
+   {
+    "skill": "collision_free_protocols",
+    "w": 0.2
+   },
+   {
+    "skill": "combinational_analysis_procedure",
+    "w": 0.2
+   },
+   {
+    "skill": "combinational_design_process",
+    "w": 0.2
+   },
+   {
+    "skill": "combinatorial_problem_modelling",
+    "w": 0.2
+   },
+   {
+    "skill": "communication_types_forms",
+    "w": 0.2
+   },
+   {
+    "skill": "complex_networks",
+    "w": 0.2
+   },
+   {
+    "skill": "computer_registers",
+    "w": 0.2
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.2
+   },
+   {
+    "skill": "confidence_intervals",
+    "w": 0.2
+   },
+   {
+    "skill": "connectives_truth_tables",
+    "w": 0.2
+   },
+   {
+    "skill": "constituency_parsing",
+    "w": 0.2
+   },
+   {
+    "skill": "constrained_environments",
+    "w": 0.2
+   },
+   {
+    "skill": "constraint_propagation",
+    "w": 0.2
+   },
+   {
+    "skill": "content_based_retrieval",
+    "w": 0.2
+   },
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.2
+   },
+   {
+    "skill": "convex_functions",
+    "w": 0.2
+   },
+   {
+    "skill": "countability",
+    "w": 0.2
+   },
+   {
+    "skill": "crypto_hash_properties",
+    "w": 0.2
+   },
+   {
+    "skill": "csp_formulation",
+    "w": 0.2
+   },
+   {
+    "skill": "cyber_law",
+    "w": 0.2
+   },
+   {
+    "skill": "cybercrime_types",
+    "w": 0.2
+   },
+   {
+    "skill": "cyk_parsing",
+    "w": 0.2
+   },
+   {
+    "skill": "da_chart_selection",
+    "w": 0.2
+   },
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.2
+   },
+   {
+    "skill": "da_forecast_accuracy",
+    "w": 0.2
+   },
+   {
+    "skill": "da_logistic_classification",
+    "w": 0.2
+   },
+   {
+    "skill": "da_matplotlib_seaborn",
+    "w": 0.2
+   },
+   {
+    "skill": "da_sentiment_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "da_simple_multiple_regression",
+    "w": 0.2
+   },
+   {
+    "skill": "da_text_mining",
+    "w": 0.2
+   },
+   {
+    "skill": "dapp_tooling",
+    "w": 0.2
+   },
+   {
+    "skill": "dashboard_tools",
+    "w": 0.2
+   },
+   {
+    "skill": "data_anonymization",
+    "w": 0.2
+   },
+   {
+    "skill": "data_collection",
+    "w": 0.2
+   },
+   {
+    "skill": "data_governance_quality",
+    "w": 0.2
+   },
+   {
+    "skill": "data_hiding_steganography",
+    "w": 0.2
+   },
+   {
+    "skill": "data_mining_overview",
+    "w": 0.2
+   },
+   {
+    "skill": "data_reduction_sampling",
+    "w": 0.2
+   },
+   {
+    "skill": "data_science_process",
+    "w": 0.2
+   },
+   {
+    "skill": "dav_case_studies",
+    "w": 0.2
+   },
+   {
+    "skill": "dav_dbscan",
+    "w": 0.2
+   },
+   {
+    "skill": "dav_decision_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "dav_hierarchical",
+    "w": 0.2
+   },
+   {
+    "skill": "dav_kmeans",
+    "w": 0.2
+   },
+   {
+    "skill": "dav_knn",
+    "w": 0.2
+   },
+   {
+    "skill": "dav_missing_values",
+    "w": 0.2
+   },
+   {
+    "skill": "dav_preprocessing_tasks",
+    "w": 0.2
+   },
+   {
+    "skill": "dbscan",
+    "w": 0.2
+   },
+   {
+    "skill": "dcf_pcf",
+    "w": 0.2
+   },
+   {
+    "skill": "dct_transform_coding",
+    "w": 0.2
+   },
+   {
+    "skill": "dda_line",
+    "w": 0.2
+   },
+   {
+    "skill": "decentralization_trust",
+    "w": 0.2
+   },
+   {
+    "skill": "decision_tree_id3",
+    "w": 0.2
+   },
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "decoder_only_transformer",
+    "w": 0.2
+   },
+   {
+    "skill": "deep_learning_big_data",
+    "w": 0.2
+   },
+   {
+    "skill": "denotational_axiomatic_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "dfa_minimization",
+    "w": 0.2
+   },
+   {
+    "skill": "diagonalization_halting",
+    "w": 0.2
+   },
+   {
+    "skill": "digital_image_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "digital_vs_analog",
+    "w": 0.2
+   },
+   {
+    "skill": "dimensionality_reduction_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "directory_structure",
+    "w": 0.2
+   },
+   {
+    "skill": "discovery_protocols",
+    "w": 0.2
+   },
+   {
+    "skill": "discrete_expectation_linearity",
+    "w": 0.2
+   },
+   {
+    "skill": "discrete_log_elgamal",
+    "w": 0.2
+   },
+   {
+    "skill": "disk_structure",
+    "w": 0.2
+   },
+   {
+    "skill": "distance_density_outliers",
+    "w": 0.2
+   },
+   {
+    "skill": "distance_metrics",
+    "w": 0.2
+   },
+   {
+    "skill": "distributed_snapshots",
+    "w": 0.2
+   },
+   {
+    "skill": "distributions_outliers",
+    "w": 0.2
+   },
+   {
+    "skill": "dm_prediction_regression",
+    "w": 0.2
+   },
+   {
+    "skill": "dm_tasks_overview",
+    "w": 0.2
+   },
+   {
+    "skill": "dma",
+    "w": 0.2
+   },
+   {
+    "skill": "drone_data_links",
+    "w": 0.2
+   },
+   {
+    "skill": "ds_dbscan",
+    "w": 0.2
+   },
+   {
+    "skill": "ds_decision_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "ds_kmeans",
+    "w": 0.2
+   },
+   {
+    "skill": "ds_knn",
+    "w": 0.2
+   },
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.2
+   },
+   {
+    "skill": "ds_naive_bayes",
+    "w": 0.2
+   },
+   {
+    "skill": "ds_pca",
+    "w": 0.2
+   },
+   {
+    "skill": "dw_architecture",
+    "w": 0.2
+   },
+   {
+    "skill": "ec_principles_types",
+    "w": 0.2
+   },
+   {
+    "skill": "ecc_encryption",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_analytics_topologies",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_colouring",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_data_centers",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_innovation_waves",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_predictive_maintenance",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_user_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "elementary_row_operations",
+    "w": 0.2
+   },
+   {
+    "skill": "elliptic_curves_finite_fields",
+    "w": 0.2
+   },
+   {
+    "skill": "email_security",
+    "w": 0.2
+   },
+   {
+    "skill": "encoders_decoders",
+    "w": 0.2
+   },
+   {
+    "skill": "entailment_model_checking",
+    "w": 0.2
+   },
+   {
+    "skill": "entropy_information",
+    "w": 0.2
+   },
+   {
+    "skill": "ethereum_evm_gas",
+    "w": 0.2
+   },
+   {
+    "skill": "euler_hamilton_paths",
+    "w": 0.2
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.2
+   },
+   {
+    "skill": "exploration_exploitation",
+    "w": 0.2
+   },
+   {
+    "skill": "exploration_vs_presentation",
+    "w": 0.2
+   },
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "ext4_forensics",
+    "w": 0.2
+   },
+   {
+    "skill": "fact_dimension_tables",
+    "w": 0.2
+   },
+   {
+    "skill": "fat_ntfs",
+    "w": 0.2
+   },
+   {
+    "skill": "feasibility_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "feature_engineering",
+    "w": 0.2
+   },
+   {
+    "skill": "feature_scaling_encoding",
+    "w": 0.2
+   },
+   {
+    "skill": "feature_selection",
+    "w": 0.2
+   },
+   {
+    "skill": "feistel_des",
+    "w": 0.2
+   },
+   {
+    "skill": "fermat_euler",
+    "w": 0.2
+   },
+   {
+    "skill": "file_operations_access",
+    "w": 0.2
+   },
+   {
+    "skill": "file_signatures_carving",
+    "w": 0.2
+   },
+   {
+    "skill": "finite_fields",
+    "w": 0.2
+   },
+   {
+    "skill": "firewalls_ids",
+    "w": 0.2
+   },
+   {
+    "skill": "first_follow_sets",
+    "w": 0.2
+   },
+   {
+    "skill": "flynn_taxonomy",
+    "w": 0.2
+   },
+   {
+    "skill": "fog_computing",
+    "w": 0.2
+   },
+   {
+    "skill": "forward_backward_chaining",
+    "w": 0.2
+   },
+   {
+    "skill": "fp_growth",
+    "w": 0.2
+   },
+   {
+    "skill": "free_space_management",
+    "w": 0.2
+   },
+   {
+    "skill": "fsm_design",
+    "w": 0.2
+   },
+   {
+    "skill": "full_light_nodes_explorers",
+    "w": 0.2
+   },
+   {
+    "skill": "gdpr_ccpa",
+    "w": 0.2
+   },
+   {
+    "skill": "genai_privacy_security",
+    "w": 0.2
+   },
+   {
+    "skill": "generating_functions",
+    "w": 0.2
+   },
+   {
+    "skill": "genetic_algorithm_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "geometric_image_transforms",
+    "w": 0.2
+   },
+   {
+    "skill": "gradient_descent",
+    "w": 0.2
+   },
+   {
+    "skill": "grammar_transformations",
+    "w": 0.2
+   },
+   {
+    "skill": "grammars_derivations",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_based_models",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_isomorphism",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_laplacian",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_ml_tasks",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_processing_pregel",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_visualization",
+    "w": 0.2
+   },
+   {
+    "skill": "graphs_in_ml",
+    "w": 0.2
+   },
+   {
+    "skill": "grover_search",
+    "w": 0.2
+   },
+   {
+    "skill": "gui_event_handling",
+    "w": 0.2
+   },
+   {
+    "skill": "hamiltonian_cycle",
+    "w": 0.2
+   },
+   {
+    "skill": "hamming_code",
+    "w": 0.2
+   },
+   {
+    "skill": "handcrafted_graph_features",
+    "w": 0.2
+   },
+   {
+    "skill": "handshaking_degree",
+    "w": 0.2
+   },
+   {
+    "skill": "hardware_security",
+    "w": 0.2
+   },
+   {
+    "skill": "hardwired_control",
+    "w": 0.2
+   },
+   {
+    "skill": "hdlc_framing",
+    "w": 0.2
+   },
+   {
+    "skill": "heterogeneous_networks",
+    "w": 0.2
+   },
+   {
+    "skill": "heuristic_design",
+    "w": 0.2
+   },
+   {
+    "skill": "hidden_terminal_rts_cts",
+    "w": 0.2
+   },
+   {
+    "skill": "hierarchical_document_clustering",
+    "w": 0.2
+   },
+   {
+    "skill": "hill_climbing",
+    "w": 0.2
+   },
+   {
+    "skill": "hoare_logic",
+    "w": 0.2
+   },
+   {
+    "skill": "homogeneous_coordinates",
+    "w": 0.2
+   },
+   {
+    "skill": "hungarian_algorithm",
+    "w": 0.2
+   },
+   {
+    "skill": "hyperledger_fabric",
+    "w": 0.2
+   },
+   {
+    "skill": "hypermedia_interactive",
+    "w": 0.2
+   },
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.2
+   },
+   {
+    "skill": "ieee_802154_zigbee",
+    "w": 0.2
+   },
+   {
+    "skill": "illumination_models",
+    "w": 0.2
+   },
+   {
+    "skill": "incidence_matrix",
+    "w": 0.2
+   },
+   {
+    "skill": "inclusion_exclusion",
+    "w": 0.2
+   },
+   {
+    "skill": "index_compression",
+    "w": 0.2
+   },
+   {
+    "skill": "influence_maximization",
+    "w": 0.2
+   },
+   {
+    "skill": "infrastructure_protocols",
+    "w": 0.2
+   },
+   {
+    "skill": "instruction_codes_formats",
+    "w": 0.2
+   },
+   {
+    "skill": "instruction_cycle",
+    "w": 0.2
+   },
+   {
+    "skill": "instruction_selection",
+    "w": 0.2
+   },
+   {
+    "skill": "intents_data_passing",
+    "w": 0.2
+   },
+   {
+    "skill": "interconnection_networks",
+    "w": 0.2
+   },
+   {
+    "skill": "interior_point_methods",
+    "w": 0.2
+   },
+   {
+    "skill": "interprocedural_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "intserv_diffserv",
+    "w": 0.2
+   },
+   {
+    "skill": "io_subsystem_design",
+    "w": 0.2
+   },
+   {
+    "skill": "iot_architecture_layers",
+    "w": 0.2
+   },
+   {
+    "skill": "iot_boards",
+    "w": 0.2
+   },
+   {
+    "skill": "iot_challenges",
+    "w": 0.2
+   },
+   {
+    "skill": "iot_processing_topologies",
+    "w": 0.2
+   },
+   {
+    "skill": "ip_branch_and_bound",
+    "w": 0.2
+   },
+   {
+    "skill": "ir_vs_ie",
+    "w": 0.2
+   },
+   {
+    "skill": "jpeg",
+    "w": 0.2
+   },
+   {
+    "skill": "k_core_degeneracy",
+    "w": 0.2
+   },
+   {
+    "skill": "karger_min_cut",
+    "w": 0.2
+   },
+   {
+    "skill": "kerberos",
+    "w": 0.2
+   },
+   {
+    "skill": "kg_building",
+    "w": 0.2
+   },
+   {
+    "skill": "kmap_minimization",
+    "w": 0.2
+   },
+   {
+    "skill": "kmeans_algorithm",
+    "w": 0.2
+   },
+   {
+    "skill": "kmeans_documents",
+    "w": 0.2
+   },
+   {
+    "skill": "kmeans_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "knn_classifier",
+    "w": 0.2
+   },
+   {
+    "skill": "knn_text",
+    "w": 0.2
+   },
+   {
+    "skill": "lambda_calculus",
+    "w": 0.2
+   },
+   {
+    "skill": "las_vegas_monte_carlo",
+    "w": 0.2
+   },
+   {
+    "skill": "lattices_fixpoints",
+    "w": 0.2
+   },
+   {
+    "skill": "lean_principles",
+    "w": 0.2
+   },
+   {
+    "skill": "least_squares",
+    "w": 0.2
+   },
+   {
+    "skill": "least_squares_normal_equation",
+    "w": 0.2
+   },
+   {
+    "skill": "lex_flex",
+    "w": 0.2
+   },
+   {
+    "skill": "lexer_conflict_resolution",
+    "w": 0.2
+   },
+   {
+    "skill": "lexer_from_automata",
+    "w": 0.2
+   },
+   {
+    "skill": "lfsr",
+    "w": 0.2
+   },
+   {
+    "skill": "lifecycle_communicate_operationalize",
+    "w": 0.2
+   },
+   {
+    "skill": "lifecycle_data_preparation",
+    "w": 0.2
+   },
+   {
+    "skill": "lifecycle_discovery",
+    "w": 0.2
+   },
+   {
+    "skill": "lifecycle_model_planning_building",
+    "w": 0.2
+   },
+   {
+    "skill": "linear_map_definition",
+    "w": 0.2
+   },
+   {
+    "skill": "linear_regression_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "list_ranking",
+    "w": 0.2
+   },
+   {
+    "skill": "liveness_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "ll1_parsing",
+    "w": 0.2
+   },
+   {
+    "skill": "llm_finetuning",
+    "w": 0.2
+   },
+   {
+    "skill": "local_optimizations",
+    "w": 0.2
+   },
+   {
+    "skill": "logic_gates",
+    "w": 0.2
+   },
+   {
+    "skill": "logistic_regression_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "loop_invariant_code_motion",
+    "w": 0.2
+   },
+   {
+    "skill": "louvain_girvan_newman",
+    "w": 0.2
+   },
+   {
+    "skill": "lp_formulation",
+    "w": 0.2
+   },
+   {
+    "skill": "lp_outcomes_certificates",
+    "w": 0.2
+   },
+   {
+    "skill": "lpwan",
+    "w": 0.2
+   },
+   {
+    "skill": "lr0_slr",
+    "w": 0.2
+   },
+   {
+    "skill": "lsi",
+    "w": 0.2
+   },
+   {
+    "skill": "mac_management_power",
+    "w": 0.2
+   },
+   {
+    "skill": "mac_protocols",
+    "w": 0.2
+   },
+   {
+    "skill": "malware_detection_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "malware_types",
+    "w": 0.2
+   },
+   {
+    "skill": "mapping_reductions",
+    "w": 0.2
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.2
+   },
+   {
+    "skill": "matrix_factorization_embeddings",
+    "w": 0.2
+   },
+   {
+    "skill": "matrix_of_linear_map",
+    "w": 0.2
+   },
+   {
+    "skill": "matrix_rank",
+    "w": 0.2
+   },
+   {
+    "skill": "max_flow_min_cut",
+    "w": 0.2
+   },
+   {
+    "skill": "mdp_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "memory_forensics",
+    "w": 0.2
+   },
+   {
+    "skill": "menger_theorem",
+    "w": 0.2
+   },
+   {
+    "skill": "merkle_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "metaheuristic_characteristics",
+    "w": 0.2
+   },
+   {
+    "skill": "metric_tsp_approx",
+    "w": 0.2
+   },
+   {
+    "skill": "microprogrammed_control",
+    "w": 0.2
+   },
+   {
+    "skill": "middleware_distributed_objects",
+    "w": 0.2
+   },
+   {
+    "skill": "minimax",
+    "w": 0.2
+   },
+   {
+    "skill": "mips_arithmetic_memory",
+    "w": 0.2
+   },
+   {
+    "skill": "mips_instruction_formats",
+    "w": 0.2
+   },
+   {
+    "skill": "missing_values_outliers",
+    "w": 0.2
+   },
+   {
+    "skill": "ml_definition_tasks",
+    "w": 0.2
+   },
+   {
+    "skill": "mm_data_types",
+    "w": 0.2
+   },
+   {
+    "skill": "mm_qos",
+    "w": 0.2
+   },
+   {
+    "skill": "mm_security",
+    "w": 0.2
+   },
+   {
+    "skill": "mm_storage_media",
+    "w": 0.2
+   },
+   {
+    "skill": "mm_system_components",
+    "w": 0.2
+   },
+   {
+    "skill": "mobile_edge_computing",
+    "w": 0.2
+   },
+   {
+    "skill": "mobile_security",
+    "w": 0.2
+   },
+   {
+    "skill": "model_checking_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "modular_inverse_crt",
+    "w": 0.2
+   },
+   {
+    "skill": "modularity",
+    "w": 0.2
+   },
+   {
+    "skill": "moore_mealy",
+    "w": 0.2
+   },
+   {
+    "skill": "mpls",
+    "w": 0.2
+   },
+   {
+    "skill": "multi_cycle_datapath",
+    "w": 0.2
+   },
+   {
+    "skill": "multicast_routing",
+    "w": 0.2
+   },
+   {
+    "skill": "mux_demux",
+    "w": 0.2
+   },
+   {
+    "skill": "naive_bayes_text",
+    "w": 0.2
+   },
+   {
+    "skill": "named_entity_recognition",
+    "w": 0.2
+   },
+   {
+    "skill": "needleman_wunsch",
+    "w": 0.2
+   },
+   {
+    "skill": "nested_quantifiers",
+    "w": 0.2
+   },
+   {
+    "skill": "network_attacks",
+    "w": 0.2
+   },
+   {
+    "skill": "network_topologies",
+    "w": 0.2
+   },
+   {
+    "skill": "neural_network_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "nfa_to_dfa",
+    "w": 0.2
+   },
+   {
+    "skill": "nia_engineering_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "nia_motivation",
+    "w": 0.2
+   },
+   {
+    "skill": "nlp_sentiment_classification",
+    "w": 0.2
+   },
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.2
+   },
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.2
+   },
+   {
+    "skill": "nonverbal_communication",
+    "w": 0.2
+   },
+   {
+    "skill": "numpy_arrays",
+    "w": 0.2
+   },
+   {
+    "skill": "object_detection_cv",
+    "w": 0.2
+   },
+   {
+    "skill": "olap_operations",
+    "w": 0.2
+   },
+   {
+    "skill": "online_randomized_lp",
+    "w": 0.2
+   },
+   {
+    "skill": "operational_semantics",
+    "w": 0.2
+   },
+   {
+    "skill": "os_types",
+    "w": 0.2
+   },
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.2
+   },
+   {
+    "skill": "p2p_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "p_completeness",
+    "w": 0.2
+   },
+   {
+    "skill": "painters_algorithm",
+    "w": 0.2
+   },
+   {
+    "skill": "parallel_graph_algorithms",
+    "w": 0.2
+   },
+   {
+    "skill": "parallel_pipelining_cascading",
+    "w": 0.2
+   },
+   {
+    "skill": "parallel_prefix",
+    "w": 0.2
+   },
+   {
+    "skill": "parallel_sorting_searching",
+    "w": 0.2
+   },
+   {
+    "skill": "parallel_tree_algorithms",
+    "w": 0.2
+   },
+   {
+    "skill": "parse_trees_ambiguity",
+    "w": 0.2
+   },
+   {
+    "skill": "parser_conflicts",
+    "w": 0.2
+   },
+   {
+    "skill": "partial_orders",
+    "w": 0.2
+   },
+   {
+    "skill": "pattern_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "pca",
+    "w": 0.2
+   },
+   {
+    "skill": "phishing",
+    "w": 0.2
+   },
+   {
+    "skill": "pig_workflows",
+    "w": 0.2
+   },
+   {
+    "skill": "pigeonhole_principle",
+    "w": 0.2
+   },
+   {
+    "skill": "pl_history_evolution",
+    "w": 0.2
+   },
+   {
+    "skill": "planar_graphs",
+    "w": 0.2
+   },
+   {
+    "skill": "pointer_alias_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "polygon_filling",
+    "w": 0.2
+   },
+   {
+    "skill": "polynomial_reductions",
+    "w": 0.2
+   },
+   {
+    "skill": "pr_normalization_noise",
+    "w": 0.2
+   },
+   {
+    "skill": "pr_system_design",
+    "w": 0.2
+   },
+   {
+    "skill": "pram_model",
+    "w": 0.2
+   },
+   {
+    "skill": "primal_dual_method",
+    "w": 0.2
+   },
+   {
+    "skill": "primality_testing",
+    "w": 0.2
+   },
+   {
+    "skill": "probability_axioms",
+    "w": 0.2
+   },
+   {
+    "skill": "program_dependence_graph",
+    "w": 0.2
+   },
+   {
+    "skill": "program_slicing",
+    "w": 0.2
+   },
+   {
+    "skill": "programmed_io",
+    "w": 0.2
+   },
+   {
+    "skill": "project_scheduling",
+    "w": 0.2
+   },
+   {
+    "skill": "projective_coordinates",
+    "w": 0.2
+   },
+   {
+    "skill": "prompt_engineering",
+    "w": 0.2
+   },
+   {
+    "skill": "proof_by_contradiction",
+    "w": 0.2
+   },
+   {
+    "skill": "proof_of_stake",
+    "w": 0.2
+   },
+   {
+    "skill": "proof_of_work",
+    "w": 0.2
+   },
+   {
+    "skill": "protection_access_matrix",
+    "w": 0.2
+   },
+   {
+    "skill": "pso_implementation",
+    "w": 0.2
+   },
+   {
+    "skill": "push_relabel",
+    "w": 0.2
+   },
+   {
+    "skill": "python_viz_libraries",
+    "w": 0.2
+   },
+   {
+    "skill": "qos_service_classes",
+    "w": 0.2
+   },
+   {
+    "skill": "quantifiers",
+    "w": 0.2
+   },
+   {
+    "skill": "query_expansion",
+    "w": 0.2
+   },
+   {
+    "skill": "query_likelihood_lm",
+    "w": 0.2
+   },
+   {
+    "skill": "question_answering",
+    "w": 0.2
+   },
+   {
+    "skill": "ram_rom_types",
+    "w": 0.2
+   },
+   {
+    "skill": "random_forest",
+    "w": 0.2
+   },
+   {
+    "skill": "random_walk_embeddings",
+    "w": 0.2
+   },
+   {
+    "skill": "range_null_space",
+    "w": 0.2
+   },
+   {
+    "skill": "rank_nullity",
+    "w": 0.2
+   },
+   {
+    "skill": "ranked_evaluation",
+    "w": 0.2
+   },
+   {
+    "skill": "raster_scan_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "rc4",
+    "w": 0.2
+   },
+   {
+    "skill": "reaching_definitions",
+    "w": 0.2
+   },
+   {
+    "skill": "recognizable_decidable",
+    "w": 0.2
+   },
+   {
+    "skill": "recommender_systems",
+    "w": 0.2
+   },
+   {
+    "skill": "regex_automata_equivalence",
+    "w": 0.2
+   },
+   {
+    "skill": "register_allocation",
+    "w": 0.2
+   },
+   {
+    "skill": "registers_shift_registers",
+    "w": 0.2
+   },
+   {
+    "skill": "regression_metrics",
+    "w": 0.2
+   },
+   {
+    "skill": "regularization_l1_l2",
+    "w": 0.2
+   },
+   {
+    "skill": "relation_closures",
+    "w": 0.2
+   },
+   {
+    "skill": "relation_properties",
+    "w": 0.2
+   },
+   {
+    "skill": "relational_calculus",
+    "w": 0.2
+   },
+   {
+    "skill": "relevance_feedback",
+    "w": 0.2
+   },
+   {
+    "skill": "rendering_pipeline",
+    "w": 0.2
+   },
+   {
+    "skill": "research_proposals_abstracts",
+    "w": 0.2
+   },
+   {
+    "skill": "retargetable_codegen",
+    "w": 0.2
+   },
+   {
+    "skill": "retrieval_augmented_generation",
+    "w": 0.2
+   },
+   {
+    "skill": "rice_theorem",
+    "w": 0.2
+   },
+   {
+    "skill": "risk_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "rnn_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "rules_of_inference",
+    "w": 0.2
+   },
+   {
+    "skill": "scaling_frameworks",
+    "w": 0.2
+   },
+   {
+    "skill": "scanning_association",
+    "w": 0.2
+   },
+   {
+    "skill": "scikit_learn_workflow",
+    "w": 0.2
+   },
+   {
+    "skill": "sctp",
+    "w": 0.2
+   },
+   {
+    "skill": "segmentation",
+    "w": 0.2
+   },
+   {
+    "skill": "semigroups_monoids",
+    "w": 0.2
+   },
+   {
+    "skill": "sentence_construction_agreement",
+    "w": 0.2
+   },
+   {
+    "skill": "sequential_intro_ee",
+    "w": 0.2
+   },
+   {
+    "skill": "sequential_timing",
+    "w": 0.2
+   },
+   {
+    "skill": "servant_leadership",
+    "w": 0.2
+   },
+   {
+    "skill": "shift_reduce",
+    "w": 0.2
+   },
+   {
+    "skill": "shortest_paths_lp",
+    "w": 0.2
+   },
+   {
+    "skill": "sigmoid_log_loss",
+    "w": 0.2
+   },
+   {
+    "skill": "simplex_algorithm",
+    "w": 0.2
+   },
+   {
+    "skill": "simulating_distributions",
+    "w": 0.2
+   },
+   {
+    "skill": "single_cycle_datapath",
+    "w": 0.2
+   },
+   {
+    "skill": "smart_contract_vulnerabilities",
+    "w": 0.2
+   },
+   {
+    "skill": "smith_waterman",
+    "w": 0.2
+   },
+   {
+    "skill": "smt_solvers",
+    "w": 0.2
+   },
+   {
+    "skill": "sn_data_bias",
+    "w": 0.2
+   },
+   {
+    "skill": "sn_mining_tasks",
+    "w": 0.2
+   },
+   {
+    "skill": "social_network_security",
+    "w": 0.2
+   },
+   {
+    "skill": "softmax_multiclass",
+    "w": 0.2
+   },
+   {
+    "skill": "software_crisis",
+    "w": 0.2
+   },
+   {
+    "skill": "sop_pos_forms",
+    "w": 0.2
+   },
+   {
+    "skill": "span_linear_independence",
+    "w": 0.2
+   },
+   {
+    "skill": "sparc_arm",
+    "w": 0.2
+   },
+   {
+    "skill": "spark_mllib",
+    "w": 0.2
+   },
+   {
+    "skill": "spatial_temporal_mining",
+    "w": 0.2
+   },
+   {
+    "skill": "spectral_clustering",
+    "w": 0.2
+   },
+   {
+    "skill": "spelling_correction",
+    "w": 0.2
+   },
+   {
+    "skill": "splay_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "split_criteria",
+    "w": 0.2
+   },
+   {
+    "skill": "ssa_form",
+    "w": 0.2
+   },
+   {
+    "skill": "ssid_channels_beacons",
+    "w": 0.2
+   },
+   {
+    "skill": "star_snowflake_schema",
+    "w": 0.2
+   },
+   {
+    "skill": "statement_of_purpose",
+    "w": 0.2
+   },
+   {
+    "skill": "stemming_lemmatization",
+    "w": 0.2
+   },
+   {
+    "skill": "stochastic_gradient_descent",
+    "w": 0.2
+   },
+   {
+    "skill": "strassen_matrix_multiplication",
+    "w": 0.2
+   },
+   {
+    "skill": "stream_cipher_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "structural_hazards",
+    "w": 0.2
+   },
+   {
+    "skill": "structure_charts",
+    "w": 0.2
+   },
+   {
+    "skill": "sum_product_rules",
+    "w": 0.2
+   },
+   {
+    "skill": "superpipelining",
+    "w": 0.2
+   },
+   {
+    "skill": "superscalar",
+    "w": 0.2
+   },
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.2
+   },
+   {
+    "skill": "symmetry_breaking",
+    "w": 0.2
+   },
+   {
+    "skill": "tenses",
+    "w": 0.2
+   },
+   {
+    "skill": "tensors_vectorization",
+    "w": 0.2
+   },
+   {
+    "skill": "text_classification_methods",
+    "w": 0.2
+   },
+   {
+    "skill": "text_cleaning",
+    "w": 0.2
+   },
+   {
+    "skill": "text_data_collection",
+    "w": 0.2
+   },
+   {
+    "skill": "text_mining_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "text_normalization",
+    "w": 0.2
+   },
+   {
+    "skill": "text_tokenization",
+    "w": 0.2
+   },
+   {
+    "skill": "tfidf_vectors",
+    "w": 0.2
+   },
+   {
+    "skill": "three_address_code",
+    "w": 0.2
+   },
+   {
+    "skill": "timecodes_sync",
+    "w": 0.2
+   },
+   {
+    "skill": "tkip_ccmp",
+    "w": 0.2
+   },
+   {
+    "skill": "total_unimodularity",
+    "w": 0.2
+   },
+   {
+    "skill": "train_test_split_cv",
+    "w": 0.2
+   },
+   {
+    "skill": "transforms_2d",
+    "w": 0.2
+   },
+   {
+    "skill": "transforms_3d",
+    "w": 0.2
+   },
+   {
+    "skill": "translation_schemes",
+    "w": 0.2
+   },
+   {
+    "skill": "transmission_media",
+    "w": 0.2
+   },
+   {
+    "skill": "transportation_problem",
+    "w": 0.2
+   },
+   {
+    "skill": "tsp_as_lp",
+    "w": 0.2
+   },
+   {
+    "skill": "turing_machine_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "unification",
+    "w": 0.2
+   },
+   {
+    "skill": "universal_tm",
+    "w": 0.2
+   },
+   {
+    "skill": "verilog_testbench",
+    "w": 0.2
+   },
+   {
+    "skill": "vertex_cover",
+    "w": 0.2
+   },
+   {
+    "skill": "vertex_cover_2_approx",
+    "w": 0.2
+   },
+   {
+    "skill": "video_compression_mpeg",
+    "w": 0.2
+   },
+   {
+    "skill": "video_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "vlans",
+    "w": 0.2
+   },
+   {
+    "skill": "vliw",
+    "w": 0.2
+   },
+   {
+    "skill": "vm_forensics",
+    "w": 0.2
+   },
+   {
+    "skill": "vr_ar_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "wallets_keys",
+    "w": 0.2
+   },
+   {
+    "skill": "weak_strong_duality",
+    "w": 0.2
+   },
+   {
+    "skill": "web_mining",
+    "w": 0.2
+   },
+   {
+    "skill": "wep_weaknesses",
+    "w": 0.2
+   },
+   {
+    "skill": "wifi_dos_attacks",
+    "w": 0.2
+   },
+   {
+    "skill": "wifi_for_iot",
+    "w": 0.2
+   },
+   {
+    "skill": "wifi_frame_structure",
+    "w": 0.2
+   },
+   {
+    "skill": "wifi_standards",
+    "w": 0.2
+   },
+   {
+    "skill": "windowing_clipping",
+    "w": 0.2
+   },
+   {
+    "skill": "windows_registry",
+    "w": 0.2
+   },
+   {
+    "skill": "wlan_components",
+    "w": 0.2
+   },
+   {
+    "skill": "wlan_services",
+    "w": 0.2
+   },
+   {
+    "skill": "wlan_topologies",
+    "w": 0.2
+   },
+   {
+    "skill": "wpa_wpa2_psk",
+    "w": 0.2
+   },
+   {
+    "skill": "x_android_kotlin",
+    "w": 0.2
+   },
+   {
+    "skill": "x_cross_platform_flutter",
+    "w": 0.2
+   },
+   {
+    "skill": "x_ios_swift",
+    "w": 0.2
+   },
+   {
+    "skill": "x_react_native",
+    "w": 0.2
+   },
+   {
+    "skill": "yacc_bison",
+    "w": 0.2
+   },
+   {
+    "skill": "z_buffer",
+    "w": 0.2
+   },
+   {
+    "skill": "zipf_heaps_laws",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku"
+  },
+  "groups": {
+   "x_l1_languages": 1,
+   "x_l2_frameworks": 1,
+   "x_l2_state_management": 1,
+   "x_l2_relational_dbs": 1,
+   "x_l2_nosql": 1,
+   "x_l2_caching_and_cdn": 1,
+   "x_l2_message_queues": 1,
+   "x_l2_ci_cd": 1,
+   "x_l2_iac": 1,
+   "x_l2_lld_problems": 2,
+   "x_l2_design_problems": 2
+  }
+ },
+ {
+  "id": "goal_ai_engineer",
+  "name": "AI engineer",
+  "skills": [
+   {
+    "skill": "activation_functions",
+    "w": 1.0
+   },
+   {
+    "skill": "ai_ml_dl_ds_relations",
+    "w": 1.0
+   },
+   {
+    "skill": "attention_in_generative_models",
+    "w": 1.0
+   },
+   {
+    "skill": "autoregressive_pretraining",
+    "w": 1.0
+   },
+   {
+    "skill": "backpropagation",
+    "w": 1.0
+   },
+   {
+    "skill": "bias_variance_decomposition",
+    "w": 1.0
+   },
+   {
+    "skill": "classification_metrics",
+    "w": 1.0
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 1.0
+   },
+   {
+    "skill": "contextual_embeddings",
+    "w": 1.0
+   },
+   {
+    "skill": "convolution_operation",
+    "w": 1.0
+   },
+   {
+    "skill": "da_numpy_pandas",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_decision_trees",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_evaluation",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_logistic_regression",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_multiple_regression",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_simple_regression",
+    "w": 1.0
+   },
+   {
+    "skill": "decoder_only_transformer",
+    "w": 1.0
+   },
+   {
+    "skill": "ds_decision_trees",
+    "w": 1.0
+   },
+   {
+    "skill": "ds_model_evaluation",
+    "w": 1.0
+   },
+   {
+    "skill": "generative_vs_discriminative",
+    "w": 1.0
+   },
+   {
+    "skill": "gradient_descent",
+    "w": 1.0
+   },
+   {
+    "skill": "linear_regression_gradient_descent",
+    "w": 1.0
+   },
+   {
+    "skill": "linear_regression_intro",
+    "w": 1.0
+   },
+   {
+    "skill": "llm_finetuning",
+    "w": 1.0
+   },
+   {
+    "skill": "logistic_regression_intro",
+    "w": 1.0
+   },
+   {
+    "skill": "loss_functions",
+    "w": 1.0
+   },
+   {
+    "skill": "matrix_operations",
+    "w": 1.0
+   },
+   {
+    "skill": "ml_definition_tasks",
+    "w": 1.0
+   },
+   {
+    "skill": "mlp_architecture",
+    "w": 1.0
+   },
+   {
+    "skill": "model_selection_criteria",
+    "w": 1.0
+   },
+   {
+    "skill": "neural_network_intro",
+    "w": 1.0
+   },
+   {
+    "skill": "overfitting_underfitting",
+    "w": 1.0
+   },
+   {
+    "skill": "prior_likelihood_posterior",
+    "w": 1.0
+   },
+   {
+    "skill": "prompt_engineering",
+    "w": 1.0
+   },
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   },
+   {
+    "skill": "question_answering",
+    "w": 1.0
+   },
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 1.0
+   },
+   {
+    "skill": "regression_metrics",
+    "w": 1.0
+   },
+   {
+    "skill": "regularization_l1_l2",
+    "w": 1.0
+   },
+   {
+    "skill": "retrieval_augmented_generation",
+    "w": 1.0
+   },
+   {
+    "skill": "self_attention",
+    "w": 1.0
+   },
+   {
+    "skill": "sigmoid_log_loss",
+    "w": 1.0
+   },
+   {
+    "skill": "stochastic_gradient_descent",
+    "w": 1.0
+   },
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 1.0
+   },
+   {
+    "skill": "tensors_vectorization",
+    "w": 1.0
+   },
+   {
+    "skill": "train_test_split_cv",
+    "w": 1.0
+   },
+   {
+    "skill": "transformer_blocks",
+    "w": 1.0
+   },
+   {
+    "skill": "version_control_git",
+    "w": 1.0
+   },
+   {
+    "skill": "x_precision_recall",
+    "w": 1.0
+   },
+   {
+    "skill": "x_self_attention",
+    "w": 1.0
+   },
+   {
+    "skill": "adaptive_lr_methods",
+    "w": 0.7
+   },
+   {
+    "skill": "agent_types",
+    "w": 0.7
+   },
+   {
+    "skill": "attention_intro",
+    "w": 0.7
+   },
+   {
+    "skill": "bag_of_words_ngrams",
+    "w": 0.7
+   },
+   {
+    "skill": "bagging",
+    "w": 0.7
+   },
+   {
+    "skill": "basis_dimension",
+    "w": 0.7
+   },
+   {
+    "skill": "batch_normalization",
+    "w": 0.7
+   },
+   {
+    "skill": "bayes_classifier",
+    "w": 0.7
+   },
+   {
+    "skill": "big_o",
+    "w": 0.7
+   },
+   {
+    "skill": "binary_search",
+    "w": 0.7
+   },
+   {
+    "skill": "binomial_distribution",
+    "w": 0.7
+   },
+   {
+    "skill": "bm25",
+    "w": 0.7
+   },
+   {
+    "skill": "boosting",
+    "w": 0.7
+   },
+   {
+    "skill": "bootstrap_subsampling",
+    "w": 0.7
+   },
+   {
+    "skill": "cda_missing_corrupted",
+    "w": 0.7
+   },
+   {
+    "skill": "central_tendency_variability",
+    "w": 0.7
+   },
+   {
+    "skill": "classes_objects_methods",
+    "w": 0.7
+   },
+   {
+    "skill": "cluster_evaluation",
+    "w": 0.7
+   },
+   {
+    "skill": "cnn_architectures",
+    "w": 0.7
+   },
+   {
+    "skill": "computational_graphs",
+    "w": 0.7
+   },
+   {
+    "skill": "confidence_intervals",
+    "w": 0.7
+   },
+   {
+    "skill": "constrained_optimization_kkt",
+    "w": 0.7
+   },
+   {
+    "skill": "containers_docker",
+    "w": 0.7
+   },
+   {
+    "skill": "convex_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "correlation_covariance",
+    "w": 0.7
+   },
+   {
+    "skill": "cosine_similarity_ranking",
+    "w": 0.7
+   },
+   {
+    "skill": "da_etl",
+    "w": 0.7
+   },
+   {
+    "skill": "da_logistic_classification",
+    "w": 0.7
+   },
+   {
+    "skill": "da_regression_diagnostics",
+    "w": 0.7
+   },
+   {
+    "skill": "da_simple_multiple_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "data_augmentation",
+    "w": 0.7
+   },
+   {
+    "skill": "data_cleaning_integration",
+    "w": 0.7
+   },
+   {
+    "skill": "data_cleaning_pandas",
+    "w": 0.7
+   },
+   {
+    "skill": "data_collection",
+    "w": 0.7
+   },
+   {
+    "skill": "data_science_process",
+    "w": 0.7
+   },
+   {
+    "skill": "data_transformation_normalization",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_cluster_evaluation",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_kmeans",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_knn",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_missing_values",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_naive_bayes",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_preprocessing_tasks",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_svm",
+    "w": 0.7
+   },
+   {
+    "skill": "dcgan",
+    "w": 0.7
+   },
+   {
+    "skill": "ddpm_training_sampling",
+    "w": 0.7
+   },
+   {
+    "skill": "decision_tree_id3",
+    "w": 0.7
+   },
+   {
+    "skill": "decision_tree_intro",
+    "w": 0.7
+   },
+   {
+    "skill": "deep_learning_big_data",
+    "w": 0.7
+   },
+   {
+    "skill": "defining_classes",
+    "w": 0.7
+   },
+   {
+    "skill": "descriptive_statistics",
+    "w": 0.7
+   },
+   {
+    "skill": "diagonalization",
+    "w": 0.7
+   },
+   {
+    "skill": "discrete_expectation_linearity",
+    "w": 0.7
+   },
+   {
+    "skill": "distance_metrics",
+    "w": 0.7
+   },
+   {
+    "skill": "distributions_outliers",
+    "w": 0.7
+   },
+   {
+    "skill": "divide_and_conquer_pattern",
+    "w": 0.7
+   },
+   {
+    "skill": "dm_prediction_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "dropout",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_knn",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_pca",
+    "w": 0.7
+   },
+   {
+    "skill": "e_communication",
+    "w": 0.7
+   },
+   {
+    "skill": "early_stopping",
+    "w": 0.7
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.7
+   },
+   {
+    "skill": "elbo",
+    "w": 0.7
+   },
+   {
+    "skill": "etl_pipeline",
+    "w": 0.7
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.7
+   },
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.7
+   },
+   {
+    "skill": "feature_engineering",
+    "w": 0.7
+   },
+   {
+    "skill": "feature_extraction_projection",
+    "w": 0.7
+   },
+   {
+    "skill": "feature_scaling_encoding",
+    "w": 0.7
+   },
+   {
+    "skill": "feature_selection",
+    "w": 0.7
+   },
+   {
+    "skill": "feature_selection_methods",
+    "w": 0.7
+   },
+   {
+    "skill": "forecast_evaluation",
+    "w": 0.7
+   },
+   {
+    "skill": "forward_reverse_diffusion",
+    "w": 0.7
+   },
+   {
+    "skill": "gan_architecture",
+    "w": 0.7
+   },
+   {
+    "skill": "gan_minimax_loss",
+    "w": 0.7
+   },
+   {
+    "skill": "gan_training_problems",
+    "w": 0.7
+   },
+   {
+    "skill": "glm",
+    "w": 0.7
+   },
+   {
+    "skill": "graph_ml_tasks",
+    "w": 0.7
+   },
+   {
+    "skill": "graphs_in_ml",
+    "w": 0.7
+   },
+   {
+    "skill": "high_dimensional_curse",
+    "w": 0.7
+   },
+   {
+    "skill": "http",
+    "w": 0.7
+   },
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.7
+   },
+   {
+    "skill": "image_convolution",
+    "w": 0.7
+   },
+   {
+    "skill": "imperative_paradigm",
+    "w": 0.7
+   },
+   {
+    "skill": "interviews_nervousness",
+    "w": 0.7
+   },
+   {
+    "skill": "kernel_trick",
+    "w": 0.7
+   },
+   {
+    "skill": "kl_divergence",
+    "w": 0.7
+   },
+   {
+    "skill": "kmeans_algorithm",
+    "w": 0.7
+   },
+   {
+    "skill": "knn",
+    "w": 0.7
+   },
+   {
+    "skill": "knn_classifier",
+    "w": 0.7
+   },
+   {
+    "skill": "lasso_sparse_recovery",
+    "w": 0.7
+   },
+   {
+    "skill": "lda_qda_gaussian",
+    "w": 0.7
+   },
+   {
+    "skill": "least_squares",
+    "w": 0.7
+   },
+   {
+    "skill": "least_squares_normal_equation",
+    "w": 0.7
+   },
+   {
+    "skill": "lifecycle_communicate_operationalize",
+    "w": 0.7
+   },
+   {
+    "skill": "lifecycle_data_preparation",
+    "w": 0.7
+   },
+   {
+    "skill": "lifecycle_model_planning_building",
+    "w": 0.7
+   },
+   {
+    "skill": "linear_map_definition",
+    "w": 0.7
+   },
+   {
+    "skill": "linear_systems",
+    "w": 0.7
+   },
+   {
+    "skill": "lr_schedules",
+    "w": 0.7
+   },
+   {
+    "skill": "matrix_factorization_embeddings",
+    "w": 0.7,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "matrix_of_linear_map",
+    "w": 0.7
+   },
+   {
+    "skill": "max_margin_classifier",
+    "w": 0.7
+   },
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.7
+   },
+   {
+    "skill": "misclassification_cost",
+    "w": 0.7
+   },
+   {
+    "skill": "missing_values_outliers",
+    "w": 0.7
+   },
+   {
+    "skill": "mixture_models_em",
+    "w": 0.7
+   },
+   {
+    "skill": "multimodal_models",
+    "w": 0.7
+   },
+   {
+    "skill": "multiparadigm_languages",
+    "w": 0.7
+   },
+   {
+    "skill": "multivariable_chain_rule",
+    "w": 0.7
+   },
+   {
+    "skill": "multivariate_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "naive_bayes_ai",
+    "w": 0.7
+   },
+   {
+    "skill": "named_entity_recognition",
+    "w": 0.7
+   },
+   {
+    "skill": "natural_language_generation",
+    "w": 0.7
+   },
+   {
+    "skill": "nlp_named_entity_recognition",
+    "w": 0.7
+   },
+   {
+    "skill": "nlp_sentiment_classification",
+    "w": 0.7
+   },
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.7
+   },
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.7
+   },
+   {
+    "skill": "nonlinear_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "nonparametric_classification",
+    "w": 0.7
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.7
+   },
+   {
+    "skill": "numpy_arrays",
+    "w": 0.7
+   },
+   {
+    "skill": "object_detection_cv",
+    "w": 0.7
+   },
+   {
+    "skill": "on_device_inference",
+    "w": 0.7
+   },
+   {
+    "skill": "pandas_dataframes",
+    "w": 0.7
+   },
+   {
+    "skill": "parametric_vs_nonparametric",
+    "w": 0.7
+   },
+   {
+    "skill": "partial_derivatives",
+    "w": 0.7
+   },
+   {
+    "skill": "pca",
+    "w": 0.7
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.7
+   },
+   {
+    "skill": "pooling",
+    "w": 0.7
+   },
+   {
+    "skill": "population_vs_sample",
+    "w": 0.7
+   },
+   {
+    "skill": "positional_encoding",
+    "w": 0.7
+   },
+   {
+    "skill": "precision_recall_f",
+    "w": 0.7
+   },
+   {
+    "skill": "presentations",
+    "w": 0.7
+   },
+   {
+    "skill": "probability_axioms",
+    "w": 0.7
+   },
+   {
+    "skill": "public_cloud_services",
+    "w": 0.7
+   },
+   {
+    "skill": "random_forest",
+    "w": 0.7
+   },
+   {
+    "skill": "random_vectors_covariance",
+    "w": 0.7
+   },
+   {
+    "skill": "range_null_space",
+    "w": 0.7
+   },
+   {
+    "skill": "recommender_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "recommender_systems",
+    "w": 0.7
+   },
+   {
+    "skill": "recursion_tracing",
+    "w": 0.7
+   },
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 0.7
+   },
+   {
+    "skill": "reparameterization_trick",
+    "w": 0.7
+   },
+   {
+    "skill": "risk_loss_decision",
+    "w": 0.7
+   },
+   {
+    "skill": "sampling_distributions",
+    "w": 0.7
+   },
+   {
+    "skill": "scikit_learn_workflow",
+    "w": 0.7
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.7
+   },
+   {
+    "skill": "soft_margin_svm",
+    "w": 0.7
+   },
+   {
+    "skill": "softmax_multiclass",
+    "w": 0.7
+   },
+   {
+    "skill": "software_architecture_styles",
+    "w": 0.7
+   },
+   {
+    "skill": "span_linear_independence",
+    "w": 0.7
+   },
+   {
+    "skill": "spark",
+    "w": 0.7
+   },
+   {
+    "skill": "spark_core_rdds",
+    "w": 0.7
+   },
+   {
+    "skill": "spark_mllib",
+    "w": 0.7
+   },
+   {
+    "skill": "spark_sql_dataframes",
+    "w": 0.7
+   },
+   {
+    "skill": "split_criteria",
+    "w": 0.7
+   },
+   {
+    "skill": "sql_aggregation",
+    "w": 0.7
+   },
+   {
+    "skill": "sql_joins",
+    "w": 0.7
+   },
+   {
+    "skill": "sql_select_where",
+    "w": 0.7
+   },
+   {
+    "skill": "text_classification_methods",
+    "w": 0.7
+   },
+   {
+    "skill": "text_cleaning",
+    "w": 0.7
+   },
+   {
+    "skill": "text_tokenization",
+    "w": 0.7
+   },
+   {
+    "skill": "tfidf_vectors",
+    "w": 0.7
+   },
+   {
+    "skill": "tokenization_bpe",
+    "w": 0.7
+   },
+   {
+    "skill": "tokenization_normalization",
+    "w": 0.7
+   },
+   {
+    "skill": "transfer_learning_vision",
+    "w": 0.7
+   },
+   {
+    "skill": "ts_feature_windows",
+    "w": 0.7
+   },
+   {
+    "skill": "ts_neural_models",
+    "w": 0.7
+   },
+   {
+    "skill": "vanishing_exploding_gradients",
+    "w": 0.7
+   },
+   {
+    "skill": "weight_penalties",
+    "w": 0.7
+   },
+   {
+    "skill": "word_embeddings",
+    "w": 0.7
+   },
+   {
+    "skill": "x_ad_click_prediction",
+    "w": 0.7,
+    "group": "x_l2_ml_system_design_design_problems"
+   },
+   {
+    "skill": "x_agent_frameworks_langchain_llamaindex",
+    "w": 0.7
+   },
+   {
+    "skill": "x_annotation_tools",
+    "w": 0.7
+   },
+   {
+    "skill": "x_bias_detection",
+    "w": 0.7
+   },
+   {
+    "skill": "x_cnns_convolutions",
+    "w": 0.7
+   },
+   {
+    "skill": "x_collaborative_filtering",
+    "w": 0.7,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_cross_validation",
+    "w": 0.7
+   },
+   {
+    "skill": "x_data_collection",
+    "w": 0.7
+   },
+   {
+    "skill": "x_distributed_training_ddp",
+    "w": 0.7
+   },
+   {
+    "skill": "x_dl_frameworks_pytorch",
+    "w": 0.7,
+    "group": "x_l2_dl_frameworks"
+   },
+   {
+    "skill": "x_feature_importance",
+    "w": 0.7
+   },
+   {
+    "skill": "x_gpu_utilization",
+    "w": 0.7
+   },
+   {
+    "skill": "x_gradient_descent",
+    "w": 0.7
+   },
+   {
+    "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+    "w": 0.7
+   },
+   {
+    "skill": "x_hypothesis_testing",
+    "w": 0.7
+   },
+   {
+    "skill": "x_image_classification",
+    "w": 0.7
+   },
+   {
+    "skill": "x_inference_optimization_vllm",
+    "w": 0.7
+   },
+   {
+    "skill": "x_instruction_tuning",
+    "w": 0.7
+   },
+   {
+    "skill": "x_linear_algebra_svd",
+    "w": 0.7
+   },
+   {
+    "skill": "x_llm_evaluation_benchmarks",
+    "w": 0.7
+   },
+   {
+    "skill": "x_missing_values",
+    "w": 0.7
+   },
+   {
+    "skill": "x_model_choice",
+    "w": 0.7
+   },
+   {
+    "skill": "x_model_serving_fastapi",
+    "w": 0.7,
+    "group": "x_l2_model_serving"
+   },
+   {
+    "skill": "x_python_for_ml_pandas",
+    "w": 0.7
+   },
+   {
+    "skill": "x_random_variables",
+    "w": 0.7
+   },
+   {
+    "skill": "x_recommender_systems_ranking",
+    "w": 0.7,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_scikit_learn",
+    "w": 0.7
+   },
+   {
+    "skill": "x_stemming_lemmatization",
+    "w": 0.7
+   },
+   {
+    "skill": "x_tensorflow_keras",
+    "w": 0.7,
+    "group": "x_l2_dl_frameworks"
+   },
+   {
+    "skill": "a_star_search",
+    "w": 0.4
+   },
+   {
+    "skill": "abstract_classes",
+    "w": 0.4
+   },
+   {
+    "skill": "access_modifiers",
+    "w": 0.4
+   },
+   {
+    "skill": "acf_pacf",
+    "w": 0.4
+   },
+   {
+    "skill": "active_learning",
+    "w": 0.4
+   },
+   {
+    "skill": "active_listening",
+    "w": 0.4
+   },
+   {
+    "skill": "activity_selection",
+    "w": 0.4
+   },
+   {
+    "skill": "adjacency_list",
+    "w": 0.4
+   },
+   {
+    "skill": "adjacency_matrix",
+    "w": 0.4
+   },
+   {
+    "skill": "adt_interface_vs_implementation",
+    "w": 0.4
+   },
+   {
+    "skill": "agile_manifesto",
+    "w": 0.4
+   },
+   {
+    "skill": "agile_testing_quadrants",
+    "w": 0.4
+   },
+   {
+    "skill": "agile_vs_waterfall",
+    "w": 0.4
+   },
+   {
+    "skill": "ai_application_case_studies",
+    "w": 0.4
+   },
+   {
+    "skill": "ai_applications",
+    "w": 0.4
+   },
+   {
+    "skill": "ai_definitions",
+    "w": 0.4
+   },
+   {
+    "skill": "ai_ethics_societal",
+    "w": 0.4
+   },
+   {
+    "skill": "algorithm_specification",
+    "w": 0.4
+   },
+   {
+    "skill": "amortized_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "anova",
+    "w": 0.4
+   },
+   {
+    "skill": "ar_ma_models",
+    "w": 0.4
+   },
+   {
+    "skill": "arima",
+    "w": 0.4
+   },
+   {
+    "skill": "array_vs_linked_list",
+    "w": 0.4
+   },
+   {
+    "skill": "association_rules_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "autoencoders",
+    "w": 0.4
+   },
+   {
+    "skill": "bayes_decision_theory",
+    "w": 0.4
+   },
+   {
+    "skill": "bayes_minimax_estimators",
+    "w": 0.4
+   },
+   {
+    "skill": "bayesian_vs_frequentist",
+    "w": 0.4
+   },
+   {
+    "skill": "bayesian_vs_nonbayesian_ml",
+    "w": 0.4
+   },
+   {
+    "skill": "best_linear_predictor",
+    "w": 0.4
+   },
+   {
+    "skill": "beta_gamma",
+    "w": 0.4
+   },
+   {
+    "skill": "bfs",
+    "w": 0.4
+   },
+   {
+    "skill": "bfs_search_ai",
+    "w": 0.4
+   },
+   {
+    "skill": "bias_fairness_accountability",
+    "w": 0.4
+   },
+   {
+    "skill": "big_data_motivation",
+    "w": 0.4
+   },
+   {
+    "skill": "big_data_warehousing",
+    "w": 0.4
+   },
+   {
+    "skill": "bigdata_nosql",
+    "w": 0.4
+   },
+   {
+    "skill": "bigdata_scalability_tuning",
+    "w": 0.4
+   },
+   {
+    "skill": "bigdata_stack_components",
+    "w": 0.4
+   },
+   {
+    "skill": "bigdata_time_series_text",
+    "w": 0.4
+   },
+   {
+    "skill": "bigdata_vs_traditional",
+    "w": 0.4
+   },
+   {
+    "skill": "binary_heap",
+    "w": 0.4
+   },
+   {
+    "skill": "binary_tree_representation",
+    "w": 0.4
+   },
+   {
+    "skill": "binomial_theorem",
+    "w": 0.4
+   },
+   {
+    "skill": "bio_big_data_algorithms",
+    "w": 0.4
+   },
+   {
+    "skill": "black_white_box_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "bst_delete",
+    "w": 0.4
+   },
+   {
+    "skill": "bst_search_insert",
+    "w": 0.4
+   },
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.4
+   },
+   {
+    "skill": "c_2d_array_pointer_indexing",
+    "w": 0.4
+   },
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.4
+   },
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.4
+   },
+   {
+    "skill": "c_bitwise_operators",
+    "w": 0.4
+   },
+   {
+    "skill": "c_error_handling",
+    "w": 0.4
+   },
+   {
+    "skill": "c_for_loop",
+    "w": 0.4
+   },
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.4
+   },
+   {
+    "skill": "c_pass_by_reference",
+    "w": 0.4
+   },
+   {
+    "skill": "c_runtime_debugging",
+    "w": 0.4
+   },
+   {
+    "skill": "c_string_char_arrays",
+    "w": 0.4
+   },
+   {
+    "skill": "cache_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "cap_theorem",
+    "w": 0.4
+   },
+   {
+    "skill": "case_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "cdf",
+    "w": 0.4
+   },
+   {
+    "skill": "central_limit_theorem",
+    "w": 0.4
+   },
+   {
+    "skill": "centrality_measures",
+    "w": 0.4
+   },
+   {
+    "skill": "chart_choice_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "cheeger_inequality",
+    "w": 0.4
+   },
+   {
+    "skill": "chi_square_tests",
+    "w": 0.4
+   },
+   {
+    "skill": "client_server_p2p",
+    "w": 0.4
+   },
+   {
+    "skill": "cloud_bigdata_services",
+    "w": 0.4
+   },
+   {
+    "skill": "cloud_data_warehouse",
+    "w": 0.4
+   },
+   {
+    "skill": "cloud_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "cloud_service_models",
+    "w": 0.4
+   },
+   {
+    "skill": "clustering_coefficient",
+    "w": 0.4
+   },
+   {
+    "skill": "clustering_segmentation",
+    "w": 0.4
+   },
+   {
+    "skill": "cnn_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "coding_standards_reviews",
+    "w": 0.4
+   },
+   {
+    "skill": "combinatorial_problem_modelling",
+    "w": 0.4
+   },
+   {
+    "skill": "communication_barriers",
+    "w": 0.4
+   },
+   {
+    "skill": "complex_networks",
+    "w": 0.4
+   },
+   {
+    "skill": "content_based_retrieval",
+    "w": 0.4
+   },
+   {
+    "skill": "continuous_integration_refactoring",
+    "w": 0.4
+   },
+   {
+    "skill": "convex_sets_geometry",
+    "w": 0.4
+   },
+   {
+    "skill": "counting_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "coupling_cohesion",
+    "w": 0.4
+   },
+   {
+    "skill": "critical_points_hessian_test",
+    "w": 0.4
+   },
+   {
+    "skill": "critical_section_problem",
+    "w": 0.4
+   },
+   {
+    "skill": "cv_resume",
+    "w": 0.4
+   },
+   {
+    "skill": "da_acf_pacf",
+    "w": 0.4
+   },
+   {
+    "skill": "da_arma_arima",
+    "w": 0.4
+   },
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.4
+   },
+   {
+    "skill": "da_forecast_accuracy",
+    "w": 0.4
+   },
+   {
+    "skill": "da_matplotlib_seaborn",
+    "w": 0.4
+   },
+   {
+    "skill": "da_sentiment_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "da_text_mining",
+    "w": 0.4
+   },
+   {
+    "skill": "da_ts_components",
+    "w": 0.4
+   },
+   {
+    "skill": "data_design",
+    "w": 0.4
+   },
+   {
+    "skill": "data_governance_quality",
+    "w": 0.4
+   },
+   {
+    "skill": "data_mining_overview",
+    "w": 0.4
+   },
+   {
+    "skill": "data_reduction_sampling",
+    "w": 0.4
+   },
+   {
+    "skill": "database_models",
+    "w": 0.4
+   },
+   {
+    "skill": "dav_case_studies",
+    "w": 0.4
+   },
+   {
+    "skill": "dav_dbscan",
+    "w": 0.4
+   },
+   {
+    "skill": "dav_hierarchical",
+    "w": 0.4
+   },
+   {
+    "skill": "dav_lda",
+    "w": 0.4
+   },
+   {
+    "skill": "dbscan",
+    "w": 0.4
+   },
+   {
+    "skill": "dc_performance_measurement",
+    "w": 0.4
+   },
+   {
+    "skill": "decision_boundaries",
+    "w": 0.4
+   },
+   {
+    "skill": "deque",
+    "w": 0.4
+   },
+   {
+    "skill": "determinants",
+    "w": 0.4
+   },
+   {
+    "skill": "dfs",
+    "w": 0.4
+   },
+   {
+    "skill": "digital_image_representation",
+    "w": 0.4
+   },
+   {
+    "skill": "dijkstra",
+    "w": 0.4
+   },
+   {
+    "skill": "dimensionality_reduction_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "disjoint_set_union",
+    "w": 0.4
+   },
+   {
+    "skill": "distance_density_outliers",
+    "w": 0.4
+   },
+   {
+    "skill": "distributed_caching",
+    "w": 0.4
+   },
+   {
+    "skill": "distributed_databases_nosql",
+    "w": 0.4
+   },
+   {
+    "skill": "distributed_file_systems",
+    "w": 0.4
+   },
+   {
+    "skill": "distributed_system_characteristics",
+    "w": 0.4
+   },
+   {
+    "skill": "distributional_semantics",
+    "w": 0.4
+   },
+   {
+    "skill": "dm_tasks_overview",
+    "w": 0.4
+   },
+   {
+    "skill": "dp_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "dqn",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_dbscan",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_gmm",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_kmeans",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_naive_bayes",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_population_sample",
+    "w": 0.4
+   },
+   {
+    "skill": "dw_architecture",
+    "w": 0.4
+   },
+   {
+    "skill": "dynamic_binding",
+    "w": 0.4
+   },
+   {
+    "skill": "ea_benchmarks_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "edge_pipelines_mqtt_kafka",
+    "w": 0.4
+   },
+   {
+    "skill": "edge_predictive_maintenance",
+    "w": 0.4
+   },
+   {
+    "skill": "elementary_row_operations",
+    "w": 0.4
+   },
+   {
+    "skill": "entity_linking",
+    "w": 0.4
+   },
+   {
+    "skill": "entropy_information",
+    "w": 0.4
+   },
+   {
+    "skill": "exceptions",
+    "w": 0.4
+   },
+   {
+    "skill": "exploration_exploitation",
+    "w": 0.4
+   },
+   {
+    "skill": "exploration_vs_presentation",
+    "w": 0.4
+   },
+   {
+    "skill": "exponential_smoothing",
+    "w": 0.4
+   },
+   {
+    "skill": "fact_dimension_tables",
+    "w": 0.4
+   },
+   {
+    "skill": "factory_pattern",
+    "w": 0.4
+   },
+   {
+    "skill": "failure_detection_recovery",
+    "w": 0.4
+   },
+   {
+    "skill": "file_manipulation_scripts",
+    "w": 0.4
+   },
+   {
+    "skill": "first_shell_script",
+    "w": 0.4
+   },
+   {
+    "skill": "five_vs",
+    "w": 0.4
+   },
+   {
+    "skill": "floating_point_ieee754",
+    "w": 0.4
+   },
+   {
+    "skill": "flynn_taxonomy",
+    "w": 0.4
+   },
+   {
+    "skill": "fractional_knapsack",
+    "w": 0.4
+   },
+   {
+    "skill": "functions_discrete",
+    "w": 0.4
+   },
+   {
+    "skill": "gan_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "gat",
+    "w": 0.4
+   },
+   {
+    "skill": "gcn",
+    "w": 0.4
+   },
+   {
+    "skill": "genai_history_scope",
+    "w": 0.4
+   },
+   {
+    "skill": "genai_privacy_security",
+    "w": 0.4
+   },
+   {
+    "skill": "generics_templates",
+    "w": 0.4
+   },
+   {
+    "skill": "genetic_algorithm_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "gibbs_sampling",
+    "w": 0.4
+   },
+   {
+    "skill": "glove",
+    "w": 0.4,
+    "group": "x_l2_embeddings"
+   },
+   {
+    "skill": "gmm_em",
+    "w": 0.4
+   },
+   {
+    "skill": "gradient_divergence_curl",
+    "w": 0.4
+   },
+   {
+    "skill": "gram_schmidt_qr",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_eigenvalues",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_laplacian",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_terminology",
+    "w": 0.4
+   },
+   {
+    "skill": "graphsage",
+    "w": 0.4
+   },
+   {
+    "skill": "group_discussions",
+    "w": 0.4
+   },
+   {
+    "skill": "growth_rate_ordering",
+    "w": 0.4
+   },
+   {
+    "skill": "gru",
+    "w": 0.4
+   },
+   {
+    "skill": "hamiltonian_monte_carlo",
+    "w": 0.4
+   },
+   {
+    "skill": "handcrafted_graph_features",
+    "w": 0.4
+   },
+   {
+    "skill": "hash_functions",
+    "w": 0.4
+   },
+   {
+    "skill": "heuristic_design",
+    "w": 0.4
+   },
+   {
+    "skill": "hidden_markov_models",
+    "w": 0.4
+   },
+   {
+    "skill": "hierarchical_clustering",
+    "w": 0.4
+   },
+   {
+    "skill": "higher_order_functions",
+    "w": 0.4
+   },
+   {
+    "skill": "hill_climbing",
+    "w": 0.4
+   },
+   {
+    "skill": "hive",
+    "w": 0.4
+   },
+   {
+    "skill": "hmm_tagging_viterbi",
+    "w": 0.4
+   },
+   {
+    "skill": "huffman_encoding",
+    "w": 0.4
+   },
+   {
+    "skill": "image_representation",
+    "w": 0.4
+   },
+   {
+    "skill": "inclusion_exclusion",
+    "w": 0.4
+   },
+   {
+    "skill": "ingestion_tools",
+    "w": 0.4
+   },
+   {
+    "skill": "inheritance_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "inorder_traversal",
+    "w": 0.4
+   },
+   {
+    "skill": "interfaces",
+    "w": 0.4
+   },
+   {
+    "skill": "interior_point_methods",
+    "w": 0.4
+   },
+   {
+    "skill": "inverted_index",
+    "w": 0.4
+   },
+   {
+    "skill": "ir_terminology",
+    "w": 0.4
+   },
+   {
+    "skill": "ir_vs_ie",
+    "w": 0.4
+   },
+   {
+    "skill": "jacobians",
+    "w": 0.4
+   },
+   {
+    "skill": "kafka",
+    "w": 0.4
+   },
+   {
+    "skill": "kanban_boards_wip",
+    "w": 0.4
+   },
+   {
+    "skill": "kernel_density_estimation",
+    "w": 0.4
+   },
+   {
+    "skill": "key_value_stores",
+    "w": 0.4
+   },
+   {
+    "skill": "kg_building",
+    "w": 0.4
+   },
+   {
+    "skill": "kmeans_documents",
+    "w": 0.4
+   },
+   {
+    "skill": "kmeans_init_choosing_k",
+    "w": 0.4
+   },
+   {
+    "skill": "kmeans_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "knapsack_01",
+    "w": 0.4
+   },
+   {
+    "skill": "knn_text",
+    "w": 0.4
+   },
+   {
+    "skill": "kubernetes_orchestration",
+    "w": 0.4
+   },
+   {
+    "skill": "l1_l2_regularized_inversion",
+    "w": 0.4
+   },
+   {
+    "skill": "lagrange_multipliers",
+    "w": 0.4
+   },
+   {
+    "skill": "lagrangian_duality",
+    "w": 0.4
+   },
+   {
+    "skill": "laplacian_properties",
+    "w": 0.4
+   },
+   {
+    "skill": "las_vegas_monte_carlo",
+    "w": 0.4
+   },
+   {
+    "skill": "latent_conditional_diffusion",
+    "w": 0.4
+   },
+   {
+    "skill": "lazy_evaluation",
+    "w": 0.4
+   },
+   {
+    "skill": "lda_fisher",
+    "w": 0.4
+   },
+   {
+    "skill": "learned_compression",
+    "w": 0.4
+   },
+   {
+    "skill": "level_order_traversal",
+    "w": 0.4
+   },
+   {
+    "skill": "lifecycle_discovery",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_discriminants_perceptron",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_inverse_problems",
+    "w": 0.4
+   },
+   {
+    "skill": "link_prediction",
+    "w": 0.4
+   },
+   {
+    "skill": "lm_smoothing",
+    "w": 0.4
+   },
+   {
+    "skill": "load_balancing",
+    "w": 0.4
+   },
+   {
+    "skill": "lp_formulation",
+    "w": 0.4
+   },
+   {
+    "skill": "lsi",
+    "w": 0.4
+   },
+   {
+    "skill": "lsrw_skills",
+    "w": 0.4
+   },
+   {
+    "skill": "lstm",
+    "w": 0.4
+   },
+   {
+    "skill": "m_way_search_trees",
+    "w": 0.4
+   },
+   {
+    "skill": "machine_translation",
+    "w": 0.4
+   },
+   {
+    "skill": "manifold_spectral_methods",
+    "w": 0.4
+   },
+   {
+    "skill": "mapreduce",
+    "w": 0.4
+   },
+   {
+    "skill": "mapreduce_jobs",
+    "w": 0.4
+   },
+   {
+    "skill": "markov_chains_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "mathematical_induction",
+    "w": 0.4
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.4
+   },
+   {
+    "skill": "matrix_inverse",
+    "w": 0.4
+   },
+   {
+    "skill": "matrix_rank",
+    "w": 0.4
+   },
+   {
+    "skill": "maxent_crf_tagging",
+    "w": 0.4
+   },
+   {
+    "skill": "mcmc_diagnostics",
+    "w": 0.4
+   },
+   {
+    "skill": "mdp_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "merge_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "message_passing",
+    "w": 0.4
+   },
+   {
+    "skill": "message_passing_dc",
+    "w": 0.4
+   },
+   {
+    "skill": "method_overriding",
+    "w": 0.4
+   },
+   {
+    "skill": "metropolis_hastings",
+    "w": 0.4
+   },
+   {
+    "skill": "minimax",
+    "w": 0.4
+   },
+   {
+    "skill": "ml_imputation",
+    "w": 0.4
+   },
+   {
+    "skill": "model_comparison_waic_loo",
+    "w": 0.4
+   },
+   {
+    "skill": "modular_design",
+    "w": 0.4
+   },
+   {
+    "skill": "momentum_nag",
+    "w": 0.4
+   },
+   {
+    "skill": "multiple_integrals",
+    "w": 0.4
+   },
+   {
+    "skill": "mv_mle",
+    "w": 0.4
+   },
+   {
+    "skill": "mvn_joint_marginal_conditional",
+    "w": 0.4
+   },
+   {
+    "skill": "n_queens",
+    "w": 0.4
+   },
+   {
+    "skill": "naive_bayes_text",
+    "w": 0.4
+   },
+   {
+    "skill": "ngram_language_models",
+    "w": 0.4
+   },
+   {
+    "skill": "nia_pso",
+    "w": 0.4
+   },
+   {
+    "skill": "nlp_relation_extraction",
+    "w": 0.4
+   },
+   {
+    "skill": "nlp_scope",
+    "w": 0.4
+   },
+   {
+    "skill": "nonconvex_optimization",
+    "w": 0.4
+   },
+   {
+    "skill": "nonparametric_regression",
+    "w": 0.4
+   },
+   {
+    "skill": "nosql_data_models",
+    "w": 0.4
+   },
+   {
+    "skill": "oltp_vs_olap",
+    "w": 0.4
+   },
+   {
+    "skill": "online_learning",
+    "w": 0.4
+   },
+   {
+    "skill": "oop_file_io",
+    "w": 0.4
+   },
+   {
+    "skill": "oop_multithreading",
+    "w": 0.4
+   },
+   {
+    "skill": "oop_paradigm_pl",
+    "w": 0.4
+   },
+   {
+    "skill": "orthogonal_subspaces_projection",
+    "w": 0.4
+   },
+   {
+    "skill": "pac_learning",
+    "w": 0.4
+   },
+   {
+    "skill": "pair_programming",
+    "w": 0.4
+   },
+   {
+    "skill": "parallel_performance_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "pattern_representation",
+    "w": 0.4
+   },
+   {
+    "skill": "permutations_combinations",
+    "w": 0.4
+   },
+   {
+    "skill": "persuasion_negotiation",
+    "w": 0.4
+   },
+   {
+    "skill": "pl_concurrency",
+    "w": 0.4
+   },
+   {
+    "skill": "point_estimation_unbiased",
+    "w": 0.4
+   },
+   {
+    "skill": "point_interval_forecasts",
+    "w": 0.4
+   },
+   {
+    "skill": "poisson_distribution",
+    "w": 0.4
+   },
+   {
+    "skill": "pos_tagging",
+    "w": 0.4
+   },
+   {
+    "skill": "posterior_predictive",
+    "w": 0.4
+   },
+   {
+    "skill": "posterior_predictive_checks",
+    "w": 0.4
+   },
+   {
+    "skill": "pr_normalization_noise",
+    "w": 0.4
+   },
+   {
+    "skill": "pr_system_design",
+    "w": 0.4
+   },
+   {
+    "skill": "priority_queue_adt",
+    "w": 0.4
+   },
+   {
+    "skill": "privacy_preserving_dm",
+    "w": 0.4
+   },
+   {
+    "skill": "probabilistic_data_models",
+    "w": 0.4
+   },
+   {
+    "skill": "probabilistic_graphical_models",
+    "w": 0.4
+   },
+   {
+    "skill": "probability_inequalities",
+    "w": 0.4
+   },
+   {
+    "skill": "problem_formulation",
+    "w": 0.4
+   },
+   {
+    "skill": "process_models",
+    "w": 0.4
+   },
+   {
+    "skill": "programming_paradigms_overview",
+    "w": 0.4
+   },
+   {
+    "skill": "project_reports",
+    "w": 0.4
+   },
+   {
+    "skill": "python_viz_libraries",
+    "w": 0.4
+   },
+   {
+    "skill": "q_learning",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "query_expansion",
+    "w": 0.4
+   },
+   {
+    "skill": "query_likelihood_lm",
+    "w": 0.4
+   },
+   {
+    "skill": "query_optimization",
+    "w": 0.4
+   },
+   {
+    "skill": "queue_operations",
+    "w": 0.4
+   },
+   {
+    "skill": "quick_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "random_walk_embeddings",
+    "w": 0.4
+   },
+   {
+    "skill": "rank_nullity",
+    "w": 0.4
+   },
+   {
+    "skill": "ranked_evaluation",
+    "w": 0.4
+   },
+   {
+    "skill": "reading_comprehension",
+    "w": 0.4
+   },
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.4
+   },
+   {
+    "skill": "recursion_with_explicit_stack",
+    "w": 0.4
+   },
+   {
+    "skill": "regular_expressions",
+    "w": 0.4
+   },
+   {
+    "skill": "relation_extraction",
+    "w": 0.4
+   },
+   {
+    "skill": "relational_algebra",
+    "w": 0.4
+   },
+   {
+    "skill": "relations_keys",
+    "w": 0.4
+   },
+   {
+    "skill": "replication_consistency_models",
+    "w": 0.4
+   },
+   {
+    "skill": "replication_redundancy",
+    "w": 0.4
+   },
+   {
+    "skill": "requirements_elicitation",
+    "w": 0.4
+   },
+   {
+    "skill": "research_proposals_abstracts",
+    "w": 0.4
+   },
+   {
+    "skill": "risk_management",
+    "w": 0.4
+   },
+   {
+    "skill": "rl_foundations_sml",
+    "w": 0.4
+   },
+   {
+    "skill": "rnn_bptt",
+    "w": 0.4
+   },
+   {
+    "skill": "rnn_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "rnn_nlp_applications",
+    "w": 0.4
+   },
+   {
+    "skill": "rpc",
+    "w": 0.4
+   },
+   {
+    "skill": "rule_based_classification",
+    "w": 0.4
+   },
+   {
+    "skill": "scalability_patterns",
+    "w": 0.4
+   },
+   {
+    "skill": "schema_design_practice",
+    "w": 0.4
+   },
+   {
+    "skill": "scrum_artifacts",
+    "w": 0.4
+   },
+   {
+    "skill": "scrum_events",
+    "w": 0.4
+   },
+   {
+    "skill": "scrum_roles",
+    "w": 0.4
+   },
+   {
+    "skill": "secure_programming",
+    "w": 0.4
+   },
+   {
+    "skill": "semi_supervised_learning",
+    "w": 0.4
+   },
+   {
+    "skill": "sentiment_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "sequential_feature_selection",
+    "w": 0.4
+   },
+   {
+    "skill": "set_operations",
+    "w": 0.4
+   },
+   {
+    "skill": "shell_commands_utilities",
+    "w": 0.4
+   },
+   {
+    "skill": "simple_partial_multiple_correlation",
+    "w": 0.4
+   },
+   {
+    "skill": "simulating_distributions",
+    "w": 0.4
+   },
+   {
+    "skill": "sn_as_graphs",
+    "w": 0.4
+   },
+   {
+    "skill": "sn_data_bias",
+    "w": 0.4
+   },
+   {
+    "skill": "software_reliability",
+    "w": 0.4
+   },
+   {
+    "skill": "solid_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "space_complexity",
+    "w": 0.4
+   },
+   {
+    "skill": "spark_streaming",
+    "w": 0.4
+   },
+   {
+    "skill": "special_matrices",
+    "w": 0.4
+   },
+   {
+    "skill": "spectral_clustering",
+    "w": 0.4
+   },
+   {
+    "skill": "sql_ddl",
+    "w": 0.4
+   },
+   {
+    "skill": "sql_dml",
+    "w": 0.4
+   },
+   {
+    "skill": "sql_indexing",
+    "w": 0.4
+   },
+   {
+    "skill": "sql_subqueries",
+    "w": 0.4
+   },
+   {
+    "skill": "stack_applications",
+    "w": 0.4
+   },
+   {
+    "skill": "stack_implementations",
+    "w": 0.4
+   },
+   {
+    "skill": "stack_operations",
+    "w": 0.4
+   },
+   {
+    "skill": "stacking_voting",
+    "w": 0.4
+   },
+   {
+    "skill": "star_snowflake_schema",
+    "w": 0.4
+   },
+   {
+    "skill": "static_dynamic_typing",
+    "w": 0.4
+   },
+   {
+    "skill": "static_members",
+    "w": 0.4
+   },
+   {
+    "skill": "stemming_lemmatization",
+    "w": 0.4
+   },
+   {
+    "skill": "structural_induction_recursion",
+    "w": 0.4
+   },
+   {
+    "skill": "structured_prediction",
+    "w": 0.4
+   },
+   {
+    "skill": "sum_of_squares_partition",
+    "w": 0.4
+   },
+   {
+    "skill": "summarisation_precis",
+    "w": 0.4
+   },
+   {
+    "skill": "svm_text",
+    "w": 0.4
+   },
+   {
+    "skill": "sysadmin_network_scripts",
+    "w": 0.4
+   },
+   {
+    "skill": "tdd",
+    "w": 0.4
+   },
+   {
+    "skill": "test_normal_mean",
+    "w": 0.4
+   },
+   {
+    "skill": "testing_levels",
+    "w": 0.4
+   },
+   {
+    "skill": "testing_methodologies",
+    "w": 0.4
+   },
+   {
+    "skill": "text_clustering_methods",
+    "w": 0.4
+   },
+   {
+    "skill": "text_data_collection",
+    "w": 0.4
+   },
+   {
+    "skill": "text_mining_challenges",
+    "w": 0.4
+   },
+   {
+    "skill": "text_mining_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "text_normalization",
+    "w": 0.4
+   },
+   {
+    "skill": "text_processing_tools",
+    "w": 0.4
+   },
+   {
+    "skill": "text_summarization",
+    "w": 0.4
+   },
+   {
+    "skill": "tf_idf",
+    "w": 0.4
+   },
+   {
+    "skill": "threads_vs_processes",
+    "w": 0.4
+   },
+   {
+    "skill": "time_space_complexity_tm",
+    "w": 0.4
+   },
+   {
+    "skill": "topic_models_lda",
+    "w": 0.4
+   },
+   {
+    "skill": "tree_pruning",
+    "w": 0.4
+   },
+   {
+    "skill": "trees_properties",
+    "w": 0.4
+   },
+   {
+    "skill": "ts_components_stationarity",
+    "w": 0.4
+   },
+   {
+    "skill": "ts_imputation",
+    "w": 0.4
+   },
+   {
+    "skill": "ts_outliers_anomalies",
+    "w": 0.4
+   },
+   {
+    "skill": "uml_class_diagrams",
+    "w": 0.4
+   },
+   {
+    "skill": "uniform_exponential",
+    "w": 0.4
+   },
+   {
+    "skill": "universal_approximation",
+    "w": 0.4
+   },
+   {
+    "skill": "unix_filesystem_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "user_stories",
+    "w": 0.4
+   },
+   {
+    "skill": "vae_applications",
+    "w": 0.4
+   },
+   {
+    "skill": "vae_variants",
+    "w": 0.4
+   },
+   {
+    "skill": "values_types",
+    "w": 0.4
+   },
+   {
+    "skill": "vector_algebra",
+    "w": 0.4
+   },
+   {
+    "skill": "vector_space_axioms",
+    "w": 0.4
+   },
+   {
+    "skill": "vv_strategies",
+    "w": 0.4
+   },
+   {
+    "skill": "web_architecture",
+    "w": 0.4
+   },
+   {
+    "skill": "word2vec",
+    "w": 0.4
+   },
+   {
+    "skill": "x_1d_2d_dp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_a_b_testing",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ablation_studies",
+    "w": 0.4
+   },
+   {
+    "skill": "x_activation_functions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_advanced_trie",
+    "w": 0.4
+   },
+   {
+    "skill": "x_agents_mcp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_agents_memory",
+    "w": 0.4
+   },
+   {
+    "skill": "x_anomaly_detection",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_attention_is_all_you_need",
+    "w": 0.4
+   },
+   {
+    "skill": "x_attention_visualization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_aws_sagemaker",
+    "w": 0.4,
+    "group": "x_l2_cloud_ml_platforms"
+   },
+   {
+    "skill": "x_azure_ml",
+    "w": 0.4,
+    "group": "x_l2_cloud_ml_platforms"
+   },
+   {
+    "skill": "x_batch_norm",
+    "w": 0.4
+   },
+   {
+    "skill": "x_batch_vs_real_time_inference",
+    "w": 0.4
+   },
+   {
+    "skill": "x_behavioural_collaboration",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bfs_dfs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bias_variance_trade_off",
+    "w": 0.4
+   },
+   {
+    "skill": "x_big_data_sql",
+    "w": 0.4
+   },
+   {
+    "skill": "x_big_o",
+    "w": 0.4
+   },
+   {
+    "skill": "x_binary_search",
+    "w": 0.4
+   },
+   {
+    "skill": "x_binary_search_on_answer",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bitmask_dp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_bst_insert_delete",
+    "w": 0.4
+   },
+   {
+    "skill": "x_caching_predictions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_calculus_derivatives",
+    "w": 0.4
+   },
+   {
+    "skill": "x_calculus_gradients",
+    "w": 0.4
+   },
+   {
+    "skill": "x_chain_of_thought",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ci_cd_for_ml",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cnns_efficientnet",
+    "w": 0.4,
+    "group": "x_l2_cnns"
+   },
+   {
+    "skill": "x_cnns_pooling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cnns_resnet",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cnns_vgg",
+    "w": 0.4,
+    "group": "x_l2_cnns"
+   },
+   {
+    "skill": "x_coding_round_dsa",
+    "w": 0.4
+   },
+   {
+    "skill": "x_color_spaces",
+    "w": 0.4
+   },
+   {
+    "skill": "x_concept_drift",
+    "w": 0.4
+   },
+   {
+    "skill": "x_confidence_intervals",
+    "w": 0.4
+   },
+   {
+    "skill": "x_containers_and_orchestration_kubeflow",
+    "w": 0.4
+   },
+   {
+    "skill": "x_context_windows",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cost_optimization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_cycle_detection",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_cleaning",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_drift",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_imbalance_smote",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_lakes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_pipelines_airflow",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_privacy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_processing_outliers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_data_versioning_dvc",
+    "w": 0.4
+   },
+   {
+    "skill": "x_decoding_greedy_top_k_top_p_temperature",
+    "w": 0.4
+   },
+   {
+    "skill": "x_deep_learning_concepts",
+    "w": 0.4
+   },
+   {
+    "skill": "x_differential_privacy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_diffusion_models",
+    "w": 0.4
+   },
+   {
+    "skill": "x_dimensionality_reduction_umap",
+    "w": 0.4
+   },
+   {
+    "skill": "x_distributions_normal_bernoulli_poisson",
+    "w": 0.4
+   },
+   {
+    "skill": "x_dl_frameworks_jax",
+    "w": 0.4,
+    "group": "x_l2_dl_frameworks"
+   },
+   {
+    "skill": "x_dp_on_grids_and_trees",
+    "w": 0.4
+   },
+   {
+    "skill": "x_eigenvalues_eigenvectors",
+    "w": 0.4
+   },
+   {
+    "skill": "x_elastic_net",
+    "w": 0.4
+   },
+   {
+    "skill": "x_embeddings_fasttext",
+    "w": 0.4,
+    "group": "x_l2_embeddings"
+   },
+   {
+    "skill": "x_embeddings_word2vec",
+    "w": 0.4,
+    "group": "x_l2_embeddings"
+   },
+   {
+    "skill": "x_encoder_decoder",
+    "w": 0.4
+   },
+   {
+    "skill": "x_encoding_one_hot_target",
+    "w": 0.4
+   },
+   {
+    "skill": "x_end_to_end_ml_design",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ensemble_methods_bagging",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ensemble_methods_stacking",
+    "w": 0.4
+   },
+   {
+    "skill": "x_exchange_argument",
+    "w": 0.4
+   },
+   {
+    "skill": "x_experiment_tracking_mlflow",
+    "w": 0.4,
+    "group": "x_l2_experiment_tracking"
+   },
+   {
+    "skill": "x_experiment_tracking_reproducibility",
+    "w": 0.4
+   },
+   {
+    "skill": "x_explainability_lime",
+    "w": 0.4
+   },
+   {
+    "skill": "x_explainability_shap",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fairness_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fast_and_slow_pointers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_feature_crosses",
+    "w": 0.4
+   },
+   {
+    "skill": "x_feature_pipeline",
+    "w": 0.4
+   },
+   {
+    "skill": "x_feature_stores_feast",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fenwick_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fine_tuning_dpo",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fine_tuning_rlhf",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fine_tuning_sft",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fraud_detection",
+    "w": 0.4,
+    "group": "x_l2_ml_system_design_design_problems"
+   },
+   {
+    "skill": "x_frequency_counting",
+    "w": 0.4
+   },
+   {
+    "skill": "x_gcp_vertex_ai",
+    "w": 0.4,
+    "group": "x_l2_cloud_ml_platforms"
+   },
+   {
+    "skill": "x_generative_models_gans",
+    "w": 0.4
+   },
+   {
+    "skill": "x_generative_models_vaes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_gpt_series",
+    "w": 0.4
+   },
+   {
+    "skill": "x_graphs_dijkstra",
+    "w": 0.4
+   },
+   {
+    "skill": "x_hallucination_detection",
+    "w": 0.4
+   },
+   {
+    "skill": "x_handling_ambiguity",
+    "w": 0.4
+   },
+   {
+    "skill": "x_hashmap_hashset",
+    "w": 0.4
+   },
+   {
+    "skill": "x_hugging_face_transformers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_hybrid_search",
+    "w": 0.4
+   },
+   {
+    "skill": "x_image_processing_augmentation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_image_processing_filters",
+    "w": 0.4
+   },
+   {
+    "skill": "x_image_processing_opencv",
+    "w": 0.4
+   },
+   {
+    "skill": "x_impact_and_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "x_implement_ml_from_scratch_linear_regression_k_means_attention",
+    "w": 0.4
+   },
+   {
+    "skill": "x_inference_optimization_batching",
+    "w": 0.4
+   },
+   {
+    "skill": "x_inference_optimization_distillation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_inference_optimization_quantization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_jacobian_hessian",
+    "w": 0.4
+   },
+   {
+    "skill": "x_jump_game",
+    "w": 0.4
+   },
+   {
+    "skill": "x_kadane_s_algorithm",
+    "w": 0.4
+   },
+   {
+    "skill": "x_key_papers_lora",
+    "w": 0.4
+   },
+   {
+    "skill": "x_kv_cache",
+    "w": 0.4
+   },
+   {
+    "skill": "x_l1_l2",
+    "w": 0.4
+   },
+   {
+    "skill": "x_latency_vs_accuracy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_layer_norm",
+    "w": 0.4
+   },
+   {
+    "skill": "x_linked_lists_reversal",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lis_lcs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_llm_as_judge",
+    "w": 0.4
+   },
+   {
+    "skill": "x_llm_evaluation_guardrails",
+    "w": 0.4
+   },
+   {
+    "skill": "x_llm_fundamentals_pretraining",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lora_qlora",
+    "w": 0.4
+   },
+   {
+    "skill": "x_loss_functions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lr_scheduling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_lstm_forecasting",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_matrix_multiplication",
+    "w": 0.4
+   },
+   {
+    "skill": "x_median_of_stream",
+    "w": 0.4
+   },
+   {
+    "skill": "x_memoization_vs_tabulation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_merge_k_sorted",
+    "w": 0.4
+   },
+   {
+    "skill": "x_merge_lists",
+    "w": 0.4
+   },
+   {
+    "skill": "x_metrics_accuracy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_metrics_f1",
+    "w": 0.4
+   },
+   {
+    "skill": "x_mitigation_techniques",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ml_fundamentals",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ml_libraries_lightgbm",
+    "w": 0.4,
+    "group": "x_l2_ml_libraries"
+   },
+   {
+    "skill": "x_ml_libraries_xgboost",
+    "w": 0.4,
+    "group": "x_l2_ml_libraries"
+   },
+   {
+    "skill": "x_ml_pipelines",
+    "w": 0.4
+   },
+   {
+    "skill": "x_ml_system_design_round_metrics",
+    "w": 0.4
+   },
+   {
+    "skill": "x_mle_map",
+    "w": 0.4
+   },
+   {
+    "skill": "x_model_choices",
+    "w": 0.4
+   },
+   {
+    "skill": "x_model_evaluation_overfitting",
+    "w": 0.4
+   },
+   {
+    "skill": "x_model_performance_monitoring",
+    "w": 0.4
+   },
+   {
+    "skill": "x_model_registry",
+    "w": 0.4
+   },
+   {
+    "skill": "x_model_security",
+    "w": 0.4
+   },
+   {
+    "skill": "x_model_serving_onnx",
+    "w": 0.4,
+    "group": "x_l2_model_serving"
+   },
+   {
+    "skill": "x_model_serving_torchserve",
+    "w": 0.4,
+    "group": "x_l2_model_serving"
+   },
+   {
+    "skill": "x_model_serving_triton",
+    "w": 0.4,
+    "group": "x_l2_model_serving"
+   },
+   {
+    "skill": "x_monotonic_stack",
+    "w": 0.4
+   },
+   {
+    "skill": "x_mst_kruskal_prim",
+    "w": 0.4
+   },
+   {
+    "skill": "x_multi_agent_systems",
+    "w": 0.4
+   },
+   {
+    "skill": "x_multi_armed_bandits",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_multi_head_attention",
+    "w": 0.4
+   },
+   {
+    "skill": "x_multimodal_clip",
+    "w": 0.4
+   },
+   {
+    "skill": "x_multimodal_ocr",
+    "w": 0.4
+   },
+   {
+    "skill": "x_n_grams",
+    "w": 0.4
+   },
+   {
+    "skill": "x_neural_network_basics_perceptron",
+    "w": 0.4
+   },
+   {
+    "skill": "x_next_greater_element",
+    "w": 0.4
+   },
+   {
+    "skill": "x_nlp_tasks_classification",
+    "w": 0.4
+   },
+   {
+    "skill": "x_nlp_tasks_summarization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_nlp_tasks_translation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_object_detection_yolo_faster_r_cnn",
+    "w": 0.4
+   },
+   {
+    "skill": "x_online_offline_evaluation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_optimization_adam",
+    "w": 0.4
+   },
+   {
+    "skill": "x_optimization_momentum",
+    "w": 0.4
+   },
+   {
+    "skill": "x_orchestration_kubernetes",
+    "w": 0.4
+   },
+   {
+    "skill": "x_p_values",
+    "w": 0.4
+   },
+   {
+    "skill": "x_partial_derivatives",
+    "w": 0.4
+   },
+   {
+    "skill": "x_past_ml_projects",
+    "w": 0.4
+   },
+   {
+    "skill": "x_policy_gradients",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_pr_auc",
+    "w": 0.4
+   },
+   {
+    "skill": "x_prefix_sum",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pretrained_models_bert",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pretrained_models_gpt",
+    "w": 0.4
+   },
+   {
+    "skill": "x_pretrained_models_t5",
+    "w": 0.4
+   },
+   {
+    "skill": "x_prompt_injection",
+    "w": 0.4
+   },
+   {
+    "skill": "x_python_for_ml_jupyter",
+    "w": 0.4
+   },
+   {
+    "skill": "x_python_for_ml_numpy",
+    "w": 0.4
+   },
+   {
+    "skill": "x_python_for_ml_vectorization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_quick_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "x_rag_chatbot",
+    "w": 0.4,
+    "group": "x_l2_ml_system_design_design_problems"
+   },
+   {
+    "skill": "x_rag_chunking",
+    "w": 0.4
+   },
+   {
+    "skill": "x_rag_embeddings",
+    "w": 0.4
+   },
+   {
+    "skill": "x_random_forest",
+    "w": 0.4
+   },
+   {
+    "skill": "x_reading_arxiv_papers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_recommendation_feed",
+    "w": 0.4,
+    "group": "x_l2_ml_system_design_design_problems"
+   },
+   {
+    "skill": "x_recursion_and_backtracking_permutations",
+    "w": 0.4
+   },
+   {
+    "skill": "x_recursion_and_backtracking_subsets",
+    "w": 0.4
+   },
+   {
+    "skill": "x_recursion_and_backtracking_sudoku",
+    "w": 0.4
+   },
+   {
+    "skill": "x_reinforcement_learning_mdps",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_reinforcement_learning_ppo",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_reproducing_results",
+    "w": 0.4
+   },
+   {
+    "skill": "x_retraining_triggers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_retrieval_and_re_ranking",
+    "w": 0.4
+   },
+   {
+    "skill": "x_rmse_mae",
+    "w": 0.4
+   },
+   {
+    "skill": "x_roc_auc",
+    "w": 0.4
+   },
+   {
+    "skill": "x_rolling_hash",
+    "w": 0.4
+   },
+   {
+    "skill": "x_scaling_laws",
+    "w": 0.4
+   },
+   {
+    "skill": "x_scaling_normalization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_search_ranking",
+    "w": 0.4,
+    "group": "x_l2_ml_system_design_design_problems"
+   },
+   {
+    "skill": "x_segment_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_segmentation_u_net_mask_r_cnn",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sentence_embeddings",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sliding_window",
+    "w": 0.4
+   },
+   {
+    "skill": "x_sliding_window_max",
+    "w": 0.4
+   },
+   {
+    "skill": "x_space_time_trade_offs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_spark_pyspark",
+    "w": 0.4
+   },
+   {
+    "skill": "x_speculative_decoding",
+    "w": 0.4
+   },
+   {
+    "skill": "x_star_method",
+    "w": 0.4
+   },
+   {
+    "skill": "x_statistics_questions",
+    "w": 0.4
+   },
+   {
+    "skill": "x_string_matching_kmp",
+    "w": 0.4
+   },
+   {
+    "skill": "x_structured_outputs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_supervised_learning_svm",
+    "w": 0.4
+   },
+   {
+    "skill": "x_system_prompts",
+    "w": 0.4
+   },
+   {
+    "skill": "x_t_sne",
+    "w": 0.4
+   },
+   {
+    "skill": "x_tf_idf",
+    "w": 0.4
+   },
+   {
+    "skill": "x_time_series_arima",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_time_series_prophet",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_time_series_seasonality",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_tokenization_bpe_wordpiece",
+    "w": 0.4
+   },
+   {
+    "skill": "x_tool_function_calling",
+    "w": 0.4
+   },
+   {
+    "skill": "x_top_k",
+    "w": 0.4
+   },
+   {
+    "skill": "x_topological_sort",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trade_offs",
+    "w": 0.4
+   },
+   {
+    "skill": "x_train_val_test_split",
+    "w": 0.4
+   },
+   {
+    "skill": "x_transfer_learning",
+    "w": 0.4
+   },
+   {
+    "skill": "x_transformers_vit",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trees_and_bst_diameter",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trees_and_bst_lca",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trees_and_bst_serialization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trees_and_bst_traversals",
+    "w": 0.4
+   },
+   {
+    "skill": "x_two_pointers",
+    "w": 0.4
+   },
+   {
+    "skill": "x_two_tower_models",
+    "w": 0.4,
+    "group": "x_l1_specialized_ml"
+   },
+   {
+    "skill": "x_vanishing_gradients",
+    "w": 0.4
+   },
+   {
+    "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+    "w": 0.4
+   },
+   {
+    "skill": "x_vectors_and_matrices",
+    "w": 0.4
+   },
+   {
+    "skill": "x_visualization_matplotlib",
+    "w": 0.4,
+    "group": "x_l2_visualization"
+   },
+   {
+    "skill": "x_visualization_plotly",
+    "w": 0.4,
+    "group": "x_l2_visualization"
+   },
+   {
+    "skill": "x_visualization_seaborn",
+    "w": 0.4,
+    "group": "x_l2_visualization"
+   },
+   {
+    "skill": "x_weak_supervision",
+    "w": 0.4
+   },
+   {
+    "skill": "x_weight_initialization",
+    "w": 0.4
+   },
+   {
+    "skill": "x_weights_and_biases",
+    "w": 0.4,
+    "group": "x_l2_experiment_tracking"
+   },
+   {
+    "skill": "x_zero_few_shot",
+    "w": 0.4
+   },
+   {
+    "skill": "abc_algorithm",
+    "w": 0.2
+   },
+   {
+    "skill": "abstract_interpretation",
+    "w": 0.2
+   },
+   {
+    "skill": "access_control_lists_capabilities",
+    "w": 0.2
+   },
+   {
+    "skill": "access_control_models",
+    "w": 0.2
+   },
+   {
+    "skill": "acid_properties",
+    "w": 0.2
+   },
+   {
+    "skill": "aco_principles",
+    "w": 0.2
+   },
+   {
+    "skill": "aco_variants_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "acquisition_challenges",
+    "w": 0.2
+   },
+   {
+    "skill": "acquisition_systems",
+    "w": 0.2
+   },
+   {
+    "skill": "active_passive_voice",
+    "w": 0.2
+   },
+   {
+    "skill": "advanced_vocabulary",
+    "w": 0.2
+   },
+   {
+    "skill": "aes_internals",
+    "w": 0.2
+   },
+   {
+    "skill": "agile_metrics",
+    "w": 0.2
+   },
+   {
+    "skill": "agile_tools_case_studies",
+    "w": 0.2
+   },
+   {
+    "skill": "ai_history",
+    "w": 0.2
+   },
+   {
+    "skill": "alpha_beta_pruning",
+    "w": 0.2
+   },
+   {
+    "skill": "amat",
+    "w": 0.2
+   },
+   {
+    "skill": "android_app_deployment",
+    "w": 0.2
+   },
+   {
+    "skill": "android_networking",
+    "w": 0.2
+   },
+   {
+    "skill": "approximation_ratio",
+    "w": 0.2
+   },
+   {
+    "skill": "apriori",
+    "w": 0.2
+   },
+   {
+    "skill": "area_volume_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "arithmetic_coding",
+    "w": 0.2
+   },
+   {
+    "skill": "aspect_opinion_mining",
+    "w": 0.2
+   },
+   {
+    "skill": "ast_construction",
+    "w": 0.2
+   },
+   {
+    "skill": "audio_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "avl_insert_delete",
+    "w": 0.2
+   },
+   {
+    "skill": "avl_rotations",
+    "w": 0.2
+   },
+   {
+    "skill": "b_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "backup_recovery",
+    "w": 0.2
+   },
+   {
+    "skill": "base_conversion",
+    "w": 0.2
+   },
+   {
+    "skill": "bayes_in_r",
+    "w": 0.2
+   },
+   {
+    "skill": "bayesian_case_studies",
+    "w": 0.2
+   },
+   {
+    "skill": "bcnf",
+    "w": 0.2
+   },
+   {
+    "skill": "bdd_acceptance_testing",
+    "w": 0.2
+   },
+   {
+    "skill": "bellman_ford",
+    "w": 0.2
+   },
+   {
+    "skill": "beta_binomial_model",
+    "w": 0.2
+   },
+   {
+    "skill": "bfs_unweighted_shortest_path",
+    "w": 0.2
+   },
+   {
+    "skill": "bga_crossover_mutation",
+    "w": 0.2
+   },
+   {
+    "skill": "bga_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "bga_simulation",
+    "w": 0.2
+   },
+   {
+    "skill": "big_m_two_phase",
+    "w": 0.2
+   },
+   {
+    "skill": "big_omega",
+    "w": 0.2
+   },
+   {
+    "skill": "big_theta",
+    "w": 0.2
+   },
+   {
+    "skill": "bigdata_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "binary_arithmetic",
+    "w": 0.2
+   },
+   {
+    "skill": "binary_independence_model",
+    "w": 0.2
+   },
+   {
+    "skill": "binding_lifetime",
+    "w": 0.2
+   },
+   {
+    "skill": "biological_networks",
+    "w": 0.2
+   },
+   {
+    "skill": "bipartite_matching",
+    "w": 0.2
+   },
+   {
+    "skill": "block_cipher_modes",
+    "w": 0.2
+   },
+   {
+    "skill": "block_structure_scope",
+    "w": 0.2
+   },
+   {
+    "skill": "bloom_filter",
+    "w": 0.2
+   },
+   {
+    "skill": "bnb_feature_selection",
+    "w": 0.2
+   },
+   {
+    "skill": "bnf_syntax",
+    "w": 0.2
+   },
+   {
+    "skill": "boolean_model",
+    "w": 0.2
+   },
+   {
+    "skill": "boolean_query_processing",
+    "w": 0.2
+   },
+   {
+    "skill": "box_jenkins",
+    "w": 0.2
+   },
+   {
+    "skill": "branch_and_bound",
+    "w": 0.2
+   },
+   {
+    "skill": "brute_force",
+    "w": 0.2
+   },
+   {
+    "skill": "bubble_sort",
+    "w": 0.2
+   },
+   {
+    "skill": "bucket_sort",
+    "w": 0.2
+   },
+   {
+    "skill": "business_letters",
+    "w": 0.2
+   },
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.2
+   },
+   {
+    "skill": "c_array_of_pointers",
+    "w": 0.2
+   },
+   {
+    "skill": "c_break_continue",
+    "w": 0.2
+   },
+   {
+    "skill": "c_compile_errors",
+    "w": 0.2
+   },
+   {
+    "skill": "c_data_types",
+    "w": 0.2
+   },
+   {
+    "skill": "c_enums",
+    "w": 0.2
+   },
+   {
+    "skill": "c_file_binary_io",
+    "w": 0.2
+   },
+   {
+    "skill": "c_file_open_close",
+    "w": 0.2
+   },
+   {
+    "skill": "c_file_text_io",
+    "w": 0.2
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.2
+   },
+   {
+    "skill": "c_free_and_leaks",
+    "w": 0.2
+   },
+   {
+    "skill": "c_if_else",
+    "w": 0.2
+   },
+   {
+    "skill": "c_malloc_calloc",
+    "w": 0.2
+   },
+   {
+    "skill": "c_nested_loops",
+    "w": 0.2
+   },
+   {
+    "skill": "c_operator_precedence",
+    "w": 0.2
+   },
+   {
+    "skill": "c_pass_by_value",
+    "w": 0.2
+   },
+   {
+    "skill": "c_pointer_arithmetic",
+    "w": 0.2
+   },
+   {
+    "skill": "c_pointer_array_relation",
+    "w": 0.2
+   },
+   {
+    "skill": "c_pointer_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "c_program_structure",
+    "w": 0.2
+   },
+   {
+    "skill": "c_realloc",
+    "w": 0.2
+   },
+   {
+    "skill": "c_relational_logical_operators",
+    "w": 0.2
+   },
+   {
+    "skill": "c_scope_lifetime",
+    "w": 0.2
+   },
+   {
+    "skill": "c_string_io",
+    "w": 0.2
+   },
+   {
+    "skill": "c_string_library",
+    "w": 0.2
+   },
+   {
+    "skill": "c_struct_arrays_nesting",
+    "w": 0.2
+   },
+   {
+    "skill": "c_struct_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "c_struct_pointers",
+    "w": 0.2
+   },
+   {
+    "skill": "c_switch",
+    "w": 0.2
+   },
+   {
+    "skill": "c_type_conversion",
+    "w": 0.2
+   },
+   {
+    "skill": "c_unions",
+    "w": 0.2
+   },
+   {
+    "skill": "c_while_do_while",
+    "w": 0.2
+   },
+   {
+    "skill": "cache_mapping",
+    "w": 0.2
+   },
+   {
+    "skill": "cache_memory",
+    "w": 0.2
+   },
+   {
+    "skill": "cache_replacement",
+    "w": 0.2
+   },
+   {
+    "skill": "cache_write_policy",
+    "w": 0.2
+   },
+   {
+    "skill": "cascades_threshold_models",
+    "w": 0.2
+   },
+   {
+    "skill": "cassandra",
+    "w": 0.2
+   },
+   {
+    "skill": "cayley_hamilton",
+    "w": 0.2
+   },
+   {
+    "skill": "cda_lossless",
+    "w": 0.2
+   },
+   {
+    "skill": "cda_lossy_jpeg",
+    "w": 0.2
+   },
+   {
+    "skill": "change_order_integration",
+    "w": 0.2
+   },
+   {
+    "skill": "change_variables_integration",
+    "w": 0.2
+   },
+   {
+    "skill": "chomsky_hierarchy",
+    "w": 0.2
+   },
+   {
+    "skill": "cia_triad",
+    "w": 0.2
+   },
+   {
+    "skill": "circular_linked_list",
+    "w": 0.2
+   },
+   {
+    "skill": "circular_queue",
+    "w": 0.2
+   },
+   {
+    "skill": "classic_sync_problems",
+    "w": 0.2
+   },
+   {
+    "skill": "classical_planning",
+    "w": 0.2
+   },
+   {
+    "skill": "closed_maximal_itemsets",
+    "w": 0.2
+   },
+   {
+    "skill": "closest_pair_of_points",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_deployment_models",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_economics_tco",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_latency_rtt_limits",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_security_compliance",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_sla",
+    "w": 0.2
+   },
+   {
+    "skill": "cloud_to_edge",
+    "w": 0.2
+   },
+   {
+    "skill": "cluster_validity_indices",
+    "w": 0.2
+   },
+   {
+    "skill": "co_game_theory",
+    "w": 0.2
+   },
+   {
+    "skill": "color_spaces",
+    "w": 0.2
+   },
+   {
+    "skill": "colouring_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "communication_types_forms",
+    "w": 0.2
+   },
+   {
+    "skill": "comparison_sort_lower_bound",
+    "w": 0.2
+   },
+   {
+    "skill": "compiler_vs_interpreter",
+    "w": 0.2
+   },
+   {
+    "skill": "complex_vector_spaces",
+    "w": 0.2
+   },
+   {
+    "skill": "complexity_metrics",
+    "w": 0.2
+   },
+   {
+    "skill": "concurrency_control_locking",
+    "w": 0.2
+   },
+   {
+    "skill": "confidence_regions",
+    "w": 0.2
+   },
+   {
+    "skill": "conjugate_functions",
+    "w": 0.2
+   },
+   {
+    "skill": "conjugate_priors",
+    "w": 0.2
+   },
+   {
+    "skill": "connectives_truth_tables",
+    "w": 0.2
+   },
+   {
+    "skill": "consensus_paxos_raft",
+    "w": 0.2
+   },
+   {
+    "skill": "constituency_parsing",
+    "w": 0.2
+   },
+   {
+    "skill": "constraint_propagation",
+    "w": 0.2
+   },
+   {
+    "skill": "constructors_destructors",
+    "w": 0.2
+   },
+   {
+    "skill": "context_switching",
+    "w": 0.2
+   },
+   {
+    "skill": "continuity_one_var",
+    "w": 0.2
+   },
+   {
+    "skill": "continuous_improvement",
+    "w": 0.2
+   },
+   {
+    "skill": "control_hazards_branch_prediction",
+    "w": 0.2
+   },
+   {
+    "skill": "coreference_resolution",
+    "w": 0.2
+   },
+   {
+    "skill": "correlation_sampling",
+    "w": 0.2
+   },
+   {
+    "skill": "countability",
+    "w": 0.2
+   },
+   {
+    "skill": "coupled_oscillations_normal_modes",
+    "w": 0.2
+   },
+   {
+    "skill": "covariance_tests",
+    "w": 0.2
+   },
+   {
+    "skill": "cpu_performance_power",
+    "w": 0.2
+   },
+   {
+    "skill": "credible_intervals",
+    "w": 0.2
+   },
+   {
+    "skill": "csp_backtracking",
+    "w": 0.2
+   },
+   {
+    "skill": "csp_formulation",
+    "w": 0.2
+   },
+   {
+    "skill": "cyber_law",
+    "w": 0.2
+   },
+   {
+    "skill": "da_chart_selection",
+    "w": 0.2
+   },
+   {
+    "skill": "da_r_visualization",
+    "w": 0.2
+   },
+   {
+    "skill": "dashboard_tools",
+    "w": 0.2
+   },
+   {
+    "skill": "data_anonymization",
+    "w": 0.2
+   },
+   {
+    "skill": "data_collection_scope",
+    "w": 0.2
+   },
+   {
+    "skill": "data_communication_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "data_cube_computation",
+    "w": 0.2
+   },
+   {
+    "skill": "data_driven_decisions",
+    "w": 0.2
+   },
+   {
+    "skill": "data_flow_diagrams",
+    "w": 0.2
+   },
+   {
+    "skill": "data_hazards_forwarding",
+    "w": 0.2
+   },
+   {
+    "skill": "db_architecture",
+    "w": 0.2
+   },
+   {
+    "skill": "db_security_users",
+    "w": 0.2
+   },
+   {
+    "skill": "dbms_vs_files",
+    "w": 0.2
+   },
+   {
+    "skill": "dct_transform_coding",
+    "w": 0.2
+   },
+   {
+    "skill": "de_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "de_fundamentals",
+    "w": 0.2
+   },
+   {
+    "skill": "deep_graph_generative_models",
+    "w": 0.2
+   },
+   {
+    "skill": "defense_methods",
+    "w": 0.2
+   },
+   {
+    "skill": "degree_correlations",
+    "w": 0.2
+   },
+   {
+    "skill": "degree_distributions",
+    "w": 0.2
+   },
+   {
+    "skill": "delay_throughput",
+    "w": 0.2
+   },
+   {
+    "skill": "denormalization",
+    "w": 0.2
+   },
+   {
+    "skill": "dependency_parsing",
+    "w": 0.2
+   },
+   {
+    "skill": "dfa",
+    "w": 0.2
+   },
+   {
+    "skill": "dfs_iterative_deepening",
+    "w": 0.2
+   },
+   {
+    "skill": "direct_contrapositive_proof",
+    "w": 0.2
+   },
+   {
+    "skill": "discrete_log_elgamal",
+    "w": 0.2
+   },
+   {
+    "skill": "distributed_system_examples",
+    "w": 0.2
+   },
+   {
+    "skill": "distributed_transactions_2pc",
+    "w": 0.2
+   },
+   {
+    "skill": "divisibility_gcd",
+    "w": 0.2
+   },
+   {
+    "skill": "dns",
+    "w": 0.2
+   },
+   {
+    "skill": "doubly_linked_list",
+    "w": 0.2
+   },
+   {
+    "skill": "ds_classification",
+    "w": 0.2
+   },
+   {
+    "skill": "dsge_simulated_moments",
+    "w": 0.2
+   },
+   {
+    "skill": "dual_simplex",
+    "w": 0.2
+   },
+   {
+    "skill": "ec_principles_types",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_analytics_topologies",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_architecture_models",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_detection",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_security_privacy",
+    "w": 0.2
+   },
+   {
+    "skill": "edge_storage_kv",
+    "w": 0.2
+   },
+   {
+    "skill": "elliptic_curves_finite_fields",
+    "w": 0.2
+   },
+   {
+    "skill": "entailment_model_checking",
+    "w": 0.2
+   },
+   {
+    "skill": "environment_properties",
+    "w": 0.2
+   },
+   {
+    "skill": "epidemic_models",
+    "w": 0.2
+   },
+   {
+    "skill": "equivalence_relations",
+    "w": 0.2
+   },
+   {
+    "skill": "er_entities_attributes",
+    "w": 0.2
+   },
+   {
+    "skill": "er_relationships_cardinality",
+    "w": 0.2
+   },
+   {
+    "skill": "er_to_relational",
+    "w": 0.2
+   },
+   {
+    "skill": "er_weak_entities_specialization",
+    "w": 0.2
+   },
+   {
+    "skill": "erdos_renyi",
+    "w": 0.2
+   },
+   {
+    "skill": "error_detection",
+    "w": 0.2
+   },
+   {
+    "skill": "euler_hamilton_paths",
+    "w": 0.2
+   },
+   {
+    "skill": "evolving_networks",
+    "w": 0.2
+   },
+   {
+    "skill": "exact_equations_integrating_factor",
+    "w": 0.2
+   },
+   {
+    "skill": "failure_timing_models",
+    "w": 0.2
+   },
+   {
+    "skill": "feasibility_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "feature_detection",
+    "w": 0.2
+   },
+   {
+    "skill": "fermat_euler",
+    "w": 0.2
+   },
+   {
+    "skill": "finite_automaton_matching",
+    "w": 0.2
+   },
+   {
+    "skill": "finite_fields",
+    "w": 0.2
+   },
+   {
+    "skill": "fitness_population",
+    "w": 0.2
+   },
+   {
+    "skill": "flink_storm_overview",
+    "w": 0.2
+   },
+   {
+    "skill": "flow_networks",
+    "w": 0.2
+   },
+   {
+    "skill": "floyd_warshall",
+    "w": 0.2
+   },
+   {
+    "skill": "fog_computing",
+    "w": 0.2
+   },
+   {
+    "skill": "fol_inference",
+    "w": 0.2
+   },
+   {
+    "skill": "fol_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "ford_fulkerson_edmonds_karp",
+    "w": 0.2
+   },
+   {
+    "skill": "forward_backward_chaining",
+    "w": 0.2
+   },
+   {
+    "skill": "fourier_transform_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "fp_growth",
+    "w": 0.2
+   },
+   {
+    "skill": "frequency_domain_filtering",
+    "w": 0.2
+   },
+   {
+    "skill": "functional_dependencies",
+    "w": 0.2
+   },
+   {
+    "skill": "fuzzy_cmeans",
+    "w": 0.2
+   },
+   {
+    "skill": "gdpr_ccpa",
+    "w": 0.2
+   },
+   {
+    "skill": "generalised_coordinates_phase_space",
+    "w": 0.2
+   },
+   {
+    "skill": "generating_functions",
+    "w": 0.2
+   },
+   {
+    "skill": "geometric_image_transforms",
+    "w": 0.2
+   },
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.2
+   },
+   {
+    "skill": "getters_setters_invariants",
+    "w": 0.2
+   },
+   {
+    "skill": "ggplot2_grammar",
+    "w": 0.2
+   },
+   {
+    "skill": "gis_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "grammars_derivations",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_colouring",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_isomorphism",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_kernels_classification",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_partitioning",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_pooling_readout",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_processing_pregel",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_types",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_visualization",
+    "w": 0.2
+   },
+   {
+    "skill": "greedy_best_first",
+    "w": 0.2
+   },
+   {
+    "skill": "greedy_choice_property",
+    "w": 0.2
+   },
+   {
+    "skill": "grid_approximation",
+    "w": 0.2
+   },
+   {
+    "skill": "gui_event_handling",
+    "w": 0.2
+   },
+   {
+    "skill": "handshaking_degree",
+    "w": 0.2
+   },
+   {
+    "skill": "handwriting_signature_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "hash_security_properties",
+    "w": 0.2
+   },
+   {
+    "skill": "hashes_macs_signatures",
+    "w": 0.2
+   },
+   {
+    "skill": "hbase",
+    "w": 0.2
+   },
+   {
+    "skill": "hdfs_yarn",
+    "w": 0.2
+   },
+   {
+    "skill": "heap_sort",
+    "w": 0.2
+   },
+   {
+    "skill": "heterogeneous_networks",
+    "w": 0.2
+   },
+   {
+    "skill": "hierarchical_document_clustering",
+    "w": 0.2
+   },
+   {
+    "skill": "hierarchical_normal_model",
+    "w": 0.2
+   },
+   {
+    "skill": "histogram_enhancement",
+    "w": 0.2
+   },
+   {
+    "skill": "hoare_logic",
+    "w": 0.2
+   },
+   {
+    "skill": "homogeneous_constant_coeff",
+    "w": 0.2
+   },
+   {
+    "skill": "homogeneous_coordinates",
+    "w": 0.2
+   },
+   {
+    "skill": "hotelling_t2",
+    "w": 0.2
+   },
+   {
+    "skill": "hotelling_test",
+    "w": 0.2
+   },
+   {
+    "skill": "hungarian_algorithm",
+    "w": 0.2
+   },
+   {
+    "skill": "hybrid_algorithms",
+    "w": 0.2
+   },
+   {
+    "skill": "hypervisors_vm_management",
+    "w": 0.2
+   },
+   {
+    "skill": "image_capture_sampling",
+    "w": 0.2
+   },
+   {
+    "skill": "image_reconstruction",
+    "w": 0.2
+   },
+   {
+    "skill": "image_restoration",
+    "w": 0.2
+   },
+   {
+    "skill": "immutability_purity",
+    "w": 0.2
+   },
+   {
+    "skill": "incidence_matrix",
+    "w": 0.2
+   },
+   {
+    "skill": "index_compression",
+    "w": 0.2
+   },
+   {
+    "skill": "inertia_tensor_principal_axes",
+    "w": 0.2
+   },
+   {
+    "skill": "influence_maximization",
+    "w": 0.2
+   },
+   {
+    "skill": "informative_noninformative_priors",
+    "w": 0.2
+   },
+   {
+    "skill": "injection_attacks",
+    "w": 0.2
+   },
+   {
+    "skill": "insertion_sort",
+    "w": 0.2
+   },
+   {
+    "skill": "integrity_constraints",
+    "w": 0.2
+   },
+   {
+    "skill": "interconnection_networks",
+    "w": 0.2
+   },
+   {
+    "skill": "intercultural_neutral_language",
+    "w": 0.2
+   },
+   {
+    "skill": "internet_app_privacy",
+    "w": 0.2
+   },
+   {
+    "skill": "interpolation_methods",
+    "w": 0.2
+   },
+   {
+    "skill": "iot_processing_topologies",
+    "w": 0.2
+   },
+   {
+    "skill": "ip_branch_and_bound",
+    "w": 0.2
+   },
+   {
+    "skill": "ip_formulation",
+    "w": 0.2
+   },
+   {
+    "skill": "ipc",
+    "w": 0.2
+   },
+   {
+    "skill": "ipv4_subnetting_cidr",
+    "w": 0.2
+   },
+   {
+    "skill": "jpeg",
+    "w": 0.2
+   },
+   {
+    "skill": "k_core_degeneracy",
+    "w": 0.2
+   },
+   {
+    "skill": "karger_min_cut",
+    "w": 0.2
+   },
+   {
+    "skill": "kmedoids",
+    "w": 0.2
+   },
+   {
+    "skill": "kmp",
+    "w": 0.2
+   },
+   {
+    "skill": "kotlin_java_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "kruskal_mst",
+    "w": 0.2
+   },
+   {
+    "skill": "lambda_calculus",
+    "w": 0.2
+   },
+   {
+    "skill": "leader_election",
+    "w": 0.2
+   },
+   {
+    "skill": "lean_principles",
+    "w": 0.2
+   },
+   {
+    "skill": "lexical_semantics",
+    "w": 0.2
+   },
+   {
+    "skill": "lightweight_edge_clouds",
+    "w": 0.2
+   },
+   {
+    "skill": "limit_epsilon_delta",
+    "w": 0.2
+   },
+   {
+    "skill": "limits_two_var",
+    "w": 0.2
+   },
+   {
+    "skill": "linear_homogeneous_recurrences",
+    "w": 0.2
+   },
+   {
+    "skill": "linear_search",
+    "w": 0.2
+   },
+   {
+    "skill": "linear_time_selection",
+    "w": 0.2
+   },
+   {
+    "skill": "linked_queue",
+    "w": 0.2
+   },
+   {
+    "skill": "logical_equivalence",
+    "w": 0.2
+   },
+   {
+    "skill": "longest_common_subsequence",
+    "w": 0.2
+   },
+   {
+    "skill": "loop_invariants",
+    "w": 0.2
+   },
+   {
+    "skill": "louvain_girvan_newman",
+    "w": 0.2
+   },
+   {
+    "skill": "lp_graphical_method",
+    "w": 0.2
+   },
+   {
+    "skill": "lp_outcomes_certificates",
+    "w": 0.2
+   },
+   {
+    "skill": "lp_special_cases",
+    "w": 0.2
+   },
+   {
+    "skill": "lp_standard_form",
+    "w": 0.2
+   },
+   {
+    "skill": "malware_detection_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "manova",
+    "w": 0.2
+   },
+   {
+    "skill": "mapping_reductions",
+    "w": 0.2
+   },
+   {
+    "skill": "marginal_posteriors_nuisance",
+    "w": 0.2
+   },
+   {
+    "skill": "master_theorem",
+    "w": 0.2
+   },
+   {
+    "skill": "matrix_chain_multiplication",
+    "w": 0.2
+   },
+   {
+    "skill": "max_flow_min_cut",
+    "w": 0.2
+   },
+   {
+    "skill": "maximum_subarray",
+    "w": 0.2
+   },
+   {
+    "skill": "mean_vector_sampling",
+    "w": 0.2
+   },
+   {
+    "skill": "memetic_algorithms",
+    "w": 0.2
+   },
+   {
+    "skill": "memoization_vs_tabulation",
+    "w": 0.2
+   },
+   {
+    "skill": "memory_hierarchy",
+    "w": 0.2
+   },
+   {
+    "skill": "metaheuristic_characteristics",
+    "w": 0.2
+   },
+   {
+    "skill": "method_overloading",
+    "w": 0.2
+   },
+   {
+    "skill": "min_cost_perfect_matching",
+    "w": 0.2
+   },
+   {
+    "skill": "minimum_description_length",
+    "w": 0.2
+   },
+   {
+    "skill": "mixed_strategies",
+    "w": 0.2
+   },
+   {
+    "skill": "mm_data_types",
+    "w": 0.2
+   },
+   {
+    "skill": "mm_security",
+    "w": 0.2
+   },
+   {
+    "skill": "modelling_with_recurrences",
+    "w": 0.2
+   },
+   {
+    "skill": "modular_arithmetic_ops",
+    "w": 0.2
+   },
+   {
+    "skill": "modular_inverse_crt",
+    "w": 0.2
+   },
+   {
+    "skill": "modularity",
+    "w": 0.2
+   },
+   {
+    "skill": "monitors_condition_variables",
+    "w": 0.2
+   },
+   {
+    "skill": "mqtt",
+    "w": 0.2
+   },
+   {
+    "skill": "multinomial_dirichlet",
+    "w": 0.2
+   },
+   {
+    "skill": "multiple_inheritance",
+    "w": 0.2
+   },
+   {
+    "skill": "multiplexing_ports",
+    "w": 0.2
+   },
+   {
+    "skill": "multiscale_cascade_models",
+    "w": 0.2
+   },
+   {
+    "skill": "mutex_semaphores",
+    "w": 0.2
+   },
+   {
+    "skill": "mv_probability_inequalities",
+    "w": 0.2
+   },
+   {
+    "skill": "mvn_linear_functions",
+    "w": 0.2
+   },
+   {
+    "skill": "mvn_quadratic_forms",
+    "w": 0.2
+   },
+   {
+    "skill": "naive_string_matching",
+    "w": 0.2
+   },
+   {
+    "skill": "nat_dhcp",
+    "w": 0.2
+   },
+   {
+    "skill": "nested_quantifiers",
+    "w": 0.2
+   },
+   {
+    "skill": "network_motifs",
+    "w": 0.2
+   },
+   {
+    "skill": "neuro_fuzzy",
+    "w": 0.2
+   },
+   {
+    "skill": "nia_engineering_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "nia_motivation",
+    "w": 0.2
+   },
+   {
+    "skill": "nonmalicious_program_errors",
+    "w": 0.2
+   },
+   {
+    "skill": "nonparametric_bayes",
+    "w": 0.2
+   },
+   {
+    "skill": "nonparametric_density_estimation",
+    "w": 0.2
+   },
+   {
+    "skill": "nonverbal_communication",
+    "w": 0.2
+   },
+   {
+    "skill": "normal_forms_1nf_3nf",
+    "w": 0.2
+   },
+   {
+    "skill": "normal_unknown_mean_variance",
+    "w": 0.2
+   },
+   {
+    "skill": "object_lifecycle_memory",
+    "w": 0.2
+   },
+   {
+    "skill": "observer_pattern",
+    "w": 0.2
+   },
+   {
+    "skill": "ode_systems",
+    "w": 0.2
+   },
+   {
+    "skill": "olap_operations",
+    "w": 0.2
+   },
+   {
+    "skill": "online_randomized_lp",
+    "w": 0.2
+   },
+   {
+    "skill": "open_addressing",
+    "w": 0.2
+   },
+   {
+    "skill": "orthonormal_states",
+    "w": 0.2
+   },
+   {
+    "skill": "os_objectives",
+    "w": 0.2
+   },
+   {
+    "skill": "osi_tcpip_layers",
+    "w": 0.2
+   },
+   {
+    "skill": "page_replacement",
+    "w": 0.2
+   },
+   {
+    "skill": "parallel_divide_conquer",
+    "w": 0.2
+   },
+   {
+    "skill": "parallel_prefix",
+    "w": 0.2
+   },
+   {
+    "skill": "parameter_passing_modes",
+    "w": 0.2
+   },
+   {
+    "skill": "parametric_density_estimation",
+    "w": 0.2
+   },
+   {
+    "skill": "parse_trees_ambiguity",
+    "w": 0.2
+   },
+   {
+    "skill": "partial_orders",
+    "w": 0.2
+   },
+   {
+    "skill": "partial_pooling",
+    "w": 0.2
+   },
+   {
+    "skill": "password_authentication",
+    "w": 0.2
+   },
+   {
+    "skill": "paths_components",
+    "w": 0.2
+   },
+   {
+    "skill": "pattern_matching_adts",
+    "w": 0.2
+   },
+   {
+    "skill": "performance_metrics",
+    "w": 0.2
+   },
+   {
+    "skill": "photogrammetry_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "phylogenetic_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "pig_workflows",
+    "w": 0.2
+   },
+   {
+    "skill": "pigeonhole_principle",
+    "w": 0.2
+   },
+   {
+    "skill": "pinhole_camera_model",
+    "w": 0.2
+   },
+   {
+    "skill": "pipeline_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "pki_certificates",
+    "w": 0.2
+   },
+   {
+    "skill": "pl_design_criteria",
+    "w": 0.2
+   },
+   {
+    "skill": "pl_history_evolution",
+    "w": 0.2
+   },
+   {
+    "skill": "pl_memory_management",
+    "w": 0.2
+   },
+   {
+    "skill": "polynomial_reductions",
+    "w": 0.2
+   },
+   {
+    "skill": "postorder_traversal",
+    "w": 0.2
+   },
+   {
+    "skill": "preferential_attachment",
+    "w": 0.2
+   },
+   {
+    "skill": "preorder_traversal",
+    "w": 0.2
+   },
+   {
+    "skill": "prim_mst",
+    "w": 0.2
+   },
+   {
+    "skill": "primal_dual",
+    "w": 0.2
+   },
+   {
+    "skill": "privacy_principles",
+    "w": 0.2
+   },
+   {
+    "skill": "procedural_data_abstraction",
+    "w": 0.2
+   },
+   {
+    "skill": "procedural_vs_oop",
+    "w": 0.2
+   },
+   {
+    "skill": "process_concept",
+    "w": 0.2
+   },
+   {
+    "skill": "process_creation",
+    "w": 0.2
+   },
+   {
+    "skill": "project_scheduling",
+    "w": 0.2
+   },
+   {
+    "skill": "proof_by_contradiction",
+    "w": 0.2
+   },
+   {
+    "skill": "pso_implementation",
+    "w": 0.2
+   },
+   {
+    "skill": "pso_performance",
+    "w": 0.2
+   },
+   {
+    "skill": "pso_principles",
+    "w": 0.2
+   },
+   {
+    "skill": "pthreads",
+    "w": 0.2
+   },
+   {
+    "skill": "public_key_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "quadtree_octree",
+    "w": 0.2
+   },
+   {
+    "skill": "quantifiers",
+    "w": 0.2
+   },
+   {
+    "skill": "r_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "rabin_karp",
+    "w": 0.2
+   },
+   {
+    "skill": "radix_sort",
+    "w": 0.2
+   },
+   {
+    "skill": "random_graph_applications",
+    "w": 0.2
+   },
+   {
+    "skill": "random_graph_properties",
+    "w": 0.2
+   },
+   {
+    "skill": "randomized_quicksort",
+    "w": 0.2
+   },
+   {
+    "skill": "recurrence_from_code",
+    "w": 0.2
+   },
+   {
+    "skill": "recursion_tree_method",
+    "w": 0.2
+   },
+   {
+    "skill": "recursive_descent",
+    "w": 0.2
+   },
+   {
+    "skill": "red_black_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "reflection_metadata",
+    "w": 0.2
+   },
+   {
+    "skill": "relation_closures",
+    "w": 0.2
+   },
+   {
+    "skill": "relation_properties",
+    "w": 0.2
+   },
+   {
+    "skill": "relational_calculus",
+    "w": 0.2
+   },
+   {
+    "skill": "release_sprint_planning",
+    "w": 0.2
+   },
+   {
+    "skill": "relevance_feedback",
+    "w": 0.2
+   },
+   {
+    "skill": "resolution_propositional",
+    "w": 0.2
+   },
+   {
+    "skill": "revised_simplex",
+    "w": 0.2
+   },
+   {
+    "skill": "rga_operators",
+    "w": 0.2
+   },
+   {
+    "skill": "rga_simulation",
+    "w": 0.2
+   },
+   {
+    "skill": "rga_vs_bga",
+    "w": 0.2
+   },
+   {
+    "skill": "riemann_integral",
+    "w": 0.2
+   },
+   {
+    "skill": "rna_seq_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "rocchio_classification",
+    "w": 0.2
+   },
+   {
+    "skill": "rules_of_inference",
+    "w": 0.2
+   },
+   {
+    "skill": "sarima",
+    "w": 0.2
+   },
+   {
+    "skill": "sdlc_phases",
+    "w": 0.2
+   },
+   {
+    "skill": "second_order_taylor_view",
+    "w": 0.2
+   },
+   {
+    "skill": "selection_operators",
+    "w": 0.2
+   },
+   {
+    "skill": "selection_sort",
+    "w": 0.2
+   },
+   {
+    "skill": "sensitivity_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "sentence_construction_agreement",
+    "w": 0.2
+   },
+   {
+    "skill": "separable_linear_first_order",
+    "w": 0.2
+   },
+   {
+    "skill": "separate_chaining",
+    "w": 0.2
+   },
+   {
+    "skill": "servant_leadership",
+    "w": 0.2
+   },
+   {
+    "skill": "serverless",
+    "w": 0.2
+   },
+   {
+    "skill": "shell_control_structures",
+    "w": 0.2
+   },
+   {
+    "skill": "shell_debugging_errors",
+    "w": 0.2
+   },
+   {
+    "skill": "shell_functions_arrays",
+    "w": 0.2
+   },
+   {
+    "skill": "signed_number_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "simplex_algorithm",
+    "w": 0.2
+   },
+   {
+    "skill": "singleton_pattern",
+    "w": 0.2
+   },
+   {
+    "skill": "small_world",
+    "w": 0.2
+   },
+   {
+    "skill": "smt_solvers",
+    "w": 0.2
+   },
+   {
+    "skill": "sn_mining_tasks",
+    "w": 0.2
+   },
+   {
+    "skill": "socket_programming",
+    "w": 0.2
+   },
+   {
+    "skill": "software_estimation",
+    "w": 0.2
+   },
+   {
+    "skill": "sort_properties",
+    "w": 0.2
+   },
+   {
+    "skill": "sparse_regularization",
+    "w": 0.2
+   },
+   {
+    "skill": "spatial_temporal_mining",
+    "w": 0.2
+   },
+   {
+    "skill": "spectral_partitioning",
+    "w": 0.2
+   },
+   {
+    "skill": "spelling_correction",
+    "w": 0.2
+   },
+   {
+    "skill": "splay_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "sqa",
+    "w": 0.2
+   },
+   {
+    "skill": "sql_functions_procedures",
+    "w": 0.2
+   },
+   {
+    "skill": "sql_views",
+    "w": 0.2
+   },
+   {
+    "skill": "srs_specification",
+    "w": 0.2
+   },
+   {
+    "skill": "stan_programming",
+    "w": 0.2
+   },
+   {
+    "skill": "state_space_kalman",
+    "w": 0.2
+   },
+   {
+    "skill": "state_space_tree",
+    "w": 0.2
+   },
+   {
+    "skill": "statement_of_purpose",
+    "w": 0.2
+   },
+   {
+    "skill": "static_dynamic_scoping",
+    "w": 0.2
+   },
+   {
+    "skill": "static_vs_dynamic_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "statistical_outliers",
+    "w": 0.2
+   },
+   {
+    "skill": "step_counting",
+    "w": 0.2
+   },
+   {
+    "skill": "stochastic_block_model",
+    "w": 0.2
+   },
+   {
+    "skill": "stopword_removal",
+    "w": 0.2
+   },
+   {
+    "skill": "story_points_estimation",
+    "w": 0.2
+   },
+   {
+    "skill": "strassen_matrix_multiplication",
+    "w": 0.2
+   },
+   {
+    "skill": "strings_languages",
+    "w": 0.2
+   },
+   {
+    "skill": "structural_pr",
+    "w": 0.2
+   },
+   {
+    "skill": "subset_sum_recursive",
+    "w": 0.2
+   },
+   {
+    "skill": "substitution_method",
+    "w": 0.2
+   },
+   {
+    "skill": "sum_product_rules",
+    "w": 0.2
+   },
+   {
+    "skill": "support_confidence_lift",
+    "w": 0.2
+   },
+   {
+    "skill": "swarm_principles",
+    "w": 0.2
+   },
+   {
+    "skill": "symmetric_crypto_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "system_calls_dual_mode",
+    "w": 0.2
+   },
+   {
+    "skill": "tableau_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "tangent_plane_normal",
+    "w": 0.2
+   },
+   {
+    "skill": "taylor_two_var",
+    "w": 0.2
+   },
+   {
+    "skill": "team_structures",
+    "w": 0.2
+   },
+   {
+    "skill": "tenses",
+    "w": 0.2
+   },
+   {
+    "skill": "text_apriori",
+    "w": 0.2
+   },
+   {
+    "skill": "text_frequent_patterns",
+    "w": 0.2
+   },
+   {
+    "skill": "thread_synchronization",
+    "w": 0.2
+   },
+   {
+    "skill": "threat_attack_taxonomy",
+    "w": 0.2
+   },
+   {
+    "skill": "thresholding_region_segmentation",
+    "w": 0.2
+   },
+   {
+    "skill": "tls_handshake_detail",
+    "w": 0.2
+   },
+   {
+    "skill": "tls_vpn",
+    "w": 0.2
+   },
+   {
+    "skill": "tokens_lexemes_patterns",
+    "w": 0.2
+   },
+   {
+    "skill": "topological_sort",
+    "w": 0.2
+   },
+   {
+    "skill": "transfer_function_models",
+    "w": 0.2
+   },
+   {
+    "skill": "transforms_2d",
+    "w": 0.2
+   },
+   {
+    "skill": "transforms_3d",
+    "w": 0.2
+   },
+   {
+    "skill": "travelling_salesman",
+    "w": 0.2
+   },
+   {
+    "skill": "tree_from_traversals",
+    "w": 0.2
+   },
+   {
+    "skill": "tree_terminology",
+    "w": 0.2
+   },
+   {
+    "skill": "tsp_as_lp",
+    "w": 0.2
+   },
+   {
+    "skill": "type_checking",
+    "w": 0.2
+   },
+   {
+    "skill": "udp",
+    "w": 0.2
+   },
+   {
+    "skill": "unification",
+    "w": 0.2
+   },
+   {
+    "skill": "uniform_cost_search",
+    "w": 0.2
+   },
+   {
+    "skill": "use_case_modeling",
+    "w": 0.2
+   },
+   {
+    "skill": "var_models",
+    "w": 0.2
+   },
+   {
+    "skill": "variation_of_parameters",
+    "w": 0.2
+   },
+   {
+    "skill": "video_representation",
+    "w": 0.2
+   },
+   {
+    "skill": "virtualization_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "von_neumann_components",
+    "w": 0.2
+   },
+   {
+    "skill": "weak_strong_duality",
+    "w": 0.2
+   },
+   {
+    "skill": "web_mining",
+    "w": 0.2
+   },
+   {
+    "skill": "web_search_link_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "web_vulnerabilities",
+    "w": 0.2
+   },
+   {
+    "skill": "wishart_distribution",
+    "w": 0.2
+   },
+   {
+    "skill": "zipf_heaps_laws",
+    "w": 0.2
+   },
+   {
+    "skill": "zookeeper",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku"
+  },
+  "groups": {
+   "x_l2_visualization": 1,
+   "x_l2_ml_libraries": 1,
+   "x_l2_dl_frameworks": 1,
+   "x_l2_cnns": 1,
+   "x_l2_embeddings": 1,
+   "x_l1_specialized_ml": 1,
+   "x_l2_experiment_tracking": 1,
+   "x_l2_model_serving": 1,
+   "x_l2_cloud_ml_platforms": 1,
+   "x_l2_ml_system_design_design_problems": 2
+  }
+ }
+]

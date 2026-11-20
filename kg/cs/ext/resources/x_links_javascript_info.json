@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_javascript_info",
+  "name": "javascript_info (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:javascript_info"
+ },
+ "resources": [
+  {
+   "id": "r_97571ab0699d",
+   "title": "javascript.info: The Modern JavaScript Tutorial",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://javascript.info/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.3
+    },
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.3
+    },
+    {
+     "skill": "x_event_loop",
+     "w": 0.2
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

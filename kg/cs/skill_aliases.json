@@ -1,0 +1,5889 @@
+{
+ "_review": {
+  "status": "proposed",
+  "tagged_by": "claude-haiku"
+ },
+ "a_star_search": [
+  "A star algorithm"
+ ],
+ "abc_algorithm": [
+  "artificial bee colony",
+  "artificial bee colony algorithm"
+ ],
+ "abstract_classes": [
+  "ABC",
+  "abstract base class"
+ ],
+ "abstract_interpretation": [
+  "abstract domain analysis"
+ ],
+ "abstraction_approximation": [
+  "over-approximation"
+ ],
+ "ac_power": [
+  "Complex power",
+  "Power triangle"
+ ],
+ "access_control_lists_capabilities": [
+  "ACL",
+  "capability lists"
+ ],
+ "access_control_models": [
+  "discretionary access control",
+  "mandatory access control",
+  "role based access control"
+ ],
+ "access_modifiers": [
+  "access specifiers",
+  "visibility modifiers"
+ ],
+ "acf_pacf": [
+  "ACF and PACF",
+  "autocorrelation function",
+  "correlogram",
+  "partial autocorrelation function"
+ ],
+ "acid_properties": [
+  "ACID",
+  "transaction properties"
+ ],
+ "aco_principles": [
+  "ant colony optimization"
+ ],
+ "aco_variants_applications": [
+  "ant colony optimization"
+ ],
+ "acquisition_challenges": [
+  "acquisition artifacts",
+  "data acquisition limitations"
+ ],
+ "acquisition_methods_tools": [
+  "evidence acquisition",
+  "forensic imaging tools"
+ ],
+ "acquisition_systems": [
+  "physical data acquisition"
+ ],
+ "acquisition_validation_hashing": [
+  "evidence hashing",
+  "hash verification"
+ ],
+ "activation_functions": [
+  "nonlinearity",
+  "transfer function"
+ ],
+ "active_filters_oscillators": [
+  "Active filter",
+  "Sinusoidal oscillator"
+ ],
+ "active_learning": [
+  "query learning",
+  "selective sampling"
+ ],
+ "active_listening": [
+  "Empathetic listening",
+  "Listening strategies"
+ ],
+ "active_passive_voice": [
+  "Passive construction",
+  "Voice of verbs"
+ ],
+ "activity_lifecycle_events": [
+  "lifecycle callbacks",
+  "onCreate callback"
+ ],
+ "activity_selection": [
+  "interval scheduling"
+ ],
+ "adaptive_lr_methods": [
+  "adaptive gradient methods",
+  "per parameter learning rates"
+ ],
+ "addressing_modes": [
+  "operand addressing"
+ ],
+ "adhoc_routing": [
+  "MANET routing",
+  "mobile ad hoc network routing"
+ ],
+ "adt_interface_vs_implementation": [
+  "ADT specification",
+  "Information hiding"
+ ],
+ "advanced_vocabulary": [
+  "Vocabulary building"
+ ],
+ "aes_internals": [
+  "AES round transformations",
+  "Rijndael"
+ ],
+ "agent_types": [
+  "agent architectures",
+  "reflex agent"
+ ],
+ "agile_manifesto": [
+  "Agile Manifesto for Software Development"
+ ],
+ "agile_vs_waterfall": [
+  "plan driven development",
+  "waterfall model"
+ ],
+ "agricultural_iot": [
+  "precision agriculture",
+  "smart farming"
+ ],
+ "ai_application_case_studies": [
+  "AI applications survey"
+ ],
+ "ai_definitions": [
+  "four approaches to AI"
+ ],
+ "ai_ethics_societal": [
+  "AI ethics",
+  "responsible AI"
+ ],
+ "ai_history": [
+  "history of artificial intelligence"
+ ],
+ "ai_ml_dl_ds_relations": [
+  "AI vs ML vs DL"
+ ],
+ "algorithm_specification": [
+  "pseudocode"
+ ],
+ "aliasing_antialiasing": [
+  "jagged edges",
+  "jaggies"
+ ],
+ "alpha_beta_pruning": [
+  "alpha-beta search"
+ ],
+ "alu_design": [
+  "ALU circuit",
+  "arithmetic logic unit"
+ ],
+ "amat": [
+  "AMAT",
+  "effective memory access time"
+ ],
+ "amortized_analysis": [
+  "amortized analysis"
+ ],
+ "amplitude_estimation": [
+  "QAE"
+ ],
+ "android_app_deployment": [
+  "APK release",
+  "Play Store publishing"
+ ],
+ "android_databases_content_providers": [
+  "Room database",
+  "SQLite"
+ ],
+ "android_networking": [
+  "HTTP requests",
+  "web services"
+ ],
+ "android_os_overview": [
+  "Android architecture",
+  "Android platform"
+ ],
+ "android_shell_integration": [
+  "Runtime exec"
+ ],
+ "android_studio_first_app": [
+  "Android Studio setup",
+  "first Android app"
+ ],
+ "android_testing_debugging": [
+  "Espresso testing",
+  "Logcat"
+ ],
+ "android_ui_xml_layouts": [
+  "Android views",
+  "layout XML"
+ ],
+ "angular_velocity_vector": [
+  "rotation vector"
+ ],
+ "anova": [
+  "analysis of variance"
+ ],
+ "ap_configuration": [
+  "access point setup",
+  "AP installation"
+ ],
+ "approximation_ratio": [
+  "approximation factor"
+ ],
+ "ar_ma_models": [
+  "autoregressive model",
+  "moving average model"
+ ],
+ "area_moment_of_inertia": [
+  "second moment of area"
+ ],
+ "area_study_route_design": [
+  "flight path planning",
+  "survey route planning"
+ ],
+ "area_volume_applications": [
+  "Surface area integral",
+  "Volume by integration"
+ ],
+ "arima": [
+  "autoregressive integrated moving average"
+ ],
+ "arithmetic_coding": [
+  "arithmetic encoding",
+  "range coding"
+ ],
+ "array_vs_linked_list": [
+  "Contiguous versus linked storage"
+ ],
+ "aspect_opinion_mining": [
+  "ABSA",
+  "aspect-based sentiment analysis"
+ ],
+ "assignment_problem": [
+  "Hungarian algorithm",
+  "Kuhn-Munkres algorithm"
+ ],
+ "association_rules_intro": [
+  "Apriori algorithm",
+  "market basket analysis"
+ ],
+ "ast_construction": [
+  "AST"
+ ],
+ "async_sequential_circuits": [
+  "async sequential logic"
+ ],
+ "attribute_grammars_sdd": [
+  "attributed grammars",
+  "syntax directed translation"
+ ],
+ "audio_compression_mp3": [
+  "MPEG-1 Layer III",
+  "psychoacoustic coding"
+ ],
+ "audio_representation": [
+  "digital audio",
+  "PCM"
+ ],
+ "authenticated_key_agreement": [
+  "MQV protocol",
+  "STS protocol"
+ ],
+ "autocad_basics": [
+  "CAD commands",
+  "computer-aided drafting"
+ ],
+ "autocad_isometric": [
+  "isometric drawing in CAD"
+ ],
+ "autoencoders": [
+  "AE"
+ ],
+ "autoregressive_pretraining": [
+  "autoregressive language modelling",
+  "causal language modelling"
+ ],
+ "available_expressions": [
+  "available expression analysis"
+ ],
+ "avl_insert_delete": [
+  "AVL rebalancing",
+  "AVL tree insertion and deletion"
+ ],
+ "axial_chirality": [
+  "axial stereochemistry"
+ ],
+ "b_rep": [
+  "boundary representation",
+  "BRep solid model"
+ ],
+ "b_trees": [
+  "B-tree",
+  "Balanced multiway search tree"
+ ],
+ "back_face_culling": [
+  "backface culling"
+ ],
+ "backpropagation": [
+  "backprop",
+  "reverse mode autodiff"
+ ],
+ "backup_recovery": [
+  "crash recovery",
+  "WAL",
+  "write-ahead logging"
+ ],
+ "bag_of_words_ngrams": [
+  "BoW",
+  "n-gram features",
+  "word count vectors"
+ ],
+ "bagging": [
+  "bootstrap aggregating"
+ ],
+ "balanced_trees_parallel": [
+  "parallel tree reduction",
+  "tree reduction"
+ ],
+ "bankers_algorithm": [
+  "Dijkstra banker algorithm",
+  "safety algorithm"
+ ],
+ "base_conversion": [
+  "Number system conversion",
+  "Radix conversion"
+ ],
+ "bases_canonical_forms": [
+  "dictionary form",
+  "LP basis"
+ ],
+ "basic_blocks_cfg": [
+  "CFG"
+ ],
+ "basic_electrochemistry": [
+  "cell potential"
+ ],
+ "bat_dolphin": [
+  "BA"
+ ],
+ "batch_normalization": [
+  "BatchNorm"
+ ],
+ "bayes_classifier": [
+  "Bayesian classifier",
+  "NB classifier"
+ ],
+ "bayes_decision_theory": [
+  "Bayes classifier",
+  "Bayes decision rule"
+ ],
+ "bayes_minimax_estimators": [
+  "minimax risk"
+ ],
+ "bayesian_vs_frequentist": [
+  "frequentist statistics"
+ ],
+ "bayesian_vs_nonbayesian_ml": [
+  "frequentist inference"
+ ],
+ "bcnf": [
+  "Boyce-Codd normal form"
+ ],
+ "bdd_acceptance_testing": [
+  "ATDD",
+  "BDD",
+  "behaviour driven development"
+ ],
+ "bee_foraging": [
+  "honeybee foraging",
+  "waggle dance"
+ ],
+ "bell_states": [
+  "EPR pairs",
+  "maximally entangled two-qubit states"
+ ],
+ "bellman_ford": [
+  "Bellman-Ford-Moore algorithm"
+ ],
+ "belt_friction": [
+  "capstan equation",
+  "Euler-Eytelwein equation"
+ ],
+ "bessel_functions": [
+  "Bessel differential equation"
+ ],
+ "best_linear_predictor": [
+  "BLP",
+  "linear MMSE predictor"
+ ],
+ "bezier_curves": [
+  "Bernstein polynomial curves",
+  "de Casteljau algorithm"
+ ],
+ "bfs": [
+  "BFS",
+  "Breadth-first graph traversal"
+ ],
+ "bfs_search_ai": [
+  "BFS"
+ ],
+ "bfs_unweighted_shortest_path": [
+  "BFS shortest path"
+ ],
+ "bft_consensus": [
+  "BFT",
+  "practical Byzantine fault tolerance"
+ ],
+ "bga_crossover_mutation": [
+  "bit flip mutation"
+ ],
+ "bga_representation": [
+  "binary chromosome",
+  "bit string encoding"
+ ],
+ "bga_simulation": [
+  "binary GA",
+  "binary-coded genetic algorithm"
+ ],
+ "bgp": [
+  "border gateway protocol"
+ ],
+ "bias_fairness_accountability": [
+  "AI fairness",
+  "algorithmic bias"
+ ],
+ "bias_variance_decomposition": [
+  "bias-variance tradeoff"
+ ],
+ "big_data_warehousing": [
+  "Hadoop warehousing"
+ ],
+ "big_m_two_phase": [
+  "Big M method",
+  "two-phase simplex method"
+ ],
+ "big_o": [
+  "Big O notation",
+  "O notation"
+ ],
+ "big_omega": [
+  "Big Omega notation",
+  "Omega notation"
+ ],
+ "big_theta": [
+  "Big Theta notation",
+  "Theta notation"
+ ],
+ "bigdata_applications": [
+  "big data use cases"
+ ],
+ "bigdata_nosql": [
+  "NoSQL databases",
+  "NoSQL stores"
+ ],
+ "bigdata_scalability_tuning": [
+  "big data performance tuning",
+  "cluster tuning"
+ ],
+ "bigdata_stack_components": [
+  "big data architecture",
+  "lambda architecture"
+ ],
+ "bigdata_time_series_text": [
+  "large-scale sentiment analysis"
+ ],
+ "bigdata_vs_traditional": [
+  "traditional data processing"
+ ],
+ "binary_heap": [
+  "Heap",
+  "Sift-up and sift-down"
+ ],
+ "binary_independence_model": [
+  "BIM"
+ ],
+ "binary_search": [
+  "Binary chop",
+  "Half-interval search",
+  "Logarithmic search"
+ ],
+ "binary_tree_representation": [
+  "Array-based binary tree",
+  "Pointer-based binary tree"
+ ],
+ "binding_lifetime": [
+  "binding time",
+  "name binding"
+ ],
+ "binomial_theorem": [
+  "nCr identities",
+  "Pascal's triangle"
+ ],
+ "bio_big_data_algorithms": [
+  "big data bioinformatics",
+  "computational biology big data"
+ ],
+ "bioinorganic_chemistry": [
+  "metals in biology"
+ ],
+ "biological_networks": [
+  "protein-protein interaction network"
+ ],
+ "bipartite_matching": [
+  "marriage theorem"
+ ],
+ "bitcoin_network_mining": [
+  "Bitcoin P2P network",
+  "blockchain forks"
+ ],
+ "bitcoin_transaction_structure": [
+  "Bitcoin transaction format",
+  "segregated witness",
+  "transaction ID"
+ ],
+ "bitcoin_transactions_utxo": [
+  "Bitcoin Script",
+  "unspent transaction outputs"
+ ],
+ "bjt_operation_biasing": [
+  "Bipolar junction transistor",
+  "Transistor biasing"
+ ],
+ "black_white_box_testing": [
+  "glass box testing"
+ ],
+ "blast_heuristics": [
+  "Basic Local Alignment Search Tool",
+  "BLAST"
+ ],
+ "bloch_sphere": [
+  "Bloch representation",
+  "qubit state sphere"
+ ],
+ "block_cipher_modes": [
+  "cipher modes",
+  "cipher operation modes"
+ ],
+ "block_structure_scope": [
+  "block scoping"
+ ],
+ "blockchain_applications": [
+  "blockchain use cases"
+ ],
+ "blockchain_attacks": [
+  "double-spend attack",
+  "majority attack"
+ ],
+ "blockchain_elements_features": [
+  "blockchain architecture",
+  "blockchain properties"
+ ],
+ "blockchain_history": [
+  "origins of blockchain"
+ ],
+ "blockchain_privacy": [
+  "ZK proofs",
+  "ZKP"
+ ],
+ "blockchain_research_topics": [
+  "open problems in blockchain"
+ ],
+ "blockchain_types": [
+  "permissioned blockchain",
+  "permissionless blockchain"
+ ],
+ "blocks_chaining": [
+  "hash chain"
+ ],
+ "bm25": [
+  "Okapi ranking",
+  "Okapi weighting"
+ ],
+ "bnb_feature_selection": [
+  "BnB",
+  "branch and bound"
+ ],
+ "bnf_syntax": [
+  "Backus-Naur form"
+ ],
+ "boolean_algebra_laws": [
+  "Boolean identities",
+  "De Morgan theorem"
+ ],
+ "boolean_model": [
+  "Boolean retrieval",
+  "exact-match retrieval"
+ ],
+ "boolean_query_processing": [
+  "Boolean query evaluation",
+  "postings intersection"
+ ],
+ "boosting": [
+  "adaptive boosting",
+  "Boosting (AdaBoost, Gradient boosting)",
+  "GBM"
+ ],
+ "bootstrap_subsampling": [
+  "resampling methods"
+ ],
+ "box_jenkins": [
+  "Box-Jenkins methodology"
+ ],
+ "branch_and_bound": [
+  "B&B"
+ ],
+ "bresenham": [
+  "Bresenham algorithm",
+  "integer line drawing"
+ ],
+ "brute_force": [
+  "exhaustive search"
+ ],
+ "bsp_trees": [
+  "binary space partitioning"
+ ],
+ "bst_delete": [
+  "BST deletion",
+  "BST removal"
+ ],
+ "bst_search_insert": [
+  "BST insertion",
+  "BST lookup"
+ ],
+ "bubble_sort": [
+  "Exchange sort",
+  "Sinking sort"
+ ],
+ "buffer_overflow": [
+  "buffer overrun"
+ ],
+ "buses": [
+  "system bus"
+ ],
+ "business_letters": [
+  "Business correspondence",
+  "Official letters"
+ ],
+ "byte_ordering_endianness": [
+  "endianness"
+ ],
+ "byzantine_fault_tolerance": [
+  "BFT",
+  "Byzantine generals problem"
+ ],
+ "c_1d_arrays": [
+  "one-dimensional arrays"
+ ],
+ "c_2d_array_pointer_indexing": [
+  "matrix indexing"
+ ],
+ "c_2d_arrays": [
+  "two-dimensional arrays"
+ ],
+ "c_arithmetic_operators": [
+  "++ and -- operators"
+ ],
+ "c_array_of_pointers": [
+  "double pointers"
+ ],
+ "c_arrays_in_functions": [
+  "array parameters"
+ ],
+ "c_bitwise_operators": [
+  "bit manipulation"
+ ],
+ "c_break_continue": [
+  "jump statements",
+  "loop control statements"
+ ],
+ "c_compile_errors": [
+  "compiler diagnostics"
+ ],
+ "c_data_types": [
+  "basic data types"
+ ],
+ "c_enums": [
+  "enum",
+  "enumerated types"
+ ],
+ "c_error_handling": [
+  "errno",
+  "error checking"
+ ],
+ "c_file_binary_io": [
+  "binary files"
+ ],
+ "c_file_open_close": [
+  "file modes",
+  "fopen"
+ ],
+ "c_file_text_io": [
+  "text files"
+ ],
+ "c_for_loop": [
+  "for statement"
+ ],
+ "c_formatted_io": [
+  "console I/O",
+  "format specifiers"
+ ],
+ "c_free_and_leaks": [
+  "memory deallocation"
+ ],
+ "c_function_definition_call": [
+  "function declaration"
+ ],
+ "c_if_else": [
+  "conditional statements",
+  "selection statements"
+ ],
+ "c_malloc_calloc": [
+  "dynamic allocation",
+  "heap allocation"
+ ],
+ "c_pass_by_reference": [
+  "call by reference",
+  "pass by pointer"
+ ],
+ "c_pass_by_value": [
+  "call by value"
+ ],
+ "c_pointer_arithmetic": [
+  "address arithmetic"
+ ],
+ "c_pointer_basics": [
+  "indirection operator"
+ ],
+ "c_program_structure": [
+  "C program anatomy",
+  "program layout"
+ ],
+ "c_realloc": [
+  "memory resizing"
+ ],
+ "c_relational_logical_operators": [
+  "boolean operators",
+  "comparison operators"
+ ],
+ "c_runtime_debugging": [
+  "gdb"
+ ],
+ "c_scope_lifetime": [
+  "storage duration"
+ ],
+ "c_string_char_arrays": [
+  "C strings",
+  "char arrays"
+ ],
+ "c_string_io": [
+  "string I/O"
+ ],
+ "c_string_library": [
+  "string functions",
+  "string.h"
+ ],
+ "c_struct_arrays_nesting": [
+  "nested structs"
+ ],
+ "c_struct_basics": [
+  "structs"
+ ],
+ "c_struct_pointers": [
+  "arrow operator"
+ ],
+ "c_switch": [
+  "multi-way branch",
+  "switch statement"
+ ],
+ "c_type_conversion": [
+  "type casting",
+  "type coercion"
+ ],
+ "c_unions": [
+  "union types"
+ ],
+ "c_while_do_while": [
+  "while statement"
+ ],
+ "cache_basics": [
+  "cache blocks",
+  "cache capacity",
+  "cache lines"
+ ],
+ "cache_mapping": [
+  "block placement",
+  "cache associativity",
+  "cache placement policy"
+ ],
+ "cache_memory": [
+  "CPU cache"
+ ],
+ "cache_replacement": [
+  "cache eviction policy",
+  "first in first out",
+  "least recently used"
+ ],
+ "cache_write_policy": [
+  "write hit policy"
+ ],
+ "cap_theorem": [
+  "Brewer's theorem",
+  "CAP"
+ ],
+ "carry_lookahead_adder": [
+  "carry look-ahead adder",
+  "CLA"
+ ],
+ "cascades_threshold_models": [
+  "IC model",
+  "linear threshold model",
+  "LT model"
+ ],
+ "case_analysis": [
+  "Average-case analysis",
+  "Best-case analysis",
+  "Worst-case analysis"
+ ],
+ "cassandra": [
+  "Cassandra database",
+  "Cassandra NoSQL store"
+ ],
+ "casting_defects": [
+  "casting flaws",
+  "foundry defects"
+ ],
+ "cauchy_formula": [
+  "Cauchy stress theorem",
+  "Cauchy traction formula"
+ ],
+ "cayley_hamilton": [
+  "Matrix satisfies its characteristic polynomial"
+ ],
+ "cda_lossless": [
+  "entropy coding"
+ ],
+ "cda_lossy_jpeg": [
+  "JPEG",
+  "lossy image compression"
+ ],
+ "cda_missing_corrupted": [
+  "missing data handling"
+ ],
+ "cdf": [
+  "CDF",
+  "Distribution function"
+ ],
+ "cdma_ofdm": [
+  "code division multiple access",
+  "orthogonal frequency division multiplexing"
+ ],
+ "central_limit_theorem": [
+  "CLT"
+ ],
+ "central_tendency_variability": [
+  "measures of dispersion",
+  "summary statistics"
+ ],
+ "centrality_measures": [
+  "node centrality"
+ ],
+ "centroids": [
+  "center of area"
+ ],
+ "cfg_design": [
+  "CFG",
+  "grammar design"
+ ],
+ "cfl_closure_properties": [
+  "CFL closure"
+ ],
+ "change_order_integration": [
+  "Fubini theorem",
+  "Reversing integration order"
+ ],
+ "change_variables_integration": [
+  "Change of variables",
+  "Jacobian substitution"
+ ],
+ "chart_choice_principles": [
+  "chart selection",
+  "graph selection"
+ ],
+ "cheeger_inequality": [
+  "Cheeger constant"
+ ],
+ "chemical_kinetics": [
+  "rate of reaction",
+  "reaction kinetics"
+ ],
+ "chi_square_tests": [
+  "Chi-squared test",
+  "Pearson chi-square test"
+ ],
+ "chirality_in_biology": [
+  "homochirality"
+ ],
+ "chomsky_hierarchy": [
+  "Chomsky classes",
+  "type 0 to type 3 languages"
+ ],
+ "chromatic_polynomial": [
+  "colouring polynomial"
+ ],
+ "chromatography": [
+  "chromatographic separation"
+ ],
+ "church_turing_thesis": [
+  "computability thesis"
+ ],
+ "cia_triad": [
+  "CIA triad",
+  "security triad"
+ ],
+ "circuit_design": [
+  "reversible circuits",
+  "reversible logic"
+ ],
+ "circular_linked_list": [
+  "Circularly linked list"
+ ],
+ "circular_queue": [
+  "Circular buffer",
+  "Cyclic queue",
+  "Ring buffer"
+ ],
+ "class_nc": [
+  "NC",
+  "Nick's class"
+ ],
+ "class_np": [
+  "nondeterministic polynomial time",
+  "NP"
+ ],
+ "class_p": [
+  "P class",
+  "PTIME"
+ ],
+ "classes_objects_methods": [
+  "OOP basics"
+ ],
+ "classic_sync_problems": [
+  "bounded buffer problem",
+  "classical synchronization problems"
+ ],
+ "classical_planning": [
+  "AI planning",
+  "PDDL"
+ ],
+ "classification_metrics": [
+  "classification evaluation metrics"
+ ],
+ "client_server_p2p": [
+  "P2P",
+  "P2P networks"
+ ],
+ "clippers_clampers": [
+  "Clamping circuit",
+  "Clipping circuit"
+ ],
+ "clique_problem": [
+  "k-clique problem"
+ ],
+ "clock_synchronization": [
+  "Berkeley algorithm",
+  "Cristian's algorithm",
+  "NTP"
+ ],
+ "closed_maximal_itemsets": [
+  "closed frequent itemsets",
+  "maximal frequent itemsets"
+ ],
+ "closest_pair_of_points": [
+  "closest pair problem"
+ ],
+ "cloud_bigdata_services": [
+  "cloud big data platforms"
+ ],
+ "cloud_data_warehouse": [
+  "cloud DW"
+ ],
+ "cloud_deployment_models": [
+  "cloud deployment types"
+ ],
+ "cloud_economics_tco": [
+  "cloud cost analysis",
+  "TCO",
+  "total cost of ownership"
+ ],
+ "cloud_forensics": [
+  "cloud evidence collection",
+  "cloud investigation"
+ ],
+ "cloud_latency_rtt_limits": [
+  "cloud latency",
+  "round trip time",
+  "RTT"
+ ],
+ "cloud_principles": [
+  "cloud characteristics",
+  "essential cloud characteristics"
+ ],
+ "cloud_security_compliance": [
+  "cloud compliance",
+  "cloud data privacy"
+ ],
+ "cloud_service_models": [
+  "infrastructure as a service",
+  "platform as a service",
+  "software as a service"
+ ],
+ "cloud_sla": [
+  "SLA"
+ ],
+ "cloud_to_edge": [
+  "edge computing"
+ ],
+ "clr_lalr": [
+  "CLR(1)",
+  "LR(1) parsing"
+ ],
+ "cluster_evaluation": [
+  "cluster validation",
+  "silhouette coefficient"
+ ],
+ "cluster_validity_indices": [
+  "cluster validation",
+  "clustering quality measures"
+ ],
+ "clustering_coefficient": [
+  "transitivity"
+ ],
+ "cnc_g_m_codes": [
+  "CNC G-code",
+  "G-code and M-code"
+ ],
+ "cnc_profile_job": [
+  "CNC profile milling",
+  "contour machining"
+ ],
+ "cnc_setup_offsets": [
+  "cutter radius compensation",
+  "tool length offset",
+  "work offsets"
+ ],
+ "cnf_gnf": [
+  "CNF",
+  "GNF"
+ ],
+ "cnn_architectures": [
+  "ConvNet"
+ ],
+ "cnn_intro": [
+  "ConvNet",
+  "convolutional neural network"
+ ],
+ "co_game_theory": [
+  "LP for game theory"
+ ],
+ "coap": [
+  "constrained application protocol"
+ ],
+ "codes_bcd_gray_parity": [
+  "reflected binary code"
+ ],
+ "coding_standards_reviews": [
+  "code review",
+  "peer review"
+ ],
+ "collision_free_protocols": [
+  "polling protocols",
+  "token passing"
+ ],
+ "collisions_cm_frame": [
+  "CM frame",
+  "COM frame"
+ ],
+ "color_spaces": [
+  "CIELAB",
+  "color models"
+ ],
+ "colouring_applications": [
+  "register allocation"
+ ],
+ "combinational_design_process": [
+  "Combinational logic design"
+ ],
+ "combinatorial_problem_modelling": [
+  "ILP formulation",
+  "integer programming formulation",
+  "IP modelling"
+ ],
+ "communication_barriers": [
+  "Communication noise"
+ ],
+ "comparators": [
+  "digital comparator"
+ ],
+ "comparison_sort_lower_bound": [
+  "n log n sorting bound",
+  "sorting lower bound"
+ ],
+ "compiler_phases": [
+  "compiler passes",
+  "compiler stages"
+ ],
+ "compiler_vs_interpreter": [
+  "interpreted languages"
+ ],
+ "complementary_slackness": [
+  "complementary slackness conditions"
+ ],
+ "complex_networks": [
+  "network science"
+ ],
+ "complex_vector_spaces": [
+  "complex Hilbert space"
+ ],
+ "complexity_metrics": [
+  "cyclomatic number",
+  "McCabe complexity"
+ ],
+ "computational_graphs": [
+  "compute graph",
+  "dataflow graph"
+ ],
+ "concurrency_control_locking": [
+  "2PL",
+  "lock-based concurrency control"
+ ],
+ "conditional_probability_bayes": [
+  "Bayes law",
+  "Bayes rule"
+ ],
+ "conductance_kohlrausch": [
+  "electrolytic conductance",
+  "molar conductivity"
+ ],
+ "confidence_intervals": [
+  "CI",
+  "Interval estimation"
+ ],
+ "confidence_regions": [
+  "confidence ellipsoid",
+  "simultaneous confidence intervals"
+ ],
+ "conformational_analysis": [
+  "conformational isomers"
+ ],
+ "conic_sections": [
+  "conic curves",
+  "conics"
+ ],
+ "conjugate_functions": [
+  "Fenchel conjugate",
+  "Legendre-Fenchel transform"
+ ],
+ "conjugate_priors": [
+  "conjugacy"
+ ],
+ "connectives_truth_tables": [
+  "logical operators",
+  "truth table"
+ ],
+ "conops": [
+  "concept of operations"
+ ],
+ "consensus_paxos_raft": [
+  "distributed agreement",
+  "FLP impossibility result"
+ ],
+ "constituency_parsing": [
+  "CKY parsing",
+  "phrase structure parsing"
+ ],
+ "constrained_environments": [
+  "constrained networks",
+  "constrained nodes"
+ ],
+ "constrained_optimization_kkt": [
+  "Karush-Kuhn-Tucker conditions",
+  "Lagrange multipliers"
+ ],
+ "constraint_propagation": [
+  "AC-3",
+  "consistency checking"
+ ],
+ "constructors_destructors": [
+  "ctor",
+  "dtor"
+ ],
+ "contagion_opinion_formation": [
+  "opinion dynamics"
+ ],
+ "containers_docker": [
+  "Docker"
+ ],
+ "content_based_retrieval": [
+  "CBIR"
+ ],
+ "context_switching": [
+  "process switching",
+  "task switching"
+ ],
+ "contiguous_allocation": [
+  "dynamic partitioning",
+  "variable partitioning"
+ ],
+ "continuity_one_var": [
+  "Continuous function"
+ ],
+ "continuous_improvement": [
+  "kaizen"
+ ],
+ "continuous_integration_refactoring": [
+  "CI"
+ ],
+ "control_hazards_branch_prediction": [
+  "branch hazards",
+  "branch misprediction penalty"
+ ],
+ "convex_functions": [
+  "convex optimization",
+  "convexity"
+ ],
+ "convex_sets_geometry": [
+  "convex polytope",
+  "feasible region"
+ ],
+ "convolution_operation": [
+  "conv layer",
+  "receptive field"
+ ],
+ "coordinate_systems_projections": [
+  "CRS",
+  "geodetic datums",
+  "map projections"
+ ],
+ "coordination_compounds": [
+  "coordination complexes"
+ ],
+ "coordination_cooperation": [
+  "coordination games"
+ ],
+ "coreference_resolution": [
+  "coref"
+ ],
+ "correlation_covariance": [
+  "Pearson correlation",
+  "sample covariance"
+ ],
+ "correlation_sampling": [
+  "Fisher z transformation"
+ ],
+ "cosine_similarity_ranking": [
+  "vector space model"
+ ],
+ "countability": [
+  "Cantor diagonal argument",
+  "denumerable sets"
+ ],
+ "coupled_oscillations_normal_modes": [
+  "coupled oscillators",
+  "normal modes"
+ ],
+ "covariance_tests": [
+  "Box's M test"
+ ],
+ "cpu_performance_power": [
+  "processor performance"
+ ],
+ "credible_intervals": [
+  "Bayesian interval",
+  "posterior interval"
+ ],
+ "critical_points_hessian_test": [
+  "Hessian test"
+ ],
+ "critical_section_problem": [
+  "critical region problem",
+  "mutual exclusion problem"
+ ],
+ "crypto_hash_properties": [
+  "collision resistance",
+  "cryptographic hash functions"
+ ],
+ "crystal_field_theory": [
+  "CFT"
+ ],
+ "csg": [
+  "CSG",
+  "type 1 grammar"
+ ],
+ "csg_solids": [
+  "Boolean solid modelling",
+  "CSG"
+ ],
+ "csp_backtracking": [
+  "least constraining value",
+  "MRV heuristic"
+ ],
+ "csp_formulation": [
+  "CSP",
+  "CSP modelling"
+ ],
+ "cuckoo_firefly": [
+  "FA",
+  "firefly optimization"
+ ],
+ "curve_continuity": [
+  "C1 continuity",
+  "G1 continuity"
+ ],
+ "cv_resume": [
+  "Curriculum vitae",
+  "CV",
+  "Resume"
+ ],
+ "cyber_law": [
+  "cyberlaw",
+  "IT law"
+ ],
+ "cybercrime_types": [
+  "computer crime",
+  "cyber crime categories"
+ ],
+ "cyclic_groups": [
+  "monogenic group"
+ ],
+ "cyk_parsing": [
+  "Cocke-Younger-Kasami algorithm"
+ ],
+ "da_acf_pacf": [
+  "ACF and PACF",
+  "correlogram"
+ ],
+ "da_arma_arima": [
+  "ARIMA model",
+  "ARMA model",
+  "Box-Jenkins models"
+ ],
+ "da_chart_selection": [
+  "chart type selection",
+  "choosing a chart type"
+ ],
+ "da_data_types_repositories": [
+  "data file formats",
+  "data repositories",
+  "data sources"
+ ],
+ "da_etl": [
+  "ETL",
+  "extract transform load"
+ ],
+ "da_forecast_accuracy": [
+  "forecast error metrics",
+  "forecast evaluation"
+ ],
+ "da_logistic_classification": [
+  "binary logistic regression",
+  "Logistic regression",
+  "logit model"
+ ],
+ "da_matplotlib_seaborn": [
+  "python plotting libraries"
+ ],
+ "da_numpy_pandas": [
+  "numpy arrays",
+  "pandas dataframes"
+ ],
+ "da_r_visualization": [
+  "ggplot2",
+  "R graphics"
+ ],
+ "da_regression_diagnostics": [
+  "coefficient of determination",
+  "model diagnostics",
+  "residual analysis"
+ ],
+ "da_sentiment_analysis": [
+  "opinion mining"
+ ],
+ "da_simple_multiple_regression": [
+  "Linear regression",
+  "OLS regression",
+  "ordinary least squares"
+ ],
+ "da_text_mining": [
+  "term frequency weighting",
+  "text analytics"
+ ],
+ "da_ts_components": [
+  "time series decomposition"
+ ],
+ "damped_forced_oscillations": [
+  "damped driven oscillator",
+  "driven oscillations"
+ ],
+ "dapp_tooling": [
+  "Ethereum development tools"
+ ],
+ "dashboard_tools": [
+  "BI dashboards",
+  "business intelligence tools"
+ ],
+ "data_anonymization": [
+  "data anonymization",
+  "data de-identification"
+ ],
+ "data_augmentation": [
+  "image augmentation"
+ ],
+ "data_cleaning_integration": [
+  "data cleansing",
+  "data wrangling"
+ ],
+ "data_cleaning_pandas": [
+  "data munging",
+  "data wrangling"
+ ],
+ "data_collection": [
+  "data acquisition",
+  "data gathering"
+ ],
+ "data_collection_scope": [
+  "forensic scoping"
+ ],
+ "data_communication_basics": [
+  "channel capacity"
+ ],
+ "data_cube_computation": [
+  "cube materialization",
+  "OLAP cube"
+ ],
+ "data_driven_decisions": [
+  "evidence-based decision making"
+ ],
+ "data_flow_diagrams": [
+  "DFD"
+ ],
+ "data_governance_quality": [
+  "data quality management",
+  "data stewardship"
+ ],
+ "data_hazards_forwarding": [
+  "operand bypassing",
+  "RAW hazards",
+  "read-after-write hazards"
+ ],
+ "data_hiding_steganography": [
+  "information hiding",
+  "steganography"
+ ],
+ "data_mining_overview": [
+  "KDD",
+  "knowledge discovery in databases"
+ ],
+ "data_science_process": [
+  "CRISP-DM",
+  "data science lifecycle"
+ ],
+ "data_transformation_normalization": [
+  "data normalization",
+  "feature scaling"
+ ],
+ "database_models": [
+  "database types",
+  "NoSQL databases"
+ ],
+ "dataflow_framework": [
+  "monotone framework",
+  "worklist algorithm"
+ ],
+ "dav_cluster_evaluation": [
+  "cluster validity"
+ ],
+ "dav_dbscan": [
+  "density-based clustering"
+ ],
+ "dav_decision_trees": [
+  "CART",
+  "classification trees"
+ ],
+ "dav_evaluation": [
+  "classifier metrics",
+  "confusion matrix"
+ ],
+ "dav_hierarchical": [
+  "agglomerative clustering"
+ ],
+ "dav_kmeans": [
+  "Lloyd's algorithm"
+ ],
+ "dav_knn": [
+  "KNN",
+  "nearest neighbor classifier"
+ ],
+ "dav_lda": [
+  "Fisher discriminant analysis",
+  "LDA"
+ ],
+ "dav_logistic_regression": [
+  "logit model",
+  "logit regression"
+ ],
+ "dav_missing_values": [
+  "data cleaning"
+ ],
+ "dav_multiple_regression": [
+  "MLR",
+  "multivariable regression"
+ ],
+ "dav_naive_bayes": [
+  "NB classifier"
+ ],
+ "dav_preprocessing_tasks": [
+  "data munging",
+  "data wrangling"
+ ],
+ "dav_simple_regression": [
+  "bivariate regression",
+  "SLR"
+ ],
+ "dav_svm": [
+  "support vector classifier",
+  "SVM"
+ ],
+ "db_architecture": [
+  "ANSI-SPARC architecture",
+  "three-level architecture"
+ ],
+ "db_security_users": [
+  "database access control",
+  "database privileges"
+ ],
+ "dbms_vs_files": [
+  "file processing system",
+  "file-based storage"
+ ],
+ "dbscan": [
+  "density-based spatial clustering"
+ ],
+ "dc_performance_measurement": [
+  "tail latency"
+ ],
+ "dcf_pcf": [
+  "CSMA/CA",
+  "distributed coordination function",
+  "point coordination function"
+ ],
+ "dcgan": [
+  "deep convolutional GAN"
+ ],
+ "dct_transform_coding": [
+  "discrete cosine transform"
+ ],
+ "dda_line": [
+  "DDA algorithm",
+  "digital differential analyzer"
+ ],
+ "ddpm_training_sampling": [
+  "denoising diffusion probabilistic model"
+ ],
+ "de_applications": [
+  "differential evolution"
+ ],
+ "de_broglie_wave_particle": [
+  "de Broglie hypothesis",
+  "matter waves"
+ ],
+ "de_fundamentals": [
+  "DE algorithm",
+  "differential evolution"
+ ],
+ "deadlock_conditions": [
+  "Coffman conditions",
+  "resource allocation graph"
+ ],
+ "deadlock_detection_recovery": [
+  "wait-for graph"
+ ],
+ "decentralization_trust": [
+  "trustless systems"
+ ],
+ "decision_boundaries": [
+  "decision surface"
+ ],
+ "decision_tree_id3": [
+  "ID3 algorithm",
+  "information gain"
+ ],
+ "decision_tree_intro": [
+  "decision tree classifier"
+ ],
+ "decoder_only_transformer": [
+  "GPT architecture"
+ ],
+ "deep_graph_generative_models": [
+  "deep graph generation",
+  "graph variational autoencoder"
+ ],
+ "deep_learning_big_data": [
+  "big data neural networks",
+  "deep learning at scale"
+ ],
+ "defense_methods": [
+  "countermeasures",
+  "security controls"
+ ],
+ "defining_classes": [
+  "class declaration",
+  "class definition"
+ ],
+ "degree_correlations": [
+  "assortative mixing",
+  "degree mixing"
+ ],
+ "delay_throughput": [
+  "packet loss",
+  "queuing delay"
+ ],
+ "demand_paging": [
+  "lazy swapping",
+  "pure demand paging"
+ ],
+ "denormalization": [
+  "controlled redundancy"
+ ],
+ "dependency_parsing": [
+  "dependency grammar parsing"
+ ],
+ "deque": [
+  "Deque"
+ ],
+ "descriptive_statistics": [
+  "summary statistics"
+ ],
+ "determinants": [
+  "Det"
+ ],
+ "dfa": [
+  "deterministic finite state machine",
+  "DFA"
+ ],
+ "dfa_minimization": [
+  "minimal DFA",
+  "state minimisation"
+ ],
+ "dfs": [
+  "Depth-first graph traversal",
+  "DFS"
+ ],
+ "dfs_iterative_deepening": [
+  "DFS",
+  "IDDFS",
+  "IDS"
+ ],
+ "diagonalization": [
+  "Diagonalizability",
+  "Eigendecomposition"
+ ],
+ "diagonalization_halting": [
+  "diagonal argument",
+  "halting problem"
+ ],
+ "diffie_hellman": [
+  "DH",
+  "DH key exchange"
+ ],
+ "digital_image_representation": [
+  "pixel arrays",
+  "raster images"
+ ],
+ "dijkstra": [
+  "Dijkstra shortest path"
+ ],
+ "dimensionality_reduction_intro": [
+  "dimension reduction",
+  "principal component analysis"
+ ],
+ "dirac_notation": [
+  "bra-ket formalism"
+ ],
+ "direct_contrapositive_proof": [
+  "contrapositive proof",
+  "direct proof method"
+ ],
+ "directory_structure": [
+  "directory tree",
+  "folder hierarchy"
+ ],
+ "discovery_protocols": [
+  "DNS service discovery",
+  "multicast DNS"
+ ],
+ "discrete_expectation_linearity": [
+  "expectation",
+  "expected value"
+ ],
+ "discrete_log_elgamal": [
+  "DLP",
+  "ElGamal cryptosystem"
+ ],
+ "disjoint_set_union": [
+  "Disjoint set",
+  "DSU",
+  "Union-find"
+ ],
+ "disk_bearing_friction": [
+  "collar friction",
+  "pivot bearing friction"
+ ],
+ "disk_scheduling": [
+  "disk arm scheduling",
+  "elevator algorithm"
+ ],
+ "disk_structure": [
+  "disk access time",
+  "disk geometry"
+ ],
+ "display_devices": [
+  "cathode ray tube display",
+  "CRT monitor"
+ ],
+ "distance_density_outliers": [
+  "density-based outlier detection",
+  "local outlier factor"
+ ],
+ "distance_metrics": [
+  "dissimilarity measures",
+  "similarity measures"
+ ],
+ "distance_vector_routing": [
+  "Bellman-Ford routing"
+ ],
+ "distributed_file_systems": [
+  "GFS",
+  "Google File System",
+  "Hadoop Distributed File System",
+  "HDFS"
+ ],
+ "distributed_mutual_exclusion": [
+  "distributed mutex",
+  "Ricart-Agrawala algorithm"
+ ],
+ "distributed_snapshots": [
+  "Chandy-Lamport algorithm",
+  "global snapshot"
+ ],
+ "distributed_transactions_2pc": [
+  "2PC",
+  "atomic commit protocol"
+ ],
+ "distributional_semantics": [
+  "distributional hypothesis",
+  "vector semantics"
+ ],
+ "distributions_outliers": [
+  "outlier detection"
+ ],
+ "divide_and_conquer_pattern": [
+  "D&C"
+ ],
+ "divisibility_gcd": [
+  "GCD",
+  "greatest common divisor"
+ ],
+ "dm_prediction_regression": [
+  "prediction of continuous values"
+ ],
+ "dm_tasks_overview": [
+  "KDD",
+  "knowledge discovery in databases"
+ ],
+ "dma": [
+  "DMA"
+ ],
+ "dns": [
+  "domain name system",
+  "name resolution"
+ ],
+ "dominators_loops": [
+  "back edge",
+  "dominator tree"
+ ],
+ "doubly_linked_list": [
+  "DLL",
+  "Two-way linked list"
+ ],
+ "dp_principles": [
+  "DP"
+ ],
+ "dpda": [
+  "deterministic PDA",
+  "DPDA"
+ ],
+ "dqn": [
+  "deep Q learning",
+  "DQN"
+ ],
+ "drafting_tools_sheets": [
+  "drafting equipment",
+  "drawing instruments"
+ ],
+ "drawing_scales": [
+  "representative fraction"
+ ],
+ "drone_application_domains": [
+  "drone use cases",
+  "UAV applications"
+ ],
+ "drone_challenges": [
+  "drone data challenges",
+  "UAV challenges"
+ ],
+ "drone_data_links": [
+  "C2 link",
+  "command and control link",
+  "UAV datalink"
+ ],
+ "drone_flight_dynamics": [
+  "UAV flight control",
+  "UAV propulsion systems"
+ ],
+ "drone_regulations": [
+  "UAS regulations",
+  "UAV regulations"
+ ],
+ "drone_risk_assessment": [
+  "drone operational risk",
+  "UAV risk assessment"
+ ],
+ "drone_sensors_payloads": [
+  "drone payloads",
+  "UAV payloads",
+  "UAV sensors"
+ ],
+ "drone_types_missions": [
+  "drone categories",
+  "UAV missions",
+  "UAV types"
+ ],
+ "dry_friction": [
+  "Coulomb friction"
+ ],
+ "ds_dbscan": [
+  "density-based clustering"
+ ],
+ "ds_decision_trees": [
+  "CART"
+ ],
+ "ds_gmm": [
+  "GMM",
+  "mixture of Gaussians"
+ ],
+ "ds_kmeans": [
+  "k-means clustering",
+  "Lloyd algorithm"
+ ],
+ "ds_knn": [
+  "k nearest neighbors",
+  "KNN"
+ ],
+ "ds_linear_regression": [
+  "OLS",
+  "ordinary least squares"
+ ],
+ "ds_model_evaluation": [
+  "holdout validation",
+  "model validation"
+ ],
+ "ds_naive_bayes": [
+  "NB classifier"
+ ],
+ "ds_pca": [
+  "Karhunen-Loeve transform",
+  "PCA",
+  "principal components analysis"
+ ],
+ "dsa_ecdsa": [
+  "Digital Signature Algorithm",
+  "Elliptic Curve Digital Signature Algorithm"
+ ],
+ "dsge_simulated_moments": [
+  "dynamic stochastic general equilibrium estimation",
+  "SMM"
+ ],
+ "dw_architecture": [
+  "DW",
+  "enterprise warehouse"
+ ],
+ "dye_penetrant_testing": [
+  "DPT",
+  "liquid penetrant testing"
+ ],
+ "dynamic_binding": [
+  "late binding",
+  "runtime polymorphism"
+ ],
+ "e_communication": [
+  "Electronic mail",
+  "Email writing"
+ ],
+ "ea_benchmarks_metrics": [
+  "benchmark functions",
+  "test functions"
+ ],
+ "early_stopping": [
+  "validation based stopping"
+ ],
+ "ec_principles_types": [
+  "EC",
+  "evolutionary algorithms"
+ ],
+ "ecc_encryption": [
+  "ECIES",
+  "elliptic curve ElGamal"
+ ],
+ "edge_analytics_topologies": [
+  "edge analytics architecture"
+ ],
+ "edge_architecture_models": [
+  "edge architecture patterns"
+ ],
+ "edge_colouring": [
+  "chromatic index"
+ ],
+ "edge_data_centers": [
+  "edge DC",
+  "micro data centers"
+ ],
+ "edge_detection": [
+  "Canny edge detection",
+  "Sobel operator"
+ ],
+ "edge_innovation_waves": [
+  "edge computing history",
+  "waves of innovation"
+ ],
+ "edge_pipelines_mqtt_kafka": [
+  "edge streaming pipelines",
+  "IoT data pipelines"
+ ],
+ "edge_predictive_maintenance": [
+  "edge condition monitoring",
+  "PdM"
+ ],
+ "edge_security_privacy": [
+  "edge privacy",
+  "edge security"
+ ],
+ "edge_storage_kv": [
+  "edge key-value database",
+  "edge KV store"
+ ],
+ "edge_user_applications": [
+  "edge applications",
+  "edge AR and autonomous vehicles"
+ ],
+ "eigenvalues_eigenvectors": [
+  "Eigenpairs",
+  "Eigenvalue problem"
+ ],
+ "elbo": [
+  "variational lower bound",
+  "variational objective"
+ ],
+ "elementary_row_operations": [
+  "Gaussian elimination",
+  "Row reduction"
+ ],
+ "elliptic_curves_finite_fields": [
+  "EC point addition",
+  "ECC math"
+ ],
+ "email_protocols": [
+  "mail access protocols",
+  "mail protocols"
+ ],
+ "email_security": [
+  "DomainKeys Identified Mail",
+  "Pretty Good Privacy",
+  "Sender Policy Framework"
+ ],
+ "email_social_forensics": [
+  "email investigation",
+  "social media investigation"
+ ],
+ "encoders_decoders": [
+  "Binary decoder",
+  "Priority encoder"
+ ],
+ "entailment_model_checking": [
+  "logical entailment",
+  "model checking"
+ ],
+ "entity_linking": [
+  "entity disambiguation",
+  "wikification"
+ ],
+ "entropy_information": [
+  "information content",
+  "Shannon entropy"
+ ],
+ "environment_properties": [
+  "task environment"
+ ],
+ "epidemic_models": [
+  "compartmental model",
+  "infection spread model"
+ ],
+ "equilibrium_equations": [
+  "static equilibrium"
+ ],
+ "equivalence_relations": [
+  "equivalence classes"
+ ],
+ "equivalent_force_systems": [
+  "equipollent force systems",
+  "force-couple systems"
+ ],
+ "er_entities_attributes": [
+  "entity sets",
+  "ER attributes"
+ ],
+ "er_relationships_cardinality": [
+  "cardinality ratio",
+  "min-max cardinality"
+ ],
+ "er_to_relational": [
+  "ER mapping rules",
+  "ER to table mapping"
+ ],
+ "er_weak_entities_specialization": [
+  "IS-A hierarchy",
+  "weak entity sets"
+ ],
+ "erdos_renyi": [
+  "ER model",
+  "G(n,p) model"
+ ],
+ "error_detection": [
+  "cyclic redundancy check",
+  "error detecting codes"
+ ],
+ "espresso_heuristic": [
+  "Espresso algorithm"
+ ],
+ "ethereum_evm_gas": [
+  "Ethereum Virtual Machine",
+  "gas fees"
+ ],
+ "etl_pipeline": [
+  "ETL"
+ ],
+ "euler_cauchy_reduction_of_order": [
+  "Cauchy-Euler equation",
+  "Euler equation"
+ ],
+ "euler_equations_rigid": [
+  "Euler's equations"
+ ],
+ "euler_hamilton_paths": [
+  "Eulerian circuit",
+  "Eulerian path",
+  "Hamiltonian cycle"
+ ],
+ "evolving_networks": [
+  "network growth models"
+ ],
+ "exact_equations_integrating_factor": [
+  "Exact differential equation",
+  "Integrating factor method"
+ ],
+ "exceptions": [
+  "error handling",
+  "try catch"
+ ],
+ "expectation_variance": [
+  "Expected value",
+  "Mean and variance"
+ ],
+ "exploration_exploitation": [
+  "exploration-exploitation trade-off",
+  "explore exploit dilemma"
+ ],
+ "exploration_vs_presentation": [
+  "EDA",
+  "exploratory data analysis"
+ ],
+ "exploratory_data_analysis": [
+  "EDA"
+ ],
+ "exponential_smoothing": [
+  "ETS",
+  "triple exponential smoothing"
+ ],
+ "ext4_forensics": [
+  "fourth extended filesystem",
+  "Linux file system forensics"
+ ],
+ "extendible_hashing": [
+  "directory-based hashing",
+  "extensible hashing"
+ ],
+ "extreme_points_bfs": [
+  "BFS",
+  "corner points",
+  "vertices of a polyhedron"
+ ],
+ "faces_facets": [
+  "faces of a polyhedron"
+ ],
+ "fact_dimension_tables": [
+  "dimension table",
+  "fact table"
+ ],
+ "factory_pattern": [
+  "creational pattern",
+  "factory method"
+ ],
+ "failure_detection_recovery": [
+  "failure detector",
+  "heartbeat protocol"
+ ],
+ "failure_timing_models": [
+  "timing assumptions"
+ ],
+ "fat_ntfs": [
+  "New Technology File System",
+  "Windows file system forensics"
+ ],
+ "fcfs_sjf_srtf": [
+  "first come first served",
+  "shortest job first",
+  "shortest remaining time first"
+ ],
+ "feasibility_analysis": [
+  "feasibility study"
+ ],
+ "feature_detection": [
+  "interest point detection",
+  "keypoint detection"
+ ],
+ "feature_engineering": [
+  "feature extraction"
+ ],
+ "feature_extraction_projection": [
+  "Karhunen-Loeve transform",
+  "linear discriminant analysis",
+  "principal component analysis"
+ ],
+ "feature_scaling_encoding": [
+  "feature normalization"
+ ],
+ "feature_selection": [
+  "variable selection"
+ ],
+ "feature_selection_methods": [
+  "feature subset selection",
+  "variable selection"
+ ],
+ "feistel_des": [
+  "Data Encryption Standard",
+  "Feistel cipher"
+ ],
+ "fermat_euler": [
+  "Euler totient theorem",
+  "totient function"
+ ],
+ "fff_modelling_slicing": [
+  "3D print slicing",
+  "FDM slicing"
+ ],
+ "fff_printing": [
+  "FDM 3D printing",
+  "fused deposition modeling"
+ ],
+ "fictitious_forces": [
+  "inertial forces",
+  "pseudo forces"
+ ],
+ "file_allocation_methods": [
+  "file block allocation"
+ ],
+ "file_manipulation_scripts": [
+  "batch file processing",
+  "file automation"
+ ],
+ "file_operations_access": [
+  "direct access",
+  "sequential access"
+ ],
+ "file_signatures_carving": [
+  "file carving",
+  "magic numbers"
+ ],
+ "finite_automaton_matching": [
+  "automaton-based string matching"
+ ],
+ "finite_fields": [
+  "Galois fields"
+ ],
+ "firewalls_ids": [
+  "IDS",
+  "intrusion detection system"
+ ],
+ "first_follow_sets": [
+  "nullable symbols"
+ ],
+ "first_shell_script": [
+  "bash script",
+  "shebang line"
+ ],
+ "fitness_population": [
+  "fitness evaluation"
+ ],
+ "five_vs": [
+  "5 Vs",
+  "big data characteristics"
+ ],
+ "flight_operations": [
+  "drone operations",
+  "UAV flight operations"
+ ],
+ "flink_storm_overview": [
+  "stream processing platforms"
+ ],
+ "floating_point_ieee754": [
+  "binary floating point",
+  "IEEE floating point"
+ ],
+ "flow_networks": [
+  "residual network"
+ ],
+ "floyd_warshall": [
+  "Floyd's algorithm"
+ ],
+ "flynn_taxonomy": [
+  "Flynn classification"
+ ],
+ "fog_computing": [
+  "fog nodes"
+ ],
+ "fol_inference": [
+  "first-order inference",
+  "FOL inference"
+ ],
+ "fol_representation": [
+  "FOL",
+  "FOL modelling"
+ ],
+ "force_vectors_moments": [
+  "moment of a force",
+  "moment vector"
+ ],
+ "ford_fulkerson_edmonds_karp": [
+  "Edmonds-Karp algorithm"
+ ],
+ "forecast_evaluation": [
+  "backtesting",
+  "forecast accuracy"
+ ],
+ "forensic_data_validation": [
+  "evidence integrity checks",
+  "forensic validation"
+ ],
+ "forensics_cyber_law": [
+  "cyber law",
+  "digital evidence admissibility"
+ ],
+ "forensics_lab_requirements": [
+  "forensic lab setup",
+  "forensic laboratory"
+ ],
+ "forensics_process": [
+  "digital forensics process",
+  "forensic investigation lifecycle"
+ ],
+ "forward_backward_chaining": [
+  "Horn clause inference"
+ ],
+ "forward_reverse_diffusion": [
+  "diffusion process"
+ ],
+ "fourier_transform_basics": [
+  "FFT",
+  "frequency domain filtering"
+ ],
+ "fp_growth": [
+  "FP tree mining",
+  "frequent pattern growth"
+ ],
+ "fractals": [
+  "fractal terrain",
+  "midpoint displacement terrain"
+ ],
+ "fractional_knapsack": [
+  "continuous knapsack"
+ ],
+ "frame_allocation_thrashing": [
+  "page fault frequency",
+  "working set model"
+ ],
+ "free_body_diagrams": [
+  "FBD"
+ ],
+ "free_space_management": [
+  "bit vector",
+  "free block list",
+  "free list"
+ ],
+ "frequency_domain_filtering": [
+  "FFT filtering",
+  "Fourier filtering"
+ ],
+ "fsm_design": [
+  "FSM",
+  "state machine design"
+ ],
+ "fsm_state_reduction": [
+  "state minimization"
+ ],
+ "full_light_nodes_explorers": [
+  "simplified payment verification",
+  "SPV"
+ ],
+ "functional_dependencies": [
+  "Armstrong axioms",
+  "FD"
+ ],
+ "functions_discrete": [
+  "one-to-one and onto",
+  "one-to-one correspondence"
+ ],
+ "fuzzy_cmeans": [
+  "FCM",
+  "fuzzy k-means"
+ ],
+ "game_as_lp": [
+  "zero-sum game LP"
+ ],
+ "game_graphical_method": [
+  "graphical solution of games"
+ ],
+ "gan_architecture": [
+  "generative adversarial network"
+ ],
+ "gan_intro": [
+  "GAN"
+ ],
+ "gan_minimax_loss": [
+  "adversarial loss",
+  "minimax game"
+ ],
+ "gan_training_problems": [
+  "GAN instability",
+  "Wasserstein GAN"
+ ],
+ "gat": [
+  "GAT"
+ ],
+ "gate_delay_simulation": [
+  "propagation delay",
+  "timing simulation"
+ ],
+ "gcn": [
+  "GCN"
+ ],
+ "gdpr_ccpa": [
+  "California Consumer Privacy Act",
+  "General Data Protection Regulation"
+ ],
+ "genai_history_scope": [
+  "history of generative models"
+ ],
+ "genai_privacy_security": [
+  "AI privacy",
+  "model misuse"
+ ],
+ "generalised_coordinates_phase_space": [
+  "generalized coordinates"
+ ],
+ "generating_functions": [
+  "formal power series",
+  "GF"
+ ],
+ "generative_vs_discriminative": [
+  "discriminative classifiers",
+  "generative classifiers"
+ ],
+ "generics_templates": [
+  "parametric polymorphism"
+ ],
+ "genetic_algorithm_basics": [
+  "GA"
+ ],
+ "genome_context_methods": [
+  "gene neighbourhood methods",
+  "genomic context"
+ ],
+ "geometric_image_transforms": [
+  "image warping"
+ ],
+ "geometric_negative_binomial": [
+  "Pascal distribution",
+  "Waiting time distribution"
+ ],
+ "geospatial_accuracy": [
+  "georeferencing accuracy",
+  "positional accuracy"
+ ],
+ "getters_setters_invariants": [
+  "accessor methods",
+  "class invariants"
+ ],
+ "ggplot2_grammar": [
+  "ggplot"
+ ],
+ "gibbs_sampling": [
+  "Gibbs sampler"
+ ],
+ "gis_analysis": [
+  "geographic information systems",
+  "GIS"
+ ],
+ "glm": [
+  "generalized linear model",
+  "GLM"
+ ],
+ "glove": [
+  "global vectors"
+ ],
+ "gmaw": [
+  "GMAW",
+  "MAG welding",
+  "MIG welding"
+ ],
+ "gmm_em": [
+  "expectation maximization",
+  "GMM",
+  "mixture of Gaussians"
+ ],
+ "gomory_cuts": [
+  "Gomory cuts",
+  "Gomory fractional cut"
+ ],
+ "gradient_descent": [
+  "gradient method",
+  "steepest descent"
+ ],
+ "gradient_divergence_curl": [
+  "del operator",
+  "grad div curl"
+ ],
+ "gram_schmidt_qr": [
+  "QR decomposition",
+  "QR factorization"
+ ],
+ "grammar_transformations": [
+  "grammar normalization",
+  "grammar refactoring"
+ ],
+ "grammars_derivations": [
+  "phrase structure grammar",
+  "production rules"
+ ],
+ "graph_based_models": [
+  "scene graph"
+ ],
+ "graph_colouring": [
+  "graph coloring"
+ ],
+ "graph_eigenvalues": [
+  "adjacency spectrum",
+  "spectral graph theory"
+ ],
+ "graph_embedding_surfaces": [
+  "surface embedding"
+ ],
+ "graph_kernels_classification": [
+  "graph kernel"
+ ],
+ "graph_minors_wqo": [
+  "Robertson-Seymour theorem",
+  "WQO"
+ ],
+ "graph_partitioning": [
+  "graph cut"
+ ],
+ "graph_processing_pregel": [
+  "big graph processing",
+  "bulk synchronous parallel graph processing"
+ ],
+ "graph_terminology": [
+  "Graph terms",
+  "Graph vocabulary"
+ ],
+ "graph_visualization": [
+  "graph layout",
+  "network visualization"
+ ],
+ "graphics_recovery_copyright": [
+  "image file recovery",
+  "photo recovery"
+ ],
+ "graphs_in_ml": [
+  "graph mining",
+  "graph-based machine learning"
+ ],
+ "graphsage": [
+  "SAGE",
+  "sample and aggregate"
+ ],
+ "greedy_best_first": [
+  "GBFS",
+  "greedy search"
+ ],
+ "grid_approximation": [
+  "grid method"
+ ],
+ "group_discussions": [
+  "GD"
+ ],
+ "groups": [
+  "group theory"
+ ],
+ "grover_search": [
+  "Grover search algorithm",
+  "quantum database search"
+ ],
+ "growth_rate_ordering": [
+  "Growth rate hierarchy",
+  "Order of growth"
+ ],
+ "gru": [
+  "GRU",
+  "GRU cell"
+ ],
+ "gui_event_handling": [
+  "event driven programming",
+  "GUI programming"
+ ],
+ "gyroscopic_motion": [
+  "gyroscope precession"
+ ],
+ "hamiltonian_cycle": [
+  "Hamiltonian circuit"
+ ],
+ "hamiltonian_monte_carlo": [
+  "HMC",
+  "Hybrid Monte Carlo",
+  "No-U-Turn sampler"
+ ],
+ "handcrafted_graph_features": [
+  "graph feature engineering"
+ ],
+ "handshaking_degree": [
+  "degree sum formula",
+  "handshake lemma"
+ ],
+ "handwriting_signature_analysis": [
+  "handwriting examination",
+  "signature verification"
+ ],
+ "hardware_security": [
+  "side channel attacks",
+  "trusted execution environment"
+ ],
+ "hardwired_control": [
+  "combinational control unit",
+  "random logic control"
+ ],
+ "hash_security_properties": [
+  "hash function security",
+  "one-way hash properties"
+ ],
+ "hashes_macs_signatures": [
+  "HMAC",
+  "message authentication code"
+ ],
+ "hbase": [
+  "Apache HBase"
+ ],
+ "hdfs_yarn": [
+  "Hadoop Distributed File System",
+  "Yet Another Resource Negotiator"
+ ],
+ "hdlc_framing": [
+  "data link framing",
+  "high-level data link control"
+ ],
+ "healthcare_iot": [
+  "medical IoT",
+  "remote patient monitoring"
+ ],
+ "heap_sort": [
+  "Heapsort"
+ ],
+ "heterogeneous_networks": [
+  "heterogeneous information network",
+  "HIN"
+ ],
+ "heuristic_design": [
+  "heuristic function",
+  "relaxed problem heuristic"
+ ],
+ "hidden_markov_models": [
+  "HMM"
+ ],
+ "hidden_terminal_rts_cts": [
+  "exposed node problem",
+  "hidden node problem",
+  "virtual carrier sensing"
+ ],
+ "hierarchical_clustering": [
+  "HAC",
+  "linkage clustering"
+ ],
+ "hierarchical_document_clustering": [
+  "agglomerative document clustering",
+  "hierarchical agglomerative clustering"
+ ],
+ "hierarchical_normal_model": [
+  "hierarchical Gaussian model",
+  "multilevel model"
+ ],
+ "high_dimensional_curse": [
+  "high-dimensional statistics"
+ ],
+ "higher_order_functions": [
+  "functions as values",
+  "HOF"
+ ],
+ "hill_climbing": [
+  "greedy local search",
+  "steepest ascent"
+ ],
+ "histogram_enhancement": [
+  "contrast enhancement"
+ ],
+ "hive": [
+  "Apache Hive",
+  "HiveQL"
+ ],
+ "hmac": [
+  "hash-based MAC",
+  "keyed-hash message authentication code"
+ ],
+ "hmm_tagging_viterbi": [
+  "hidden Markov model tagging",
+  "Viterbi algorithm"
+ ],
+ "hoare_logic": [
+  "Hoare triples",
+  "wp calculus"
+ ],
+ "homogeneous_constant_coeff": [
+  "Characteristic equation",
+  "Constant coefficient ODE"
+ ],
+ "homogeneous_coordinates": [
+  "homogeneous coordinate system"
+ ],
+ "hotelling_t2": [
+  "Hotelling T2",
+  "T-squared distribution"
+ ],
+ "hotelling_test": [
+  "Hotelling T2 test",
+  "T2 test"
+ ],
+ "http": [
+  "hypertext transfer protocol"
+ ],
+ "huffman_encoding": [
+  "Huffman coding"
+ ],
+ "hungarian_algorithm": [
+  "Kuhn-Munkres algorithm"
+ ],
+ "hybrid_algorithms": [
+  "hybrid metaheuristics",
+  "hybridization"
+ ],
+ "hyperledger_fabric": [
+  "HLF"
+ ],
+ "hypermedia_interactive": [
+  "interactive multimedia"
+ ],
+ "hypervisors_vm_management": [
+  "virtual machine monitor",
+  "VM live migration",
+  "VMM"
+ ],
+ "hypotheses_errors": [
+  "Null and alternative hypotheses"
+ ],
+ "icmp": [
+  "internet control message protocol"
+ ],
+ "identifying_digital_evidence": [
+  "evidence identification"
+ ],
+ "ieee_802154_zigbee": [
+  "low rate wireless personal area network",
+  "LR WPAN"
+ ],
+ "illumination_models": [
+  "lighting model",
+  "Phong reflection model"
+ ],
+ "image_capture_sampling": [
+  "image digitization"
+ ],
+ "image_convolution": [
+  "linear filtering",
+  "spatial filtering"
+ ],
+ "image_representation": [
+  "bitmap images",
+  "raster images"
+ ],
+ "image_restoration": [
+  "image denoising"
+ ],
+ "immutability_purity": [
+  "pure functions",
+  "side-effect free functions"
+ ],
+ "impedance_admittance": [
+  "Complex impedance"
+ ],
+ "imperative_paradigm": [
+  "procedural programming"
+ ],
+ "incidence_matrix": [
+  "vertex-edge matrix"
+ ],
+ "inclusion_exclusion": [
+  "PIE",
+  "principle of inclusion and exclusion"
+ ],
+ "index_compression": [
+  "inverted index compression",
+  "postings compression"
+ ],
+ "inertia_tensor_principal_axes": [
+  "inertia matrix",
+  "principal axes of inertia"
+ ],
+ "influence_maximization": [
+  "viral marketing"
+ ],
+ "informative_noninformative_priors": [
+  "diffuse prior",
+  "vague prior"
+ ],
+ "infrastructure_protocols": [
+  "low power lossy networks",
+  "RPL"
+ ],
+ "ingestion_tools": [
+  "data ingestion"
+ ],
+ "inheritance_basics": [
+  "class hierarchy",
+  "subclassing"
+ ],
+ "injection_attacks": [
+  "code injection",
+  "SQLi"
+ ],
+ "inorder_traversal": [
+  "LNR traversal",
+  "Symmetric traversal"
+ ],
+ "insertion_sort": [
+  "Straight insertion sort"
+ ],
+ "instruction_codes_formats": [
+  "instruction encoding",
+  "opcode format"
+ ],
+ "instruction_cycle": [
+  "machine cycle"
+ ],
+ "instruction_selection": [
+  "code selection",
+  "tree pattern matching"
+ ],
+ "instrumentation_amplifier": [
+  "Dependent sources",
+  "In-amp",
+  "Instrumentation amp"
+ ],
+ "integrity_constraints": [
+  "entity integrity",
+  "referential integrity"
+ ],
+ "intents_data_passing": [
+  "explicit intent",
+  "implicit intent"
+ ],
+ "interconnection_networks": [
+  "network topologies"
+ ],
+ "intercultural_neutral_language": [
+  "Bias-free language",
+  "Cross-cultural communication"
+ ],
+ "interfaces": [
+  "abstract interface"
+ ],
+ "interior_point_methods": [
+  "IPM",
+  "Karmarkar's algorithm"
+ ],
+ "internet_app_privacy": [
+  "online anonymity",
+  "web tracking privacy"
+ ],
+ "interpolation_methods": [
+  "curve fitting"
+ ],
+ "interprocedural_analysis": [
+  "whole-program analysis"
+ ],
+ "interrupts": [
+  "IRQ"
+ ],
+ "interviews_nervousness": [
+  "Interview anxiety",
+  "Job interview"
+ ],
+ "intserv_diffserv": [
+  "differentiated services",
+  "integrated services"
+ ],
+ "inverted_index": [
+  "inverted file",
+  "postings index"
+ ],
+ "io_subsystem_design": [
+  "I/O interface design",
+  "I/O system",
+  "input output subsystem"
+ ],
+ "iot_architecture_layers": [
+  "IoT reference architecture"
+ ],
+ "iot_boards": [
+  "development boards",
+  "microcontroller boards"
+ ],
+ "iot_predecessors": [
+  "cyber physical systems",
+  "M2M",
+  "wireless sensor networks"
+ ],
+ "iot_processing_topologies": [
+  "edge computing",
+  "on site processing"
+ ],
+ "ip_branch_and_bound": [
+  "B&B"
+ ],
+ "ip_formulation": [
+  "IP model",
+  "MIP formulation"
+ ],
+ "ip_forwarding_datagram": [
+  "IP datagram format",
+  "IP packet fragmentation"
+ ],
+ "ipc": [
+  "interprocess communication",
+  "IPC mechanisms"
+ ],
+ "ipsec": [
+  "Internet Protocol Security",
+  "IP Security"
+ ],
+ "ipv4_subnetting_cidr": [
+  "classless inter-domain routing",
+  "subnet masks"
+ ],
+ "ipv6": [
+  "IP version 6",
+  "IPv6 transition mechanisms"
+ ],
+ "jacobians": [
+  "Jacobian determinant",
+  "Jacobian matrix"
+ ],
+ "jpeg": [
+  "Joint Photographic Experts Group",
+  "JPEG compression"
+ ],
+ "k_core_degeneracy": [
+  "core decomposition",
+  "coreness",
+  "k-core decomposition"
+ ],
+ "kafka": [
+  "event streaming platform",
+  "Kafka"
+ ],
+ "kanban_boards_wip": [
+  "work in progress limits"
+ ],
+ "karger_min_cut": [
+  "Karger's algorithm",
+  "random contraction"
+ ],
+ "kepler_orbits": [
+  "Kepler problem",
+  "Kepler's laws of planetary motion"
+ ],
+ "kerberos": [
+  "Kerberos authentication",
+  "ticket based authentication"
+ ],
+ "kernel_density_estimation": [
+  "KDE",
+  "Parzen window estimator"
+ ],
+ "kernel_trick": [
+  "implicit feature mapping",
+  "kernel method"
+ ],
+ "key_value_stores": [
+  "key-value database",
+  "KV store"
+ ],
+ "kg_building": [
+  "KG construction",
+  "KG from triples",
+  "knowledge graph construction"
+ ],
+ "kirchhoff_laws": [
+  "KCL and KVL"
+ ],
+ "kl_divergence": [
+  "Kullback-Leibler divergence",
+  "relative entropy"
+ ],
+ "kmap_minimization": [
+  "K-map",
+  "Karnaugh map"
+ ],
+ "kmeans_algorithm": [
+  "k-means clustering",
+  "Voronoi iteration"
+ ],
+ "kmeans_documents": [
+  "k-means clustering",
+  "Lloyd algorithm"
+ ],
+ "kmeans_init_choosing_k": [
+  "elbow method",
+  "k-means seeding"
+ ],
+ "kmeans_intro": [
+  "Lloyd's algorithm"
+ ],
+ "kmedoids": [
+  "PAM",
+  "partitioning around medoids"
+ ],
+ "kmp": [
+  "failure function",
+  "KMP algorithm"
+ ],
+ "knapsack_01": [
+  "0-1 knapsack",
+  "binary knapsack",
+  "Knapsack"
+ ],
+ "knn": [
+  "KNN",
+  "nearest neighbor classifier"
+ ],
+ "knn_classifier": [
+  "k-nearest neighbor",
+  "KNN"
+ ],
+ "knn_text": [
+  "k-nearest neighbor"
+ ],
+ "kotlin_java_basics": [
+  "Java basics",
+  "Kotlin basics"
+ ],
+ "kronecker_graphs": [
+  "Kronecker product graph model"
+ ],
+ "kruskal_mst": [
+  "Kruskal MST",
+  "MST by sorting edges"
+ ],
+ "kubernetes_orchestration": [
+  "K8s"
+ ],
+ "kuratowski_wagner": [
+  "forbidden minors for planarity",
+  "planarity characterization"
+ ],
+ "l1_l2_regularized_inversion": [
+  "lasso and ridge regression",
+  "Tikhonov regularization"
+ ],
+ "lab_safety_reporting": [
+  "lab report writing"
+ ],
+ "lagrange_multipliers": [
+  "Method of Lagrange multipliers"
+ ],
+ "lagrangian_duality": [
+  "dual problem"
+ ],
+ "lan_ethernet_switching": [
+  "Ethernet switch",
+  "local area network"
+ ],
+ "laplacian_curvilinear": [
+  "del squared",
+  "Laplace operator"
+ ],
+ "laplacian_properties": [
+  "graph Laplacian"
+ ],
+ "lasso_sparse_recovery": [
+  "basis pursuit",
+  "L1-regularized regression"
+ ],
+ "latent_conditional_diffusion": [
+  "latent diffusion model",
+  "text-to-image diffusion"
+ ],
+ "lathe_operations": [
+  "lathe work",
+  "turning and threading"
+ ],
+ "lattices_fixpoints": [
+  "fixed point theory",
+  "Knaster-Tarski theorem"
+ ],
+ "lazy_evaluation": [
+  "call by need",
+  "non-strict evaluation"
+ ],
+ "lda_fisher": [
+  "Fisher discriminant",
+  "FLD"
+ ],
+ "lda_qda_gaussian": [
+  "Gaussian discriminant analysis"
+ ],
+ "leader_election": [
+  "bully algorithm",
+  "ring algorithm"
+ ],
+ "lean_principles": [
+  "lean thinking",
+  "waste elimination"
+ ],
+ "learned_compression": [
+  "ML-based compression",
+  "neural compression"
+ ],
+ "least_squares": [
+  "Normal equations"
+ ],
+ "least_squares_normal_equation": [
+  "normal equations",
+  "OLS",
+  "ordinary least squares"
+ ],
+ "legendre_polynomials": [
+  "Legendre differential equation"
+ ],
+ "level_order_traversal": [
+  "Breadth-first tree traversal",
+  "Level traversal"
+ ],
+ "lex_flex": [
+  "lex tool",
+  "lexer generator"
+ ],
+ "lexer_conflict_resolution": [
+  "maximal munch"
+ ],
+ "lexer_from_automata": [
+  "regex to DFA",
+  "subset construction",
+  "Thompson construction"
+ ],
+ "lexical_semantics": [
+  "WSD"
+ ],
+ "lifecycle_communicate_operationalize": [
+  "operationalizing"
+ ],
+ "lifecycle_data_preparation": [
+  "data cleaning",
+  "data wrangling"
+ ],
+ "lifecycle_discovery": [
+  "hypothesis formulation",
+  "problem framing"
+ ],
+ "lightweight_edge_clouds": [
+  "cloudlets",
+  "micro clouds"
+ ],
+ "limit_epsilon_delta": [
+  "Formal limit definition"
+ ],
+ "limiting_reagent_yield": [
+  "limiting reactant",
+  "theoretical yield"
+ ],
+ "limits_two_var": [
+  "Multivariable limit",
+  "Two-variable limit"
+ ],
+ "line_coding_pcm": [
+  "line codes",
+  "pulse code modulation"
+ ],
+ "linear_bounded_automata": [
+  "LBA"
+ ],
+ "linear_discriminants_perceptron": [
+  "linear classifier",
+  "perceptron algorithm"
+ ],
+ "linear_homogeneous_recurrences": [
+  "characteristic equation method",
+  "homogeneous recurrence"
+ ],
+ "linear_inverse_problems": [
+  "least squares",
+  "linear inversion"
+ ],
+ "linear_map_definition": [
+  "Linear mapping",
+  "Linear transformation"
+ ],
+ "linear_regression_gradient_descent": [
+  "LMS rule",
+  "Widrow-Hoff rule"
+ ],
+ "linear_regression_intro": [
+  "ordinary least squares"
+ ],
+ "linear_search": [
+  "Linear scan",
+  "Sequential search"
+ ],
+ "linear_systems": [
+  "Simultaneous linear equations"
+ ],
+ "linear_time_selection": [
+  "order statistic selection"
+ ],
+ "link_prediction": [
+  "edge prediction",
+  "link inference"
+ ],
+ "link_state_routing": [
+  "Dijkstra shortest path routing",
+  "open shortest path first"
+ ],
+ "linked_queue": [
+  "Queue using linked list"
+ ],
+ "liveness_analysis": [
+  "live variable analysis"
+ ],
+ "ll1_parsing": [
+  "predictive parsing table"
+ ],
+ "llm_finetuning": [
+  "large language model fine-tuning",
+  "PEFT"
+ ],
+ "lm_smoothing": [
+  "language model smoothing",
+  "probability smoothing"
+ ],
+ "load_balancing": [
+  "LB",
+  "traffic distribution"
+ ],
+ "local_optimizations": [
+  "basic block optimization"
+ ],
+ "logical_clocks": [
+  "happened-before relation",
+  "Lamport timestamps"
+ ],
+ "logical_equivalence": [
+  "Boolean identities"
+ ],
+ "logical_physical_addresses": [
+  "virtual addresses"
+ ],
+ "logistic_regression_intro": [
+  "logit regression"
+ ],
+ "longest_common_subsequence": [
+  "LCS"
+ ],
+ "longitudinal_transverse_waves": [
+  "compressional waves"
+ ],
+ "loop_invariant_code_motion": [
+  "LICM",
+  "loop hoisting"
+ ],
+ "lorentz_transformation": [
+  "Lorentz boost",
+  "Lorentz transform"
+ ],
+ "loss_functions": [
+  "log loss",
+  "mean squared error"
+ ],
+ "louvain_girvan_newman": [
+  "edge betweenness community detection",
+  "Louvain method"
+ ],
+ "lp_formulation": [
+  "LP model building",
+  "LP modelling"
+ ],
+ "lp_graphical_method": [
+  "corner point method",
+  "graphical method"
+ ],
+ "lp_outcomes_certificates": [
+  "Farkas certificate",
+  "LP certificates"
+ ],
+ "lp_special_cases": [
+  "alternative optima",
+  "degenerate solutions"
+ ],
+ "lp_standard_form": [
+  "equality form",
+  "slack variables"
+ ],
+ "lpwan": [
+  "low power wide area network",
+  "LPWA"
+ ],
+ "lr0_slr": [
+  "LR(0) automaton",
+  "simple LR parsing"
+ ],
+ "lr_schedules": [
+  "learning rate annealing",
+  "learning rate decay"
+ ],
+ "lsi": [
+  "latent semantic analysis",
+  "LSA"
+ ],
+ "lsrw_skills": [
+  "Four language skills"
+ ],
+ "lstm": [
+  "LSTM",
+  "LSTM cell"
+ ],
+ "m_way_search_trees": [
+  "m-ary search tree",
+  "multiway search tree"
+ ],
+ "mac_management_power": [
+  "802.11 power management",
+  "power saving mode"
+ ],
+ "mac_protocols": [
+  "medium access control",
+  "random access protocols"
+ ],
+ "machine_translation": [
+  "automatic translation",
+  "MT"
+ ],
+ "magnetic_circuits": [
+  "Coupled inductors",
+  "Magnetic reluctance"
+ ],
+ "malware_detection_analysis": [
+  "anti-malware scanning"
+ ],
+ "malware_types": [
+  "malicious code",
+  "malware categories"
+ ],
+ "manifold_spectral_methods": [
+  "manifold learning",
+  "nonlinear dimensionality reduction"
+ ],
+ "manova": [
+  "multivariate analysis of variance"
+ ],
+ "mapping_reductions": [
+  "Karp reduction",
+  "many-one reduction"
+ ],
+ "mapreduce_jobs": [
+  "Hadoop MapReduce",
+  "map reduce programming"
+ ],
+ "marginal_posteriors_nuisance": [
+  "integrating out nuisance parameters",
+  "marginalization"
+ ],
+ "markov_chains_basics": [
+  "Markov chain theory"
+ ],
+ "master_theorem": [
+  "master method"
+ ],
+ "mathematical_induction": [
+  "induction proof",
+  "principle of mathematical induction",
+  "weak induction"
+ ],
+ "matplotlib_plots": [
+  "plt",
+  "pyplot"
+ ],
+ "matrix_chain_multiplication": [
+  "matrix chain order",
+  "MCM"
+ ],
+ "matrix_factorization_embeddings": [
+  "factorization-based embeddings",
+  "matrix factorization"
+ ],
+ "matrix_inverse": [
+  "Inverse matrix",
+  "Matrix inversion"
+ ],
+ "matrix_of_linear_map": [
+  "Representation matrix",
+  "Transformation matrix"
+ ],
+ "matrix_operations": [
+  "Matrix arithmetic"
+ ],
+ "matrix_rank": [
+  "Column rank",
+  "Row rank"
+ ],
+ "max_flow_min_cut": [
+  "minimum cut"
+ ],
+ "max_margin_classifier": [
+  "maximal margin classifier",
+  "support vector machine",
+  "SVM"
+ ],
+ "maxent_crf_tagging": [
+  "conditional random fields",
+  "maximum entropy tagger"
+ ],
+ "maximum_likelihood": [
+  "MLE"
+ ],
+ "maximum_subarray": [
+  "max subarray",
+  "maximum contiguous subarray"
+ ],
+ "mcmc_diagnostics": [
+  "ESS",
+  "Gelman-Rubin diagnostic",
+  "potential scale reduction factor"
+ ],
+ "md5_sha": [
+  "message digest algorithms",
+  "Secure Hash Algorithm"
+ ],
+ "mdp_basics": [
+  "Markov decision process"
+ ],
+ "melting_pouring_solidification": [
+  "aluminum alloy casting",
+  "aluminum pouring"
+ ],
+ "memetic_algorithms": [
+  "MA"
+ ],
+ "memoization_vs_tabulation": [
+  "bottom-up DP",
+  "top-down DP"
+ ],
+ "memory_forensics": [
+  "RAM forensics",
+  "volatile memory analysis"
+ ],
+ "memory_hierarchy": [
+  "storage hierarchy"
+ ],
+ "menger_theorem": [
+  "disjoint paths theorem"
+ ],
+ "merge_sort": [
+  "Mergesort"
+ ],
+ "merkle_trees": [
+  "Merkle hash tree"
+ ],
+ "message_passing": [
+  "message passing neural network",
+  "MPNN"
+ ],
+ "message_passing_dc": [
+  "inter-process messaging",
+  "send and receive primitives"
+ ],
+ "metaheuristic_characteristics": [
+  "metaheuristic methods"
+ ],
+ "method_overloading": [
+  "compile time polymorphism"
+ ],
+ "method_overriding": [
+  "subtype polymorphism"
+ ],
+ "metric_tsp_approx": [
+  "double tree algorithm"
+ ],
+ "metropolis_hastings": [
+  "Metropolis algorithm",
+  "MH algorithm"
+ ],
+ "michelson_morley_postulates": [
+  "Einstein's postulates",
+  "postulates of special relativity"
+ ],
+ "microprogrammed_control": [
+  "microcode control unit",
+  "microcoded control",
+  "microprogramming"
+ ],
+ "middleware_distributed_objects": [
+  "distributed object middleware"
+ ],
+ "milling_indexing": [
+  "dividing head",
+  "indexing head"
+ ],
+ "min_cost_perfect_matching": [
+  "minimum weight perfect matching",
+  "weighted perfect matching"
+ ],
+ "minimax": [
+  "game tree search",
+  "minimax search"
+ ],
+ "minimum_description_length": [
+  "MDL"
+ ],
+ "mips_arithmetic_memory": [
+  "lw and sw instructions",
+  "MIPS ALU instructions",
+  "MIPS data transfer instructions"
+ ],
+ "mips_branches_procedures": [
+  "beq and bne",
+  "jal and jr",
+  "MIPS control flow instructions"
+ ],
+ "mips_instruction_formats": [
+  "MIPS instruction encoding",
+  "MIPS machine code format",
+  "R-type I-type J-type"
+ ],
+ "misclassification_cost": [
+  "cost-sensitive classification"
+ ],
+ "missing_values_outliers": [
+  "missing data"
+ ],
+ "mixed_strategies": [
+  "randomised strategies",
+  "randomized strategies"
+ ],
+ "mixture_models_em": [
+  "EM algorithm",
+  "expectation-maximization"
+ ],
+ "ml_definition_tasks": [
+  "ML definition",
+  "ML tasks"
+ ],
+ "ml_imputation": [
+  "learning-based imputation",
+  "ML imputation"
+ ],
+ "mlp_architecture": [
+  "feedforward neural network",
+  "MLP"
+ ],
+ "mm_qos": [
+  "QoS"
+ ],
+ "mm_storage_media": [
+  "media file formats"
+ ],
+ "mobile_edge_computing": [
+  "MEC",
+  "multi-access edge computing"
+ ],
+ "mobile_forensics": [
+  "mobile phone forensics",
+  "smartphone forensics"
+ ],
+ "mobile_security": [
+  "app sandboxing",
+  "smartphone security"
+ ],
+ "model_comparison_waic_loo": [
+  "leave-one-out cross-validation",
+  "LOO-CV",
+  "PSIS-LOO",
+  "WAIC"
+ ],
+ "model_selection_criteria": [
+  "information criteria"
+ ],
+ "modelling_with_recurrences": [
+  "recursive counting"
+ ],
+ "modular_arithmetic_ops": [
+  "clock arithmetic",
+  "mod arithmetic"
+ ],
+ "modular_design": [
+  "modularity"
+ ],
+ "modular_inverse_crt": [
+  "CRT",
+  "multiplicative inverse"
+ ],
+ "modularity": [
+  "modularity maximization",
+  "Newman modularity"
+ ],
+ "molecular_biology_basics": [
+  "central dogma",
+  "central dogma of molecular biology"
+ ],
+ "molecular_dynamics": [
+  "MD",
+  "MD simulation"
+ ],
+ "moment_of_inertia": [
+  "mass moment of inertia",
+  "rotational inertia"
+ ],
+ "momentum_nag": [
+  "NAG",
+  "Nesterov momentum"
+ ],
+ "monitors_condition_variables": [
+  "monitor construct"
+ ],
+ "moore_mealy": [
+  "Mealy machine",
+  "Moore machine"
+ ],
+ "mosfet": [
+  "Metal-oxide-semiconductor field-effect transistor",
+  "MOS transistor"
+ ],
+ "mpls": [
+  "multiprotocol label switching"
+ ],
+ "mqtt": [
+  "message queuing telemetry transport",
+  "publish subscribe messaging"
+ ],
+ "ms_basics": [
+  "MS",
+  "peptide identification by mass spectrometry"
+ ],
+ "multi_cycle_datapath": [
+  "multicycle MIPS",
+  "multiple-cycle datapath"
+ ],
+ "multi_qubit_gates": [
+  "CNOT gate",
+  "controlled gates",
+  "Toffoli gate"
+ ],
+ "multicast_routing": [
+  "IP multicast routing",
+  "RPF"
+ ],
+ "multilevel_queue_scheduling": [
+  "MLFQ",
+  "MLQ"
+ ],
+ "multimodal_models": [
+  "vision-language models"
+ ],
+ "multinomial_dirichlet": [
+  "Dirichlet-multinomial"
+ ],
+ "multiparadigm_languages": [
+  "hybrid languages"
+ ],
+ "multiple_inheritance": [
+  "multiple base classes"
+ ],
+ "multiple_integrals": [
+  "Double integral",
+  "Triple integral"
+ ],
+ "multiple_sequence_alignment": [
+  "MSA",
+  "multiple alignment"
+ ],
+ "multiplexing_ports": [
+  "demultiplexing",
+  "socket demultiplexing"
+ ],
+ "multiscale_cascade_models": [
+  "multiresolution modelling"
+ ],
+ "multistage_amplifiers": [
+  "Cascaded amplifier",
+  "Direct-coupled amplifier"
+ ],
+ "multivariable_chain_rule": [
+  "Chain rule",
+  "Total derivative"
+ ],
+ "multivariate_regression": [
+  "multiple response regression"
+ ],
+ "mutex_semaphores": [
+  "mutex",
+  "P and V operations",
+  "wait and signal operations"
+ ],
+ "mux_demux": [
+  "Data selector",
+  "DEMUX",
+  "MUX"
+ ],
+ "mv_mle": [
+  "MLE"
+ ],
+ "mv_probability_inequalities": [
+  "concentration inequalities"
+ ],
+ "mvn_joint_marginal_conditional": [
+  "conditional Gaussian distribution",
+  "partitioned multivariate normal"
+ ],
+ "mvn_linear_functions": [
+  "linear transformation of Gaussian vector"
+ ],
+ "mvn_quadratic_forms": [
+  "Cochran's theorem"
+ ],
+ "naive_bayes_ai": [
+  "naive Bayes classifier"
+ ],
+ "naive_bayes_text": [
+  "naive Bayes classifier",
+  "NB text classifier"
+ ],
+ "naive_string_matching": [
+  "brute force string matching"
+ ],
+ "named_entity_recognition": [
+  "entity extraction",
+  "named entity tagging",
+  "NER"
+ ],
+ "nat_dhcp": [
+  "dynamic host configuration protocol",
+  "network address translation"
+ ],
+ "natural_language_generation": [
+  "NLG",
+  "text generation"
+ ],
+ "needleman_wunsch": [
+  "global alignment algorithm",
+  "global sequence alignment"
+ ],
+ "nested_quantifiers": [
+  "multiple quantifiers",
+  "quantifier nesting"
+ ],
+ "network_attacks": [
+  "denial of service",
+  "MITM attack",
+  "packet sniffing"
+ ],
+ "network_edge_core": [
+  "access networks",
+  "end systems"
+ ],
+ "network_motifs": [
+  "graphlets",
+  "subgraph motifs"
+ ],
+ "network_routing_fault_tolerance": [
+  "survivable networks"
+ ],
+ "network_topologies": [
+  "bus ring star mesh",
+  "network layout"
+ ],
+ "neural_network_intro": [
+  "ANN"
+ ],
+ "neuro_fuzzy": [
+  "ANFIS",
+  "fuzzy neural network"
+ ],
+ "nfa_to_dfa": [
+  "powerset construction",
+  "subset construction"
+ ],
+ "nfv": [
+  "network function virtualization",
+  "virtual network functions"
+ ],
+ "ngram_language_models": [
+  "n-gram models",
+  "statistical language model"
+ ],
+ "nia_motivation": [
+  "NIA"
+ ],
+ "nia_pso": [
+  "PSO"
+ ],
+ "nlp_named_entity_recognition": [
+  "entity tagging",
+  "NER"
+ ],
+ "nlp_relation_extraction": [
+  "IE"
+ ],
+ "nlp_scope": [
+  "computational linguistics",
+  "NLP overview"
+ ],
+ "nlp_sentiment_classification": [
+  "opinion classification",
+  "sentiment analysis"
+ ],
+ "nlp_text_classification": [
+  "document classification",
+  "text categorization"
+ ],
+ "nlp_text_processing": [
+  "text normalization",
+  "text preprocessing"
+ ],
+ "nodal_mesh_analysis": [
+  "Mesh current method",
+  "Node voltage method"
+ ],
+ "nonconvex_optimization": [
+  "nonconvex minimization"
+ ],
+ "nonlinear_regression": [
+  "basis function regression"
+ ],
+ "nonmalicious_program_errors": [
+  "program flaws",
+  "unintentional security flaws"
+ ],
+ "nonparametric_bayes": [
+  "Bayesian nonparametrics",
+  "BNP"
+ ],
+ "nonparametric_density_estimation": [
+  "k-nearest neighbor density estimation",
+  "KDE",
+  "kernel density estimation"
+ ],
+ "nonparametric_regression": [
+  "kernel regression",
+  "local regression"
+ ],
+ "nonverbal_communication": [
+  "Body language"
+ ],
+ "normal_distribution": [
+  "Bell curve",
+  "Gaussian distribution"
+ ],
+ "normal_forms_1nf_3nf": [
+  "first normal form",
+  "second normal form",
+  "third normal form"
+ ],
+ "normal_shear_stress": [
+  "direct stress",
+  "tangential stress"
+ ],
+ "nosql_data_models": [
+  "non-relational databases",
+  "NoSQL"
+ ],
+ "np_complete": [
+  "NPC"
+ ],
+ "numpy_arrays": [
+  "ndarray",
+  "numerical Python arrays"
+ ],
+ "object_detection_cv": [
+  "object localization"
+ ],
+ "object_lifecycle_memory": [
+  "GC",
+  "object lifetime"
+ ],
+ "observer_pattern": [
+  "listener pattern",
+  "publish subscribe pattern"
+ ],
+ "ode_systems": [
+  "Coupled ODEs",
+  "Systems of differential equations"
+ ],
+ "olap_operations": [
+  "data cube operations",
+  "OLAP"
+ ],
+ "oltp_vs_olap": [
+  "OLAP",
+  "OLTP"
+ ],
+ "on_device_inference": [
+  "edge inference",
+  "on-device deep learning"
+ ],
+ "online_learning": [
+  "regret minimization",
+  "sequential prediction"
+ ],
+ "online_randomized_lp": [
+  "online linear programming"
+ ],
+ "oop_file_io": [
+  "file streams"
+ ],
+ "oop_multithreading": [
+  "synchronized methods",
+  "thread safety"
+ ],
+ "oop_paradigm_pl": [
+  "object-oriented programming",
+  "OOP"
+ ],
+ "opamp_ideal_model": [
+  "Ideal op-amp",
+  "Virtual short"
+ ],
+ "opamp_integrator_differentiator": [
+  "Differentiator circuit",
+  "Integrator circuit"
+ ],
+ "opamp_linear_circuits": [
+  "Inverting amplifier",
+  "Non-inverting amplifier",
+  "Summing amplifier"
+ ],
+ "open_addressing": [
+  "closed hashing"
+ ],
+ "operational_semantics": [
+  "SOS",
+  "structural operational semantics"
+ ],
+ "organic_photochemistry": [
+  "photochemical reactions"
+ ],
+ "orthogonal_coordinates": [
+  "orthogonal curvilinear coordinates"
+ ],
+ "orthogonal_subspaces_projection": [
+  "Orthogonal projection",
+  "Projection matrix"
+ ],
+ "orthomosaic_dem": [
+  "DEM",
+  "orthophoto mosaic"
+ ],
+ "orthonormal_states": [
+  "orthogonal states",
+  "orthonormal basis"
+ ],
+ "os_objectives": [
+  "OS goals",
+  "purpose of an operating system"
+ ],
+ "os_types": [
+  "OS classification"
+ ],
+ "oscillator_phase_space": [
+  "phase plane",
+  "phase portrait"
+ ],
+ "osi_tcpip_layers": [
+  "five-layer model",
+  "Internet protocol stack",
+  "OSI reference model"
+ ],
+ "overfitting_underfitting": [
+  "bias-variance tradeoff"
+ ],
+ "p2p_applications": [
+  "P2P",
+  "peer to peer networking"
+ ],
+ "p_completeness": [
+  "inherently sequential problems",
+  "P-complete problems"
+ ],
+ "pac_learning": [
+  "probably approximately correct learning"
+ ],
+ "page_replacement": [
+  "Belady optimal algorithm",
+  "OPT"
+ ],
+ "page_table_structures": [
+  "multilevel page table"
+ ],
+ "paging": [
+  "page frame mapping"
+ ],
+ "painters_algorithm": [
+  "depth sort",
+  "depth sorting"
+ ],
+ "pair_programming": [
+  "driver navigator"
+ ],
+ "pandas_dataframes": [
+  "data frame",
+  "DataFrame"
+ ],
+ "parallel_divide_conquer": [
+  "parallel D&C"
+ ],
+ "parallel_performance_metrics": [
+  "Amdahl's law",
+  "Gustafson's law",
+  "parallel speedup"
+ ],
+ "parallel_prefix": [
+  "parallel scan",
+  "prefix sums"
+ ],
+ "parallel_sorting_searching": [
+  "bitonic sort",
+  "parallel merge sort"
+ ],
+ "parallel_tree_algorithms": [
+  "Euler tour"
+ ],
+ "parameter_passing_modes": [
+  "argument passing",
+  "call by name"
+ ],
+ "parametric_curves": [
+  "Hermite curves"
+ ],
+ "parametric_density_estimation": [
+  "model-based density estimation"
+ ],
+ "parametric_vs_nonparametric": [
+  "distribution-free methods"
+ ],
+ "parse_trees_ambiguity": [
+  "ambiguous grammar",
+  "derivation tree"
+ ],
+ "parser_conflicts": [
+  "grammar conflicts"
+ ],
+ "partial_derivatives": [
+  "Partial differentiation"
+ ],
+ "partial_orders": [
+  "partially ordered set",
+  "poset"
+ ],
+ "partial_pooling": [
+  "shrinkage estimation"
+ ],
+ "password_authentication": [
+  "MFA",
+  "two factor authentication"
+ ],
+ "password_recovery": [
+  "password breaking",
+  "password cracking"
+ ],
+ "paths_components": [
+  "average path length"
+ ],
+ "pattern_matching_adts": [
+  "ADT",
+  "sum types"
+ ],
+ "pattern_representation": [
+  "feature representation"
+ ],
+ "pca": [
+  "Karhunen-Loeve transform",
+  "PCA",
+  "principal components analysis"
+ ],
+ "pda": [
+  "NPDA",
+  "PDA"
+ ],
+ "pda_cfg_equivalence": [
+  "CFG to PDA conversion",
+  "PDA to CFG conversion"
+ ],
+ "performance_metrics": [
+  "CPU performance equation",
+  "cycles per instruction"
+ ],
+ "permutations_combinations": [
+  "counting arrangements",
+  "nPr and nCr"
+ ],
+ "persuasion_negotiation": [
+  "Negotiation skills",
+  "Persuasive communication"
+ ],
+ "peterson_hardware_sync": [
+  "compare-and-swap instruction",
+  "Peterson algorithm",
+  "test-and-set instruction"
+ ],
+ "ph_conductivity_measurement": [
+  "conductometry"
+ ],
+ "phase_change_third_law": [
+  "phase transitions",
+  "third law of thermodynamics"
+ ],
+ "phasors": [
+  "Phasor analysis",
+  "Phasor representation"
+ ],
+ "phishing": [
+  "phishing attacks"
+ ],
+ "phonetics_sounds": [
+  "English phonetics",
+  "Speech sounds"
+ ],
+ "photogrammetry_basics": [
+  "aerial photogrammetry",
+  "drone photogrammetry"
+ ],
+ "phylogenetic_trees": [
+  "neighbor-joining method",
+  "phylogeny",
+  "UPGMA"
+ ],
+ "picard_iteration": [
+  "Picard-Lindelof theorem",
+  "Successive approximations"
+ ],
+ "pig_workflows": [
+  "Apache Pig",
+  "Pig Latin"
+ ],
+ "pigeonhole_principle": [
+  "Dirichlet box principle",
+  "pigeon-hole principle"
+ ],
+ "pinhole_camera_model": [
+  "perspective projection"
+ ],
+ "pipeline_basics": [
+  "instruction pipelining",
+  "pipelined processor"
+ ],
+ "pki_certificates": [
+  "digital certificates",
+  "public key infrastructure"
+ ],
+ "pl_concurrency": [
+  "concurrency primitives"
+ ],
+ "pl_design_criteria": [
+  "language design goals"
+ ],
+ "pl_memory_management": [
+  "GC"
+ ],
+ "planar_graphs": [
+  "planar embedding",
+  "planarity"
+ ],
+ "pmf_pdf": [
+  "Probability density function",
+  "Probability mass function"
+ ],
+ "pn_diode_zener": [
+  "Voltage regulator diode",
+  "Zener regulator"
+ ],
+ "point_estimation_unbiased": [
+  "Point estimator",
+  "Unbiased estimator"
+ ],
+ "point_interval_forecasts": [
+  "forecast intervals"
+ ],
+ "pointer_alias_analysis": [
+  "Andersen analysis",
+  "points-to analysis",
+  "Steensgaard analysis"
+ ],
+ "pointer_jumping": [
+  "pointer doubling"
+ ],
+ "poisson_distribution": [
+  "Poisson law"
+ ],
+ "polygon_filling": [
+  "flood fill",
+  "seed fill"
+ ],
+ "polyhedra_feasible_regions": [
+  "feasible set of an LP",
+  "polyhedral set"
+ ],
+ "polynomial_reductions": [
+  "Karp reduction",
+  "poly-time reduction"
+ ],
+ "pooling": [
+  "subsampling layer"
+ ],
+ "pos_tagging": [
+  "POS tagging",
+  "word class tagging"
+ ],
+ "positional_encoding": [
+  "positional embedding"
+ ],
+ "post_correspondence_problem": [
+  "PCP",
+  "Post's correspondence problem"
+ ],
+ "posterior_predictive": [
+  "PPD"
+ ],
+ "posterior_predictive_checks": [
+  "PPC",
+  "predictive model checking"
+ ],
+ "postorder_traversal": [
+  "Left-right-root traversal",
+  "LRN traversal"
+ ],
+ "power_series_method": [
+  "Frobenius method",
+  "Series solution"
+ ],
+ "pr_normalization_noise": [
+  "feature normalization",
+  "noise removal"
+ ],
+ "pram_model": [
+  "parallel random access machine"
+ ],
+ "precision_recall_f": [
+  "F-score",
+  "F1 score"
+ ],
+ "preferential_attachment": [
+  "BA model",
+  "rich-get-richer"
+ ],
+ "preorder_traversal": [
+  "NLR traversal",
+  "Node-left-right traversal"
+ ],
+ "presentations": [
+  "Oral presentation",
+  "Public speaking"
+ ],
+ "prim_mst": [
+  "Prim MST"
+ ],
+ "primal_dual": [
+  "dual problem",
+  "weak and strong duality"
+ ],
+ "primal_dual_method": [
+  "primal dual algorithm",
+  "primal dual schema"
+ ],
+ "primality_testing": [
+  "Fermat test",
+  "Miller-Rabin test"
+ ],
+ "primitive_recursive_functions": [
+  "general recursive functions",
+  "primitive recursion"
+ ],
+ "prior_likelihood_posterior": [
+  "Bayes rule",
+  "Bayes theorem"
+ ],
+ "priority_queue_adt": [
+  "PQ"
+ ],
+ "priority_round_robin": [
+  "RR scheduling",
+  "time slice scheduling"
+ ],
+ "privacy_preserving_dm": [
+  "PPDM",
+  "privacy-preserving data mining"
+ ],
+ "probabilistic_data_models": [
+  "statistical noise models",
+  "stochastic data models"
+ ],
+ "probabilistic_graphical_models": [
+  "graphical models",
+  "PGM"
+ ],
+ "probability_axioms": [
+  "Kolmogorov axioms"
+ ],
+ "probability_inequalities": [
+  "Tail bounds"
+ ],
+ "problem_formulation": [
+  "state space formulation"
+ ],
+ "procedural_data_abstraction": [
+  "information hiding"
+ ],
+ "procedural_vs_oop": [
+  "OOP paradigm",
+  "procedural programming"
+ ],
+ "process_concept": [
+  "PCB",
+  "process control block",
+  "task control block"
+ ],
+ "process_creation": [
+  "fork and exec",
+  "fork system call"
+ ],
+ "process_models": [
+  "life cycle models",
+  "SDLC models"
+ ],
+ "program_dependence_graph": [
+  "dependence graph",
+  "PDG"
+ ],
+ "program_slicing": [
+  "program slice"
+ ],
+ "programmable_logic_devices": [
+  "PLD"
+ ],
+ "programmed_io": [
+  "polled I/O",
+  "polling"
+ ],
+ "programming_paradigms_overview": [
+  "language paradigms"
+ ],
+ "project_reports": [
+  "Report writing",
+  "Technical report"
+ ],
+ "project_scheduling": [
+  "critical path method",
+  "program evaluation and review technique"
+ ],
+ "projections_vanishing_points": [
+  "projection types",
+  "vanishing point perspective"
+ ],
+ "projective_coordinates": [
+  "homogeneous coordinates"
+ ],
+ "prolog_facts_rules": [
+  "Horn clauses"
+ ],
+ "prolog_unification_backtracking": [
+  "SLD resolution"
+ ],
+ "prompt_engineering": [
+  "CoT prompting",
+  "prompting"
+ ],
+ "proof_by_contradiction": [
+  "indirect proof",
+  "reductio ad absurdum"
+ ],
+ "proof_of_stake": [
+  "PoS",
+  "stake-based consensus"
+ ],
+ "proof_of_work": [
+  "mining",
+  "PoW"
+ ],
+ "protection_access_matrix": [
+  "access control matrix",
+  "capability list"
+ ],
+ "protection_mechanisms": [
+  "memory protection",
+  "protection rings"
+ ],
+ "protein_docking": [
+  "ligand docking",
+  "molecular docking"
+ ],
+ "protein_structure_levels": [
+  "levels of protein structure",
+  "protein structure hierarchy"
+ ],
+ "pspace_tqbf": [
+  "QBF",
+  "quantified Boolean formula"
+ ],
+ "pthreads": [
+  "POSIX threads",
+  "pthread library"
+ ],
+ "public_cloud_services": [
+  "cloud providers",
+  "public cloud platforms"
+ ],
+ "public_key_basics": [
+  "asymmetric encryption",
+  "public key cryptography",
+  "RSA"
+ ],
+ "pumping_lemma_cfl": [
+  "CFL pumping lemma"
+ ],
+ "push_relabel": [
+  "Goldberg-Tarjan algorithm",
+  "preflow-push algorithm"
+ ],
+ "python_basics": [
+  "intro to Python",
+  "Python fundamentals"
+ ],
+ "python_viz_libraries": [
+  "Python data visualization",
+  "Python plotting"
+ ],
+ "q_learning": [
+  "tabular Q learning",
+  "temporal difference control"
+ ],
+ "q_sphere_quantum_data_structures": [
+  "qsphere",
+  "quantum data structures"
+ ],
+ "qos_service_classes": [
+  "ATM service categories"
+ ],
+ "quadtree_octree": [
+  "octree",
+  "spatial partitioning tree"
+ ],
+ "quantifiers": [
+  "first-order quantifiers",
+  "forall and exists"
+ ],
+ "quantum_annealing": [
+  "quantum annealer"
+ ],
+ "quantum_fourier_transform": [
+  "QFT"
+ ],
+ "quantum_measurement": [
+  "Born rule",
+  "measurement postulate",
+  "wavefunction collapse"
+ ],
+ "quantum_phase_estimation": [
+  "phase estimation algorithm",
+  "QPE"
+ ],
+ "quantum_states_wavefunction": [
+  "quantum state vector",
+  "wave function"
+ ],
+ "quantum_teleportation": [
+  "qubit teleportation",
+  "state teleportation"
+ ],
+ "query_expansion": [
+  "query augmentation",
+  "query reformulation"
+ ],
+ "query_likelihood_lm": [
+  "language model retrieval",
+  "LM retrieval",
+  "query likelihood"
+ ],
+ "query_optimization": [
+  "query execution plan",
+  "query tuning"
+ ],
+ "question_answering": [
+  "QA"
+ ],
+ "queue_operations": [
+  "Enqueue and dequeue",
+  "FIFO operations"
+ ],
+ "quick_sort": [
+  "Partition-exchange sort",
+  "Quicksort"
+ ],
+ "quine_mccluskey": [
+  "QM method",
+  "tabular method"
+ ],
+ "r_basics": [
+  "R language",
+  "R programming"
+ ],
+ "rabin_cryptosystem": [
+  "Rabin cipher",
+  "Rabin scheme"
+ ],
+ "rabin_karp": [
+  "Rabin-Karp algorithm"
+ ],
+ "raid": [
+  "redundant array of independent disks",
+  "redundant array of inexpensive disks"
+ ],
+ "random_forest": [
+  "random decision forests",
+  "RF"
+ ],
+ "random_graph_applications": [
+  "epidemic models on networks"
+ ],
+ "random_graph_properties": [
+  "Erdos-Renyi model",
+  "G(n,p) model"
+ ],
+ "random_vectors_covariance": [
+  "covariance matrix",
+  "dispersion matrix"
+ ],
+ "random_walk_embeddings": [
+  "random walk node embeddings"
+ ],
+ "randomized_quicksort": [
+  "random pivot quicksort"
+ ],
+ "range_null_space": [
+  "Image and kernel"
+ ],
+ "rank_nullity": [
+  "Dimension theorem for linear maps"
+ ],
+ "ranked_evaluation": [
+  "mean average precision",
+  "normalized discounted cumulative gain"
+ ],
+ "raster_scan_basics": [
+  "frame buffer basics",
+  "raster display",
+  "raster graphics"
+ ],
+ "rc4": [
+  "ARC4",
+  "Rivest Cipher 4"
+ ],
+ "reaching_definitions": [
+  "reaching definition analysis"
+ ],
+ "reading_comprehension": [
+  "Critical reading"
+ ],
+ "recognizable_decidable": [
+  "recursive languages",
+  "recursively enumerable"
+ ],
+ "recommender_basics": [
+  "recommender systems"
+ ],
+ "recommender_systems": [
+  "recommendation systems",
+  "recommender engines"
+ ],
+ "rectifiers": [
+  "AC to DC converter",
+  "Diode rectifier"
+ ],
+ "recursion_base_and_recursive_case": [
+  "recursive step"
+ ],
+ "recursion_call_stack": [
+  "activation records",
+  "stack frames"
+ ],
+ "recursion_tracing": [
+  "Call tree",
+  "Recursion tree"
+ ],
+ "recursion_tree_method": [
+  "recurrence tree"
+ ],
+ "recursion_with_explicit_stack": [
+  "Converting recursion to iteration",
+  "Recursion elimination"
+ ],
+ "recursive_descent": [
+  "recursive descent parser"
+ ],
+ "red_black_trees": [
+  "RB tree",
+  "Red-black tree"
+ ],
+ "reflection_metadata": [
+  "runtime introspection",
+  "type introspection"
+ ],
+ "regex_automata_equivalence": [
+  "Kleene theorem",
+  "Thompson construction"
+ ],
+ "register_allocation": [
+  "Chaitin algorithm",
+  "graph coloring"
+ ],
+ "regression_metrics": [
+  "regression evaluation metrics"
+ ],
+ "regular_expressions": [
+  "regex",
+  "regexp"
+ ],
+ "regular_grammars": [
+  "left-linear grammar",
+  "right-linear grammar"
+ ],
+ "regularization_l1_l2": [
+  "penalized regression",
+  "weight decay"
+ ],
+ "relation_closures": [
+  "transitive closure",
+  "Warshall's algorithm"
+ ],
+ "relation_extraction": [
+  "relation classification"
+ ],
+ "relation_properties": [
+  "reflexive symmetric transitive"
+ ],
+ "relational_algebra": [
+  "RA",
+  "relational operators"
+ ],
+ "relational_calculus": [
+  "DRC",
+  "TRC"
+ ],
+ "relations_keys": [
+  "key constraints",
+  "relational keys"
+ ],
+ "release_sprint_planning": [
+  "iteration planning",
+  "release planning"
+ ],
+ "relevance_feedback": [
+  "PRF",
+  "Rocchio feedback"
+ ],
+ "reliable_data_transfer": [
+  "automatic repeat request",
+  "RDT"
+ ],
+ "rendering_pipeline": [
+  "graphics pipeline"
+ ],
+ "reparameterization_trick": [
+  "pathwise gradient estimator"
+ ],
+ "replication_consistency_models": [
+  "consistency levels"
+ ],
+ "replication_redundancy": [
+  "high availability replication",
+  "redundant replicas"
+ ],
+ "requirements_elicitation": [
+  "requirements engineering",
+  "requirements gathering"
+ ],
+ "research_proposals_abstracts": [
+  "Abstract writing",
+  "Research proposal"
+ ],
+ "resolution_propositional": [
+  "conjunctive normal form",
+  "resolution refutation"
+ ],
+ "retargetable_codegen": [
+  "BURG",
+  "code generator generator"
+ ],
+ "retrieval_augmented_generation": [
+  "RAG"
+ ],
+ "revised_simplex": [
+  "product form of the inverse"
+ ],
+ "rfid_nfc": [
+  "near field communication",
+  "radio frequency identification"
+ ],
+ "rga_operators": [
+  "simulated binary crossover"
+ ],
+ "rga_simulation": [
+  "real-coded genetic algorithm"
+ ],
+ "rga_vs_bga": [
+  "real-valued encoding"
+ ],
+ "rhythm_intonation": [
+  "Prosody",
+  "Stress and intonation"
+ ],
+ "riemann_integral": [
+  "Darboux sums",
+  "Riemann integration"
+ ],
+ "risc_vs_cisc": [
+  "complex instruction set computer",
+  "reduced instruction set computer"
+ ],
+ "risk_analysis": [
+  "risk assessment"
+ ],
+ "risk_loss_decision": [
+  "expected loss"
+ ],
+ "risk_management": [
+  "risk register"
+ ],
+ "rl_foundations_sml": [
+  "Bellman equations",
+  "RL"
+ ],
+ "rlc_resonance": [
+  "Quality factor",
+  "Resonant circuit"
+ ],
+ "rna_seq_analysis": [
+  "gene expression profiling",
+  "transcriptome sequencing"
+ ],
+ "rnn_bptt": [
+  "BPTT",
+  "RNN"
+ ],
+ "rnn_intro": [
+  "recurrent neural network"
+ ],
+ "rnn_nlp_applications": [
+  "seq2seq",
+  "sequence to sequence learning"
+ ],
+ "rocchio_classification": [
+  "nearest centroid classifier",
+  "Rocchio classifier"
+ ],
+ "rolling_resistance": [
+  "coefficient of rolling resistance",
+  "rolling friction"
+ ],
+ "rotating_machines": [
+  "AC machines",
+  "DC machines"
+ ],
+ "rpc": [
+  "remote method invocation",
+  "RPC"
+ ],
+ "rsa_details": [
+  "RSA algorithm",
+  "RSA cryptosystem"
+ ],
+ "rsa_signatures": [
+  "RSA digital signature",
+  "RSA signing"
+ ],
+ "rule_based_classification": [
+  "classification rules",
+  "rule induction"
+ ],
+ "rules_of_inference": [
+  "inference rules",
+  "valid argument forms"
+ ],
+ "run_length_lzw": [
+  "Lempel-Ziv-Welch",
+  "RLE",
+  "run length encoding"
+ ],
+ "runtime_environment": [
+  "call stack",
+  "stack frames"
+ ],
+ "saddle_point_pure": [
+  "maximin equilibrium",
+  "pure strategy Nash equilibrium"
+ ],
+ "sand_moulding": [
+  "sand mold"
+ ],
+ "sarima": [
+  "seasonal autoregressive integrated moving average"
+ ],
+ "scaling_frameworks": [
+  "large scale scrum",
+  "scaled agile framework"
+ ],
+ "scanline_vsd": [
+  "scanline hidden surface removal"
+ ],
+ "scanning_association": [
+  "802.11 association",
+  "AP discovery"
+ ],
+ "scheduling_criteria": [
+  "CPU scheduling metrics",
+  "scheduling performance measures"
+ ],
+ "schema_design_practice": [
+  "creating a schema",
+  "database design project"
+ ],
+ "scikit_learn_workflow": [
+  "sklearn",
+  "sklearn estimator API"
+ ],
+ "scoring_matrices": [
+  "PAM and BLOSUM matrices",
+  "substitution matrices"
+ ],
+ "scrum_events": [
+  "daily standup",
+  "scrum ceremonies"
+ ],
+ "sctp": [
+  "stream control transmission protocol"
+ ],
+ "sdlc_phases": [
+  "software development life cycle"
+ ],
+ "sdn": [
+  "OpenFlow",
+  "SDN"
+ ],
+ "second_law_entropy": [
+  "second law of thermodynamics"
+ ],
+ "second_order_taylor_view": [
+  "second order approximation",
+  "Taylor expansion of the loss"
+ ],
+ "secret_key_distribution": [
+  "KDC",
+  "symmetric key distribution"
+ ],
+ "sectional_views": [
+  "sectioning"
+ ],
+ "secure_programming": [
+  "defensive programming",
+  "secure coding"
+ ],
+ "segmentation": [
+  "segment table",
+  "segmented memory"
+ ],
+ "seizing_storing_evidence": [
+  "evidence handling",
+  "evidence seizure"
+ ],
+ "selection_operators": [
+  "parent selection"
+ ],
+ "self_attention": [
+  "QKV attention",
+  "transformer attention"
+ ],
+ "semi_supervised_learning": [
+  "partially labelled data"
+ ],
+ "semiconductor_carriers": [
+  "Carrier concentration",
+  "Mass-action law"
+ ],
+ "semigroups_monoids": [
+  "monoid theory"
+ ],
+ "sensitivity_analysis": [
+  "post-optimality analysis",
+  "sensitivity ranging"
+ ],
+ "sensor_calibration": [
+  "camera calibration",
+  "payload calibration"
+ ],
+ "sensor_types": [
+  "transducers"
+ ],
+ "sentence_construction_agreement": [
+  "Sentence structure"
+ ],
+ "sentiment_analysis": [
+  "opinion mining",
+  "polarity detection"
+ ],
+ "separable_linear_first_order": [
+  "First-order linear ODE",
+  "Separation of variables"
+ ],
+ "separate_chaining": [
+  "chaining",
+  "open hashing"
+ ],
+ "sequence_databases": [
+  "biological sequence databases",
+  "genome databases"
+ ],
+ "sequence_motifs": [
+  "motif discovery",
+  "sequence motif discovery"
+ ],
+ "sequential_feature_selection": [
+  "SBS",
+  "SFS"
+ ],
+ "sequential_intro_ee": [
+  "Flip-flop basics",
+  "Sequential logic"
+ ],
+ "sequential_timing": [
+  "timing constraints"
+ ],
+ "serializability": [
+  "precedence graph",
+  "view serializability"
+ ],
+ "servant_leadership": [
+  "servant leader"
+ ],
+ "serverless": [
+  "FaaS",
+  "function as a service",
+  "serverless computing"
+ ],
+ "set_operations": [
+  "set algebra",
+  "union and intersection"
+ ],
+ "sfd_bmd": [
+  "bending moment diagram",
+  "shear force diagram"
+ ],
+ "sheet_development_cutting": [
+  "blank development",
+  "pattern development",
+  "sheet metal cutting"
+ ],
+ "shell_commands_utilities": [
+  "command line utilities",
+  "Unix commands"
+ ],
+ "shell_control_structures": [
+  "bash control flow",
+  "loops and conditionals"
+ ],
+ "shell_debugging_errors": [
+  "bash debugging",
+  "exit status"
+ ],
+ "shell_functions_arrays": [
+  "bash arrays",
+  "bash functions"
+ ],
+ "shift_reduce": [
+  "handle pruning",
+  "shift reduce parser"
+ ],
+ "shift_substitution_ciphers": [
+  "Caesar cipher",
+  "monoalphabetic cipher"
+ ],
+ "shor_factoring": [
+  "quantum integer factoring",
+  "Shor algorithm"
+ ],
+ "shortest_paths_lp": [
+  "shortest path linear program"
+ ],
+ "sigmoid_log_loss": [
+  "cross-entropy loss"
+ ],
+ "simple_harmonic_oscillator": [
+  "harmonic oscillator",
+  "SHM",
+  "SHO"
+ ],
+ "simple_partial_multiple_correlation": [
+  "multiple correlation coefficient"
+ ],
+ "simplex_algorithm": [
+  "Dantzig method",
+  "simplex method"
+ ],
+ "simulating_distributions": [
+  "Monte Carlo simulation"
+ ],
+ "single_cycle_datapath": [
+  "single-cycle MIPS",
+  "single-cycle processor"
+ ],
+ "single_qubit_gates": [
+  "one-qubit gates"
+ ],
+ "singleton_pattern": [
+  "singleton class"
+ ],
+ "singly_linked_list": [
+  "One-way linked list",
+  "SLL"
+ ],
+ "small_signal_amplifiers": [
+  "Hybrid-pi model",
+  "Small-signal model"
+ ],
+ "small_world": [
+  "Watts-Strogatz model"
+ ],
+ "smart_contract_vulnerabilities": [
+  "smart contract security"
+ ],
+ "smart_contracts_solidity": [
+  "Solidity programming language"
+ ],
+ "smith_waterman": [
+  "local alignment algorithm",
+  "local sequence alignment"
+ ],
+ "smt_solvers": [
+  "satisfiability modulo theories"
+ ],
+ "sn_as_graphs": [
+  "social graph"
+ ],
+ "sn_data_bias": [
+  "sampling bias"
+ ],
+ "social_learning": [
+  "observational learning"
+ ],
+ "social_network_security": [
+  "social media privacy",
+  "social media security"
+ ],
+ "socket_programming": [
+  "Berkeley sockets",
+  "sockets API"
+ ],
+ "soft_margin_svm": [
+  "C-SVC",
+  "support vector classifier"
+ ],
+ "softmax_multiclass": [
+  "multinomial logistic regression",
+  "softmax regression"
+ ],
+ "software_architecture_styles": [
+  "architectural patterns"
+ ],
+ "software_estimation": [
+  "constructive cost model",
+  "effort estimation"
+ ],
+ "software_hardware_tools": [
+  "forensic hardware tools",
+  "forensic toolkits"
+ ],
+ "software_reliability": [
+  "mean time to failure"
+ ],
+ "soldering": [
+  "soft soldering"
+ ],
+ "sop_pos_forms": [
+  "Product of sums",
+  "Sum of products"
+ ],
+ "space_complexity": [
+  "Auxiliary space",
+  "Memory complexity"
+ ],
+ "span_linear_independence": [
+  "Generating set",
+  "Linear dependence"
+ ],
+ "sparc_arm": [
+  "ARM architecture",
+  "SPARC architecture"
+ ],
+ "spark": [
+  "Apache Spark"
+ ],
+ "spark_core_rdds": [
+  "RDD",
+  "resilient distributed datasets"
+ ],
+ "spark_mllib": [
+  "MLlib",
+  "Spark machine learning library"
+ ],
+ "spark_sql_dataframes": [
+  "DataFrame API",
+  "Spark SQL"
+ ],
+ "spark_streaming": [
+  "DStreams",
+  "micro-batch stream processing"
+ ],
+ "sparse_regularization": [
+  "sparsity-promoting regularization"
+ ],
+ "spatial_temporal_mining": [
+  "spatio-temporal data mining"
+ ],
+ "spectral_clustering": [
+  "spectral community detection"
+ ],
+ "spectral_partitioning": [
+  "spectral bisection"
+ ],
+ "spectroscopic_elucidation": [
+  "structure determination"
+ ],
+ "spelling_correction": [
+  "spell checking"
+ ],
+ "splay_trees": [
+  "Self-adjusting binary search tree"
+ ],
+ "split_criteria": [
+  "impurity measures",
+  "node impurity"
+ ],
+ "spread_spectrum": [
+  "direct sequence spread spectrum",
+  "frequency hopping spread spectrum"
+ ],
+ "sqa": [
+  "quality assurance",
+  "software quality assurance"
+ ],
+ "sql_aggregation": [
+  "aggregate functions",
+  "COUNT SUM AVG"
+ ],
+ "sql_ddl": [
+  "data definition language",
+  "DDL"
+ ],
+ "sql_dml": [
+  "data manipulation language",
+  "DML"
+ ],
+ "sql_functions_procedures": [
+  "stored procedures",
+  "stored routines"
+ ],
+ "sql_indexing": [
+  "CREATE INDEX",
+  "database index"
+ ],
+ "sql_joins": [
+  "INNER JOIN",
+  "table joins"
+ ],
+ "sql_select_where": [
+  "filtering rows",
+  "SELECT statement"
+ ],
+ "sql_subqueries": [
+  "nested queries",
+  "subselects"
+ ],
+ "sql_views": [
+  "database views",
+  "virtual tables"
+ ],
+ "srs_specification": [
+  "software requirements specification"
+ ],
+ "ssa_form": [
+  "SSA"
+ ],
+ "ssid_channels_beacons": [
+  "network name",
+  "wireless channels"
+ ],
+ "stable_matching": [
+  "Gale-Shapley algorithm",
+  "stable marriage problem"
+ ],
+ "stack_applications": [
+  "Reverse Polish notation",
+  "Shunting-yard algorithm"
+ ],
+ "stack_implementations": [
+  "Array-based stack",
+  "Linked-list stack"
+ ],
+ "stack_operations": [
+  "LIFO",
+  "Push and pop"
+ ],
+ "stacking_voting": [
+  "ensemble voting",
+  "stacked generalization"
+ ],
+ "stan_programming": [
+  "CmdStan",
+  "RStan",
+  "Stan language"
+ ],
+ "star_snowflake_schema": [
+  "dimensional modelling",
+  "multidimensional schema"
+ ],
+ "state_space_kalman": [
+  "Kalman filtering",
+  "linear dynamical system"
+ ],
+ "state_space_tree": [
+  "backtracking tree"
+ ],
+ "statement_of_purpose": [
+  "Personal statement",
+  "SOP"
+ ],
+ "static_dynamic_scoping": [
+  "lexical scoping"
+ ],
+ "static_dynamic_typing": [
+  "type checking"
+ ],
+ "static_indeterminacy": [
+  "degree of indeterminacy",
+  "redundant constraints"
+ ],
+ "static_members": [
+  "class variables",
+  "static fields"
+ ],
+ "statistical_outliers": [
+  "model-based outlier detection"
+ ],
+ "stemming_lemmatization": [
+  "lemmatization"
+ ],
+ "step_counting": [
+  "Operation counting",
+  "Step count"
+ ],
+ "stereo_regio_chemistry": [
+  "stereoselectivity and regioselectivity"
+ ],
+ "stochastic_block_model": [
+  "SBM"
+ ],
+ "stochastic_gradient_descent": [
+  "SGD"
+ ],
+ "stopword_removal": [
+  "stop word filtering",
+  "stopword filtering"
+ ],
+ "storage_formats": [
+  "evidence file formats",
+  "forensic image formats"
+ ],
+ "story_points_estimation": [
+  "planning poker",
+  "relative estimation"
+ ],
+ "strassen_matrix_multiplication": [
+  "Strassen's algorithm"
+ ],
+ "stream_cipher_basics": [
+  "keystream cipher",
+  "Vernam cipher"
+ ],
+ "streaming_protocols": [
+  "adaptive bitrate streaming"
+ ],
+ "stress_strain_relation": [
+  "Hooke's law"
+ ],
+ "strings_languages": [
+  "string operations"
+ ],
+ "structural_hazards": [
+  "resource conflicts",
+  "resource hazards"
+ ],
+ "structural_induction_recursion": [
+  "inductive definitions"
+ ],
+ "structural_pr": [
+  "syntactic pattern recognition"
+ ],
+ "structure_charts": [
+  "structured design",
+  "Yourdon structured design"
+ ],
+ "structure_databases": [
+  "Protein Data Bank",
+  "Structural Classification of Proteins"
+ ],
+ "structure_determination": [
+  "experimental structure determination",
+  "protein structure determination"
+ ],
+ "structure_visualization_modelling": [
+  "comparative modelling",
+  "homology modeling",
+  "protein structure visualization"
+ ],
+ "structured_prediction": [
+  "conditional random fields",
+  "structured output prediction"
+ ],
+ "substitution_method": [
+  "guess and verify"
+ ],
+ "sum_of_squares_partition": [
+  "ANOVA decomposition",
+  "SS decomposition"
+ ],
+ "sum_product_rules": [
+  "rule of product",
+  "rule of sum"
+ ],
+ "summarisation_precis": [
+  "Precis writing",
+  "Summary writing"
+ ],
+ "superpipelining": [
+  "deep pipelining",
+  "super-pipelined processor"
+ ],
+ "superposition": [
+  "linear superposition",
+  "quantum superposition"
+ ],
+ "superposition_source_transformation": [
+  "Source conversion",
+  "Superposition theorem"
+ ],
+ "superscalar": [
+  "multiple instruction issue",
+  "multiple issue processor"
+ ],
+ "support_confidence_lift": [
+  "minimum support and confidence"
+ ],
+ "surface_development": [
+  "pattern development",
+  "surface unfolding"
+ ],
+ "surface_modelling": [
+  "bicubic patches"
+ ],
+ "svm_text": [
+  "support vector machine",
+  "SVM classifier"
+ ],
+ "swarm_principles": [
+  "swarm behavior"
+ ],
+ "symbol_tables": [
+  "identifier table",
+  "name table"
+ ],
+ "symmetric_crypto_basics": [
+  "AES",
+  "secret key cryptography"
+ ],
+ "symmetry_breaking": [
+  "Cole-Vishkin algorithm"
+ ],
+ "sysadmin_network_scripts": [
+  "cron jobs",
+  "sysadmin scripts"
+ ],
+ "system_calls_dual_mode": [
+  "privileged mode",
+  "syscalls"
+ ],
+ "tangent_plane_normal": [
+  "Normal line",
+  "Tangent plane equation"
+ ],
+ "taylor_two_var": [
+  "Multivariable Taylor expansion",
+  "Second-order Taylor expansion"
+ ],
+ "tcp_congestion_control": [
+  "additive increase multiplicative decrease",
+  "TCP congestion avoidance"
+ ],
+ "tcp_connection_management": [
+  "connection setup",
+  "TCP handshake"
+ ],
+ "tcp_flow_control": [
+  "advertised window",
+  "rwnd"
+ ],
+ "tdd": [
+  "red green refactor"
+ ],
+ "team_structures": [
+  "team topologies"
+ ],
+ "tenses": [
+  "Verb tenses"
+ ],
+ "tensors_vectorization": [
+  "tensor basics"
+ ],
+ "test_normal_mean": [
+  "t-test",
+  "Z-test"
+ ],
+ "testing_levels": [
+  "V model testing"
+ ],
+ "text_apriori": [
+  "Apriori algorithm for text",
+  "frequent itemset mining for documents"
+ ],
+ "text_classification_methods": [
+  "document classification",
+  "text categorization"
+ ],
+ "text_cleaning": [
+  "data cleansing for text",
+  "text data cleaning"
+ ],
+ "text_clustering_methods": [
+  "document clustering",
+  "topic modeling"
+ ],
+ "text_data_collection": [
+  "text corpus acquisition",
+  "text data gathering"
+ ],
+ "text_frequent_patterns": [
+  "association rule mining for text"
+ ],
+ "text_mining_challenges": [
+  "text analytics challenges",
+  "text mining difficulties"
+ ],
+ "text_mining_intro": [
+  "text analytics",
+  "text data mining"
+ ],
+ "text_normalization": [
+  "text canonicalisation",
+  "unicode normalisation"
+ ],
+ "text_processing_tools": [
+  "grep sed awk",
+  "stream editing"
+ ],
+ "text_summarization": [
+  "automatic summarization",
+  "document summarization"
+ ],
+ "text_tokenization": [
+  "tokenization"
+ ],
+ "tf_idf": [
+  "term frequency inverse document frequency",
+  "tf idf weighting"
+ ],
+ "tfidf_vectors": [
+  "term frequency inverse document frequency",
+  "TFIDF"
+ ],
+ "thevenin_norton": [
+  "Norton equivalent circuit",
+  "Thevenin equivalent circuit"
+ ],
+ "thread_synchronization": [
+  "multithreaded synchronization",
+  "thread sync"
+ ],
+ "threads_vs_processes": [
+  "lightweight processes"
+ ],
+ "threat_attack_taxonomy": [
+  "security attack classes",
+  "threat categories"
+ ],
+ "three_address_code": [
+  "3AC",
+  "TAC"
+ ],
+ "three_phase_circuits": [
+  "Three-phase power",
+  "Two-wattmeter method"
+ ],
+ "thresholding_region_segmentation": [
+  "Otsu's method"
+ ],
+ "time_dilation_length_contraction": [
+  "Lorentz contraction"
+ ],
+ "time_space_complexity_tm": [
+  "TM running time",
+  "TM space usage"
+ ],
+ "timecodes_sync": [
+  "media synchronization"
+ ],
+ "titrations": [
+  "volumetric analysis"
+ ],
+ "tkip_ccmp": [
+  "Counter Mode CBC-MAC Protocol",
+  "Temporal Key Integrity Protocol"
+ ],
+ "tlb": [
+  "page table cache",
+  "translation lookaside buffer"
+ ],
+ "tls_handshake_detail": [
+  "SSL handshake",
+  "Transport Layer Security"
+ ],
+ "tls_vpn": [
+  "SSL",
+  "Transport Layer Security",
+  "virtual private network"
+ ],
+ "tm_enumerators": [
+  "Turing enumerator"
+ ],
+ "tm_variants": [
+  "multitape TM",
+  "NTM"
+ ],
+ "tokenization_bpe": [
+  "byte pair encoding"
+ ],
+ "tokenization_normalization": [
+  "text normalization"
+ ],
+ "tokens_lexemes_patterns": [
+  "token classes",
+  "tokenization"
+ ],
+ "tool_validation": [
+  "forensic tool testing",
+  "forensic tool verification"
+ ],
+ "topic_models_lda": [
+  "latent Dirichlet allocation",
+  "topic modeling"
+ ],
+ "topological_sort": [
+  "DAG ordering",
+  "Kahn algorithm",
+  "Topological ordering"
+ ],
+ "torsion_circular_shafts": [
+  "twisting of shafts"
+ ],
+ "total_unimodularity": [
+  "TU matrices",
+  "TU matrix"
+ ],
+ "train_test_split_cv": [
+  "CV",
+  "holdout validation"
+ ],
+ "transfer_learning_vision": [
+  "fine tuning",
+  "pretrained networks"
+ ],
+ "transformer_blocks": [
+  "transformer layer"
+ ],
+ "transforms_2d": [
+  "2D affine transformations",
+  "2D geometric transformations"
+ ],
+ "transforms_3d": [
+  "3D affine transformations",
+  "3D geometric transformations"
+ ],
+ "transient_response": [
+  "Transient analysis"
+ ],
+ "translation_schemes": [
+  "SDT"
+ ],
+ "transmission_media": [
+  "physical media",
+  "wired and wireless media"
+ ],
+ "transportation_problem": [
+  "Hitchcock problem",
+  "transportation model"
+ ],
+ "travelling_salesman": [
+  "traveling salesman problem",
+  "TSP"
+ ],
+ "tree_from_traversals": [
+  "Reconstructing a binary tree",
+  "Tree reconstruction"
+ ],
+ "tree_pruning": [
+  "cost complexity pruning"
+ ],
+ "tree_terminology": [
+  "Tree terms",
+  "Tree vocabulary"
+ ],
+ "trees_properties": [
+  "acyclic connected graph"
+ ],
+ "true_shape_of_section": [
+  "true shape"
+ ],
+ "truss_method_of_joints": [
+  "pin-jointed truss analysis"
+ ],
+ "truss_method_of_sections": [
+  "Ritter's method"
+ ],
+ "ts_components_stationarity": [
+  "stationary process",
+  "time series decomposition"
+ ],
+ "ts_feature_windows": [
+  "lag features",
+  "windowed features"
+ ],
+ "ts_imputation": [
+  "time series gap filling"
+ ],
+ "ts_neural_models": [
+  "neural network forecasting",
+  "PNN"
+ ],
+ "ts_outliers_anomalies": [
+  "temporal anomaly detection"
+ ],
+ "tsp_as_lp": [
+  "travelling salesman problem",
+  "travelling salesperson problem",
+  "TSP"
+ ],
+ "turing_machine_basics": [
+  "single-tape Turing machine",
+  "TM"
+ ],
+ "type_checking": [
+  "static type checking",
+  "type coercion"
+ ],
+ "uas_history_components": [
+  "UAS components",
+  "UAV components"
+ ],
+ "udp": [
+  "user datagram protocol"
+ ],
+ "ujt": [
+  "Double-base diode"
+ ],
+ "uml_class_diagrams": [
+  "UML diagrams"
+ ],
+ "unification": [
+  "MGU",
+  "most general unifier"
+ ],
+ "uniform_cost_search": [
+  "lowest-cost-first search",
+  "UCS"
+ ],
+ "uniform_exponential": [
+  "Continuous uniform distribution"
+ ],
+ "universal_tm": [
+  "UTM"
+ ],
+ "unix_filesystem_basics": [
+  "chmod",
+  "file permissions"
+ ],
+ "unrestricted_grammars": [
+  "phrase structure grammar",
+  "type 0 grammar"
+ ],
+ "use_case_modeling": [
+  "use case diagrams"
+ ],
+ "vae_variants": [
+  "advanced variational autoencoders"
+ ],
+ "vanishing_exploding_gradients": [
+  "He initialisation",
+  "Xavier initialisation"
+ ],
+ "var_models": [
+  "VAR",
+  "vector autoregression"
+ ],
+ "variable_mass_systems": [
+  "rocket equation",
+  "Tsiolkovsky equation"
+ ],
+ "variation_of_parameters": [
+  "Lagrange method"
+ ],
+ "vector_space_axioms": [
+  "Subspace test"
+ ],
+ "vehicular_iot": [
+  "connected vehicles",
+  "V2X"
+ ],
+ "verilog_modules_structural": [
+  "gate-level modeling"
+ ],
+ "verilog_sequential_fsm": [
+  "Verilog FSM"
+ ],
+ "verilog_testbench": [
+  "test bench",
+  "test fixture"
+ ],
+ "version_control_git": [
+  "source control",
+  "VCS"
+ ],
+ "vertex_colouring": [
+  "chromatic number",
+  "graph colouring"
+ ],
+ "vertex_cover_2_approx": [
+  "maximal matching approximation"
+ ],
+ "vertex_edge_connectivity": [
+  "articulation points",
+  "k-connectivity"
+ ],
+ "very_busy_expressions": [
+  "anticipated expressions"
+ ],
+ "video_compression_mpeg": [
+  "AVC",
+  "motion-compensated video coding"
+ ],
+ "video_representation": [
+  "digital video"
+ ],
+ "viewing_transformation": [
+  "camera transformation",
+  "view transformation",
+  "window to viewport transformation"
+ ],
+ "virtualization_basics": [
+  "virtual machines",
+  "VM"
+ ],
+ "vlans": [
+  "virtual LAN",
+  "virtual local area network"
+ ],
+ "vliw": [
+  "very long instruction word"
+ ],
+ "vm_forensics": [
+  "virtual machine forensics",
+  "VM artifacts"
+ ],
+ "von_neumann_components": [
+  "stored-program concept",
+  "Von Neumann architecture"
+ ],
+ "vr_ar_basics": [
+  "AR",
+  "VR"
+ ],
+ "vv_strategies": [
+  "V&V"
+ ],
+ "wallets_keys": [
+  "crypto wallet",
+  "key management"
+ ],
+ "wave_equation": [
+  "d'Alembert equation"
+ ],
+ "wavefunction_expectation": [
+  "expectation value"
+ ],
+ "waves_2d_3d": [
+  "multidimensional waves"
+ ],
+ "weak_strong_duality": [
+  "LP duality theorem"
+ ],
+ "web_search_link_analysis": [
+  "hyperlink analysis",
+  "link-based ranking"
+ ],
+ "web_vulnerabilities": [
+  "cross site request forgery",
+  "cross site scripting"
+ ],
+ "wedge_screw_friction": [
+  "square thread friction",
+  "wedge friction"
+ ],
+ "weight_penalties": [
+  "L2 regularisation",
+  "lasso regularisation",
+  "weight decay"
+ ],
+ "wep_weaknesses": [
+  "WEP vulnerabilities",
+  "Wired Equivalent Privacy"
+ ],
+ "wifi_dos_attacks": [
+  "Wi-Fi denial of service",
+  "WLAN DoS"
+ ],
+ "wifi_for_iot": [
+  "IEEE 802.11",
+  "WLAN"
+ ],
+ "wifi_frame_structure": [
+  "802.11 frame format",
+  "MAC frame format"
+ ],
+ "wifi_standards": [
+  "802.11 standards",
+  "Wi-Fi standards",
+  "WLAN standards"
+ ],
+ "windowing_clipping": [
+  "Cohen Sutherland algorithm",
+  "line clipping",
+  "Sutherland Hodgman algorithm"
+ ],
+ "windows_registry": [
+  "registry artifacts",
+  "registry forensics"
+ ],
+ "wishart_distribution": [
+  "matrix chi-square distribution"
+ ],
+ "wlan_components": [
+  "wireless LAN hardware"
+ ],
+ "wlan_services": [
+  "802.11 services",
+  "distribution system services"
+ ],
+ "wlan_topologies": [
+  "infrastructure mode",
+  "wireless network topologies"
+ ],
+ "wood_pattern_making": [
+  "pattern allowances",
+  "wooden pattern"
+ ],
+ "word2vec": [
+  "continuous bag of words",
+  "skip-gram model"
+ ],
+ "word_embeddings": [
+  "distributed word representations",
+  "word embedding vectors",
+  "word vectors"
+ ],
+ "wpa_wpa2_psk": [
+  "pre-shared key Wi-Fi security",
+  "WPA2 personal"
+ ],
+ "yacc_bison": [
+  "GNU Bison",
+  "parser generator"
+ ],
+ "z_buffer": [
+  "depth buffer",
+  "depth buffering",
+  "Z buffering"
+ ],
+ "zeroth_first_law": [
+  "first law of thermodynamics",
+  "zeroth law of thermodynamics"
+ ],
+ "zipf_heaps_laws": [
+  "vocabulary growth law"
+ ],
+ "zookeeper": [
+  "Apache ZooKeeper",
+  "distributed coordination service",
+  "ZK"
+ ]
+}

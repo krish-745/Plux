@@ -1,0 +1,3704 @@
+{
+ "stems": [
+  {
+   "id": "q_mex32_ese2025_0e5c0b_s1",
+   "from_source": "src_0e5c0bc8594a",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_s13",
+   "from_source": "src_2fb50a547b09",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex32_quiz_38bfae_s1",
+   "from_source": "src_38bfae052452",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_s21",
+   "from_source": "src_94ddf3cb1618",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_s22",
+   "from_source": "src_94ddf3cb1618",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex32_mse2025_b86de1_s5",
+   "from_source": "src_b86de1310000",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_s23",
+   "from_source": "src_e9620befe46c",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex32_ese2023_0c7728_1",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0c77283321ad",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2023_0c7728_2",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0c77283321ad",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bode_diagram_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2023_0c7728_5",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0c77283321ad",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "instrument_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2023_0c7728_7",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0c77283321ad",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "natural_frequencies_mode_shapes",
+     "w": 0.4
+    },
+    {
+     "skill": "modal_matrix_decoupling",
+     "w": 0.3
+    },
+    {
+     "skill": "normal_mode_summation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2023_0c7728_8",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0c77283321ad",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "routh_hurwitz_relative_stability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2023_0c7728_9",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0c77283321ad",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2025_0e5c0b_1_i",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0e5c0bc8594a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(i)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_ese2025_0e5c0b_s1",
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.6
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2025_0e5c0b_1_ii",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0e5c0bc8594a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(ii)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_ese2025_0e5c0b_s1",
+   "tests": [
+    {
+     "skill": "controllability_test",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2025_0e5c0b_1_iii",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0e5c0bc8594a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(iii)",
+   "marks": 4,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_ese2025_0e5c0b_s1",
+   "tests": [
+    {
+     "skill": "routh_hurwitz_relative_stability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2025_0e5c0b_2",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0e5c0bc8594a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.5
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2025_0e5c0b_3",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0e5c0bc8594a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nyquist_stability_criterion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2025_0e5c0b_4",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0e5c0bc8594a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bode_diagram_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2025_0e5c0b_5",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0e5c0bc8594a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "state_space_model_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2025_0e5c0b_6",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0e5c0bc8594a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_ese2025_0e5c0b_7",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_0e5c0bc8594a",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "natural_frequencies_mode_shapes",
+     "w": 0.6
+    },
+    {
+     "skill": "stiffness_matrix_multi_dof",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_2",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_3",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "routh_hurwitz_relative_stability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_4",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nyquist_stability_criterion",
+     "w": 0.6
+    },
+    {
+     "skill": "bode_diagram_construction",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_5",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nyquist_stability_criterion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_6",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "routh_hurwitz_relative_stability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_7",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bode_diagram_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_8",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bode_diagram_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_9",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lead_lag_compensator_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_10",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bode_diagram_construction",
+     "w": 0.6
+    },
+    {
+     "skill": "lead_lag_compensator_design",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_11",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_12",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_13_a",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "13(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_2fb50a_s13",
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_13_b",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "13(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_2fb50a_s13",
+   "tests": [
+    {
+     "skill": "routh_hurwitz_relative_stability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_13_d",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "13(d)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_2fb50a_s13",
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_14",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "14",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_15",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "15",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_16",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "16",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_17",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "17",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 0.7
+    },
+    {
+     "skill": "routh_hurwitz_relative_stability",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_18",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "18",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "natural_frequencies_mode_shapes",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_mode_summation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_19",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "19",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "modal_matrix_decoupling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_20",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "20",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 0.5
+    },
+    {
+     "skill": "natural_frequencies_mode_shapes",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_21",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "21",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "flexibility_matrix_multi_dof",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_22",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "22",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coordinate_coupling_two_dof",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_23",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "23",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "natural_frequencies_mode_shapes",
+     "w": 0.6
+    },
+    {
+     "skill": "stiffness_matrix_multi_dof",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_24",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "24",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "natural_frequencies_mode_shapes",
+     "w": 0.7
+    },
+    {
+     "skill": "stiffness_matrix_multi_dof",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_25",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "25",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "normal_mode_summation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_26",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "26",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "natural_frequencies_mode_shapes",
+     "w": 0.6
+    },
+    {
+     "skill": "stiffness_matrix_multi_dof",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_27",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "27",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "coupled_oscillations_normal_modes",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_mode_summation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_28",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "28",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "state_space_model_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_quiz_38bfae_1_i",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_38bfae052452",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(i)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_quiz_38bfae_s1",
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_quiz_38bfae_1_ii",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_38bfae052452",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(ii)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_quiz_38bfae_s1",
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_quiz_38bfae_1_iii",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_38bfae052452",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1(iii)",
+   "marks": null,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_quiz_38bfae_s1",
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_quiz_38bfae_2",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_38bfae052452",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 10,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_quiz_38bfae_3",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_38bfae052452",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3",
+   "marks": 2,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "block_diagram_signal_flow",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_quiz_3b04f8_1",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_3b04f86b03c9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_quiz_3b04f8_2",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_3b04f86b03c9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 2,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pi_pd_controller_design",
+     "w": 0.6
+    },
+    {
+     "skill": "bode_diagram_construction",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_quiz_3b04f8_3",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_3b04f86b03c9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3",
+   "marks": 3,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "root_locus_construction",
+     "w": 0.5
+    },
+    {
+     "skill": "lead_lag_compensator_design",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_quiz_3b04f8_4",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_3b04f86b03c9",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4",
+   "marks": 4,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_1",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.5
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_2",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_3",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vibration_isolation_transmissibility",
+     "w": 0.5
+    },
+    {
+     "skill": "magnification_amplitude_phase_plots",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_4",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.5
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_5",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_6",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "instrument_transfer_function",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_7",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_8",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "magnification_amplitude_phase_plots",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_9",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_10",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "block_diagram_signal_flow",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_11",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "instrument_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_12",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "state_space_model_representation",
+     "w": 0.6
+    },
+    {
+     "skill": "block_diagram_signal_flow",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_13",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "13",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "controllability_test",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_14",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "14",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_14b",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "14b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_15",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "15",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.6
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_16",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "16",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_18",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "18",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_20",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "20",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "state_space_stability_eigenvalues",
+     "w": 0.5
+    },
+    {
+     "skill": "state_space_model_representation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_21_i",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "21(i)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_94ddf3_s21",
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_21_ii",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "21(ii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_94ddf3_s21",
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_21_iii",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "21(iii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_94ddf3_s21",
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_21_iv",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "21(iv)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_94ddf3_s21",
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_993f54_1b",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_993f540d7486",
+   "exam": "Other",
+   "year": null,
+   "number": "1b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_993f54_5",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_993f540d7486",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 0.6
+    },
+    {
+     "skill": "magnification_amplitude_phase_plots",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_993f54_6",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_993f540d7486",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "magnification_amplitude_phase_plots",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_993f54_8",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_993f540d7486",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.5
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_993f54_12",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_993f540d7486",
+   "exam": "Other",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vibration_isolation_transmissibility",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_993f54_12b",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_993f540d7486",
+   "exam": "Other",
+   "year": null,
+   "number": "12b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_993f54_17",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_993f540d7486",
+   "exam": "Other",
+   "year": null,
+   "number": "17",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_mse2025_b86de1_1",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_b86de1310000",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vibration_isolation_transmissibility",
+     "w": 0.6
+    },
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_mse2025_b86de1_2",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_b86de1310000",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_mse2025_b86de1_3",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_b86de1310000",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "block_diagram_signal_flow",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_mse2025_b86de1_4",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_b86de1310000",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "state_space_model_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_mse2025_b86de1_5_a",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_b86de1310000",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_mse2025_b86de1_s5",
+   "tests": [
+    {
+     "skill": "state_space_model_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_mse2025_b86de1_5_c",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_b86de1310000",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(c)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_mse2025_b86de1_s5",
+   "tests": [
+    {
+     "skill": "controllability_test",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_mse2025_b86de1_5_d",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_b86de1310000",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(d)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_mse2025_b86de1_s5",
+   "tests": [
+    {
+     "skill": "observability_test",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa1",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA1",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pid_application_control_system",
+     "w": 0.5
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa3",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA3",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vibration_absorber_tuned",
+     "w": 0.7
+    },
+    {
+     "skill": "multi_dof_forced_harmonic",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa4",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA4",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pid_application_control_system",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa5",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA5",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pid_controller_introduction",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa8",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA8",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "system_identification_from_data",
+     "w": 0.6
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa10",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA10",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.6
+    },
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_1",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "zero_order_static_gain",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_2",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "instrument_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_3",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "block_diagram_signal_flow",
+     "w": 0.5
+    },
+    {
+     "skill": "instrument_transfer_function",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_4",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "instrument_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_5",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "instrument_transfer_function",
+     "w": 0.5
+    },
+    {
+     "skill": "state_space_model_representation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_7",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "first_order_time_constant",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_9",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "instrument_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_11",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "block_diagram_signal_flow",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_14",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "14",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pid_controller_introduction",
+     "w": 0.5
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_15",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "15",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "block_diagram_signal_flow",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_16",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "16",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "block_diagram_signal_flow",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_m2",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "M2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pid_controller_introduction",
+     "w": 0.6
+    },
+    {
+     "skill": "state_space_model_representation",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_2",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.6
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_4",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_5",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "magnification_amplitude_phase_plots",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_6",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "magnification_amplitude_phase_plots",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_7",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "shaft_whirling_critical_speed",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_8",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_9",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.5
+    },
+    {
+     "skill": "magnification_amplitude_phase_plots",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_10",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vibration_isolation_transmissibility",
+     "w": 0.5
+    },
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_11",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "11",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vibration_isolation_transmissibility",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_12",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 0.6
+    },
+    {
+     "skill": "free_vibration_damping",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_13",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "13",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vibration_isolation_transmissibility",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_14",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "14",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_15",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "15",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_16",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "16",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "instrument_transfer_function",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_17",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "17",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "second_order_natural_damping",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_18",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "18",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_19",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "19",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_20",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "20",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "state_space_model_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_23_a",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "23(a)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_tutorial_e9620b_s23",
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_23_c",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "23(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_tutorial_e9620b_s23",
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_ff7b94_1",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_ff7b949896bf",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "second_order_natural_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_ff7b94_2",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_ff7b949896bf",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_vibration_damping",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_ff7b94_3",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_ff7b949896bf",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "instrument_transfer_function",
+     "w": 0.6
+    },
+    {
+     "skill": "motion_sensor_transfer_functions",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_ff7b94_4",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_ff7b949896bf",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "state_space_model_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_ff7b94_6",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_ff7b949896bf",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sdof_forced_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_ff7b94_7",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_ff7b949896bf",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "instrument_transfer_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex32_other_ff7b94_8",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_ff7b949896bf",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "first_order_time_constant",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex32_assignment_2fb50a_1",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "steady-state error for a ramp input"
+  },
+  {
+   "id": "q_mex32_assignment_2fb50a_13_c",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_2fb50a547b09",
+   "exam": "Assignment",
+   "year": null,
+   "number": "13(c)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_2fb50a_s13",
+   "missing": "static velocity error constant Kv"
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_17",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "17",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "steady-state error for step, ramp and parabolic inputs"
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_19",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "19",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "system type and steady-state error constants"
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_22_i",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "22(i)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_94ddf3_s22",
+   "missing": "system type and steady-state error"
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_22_ii",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "22(ii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_94ddf3_s22",
+   "missing": "steady-state error for step and ramp inputs"
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_22_iii",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "22(iii)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_94ddf3_s22",
+   "missing": "steady-state ramp error constant for a minimum gain"
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_22_iv",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "22(iv)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_assignment_94ddf3_s22",
+   "missing": "steady-state ramp error under load disturbance"
+  },
+  {
+   "id": "q_mex32_assignment_94ddf3_23",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_94ddf3cb1618",
+   "exam": "Assignment",
+   "year": null,
+   "number": "23",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "steady-state error from the final value theorem and system type"
+  },
+  {
+   "id": "q_mex32_mse2025_b86de1_5_b",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_b86de1310000",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_mse2025_b86de1_s5",
+   "missing": "transfer matrix from a state-space model"
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa2",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA2",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "admittance control with viscoelastic bracing straps"
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa6",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA6",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "metaheuristic path planning for mobile robots"
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa7",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA7",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "physics-informed neural networks for inverse dynamics"
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa9",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA9",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "machine learning for musculoskeletal kinematics"
+  },
+  {
+   "id": "q_mex32_assignment2025_b8cbd4_pa11",
+   "course_id": "MEX32",
+   "source_kind": "assignment",
+   "from_source": "src_b8cbd4de40ce",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "PA11",
+   "marks": null,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "kinematics and inverse dynamics simulation of an exoskeleton"
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_6",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "equivalent inertia and damping of a geared system"
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_8",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Simulink models of pneumatic and hydraulic systems"
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_10",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "physical realizability of transfer functions"
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_12",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "12",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "static error constants of unity feedback systems"
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_13",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "13",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "static error constants of unity feedback systems"
+  },
+  {
+   "id": "q_mex32_tutorial_d5d2b0_m1",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_d5d2b0256a8e",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "M1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "time response of a transfer function in MATLAB"
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_1",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "equations of motion of mechanical systems"
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_3",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "force-voltage electrical analogy"
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_21",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "21",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Coulomb friction stick-slip in a spring-mass system"
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_22",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "22",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "transcendental characteristic equation roots"
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_23_b",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "23(b)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex32_tutorial_e9620b_s23",
+   "missing": "large-amplitude nonlinear pendulum period"
+  },
+  {
+   "id": "q_mex32_tutorial_e9620b_24",
+   "course_id": "MEX32",
+   "source_kind": "tutorial",
+   "from_source": "src_e9620befe46c",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "24",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Van der Pol nonlinear oscillator"
+  },
+  {
+   "id": "q_mex32_other_ff7b94_5",
+   "course_id": "MEX32",
+   "source_kind": "pyq",
+   "from_source": "src_ff7b949896bf",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "realizability: transfer function with more zeros than poles"
+  }
+ ]
+}

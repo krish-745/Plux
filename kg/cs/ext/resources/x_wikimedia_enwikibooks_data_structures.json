@@ -1,0 +1,286 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_data_structures",
+  "name": "Wikibooks: Data Structures",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Data_Structures"
+ },
+ "resources": [
+  {
+   "id": "r_8ea9837faaaa",
+   "title": "Data Structures/Arrays",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Arrays",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8ea9837faaaa",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9e2eabfc850",
+   "title": "Data Structures/LinkedLists",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/LinkedLists",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f9e2eabfc850",
+   "covers": [
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.6
+    },
+    {
+     "skill": "c_malloc_calloc",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f28db3b6189c",
+   "title": "Data Structures/Singly Linked Lists",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Singly_Linked_Lists",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f28db3b6189c",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77c0775862a2",
+   "title": "Data Structures/Graphs",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Graphs",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_77c0775862a2",
+   "covers": [
+    {
+     "skill": "graph_terminology",
+     "w": 0.6
+    },
+    {
+     "skill": "graph_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32fedb2f48f7",
+   "title": "Data Structures/Stacks and Queues",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Stacks_and_Queues",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_32fedb2f48f7",
+   "covers": [
+    {
+     "skill": "stack_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_605315cb59db",
+   "title": "Data Structures/Min and Max Heaps",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Min_and_Max_Heaps",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_605315cb59db",
+   "covers": [
+    {
+     "skill": "binary_heap",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4583ea5572b2",
+   "title": "Data Structures/Sets",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Sets",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4583ea5572b2",
+   "covers": [
+    {
+     "skill": "x_hashmap_hashset",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_structures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_042a80e39ba1",
+   "title": "Data Structures/Asymptotic Notation",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Asymptotic_Notation",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_042a80e39ba1",
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.6
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a1f16428254",
+   "title": "Data Structures/List Structures",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/List_Structures",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3a1f16428254",
+   "covers": [
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e33e8f3063bc",
+   "title": "Data Structures/Trees",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Trees",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e33e8f3063bc",
+   "covers": [
+    {
+     "skill": "tree_terminology",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8344274a03c",
+   "title": "Data Structures/Hash Tables",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Hash_Tables",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a8344274a03c",
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "separate_chaining",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7084a798028",
+   "title": "Data Structures/Tree Axioms",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Tree_Axioms",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c7084a798028",
+   "covers": [
+    {
+     "skill": "tree_terminology",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b434469a1b8",
+   "title": "Data Structures/Algorithm Implementations",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikibooks.org/wiki/Data_Structures/Algorithm_Implementations",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9b434469a1b8",
+   "covers": [
+    {
+     "skill": "merge_sort",
+     "w": 0.5
+    },
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

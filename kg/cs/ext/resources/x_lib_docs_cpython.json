@@ -1,0 +1,110 @@
+{
+ "course": {
+  "id": "x_lib_docs_cpython",
+  "name": "Python tutorial (docs.python.org)",
+  "url": null,
+  "licence": null,
+  "item": "lib_docs:cpython"
+ },
+ "resources": [
+  {
+   "id": "r_e322d827e777",
+   "title": "classes",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/classes.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_e322d827e777",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.5
+    },
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d0ca7d818cf",
+   "title": "controlflow",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/controlflow.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_3d0ca7d818cf",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f1a618b4c6a",
+   "title": "datastructures",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/datastructures.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_5f1a618b4c6a",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_091ac1cde4f3",
+   "title": "inputoutput",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/inputoutput.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_091ac1cde4f3",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf1674daf956",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/introduction.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_cf1674daf956",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

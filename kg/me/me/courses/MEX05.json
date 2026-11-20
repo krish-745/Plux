@@ -1,0 +1,331 @@
+{
+ "course_id": "MEX05",
+ "course_name": "Dynamics",
+ "course_type": "Core",
+ "semester": 3,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "kinematics_of_particles",
+   "name": "Kinematics of particles",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "rectilinear_motion_kinematics",
+     "name": "Rectilinear motion: displacement, velocity and acceleration against time",
+     "source": "syllabus"
+    },
+    {
+     "id": "curvilinear_rectangular_components",
+     "name": "Curvilinear motion in rectangular components",
+     "source": "syllabus",
+     "requires": [
+      "rectilinear_motion_kinematics"
+     ]
+    },
+    {
+     "id": "normal_tangential_components",
+     "name": "Normal and tangential components of acceleration",
+     "source": "syllabus",
+     "requires": [
+      "rectilinear_motion_kinematics"
+     ]
+    },
+    {
+     "id": "polar_cylindrical_motion",
+     "name": "Velocity and acceleration in polar and cylindrical coordinates",
+     "source": "syllabus",
+     "requires": [
+      "orthogonal_coordinates"
+     ]
+    },
+    {
+     "id": "spherical_space_curvilinear_motion",
+     "name": "Motion in spherical coordinates and space curvilinear motion",
+     "source": "syllabus",
+     "requires": [
+      "polar_cylindrical_motion"
+     ]
+    },
+    {
+     "id": "relative_motion_particles",
+     "name": "Relative motion of two particles",
+     "source": "syllabus",
+     "requires": [
+      "rectilinear_motion_kinematics"
+     ]
+    },
+    {
+     "id": "constrained_motion_particles",
+     "name": "Constrained motion of connected particles",
+     "source": "syllabus",
+     "requires": [
+      "relative_motion_particles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinetics_of_particles",
+   "name": "Kinetics of particles",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "particle_newton_second_law",
+     "name": "Newton's second law: force, mass and acceleration of a particle",
+     "source": "syllabus",
+     "requires": [
+      "free_body_diagrams"
+     ]
+    },
+    {
+     "id": "work_variable_force_power",
+     "name": "Work done by a variable force and power",
+     "source": "syllabus",
+     "requires": [
+      "particle_newton_second_law"
+     ]
+    },
+    {
+     "ref": "work_energy_conservation"
+    },
+    {
+     "id": "impulse_momentum_particle",
+     "name": "Impulse and linear momentum of a particle",
+     "source": "syllabus",
+     "requires": [
+      "particle_newton_second_law"
+     ]
+    },
+    {
+     "id": "impact_restitution",
+     "name": "Direct central impact and the coefficient of restitution",
+     "source": "syllabus",
+     "requires": [
+      "impulse_momentum_particle"
+     ]
+    },
+    {
+     "ref": "central_force_conservation"
+    }
+   ]
+  },
+  {
+   "id": "kinetics_of_particle_system",
+   "name": "Kinetics of a system of particles",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "system_internal_external_forces",
+     "name": "Internal and external forces on a system of particles",
+     "source": "inferred"
+    },
+    {
+     "ref": "system_of_particles_momentum"
+    },
+    {
+     "id": "linear_momentum_conservation_system",
+     "name": "Conservation of linear momentum for a system of particles",
+     "source": "syllabus",
+     "requires": [
+      "system_internal_external_forces"
+     ]
+    },
+    {
+     "id": "angular_momentum_rate_system",
+     "name": "Rate of change of angular momentum of a system of particles",
+     "source": "inferred",
+     "requires": [
+      "system_internal_external_forces"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "centre_of_gravity_moment_of_inertia",
+   "name": "Center of gravity and moment of inertia",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cg_composite_bodies",
+     "name": "Centre of gravity of thin plates and composite bodies",
+     "source": "syllabus"
+    },
+    {
+     "id": "second_moment_of_mass",
+     "name": "Second moment of mass and moment of inertia about an axis",
+     "source": "syllabus"
+    },
+    {
+     "id": "radius_of_gyration",
+     "name": "Radius of gyration",
+     "source": "syllabus",
+     "requires": [
+      "second_moment_of_mass"
+     ]
+    },
+    {
+     "ref": "moment_of_inertia"
+    },
+    {
+     "id": "product_of_inertia",
+     "name": "Product of inertia of a body",
+     "source": "syllabus",
+     "requires": [
+      "second_moment_of_mass"
+     ]
+    },
+    {
+     "ref": "inertia_tensor_principal_axes"
+    }
+   ]
+  },
+  {
+   "id": "conservation_euler_eulerian_angles",
+   "name": "Potential energy, conservation principles, Euler equations of motion and Eulerian angles",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "potential_energy_conservation",
+     "name": "Potential energy and conservation of mechanical energy",
+     "source": "syllabus",
+     "requires": [
+      "work_energy_conservation"
+     ]
+    },
+    {
+     "id": "conservation_principle_choice",
+     "name": "Choosing energy, linear and angular momentum conservation for a problem",
+     "source": "inferred",
+     "requires": [
+      "potential_energy_conservation",
+      "linear_momentum_conservation_system"
+     ]
+    },
+    {
+     "ref": "euler_equations_rigid"
+    },
+    {
+     "id": "euler_equations_application",
+     "name": "Applying Euler's equations to a rigid body about principal axes",
+     "source": "inferred",
+     "requires": [
+      "euler_equations_rigid"
+     ]
+    },
+    {
+     "id": "eulerian_angles_definition",
+     "name": "Eulerian angles: precession, nutation and spin",
+     "source": "syllabus",
+     "requires": [
+      "angular_velocity_vector"
+     ]
+    },
+    {
+     "id": "eulerian_angles_equations_of_motion",
+     "name": "Equations of motion in Eulerian angles",
+     "source": "syllabus",
+     "requires": [
+      "eulerian_angles_definition",
+      "euler_equations_application"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variational_lagrange_hamilton",
+   "name": "Variational principles, Lagrange's equation and Hamilton's principle",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "variational_principle_intro",
+     "name": "Introduction to variational principles: stationary paths",
+     "source": "syllabus"
+    },
+    {
+     "ref": "generalised_coordinates_phase_space"
+    },
+    {
+     "id": "lagrangian_function",
+     "name": "The Lagrangian: kinetic minus potential energy",
+     "source": "inferred",
+     "requires": [
+      "variational_principle_intro"
+     ]
+    },
+    {
+     "id": "lagrange_equations",
+     "name": "Lagrange's equations of motion for a conservative system",
+     "source": "syllabus",
+     "requires": [
+      "lagrangian_function",
+      "generalised_coordinates_phase_space"
+     ]
+    },
+    {
+     "id": "hamilton_principle",
+     "name": "Hamilton's principle of stationary action",
+     "source": "syllabus",
+     "requires": [
+      "lagrangian_function",
+      "variational_principle_intro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spring_mass_dashpot_vibration",
+   "name": "Vibration of a single spring-mass-dashpot system",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "sdof_equation_of_motion",
+     "name": "Equation of motion of a spring-mass-dashpot system",
+     "source": "syllabus",
+     "requires": [
+      "particle_newton_second_law"
+     ]
+    },
+    {
+     "ref": "simple_harmonic_oscillator"
+    },
+    {
+     "id": "free_vibration_damping",
+     "name": "Free vibration with viscous damping and the damping ratio",
+     "source": "syllabus",
+     "requires": [
+      "sdof_equation_of_motion"
+     ]
+    },
+    {
+     "ref": "damped_forced_oscillations"
+    },
+    {
+     "id": "forced_harmonic_response",
+     "name": "Steady-state amplitude and phase of a harmonically excited system",
+     "source": "syllabus",
+     "requires": [
+      "sdof_equation_of_motion"
+     ]
+    },
+    {
+     "id": "magnification_amplitude_phase_plots",
+     "name": "Magnification factor and amplitude-phase plots",
+     "source": "syllabus",
+     "requires": [
+      "forced_harmonic_response"
+     ]
+    },
+    {
+     "id": "linear_stability_equilibrium",
+     "name": "Linear (infinitesimal) stability of an equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "potential_equilibrium"
+     ]
+    }
+   ]
+  }
+ ]
+}

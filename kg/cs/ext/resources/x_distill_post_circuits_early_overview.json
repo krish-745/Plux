@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "x_distill_post_circuits_early_overview",
+  "name": "Distill: circuits early overview",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--circuits-early-overview"
+ },
+ "resources": [
+  {
+   "id": "r_ed225a707a01",
+   "title": "conv2d0",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--circuits-early-overview/blob/a7836064327e0a9d8c1aa7423d5a644f6505c574/public/conv2d0.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ed225a707a01",
+   "covers": [
+    {
+     "skill": "edge_detection",
+     "w": 0.4
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75903c81ade9",
+   "title": "conv2d1",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/distillpub/post--circuits-early-overview/blob/a7836064327e0a9d8c1aa7423d5a644f6505c574/public/conv2d1.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_75903c81ade9",
+   "covers": [
+    {
+     "skill": "edge_detection",
+     "w": 0.4
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

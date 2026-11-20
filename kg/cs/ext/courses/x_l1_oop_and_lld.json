@@ -1,0 +1,146 @@
+{
+ "course_id": "x_l1_oop_and_lld",
+ "course_name": "OOP & LLD",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_oop_principles",
+   "name": "OOP Principles",
+   "children": [
+    {
+     "id": "x_oop_principles_encapsulation",
+     "name": "Encapsulation",
+     "requires": [
+      "programming_paradigms_overview"
+     ]
+    },
+    {
+     "id": "x_oop_principles_inheritance",
+     "name": "Inheritance",
+     "requires": [
+      "x_oop_principles_encapsulation"
+     ]
+    },
+    {
+     "id": "x_oop_principles_polymorphism",
+     "name": "Polymorphism",
+     "requires": [
+      "x_oop_principles_encapsulation"
+     ]
+    },
+    {
+     "id": "x_oop_principles_abstraction",
+     "name": "Abstraction"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_solid",
+   "name": "SOLID",
+   "children": [
+    {
+     "id": "x_solid_srp",
+     "name": "SRP",
+     "requires": [
+      "x_oop_principles_inheritance"
+     ]
+    },
+    {
+     "id": "x_solid_ocp",
+     "name": "OCP"
+    },
+    {
+     "id": "x_solid_lsp",
+     "name": "LSP"
+    },
+    {
+     "id": "x_solid_isp",
+     "name": "ISP"
+    },
+    {
+     "id": "x_solid_dip",
+     "name": "DIP"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_design_patterns",
+   "name": "Design Patterns",
+   "children": [
+    {
+     "ref": "singleton_pattern"
+    },
+    {
+     "ref": "factory_pattern"
+    },
+    {
+     "id": "x_design_patterns_builder",
+     "name": "Builder"
+    },
+    {
+     "id": "x_design_patterns_strategy",
+     "name": "Strategy"
+    },
+    {
+     "ref": "observer_pattern"
+    },
+    {
+     "id": "x_design_patterns_adapter",
+     "name": "Adapter"
+    },
+    {
+     "id": "x_design_patterns_decorator",
+     "name": "Decorator"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_class_uml_design",
+   "name": "Class / UML Design",
+   "children": [
+    {
+     "id": "x_class_diagrams",
+     "name": "Class diagrams"
+    },
+    {
+     "id": "x_sequence_diagrams",
+     "name": "Sequence diagrams"
+    },
+    {
+     "id": "x_class_uml_design_relationships",
+     "name": "Relationships"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_lld_problems",
+   "name": "LLD Problems",
+   "children": [
+    {
+     "id": "x_parking_lot",
+     "name": "Parking lot"
+    },
+    {
+     "id": "x_lld_problems_elevator",
+     "name": "Elevator"
+    },
+    {
+     "id": "x_lld_problems_bookmyshow",
+     "name": "BookMyShow"
+    },
+    {
+     "id": "x_lld_problems_splitwise",
+     "name": "Splitwise"
+    },
+    {
+     "id": "x_rate_limiter",
+     "name": "Rate limiter"
+    }
+   ]
+  }
+ ]
+}

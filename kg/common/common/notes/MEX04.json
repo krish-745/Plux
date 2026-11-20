@@ -1,0 +1,5720 @@
+[
+ {
+  "id": "n_mex04_699a1f_ef3f23f0",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Mechanics basics and six principles",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.3
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_ffaed318",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Units and the solution method",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_6ff11553",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Statics of particles: chapter introduction",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.5
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_26a2f49c",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Resultant of two forces and vector types",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.6
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_84f721b1",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Vector addition and concurrent force resultants",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.5
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_edad5d81",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.1: two forces on a bolt",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_2a82e9c2",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.1: trigonometric solution",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_f662c2e7",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.2: barge tugboat ropes",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_75989688",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "What if: minimum rope tension",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.6
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_02d32db4",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Rectangular components and unit vectors",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_9d693548",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Summing components and sample problem 2.3",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_8edafcaa",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.3: four forces on a pin",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_17d6bb1b",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Equilibrium of a particle",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_26b784aa",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Free-body diagrams and space diagrams",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_6b7ca941",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.4: car lowered by cable",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_4555ce58",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.4: solving the force polygon",
+  "pages": [
+   32
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.7
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_be7df675",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.6: cables in water channel",
+  "pages": [
+   33
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_d52938a0",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.6: equilibrium equations setup",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.8
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_31aa2c35",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.6: solving for tensions",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.8
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_ef15ada2",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Rectangular components of a force in space",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_a81344e0",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Direction cosines of a force in space",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_b907e349",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Force in space from two points",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_976e91b7",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.7: tower guy wire force",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_4bf768bb",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Sample problem 2.7: angles and cable force",
+  "pages": [
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_95e86eb9",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Solve problem: hook force resultant",
+  "pages": [
+   44
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_87029e03",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Solve problem: region force components",
+  "pages": [
+   45
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_699a1f_96012606",
+  "course_id": "MEX04",
+  "from_source": "src_699a1f67357f",
+  "title": "Solve problem: resultant of three forces",
+  "pages": [
+   46
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_99d1ae80",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Scope of mechanics and fundamental concepts",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_f82f4f40",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Method of solving problems step by step",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_f87a1fc5",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Chapter 2 overview: statics of particles",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_ae037935",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Resultant of two forces by vector addition",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.6
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_e16feaf5",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Resultant of several concurrent forces",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_4b309583",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Sample problem: resultant of two forces",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.6
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_8b14a574",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Sample problem: tugboat rope tensions",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.5
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_ba3a85b9",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "What if: minimum rope tension angle",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_07136b20",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Rectangular components and summing forces",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.6
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_3f811769",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Sample problem: resultant of four forces",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.6
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_742296a9",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Particle equilibrium and free-body diagrams",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_48d126bf",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Sample problem: equilibrium polygon for tension",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.7
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_d5949398",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Sample problem: two cables and drag force",
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.8
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_e93cec16",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Force components in three dimensions",
+  "pages": [
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_62fe0b4b",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Force direction from two points",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_ed2b912e",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "Sample problem: 3D force components and angles",
+  "pages": [
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_0c3224_9d39b6ab",
+  "course_id": "MEX04",
+  "from_source": "src_0c322497e767",
+  "title": "What if: tension at the other end",
+  "pages": [
+   43
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_80c7893a",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Chapter 4 opener and equilibrium conditions",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_c1d0ebac",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Free-body diagram of a rigid body",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_dd5d1377",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Roller and frictionless-surface reactions",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.8
+   },
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_9c8808a9",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Pin, fixed and table of support reactions",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.7
+   },
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_76b92418",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Choosing the correct free-body diagram",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.7
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_21473945",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Equilibrium of a 2D rigid body",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.7
+   },
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_d3aca2fc",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Sample problem: crane support reactions",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.7
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_09861fd6",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Sample problem: frame with cable force",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.8
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_1bdd341d",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Sample problem: moment equation about a point",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_d8f43bd6",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Equilibrium of a two-force body",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_fe38735a",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Equilibrium of a three-force body",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_36d8161b",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Sample problem: joist raised by a rope",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.7
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_ac7cad07",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Six scalar equations for 3D equilibrium",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_9e6c79d5",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Reactions at 3D supports and connections",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_caa6b135",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Sample problem: sign on a ball-and-socket joint",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.7
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_7364ebdb",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "2D equilibrium and indeterminate reactions",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.6
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_b15d8768",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Partially constrained bodies and determinate reactions",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_4258ee7e",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Improper constraint and indeterminate reactions",
+  "pages": [
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_f99a35b9",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Sample problem: car on an inclined track",
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_106cbc_b1d1339c",
+  "course_id": "MEX04",
+  "from_source": "src_106cbc72bffc",
+  "title": "Sample problem: fixed-end pole reactions",
+  "pages": [
+   41
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_ada0ea9d",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Chapter opener and centroid introduction",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_f3c3faf2",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Center of gravity and first moments",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_eb2243da",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Symmetry and zero first moment",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_adf4f317",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Centroid tables for common shapes",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_90022d5b",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Quiz on arc and area centroids",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_8ad9e1df",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Composite plates and composite areas",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_00d8950b",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Sample problem: composite area with cutout",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_132d2608",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Centroid from first moments over total area",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_41205fa2",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Centroids by integration with strips",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.6
+   },
+   {
+    "skill": "riemann_integral",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_c2b940c4",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Sample problem: parabolic spandrel centroid",
+  "pages": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.5
+   },
+   {
+    "skill": "riemann_integral",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_ed784537",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Spandrel centroid result and strip choice",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.6
+   },
+   {
+    "skill": "riemann_integral",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_36dd6be5",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Pappus-Guldinus theorem I: surface area",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_72b52c44",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Pappus-Guldinus theorem II: volume",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_cfa754de",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Sample problem: pulley rim mass",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_508a8e85",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Distributed loads as a single resultant",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.5
+   },
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_690155b8",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Sample problem: distributed load on a beam",
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.4
+   },
+   {
+    "skill": "centroids",
+    "w": 0.4
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_35926e1c",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Centroids of 3D solids and composite bodies",
+  "pages": [
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_21fca2a5",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Worked composite centroid example, first part",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_153d27_a011f376",
+  "course_id": "MEX04",
+  "from_source": "src_153d27b4444c",
+  "title": "Composite centroid results and practice list",
+  "pages": [
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_8753b08f",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Beams as prismatic members, introduction",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_6777ccc0",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Internal forces found by cutting members",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_b470a3d3",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Frame reactions by equilibrium, sample problem",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_a393da75",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Internal forces at cut sections in a frame",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.7
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_c75ed57b",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Beam loading types and support types",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.7
+   },
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_a21365df",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Shear and moment method with sign convention",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_f841db68",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Drawing shear and bending moment diagrams",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_21382556",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Sample problem: diagrams with point loads",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.8
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_e51213c7",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Load, shear and moment differential relations",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_b9221acc",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Diagrams from areas under load and shear",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_51b69684",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Diagram examples from load-shear-moment relations",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_b49fc148",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Sample problem: beam reactions and load segments",
+  "pages": [
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.4
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_572d2acf",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Sample problem: shear and moment per segment",
+  "pages": [
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_2f671d_ea58e015",
+  "course_id": "MEX04",
+  "from_source": "src_2f671dbf8488",
+  "title": "Cantilever sample problem and practice list",
+  "pages": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_e5269662",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Structure types and truss definition",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_efa868e2",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Truss loads at joints and pin joints",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_1197284c",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Truss types gallery and definition",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_ee93ca53",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Simple trusses and the m = 2n-3 check",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_ac49da93",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Method of joints procedure",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_5fdc3d78",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Joint rules: special loading and zero-force members",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_f9bf8b84",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Sample problem: truss support reactions",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.7
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_62554b82",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Method of joints: starting at joint A",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.8
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_bee35c24",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Method of joints: joints B, D, E and C",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.8
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_cec96478",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Method of sections: choosing a cut",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_sections",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_4a99f2fe",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Sample 6.3: truss reactions and section cut",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_sections",
+    "w": 0.7
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_b2c40a8f",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Sample 6.3: member forces by moments",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_sections",
+    "w": 0.8
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_8806503b",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Compound trusses: rigidity counting",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_2c07fcbd",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Space trusses: joint equilibrium count",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_a7ebaee8",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Analysis of frames: multi-force members",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_7fac38d2",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Frames that collapse when detached",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   },
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_05f0e6f9",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Sample 6.4: frame support reactions",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_361b23db",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Sample 6.4: free body of member BCD",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_48f049be",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Sample 6.4: link force and pin forces",
+  "pages": [
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_9cb67cb8",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Machines: input and output forces",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_444096_59bc403b",
+  "course_id": "MEX04",
+  "from_source": "src_4440965b4d30",
+  "title": "Practice: classify structure constraints",
+  "pages": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_52d532ab",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Internal force-couple systems at a cut",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.4
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_d0f84aeb",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Sample 7.1: frame reactions and connections",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_73ea0f9b",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Sample 7.1: internal forces at J and K",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.4
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_083d9105",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Types of beam loading and support",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.6
+   },
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_f61f4ca8",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Shear and moment at a section; sign convention",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.8
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_032b317a",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Shear and moment with point loads",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_b4bae932",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Sample 7.2: shear and moment diagrams",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.8
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_ca7e9f98",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Load, shear and moment relations",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_5db93ee7",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Shear and moment diagrams: piecewise loads",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_de59f2d8",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Shear and moment with a couple load",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_d9feebee",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Uniform load: shear and moment curves",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.8
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_08aca021",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Sample 7.3: reactions for beam AB",
+  "pages": [
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_31265b63",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Sample 7.3: shear and moment equations",
+  "pages": [
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_4e958e_8b96c408",
+  "course_id": "MEX04",
+  "from_source": "src_4e958ea9ce8a",
+  "title": "Sample 7.6: cantilever with triangular load",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_3776f53a",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Friction: applications and introduction",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_8450dd20",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Laws of dry friction and coefficients",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_444748dc",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Four states of a block on a surface",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.8
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_5778abad",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Friction angle at impending motion",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_0d176f59",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Block on incline and angle of repose",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.6
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_88543270",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Block on incline: equilibrium check",
+  "pages": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.6
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_0e09a5a5",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Friction hysteresis and dry friction laws",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_fd3586c2",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Bracket on pipe: minimum distance",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.6
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_6db27c2c",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Wedge: force to lift a block",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "wedge_screw_friction",
+    "w": 0.7
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_aeceb23b",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Wedge: force and mechanical advantage",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "wedge_screw_friction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_930262c4",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Belt friction: tension ratio derivation",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "belt_friction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_53f0bac9",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Pulley belt torque: largest allowable",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "belt_friction",
+    "w": 0.8
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_66410cb3",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Torque versus moment of a force",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_b1a2ab18",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Hawser on bollard: friction and turns",
+  "pages": [
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "belt_friction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_694e15_09fa5815",
+  "course_id": "MEX04",
+  "from_source": "src_694e15661d82",
+  "title": "Cable over three pipes: largest weight",
+  "pages": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "belt_friction",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_673a8bc9",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Distributed loads replaced by a centroid",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_92fabae9",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Center of gravity and centroid definitions",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_bb334cf2",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "First moments and symmetry of areas",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_75d9665d",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Centroid formulas for common shapes",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_4a53b818",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Composite plates and composite areas",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_2d261998",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Sample 5.1: composite area decomposition table",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_609192e3",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Sample 5.1: centroid from first moments",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_eaf64926",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Centroids by integration: choosing strips",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.6
+   },
+   {
+    "skill": "riemann_integral",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_1f99552c",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Sample 5.4: parabolic spandrel by integration",
+  "pages": [
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.6
+   },
+   {
+    "skill": "riemann_integral",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_518e3926",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Sample 5.4 result and strip choice",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.7
+   },
+   {
+    "skill": "riemann_integral",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_08790fc8",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Theorem I: surface area of revolution",
+  "pages": [
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "area_volume_applications",
+    "w": 0.7
+   },
+   {
+    "skill": "centroids",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_59df44dc",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Theorem II: volume of revolution",
+  "pages": [
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "area_volume_applications",
+    "w": 0.7
+   },
+   {
+    "skill": "centroids",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_2c3494df",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Sample 5.7: pulley rim volume and mass",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "area_volume_applications",
+    "w": 0.6
+   },
+   {
+    "skill": "centroids",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_13ea637c",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Distributed loads replaced by a resultant",
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.5
+   },
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_1ed3ec70",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Sample 5.9: resultant of a triangular load",
+  "pages": [
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.6
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_92145772",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Sample 5.9: support reactions by equilibrium",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_ec457f40",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Centroids and centre of gravity of 3-D solids",
+  "pages": [
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_5200c190",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Sample 5.12: volume-weighted CG table",
+  "pages": [
+   43
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_80dc00_95cb8678",
+  "course_id": "MEX04",
+  "from_source": "src_80dc00aaf9b5",
+  "title": "Sample 5.12: final CG and practice list",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_a8c89a20",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Structures, internal and external forces",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.6
+   },
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_83d4b284",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Simple trusses and the m = 2n - 3 rule",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_e9437ec5",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Method of joints and special joint loading",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_d8460c83",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Sample 6.1: member forces at joints A and D",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_091515a7",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Sample 6.1: joints B, E and C checks",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_joints",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_1be12e43",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Method of sections: cutting the truss",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_sections",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_1009c3a6",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Sample 6.3: reactions and section setup",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_sections",
+    "w": 0.6
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_f3d10cb2",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Sample 6.3: diagonal member force by sections",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "truss_method_of_sections",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_691561bd",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Compound and space trusses: counting members",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_fdef0316",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Analysing a frame with a free body diagram",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.6
+   },
+   {
+    "skill": "beams_frames_loading",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_12c7ca30",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Frames that collapse when detached",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_5bf6a72a",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Sample 6.4: frame reactions from the whole frame",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_002e202f",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Sample 6.4: link force from member BCD",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_5f242bcb",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Sample 6.4: check by moments about A",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_031aa3d3",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Machines: input and output forces",
+  "pages": [
+   37,
+   38,
+   39,
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_9c53fb_acfb5860",
+  "course_id": "MEX04",
+  "from_source": "src_9c53fbce1685",
+  "title": "Practice: constraint classification problems",
+  "pages": [
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_2879cbcd",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Equilibrium conditions and the free-body diagram",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_1c7d7099",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Support reactions for 2D rigid bodies",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_8a4e5ab7",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Pin, fixed support and reaction table",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_9375e29d",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Practice: choosing the correct free-body diagram",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.7
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_8da39cd0",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Equations of equilibrium for 2D bodies",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.7
+   },
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_e3cd7dc9",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Sample problem: fixed crane reactions",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.7
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_7240e331",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Frame reactions: choosing the force equations",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.8
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_897475dd",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Frame reactions: moment about point E",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.8
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_9f8ab35a",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Two-force and three-force body equilibrium",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_e549ed5a",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Sample problem: joist held by a rope",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_ce98947e",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "3D equilibrium equations and 3D supports",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_867a4a84",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Sample problem: sign on ball joint and cables",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.2
+   },
+   {
+    "skill": "linear_systems",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_8280095f",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Constraint and determinacy of reactions",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.7
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_a31022b7",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Determinacy checks on a truss exercise",
+  "pages": [
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.8
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_ce4b1dd7",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Improper constraint with matching equation counts",
+  "pages": [
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "static_indeterminacy",
+    "w": 0.8
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_9831b157",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Sample problem: loading car on inclined track",
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a48e88_ac6d3cee",
+  "course_id": "MEX04",
+  "from_source": "src_a48e887aff9f",
+  "title": "Telephone pole: fixed-end reactions",
+  "pages": [
+   41
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_bcdf1e56",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Chapter intro: external and internal forces",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_1c19be7a",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Principle of transmissibility of forces",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_80bc48ff",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Vector cross product and its components",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_665fc025",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Moment of a force about a point",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_e228d349",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Varignon's theorem for moments",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_e146e601",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Rectangular components of a moment",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_4aac64e1",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Sample problem: moment of a lever force",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_f88a2392",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Sample problem: equivalent forces at other points",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.6
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_250f0319",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Sample problem: 3D moment by cross product",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_77a262ea",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Equivalence of forces for rigid bodies",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_f4921c71",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Moment about a point and about an axis",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_e6fe8176",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Moments about a point, edge and diagonal",
+  "pages": [
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_08f087fd",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Checking the perpendicular distance step",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_99d2a1e3",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Moment of a couple and couple vectors",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_5e74b438",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Force-couple system at an arbitrary point",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_28d1f817",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Sample Problem 3.6: combining couples",
+  "pages": [
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.8
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_68888cf8",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Reducing a force system to force and couple",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_dfbafc33",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Further reduction to a single force",
+  "pages": [
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_8c8b4d2d",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Sample Problem 3.8: reducing beam loads",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.7
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_ba3f8d8c",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Sample Problem 3.8: moving the system to B",
+  "pages": [
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.8
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_a82124_34d6957c",
+  "course_id": "MEX04",
+  "from_source": "src_a821246c18b3",
+  "title": "Chapter 3 summary of key ideas",
+  "pages": [
+   48
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.5
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_b05746_8b3d92b5",
+  "course_id": "MEX04",
+  "from_source": "src_b0574607e42c",
+  "title": "Dam problem statement and parabola",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_b05746_489e7754",
+  "course_id": "MEX04",
+  "from_source": "src_b0574607e42c",
+  "title": "Dam weights, water force and equilibrium",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "centroids",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_b05746_60bd352c",
+  "course_id": "MEX04",
+  "from_source": "src_b0574607e42c",
+  "title": "Free body diagram of the dam alone",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_b05746_93915845",
+  "course_id": "MEX04",
+  "from_source": "src_b0574607e42c",
+  "title": "Replacing dam weight with point loads",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.6
+   },
+   {
+    "skill": "centroids",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_b05746_8aa38b24",
+  "course_id": "MEX04",
+  "from_source": "src_b0574607e42c",
+  "title": "Dam free body with water and weight",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "centroids",
+    "w": 0.5
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_9385380d",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Chapter 3 intro: rigid body effects",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.6
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_4ed2a847",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "External and internal forces",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_8eb86d37",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Principle of transmissibility",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_d4de57c3",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Vector cross product and components",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "determinants",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_57f1e884",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Moment of a force about a point",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_6592ea8d",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Rectangular components of a moment",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "determinants",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_b3f63497",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Sample Problem 3.1: moment about O",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_4f1eb6be",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Sample Problem 3.1: smallest force and location",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.7
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_be6c30b4",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Sample Problem 3.4: wire tension moment",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_fabbdeea",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Equivalence of forces",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_38229ef5",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Moment about a point and an axis",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_b9c0a604",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Sample Problem 3.5: cube moments",
+  "pages": [
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_9d33c492",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Checking the perpendicular distance step",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_3a2ac099",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Couples: moment and couple vectors",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_982ff654",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Force at a point and couple components",
+  "pages": [
+   36,
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.5
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_324d49d1",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Reducing a force system to force and couple",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_a8085ea7",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Further reduction to a single force",
+  "pages": [
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_1a9e4f1b",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Sample problem 3.8: resultant at A",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.7
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_26e3a41c",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Sample problem 3.8: moving and locating resultant",
+  "pages": [
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_d7d7d4_3be47a80",
+  "course_id": "MEX04",
+  "from_source": "src_d7d7d4bf63a7",
+  "title": "Chapter 3 summary and practice problems",
+  "pages": [
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.6
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_f87f09_461b0724",
+  "course_id": "MEX04",
+  "from_source": "src_f87f0964bcca",
+  "title": "Textbook statics problems and rectangular components",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex04_f87f09_6fa90b7e",
+  "course_id": "MEX04",
+  "from_source": "src_f87f0964bcca",
+  "title": "Practice problems and sample exam question",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.4
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

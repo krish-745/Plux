@@ -1,0 +1,236 @@
+{
+ "course_id": "HSX52",
+ "course_name": "Health Economics",
+ "course_type": "Core",
+ "semester": 6,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "health_economics_overview",
+   "name": "Overview of health economics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "health_theories_scope",
+     "name": "Theories and scope of health economics",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_service_market",
+     "name": "Market for health services",
+     "source": "syllabus",
+     "requires": [
+      "market_equilibrium"
+     ]
+    },
+    {
+     "id": "health_vs_health_care",
+     "name": "Difference between health and health care",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_equity_efficiency",
+     "name": "Equity and efficiency in health care",
+     "source": "syllabus",
+     "requires": [
+      "pareto_efficiency"
+     ]
+    },
+    {
+     "id": "health_population_development",
+     "name": "Population, health and development",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "health_epidemiology_morbidity",
+   "name": "Epidemiology and morbidity transition",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "health_mortality_morbidity",
+     "name": "Mortality and morbidity",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_morbidity_transition",
+     "name": "Epidemiological transition and the burden of disease",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_daly_qaly",
+     "name": "Concepts of DALY and QALY",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "health_gender_and_health",
+   "name": "Gender and health",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "health_womens_early_reproductive",
+     "name": "Women's health in early and reproductive years",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_womens_old_age",
+     "name": "Women's health in old age",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_womens_mental",
+     "name": "Women's mental health",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "health_provision_public_private",
+   "name": "Provision of public and private health care",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "health_state_intervention_political_economy",
+     "name": "Political economy of state intervention in health",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_preventive_curative",
+     "name": "Preventive and curative care in public health",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_private_provision",
+     "name": "Private provision in health",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_globalisation_experience",
+     "name": "Globalisation of health care: experience in different countries",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "health_demand_for_care",
+   "name": "Demand for health care",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "health_care_as_input",
+     "name": "Health care as an input to health",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_demand_peculiarities",
+     "name": "Peculiarities of health care demand",
+     "source": "syllabus",
+     "requires": [
+      "demand_curve"
+     ]
+    },
+    {
+     "id": "health_notion_of_need",
+     "name": "The notion of need in health care",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_induced_demand",
+     "name": "Induced demand theory",
+     "source": "syllabus",
+     "requires": [
+      "health_demand_peculiarities"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "health_providers_of_care",
+   "name": "Providers of medical care",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "health_physician_payment_schedules",
+     "name": "Physician payment schedules",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_group_practice",
+     "name": "Group practice",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_hospitals",
+     "name": "Hospitals as providers of care",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_pharma_rd",
+     "name": "Pharmaceutical producers and R&D",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_pharma_pricing",
+     "name": "Pharmaceutical pricing",
+     "source": "syllabus",
+     "requires": [
+      "monopoly_profit_maximisation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "health_insurance",
+   "name": "Insurance: uncertainty, moral hazard and social insurance",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "health_insurance_uncertainty_moral_hazard",
+     "name": "Uncertainty and moral hazard in insurance",
+     "source": "syllabus",
+     "requires": [
+      "expected_utility_lotteries",
+      "risk_aversion_concave_utility"
+     ]
+    },
+    {
+     "id": "health_private_insurance",
+     "name": "Private health insurance",
+     "source": "syllabus",
+     "requires": [
+      "health_insurance_uncertainty_moral_hazard"
+     ]
+    },
+    {
+     "id": "health_social_insurance",
+     "name": "Social health insurance",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "health_indian_health_market",
+   "name": "India's experience in health status and the health market",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "india_health_outcomes"
+    },
+    {
+     "id": "health_india_public_expenditure",
+     "name": "Public expenditure on health in India",
+     "source": "syllabus"
+    },
+    {
+     "id": "health_india_facility_efficiency",
+     "name": "Utilisation and efficiency of Indian health care facilities",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

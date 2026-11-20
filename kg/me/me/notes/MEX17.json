@@ -1,0 +1,4644 @@
+[
+ {
+  "id": "n_mex17_0373d3_a06e6914",
+  "course_id": "MEX17",
+  "from_source": "src_0373d3b6c2a1",
+  "title": "Simple and compound gear train ratios",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_0373d3_d17a0db8",
+  "course_id": "MEX17",
+  "from_source": "src_0373d3b6c2a1",
+  "title": "Designing compound trains for a target ratio",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "gearbox_speed_ratio_design",
+    "w": 0.6
+   },
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_0373d3_7bb68409",
+  "course_id": "MEX17",
+  "from_source": "src_0373d3b6c2a1",
+  "title": "Reverted compound gear train design",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "reverted_gear_train",
+    "w": 0.7
+   },
+   {
+    "skill": "gearbox_speed_ratio_design",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_091e69eb",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Course outline and degrees of freedom",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_7efa34c8",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Links and kinematic joints",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_c9df1287",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Joint types and their degrees of freedom",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_f653c6bd",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Classifying joints as full, half or form closed",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_868964ff",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Drawing kinematic diagrams with link symbols",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_e30b0c51",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Grubler equation for mobility",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_96e664d8",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Planar and spatial mobility, mechanisms versus structures",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_66388a23",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Kinematic inversions and the Grashof statement",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "grashof_criterion_four_bar",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_9b033d6d",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Grashof and mobility worked questions",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "grashof_criterion_four_bar",
+    "w": 0.5
+   },
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_df21b134",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Grashof class I and class II cases",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "grashof_criterion_four_bar",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_4d0c90f2",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Loop closure intro and four-bar forms",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "loop_closure_vector_equations",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_539ca67b",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Velocity of a point by vector differentiation",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "analytical_velocity_acceleration",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_db8b6ef2",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Acceleration of a point and Coriolis term",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "analytical_velocity_acceleration",
+    "w": 0.6
+   },
+   {
+    "skill": "coriolis_acceleration_sliding",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_731b9caf",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Acceleration sum and four-bar closure equations",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "analytical_velocity_acceleration",
+    "w": 0.5
+   },
+   {
+    "skill": "loop_closure_vector_equations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_5ceff403",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Complex-number notation for planar vectors",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "loop_closure_vector_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_0157c335",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Solving four-bar closure with half-angle substitution",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_5c42fb53",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Coupler angle and velocity equations",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.4
+   },
+   {
+    "skill": "analytical_velocity_acceleration",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_c4eedbd5",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Matrix form of four-bar velocity and acceleration",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "analytical_velocity_acceleration",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_a030cf5d",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Position solution when a link length is input",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_d7cf5c05",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Crank-angle position solution with coordinates",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_178ac9_5ddd377c",
+  "course_id": "MEX17",
+  "from_source": "src_178ac9cbae6f",
+  "title": "Assembly modes and the reality condition",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_1fc60b_7035029b",
+  "course_id": "MEX17",
+  "from_source": "src_1fc60bea0b25",
+  "title": "Slider-crank position from crank angle",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_1fc60b_eb5ee830",
+  "course_id": "MEX17",
+  "from_source": "src_1fc60bea0b25",
+  "title": "Slider position, root finding and crank-rocker",
+  "pages": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_1fc60b_6b1f7284",
+  "course_id": "MEX17",
+  "from_source": "src_1fc60bea0b25",
+  "title": "Crank-rocker branch angles for second range",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_24a6d3_9106b737",
+  "course_id": "MEX17",
+  "from_source": "src_24a6d3695dc3",
+  "title": "Acceleration analysis of the dynamic example",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "acceleration_polygon_method",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_24a6d3_58b640c7",
+  "course_id": "MEX17",
+  "from_source": "src_24a6d3695dc3",
+  "title": "Inertia forces and couples on each link",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_24a6d3_59ab0dee",
+  "course_id": "MEX17",
+  "from_source": "src_24a6d3695dc3",
+  "title": "Free-body equilibrium equations for each member",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.6
+   },
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_24a6d3_697acd38",
+  "course_id": "MEX17",
+  "from_source": "src_24a6d3695dc3",
+  "title": "Solving equations for the driving torque",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.6
+   },
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_2549d6_8fcd7d86",
+  "course_id": "MEX17",
+  "from_source": "src_2549d6cd78a2",
+  "title": "Follower motion types and kinematic coefficients",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_2549d6_d7427d39",
+  "course_id": "MEX17",
+  "from_source": "src_2549d6cd78a2",
+  "title": "Uniform motion of the follower",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.6
+   },
+   {
+    "skill": "graphical_cam_profile",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_2549d6_e7988a9e",
+  "course_id": "MEX17",
+  "from_source": "src_2549d6cd78a2",
+  "title": "Uniform acceleration and retardation motion",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_2549d6_cefe154f",
+  "course_id": "MEX17",
+  "from_source": "src_2549d6cd78a2",
+  "title": "Simple harmonic motion of the follower",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.6
+   },
+   {
+    "skill": "graphical_cam_profile",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_2549d6_a480357f",
+  "course_id": "MEX17",
+  "from_source": "src_2549d6cd78a2",
+  "title": "Cycloidal motion of the follower",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_25e134_4c040c2e",
+  "course_id": "MEX17",
+  "from_source": "src_25e1345cb7fe",
+  "title": "Example 3: arm and gear speeds, two methods",
+  "pages": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "epicyclic_gear_train_tabular",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_25e134_b6b8aa14",
+  "course_id": "MEX17",
+  "from_source": "src_25e1345cb7fe",
+  "title": "Example 4: planetary speed and gear teeth",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "epicyclic_gear_train_tabular",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_4a0272_77f6a3f0",
+  "course_id": "MEX17",
+  "from_source": "src_4a027206a708",
+  "title": "Static equilibrium and two- and three-force members",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_4a0272_2ffb2f73",
+  "course_id": "MEX17",
+  "from_source": "src_4a027206a708",
+  "title": "Force convention between linked members",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_4a0272_72b037ed",
+  "course_id": "MEX17",
+  "from_source": "src_4a027206a708",
+  "title": "Example 1: torque on a four-bar linkage",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_4a0272_20fae8a2",
+  "course_id": "MEX17",
+  "from_source": "src_4a027206a708",
+  "title": "Example 2: slider-crank force polygon and torque",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_580088_954e43c1",
+  "course_id": "MEX17",
+  "from_source": "src_5800886d189c",
+  "title": "Tutorial 9: velocity and inertia of a slider crank",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "velocity_polygon_method",
+    "w": 0.3
+   },
+   {
+    "skill": "acceleration_polygon_method",
+    "w": 0.4
+   },
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_580088_36266917",
+  "course_id": "MEX17",
+  "from_source": "src_5800886d189c",
+  "title": "Friction, torque and force polygon for slider crank",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.5
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_580088_c9ba714b",
+  "course_id": "MEX17",
+  "from_source": "src_5800886d189c",
+  "title": "Cam classification by follower, closure and motion",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "cam_classification",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_580088_f1daaf60",
+  "course_id": "MEX17",
+  "from_source": "src_5800886d189c",
+  "title": "Cam classification: conjugate, desmodromic and 3D cams",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "cam_classification",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_580088_4c64e20e",
+  "course_id": "MEX17",
+  "from_source": "src_5800886d189c",
+  "title": "Cam motion constraints and motion programs",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_580088_4359c3d4",
+  "course_id": "MEX17",
+  "from_source": "src_5800886d189c",
+  "title": "Cam specification and double-dwell design",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.6
+   },
+   {
+    "skill": "graphical_cam_profile",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_c95a9f5f",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Path synthesis and coupler curve definition",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "path_generation_coupler_curve",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_060c7223",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Law of cosines and coupler point coordinates",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "path_generation_coupler_curve",
+    "w": 0.5
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_b41b3421",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Couples, equivalent forces and equilibrium",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.4
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   },
+   {
+    "skill": "equilibrium_equations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_0bb358_adde001c",
+  "course_id": "MEX17",
+  "from_source": "src_0bb358941015",
+  "title": "Unbalanced forces and static balancing basics",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_static_balance",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_0bb358_437db55e",
+  "course_id": "MEX17",
+  "from_source": "src_0bb358941015",
+  "title": "Analytical method for balancing masses",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_static_balance",
+    "w": 0.4
+   },
+   {
+    "skill": "rotating_mass_dynamic_balance",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_0bb358_d7854446",
+  "course_id": "MEX17",
+  "from_source": "src_0bb358941015",
+  "title": "Dynamic balancing procedure and centrifugal forces",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_dynamic_balance",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_102d79_3950f3cc",
+  "course_id": "MEX17",
+  "from_source": "src_102d79e95005",
+  "title": "Mechanism versus machine and four-bar types",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.5
+   },
+   {
+    "skill": "grashof_criterion_four_bar",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_102d79_13085814",
+  "course_id": "MEX17",
+  "from_source": "src_102d79e95005",
+  "title": "Slider crank inversions, one link fixed at a time",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_102d79_f4d1163b",
+  "course_id": "MEX17",
+  "from_source": "src_102d79e95005",
+  "title": "Fourth inversion with a hand pump",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_24daa5_73cc3423",
+  "course_id": "MEX17",
+  "from_source": "src_24daa52b00b9",
+  "title": "Shaper quick return and ratchet feed",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_32d234_bc08f4a2",
+  "course_id": "MEX17",
+  "from_source": "src_32d234a9a434",
+  "title": "Gear train experiment aim, theory and procedure",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.6
+   },
+   {
+    "skill": "epicyclic_gear_train_tabular",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_32d234_6439bb28",
+  "course_id": "MEX17",
+  "from_source": "src_32d234a9a434",
+  "title": "Angular acceleration from speed-time graph",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_540352_c84eb56a",
+  "course_id": "MEX17",
+  "from_source": "src_540352f065c7",
+  "title": "Introduction to cams and followers",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "cam_classification",
+    "w": 0.6
+   },
+   {
+    "skill": "cam_terminology",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_540352_10ba2a63",
+  "course_id": "MEX17",
+  "from_source": "src_540352f065c7",
+  "title": "Advantages and applications of cams",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "cam_classification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_74aecc_d7312646",
+  "course_id": "MEX17",
+  "from_source": "src_74aecc2eb323",
+  "title": "Gear ratio basics and gear classification",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_74aecc_a413853e",
+  "course_id": "MEX17",
+  "from_source": "src_74aecc2eb323",
+  "title": "Gear terminology and gear train types",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_74aecc_a4975713",
+  "course_id": "MEX17",
+  "from_source": "src_74aecc2eb323",
+  "title": "Automotive powertrain and drivetrain layouts",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "gearbox_speed_ratio_design",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_74aecc_ee46e3f2",
+  "course_id": "MEX17",
+  "from_source": "src_74aecc2eb323",
+  "title": "Constant mesh gearbox and double declutching",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "gearbox_speed_ratio_design",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_74aecc_751611b3",
+  "course_id": "MEX17",
+  "from_source": "src_74aecc2eb323",
+  "title": "Synchromesh gearbox parts",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "gearbox_speed_ratio_design",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_74aecc_d3dc341c",
+  "course_id": "MEX17",
+  "from_source": "src_74aecc2eb323",
+  "title": "Synchromesh gear engagement phases",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "gearbox_speed_ratio_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_5743d055",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Gyroscope axes, spin and precession definitions",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_motion",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_730240e5",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Gyroscopic couple of a spinning disc",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_couple_vehicles",
+    "w": 0.6
+   },
+   {
+    "skill": "gyroscopic_motion",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_f41f0079",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Gyroscope aim, apparatus and rule one",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_motion",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_a428f0a7",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Gyroscope rule two precession procedure",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_motion",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_358aea8e",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Gyroscope sample data and couple check",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_couple_vehicles",
+    "w": 0.5
+   },
+   {
+    "skill": "moment_of_inertia",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_1b7f29d1",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Static and dynamic balancing apparatus procedure",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_static_balance",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_4ea7589b",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Dynamic balancing of four blocks",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_dynamic_balance",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_cdb248d4",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Couple and force polygon for balancing",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_dynamic_balance",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_7c6c07ed",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Dynamometer theory, objective and principle",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "belt_friction",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_850a27_6937d500",
+  "course_id": "MEX17",
+  "from_source": "src_850a27df9e49",
+  "title": "Dynamometer procedure, equations and data sheet",
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "belt_friction",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_959cae_fdf39b20",
+  "course_id": "MEX17",
+  "from_source": "src_959caec552ae",
+  "title": "Worm drive and index head parts",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_959cae_059af32a",
+  "course_id": "MEX17",
+  "from_source": "src_959caec552ae",
+  "title": "Simple indexing formula and examples",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_991f09_bc320b0b",
+  "course_id": "MEX17",
+  "from_source": "src_991f0961f99d",
+  "title": "Four-bar chain, links and Grashof law",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "grashof_criterion_four_bar",
+    "w": 0.6
+   },
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_991f09_52396689",
+  "course_id": "MEX17",
+  "from_source": "src_991f0961f99d",
+  "title": "Four-bar inversions and applications",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "grashof_criterion_four_bar",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_a66f98_ce7c5f3a",
+  "course_id": "MEX17",
+  "from_source": "src_a66f986d28ad",
+  "title": "Milling indexing experiment and numerical",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_a6ec70_84a76fcd",
+  "course_id": "MEX17",
+  "from_source": "src_a6ec70719ca7",
+  "title": "Slider-crank aim, mobility and examples",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.5
+   },
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_afd785_ab1389fa",
+  "course_id": "MEX17",
+  "from_source": "src_afd785aede4d",
+  "title": "Gear velocity ratio and nomenclature",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_afd785_f56813b1",
+  "course_id": "MEX17",
+  "from_source": "src_afd785aede4d",
+  "title": "Simple, compound and reverted gear trains",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.4
+   },
+   {
+    "skill": "reverted_gear_train",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_afd785_06ddc1ea",
+  "course_id": "MEX17",
+  "from_source": "src_afd785aede4d",
+  "title": "Epicyclic gear trains and tabular RPM",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "epicyclic_gear_train_tabular",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c06c00_cfc0c8b5",
+  "course_id": "MEX17",
+  "from_source": "src_c06c00059c87",
+  "title": "Static and dynamic balancing theory and procedure",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_static_balance",
+    "w": 0.5
+   },
+   {
+    "skill": "rotating_mass_dynamic_balance",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c06c00_5ea4a4cd",
+  "course_id": "MEX17",
+  "from_source": "src_c06c00059c87",
+  "title": "Balancing questions and data tables",
+  "pages": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_static_balance",
+    "w": 0.3
+   },
+   {
+    "skill": "rotating_mass_dynamic_balance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_d46045_3ef1a5f9",
+  "course_id": "MEX17",
+  "from_source": "src_d460454a24dd",
+  "title": "Gyroscopic couple theory and procedure",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_motion",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_d46045_7f6184f7",
+  "course_id": "MEX17",
+  "from_source": "src_d460454a24dd",
+  "title": "Precession readings and error sources",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_motion",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_dc2dff_63686af5",
+  "course_id": "MEX17",
+  "from_source": "src_dc2dff567827",
+  "title": "Gear train types and epicyclic trains",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.3
+   },
+   {
+    "skill": "reverted_gear_train",
+    "w": 0.2
+   },
+   {
+    "skill": "epicyclic_gear_train_tabular",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_dc2dff_ea4076ef",
+  "course_id": "MEX17",
+  "from_source": "src_dc2dff567827",
+  "title": "Transmission ratio method and constants",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "epicyclic_torque_train_value",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_dcdb13_7ed61d81",
+  "course_id": "MEX17",
+  "from_source": "src_dcdb13124be7",
+  "title": "Gyroscope cover and introduction",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_motion",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_dcdb13_37b41205",
+  "course_id": "MEX17",
+  "from_source": "src_dcdb13124be7",
+  "title": "Gyroscope principle and couple formula",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_motion",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_dce805_fe0703b0",
+  "course_id": "MEX17",
+  "from_source": "src_dce8050e8617",
+  "title": "Links, four-bar and slider-crank basics",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "grashof_criterion_four_bar",
+    "w": 0.4
+   },
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_dce805_4816b885",
+  "course_id": "MEX17",
+  "from_source": "src_dce8050e8617",
+  "title": "Slotted-bar quick return geometry",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.3
+   },
+   {
+    "skill": "graphical_displacement_positions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_dce805_84cfc2af",
+  "course_id": "MEX17",
+  "from_source": "src_dce8050e8617",
+  "title": "Quick return ratio and stroke timing",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "coriolis_acceleration_sliding",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_eab696_5073ec47",
+  "course_id": "MEX17",
+  "from_source": "src_eab696edfaf2",
+  "title": "Rack velocity derivation and numericals",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "relative_velocity_link_points",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f5fa8a_e1e408ec",
+  "course_id": "MEX17",
+  "from_source": "src_f5fa8a560815",
+  "title": "Shaper quick return aim and theory",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_4491c722",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Rolling and sliding contact free body diagrams",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_3d2aeab6",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Graphical force analysis of a four-bar linkage",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_e22fada0",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Analytical force analysis of a four-bar linkage",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_6b61f7ab",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Friction at cam and sliding joints",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_84e7da59",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Friction in revolute joints with friction circle",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "friction_circle_pin_joint",
+    "w": 0.7
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_5bc6bbe9",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Gear tooth load and torque relations",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_adac0fc0",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Dynamic force analysis basics and gear friction",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_8d3af389",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Inertia force, inertia couple and offset",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_32a53a04",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Dynamic force solution with acceleration diagram",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.6
+   },
+   {
+    "skill": "acceleration_polygon_method",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_b158d409",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Tutorial: dynamic forces on a four-bar",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.6
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_bb29efd1",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Slider-crank dynamic force worked example",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.5
+   },
+   {
+    "skill": "acceleration_polygon_method",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_9829c1d7",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Cam classification by follower and joint type",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "cam_classification",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_bfcc8c58",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Cam types: conjugate, desmodromic and followers",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "cam_classification",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_63159a80",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Motion constraints: CEP, CPM and motion programs",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_7b1ea2cd",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Double-dwell cam specification and timing",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_b598ae28",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Fundamental law of cam design and SHM",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_11562972",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Cycloidal motion derived from acceleration",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_b1b47065",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Cycloidal displacement and polynomial motion",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_659c2b51",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "3-4-5 polynomial derivation for cam rise",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_d75b87e0",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Characteristic equations of basic cam curves",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_521e6638",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Graphical cam profile: zero and offset roller",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "graphical_cam_profile",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_bc27ea7c",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Offset roller cam profile drawing steps",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "graphical_cam_profile",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_cc5b9db1",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Static balance of rotating masses",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_static_balance",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_05ea7608",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Dynamic balance in two planes",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_dynamic_balance",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_1856a556",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Multi-plane balancing and gyroscope introduction",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "rotating_mass_dynamic_balance",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_605b81_f3c5d918",
+  "course_id": "MEX17",
+  "from_source": "src_605b819c95e1",
+  "title": "Steady precession of a gyroscope",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "gyroscopic_motion",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_650fec_2156cac9",
+  "course_id": "MEX17",
+  "from_source": "src_650fec648063",
+  "title": "Basic terms: links, pairs and mechanisms",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_650fec_ee46680e",
+  "course_id": "MEX17",
+  "from_source": "src_650fec648063",
+  "title": "Revolute and prismatic lower pairs",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_650fec_9a6f19da",
+  "course_id": "MEX17",
+  "from_source": "src_650fec648063",
+  "title": "Screw and cylindrical lower pairs",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_650fec_e38bccbf",
+  "course_id": "MEX17",
+  "from_source": "src_650fec648063",
+  "title": "Spherical and planar lower pairs",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_650fec_6910ad1e",
+  "course_id": "MEX17",
+  "from_source": "src_650fec648063",
+  "title": "Higher kinematic pairs: line and point contact",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_650fec_ce2c21fa",
+  "course_id": "MEX17",
+  "from_source": "src_650fec648063",
+  "title": "Kinematic chains: closed, open and links",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_650fec_e10bce89",
+  "course_id": "MEX17",
+  "from_source": "src_650fec648063",
+  "title": "Planar four-bar mechanism types",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "grashof_criterion_four_bar",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_6b3f4c_667ac10f",
+  "course_id": "MEX17",
+  "from_source": "src_6b3f4cd9aa55",
+  "title": "Cam design problem 1 statement",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "graphical_cam_profile",
+    "w": 0.6
+   },
+   {
+    "skill": "follower_motion_types",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_6b3f4c_828b4de5",
+  "course_id": "MEX17",
+  "from_source": "src_6b3f4cd9aa55",
+  "title": "Cam profile drawing steps and offset problem",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "graphical_cam_profile",
+    "w": 0.7
+   },
+   {
+    "skill": "follower_motion_types",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_6b3f4c_fb501e21",
+  "course_id": "MEX17",
+  "from_source": "src_6b3f4cd9aa55",
+  "title": "Pressure angle and cam design parameters",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "cam_pressure_angle",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_6b3f4c_bc0cc026",
+  "course_id": "MEX17",
+  "from_source": "src_6b3f4cd9aa55",
+  "title": "Eccentricity effect on pressure angle",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "cam_pressure_angle",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_85a395_4bf82547",
+  "course_id": "MEX17",
+  "from_source": "src_85a395dc6fec",
+  "title": "Newton-Raphson for n equations in MATLAB",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "jacobians",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_85a395_86a3131f",
+  "course_id": "MEX17",
+  "from_source": "src_85a395dc6fec",
+  "title": "Newton-Raphson for four-bar position equations",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "loop_closure_vector_equations",
+    "w": 0.5
+   },
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_85a395_939152a8",
+  "course_id": "MEX17",
+  "from_source": "src_85a395dc6fec",
+  "title": "MATLAB two-equation solver for four-bar",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_892a54_11127d42",
+  "course_id": "MEX17",
+  "from_source": "src_892a5417e2e3",
+  "title": "Instantaneous centres: definition and count",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "instantaneous_centres_kennedy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_892a54_dad58c53",
+  "course_id": "MEX17",
+  "from_source": "src_892a5417e2e3",
+  "title": "Aronhold-Kennedy theorem and locating centres",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "instantaneous_centres_kennedy",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_892a54_7d390ac5",
+  "course_id": "MEX17",
+  "from_source": "src_892a5417e2e3",
+  "title": "Velocity analysis using instantaneous centres",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "instantaneous_centres_kennedy",
+    "w": 0.6
+   },
+   {
+    "skill": "relative_velocity_link_points",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_892a54_68256cf1",
+  "course_id": "MEX17",
+  "from_source": "src_892a5417e2e3",
+  "title": "Angular velocity ratio and mechanical advantage",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "instantaneous_centres_kennedy",
+    "w": 0.5
+   },
+   {
+    "skill": "transmission_angle_force",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_1732a357",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Four-bar branches from MATLAB tutorial",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.6
+   },
+   {
+    "skill": "loop_closure_vector_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_fe067be9",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Two-position double-rocker design, graphical and analytical",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "motion_generation_precision_positions",
+    "w": 0.7
+   },
+   {
+    "skill": "analytical_position_four_bar",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_fdb76b54",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Moving lamina pivots for motion generation",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "motion_generation_precision_positions",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_234c3b11",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Pivot points for two lamina positions",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "motion_generation_precision_positions",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_62465bc5",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Three positions with chosen moving pivots",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "motion_generation_precision_positions",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_fb3fff87",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Slider-crank synthesis with image poles",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "motion_generation_precision_positions",
+    "w": 0.5
+   },
+   {
+    "skill": "instantaneous_centres_kennedy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_11bfd9cd",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Function generation: governing equations",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "function_generation_synthesis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_478e3234",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Function generation design procedure for y(x)",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "function_generation_synthesis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_d14a50ac",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Four-bar synthesis with Chebyshev precision points",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "function_generation_synthesis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_dccd8fb4",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Scaled link lengths for function generation",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "function_generation_synthesis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_90ccd4_495a0c8c",
+  "course_id": "MEX17",
+  "from_source": "src_90ccd4a97c80",
+  "title": "Verification and log10 worked example",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "function_generation_synthesis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c2cad5_066d4dbc",
+  "course_id": "MEX17",
+  "from_source": "src_c2cad56e0865",
+  "title": "Degrees of freedom and Gruebler condition",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c2cad5_01f5bfdd",
+  "course_id": "MEX17",
+  "from_source": "src_c2cad56e0865",
+  "title": "Joint DOF and Kutzbach mobility formula",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.5
+   },
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c2cad5_28eb0433",
+  "course_id": "MEX17",
+  "from_source": "src_c2cad56e0865",
+  "title": "Gruebler DOF formula with worked examples",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.8
+   },
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c2cad5_59e67dcb",
+  "course_id": "MEX17",
+  "from_source": "src_c2cad56e0865",
+  "title": "Multiple joints, passive and redundant constraints",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.7
+   },
+   {
+    "skill": "kinematic_pair_types",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c2cad5_ba73357b",
+  "course_id": "MEX17",
+  "from_source": "src_c2cad56e0865",
+  "title": "DOF exercise and mechanism vs structure",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c2cad5_58896c22",
+  "course_id": "MEX17",
+  "from_source": "src_c2cad56e0865",
+  "title": "Number synthesis: link and joint counts",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c2cad5_04cf9c2e",
+  "course_id": "MEX17",
+  "from_source": "src_c2cad56e0865",
+  "title": "Number synthesis: solving the link cases",
+  "pages": [
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c2cad5_924db584",
+  "course_id": "MEX17",
+  "from_source": "src_c2cad56e0865",
+  "title": "Table of 1-DOF link sets",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "mobility_kutzbach_gruebler",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c522c3_bf3feb2a",
+  "course_id": "MEX17",
+  "from_source": "src_c522c31d36ae",
+  "title": "What cams are and cam types",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "cam_classification",
+    "w": 0.6
+   },
+   {
+    "skill": "cam_terminology",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c522c3_b52b9ee2",
+  "course_id": "MEX17",
+  "from_source": "src_c522c31d36ae",
+  "title": "Translating and oscillating follower types",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "cam_classification",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c522c3_99e22988",
+  "course_id": "MEX17",
+  "from_source": "src_c522c31d36ae",
+  "title": "Cam nomenclature: profile, base and pitch circles",
+  "pages": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "cam_terminology",
+    "w": 0.7
+   },
+   {
+    "skill": "cam_pressure_angle",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c522c3_24016324",
+  "course_id": "MEX17",
+  "from_source": "src_c522c31d36ae",
+  "title": "Pitch circle and stroke definitions",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "cam_terminology",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c522c3_604e436a",
+  "course_id": "MEX17",
+  "from_source": "src_c522c31d36ae",
+  "title": "Specifying follower motion from critical points",
+  "pages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.5
+   },
+   {
+    "skill": "cam_terminology",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c522c3_c4ae3657",
+  "course_id": "MEX17",
+  "from_source": "src_c522c31d36ae",
+  "title": "Uniform, harmonic and accelerated follower motion",
+  "pages": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c522c3_8d6da2d2",
+  "course_id": "MEX17",
+  "from_source": "src_c522c31d36ae",
+  "title": "Cycloidal follower motion",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "follower_motion_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_c522c3_4a37bac5",
+  "course_id": "MEX17",
+  "from_source": "src_c522c31d36ae",
+  "title": "Constructing a cam profile graphically",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "graphical_cam_profile",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_d518a7_7e61d06f",
+  "course_id": "MEX17",
+  "from_source": "src_d518a7d3ebb2",
+  "title": "Dynamic force analysis methods and inputs",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_d518a7_de13254a",
+  "course_id": "MEX17",
+  "from_source": "src_d518a7d3ebb2",
+  "title": "Newton-Euler equations for planar links",
+  "pages": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.6
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_d518a7_df9c7693",
+  "course_id": "MEX17",
+  "from_source": "src_d518a7d3ebb2",
+  "title": "Dynamic equilibrium with inertia force and torque",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_d518a7_24425597",
+  "course_id": "MEX17",
+  "from_source": "src_d518a7d3ebb2",
+  "title": "General procedure and velocity analysis example",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.3
+   },
+   {
+    "skill": "velocity_polygon_method",
+    "w": 0.4
+   },
+   {
+    "skill": "relative_velocity_link_points",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_d518a7_d74dd57c",
+  "course_id": "MEX17",
+  "from_source": "src_d518a7d3ebb2",
+  "title": "Acceleration analysis of a three-link example",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "acceleration_polygon_method",
+    "w": 0.6
+   },
+   {
+    "skill": "velocity_polygon_method",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_0b286cc8",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Path synthesis and coupler curve equations",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "path_generation_coupler_curve",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_d2b38c3f",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Coupler curves for slider crank and tutorial",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "path_generation_coupler_curve",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_48a6aa05",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Static force analysis: forces and couples",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.4
+   },
+   {
+    "skill": "force_vectors_moments",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_f1fcd966",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Joint forces and offset of a resultant",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.5
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_082e2694",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Four-bar graphical force analysis: FBD start",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.6
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_1f1b9552",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Four-bar graphical force: two-force members and T12",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.7
+   },
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_0333b0fd",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Analytical four-bar force solution and friction intro",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.5
+   },
+   {
+    "skill": "loop_closure_vector_equations",
+    "w": 0.2
+   },
+   {
+    "skill": "dry_friction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_4ff7697d",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Friction at cam contact and tutorial",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_2eb5d01b",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Friction in slider joints: resolving forces",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.7
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_30aeb887",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Slider resultant and friction in revolute joints",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "friction_circle_pin_joint",
+    "w": 0.6
+   },
+   {
+    "skill": "dry_friction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_390bf886",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Two-pulley friction example and gear loads",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.5
+   },
+   {
+    "skill": "dry_friction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_f79e7ec3",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Gear tooth loads and friction in gears",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.3
+   },
+   {
+    "skill": "dry_friction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_cb15992b",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Dynamic force analysis and D Alembert principle",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_bb269008",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Offset inertia force worked example",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.5
+   },
+   {
+    "skill": "equivalent_force_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_8171a3f7",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Acceleration diagrams for inertia forces",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "acceleration_polygon_method",
+    "w": 0.5
+   },
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_da4579_59e639f7",
+  "course_id": "MEX17",
+  "from_source": "src_da4579985ce2",
+  "title": "Solving torque from link force balance",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "dynamic_force_dalembert",
+    "w": 0.5
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f0d379_7d61bf16",
+  "course_id": "MEX17",
+  "from_source": "src_f0d379f98396",
+  "title": "Law of gearing and pitch relations",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f0d379_128f365f",
+  "course_id": "MEX17",
+  "from_source": "src_f0d379f98396",
+  "title": "Pressure angle and gear velocity ratio",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "simple_compound_gear_train_ratio",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_7af46b8c",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Friction in slider joints: why it matters",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_d45692b9",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Slider tipping and two-contact friction",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.5
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_dc7cbc0c",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Friction torque in revolute joints",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "friction_circle_pin_joint",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_5501e32a",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Friction circle and joint force lines",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "friction_circle_pin_joint",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_5618881c",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Slider crank: zero-friction force analysis",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_de51f291",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Friction angle for slider crank joints",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.4
+   },
+   {
+    "skill": "friction_circle_pin_joint",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_5104fa2e",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Slider crank: torque with friction",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "friction_circle_pin_joint",
+    "w": 0.5
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_051dac29",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Friction in cam-follower contact",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "dry_friction",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_130cc85e",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Link 3 free-body diagram for cam example",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "free_body_diagrams",
+    "w": 0.5
+   },
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_f10732_d20eb2cb",
+  "course_id": "MEX17",
+  "from_source": "src_f10732aa6213",
+  "title": "Cam link torque by moment balance",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "static_force_analysis_linkage",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_fc4a31_39a66c16",
+  "course_id": "MEX17",
+  "from_source": "src_fc4a31356583",
+  "title": "Velocity analysis of a rolling-wheel linkage",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "velocity_polygon_method",
+    "w": 0.5
+   },
+   {
+    "skill": "relative_velocity_link_points",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex17_fc4a31_46f36ac5",
+  "course_id": "MEX17",
+  "from_source": "src_fc4a31356583",
+  "title": "Analytical slider velocity from loop equations",
+  "pages": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "analytical_velocity_acceleration",
+    "w": 0.6
+   },
+   {
+    "skill": "loop_closure_vector_equations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

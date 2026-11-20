@@ -1,0 +1,48 @@
+{
+  "course_id": "CSX36",
+  "course_name": "Principles of Programming Languages",
+  "course_type": "DE",
+  "semester": 7,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "pl_intro", "name": "History, evolution and design of programming languages", "source": "syllabus", "children": [
+      {"ref": "compiler_vs_interpreter"},
+      {"id": "pl_history_evolution", "name": "History and evolution of the major languages", "source": "syllabus"},
+      {"id": "pl_design_criteria", "name": "Language design: readability, writability, reliability, cost", "source": "syllabus", "requires": ["pl_history_evolution"]}
+    ]},
+    {"id": "pl_paradigms", "name": "Programming paradigms", "source": "syllabus", "children": [
+      {"id": "imperative_paradigm", "name": "Imperative programming: state, assignment, control flow", "source": "syllabus", "requires": ["c_control_flow"]},
+      {"id": "oop_paradigm_pl", "name": "Object-oriented languages: Java, C++, Scala", "source": "syllabus", "requires": ["c_struct_pointers"]},
+      {"id": "prolog_facts_rules", "name": "Prolog facts, rules and queries", "requires": ["rules_of_inference"]},
+      {"id": "prolog_unification_backtracking", "name": "Unification and backtracking in Prolog", "requires": ["prolog_facts_rules", "state_space_tree"]},
+      {"id": "multiparadigm_languages", "name": "Multiparadigm languages: Python, modern C++", "source": "syllabus", "requires": ["higher_order_functions", "oop_paradigm_pl"]}
+    ]},
+    {"id": "functional_paradigm", "name": "Functional programming", "source": "syllabus", "children": [
+      {"id": "lambda_calculus", "name": "Lambda calculus basics: abstraction, application, beta reduction", "requires": ["functions_discrete"]},
+      {"id": "higher_order_functions", "name": "Higher-order functions: map, filter, fold", "requires": ["lambda_calculus", "recursion_base_and_recursive_case"]},
+      {"id": "immutability_purity", "name": "Immutability, purity and referential transparency", "requires": ["higher_order_functions"]},
+      {"id": "pattern_matching_adts", "name": "Algebraic data types and pattern matching", "requires": ["higher_order_functions"]},
+      {"id": "lazy_evaluation", "name": "Lazy vs. eager evaluation", "requires": ["lambda_calculus"]}
+    ]},
+    {"id": "pl_concepts", "name": "Programming language concepts", "source": "syllabus", "children": [
+      {"id": "values_types", "name": "Values, data types and type systems", "source": "syllabus", "requires": ["c_data_types"]},
+      {"id": "static_dynamic_typing", "name": "Static vs. dynamic typing, type inference", "source": "syllabus", "requires": ["values_types"]},
+      {"id": "block_structure_scope", "name": "Block structure and scope", "source": "syllabus", "requires": ["c_scope_lifetime"]},
+      {"id": "static_dynamic_scoping", "name": "Static vs. dynamic scoping", "source": "syllabus", "requires": ["block_structure_scope"]},
+      {"id": "binding_lifetime", "name": "Binding times and variable lifetime", "source": "syllabus", "requires": ["block_structure_scope"]}
+    ]},
+    {"id": "pl_abstraction_runtime", "name": "Parameter passing, memory, abstraction and concurrency", "children": [
+      {"id": "parameter_passing_modes", "name": "Parameter passing: by value, reference, name, value-result", "requires": ["c_pass_by_reference"]},
+      {"id": "pl_memory_management", "name": "Memory management: stack, heap, garbage collection", "source": "syllabus", "requires": ["binding_lifetime", "c_free_and_leaks"]},
+      {"id": "procedural_data_abstraction", "name": "Procedural and data abstraction, modules", "source": "syllabus", "requires": ["adt_interface_vs_implementation"]},
+      {"id": "pl_concurrency", "name": "Language support for concurrency", "source": "syllabus", "requires": ["mutex_semaphores"]}
+    ]},
+    {"id": "pl_semantics_case_study", "name": "Case study: syntax and semantics of IMP and COOL", "source": "syllabus", "children": [
+      {"id": "bnf_syntax", "name": "Defining syntax with BNF", "source": "syllabus", "requires": ["cfg_design"]},
+      {"id": "operational_semantics", "name": "Operational semantics of a WHILE language", "source": "syllabus", "requires": ["bnf_syntax", "structural_induction_recursion"]},
+      {"id": "denotational_axiomatic_intro", "name": "Denotational and axiomatic semantics", "requires": ["operational_semantics"]},
+      {"id": "cool_language", "name": "Classroom Object-Oriented Language (COOL)", "source": "syllabus", "requires": ["bnf_syntax", "oop_paradigm_pl"]}
+    ]}
+  ]
+}

@@ -1,0 +1,4158 @@
+{
+ "course": {
+  "id": "x_k8s_docs_website",
+  "name": "Kubernetes documentation (concepts, tutorials)",
+  "url": null,
+  "licence": null,
+  "item": "k8s_docs:website"
+ },
+ "resources": [
+  {
+   "id": "r_0fd1fc2f5ff1",
+   "title": " index",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0fd1fc2f5ff1",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1938e55a4e5c",
+   "title": "cloud controller",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/cloud-controller.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1938e55a4e5c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f648da2a799",
+   "title": "control plane node communication",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/control-plane-node-communication.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7f648da2a799",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc74e2d9f6de",
+   "title": "controller",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/controller.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dc74e2d9f6de",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be25968dd739",
+   "title": "garbage collection",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/garbage-collection.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_be25968dd739",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a23f1a992050",
+   "title": "leases",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/leases.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a23f1a992050",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_consensus_raft_paxos",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f845826605d",
+   "title": "mixed version proxy",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/mixed-version-proxy.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2f845826605d",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_736cdb8a9962",
+   "title": "nodes",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/nodes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_736cdb8a9962",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebbf5832b4bb",
+   "title": "self healing",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/architecture/self-healing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ebbf5832b4bb",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b76ea992ac2c",
+   "title": " index",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b76ea992ac2c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00ca113e3b15",
+   "title": "addons",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/addons.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_00ca113e3b15",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_845cd4832e3a",
+   "title": "admission webhooks good practices",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/admission-webhooks-good-practices.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_845cd4832e3a",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc6cc599d775",
+   "title": "coordinated leader election",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/coordinated-leader-election.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fc6cc599d775",
+   "covers": [
+    {
+     "skill": "x_consensus_raft_paxos",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0910d0f3dd7",
+   "title": "dra",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/dra.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c0910d0f3dd7",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7577bbfd75d",
+   "title": "flow control",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/flow-control.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e7577bbfd75d",
+   "covers": [
+    {
+     "skill": "x_rate_limiter",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60dd87a9ed4c",
+   "title": "kube state metrics",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/kube-state-metrics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_60dd87a9ed4c",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4bdb32d8092f",
+   "title": "logging",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/logging.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4bdb32d8092f",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6085aaac222",
+   "title": "networking",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/networking.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f6085aaac222",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16045190b75c",
+   "title": "node autoscaling",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/node-autoscaling.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_16045190b75c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3a10b72e07a",
+   "title": "node shutdown",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/node-shutdown.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f3a10b72e07a",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d553e138441c",
+   "title": "observability",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/observability.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d553e138441c",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.3
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0a589ab60db",
+   "title": "proxies",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/proxies.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a0a589ab60db",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_246d5ccea27f",
+   "title": "swap memory management",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/swap-memory-management.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_246d5ccea27f",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8636940e405f",
+   "title": "system logs",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/system-logs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8636940e405f",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4fb20ef6971",
+   "title": "system metrics",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/system-metrics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d4fb20ef6971",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d1634dc8972",
+   "title": "system traces",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/cluster-administration/system-traces.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0d1634dc8972",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e3860f6aeb7",
+   "title": "configmap",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/configuration/configmap.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2e3860f6aeb7",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbb176ded47d",
+   "title": "manage resources containers",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/configuration/manage-resources-containers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cbb176ded47d",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3af1a97b4827",
+   "title": "organize cluster access kubeconfig",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/configuration/organize-cluster-access-kubeconfig.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3af1a97b4827",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30bb29e4040f",
+   "title": "secret",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/configuration/secret.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_30bb29e4040f",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_537b822a1cbf",
+   "title": "windows resource management",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/configuration/windows-resource-management.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_537b822a1cbf",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f75a4bfbcea6",
+   "title": " index",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/containers/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f75a4bfbcea6",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac9d704dffa9",
+   "title": "container environment",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/containers/container-environment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ac9d704dffa9",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1c64cffc308",
+   "title": "container lifecycle hooks",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/containers/container-lifecycle-hooks.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c1c64cffc308",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f974216aafbe",
+   "title": "cri",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/containers/cri.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f974216aafbe",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_019267d27188",
+   "title": "images",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/containers/images.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_019267d27188",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_335872d09f42",
+   "title": "runtime class",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/containers/runtime-class.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_335872d09f42",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_691fa0a25a94",
+   "title": " index",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/extend-kubernetes/api-extension/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_691fa0a25a94",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1d53d6a0ae6",
+   "title": "apiserver aggregation",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e1d53d6a0ae6",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcaf029d1a2a",
+   "title": "custom resources",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/extend-kubernetes/api-extension/custom-resources.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dcaf029d1a2a",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c166449201af",
+   "title": " index",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/extend-kubernetes/compute-storage-net/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c166449201af",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_940793143755",
+   "title": "network plugins",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_940793143755",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ddb2aa884aa",
+   "title": "operator",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/extend-kubernetes/operator.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1ddb2aa884aa",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4caf1cd3bfe5",
+   "title": " index",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4caf1cd3bfe5",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18c5c61f4db0",
+   "title": "components",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/components.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_18c5c61f4db0",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d489c8032a9",
+   "title": "kubectl",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/kubectl.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1d489c8032a9",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12051903c398",
+   "title": "kubernetes api",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/kubernetes-api.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_12051903c398",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a9ca9b6ebb4",
+   "title": " index",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4a9ca9b6ebb4",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b835fbcd4881",
+   "title": "annotations",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/annotations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b835fbcd4881",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9876c9a31f18",
+   "title": "common labels",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/common-labels.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9876c9a31f18",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a310c9678210",
+   "title": "field selectors",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/field-selectors.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a310c9678210",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ce812dc2b67",
+   "title": "finalizers",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/finalizers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1ce812dc2b67",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1761665a0c7",
+   "title": "labels",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/labels.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f1761665a0c7",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7219969224b4",
+   "title": "names",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/names.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7219969224b4",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_165c4da414c7",
+   "title": "namespaces",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/namespaces.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_165c4da414c7",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d3b2319ede0",
+   "title": "object management",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/object-management.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1d3b2319ede0",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc473b45d453",
+   "title": "owners dependents",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/owners-dependents.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cc473b45d453",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_640abffcbdbd",
+   "title": "storage version",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/overview/working-with-objects/storage-version.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_640abffcbdbd",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b92834d5462",
+   "title": " index",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/policy/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0b92834d5462",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee46e4ae69ab",
+   "title": "limit range",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/policy/limit-range.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ee46e4ae69ab",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f660568bae38",
+   "title": "pid limiting",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/policy/pid-limiting.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f660568bae38",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe5e925c6e90",
+   "title": "resource quotas",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/policy/resource-quotas.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fe5e925c6e90",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e419b0f0593",
+   "title": " index",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/resource-management/dynamic-resource-allocation/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0e419b0f0593",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71c5a2982b3d",
+   "title": "device taints",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/resource-management/dynamic-resource-allocation/device-taints.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_71c5a2982b3d",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e92b1991d32",
+   "title": "dra api",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7e92b1991d32",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ad21dd1cb55",
+   "title": "dra features",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-features.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1ad21dd1cb55",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73820da8aa71",
+   "title": "dra observability",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_73820da8aa71",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d548191eced",
+   "title": "how dra works",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6d548191eced",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4be0650f46d",
+   "title": "pod level resource managers",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/resource-management/pod-level-resource-managers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d4be0650f46d",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91c31d258361",
+   "title": "resource managers",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/resource-management/resource-managers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_91c31d258361",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a09b78c7f039",
+   "title": "api eviction",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/api-eviction.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a09b78c7f039",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8a9ec85ae5a",
+   "title": "assign pod node",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/assign-pod-node.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c8a9ec85ae5a",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_525b28037c6b",
+   "title": "gang scheduling",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/gang-scheduling.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_525b28037c6b",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3289ad80b90",
+   "title": "kube scheduler",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/kube-scheduler.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a3289ad80b90",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    },
+    {
+     "skill": "x_operating_systems_scheduling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55dac3b1af87",
+   "title": "node declared features",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/node-declared-features.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_55dac3b1af87",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0771ea3411d7",
+   "title": "node pressure eviction",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/node-pressure-eviction.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0771ea3411d7",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_085d768d664c",
+   "title": "pod overhead",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/pod-overhead.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_085d768d664c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_762772f83d8e",
+   "title": "pod priority preemption",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/pod-priority-preemption.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_762772f83d8e",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_operating_systems_scheduling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6708ce688d84",
+   "title": "pod scheduling readiness",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/pod-scheduling-readiness.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6708ce688d84",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b53b758e5a15",
+   "title": "podgroup scheduling",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/podgroup-scheduling.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b53b758e5a15",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_062665d02a5e",
+   "title": "resource bin packing",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/resource-bin-packing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_062665d02a5e",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_314464a07219",
+   "title": "running multiple schedulers",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/running-multiple-schedulers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_314464a07219",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d97a1446a58",
+   "title": "scheduler perf tuning",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/scheduler-perf-tuning.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4d97a1446a58",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d8ee1e30367",
+   "title": "scheduling framework",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/scheduling-framework.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3d8ee1e30367",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6ab707ca946",
+   "title": "taint and toleration",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/taint-and-toleration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a6ab707ca946",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_101e1529f235",
+   "title": "topology aware scheduling",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/topology-aware-scheduling.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_101e1529f235",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4efffa8a1aa5",
+   "title": "topology spread constraints",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/topology-spread-constraints.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4efffa8a1aa5",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52c0c2d78955",
+   "title": "workload aware preemption",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/scheduling-eviction/workload-aware-preemption.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_52c0c2d78955",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b21439ef0511",
+   "title": "api server bypass risks",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/api-server-bypass-risks.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b21439ef0511",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af1aaa832ff4",
+   "title": "application security checklist",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/application-security-checklist.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_af1aaa832ff4",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7043c4bcdee3",
+   "title": "cloud native security",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/cloud-native-security.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7043c4bcdee3",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf6f6c5c64a1",
+   "title": "controlling access",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/controlling-access.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bf6f6c5c64a1",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faba8cc9fc8d",
+   "title": "authentication mechanisms",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/hardening-guide/authentication-mechanisms.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_faba8cc9fc8d",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.5
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecd3a1a4c5b1",
+   "title": "dynamic resource allocation",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/hardening-guide/dynamic-resource-allocation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ecd3a1a4c5b1",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b95553a92c5a",
+   "title": "scheduler",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/hardening-guide/scheduler.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b95553a92c5a",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fa87adc3371",
+   "title": "multi tenancy",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/multi-tenancy.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4fa87adc3371",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_879779431608",
+   "title": "pod security admission",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/pod-security-admission.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_879779431608",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc3a62de40d3",
+   "title": "pod security policy",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/pod-security-policy.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dc3a62de40d3",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_468430055152",
+   "title": "pod security standards",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/pod-security-standards.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_468430055152",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66a7beea269c",
+   "title": "rbac good practices",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/rbac-good-practices.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_66a7beea269c",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.8
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06b70ffff8db",
+   "title": "secrets good practices",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/secrets-good-practices.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_06b70ffff8db",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_662d088bb1aa",
+   "title": "service accounts",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/security/service-accounts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_662d088bb1aa",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c35c197f3a36",
+   "title": "cluster ip allocation",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/cluster-ip-allocation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c35c197f3a36",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29dad6c4a41b",
+   "title": "dns pod service",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/dns-pod-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_29dad6c4a41b",
+   "covers": [
+    {
+     "skill": "x_computer_networks_dns",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db2069b44faf",
+   "title": "dual stack",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/dual-stack.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_db2069b44faf",
+   "covers": [
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3728dde02115",
+   "title": "endpoint slices",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/endpoint-slices.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3728dde02115",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_service_discovery",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b79c969d018",
+   "title": "gateway",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/gateway.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7b79c969d018",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.6
+    },
+    {
+     "skill": "x_l4_vs_l7",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3892dd868252",
+   "title": "ingress controllers",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/ingress-controllers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3892dd868252",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b93613d1621f",
+   "title": "ingress",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/ingress.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b93613d1621f",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.6
+    },
+    {
+     "skill": "x_l4_vs_l7",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5ab165e6c6d",
+   "title": "network policies",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/network-policies.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c5ab165e6c6d",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_l4_vs_l7",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35017c2a2487",
+   "title": "service traffic policy",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/service-traffic-policy.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_35017c2a2487",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_l4_vs_l7",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b01f14b3d46",
+   "title": "service",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4b01f14b3d46",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_service_discovery",
+     "w": 0.3
+    },
+    {
+     "skill": "x_round_robin",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d1320385121",
+   "title": "topology aware routing",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/services-networking/topology-aware-routing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6d1320385121",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87c555847a8e",
+   "title": "dynamic provisioning",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/dynamic-provisioning.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_87c555847a8e",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_502614f23cf3",
+   "title": "ephemeral storage",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/ephemeral-storage.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_502614f23cf3",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_hierarchy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_402c1bcaf869",
+   "title": "ephemeral volumes",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/ephemeral-volumes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_402c1bcaf869",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0da38869bc1",
+   "title": "persistent volumes",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/persistent-volumes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b0da38869bc1",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5df90f55612",
+   "title": "projected volumes",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/projected-volumes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e5df90f55612",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6ce6a383901",
+   "title": "storage capacity",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/storage-capacity.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f6ce6a383901",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40db19839cca",
+   "title": "storage classes",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/storage-classes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_40db19839cca",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79d566960457",
+   "title": "storage limits",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/storage-limits.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_79d566960457",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d5284fc37e7",
+   "title": "volume attributes classes",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/volume-attributes-classes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2d5284fc37e7",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a482f15ea76a",
+   "title": "volume health monitoring",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/volume-health-monitoring.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a482f15ea76a",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60fda2ca52ac",
+   "title": "volume populators and data sources",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/volume-populators-and-data-sources.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_60fda2ca52ac",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c5192b8799f",
+   "title": "volume pvc datasource",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/volume-pvc-datasource.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2c5192b8799f",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34a4425079a3",
+   "title": "volume snapshot classes",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/volume-snapshot-classes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_34a4425079a3",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0e5e62ed315",
+   "title": "volume snapshots",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/volume-snapshots.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a0e5e62ed315",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c9956ebad3c",
+   "title": "volumes",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/storage/volumes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1c9956ebad3c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bbbb8d188d9",
+   "title": "intro",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/windows/intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2bbbb8d188d9",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ad7a09afe3c",
+   "title": "user guide",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/windows/user-guide.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8ad7a09afe3c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f90d61f0371f",
+   "title": "autoscaling",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/autoscaling.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f90d61f0371f",
+   "covers": [
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7188382cda8f",
+   "title": "horizontal pod autoscale",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7188382cda8f",
+   "covers": [
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b24404e75ee",
+   "title": "vertical pod autoscale",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/autoscaling/vertical-pod-autoscale.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4b24404e75ee",
+   "covers": [
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31c2d0e878f9",
+   "title": " index",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/compositepodgroup-api/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_31c2d0e878f9",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d83df8f241b",
+   "title": "lifecycle",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/compositepodgroup-api/lifecycle.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3d83df8f241b",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31027b1dd799",
+   "title": "daemonset",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/controllers/daemonset.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_31027b1dd799",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca4571585f3a",
+   "title": "deployment",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/controllers/deployment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ca4571585f3a",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba0769fe2500",
+   "title": "job",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/controllers/job.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ba0769fe2500",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_973d23febbb9",
+   "title": "replicaset",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/controllers/replicaset.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_973d23febbb9",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8e26014f661",
+   "title": "replicationcontroller",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/controllers/replicationcontroller.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d8e26014f661",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_118ca6bb4a1d",
+   "title": "statefulset",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/controllers/statefulset.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_118ca6bb4a1d",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce1f476bd9bc",
+   "title": "ttlafterfinished",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/controllers/ttlafterfinished.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ce1f476bd9bc",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80d1eac6e565",
+   "title": "management",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/management.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_80d1eac6e565",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b06bc1b25e2",
+   "title": " index",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/podgroup-api/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9b06bc1b25e2",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32f9f8de9e0c",
+   "title": "lifecycle",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/podgroup-api/lifecycle.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_32f9f8de9e0c",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbc592a96241",
+   "title": " index",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dbc592a96241",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab61c6deaaad",
+   "title": "advanced pod config",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/advanced-pod-config.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ab61c6deaaad",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3a20b1df302",
+   "title": "disruptions",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/disruptions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c3a20b1df302",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fb4227381d4",
+   "title": "downward api",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/downward-api.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4fb4227381d4",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c94d397f511",
+   "title": "ephemeral containers",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/ephemeral-containers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6c94d397f511",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.6
+    },
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_770728807f4f",
+   "title": "init containers",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/init-containers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_770728807f4f",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4e368e3859b",
+   "title": "pod condition",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/pod-condition.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a4e368e3859b",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_681d2d0c81cc",
+   "title": "pod hostname",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/pod-hostname.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_681d2d0c81cc",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.5
+    },
+    {
+     "skill": "x_computer_networks_dns",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_421c970f02ec",
+   "title": "pod lifecycle",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_421c970f02ec",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9abea7c4655d",
+   "title": "pod qos",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/pod-qos.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9abea7c4655d",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a810dfe6150b",
+   "title": "probes",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/probes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a810dfe6150b",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afcc9cc4ca27",
+   "title": "scheduling group",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/scheduling-group.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_afcc9cc4ca27",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0b5b81427e6",
+   "title": "sidecar containers",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/sidecar-containers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e0b5b81427e6",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.8
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41326c85036f",
+   "title": "static pods",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/static-pods.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_41326c85036f",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73729d56ee8d",
+   "title": "user namespaces",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/pods/user-namespaces.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_73729d56ee8d",
+   "covers": [
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b147120fc590",
+   "title": " index",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/workload-api/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b147120fc590",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bdf7394daf77",
+   "title": "disruption and priority",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/workload-api/disruption-and-priority.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bdf7394daf77",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77c693747044",
+   "title": "policies",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/workload-api/policies.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_77c693747044",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b976f007753",
+   "title": "topology aware scheduling",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/workload-api/topology-aware-scheduling.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6b976f007753",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c3fbe30c2e3",
+   "title": "workloadbuilder",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/concepts/workloads/workload-api/workloadbuilder.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5c3fbe30c2e3",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_design_patterns_builder",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_831b3875e738",
+   "title": "admission policies",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/cluster-management/admission-policies.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_831b3875e738",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_527198866545",
+   "title": "install use dra",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/cluster-management/install-use-dra.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_527198866545",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc68f6617cf1",
+   "title": "kubelet standalone",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/cluster-management/kubelet-standalone.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cc68f6617cf1",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46898f4772b6",
+   "title": "namespaces walkthrough",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/cluster-management/namespaces-walkthrough.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_46898f4772b6",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e6f1580087b",
+   "title": "provision swap memory",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/cluster-management/provision-swap-memory.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0e6f1580087b",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1996cd4bcf5f",
+   "title": "use pod level resource managers",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/cluster-management/use-pod-level-resource-managers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1996cd4bcf5f",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e637a00814a",
+   "title": "configure persistent volume storage",
+   "role": "teach",
+   "ord": 197,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/configuration/configure-persistent-volume-storage.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7e637a00814a",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad765a7138b6",
+   "title": "configure redis using configmap",
+   "role": "teach",
+   "ord": 198,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/configuration/configure-redis-using-configmap.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ad765a7138b6",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e8b9d026040",
+   "title": "pod sidecar containers",
+   "role": "teach",
+   "ord": 199,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/configuration/pod-sidecar-containers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2e8b9d026040",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.8
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c116e02672c4",
+   "title": "updating configuration via a configmap",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/configuration/updating-configuration-via-a-configmap.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c116e02672c4",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_660b467aa1d1",
+   "title": "hello minikube",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/hello-minikube.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_660b467aa1d1",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ead556189db",
+   "title": " index",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/kubernetes-basics/_index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1ead556189db",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b9148ac6433",
+   "title": "cluster intro",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2b9148ac6433",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c7f660d1e2d",
+   "title": "deploy intro",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1c7f660d1e2d",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.7
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d59f1198c9a5",
+   "title": "explore intro",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/kubernetes-basics/explore/explore-intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d59f1198c9a5",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_124e3be59333",
+   "title": "expose intro",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/kubernetes-basics/expose/expose-intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_124e3be59333",
+   "covers": [
+    {
+     "skill": "x_service_discovery",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a0c4d142df2",
+   "title": "scale intro",
+   "role": "teach",
+   "ord": 212,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/kubernetes-basics/scale/scale-intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2a0c4d142df2",
+   "covers": [
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9e4062a5848",
+   "title": "update intro",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/kubernetes-basics/update/update-intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b9e4062a5848",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.6
+    },
+    {
+     "skill": "x_blue_green_deploys",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_056e424584ed",
+   "title": "apparmor",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/security/apparmor.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_056e424584ed",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd274efb9f54",
+   "title": "cluster level pss",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/security/cluster-level-pss.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bd274efb9f54",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc96a62bd46e",
+   "title": "ns level pss",
+   "role": "teach",
+   "ord": 218,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/security/ns-level-pss.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fc96a62bd46e",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_016a3934af13",
+   "title": "seccomp",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/security/seccomp.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_016a3934af13",
+   "covers": [
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37af5d9c5a27",
+   "title": "connect applications service",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/services/connect-applications-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_37af5d9c5a27",
+   "covers": [
+    {
+     "skill": "x_service_discovery",
+     "w": 0.5
+    },
+    {
+     "skill": "x_computer_networks_dns",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d00a1e66e9c",
+   "title": "pods and endpoint termination flow",
+   "role": "teach",
+   "ord": 222,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/services/pods-and-endpoint-termination-flow.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6d00a1e66e9c",
+   "covers": [
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.5
+    },
+    {
+     "skill": "x_service_discovery",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fb3b063d5f5",
+   "title": "source ip",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/services/source-ip.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1fb3b063d5f5",
+   "covers": [
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.4
+    },
+    {
+     "skill": "x_service_discovery",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a0037bdae18",
+   "title": "basic stateful set",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/stateful-application/basic-stateful-set.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2a0037bdae18",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_pods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1cdd82ebc1c3",
+   "title": "cassandra",
+   "role": "teach",
+   "ord": 226,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/stateful-application/cassandra.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1cdd82ebc1c3",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_142b0fe8183d",
+   "title": "mysql wordpress persistent volume",
+   "role": "teach",
+   "ord": 227,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/stateful-application/mysql-wordpress-persistent-volume.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_142b0fe8183d",
+   "covers": [
+    {
+     "skill": "x_relational_dbs_mysql",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_909d19258c23",
+   "title": "zookeeper",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/stateful-application/zookeeper.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_909d19258c23",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_consensus_raft_paxos",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6cdb6f643a10",
+   "title": "canary deployment",
+   "role": "teach",
+   "ord": 230,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/stateless-application/canary-deployment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6cdb6f643a10",
+   "covers": [
+    {
+     "skill": "x_blue_green_deploys",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7cd4d94ebb2",
+   "title": "expose external ip address",
+   "role": "teach",
+   "ord": 231,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/stateless-application/expose-external-ip-address.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c7cd4d94ebb2",
+   "covers": [
+    {
+     "skill": "x_l4_vs_l7",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1aad0bf75a02",
+   "title": "guestbook",
+   "role": "teach",
+   "ord": 232,
+   "url": "https://github.com/kubernetes/website/blob/d9dedeaa21c089068ae1495883477045c593913f/content/en/docs/tutorials/stateless-application/guestbook.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1aad0bf75a02",
+   "covers": [
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

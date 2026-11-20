@@ -82,7 +82,7 @@ The "boards" are in the other web app (`frontend/` on the stream 1 branches). Th
 | 16 | The Professor speaks unprompted only at four moments (PROF-11; BRD-16) | No channel | Part 4 §4.5 | Asked ("comment on stuff") |
 | 17 | Admin can view and edit profiles, and the buddy reflects edits at once (PS 6.1; ADM-03) | Admin edits re-plan. Memory and threads are not in admin | Part 3 §3.8; part 7 | Extra |
 | 18 | Reset restores the seed state; seed data as plain files (PS 6.1) | `P1_TABLES` truncation | Every new table joins `P1_TABLES`. Seed threads and memories as JSON. Part 7 | Extra |
-| 19 | No outbound calls except the configured model provider (PS 6.1; `docs/ps-checklist.md` lines 57-58 on speech) | Egress test exists | Decides part 5 | Extra, and it blocks the Sarvam ask |
+| 19 | No outbound calls except the configured model provider (PS 6.1; `docs/ps-checklist.md` lines 57-58 on speech) | Egress test exists (server side only) | Speech input runs in the browser from our own origin; speech output in a `voice` container that calls nothing; part 5 v3 adds a browser egress test and a voice-service egress test | Extra |
 | 20 | Works on any LiteLLM provider from env vars (PS 5) | Yes | Every feature in this plan must degrade when a provider lacks tools, caching, streaming or a large window. Stated per section | Extra |
 | 21 | Speech in and out (brief; PRD scope "Later: if it can run within the network rule") | None | Part 5 | Asked |
 | 22 | Simulated time: adaptation is shown by moving a student's clock (PS 7; ADM-04) | `World.clock(sid)` in days | Thread idle rules, memory expiry and nudges must read the simulated clock. Parts 2, 3, 4 | Extra |
@@ -103,7 +103,7 @@ The "boards" are in the other web app (`frontend/` on the stream 1 branches). Th
 These are existing repo rules. Each has caught someone already.
 
 - **Config from env only.** No model name, key or endpoint in code or image. New settings go in `prototype/api/config.py` and `.env.example` with the tuned default.
-- **One door.** Every model call, including speech, goes through `prototype/api/modeldoor/`. No direct `litellm` import elsewhere. The egress test (`prototype/api/tests/test_egress.py`) must still pass.
+- **One door.** Every LLM and embedding call goes through `prototype/api/modeldoor/`. No direct `litellm` import elsewhere. The egress test (`prototype/api/tests/test_egress.py`) must still pass. Speech is not a door call: it runs in the browser on local models (part 5).
 - **Code decides, the model words it.** The model never computes mastery, eligibility, credits, schedules or keyed grades (D009 §5). New tools return facts from code.
 - **Every model call has a template fallback** and never raises to the route (`ok=False` → fallback → `note_fallback`).
 - **Test or eval first.** Each work package in part 7 names the failing check to write before the code.

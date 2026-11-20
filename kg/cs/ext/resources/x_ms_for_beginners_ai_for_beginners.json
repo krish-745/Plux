@@ -1,0 +1,1945 @@
+{
+ "course": {
+  "id": "x_ms_for_beginners_ai_for_beginners",
+  "name": "AI for Beginners",
+  "url": null,
+  "licence": null,
+  "item": "ms_for_beginners:ai-for-beginners"
+ },
+ "resources": [
+  {
+   "id": "r_83a5bcdf81e0",
+   "title": "03 image classifier",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/examples/03-image-classifier.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_83a5bcdf81e0",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.5
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2785c84250f5",
+   "title": "README",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/1-Intro/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2785c84250f5",
+   "covers": [
+    {
+     "skill": "ai_definitions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e7c24c736ce",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/1-Intro/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0e7c24c736ce",
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1fac9529c0a",
+   "title": "Animals",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/2-Symbolic/Animals.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_f1fac9529c0a",
+   "covers": [
+    {
+     "skill": "forward_backward_chaining",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_570b284b4ce6",
+   "title": "Perceptron",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_570b284b4ce6",
+   "covers": [
+    {
+     "skill": "linear_discriminants_perceptron",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c611b69a120b",
+   "title": "README",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/03-Perceptron/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c611b69a120b",
+   "covers": [
+    {
+     "skill": "linear_discriminants_perceptron",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b30c6262241c",
+   "title": "PerceptronMultiClass",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/03-Perceptron/lab/PerceptronMultiClass.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_b30c6262241c",
+   "covers": [
+    {
+     "skill": "linear_discriminants_perceptron",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66f5bb9585d6",
+   "title": "README",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/03-Perceptron/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_66f5bb9585d6",
+   "covers": [
+    {
+     "skill": "linear_discriminants_perceptron",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_904fbb5fb423",
+   "title": "OwnFramework",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_904fbb5fb423",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.6
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a2014a79518",
+   "title": "README",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/04-OwnFramework/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5a2014a79518",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ade6e46e5d5",
+   "title": "MyFW MNIST",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/04-OwnFramework/lab/MyFW_MNIST.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_8ade6e46e5d5",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7214e0920477",
+   "title": "README",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7214e0920477",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.2
+    },
+    {
+     "skill": "activation_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e562cc514f4",
+   "title": "IntroKeras",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_5e562cc514f4",
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9768514a099",
+   "title": "IntroKerasTF",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_c9768514a099",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.5
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5a5477b174c",
+   "title": "IntroPyTorch",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_c5a5477b174c",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.4
+    },
+    {
+     "skill": "computational_graphs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dee9642d50aa",
+   "title": "README",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/05-Frameworks/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_dee9642d50aa",
+   "covers": [
+    {
+     "skill": "computational_graphs",
+     "w": 0.5
+    },
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9216b3c4210f",
+   "title": "LabFrameworks",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/05-Frameworks/lab/LabFrameworks.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_9216b3c4210f",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "softmax_multiclass",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50a9756753b7",
+   "title": "README",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/05-Frameworks/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_50a9756753b7",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "softmax_multiclass",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ea73c9c1dc7",
+   "title": "README",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/3-NeuralNetworks/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8ea73c9c1dc7",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.4
+    },
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dcf653cd680",
+   "title": "OpenCV",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_6dcf653cd680",
+   "covers": [
+    {
+     "skill": "digital_image_representation",
+     "w": 0.5
+    },
+    {
+     "skill": "color_spaces",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b8ed77817f0",
+   "title": "README",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/06-IntroCV/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7b8ed77817f0",
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e36658804819",
+   "title": "CNN Architectures",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e36658804819",
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c89f2a288e95",
+   "title": "ConvNetsPyTorch",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_c89f2a288e95",
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_921881806f98",
+   "title": "ConvNetsTF",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_921881806f98",
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_555d77c9e282",
+   "title": "README",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/07-ConvNets/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_555d77c9e282",
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6490cc8f1c25",
+   "title": "PetFaces",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/07-ConvNets/lab/PetFaces.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_6490cc8f1c25",
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.4
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e55eaa99a716",
+   "title": "README",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/07-ConvNets/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e55eaa99a716",
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.4
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60d76ec776c8",
+   "title": "AdversarialCat TF",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/08-TransferLearning/AdversarialCat_TF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_60d76ec776c8",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4598e40f550",
+   "title": "Dropout",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/08-TransferLearning/Dropout.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_a4598e40f550",
+   "covers": [
+    {
+     "skill": "dropout",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f88a2172e64",
+   "title": "README",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/08-TransferLearning/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4f88a2172e64",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5743de82d6f3",
+   "title": "TrainingTricks",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5743de82d6f3",
+   "covers": [
+    {
+     "skill": "vanishing_exploding_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "batch_normalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a218816b5e6b",
+   "title": "TransferLearningPyTorch",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_a218816b5e6b",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3da4dd545eae",
+   "title": "TransferLearningTF",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/08-TransferLearning/TransferLearningTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_3da4dd545eae",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b52ea98a02b",
+   "title": "OxfordPets",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_2b52ea98a02b",
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.4
+    },
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_969510f5c189",
+   "title": "README",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/08-TransferLearning/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_969510f5c189",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_053d02ea4fb7",
+   "title": "AutoEncodersPyTorch",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_053d02ea4fb7",
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78b60afac0b2",
+   "title": "AutoencodersTF",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_78b60afac0b2",
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea5bd68feb7a",
+   "title": "README",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/09-Autoencoders/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ea5bd68feb7a",
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_babe2bf492b6",
+   "title": "GANPyTorch",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_babe2bf492b6",
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.6
+    },
+    {
+     "skill": "gan_minimax_loss",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c87b8a7617ca",
+   "title": "GANTF",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/10-GANs/GANTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_c87b8a7617ca",
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.6
+    },
+    {
+     "skill": "gan_minimax_loss",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f71c1b050b33",
+   "title": "README",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/10-GANs/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f71c1b050b33",
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.7
+    },
+    {
+     "skill": "gan_minimax_loss",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_994f98ae6c43",
+   "title": "ObjectDetection",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_994f98ae6c43",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a870a44bb7ce",
+   "title": "ObjectDetectionPyTorch",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/11-ObjectDetection/ObjectDetectionPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_a870a44bb7ce",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45abbc0e9868",
+   "title": "README",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/11-ObjectDetection/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_45abbc0e9868",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab249c002f8f",
+   "title": "README",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/11-ObjectDetection/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ab249c002f8f",
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8395262d25c",
+   "title": "README",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/12-Segmentation/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f8395262d25c",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8b1940ebe18",
+   "title": "SemanticSegmentationPytorch",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_c8b1940ebe18",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d027d178a00",
+   "title": "SemanticSegmentationTF",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_8d027d178a00",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a989c99661fb",
+   "title": "BodySegmentation",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/12-Segmentation/lab/BodySegmentation.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_a989c99661fb",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0c361e2bb87",
+   "title": "README",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/4-ComputerVision/12-Segmentation/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c0c361e2bb87",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7592c411c612",
+   "title": "README",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/13-TextRep/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7592c411c612",
+   "covers": [
+    {
+     "skill": "x_tf_idf",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_201202bcf09c",
+   "title": "TextRepresentationPyTorch",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_201202bcf09c",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c03771d49d20",
+   "title": "TextRepresentationTF",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_c03771d49d20",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a70245b4950b",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/13-TextRep/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a70245b4950b",
+   "covers": [
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7badece5e4bd",
+   "title": "EmbeddingsPyTorch",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_7badece5e4bd",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.6
+    },
+    {
+     "skill": "distributional_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22638f111650",
+   "title": "EmbeddingsTF",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_22638f111650",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.6
+    },
+    {
+     "skill": "distributional_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2aa21f4cc0b0",
+   "title": "README",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/14-Embeddings/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2aa21f4cc0b0",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.5
+    },
+    {
+     "skill": "distributional_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_447bb2898917",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/14-Embeddings/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_447bb2898917",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.4
+    },
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8060aa77bde",
+   "title": "CBoW PyTorch",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_b8060aa77bde",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b01e38248b5",
+   "title": "CBoW TF",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_8b01e38248b5",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c512117238e",
+   "title": "README",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/15-LanguageModeling/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4c512117238e",
+   "covers": [
+    {
+     "skill": "ngram_language_models",
+     "w": 0.6
+    },
+    {
+     "skill": "word2vec",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e08ce10af489",
+   "title": "README",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/15-LanguageModeling/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e08ce10af489",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d54a5c2b7fd",
+   "title": "README",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/16-RNN/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8d54a5c2b7fd",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e95e4bce172",
+   "title": "RNNPyTorch",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/16-RNN/RNNPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_0e95e4bce172",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5b500043c98",
+   "title": "RNNTF",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/16-RNN/RNNTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_b5b500043c98",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2894790f1db4",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/16-RNN/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2894790f1db4",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53282de8bdb5",
+   "title": "GenerativePyTorch",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_53282de8bdb5",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.6
+    },
+    {
+     "skill": "lstm",
+     "w": 0.2
+    },
+    {
+     "skill": "gru",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d14232fee4e",
+   "title": "GenerativeTF",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_5d14232fee4e",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.6
+    },
+    {
+     "skill": "lstm",
+     "w": 0.2
+    },
+    {
+     "skill": "gru",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4a993d8d2f8",
+   "title": "README",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/17-GenerativeNetworks/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b4a993d8d2f8",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.5
+    },
+    {
+     "skill": "lstm",
+     "w": 0.2
+    },
+    {
+     "skill": "gru",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27ef6a4b667e",
+   "title": "README",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/17-GenerativeNetworks/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_27ef6a4b667e",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b54f9d597b4c",
+   "title": "README",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/18-Transformers/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b54f9d597b4c",
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.5
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be0fe8113b94",
+   "title": "TransformersPyTorch",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/18-Transformers/TransformersPyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_be0fe8113b94",
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.6
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d00df74ed37e",
+   "title": "TransformersTF",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/18-Transformers/TransformersTF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d00df74ed37e",
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.6
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a93aefaf5b4",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/18-Transformers/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6a93aefaf5b4",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fa3e8269040",
+   "title": "NER TF",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/19-NER/NER-TF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_4fa3e8269040",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d97f633a610e",
+   "title": "README",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/19-NER/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d97f633a610e",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de73b9004a8b",
+   "title": "README",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/19-NER/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_de73b9004a8b",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a110d1e20a1",
+   "title": "GPT PyTorch",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_9a110d1e20a1",
+   "covers": [
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.5
+    },
+    {
+     "skill": "prompt_engineering",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cec6d502d3a",
+   "title": "README",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/20-LangModels/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4cec6d502d3a",
+   "covers": [
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.4
+    },
+    {
+     "skill": "prompt_engineering",
+     "w": 0.3
+    },
+    {
+     "skill": "decoder_only_transformer",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3f4ee5bdf0b",
+   "title": "README",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/5-NLP/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c3f4ee5bdf0b",
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a54161ee11ba",
+   "title": "Diophantine",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/21-GeneticAlgorithms/Diophantine.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_a54161ee11ba",
+   "covers": [
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_135fb493fbfb",
+   "title": "Genetic",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_135fb493fbfb",
+   "covers": [
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e0e5df10421",
+   "title": "README",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/21-GeneticAlgorithms/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6e0e5df10421",
+   "covers": [
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_466f8c01b585",
+   "title": "CartPole RL PyTorch",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_466f8c01b585",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_226bab82cd6a",
+   "title": "CartPole RL TF",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_226bab82cd6a",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_907433d4615b",
+   "title": "README",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/22-DeepRL/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_907433d4615b",
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_161a8cb82cf7",
+   "title": "MountainCar",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/22-DeepRL/lab/MountainCar.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_161a8cb82cf7",
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a63b5052e3dd",
+   "title": "README",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/22-DeepRL/lab/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a63b5052e3dd",
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a46b9a440e7b",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/22-DeepRL/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_a46b9a440e7b",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a8c782d4f32",
+   "title": "tmp",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/22-DeepRL/tmp.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_7a8c782d4f32",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6da359e71864",
+   "title": "README",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/6-Other/23-MultiagentSystems/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6da359e71864",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7054d55f9955",
+   "title": "README",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/7-Ethics/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7054d55f9955",
+   "covers": [
+    {
+     "skill": "bias_fairness_accountability",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_130b91eeacfe",
+   "title": "Clip",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/X-Extras/X1-MultiModal/Clip.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_130b91eeacfe",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_520290b0f5fd",
+   "title": "README",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/microsoft/AI-For-Beginners/blob/1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3/lessons/X-Extras/X1-MultiModal/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_520290b0f5fd",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

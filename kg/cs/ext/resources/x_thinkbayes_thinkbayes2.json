@@ -1,0 +1,3222 @@
+{
+ "course": {
+  "id": "x_thinkbayes_thinkbayes2",
+  "name": "Think Bayes 2e",
+  "url": null,
+  "licence": null,
+  "item": "thinkbayes:thinkbayes2"
+ },
+ "resources": [
+  {
+   "id": "r_f4d119eb4c7c",
+   "title": "august soln",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/august_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f4d119eb4c7c",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "bayesian_case_studies",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67fd027c9500",
+   "title": "bayes dice",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/bayes_dice.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_67fd027c9500",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87595b1a586f",
+   "title": "bayes table",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/bayes_table.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87595b1a586f",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c6ce5b5c356",
+   "title": "beta",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/beta.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9c6ce5b5c356",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    },
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b9c2ee74d0f",
+   "title": "beta binomial",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/beta_binomial.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9b9c2ee74d0f",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.6
+    },
+    {
+     "skill": "conjugate_priors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50b031935bcd",
+   "title": "blaster",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/blaster.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_50b031935bcd",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.5
+    },
+    {
+     "skill": "conjugate_priors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc51ae9c51b3",
+   "title": "blaster soln",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/blaster_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dc51ae9c51b3",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.5
+    },
+    {
+     "skill": "conjugate_priors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_778bb7b90b40",
+   "title": "bookstore",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/bookstore.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_778bb7b90b40",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7825a0d2457b",
+   "title": "btp01",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/btp01.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7825a0d2457b",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_917096bbc247",
+   "title": "btp01soln",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/btp01soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_917096bbc247",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9887b23915b6",
+   "title": "changepoint",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/changepoint.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9887b23915b6",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.4
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3b2a4931b54",
+   "title": "combine estimates",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/combine_estimates.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b3b2a4931b54",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35386ac1dacf",
+   "title": "cookie",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/cookie.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_35386ac1dacf",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a96a443eaf75",
+   "title": "cookie soln",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/cookie_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a96a443eaf75",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65bbdb6a2899",
+   "title": "dirichlet",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/dirichlet.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_65bbdb6a2899",
+   "covers": [
+    {
+     "skill": "multinomial_dirichlet",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efdd7f351488",
+   "title": "dirichlet soln",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/dirichlet_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_efdd7f351488",
+   "covers": [
+    {
+     "skill": "multinomial_dirichlet",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a35417dff3b",
+   "title": "distribution",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/distribution.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1a35417dff3b",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65f837dbaa0c",
+   "title": "double dice",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/double_dice.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_65f837dbaa0c",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_950e77cf0685",
+   "title": "dual log",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/dual_log.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_950e77cf0685",
+   "covers": [
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.6
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36afe373608c",
+   "title": "dungeons soln",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/dungeons_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_36afe373608c",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_571f4296612d",
+   "title": "elephants soln",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/elephants_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_571f4296612d",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77f935ce7b06",
+   "title": "elvis",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/elvis.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_77f935ce7b06",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15937df3a43e",
+   "title": "elvis soln",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/elvis_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_15937df3a43e",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_450e41284c33",
+   "title": "euro bowl",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/euro_bowl.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_450e41284c33",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7797a50dd17",
+   "title": "flea beetle2 soln",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/flea_beetle2_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f7797a50dd17",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.7
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8986d050b10",
+   "title": "flea beetle soln",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/flea_beetle_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f8986d050b10",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.7
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1ba2da2de19",
+   "title": "frog",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/frog.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c1ba2da2de19",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c54aad64307",
+   "title": "game of ur soln",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/game_of_ur_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c54aad64307",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30b6ce40af46",
+   "title": "geiger soln",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/geiger_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_30b6ce40af46",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0d4a202e39d",
+   "title": "gluten",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/gluten.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c0d4a202e39d",
+   "covers": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9dc29d52c771",
+   "title": "gluten soln",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/gluten_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9dc29d52c771",
+   "covers": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa5427c7846f",
+   "title": "grizzly soln",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/grizzly_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fa5427c7846f",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d171c69eb9b",
+   "title": "height",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/height.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d171c69eb9b",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_091185626fd2",
+   "title": "height soln",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/height_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_091185626fd2",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da722ff8a944",
+   "title": "hepatitis",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hepatitis.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_da722ff8a944",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9bf241c89185",
+   "title": "hepatitis",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hepatitis.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9bf241c89185",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5d6942f7b44",
+   "title": "hockey",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hockey.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d5d6942f7b44",
+   "covers": [
+    {
+     "skill": "partial_pooling",
+     "w": 0.5
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    },
+    {
+     "skill": "poisson_distribution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_badbe47c3f19",
+   "title": "hospital",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hospital.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_badbe47c3f19",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.5
+    },
+    {
+     "skill": "partial_pooling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae8591781223",
+   "title": "hospital",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hospital.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ae8591781223",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.5
+    },
+    {
+     "skill": "partial_pooling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95b031dd84e8",
+   "title": "hospital2",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hospital2.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_95b031dd84e8",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.5
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    },
+    {
+     "skill": "partial_pooling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6ddd63e9f1c",
+   "title": "hospital3",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hospital3.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e6ddd63e9f1c",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.5
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    },
+    {
+     "skill": "partial_pooling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cc6ec68fd0e",
+   "title": "hospital4",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hospital4.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5cc6ec68fd0e",
+   "covers": [
+    {
+     "skill": "partial_pooling",
+     "w": 0.5
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a20f481ca00d",
+   "title": "hospital birth rate",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hospital_birth_rate.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a20f481ca00d",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a4ba30d5170",
+   "title": "hyrax",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hyrax.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1a4ba30d5170",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.5
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a2e67d28c8b",
+   "title": "hyrax soln",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/hyrax_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0a2e67d28c8b",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.5
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb3a3d3e16f3",
+   "title": "jury",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/jury.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bb3a3d3e16f3",
+   "covers": [
+    {
+     "skill": "bayesian_case_studies",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_960629d88f12",
+   "title": "lincoln",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/lincoln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_960629d88f12",
+   "covers": [
+    {
+     "skill": "bayesian_case_studies",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea04f99a280b",
+   "title": "lincoln soln",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/lincoln_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea04f99a280b",
+   "covers": [
+    {
+     "skill": "bayesian_case_studies",
+     "w": 0.4
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b362042f5a7d",
+   "title": "lions soln",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/lions_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b362042f5a7d",
+   "covers": [
+    {
+     "skill": "multinomial_dirichlet",
+     "w": 0.6
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdf89b2aba4e",
+   "title": "med test",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/med_test.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cdf89b2aba4e",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.7
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51f11217debc",
+   "title": "monty",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/monty.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_51f11217debc",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.7
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69de8240d001",
+   "title": "monty soln",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/monty_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_69de8240d001",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.7
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67a96e6c656c",
+   "title": "normal",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/normal.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_67a96e6c656c",
+   "covers": [
+    {
+     "skill": "normal_unknown_mean_variance",
+     "w": 0.7
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b240fca1ebb1",
+   "title": "ok",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/ok.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b240fca1ebb1",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.5
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b215d332bffc",
+   "title": "oliver",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/oliver.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b215d332bffc",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8f44c7f1c67",
+   "title": "ordinal",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/ordinal.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c8f44c7f1c67",
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b35a20790be",
+   "title": "ordinal",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/ordinal.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3b35a20790be",
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdca2a05d10a",
+   "title": "pair dice",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/pair_dice.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cdca2a05d10a",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba5fbabc8fc0",
+   "title": "pitcher",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/pitcher.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ba5fbabc8fc0",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.5
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2576110ecbb0",
+   "title": "quake",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/quake.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2576110ecbb0",
+   "covers": [
+    {
+     "skill": "bayesian_case_studies",
+     "w": 0.4
+    },
+    {
+     "skill": "posterior_predictive",
+     "w": 0.3
+    },
+    {
+     "skill": "hamiltonian_monte_carlo",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9ac0a9f0367",
+   "title": "quiz04 soln",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/quiz04_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9ac0a9f0367",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3eba959ae7dd",
+   "title": "radiation",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/radiation.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3eba959ae7dd",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01e9f87591bc",
+   "title": "rainfall soln",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/rainfall_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_01e9f87591bc",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.4
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    },
+    {
+     "skill": "poisson_distribution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f396afa39f2",
+   "title": "raven",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/raven.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5f396afa39f2",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f59b3a396734",
+   "title": "raven",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/raven.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f59b3a396734",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f24c903ab320",
+   "title": "red sox",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/red_sox.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f24c903ab320",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.5
+    },
+    {
+     "skill": "credible_intervals",
+     "w": 0.3
+    },
+    {
+     "skill": "conjugate_priors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_751c871ca409",
+   "title": "reddit exam",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/reddit_exam.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_751c871ca409",
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.4
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89cda91856b4",
+   "title": "reddit soln",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/reddit_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_89cda91856b4",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.4
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d7c2b99ff55",
+   "title": "redline pymc",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/redline_pymc.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d7c2b99ff55",
+   "covers": [
+    {
+     "skill": "bayesian_case_studies",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4b45471613f",
+   "title": "regress",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/regress.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d4b45471613f",
+   "covers": [
+    {
+     "skill": "x_mle_map",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40d9cc17db37",
+   "title": "regress soln",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/regress_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_40d9cc17db37",
+   "covers": [
+    {
+     "skill": "x_mle_map",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1a9f3928d76",
+   "title": "shower",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/shower.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e1a9f3928d76",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca2707324bd6",
+   "title": "shuttle",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/shuttle.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ca2707324bd6",
+   "covers": [
+    {
+     "skill": "bayesian_case_studies",
+     "w": 0.5
+    },
+    {
+     "skill": "glm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d71743123aa",
+   "title": "shuttle soln",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/shuttle_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d71743123aa",
+   "covers": [
+    {
+     "skill": "bayesian_case_studies",
+     "w": 0.5
+    },
+    {
+     "skill": "glm",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17fff50446c5",
+   "title": "sister",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/sister.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17fff50446c5",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.7
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_693143344b27",
+   "title": "skeet",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/skeet.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_693143344b27",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6e286d8e4ad",
+   "title": "skeet2",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/skeet2.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c6e286d8e4ad",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.5
+    },
+    {
+     "skill": "posterior_predictive",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0cf13ed8a386",
+   "title": "skeet2 soln",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/skeet2_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0cf13ed8a386",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.5
+    },
+    {
+     "skill": "posterior_predictive",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2e05d4a06b0",
+   "title": "skeet soln",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/skeet_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c2e05d4a06b0",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b18e591bbeda",
+   "title": "smoking",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/smoking.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b18e591bbeda",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.7
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f84221056467",
+   "title": "smoking soln",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/smoking_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f84221056467",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.7
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68dfa6d8c32b",
+   "title": "social",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/social.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68dfa6d8c32b",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.4
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5ae840fa817",
+   "title": "social2",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/social2.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b5ae840fa817",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.4
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9f8104e150c",
+   "title": "social2 soln",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/social2_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e9f8104e150c",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.4
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99a34e9c6d4c",
+   "title": "social soln",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/social_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_99a34e9c6d4c",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.4
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63215520855b",
+   "title": "socks",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/socks.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_63215520855b",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5ec681503a8",
+   "title": "unreliable",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/unreliable.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e5ec681503a8",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.5
+    },
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ece6e92ad09",
+   "title": "unreliable soln",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/unreliable_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6ece6e92ad09",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.5
+    },
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8076777e5dbb",
+   "title": "urns",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/urns.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8076777e5dbb",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66a39b83a7e8",
+   "title": "usb",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/usb.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_66a39b83a7e8",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e61164d020b2",
+   "title": "vaccine",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/vaccine.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e61164d020b2",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc455946cd59",
+   "title": "vaccine2",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/vaccine2.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cc455946cd59",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.6
+    },
+    {
+     "skill": "credible_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_744d0934a894",
+   "title": "voter",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/voter.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_744d0934a894",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0022c80a8151",
+   "title": "voting soln",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/voting_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0022c80a8151",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_346f842e2437",
+   "title": "world cup01",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/world_cup01.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_346f842e2437",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.4
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31767a745aae",
+   "title": "world cup02 soln",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/world_cup02_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_31767a745aae",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.4
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f96a7c10b6c5",
+   "title": "world cup mcmc",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/world_cup_mcmc.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f96a7c10b6c5",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.4
+    },
+    {
+     "skill": "hamiltonian_monte_carlo",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13329cf66264",
+   "title": "world cup mcmc soln",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/world_cup_mcmc_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_13329cf66264",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.4
+    },
+    {
+     "skill": "hamiltonian_monte_carlo",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_665d356336fe",
+   "title": "zigzag",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/zigzag.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_665d356336fe",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    },
+    {
+     "skill": "poisson_distribution",
+     "w": 0.3
+    },
+    {
+     "skill": "hamiltonian_monte_carlo",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19bbd2f7e5f7",
+   "title": "zipf",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/examples/zipf.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_19bbd2f7e5f7",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.5
+    },
+    {
+     "skill": "poisson_distribution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1de70815d58f",
+   "title": "chap01",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap01.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1de70815d58f",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d44867a166f",
+   "title": "chap02",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap02.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d44867a166f",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4157c4fc25af",
+   "title": "chap03",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap03.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4157c4fc25af",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a40aabba939",
+   "title": "chap04",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap04.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3a40aabba939",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_183557b2adc9",
+   "title": "chap05",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap05.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_183557b2adc9",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1501bd882209",
+   "title": "chap07",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap07.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1501bd882209",
+   "covers": [
+    {
+     "skill": "x_distributions_normal_bernoulli_poisson",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58dfc8fa62ec",
+   "title": "chap08",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap08.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58dfc8fa62ec",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.7
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7213d5bfe1ec",
+   "title": "chap09",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap09.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7213d5bfe1ec",
+   "covers": [
+    {
+     "skill": "risk_loss_decision",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_728654652eef",
+   "title": "chap10",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap10.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_728654652eef",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d664a4f0aad",
+   "title": "chap12",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap12.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7d664a4f0aad",
+   "covers": [
+    {
+     "skill": "lda_qda_gaussian",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_897598a22120",
+   "title": "chap13",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap13.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_897598a22120",
+   "covers": [
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.5
+    },
+    {
+     "skill": "credible_intervals",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_960f03d29034",
+   "title": "chap16",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap16.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_960f03d29034",
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_045a0ea6342a",
+   "title": "chap17",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap17.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_045a0ea6342a",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84bcf5ec3159",
+   "title": "chap18",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap18.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84bcf5ec3159",
+   "covers": [
+    {
+     "skill": "conjugate_priors",
+     "w": 0.7
+    },
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a02bd497129e",
+   "title": "chap19",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap19.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a02bd497129e",
+   "covers": [
+    {
+     "skill": "metropolis_hastings",
+     "w": 0.6
+    },
+    {
+     "skill": "mcmc_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a13ac20e1ee2",
+   "title": "chap19 v3",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/chap19_v3.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a13ac20e1ee2",
+   "covers": [
+    {
+     "skill": "metropolis_hastings",
+     "w": 0.5
+    },
+    {
+     "skill": "mcmc_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb3e677a91db",
+   "title": "clustering",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/clustering.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bb3e677a91db",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb95603c4b12",
+   "title": "redline",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/notebooks/redline.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fb95603c4b12",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d9a9baa71ac",
+   "title": "beta leftover",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/beta_leftover.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2d9a9baa71ac",
+   "covers": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.7
+    },
+    {
+     "skill": "conjugate_priors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9838b5dbe9f",
+   "title": "chap01",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap01.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a9838b5dbe9f",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_239c20d1f2a9",
+   "title": "chap02",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap02.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_239c20d1f2a9",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.6
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d665bd740bd6",
+   "title": "chap03",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap03.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d665bd740bd6",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_403742532d73",
+   "title": "chap04",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap04.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_403742532d73",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_264815df9f0d",
+   "title": "chap05",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap05.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_264815df9f0d",
+   "covers": [
+    {
+     "skill": "grid_approximation",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb4bab86decf",
+   "title": "chap07",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap07.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eb4bab86decf",
+   "covers": [
+    {
+     "skill": "x_distributions_normal_bernoulli_poisson",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48e6451808e0",
+   "title": "chap08",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap08.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_48e6451808e0",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.7
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1602b4984511",
+   "title": "chap09",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap09.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1602b4984511",
+   "covers": [
+    {
+     "skill": "risk_loss_decision",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec958a8e1c12",
+   "title": "chap10",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap10.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ec958a8e1c12",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8909001581ab",
+   "title": "chap10",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap10.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8909001581ab",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a11ab83dc83",
+   "title": "chap12",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap12.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2a11ab83dc83",
+   "covers": [
+    {
+     "skill": "lda_qda_gaussian",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3502ea2ff17d",
+   "title": "chap13",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap13.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3502ea2ff17d",
+   "covers": [
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.5
+    },
+    {
+     "skill": "credible_intervals",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdcaf3158dad",
+   "title": "chap13",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap13.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fdcaf3158dad",
+   "covers": [
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.5
+    },
+    {
+     "skill": "credible_intervals",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e36a38b2ef0f",
+   "title": "chap16",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap16.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e36a38b2ef0f",
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_793bc028ec7d",
+   "title": "chap17",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap17.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_793bc028ec7d",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be041bedc2e2",
+   "title": "chap18",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap18.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_be041bedc2e2",
+   "covers": [
+    {
+     "skill": "conjugate_priors",
+     "w": 0.7
+    },
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3b7a8169c41",
+   "title": "chap19",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap19.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d3b7a8169c41",
+   "covers": [
+    {
+     "skill": "metropolis_hastings",
+     "w": 0.6
+    },
+    {
+     "skill": "mcmc_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74f4ce3c2b00",
+   "title": "chap19",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap19.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74f4ce3c2b00",
+   "covers": [
+    {
+     "skill": "metropolis_hastings",
+     "w": 0.6
+    },
+    {
+     "skill": "mcmc_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e885001faad8",
+   "title": "chap19 v3",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap19_v3.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e885001faad8",
+   "covers": [
+    {
+     "skill": "metropolis_hastings",
+     "w": 0.5
+    },
+    {
+     "skill": "mcmc_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c881e933ee9",
+   "title": "chap19 v3",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/chap19_v3.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3c881e933ee9",
+   "covers": [
+    {
+     "skill": "metropolis_hastings",
+     "w": 0.5
+    },
+    {
+     "skill": "mcmc_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50121fdb1cad",
+   "title": "clustering soln",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/clustering_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_50121fdb1cad",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_878d5c324ac7",
+   "title": "gss grass",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/gss_grass.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_878d5c324ac7",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "glm",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7015f09954f5",
+   "title": "mango soln",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/soln/mango_soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7015f09954f5",
+   "covers": [
+    {
+     "skill": "normal_unknown_mean_variance",
+     "w": 0.7
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9525e1458d2",
+   "title": "workshop01",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/workshop/workshop01.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9525e1458d2",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.6
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0164e3adae33",
+   "title": "workshop01soln",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/workshop/workshop01soln.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0164e3adae33",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.6
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_659e916c970e",
+   "title": "workshop02",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://github.com/AllenDowney/ThinkBayes2/blob/3f56df49a3c1aacd5f85f0715ff097cda0af6edf/workshop/workshop02.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_659e916c970e",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "grid_approximation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_christensen",
+  "name": "christensen (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:christensen"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_9e4bd05b7804",
+   "title": "Christensen Institute: Jobs to Be Done theory",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.christenseninstitute.org/theory/jobs-to-be-done/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_jtbd_framework",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,831 @@
+{
+ "course": {
+  "id": "x_mit_ocw_15_773_hands_on_deep_learning_spring_2024",
+  "name": "Hands-On Deep Learning",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-773-hands-on-deep-learning-spring-2024"
+ },
+ "resources": [
+  {
+   "id": "r_06a2bf9b816b",
+   "title": "Hands-On Deep Learning: 1: Introduction to Neural Networks and Deep Learning; Training Deep NNs",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=kyQ0CRkYhy4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.4
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 3425
+  },
+  {
+   "id": "r_1eeaa3812b1b",
+   "title": "Hands-On Deep Learning: 6: Deep Learning for Natural Language – Embeddings captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=LqFc0z-pQTg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.6
+    },
+    {
+     "skill": "distributional_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4670
+  },
+  {
+   "id": "r_4e709f4121a2",
+   "title": "Hands-On Deep Learning: 10: Generative AI – Adapting LLMs with Parameter-Efficient Fine-Tuning captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=d-tngNnaG4U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4662
+  },
+  {
+   "id": "r_6c1146a6362e",
+   "title": "Hands-On Deep Learning: 8: Deep Learning for Natural Language – Transformers, Self-Supervised Learning captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=v-lHsawHyaI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4606
+  },
+  {
+   "id": "r_8223e49e2115",
+   "title": "Hands-On Deep Learning: 4: Deep Learning for Computer Vision – Transfer Learning and Fine-Tuning; Intro to HuggingFace captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=8xh7Y0pBrCE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.6
+    },
+    {
+     "skill": "llm_finetuning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4582
+  },
+  {
+   "id": "r_b6612d25d009",
+   "title": "Hands-On Deep Learning: 5: Deep Learning for Natural Language – The Basics captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=duBLxHjaecQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.4
+    },
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4623
+  },
+  {
+   "id": "r_c192db352f43",
+   "title": "Hands-On Deep Learning: 7: Deep Learning for Natural Language – Transformers captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=IeF7aATDaw4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.6
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4597
+  },
+  {
+   "id": "r_c95b19edcc25",
+   "title": "Hands-On Deep Learning: 3: Deep Learning for Computer Vision – Building Convolutional Neural Networks from Scratch captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=8QuyDcMIdRc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.6
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4632
+  },
+  {
+   "id": "r_d1f29cb6e875",
+   "title": "Hands-On Deep Learning: 11: Generative AI – Text-to-Image Models captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=NQBhhRG-Pe4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.4
+    },
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4538
+  },
+  {
+   "id": "r_da564b025c25",
+   "title": "Hands-On Deep Learning: 2: Training Deep NNs (cont.); Introduction to Keras/Tensorflow; Application to Tabular Data captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=3Lr8nVUDCpk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.4
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4702
+  },
+  {
+   "id": "r_da8e637b2a99",
+   "title": "Hands-On Deep Learning: 9: Generative AI – Large Language Models (LLMs) and Retrieval Augmented Generation (RAG) captions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=KGDe1QvfKJ8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.5
+    },
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4469
+  },
+  {
+   "id": "r_4e93948963e4",
+   "title": "1: Introduction to Neural Networks and Deep Learning; Training Deep NNs (transcript)",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-1-version-3_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4e93948963e4",
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.4
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f12cacb2298",
+   "title": "15.773 (S24): Lecture 02: Training Deep Neural Networks",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec02_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2f12cacb2298",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.4
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1273d7508888",
+   "title": "15.773 (S24): Lecture 02: Backprop Example",
+   "role": "practice",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec02_backprop_example_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1273d7508888",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.7
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b2ee929b4de",
+   "title": "15.773 (S24): Lecture 03B: Deep Learning for Computer Vision – The Basics",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec03b_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0b2ee929b4de",
+   "covers": [
+    {
+     "skill": "digital_image_representation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9f90b17375c",
+   "title": "15.773 (S24): Lecture 03A: Lightning Introduction to Keras/TF; Training a DL Model for a Structured Data Problem",
+   "role": "practice",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec03a_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e9f90b17375c",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27d385b08f98",
+   "title": "15.773 (S24): Lecture 04: Deep Learning for Computer Vision – Convolutional Neural Networks and Transfer Learning",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec04_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_27d385b08f98",
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.5
+    },
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e95031d7fd21",
+   "title": "15.773 (S24): Lecture 05: Text Vectorization and the Bag-of-Words Model",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec05_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e95031d7fd21",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b17b799cadb3",
+   "title": "15.773 (S24): Lecture 06: Embeddings",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec06_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b17b799cadb3",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.4
+    },
+    {
+     "skill": "distributional_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e196c45d19ab",
+   "title": "15.773 (S24): Lecture 07: Transformers I",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec07_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e196c45d19ab",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b22660195250",
+   "title": "15.773 (S24): Lecture 08: Transformers II",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec08_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b22660195250",
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.4
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    },
+    {
+     "skill": "positional_encoding",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddeec2ad743f",
+   "title": "15.773 (S24): Lecture 09: Large Language Models I",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec09_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ddeec2ad743f",
+   "covers": [
+    {
+     "skill": "contextual_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8854a731f246",
+   "title": "15.773 (S24): Lecture 10.5: Finetuning",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec105_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8854a731f246",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.5
+    },
+    {
+     "skill": "prompt_engineering",
+     "w": 0.3
+    },
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e618c808548",
+   "title": "15.773 (S24): Lecture 10: Large Language Models II",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec10_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9e618c808548",
+   "covers": [
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.6
+    },
+    {
+     "skill": "decoder_only_transformer",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95c0942db53a",
+   "title": "15.773 (S24): Lecture 11: Diffusion Models for Image Generation (Gen AI)",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec11_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_95c0942db53a",
+   "covers": [
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.5
+    },
+    {
+     "skill": "forward_reverse_diffusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e32de23bdc1b",
+   "title": "10: Generative AI – Adapting LLMs with Parameter-Efficient Fine-Tuning (transcript)",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-10-version-4_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e32de23bdc1b",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.5
+    },
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_731f51596135",
+   "title": "11: Generative AI – Text-to-Image Models (transcript)",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-11-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_731f51596135",
+   "covers": [
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.4
+    },
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db54c7efe1cb",
+   "title": "2: Training Deep NNs (cont.); Introduction to Keras/Tensorflow; Application to Tabular Data (transcript)",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-2-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_db54c7efe1cb",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.4
+    },
+    {
+     "skill": "backpropagation",
+     "w": 0.3
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a35bfba47b09",
+   "title": "3: Deep Learning for Computer Vision – Building Convolutional Neural Networks from Scratch (transcript)",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-3-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a35bfba47b09",
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.5
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8dc9e83af8f",
+   "title": "4: Deep Learning for Computer Vision – Transfer Learning and Fine-Tuning; Intro to HuggingFace (transcript)",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-4-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d8dc9e83af8f",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.6
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_342331b74925",
+   "title": "5: Deep Learning for Natural Language – The Basics (transcript)",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-5-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_342331b74925",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.5
+    },
+    {
+     "skill": "ngram_language_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4abae685d0fb",
+   "title": "6: Deep Learning for Natural Language – Embeddings (transcript)",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-6-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4abae685d0fb",
+   "covers": [
+    {
+     "skill": "word2vec",
+     "w": 0.4
+    },
+    {
+     "skill": "distributional_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3837a812cf2b",
+   "title": "7: Deep Learning for Natural Language – Transformers (transcript)",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-7-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3837a812cf2b",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb629d6c803b",
+   "title": "8: Deep Learning for Natural Language – Transformers, Self-Supervised Learning (transcript)",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-8-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cb629d6c803b",
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.4
+    },
+    {
+     "skill": "positional_encoding",
+     "w": 0.3
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d16c06961bba",
+   "title": "9: Generative AI – Large Language Models (LLMs) and Retrieval Augmented Generation (RAG) (transcript)",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/15773-sp24-lecture-9-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d16c06961bba",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.4
+    },
+    {
+     "skill": "contextual_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

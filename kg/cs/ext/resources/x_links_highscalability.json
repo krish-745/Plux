@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_highscalability",
+  "name": "highscalability (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:highscalability"
+ },
+ "resources": [
+  {
+   "id": "r_24364bc9cf94",
+   "title": "High Scalability",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://highscalability.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.5
+    },
+    {
+     "skill": "distributed_system_examples",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -13,10 +13,11 @@ It answers five research questions (side questions, sessions, memory, a student-
 | 1 | `01-gaps-and-foundations.md` | First. Which codebase to build in, what exists, the PS and PRD gap matrix, the rules every step follows |
 | 2 | `02-threads-asides-context.md` | You build sessions, `/btw`, page awareness, the context budget, compaction, streaming, the door changes or the jobs table |
 | 3 | `03-memory-and-instructions.md` | You build long-term memory, Forget, the You panel, or the student's standing instructions |
-| 4 | `04-agent-proposals-onboarding.md` | You build the tool loop, stored plan-change proposals, the onboarding guide, or unprompted lines |
-| 5 | `05-speech.md` | Before any speech work. It opens with a decision the leads must make |
+| 4 | `04-agent-proposals-onboardingV2.md` | You build the tool loop, stored plan-change proposals, when a change needs approval, the change log and putting a change back, the onboarding guide, or unprompted lines |
+| 5 | `05-speechV3.md` | Before any speech work. A voice agent on local models: speech input in the browser, an Indian voice from a `voice` container, and spoken approve, decline, Undo and put back through a confirm step run by code. `05-speechV2.md` holds the browser input details v3 builds on |
 | 6 | `06-litellm-and-references.md` | You are about to hand-write something LiteLLM may already do, or you want the source of a design choice |
 | 7 | `07-build-order-and-evals.md` | You pick up a work package. Files, the check to write first, done-when, eval bars, risks |
+| 8 | `08-reading-panel-and-genui.md` | You build the reading panel for references, components in the Professor's replies, or need to know what GPT-5.x through OpenRouter can do. Added 2026-11-19; its work packages are listed in part 4 §4.8 |
 
 Evidence tags used throughout: **[code]** read in a branch snapshot; **[pkg]** found in an installed LiteLLM 1.108.4 (the app pins 1.109.1); **[docs]** from vendor docs or a paper through a reading agent, to be opened before coding against it.
 
@@ -42,31 +43,36 @@ Evidence tags used throughout: **[code]** read in a branch snapshot; **[pkg]** f
 | 2026 agent practice | Ten rules with sources, each mapped to a decision here | 4 §4.1 |
 | An agent that guides onboarding | The Professor beside the existing form: one line per step, free text mapped to the offered options, read-back, side questions. The form stays the only writer | 4 §4.4 |
 | An agent that changes the plan | Stored proposals, dry-run on a copy of the student before they are shown, applied on a tap, "Not this" reasons saved as memory | 4 §4.3 |
-| Speech with Sarvam; one stream or two | A constraint blocks it as asked (below). The design: a speech port with adapters, two streams (text is the truth, audio is fetched per sentence), push-to-talk first | 5 |
+| Speech; one stream or two | Local models only. Input: Moonshine base in the browser, so audio never leaves the device. Output: Indus Pocket TTS (Indian voice, Hinglish, streaming, one CPU thread) in a `voice` container. Two streams: the text reply is the truth; audio is fetched per stored sentence. A voice agent can act on part 4's items, with a read-back and a confirm word that code checks; tier 3 stays a tap (v3) | 5 |
 | Comments on what the student does | Four moments only, decided by code, delivered as a chip, with a budget. This is PROF-11 | 4 §4.5 |
-| LiteLLM features | 34 looked at: 18 to use or keep, 3 for later, 13 reasoned skips. Stay on the SDK, no proxy. No MCP in the running product | 6 §6.1, §6.2 |
+| LiteLLM features | 34 looked at: 15 to use or keep, 2 for later, 17 reasoned skips (the four speech rows became skips in v2 of part 5). Stay on the SDK, no proxy. No MCP in the running product | 6 §6.1, §6.2 |
 
 ## Decisions the leads need to make
 
 | # | Decision | Recommendation | Who | Blocks |
 | --- | --- | --- | --- | --- |
 | 1 | Build in the prototype (`prototype/api`, `prototype/web`), porting memory and compaction from stream 6's package and the local experiment | Yes (PC-01) | Tech lead, tech-pm | Everything |
-| 2 | Speech and the network rule. The PS allows no outbound call except the configured model provider; LiteLLM carries Sarvam chat only, no Sarvam speech | Build the port, ship with speech off, demo Sarvam on video as Later. Do not make Sarvam the configured provider three weeks out | Both leads | WP 13 |
+| 2 | Speech licence. v3 drops Kokoro and its eSpeak NG (GPL) dependency; the voice is Indus Pocket TTS, CC-BY-4.0 with Kyutai's use terms (part 5 v3 S5) | Accept; credit it in the README and on You | Tech lead | WP 14 |
 | 3 | "Forget" (YOU-01) against "nothing is ever deleted" (EXP-04) | Forget applies to what the Professor believes from conversation; EXP-04 to evidence and plan history | Product lead | WP 5 |
 | 4 | When facts are extracted from chat (open experiment EXP P2) | At compaction and thread close, plus on request. The every-turn arm is a one-line switch | Tech lead | WP 5 |
-| 5 | Languages for replies and speech. The PRD has no language policy | English and Hinglish as a style choice now | Product lead | WP 6, 13 |
+| 5 | Languages for replies and speech. The PRD has no language policy, and no model under 100M gives usable Hindi speech input out of the box (part 5 S1) | Replies: English and Hinglish as a style choice. Speech: English now, Hindi only if the WP 13b spike passes its bar | Product lead | WP 6, 13 |
 | 6 | The screen labels for tone (the PRD's "Voice") once speech exists | Rename the picker; the code says `tone` | Product lead | WP 6 |
 | 7 | May the Professor raise a tier 3 change (a goal) unasked? | No. Only in reply to the student raising it | Product lead | WP 8 |
 | 8 | Streamed replies change from a JSON object to plain text with inline citation marks | Yes | Tech lead | WP 7 |
 | 9 | A consent step for students under 18 before any real pilot | Note it in the report; add the step before a pilot | Both leads | None for the submission |
+| 10 | A tier 2 change the student asked for in their own words, whose dry run shows nothing beyond it: apply with Undo instead of a second Approve tap. TIER-2 says every tier 2 change needs approval (part 4 §4.7.1) | Yes | Product lead | WP 8b |
+| 11 | Changes that follow from the student's answers are shown in the log but cannot be put back, with a "This was marked wrong" objection instead. TIER-1 says tier 1 changes are undoable (part 4 §4.7.2) | Yes, as the brief asks | Product lead | WP 8c |
+| 12 | Which model is current: `ops/insights/I-503` names a GPT-6 model as the default; the brief says GPT-5.x through OpenRouter only (part 8 §8.2.3) | Settle and update `.env.example` | Tech lead | None; no step depends on the id |
+| 13 | Hinglish replies written with Hindi words in Devanagari when speech is on, so the voice reads them as Hindi (part 5 v3 S3) | Yes, only for students who chose Hinglish and turned speech on | Product lead | WP 14 |
+| 14 | Speech may approve tier 2 changes and put changes back after a read-back and a strict confirm word; replaces "a spoken yes never approves" (part 5 v3 S4) | Yes, as the brief asks; tier 3 stays tap only | Product lead | WP 15 |
 
 ## Build order in one line
 
-Port (0.5 d) → threads (1) → context and door (1) → compaction and close (1) → asides (0.5) → memory (1.5) → standing instructions (0.5) → streaming (1) → proposals (1) → admin, seed, README (0.5). That is about 8.5 days and covers every PS line. Then the tool loop, the onboarding guide, nudges and speech. Part 7 has files, first checks and done-when for each.
+Port (0.5 d) → threads (1) → context and door (1) → compaction and close (1) → asides (0.5) → memory (1.5) → standing instructions (0.5) → streaming (1) → proposals (1) → admin, seed, README (0.5). That is about 8.5 days and covers every PS line. Then the tool loop, the onboarding guide, nudges and speech (WP 13 to 16, part 5 v3 §5.12). Part 7 has files, first checks and done-when for each.
 
 ## What was verified and what was not
 
 - Verified by reading code in branch snapshots: the three Professor code lines and their differences, the turn pipeline, tables, routes, the dock's request, the reply shape, the student-copy helper, the reset list, the web proxy passing a response body through.
 - Verified in an installed LiteLLM package: the functions named in part 6 marked [pkg], and that Sarvam is a chat-only provider there.
 - Not run: no test, eval or app was executed for this plan. Line numbers quoted from reading agents may be off by a few lines; function names were checked by script.
-- From reading agents, to re-open before coding: everything marked [docs], above all Sarvam's endpoints and model names, LiteLLM option names for streaming usage and cache markers, and provider prices.
+- From reading agents, to re-open before coding: everything marked [docs], above all speech model sizes, licences and browser latency, LiteLLM option names for streaming usage and cache markers, and provider prices.

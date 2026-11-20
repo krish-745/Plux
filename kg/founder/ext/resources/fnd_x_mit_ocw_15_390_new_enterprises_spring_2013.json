@@ -1,0 +1,560 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_390_new_enterprises_spring_2013",
+  "name": "New Enterprises",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-390-new-enterprises-spring-2013"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_868b0f33d60d",
+   "title": "Lecture 4 Idea speed dating",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec04/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_868b0f33d60d",
+   "covers": [
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_978bb49fdd0e",
+   "title": "Lecture 6 Target customer",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec06/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_978bb49fdd0e",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_913d40e98115",
+   "title": "New Enterprises: Lecture 6: How to Do Market Segmentation",
+   "role": "video",
+   "ord": 13,
+   "url": "https://www.youtube.com/watch?v=JyYoXu0cJwA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_market_segmentation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 181
+  },
+  {
+   "id": "fnd_r_9b10901d69f5",
+   "title": "Lecture 7 Market segmentation & how to do primary customer research",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec07/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9b10901d69f5",
+   "covers": [
+    {
+     "skill": "fnd_market_segmentation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_bb7512faec8b",
+   "title": "New Enterprises: Lecture 7: What is a Beachhead Market",
+   "role": "video",
+   "ord": 15,
+   "url": "https://www.youtube.com/watch?v=2KpOZ9N2QOQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_beachhead_market",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 131
+  },
+  {
+   "id": "fnd_r_82f5af83654e",
+   "title": "New Enterprises: Lecture 9: Market Segmentation with SensAble Technologies: Part I",
+   "role": "video",
+   "ord": 19,
+   "url": "https://www.youtube.com/watch?v=IPDZFNh73Kw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_market_segmentation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 238
+  },
+  {
+   "id": "fnd_r_35d0b7aeb7ea",
+   "title": "New Enterprises: Lecture 10: Market Segmentation with SensAble Technologies: Part II",
+   "role": "video",
+   "ord": 20,
+   "url": "https://www.youtube.com/watch?v=cHgbCAHQgbU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_market_segmentation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 138
+  },
+  {
+   "id": "fnd_r_fa2c6dca7e01",
+   "title": "Lecture 19 Product development",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec19/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fa2c6dca7e01",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_a_first_version_iterating",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_c9472b061240",
+   "title": "Assignment 3",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c9472b061240",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_321d31318499",
+   "title": "Assignment 4",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_321d31318499",
+   "covers": [
+    {
+     "skill": "fnd_tam_sam_som",
+     "w": 0.7
+    },
+    {
+     "skill": "fnd_competing_alternatives",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f9599803fad9",
+   "title": "Assignment 5",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f9599803fad9",
+   "covers": [
+    {
+     "skill": "fnd_competing_alternatives",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_13a0e32d3b07",
+   "title": "Assignment 7",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_13a0e32d3b07",
+   "covers": [
+    {
+     "skill": "fnd_unit_economics_ltv",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_unit_economics_cac",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_ltv_cac_ratio",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_432f692a4781",
+   "title": "Assignment 8",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_432f692a4781",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8ce4e8ec84c4",
+   "title": "Assignment 9",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8ce4e8ec84c4",
+   "covers": [
+    {
+     "skill": "fnd_burn_rate_and_runway",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_gross_margin",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_0cdc70ebc5bf",
+   "title": "Competition section evaluation sheet",
+   "role": "practice",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_assgn5sheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0cdc70ebc5bf",
+   "covers": [
+    {
+     "skill": "fnd_competing_alternatives",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_d69e43024b87",
+   "title": "Customer acquisition evaluation sheet",
+   "role": "practice",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_assgn6sheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d69e43024b87",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_pain_vs_nice_to_have",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_the_mom_test",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_035bc92baf01",
+   "title": "Financial section evaluation sheet",
+   "role": "practice",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_assgn9finsheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_035bc92baf01",
+   "covers": [
+    {
+     "skill": "fnd_unit_economics_ltv",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_unit_economics_cac",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_tam_sam_som",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_pricing_models_freemium_subscription_usage",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_a76aa5c0203a",
+   "title": "Go to market evaluation sheet",
+   "role": "practice",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_assgn7sheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a76aa5c0203a",
+   "covers": [
+    {
+     "skill": "fnd_unit_economics_cac",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_unit_economics_ltv",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_channel_selection",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_pricing_models_freemium_subscription_usage",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_ab6a62b1fa47",
+   "title": "Human resources section evaluation sheet",
+   "role": "practice",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_hrsectsheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ab6a62b1fa47",
+   "covers": [
+    {
+     "skill": "fnd_cap_tables",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_365c06293eb2",
+   "title": "Market definition evaluation sheet",
+   "role": "practice",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_assgn4sheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_365c06293eb2",
+   "covers": [
+    {
+     "skill": "fnd_tam_sam_som",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_competing_alternatives",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_pain_vs_nice_to_have",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_c0e66fd122db",
+   "title": "Product section evaluation sheet",
+   "role": "practice",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_assgn8sheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c0e66fd122db",
+   "covers": [
+    {
+     "skill": "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_4fb5206e7dd0",
+   "title": "Target customer evaluation sheet",
+   "role": "practice",
+   "ord": 58,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_assgn3sheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4fb5206e7dd0",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_tam_sam_som",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_d8d7dcdbaacf",
+   "title": "Final business plan evaluation sheet",
+   "role": "practice",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_assgn12sheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d8d7dcdbaacf",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.25
+    },
+    {
+     "skill": "fnd_tam_sam_som",
+     "w": 0.25
+    },
+    {
+     "skill": "fnd_competing_alternatives",
+     "w": 0.25
+    },
+    {
+     "skill": "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

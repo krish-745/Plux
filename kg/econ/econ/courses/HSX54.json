@@ -1,0 +1,312 @@
+{
+ "course_id": "HSX54",
+ "course_name": "Energy Economics",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "energy_intro_background",
+   "name": "Introduction and Background",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "energy_role_in_economy",
+     "name": "Role of energy in the economy",
+     "source": "syllabus"
+    },
+    {
+     "id": "energy_carriers_development_stage",
+     "name": "Energy carriers in developing and developed economies",
+     "source": "syllabus"
+    },
+    {
+     "id": "energy_pricing_mechanisms",
+     "name": "Energy pricing mechanisms",
+     "source": "syllabus",
+     "requires": [
+      "market_equilibrium"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energy_price_formation_review",
+   "name": "Review of Price Formation in Competitive Markets",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "demand_curve"
+    },
+    {
+     "ref": "supply_curve"
+    },
+    {
+     "ref": "market_equilibrium"
+    }
+   ]
+  },
+  {
+   "id": "energy_demand_elasticities",
+   "name": "Energy Demand: Short Run and Long Run Price and Income Elasticities",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "energy_individual_industrial_demand",
+     "name": "Individual and industrial demand for energy",
+     "source": "syllabus"
+    },
+    {
+     "ref": "price_elasticity_demand"
+    },
+    {
+     "id": "energy_income_elasticity",
+     "name": "Income elasticity of energy demand",
+     "source": "syllabus",
+     "requires": [
+      "normal_inferior_goods"
+     ]
+    },
+    {
+     "id": "energy_short_long_run_elasticity",
+     "name": "Short-run and long-run energy price elasticities",
+     "source": "syllabus",
+     "requires": [
+      "price_elasticity_demand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energy_supply_depletable_resources",
+   "name": "Energy Supply and the Economics of Depletable Resources",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "energy_supply_extraction_costs",
+     "name": "Energy supply and extraction costs",
+     "source": "syllabus",
+     "requires": [
+      "supply_curve"
+     ]
+    },
+    {
+     "id": "hotelling_depletable_extraction",
+     "name": "Optimal extraction of a depletable resource over time",
+     "source": "syllabus"
+    },
+    {
+     "id": "resource_rent_user_cost",
+     "name": "Resource rent and user cost",
+     "source": "inferred",
+     "requires": [
+      "hotelling_depletable_extraction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world_oil_markets_energy_security",
+   "name": "World Oil Markets and Energy Security",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "world_oil_market_structure",
+     "name": "Structure of the world oil market and OPEC",
+     "source": "syllabus"
+    },
+    {
+     "id": "energy_security_supply_disruption",
+     "name": "Energy security and import dependence",
+     "source": "syllabus"
+    },
+    {
+     "id": "oil_price_shocks_macroeconomy",
+     "name": "Macroeconomic impact of energy price shocks",
+     "source": "syllabus",
+     "requires": [
+      "aggregate_supply",
+      "aggregate_demand_curve"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "natural_gas_electricity_markets",
+   "name": "Natural Gas Price Regulation, Deregulation and Markets, and Electricity",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "price_ceilings_floors"
+    },
+    {
+     "id": "gas_price_regulation_effects",
+     "name": "Natural gas price regulation and its effects",
+     "source": "syllabus",
+     "requires": [
+      "price_ceilings_floors"
+     ]
+    },
+    {
+     "id": "gas_deregulation_market_pricing",
+     "name": "Deregulated gas markets and market-based pricing",
+     "source": "syllabus"
+    },
+    {
+     "id": "electricity_network_industry",
+     "name": "Electricity as a network industry and its market structure",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "energy_risk_management",
+   "name": "Risk Management",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "energy_price_risk_hedging",
+     "name": "Hedging energy price risk",
+     "source": "syllabus",
+     "requires": [
+      "options_futures_derivatives"
+     ]
+    },
+    {
+     "ref": "risk_aversion_concave_utility"
+    },
+    {
+     "ref": "mean_variance_utility"
+    }
+   ]
+  },
+  {
+   "id": "energy_and_climate_change",
+   "name": "Energy and Climate Change",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "energy_co2_emissions_link",
+     "name": "Energy use as the main source of CO2 emissions",
+     "source": "syllabus"
+    },
+    {
+     "ref": "economic_impacts_climate"
+    },
+    {
+     "ref": "prisoners_dilemma_climate"
+    }
+   ]
+  },
+  {
+   "id": "internalizing_externalities_co2_cap_trade",
+   "name": "Internalizing Environmental Externalities with a Focus on CO2 Emissions Cap and Trade Mechanisms",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "externalities_inefficiency"
+    },
+    {
+     "ref": "pigouvian_tax_externality"
+    },
+    {
+     "ref": "coase_theorem"
+    },
+    {
+     "ref": "cap_and_trade"
+    },
+    {
+     "id": "emissions_cap_permit_price",
+     "name": "Setting an emissions cap and the permit price",
+     "source": "syllabus",
+     "requires": [
+      "cap_and_trade"
+     ]
+    },
+    {
+     "id": "energy_taxes_incidence",
+     "name": "Energy taxes and their incidence",
+     "source": "syllabus",
+     "requires": [
+      "economic_incidence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coal_and_nuclear_power",
+   "name": "Coal and Nuclear Power",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "coal_markets_reserves",
+     "name": "Coal markets, reserves and production costs",
+     "source": "syllabus"
+    },
+    {
+     "id": "nuclear_power_economics",
+     "name": "Economics of nuclear power plants and construction costs",
+     "source": "syllabus",
+     "requires": [
+      "cost_concepts"
+     ]
+    },
+    {
+     "id": "nuclear_safety_waste_externality",
+     "name": "Nuclear accident risk and waste as externalities",
+     "source": "inferred",
+     "requires": [
+      "externalities_inefficiency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energy_efficiency_policies",
+   "name": "Energy Efficiency Policies",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "command_and_control_vs_market"
+    },
+    {
+     "ref": "cost_effectiveness_policy"
+    },
+    {
+     "id": "energy_efficiency_gap",
+     "name": "Energy efficiency gap and why consumers underinvest",
+     "source": "inferred",
+     "requires": [
+      "market_failure_causes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "renewable_energy_policies",
+   "name": "Renewable Energy Policies",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "renewable_support_policies",
+     "name": "Renewable energy support policies",
+     "source": "syllabus"
+    },
+    {
+     "id": "green_growth_tradeoffs",
+     "name": "Green growth and the trade-off with economic growth",
+     "source": "syllabus"
+    },
+    {
+     "id": "renewable_cost_learning",
+     "name": "Falling renewable costs through learning and deployment",
+     "source": "inferred",
+     "requires": [
+      "induced_innovation"
+     ]
+    }
+   ]
+  }
+ ]
+}

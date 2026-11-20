@@ -1,0 +1,375 @@
+{
+ "course_id": "MEX14",
+ "course_name": "Engineering Materials",
+ "course_type": "Core",
+ "semester": 3,
+ "ltpc": "3-0-2-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "crystal_imperfections",
+   "name": "Crystal imperfections",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "bond_types_metallic_bonding",
+     "name": "Ionic, covalent and metallic bonds in solids",
+     "source": "syllabus"
+    },
+    {
+     "id": "point_defects_vacancies_interstitials",
+     "name": "Vacancies, interstitial and substitutional point defects",
+     "source": "syllabus"
+    },
+    {
+     "id": "dislocation_edge_screw_burgers",
+     "name": "Edge and screw dislocations and the Burgers vector",
+     "source": "syllabus"
+    },
+    {
+     "id": "dislocation_generation_frank_read",
+     "name": "Generation of dislocations by a Frank-Read source",
+     "source": "syllabus",
+     "requires": [
+      "dislocation_edge_screw_burgers"
+     ]
+    },
+    {
+     "id": "surface_defects_grain_boundaries",
+     "name": "Grain boundaries, twin boundaries and stacking faults",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "deformation_strengthening_mechanisms",
+   "name": "Deformation and strengthening mechanisms in structural materials",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "slip_systems_crss",
+     "name": "Slip systems and the critical resolved shear stress",
+     "source": "syllabus",
+     "requires": [
+      "dislocation_edge_screw_burgers",
+      "normal_shear_stress"
+     ]
+    },
+    {
+     "id": "solid_solution_strengthening",
+     "name": "Solid-solution strengthening by solute atoms",
+     "source": "syllabus",
+     "requires": [
+      "slip_systems_crss"
+     ]
+    },
+    {
+     "id": "grain_size_hall_petch",
+     "name": "Grain-size strengthening and the Hall-Petch relation",
+     "source": "syllabus",
+     "requires": [
+      "slip_systems_crss"
+     ]
+    },
+    {
+     "id": "precipitation_dispersion_strengthening",
+     "name": "Precipitation and dispersion strengthening",
+     "source": "syllabus",
+     "requires": [
+      "solid_solution_strengthening"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phase_diagrams",
+   "name": "Phase diagrams",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "phase_rule_gibbs",
+     "name": "Gibbs phase rule and the phases in equilibrium",
+     "source": "syllabus"
+    },
+    {
+     "id": "isomorphous_binary_systems",
+     "name": "Isomorphous binary phase diagrams",
+     "source": "syllabus",
+     "requires": [
+      "phase_rule_gibbs"
+     ]
+    },
+    {
+     "id": "lever_rule_phase_fractions",
+     "name": "Lever rule for phase fractions",
+     "source": "inferred",
+     "requires": [
+      "phase_rule_gibbs"
+     ]
+    },
+    {
+     "id": "iron_carbon_phase_diagram",
+     "name": "Iron-carbon phase diagram and the eutectoid reaction at 0.77% C",
+     "source": "syllabus",
+     "requires": [
+      "lever_rule_phase_fractions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "principles_of_solidification",
+   "name": "Principles of solidification",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "nucleation_undercooling",
+     "name": "Homogeneous and heterogeneous nucleation with undercooling",
+     "source": "syllabus"
+    },
+    {
+     "id": "grain_structure_castings",
+     "name": "Columnar and equiaxed grain structure in castings",
+     "source": "syllabus",
+     "requires": [
+      "nucleation_undercooling"
+     ]
+    },
+    {
+     "id": "coring_segregation",
+     "name": "Coring and solute segregation in alloy solidification",
+     "source": "syllabus",
+     "requires": [
+      "isomorphous_binary_systems"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heat_treatment_steels_cct",
+   "name": "Heat treatment of steels and CCT diagrams",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "tti_isothermal_transformation",
+     "name": "Isothermal (TTT) transformation curves of eutectoid steel",
+     "source": "inferred",
+     "requires": [
+      "iron_carbon_phase_diagram"
+     ]
+    },
+    {
+     "id": "pearlitic_transformation_lamellar",
+     "name": "Pearlitic transformation and lamellar spacing",
+     "source": "syllabus",
+     "requires": [
+      "tti_isothermal_transformation"
+     ]
+    },
+    {
+     "id": "bainitic_transformation",
+     "name": "Upper and lower bainite formation",
+     "source": "syllabus",
+     "requires": [
+      "tti_isothermal_transformation"
+     ]
+    },
+    {
+     "id": "cct_diagrams",
+     "name": "Continuous cooling transformation (CCT) diagrams",
+     "source": "syllabus",
+     "requires": [
+      "tti_isothermal_transformation"
+     ]
+    },
+    {
+     "id": "martensitic_transformation",
+     "name": "Martensite formation, hardness and carbon content",
+     "source": "syllabus",
+     "requires": [
+      "cct_diagrams"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hot_cold_working_metals",
+   "name": "Hot working and cold working of metals",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hot_vs_cold_working",
+     "name": "Hot working versus cold working and the recrystallization temperature",
+     "source": "syllabus",
+     "requires": [
+      "slip_systems_crss"
+     ]
+    },
+    {
+     "id": "recovery_recrystallization",
+     "name": "Recovery and recrystallization of deformed metal",
+     "source": "syllabus",
+     "requires": [
+      "hot_vs_cold_working"
+     ]
+    },
+    {
+     "id": "grain_growth_after_recrystallization",
+     "name": "Grain growth after recrystallization",
+     "source": "syllabus",
+     "requires": [
+      "recovery_recrystallization"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fracture_fatigue_creep_metals",
+   "name": "Fracture, fatigue and creep in metallic materials",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "ductile_brittle_fracture_modes",
+     "name": "Ductile and brittle fracture modes in metals",
+     "source": "syllabus"
+    },
+    {
+     "id": "fatigue_sn_curve_metals",
+     "name": "Fatigue failure under cyclic stress and the S-N curve",
+     "source": "syllabus"
+    },
+    {
+     "id": "creep_curve_stages",
+     "name": "Three stages of the creep curve at high temperature",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "alloy_tool_stainless_cast_nonferrous",
+   "name": "Alloy steels, tool steels, stainless steels, cast irons and nonferrous materials",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "alloy_steel_alloying_elements",
+     "name": "Effect of alloying elements on steel properties",
+     "source": "syllabus",
+     "requires": [
+      "martensitic_transformation"
+     ]
+    },
+    {
+     "id": "tool_steel_hot_hardness",
+     "name": "Tool steels and retained hardness at high temperature",
+     "source": "syllabus",
+     "requires": [
+      "alloy_steel_alloying_elements"
+     ]
+    },
+    {
+     "id": "stainless_steel_passive_film",
+     "name": "Chromium passive film and corrosion resistance of stainless steels",
+     "source": "syllabus",
+     "requires": [
+      "alloy_steel_alloying_elements"
+     ]
+    },
+    {
+     "id": "cast_iron_graphite_forms",
+     "name": "Graphite form in grey, malleable and ductile cast irons",
+     "source": "syllabus",
+     "requires": [
+      "iron_carbon_phase_diagram"
+     ]
+    },
+    {
+     "id": "nonferrous_alloy_families",
+     "name": "Copper, aluminium and nickel base alloys and their uses",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "non_metals_new_materials",
+   "name": "Non-metals/New materials",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "composite_rule_of_mixtures",
+     "name": "Rule of mixtures for composite stiffness and strength",
+     "source": "inferred"
+    },
+    {
+     "id": "ceramic_bonding_brittleness",
+     "name": "Ionic-covalent bonding and brittleness of ceramics",
+     "source": "syllabus",
+     "requires": [
+      "bond_types_metallic_bonding"
+     ]
+    },
+    {
+     "id": "polymer_thermoplastic_thermoset",
+     "name": "Thermoplastic and thermoset polymers",
+     "source": "syllabus"
+    },
+    {
+     "id": "band_gap_electronic_2d_materials",
+     "name": "Band gap and electrical classes of electronic and 2D materials",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "lab_list_of_experiments",
+   "name": "List of experiments",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "tensile_yield_uts_elongation",
+     "name": "Yield strength, tensile strength and elongation from a tensile test",
+     "source": "syllabus",
+     "requires": [
+      "stress_strain_relation"
+     ]
+    },
+    {
+     "id": "hardness_scales_conversion",
+     "name": "Hardness scales and their link to tensile strength",
+     "source": "syllabus"
+    },
+    {
+     "id": "torsion_shear_strength_test",
+     "name": "Shear strength and ductility from a torsion test",
+     "source": "syllabus",
+     "requires": [
+      "torsion_circular_shafts"
+     ]
+    },
+    {
+     "id": "charpy_impact_transition",
+     "name": "Charpy impact energy and the ductile-to-brittle transition",
+     "source": "syllabus",
+     "requires": [
+      "ductile_brittle_fracture_modes"
+     ]
+    },
+    {
+     "id": "grain_size_phase_fraction_micrographs",
+     "name": "Grain size and phase volume fraction from micrographs",
+     "source": "syllabus",
+     "requires": [
+      "lever_rule_phase_fractions"
+     ]
+    },
+    {
+     "id": "haz_welded_steel_microstructure",
+     "name": "Heat-affected zone microstructure in welded steel",
+     "source": "syllabus",
+     "requires": [
+      "cct_diagrams"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1236 @@
+{
+ "stems": [],
+ "questions": [
+  {
+   "id": "n_csx44_5b71d4_2d06e611_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_2d06e611",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_elements_features",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_7ef87bba_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_7ef87bba",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_elements_features",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_9ba81412_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_9ba81412",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_d752cfe1_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_d752cfe1",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 0.625
+    },
+    {
+     "skill": "blockchain_elements_features",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_9892844e_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_9892844e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_784be4c2_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_784be4c2",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_e765f985_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_e765f985",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 0.75
+    },
+    {
+     "skill": "blockchain_attacks",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_1160171f_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_1160171f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_de092aae_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_de092aae",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "ethereum_evm_gas",
+     "w": 0.625
+    },
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_4c012098_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_4c012098",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 0.625
+    },
+    {
+     "skill": "ethereum_evm_gas",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_f0f2792d_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_f0f2792d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_3a0eb414_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_3a0eb414",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blocks_chaining",
+     "w": 0.778
+    },
+    {
+     "skill": "merkle_trees",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_a8dd460e_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_a8dd460e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blocks_chaining",
+     "w": 0.5
+    },
+    {
+     "skill": "merkle_trees",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_93f1133e_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_93f1133e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_080d7316_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_080d7316",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_elements_features",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_6a04f218_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_6a04f218",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_research_topics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_c2fed290_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_c2fed290",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_network_mining",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_b4449c28_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_b4449c28",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_elements_features",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_f1f62235_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_f1f62235",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "full_light_nodes_explorers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_7670ed78_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_7670ed78",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "full_light_nodes_explorers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_fd246075_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_fd246075",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "full_light_nodes_explorers",
+     "w": 0.625
+    },
+    {
+     "skill": "proof_of_work",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_8f718389_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_8f718389",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "full_light_nodes_explorers",
+     "w": 0.625
+    },
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_8e6aa4e2_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_8e6aa4e2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_74bd7f25_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_74bd7f25",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_a795718b_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_a795718b",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_5853a954_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_5853a954",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "merkle_trees",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_51ea9b0a_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_51ea9b0a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "proof_of_work",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_3047ef2f_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_3047ef2f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "proof_of_work",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_0d2979fc_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_0d2979fc",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "bitcoin_network_mining",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_52de5813_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_52de5813",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "merkle_trees",
+     "w": 0.35
+    },
+    {
+     "skill": "blocks_chaining",
+     "w": 0.35
+    },
+    {
+     "skill": "proof_of_work",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_7f8a759c_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_7f8a759c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 0.4
+    },
+    {
+     "skill": "blockchain_privacy",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_10ac0085_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_10ac0085",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "wallets_keys",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_7b65553b_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_7b65553b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_2cb77fd6_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_2cb77fd6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_applications",
+     "w": 0.625
+    },
+    {
+     "skill": "blockchain_types",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_846829f5_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_846829f5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 0.6
+    },
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_edeb55be_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_edeb55be",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "merkle_trees",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_aad89220_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_aad89220",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "wallets_keys",
+     "w": 0.375
+    },
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 0.375
+    },
+    {
+     "skill": "ethereum_evm_gas",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_de5c3653_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_de5c3653",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 0.75
+    },
+    {
+     "skill": "blockchain_attacks",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_6126dc57_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_6126dc57",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transaction_structure",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_9163ccc9_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_9163ccc9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 0.5
+    },
+    {
+     "skill": "ethereum_evm_gas",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_081847f0_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_081847f0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blocks_chaining",
+     "w": 0.625
+    },
+    {
+     "skill": "full_light_nodes_explorers",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_5b71d4_01c6b947_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_5b71d41b0fe1",
+   "derived_from": "n_csx44_5b71d4_01c6b947",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_transactions_utxo",
+     "w": 0.4
+    },
+    {
+     "skill": "merkle_trees",
+     "w": 0.3
+    },
+    {
+     "skill": "blocks_chaining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_6f263cf2_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_6f263cf2",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "blockchain_elements_features",
+     "w": 0.667
+    },
+    {
+     "skill": "decentralization_trust",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_378c2368_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_378c2368",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "decentralization_trust",
+     "w": 0.7
+    },
+    {
+     "skill": "blockchain_elements_features",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_cf0ea816_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_cf0ea816",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "decentralization_trust",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_c7ddf1c3_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_c7ddf1c3",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "decentralization_trust",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_dd1daa3c_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_dd1daa3c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_attacks",
+     "w": 0.5
+    },
+    {
+     "skill": "decentralization_trust",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_d71d3614_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_d71d3614",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bitcoin_network_mining",
+     "w": 0.6
+    },
+    {
+     "skill": "proof_of_work",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_0fe1c8bc_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_0fe1c8bc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blocks_chaining",
+     "w": 0.6
+    },
+    {
+     "skill": "blockchain_elements_features",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_4c79f0cb_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_4c79f0cb",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "proof_of_work",
+     "w": 0.5
+    },
+    {
+     "skill": "blockchain_elements_features",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_a8f2a7e7_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_a8f2a7e7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "wallets_keys",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_57ab18f4_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_57ab18f4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_elements_features",
+     "w": 0.6
+    },
+    {
+     "skill": "wallets_keys",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_7fc1feb2_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_7fc1feb2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "crypto_hash_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "blocks_chaining",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_5f34706c_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_5f34706c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_elements_features",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_2790a616_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_2790a616",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "decentralization_trust",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_248d8735_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_248d8735",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_privacy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_fd60ab01_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_fd60ab01",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_cd2b3fae_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_cd2b3fae",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "blockchain_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_96422ed7_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_96422ed7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "decentralization_trust",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_ca74a075_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_ca74a075",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "decentralization_trust",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx44_fdb52e_ed1d2e5b_d1",
+   "course_id": "CSX44",
+   "source_kind": "derived",
+   "from_source": "src_fdb52ececc38",
+   "derived_from": "n_csx44_fdb52e_ed1d2e5b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "blockchain_elements_features",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": []
+}

@@ -1,0 +1,80 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_351_managing_innovation_and_entrepreneurship_spring_2008",
+  "name": "Managing Innovation and Entrepreneurship",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-351-managing-innovation-and-entrepreneurship-spring-2008"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_3432fcccc5f8",
+   "title": "Class Five",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/15-351-managing-innovation-and-entrepreneurship-spring-2008/resources/05_lec/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3432fcccc5f8",
+   "covers": [
+    {
+     "skill": "fnd_a_first_version_iterating",
+     "w": 0.6
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8916cc20938d",
+   "title": "Class One – Technology Dynamics",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/15-351-managing-innovation-and-entrepreneurship-spring-2008/resources/01_lecture/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8916cc20938d",
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_pain_vs_nice_to_have",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_2fe53145e38a",
+   "title": "Competitive Implications of Technology & Market dynamics",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/15-351-managing-innovation-and-entrepreneurship-spring-2008/resources/03_lec/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2fe53145e38a",
+   "covers": [
+    {
+     "skill": "fnd_early_adopters",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_beachhead_market",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

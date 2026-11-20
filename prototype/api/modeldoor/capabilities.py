@@ -1,0 +1,63 @@
+"""What the configured model can do (part 8 §8.2.3): tools, structured output, and its input window.
+
+The app pins LITELLM_LOCAL_MODEL_COST_MAP=True, so LiteLLM never downloads its price map, and the bundled map has no
+entries for some `openrouter/<vendor>/<name>` ids (GPT-5.x among them), while it knows `<vendor>/<name>` and the bare
+`<name>`. As written, the tool loop would switch off and the context budget would fall back to 8,192 tokens with the
+only models the team may use. So: try the configured id, then `<vendor>/<name>`, then `<name>`. LLM_SUPPORTS_TOOLS and
+LLM_CONTEXT_WINDOW override. Computed once per model per process; shown in /api/admin/status.
+"""
+
+from __future__ import annotations
+
+import os
+from functools import lru_cache
+
+os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+
+
+def _candidates(model: str) -> list[str]:
+    out = [model]
+    parts = model.split("/")
+    if parts[0] == "openrouter" and len(parts) >= 3:
+        out += ["/".join(parts[1:]), parts[-1]]
+    elif len(parts) == 2:
+        out.append(parts[-1])
+    return list(dict.fromkeys(out))
+
+
+@lru_cache(maxsize=32)
+def _lookup(model: str) -> dict:
+    found = {"tools": False, "schema": False, "window": None, "matched": None}
+    if not model:
+        return found
+    try:
+        import litellm
+    except Exception:  # noqa: BLE001
+        return found
+    for cand in _candidates(model):
+        try:
+            info = litellm.get_model_info(cand) or {}
+        except Exception:  # noqa: BLE001 - an id the map doesn't know
+            continue
+        if not info or not info.get("max_input_tokens"):  # a stub entry: try the next spelling
+            continue
+        found.update(tools=bool(info.get("supports_function_calling")),
+                     schema=bool(info.get("supports_response_schema")),
+                     window=info.get("max_input_tokens"), matched=cand)
+        break
+    return found
+
+
+def capabilities(model: str | None) -> dict:
+    """{tools, schema, window, matched, overridden}."""
+    out = dict(_lookup(model or ""))
+    tools_env = (os.environ.get("LLM_SUPPORTS_TOOLS") or "").strip().lower()
+    window_env = (os.environ.get("LLM_CONTEXT_WINDOW") or "").strip()
+    out["overridden"] = []
+    if tools_env in ("1", "true", "yes", "on", "0", "false", "no", "off"):
+        out["tools"] = tools_env in ("1", "true", "yes", "on")
+        out["overridden"].append("LLM_SUPPORTS_TOOLS")
+    if window_env.isdigit() and int(window_env) > 0:
+        out["window"] = int(window_env)
+        out["overridden"].append("LLM_CONTEXT_WINDOW")
+    return out

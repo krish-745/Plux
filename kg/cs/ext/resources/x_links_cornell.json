@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_cornell",
+  "name": "cornell (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:cornell"
+ },
+ "resources": [
+  {
+   "id": "r_f3e02df51b5e",
+   "title": "Cornell CS 4780: Machine Learning (lecture notes)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.cs.cornell.edu/courses/cs4780/2018fa/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "knn",
+     "w": 0.3
+    },
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.25
+    },
+    {
+     "skill": "boosting",
+     "w": 0.2
+    },
+    {
+     "skill": "x_bias_variance_trade_off",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

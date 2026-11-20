@@ -1,0 +1,377 @@
+{
+ "course": {
+  "id": "x_go_docs_website",
+  "name": "Go documentation (go.dev/doc)",
+  "url": null,
+  "licence": null,
+  "item": "go_docs:website"
+ },
+ "resources": [
+  {
+   "id": "r_8f5ff5a04485",
+   "title": "race detector",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/articles/race_detector.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8f5ff5a04485",
+   "covers": [
+    {
+     "skill": "x_race_conditions",
+     "w": 0.7
+    },
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9912534a3137",
+   "title": "index",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/articles/wiki/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9912534a3137",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7923d284dd6d",
+   "title": "build cover",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/build-cover.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7923d284dd6d",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6785a747499",
+   "title": "comment",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/comment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c6785a747499",
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c71ef831003d",
+   "title": "cancel operations",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/cancel-operations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c71ef831003d",
+   "covers": [
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d33ffb19044",
+   "title": "change data",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/change-data.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7d33ffb19044",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e8e4ee10717",
+   "title": "execute transactions",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/execute-transactions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3e8e4ee10717",
+   "covers": [
+    {
+     "skill": "acid_properties",
+     "w": 0.6
+    },
+    {
+     "skill": "x_indexing_and_transactions_locking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8335626ef100",
+   "title": "index",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8335626ef100",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37854cb2a8e7",
+   "title": "prepared statements",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/prepared-statements.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_37854cb2a8e7",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02e399c4e8b9",
+   "title": "querying",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/querying.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_02e399c4e8b9",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8dac8aa9f02",
+   "title": "sql injection",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/sql-injection.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b8dac8aa9f02",
+   "covers": [
+    {
+     "skill": "x_sql_injection",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1ea48119406",
+   "title": "diagnostics",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/diagnostics.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a1ea48119406",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c6259ceaec3",
+   "title": "effective go",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/effective_go.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9c6259ceaec3",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.3
+    },
+    {
+     "skill": "x_go_channels",
+     "w": 0.2
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ae1b5b7e534",
+   "title": "gc guide",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/gc-guide.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8ae1b5b7e534",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4f4e2be929b",
+   "title": "gdb",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/gdb.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c4f4e2be929b",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63a0b61595f6",
+   "title": "go1.18",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/go1.18.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_63a0b61595f6",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5ea155f2573",
+   "title": "add a test",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/add-a-test.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d5ea155f2573",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3342ff17a8b0",
+   "title": "web service gin",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/web-service-gin.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3342ff17a8b0",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

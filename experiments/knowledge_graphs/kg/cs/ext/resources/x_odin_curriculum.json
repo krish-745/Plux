@@ -1,0 +1,4650 @@
+{
+ "course": {
+  "id": "x_odin_curriculum",
+  "name": "The Odin Project curriculum",
+  "url": null,
+  "licence": null,
+  "item": "odin:curriculum"
+ },
+ "resources": [
+  {
+   "id": "r_f9c0a1963aae",
+   "title": "accessibility auditing",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/accessibility/accessibility_auditing.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f9c0a1963aae",
+   "covers": [
+    {
+     "skill": "x_a11y_testing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_accessibility_testing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58c5147a48fe",
+   "title": "accessible colors",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/accessibility/accessible_colors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58c5147a48fe",
+   "covers": [
+    {
+     "skill": "x_color_contrast",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_139ce0ccfc25",
+   "title": "introduction to web accessibility",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/accessibility/introduction_to_web_accessibility.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_139ce0ccfc25",
+   "covers": [
+    {
+     "skill": "x_a11y_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "x_accessibility_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccef8a56ebdc",
+   "title": "keyboard navigation",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/accessibility/keyboard_navigation.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ccef8a56ebdc",
+   "covers": [
+    {
+     "skill": "x_keyboard_accessibility",
+     "w": 0.7
+    },
+    {
+     "skill": "x_a11y_keyboard_focus",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ea028bbe1c0",
+   "title": "meaningful text",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/accessibility/meaningful_text.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8ea028bbe1c0",
+   "covers": [
+    {
+     "skill": "x_image_alt_text",
+     "w": 0.5
+    },
+    {
+     "skill": "x_html_text_links",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f396565926b",
+   "title": "semantic html",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/accessibility/semantic_html.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f396565926b",
+   "covers": [
+    {
+     "skill": "x_a11y_semantic_aria",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62fc20c0983c",
+   "title": "the web content accessibility guidelines wcag",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/accessibility/the_web_content_accessibility_guidelines_wcag.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_62fc20c0983c",
+   "covers": [
+    {
+     "skill": "x_a11y_principles",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b23d74f5992e",
+   "title": "wai aria",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/accessibility/wai_aria.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b23d74f5992e",
+   "covers": [
+    {
+     "skill": "x_a11y_semantic_aria",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9c6adbd3805",
+   "title": "keyframes",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/animation/keyframes.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e9c6adbd3805",
+   "covers": [
+    {
+     "skill": "x_css_keyframe_animations",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ecabf818202",
+   "title": "transforms",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/animation/transforms.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9ecabf818202",
+   "covers": [
+    {
+     "skill": "x_css_transforms",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0cf8929a1883",
+   "title": "introduction to responsive design",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/responsive_design/introduction_to_responsive_design.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0cf8929a1883",
+   "covers": [
+    {
+     "skill": "x_css_responsive_layout",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c3b5b3eae51",
+   "title": "media queries",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/responsive_design/media_queries.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c3b5b3eae51",
+   "covers": [
+    {
+     "skill": "x_css_responsive_layout",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42836bbf7d9f",
+   "title": "natural responsiveness",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/responsive_design/natural_responsiveness.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_42836bbf7d9f",
+   "covers": [
+    {
+     "skill": "x_css_responsive_layout",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc15a8310d5f",
+   "title": "project homepage",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/responsive_design/project_homepage.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fc15a8310d5f",
+   "covers": [
+    {
+     "skill": "x_design_to_responsive_page",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac44cdbca0bc",
+   "title": "responsive images",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/advanced_html_css/responsive_design/responsive_images.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ac44cdbca0bc",
+   "covers": [
+    {
+     "skill": "x_css_responsive_images",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e6267136044",
+   "title": "databases and sql",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/databases/databases/databases_and_sql.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5e6267136044",
+   "covers": [
+    {
+     "skill": "x_sql_select_queries",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8639aadcec2c",
+   "title": "project sql zoo",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/databases/databases/project_sql_zoo.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8639aadcec2c",
+   "covers": [
+    {
+     "skill": "x_sql_select_queries",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd601f862b2a",
+   "title": "block and inline",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/css_foundations/block_and_inline.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fd601f862b2a",
+   "covers": [
+    {
+     "skill": "x_css_flow_floats_positioning",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d18c31863fb",
+   "title": "inspecting html and css",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/css_foundations/inspecting_html_and_css.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3d18c31863fb",
+   "covers": [
+    {
+     "skill": "x_devtools_inspection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33ec47f17592",
+   "title": "intro to css",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/css_foundations/intro_to_css.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_33ec47f17592",
+   "covers": [
+    {
+     "skill": "x_css_selectors_cascade",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51f77e5aafec",
+   "title": "the box model",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/css_foundations/the_box_model.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_51f77e5aafec",
+   "covers": [
+    {
+     "skill": "x_css_box_model",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f5e2076fd64",
+   "title": "the cascade",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/css_foundations/the_cascade.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f5e2076fd64",
+   "covers": [
+    {
+     "skill": "x_css_selectors_cascade",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de53d45f397a",
+   "title": "flexbox alignment",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/flexbox/flexbox_alignment.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_de53d45f397a",
+   "covers": [
+    {
+     "skill": "x_css_flexbox",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8572579e6151",
+   "title": "flexbox axes",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/flexbox/flexbox_axes.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8572579e6151",
+   "covers": [
+    {
+     "skill": "x_css_flexbox",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71ca0a77d40a",
+   "title": "flexbox growing and shrinking",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/flexbox/flexbox_growing_and_shrinking.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_71ca0a77d40a",
+   "covers": [
+    {
+     "skill": "x_css_flexbox",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3fef3a09816",
+   "title": "flexbox intro",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/flexbox/flexbox_intro.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e3fef3a09816",
+   "covers": [
+    {
+     "skill": "x_css_flexbox",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39b954c5897b",
+   "title": "project landing page",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/flexbox/project_landing_page.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_39b954c5897b",
+   "covers": [
+    {
+     "skill": "x_html_css_layout",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9071c789729a",
+   "title": "elements and tags",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/html_foundations/elements_and_tags.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9071c789729a",
+   "covers": [
+    {
+     "skill": "x_html_text_links",
+     "w": 0.5
+    },
+    {
+     "skill": "x_html_document_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9294e346b7ec",
+   "title": "html boilerplate",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/html_foundations/html_boilerplate.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9294e346b7ec",
+   "covers": [
+    {
+     "skill": "x_html_document_structure",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f659d1fb196e",
+   "title": "intro to html css",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/html_foundations/intro_to_html_css.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f659d1fb196e",
+   "covers": [
+    {
+     "skill": "x_html_css_layout",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c5bf58569ad",
+   "title": "links and images",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/html_foundations/links_and_images.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9c5bf58569ad",
+   "covers": [
+    {
+     "skill": "x_html_images_media",
+     "w": 0.5
+    },
+    {
+     "skill": "x_html_text_links",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8790be220a6f",
+   "title": "lists",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/html_foundations/lists.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8790be220a6f",
+   "covers": [
+    {
+     "skill": "x_html_text_links",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3df1c88af6a0",
+   "title": "project recipes",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/html_foundations/project_recipes.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3df1c88af6a0",
+   "covers": [
+    {
+     "skill": "x_html_css_layout",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f5ca5ee43c7",
+   "title": "working with text",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/html_css/html_foundations/working_with_text.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5f5ca5ee43c7",
+   "covers": [
+    {
+     "skill": "x_html_text_links",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d052b4ab01c",
+   "title": "command line basics",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/installations/command_line_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d052b4ab01c",
+   "covers": [
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.5
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b95192604e2d",
+   "title": "how does the web work",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/installations/how_does_the_web_work.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b95192604e2d",
+   "covers": [
+    {
+     "skill": "x_web_basics_http",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_956c02c05bee",
+   "title": "setting up git",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/installations/setting_up_git.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_956c02c05bee",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30b3a3e92907",
+   "title": "DOM manipulation and events",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/DOM_manipulation_and_events.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_30b3a3e92907",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45fe6f905cdd",
+   "title": "clean code",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/clean_code.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_45fe6f905cdd",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1292b61008ba",
+   "title": "data types and conditionals",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/data_types_and_conditionals.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1292b61008ba",
+   "covers": [
+    {
+     "skill": "x_js_basics",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad3e083dc03b",
+   "title": "function basics",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/function_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ad3e083dc03b",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_813d3f4b3779",
+   "title": "javascript developer tools",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/javascript_developer_tools.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_813d3f4b3779",
+   "covers": [
+    {
+     "skill": "x_devtools_inspection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b308685f5245",
+   "title": "loops and arrays",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/loops_and_arrays.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b308685f5245",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c2ee497103a",
+   "title": "object basics",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/object_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9c2ee497103a",
+   "covers": [
+    {
+     "skill": "x_js_objects_prototypes",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0124b4ab63c6",
+   "title": "project calculator",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/project_calculator.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0124b4ab63c6",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ec077f6f02a",
+   "title": "project etch a sketch",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/project_etch_a_sketch.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8ec077f6f02a",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_687c127d90f2",
+   "title": "project rock paper scissors",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/project_rock_paper_scissors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_687c127d90f2",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f31c3ed7a10",
+   "title": "revisiting rock paper scissors",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/revisiting_rock_paper_scissors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7f31c3ed7a10",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cac38c4a9944",
+   "title": "understanding errors",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/understanding_errors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cac38c4a9944",
+   "covers": [
+    {
+     "skill": "c_compile_errors",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d937eddfdff",
+   "title": "variables and operators",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/foundations/javascript_basics/variables_and_operators.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d937eddfdff",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a7c2cec596b",
+   "title": "commit messages",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/git/foundations_git/commit_messages.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1a7c2cec596b",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11d54ee61c8a",
+   "title": "git basics",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/git/foundations_git/git_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_11d54ee61c8a",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b522350fa2fe",
+   "title": "introduction to git",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/git/foundations_git/introduction_to_git.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b522350fa2fe",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9f31bfee59c",
+   "title": "a deeper look at git",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/git/intermediate_git/a_deeper_look_at_git.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a9f31bfee59c",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75439731ce71",
+   "title": "using git in the real world",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/git/intermediate_git/using_git_in_the_real_world.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_75439731ce71",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8093f9cbf474",
+   "title": "working with remotes",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/git/intermediate_git/working_with_remotes.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8093f9cbf474",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00ddd100131e",
+   "title": "form basics",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/forms/form_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_00ddd100131e",
+   "covers": [
+    {
+     "skill": "x_html_form_controls",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0802d5f7840",
+   "title": "form validations",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/forms/form_validations.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e0802d5f7840",
+   "covers": [
+    {
+     "skill": "x_html_form_labels_validation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4c5c5877d98",
+   "title": "project sign up form",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/forms/project_sign_up_form.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c4c5c5877d98",
+   "covers": [
+    {
+     "skill": "x_html_form_controls",
+     "w": 0.5
+    },
+    {
+     "skill": "x_html_form_labels_validation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55f75a3d70db",
+   "title": "advanced grid properties",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/grid/advanced_grid_properties.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_55f75a3d70db",
+   "covers": [
+    {
+     "skill": "x_css_grid",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6108269f0f1",
+   "title": "creating a grid",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/grid/creating_a_grid.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a6108269f0f1",
+   "covers": [
+    {
+     "skill": "x_css_grid",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab46bdaf144d",
+   "title": "introduction to grid",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/grid/introduction_to_grid.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ab46bdaf144d",
+   "covers": [
+    {
+     "skill": "x_css_grid",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_491c26da427c",
+   "title": "positioning grid elements",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/grid/positioning_grid_elements.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_491c26da427c",
+   "covers": [
+    {
+     "skill": "x_css_grid",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6ca5d248788",
+   "title": "project admin dashboard",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/grid/project_admin_dashboard.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b6ca5d248788",
+   "covers": [
+    {
+     "skill": "x_css_grid",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3c1853e598b",
+   "title": "using flexbox and grid",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/grid/using_flexbox_and_grid.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e3c1853e598b",
+   "covers": [
+    {
+     "skill": "x_css_flex_grid_choice",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef4a51524a4f",
+   "title": "advanced selectors",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/advanced_selectors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ef4a51524a4f",
+   "covers": [
+    {
+     "skill": "x_css_selectors_cascade",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88665898691a",
+   "title": "browser compatibility",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/browser_compatibility.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_88665898691a",
+   "covers": [
+    {
+     "skill": "x_cross_browser_testing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1b7d5510836",
+   "title": "css functions",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/css_functions.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d1b7d5510836",
+   "covers": [
+    {
+     "skill": "x_css_functions_clamp",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5eb947700212",
+   "title": "css units",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/css_units.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5eb947700212",
+   "covers": [
+    {
+     "skill": "x_css_box_model",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d6b60f83f8e",
+   "title": "custom properties",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/custom_properties.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d6b60f83f8e",
+   "covers": [
+    {
+     "skill": "x_css_custom_properties",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a5a63fa6549",
+   "title": "default styles",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/default_styles.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7a5a63fa6549",
+   "covers": [
+    {
+     "skill": "x_css_resets_defaults",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba3e0ee0f915",
+   "title": "frameworks and preprocessors",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/frameworks_and_preprocessors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ba3e0ee0f915",
+   "covers": [
+    {
+     "skill": "x_css_tooling",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bb6c2bcb1ec",
+   "title": "more css properties",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/more_css_properties.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7bb6c2bcb1ec",
+   "covers": [
+    {
+     "skill": "x_css_text_backgrounds",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e1166c7c8e0",
+   "title": "more text styles",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/more_text_styles.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9e1166c7c8e0",
+   "covers": [
+    {
+     "skill": "x_css_text_backgrounds",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bac6bb97560a",
+   "title": "positioning",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_css_concepts/positioning.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bac6bb97560a",
+   "covers": [
+    {
+     "skill": "x_css_flow_floats_positioning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f1fcf6afc54",
+   "title": "svgs",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/intermediate_html_css/intermediate_html_concepts/svgs.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f1fcf6afc54",
+   "covers": [
+    {
+     "skill": "x_svg_on_web",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ced039ae4e8",
+   "title": "async and await",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/asynchronous_javascript_and_apis/async_and_await.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8ced039ae4e8",
+   "covers": [
+    {
+     "skill": "x_js_async_promises",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d202104f3cf",
+   "title": "asynchronous code",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/asynchronous_javascript_and_apis/asynchronous_code.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1d202104f3cf",
+   "covers": [
+    {
+     "skill": "x_js_async_promises",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0e2d2509a68",
+   "title": "project weather app",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/asynchronous_javascript_and_apis/project_weather_app.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0e2d2509a68",
+   "covers": [
+    {
+     "skill": "x_fetch_api",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34f9274266a1",
+   "title": "working with apis",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/asynchronous_javascript_and_apis/working_with_apis.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_34f9274266a1",
+   "covers": [
+    {
+     "skill": "x_fetch_api",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93f56c2edccc",
+   "title": "common data structures algorithms",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/computer_science/common_data_structures_algorithms.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_93f56c2edccc",
+   "covers": [
+    {
+     "skill": "ds_classification",
+     "w": 0.4
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e601c176d552",
+   "title": "project binary search trees",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/computer_science/project_binary_search_trees.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e601c176d552",
+   "covers": [
+    {
+     "skill": "bst_search_insert",
+     "w": 0.4
+    },
+    {
+     "skill": "red_black_trees",
+     "w": 0.3
+    },
+    {
+     "skill": "tree_terminology",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b907d1ce3ff7",
+   "title": "project knights travails",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/computer_science/project_knights_travails.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b907d1ce3ff7",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.4
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.3
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63f9d3eb23e0",
+   "title": "project linked lists",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/computer_science/project_linked_lists.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_63f9d3eb23e0",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.7
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61ddc29e4fb8",
+   "title": "project recursion",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/computer_science/project_recursion.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_61ddc29e4fb8",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "merge_sort",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d752f0d0523",
+   "title": "recursive methods",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/computer_science/recursive_methods.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1d752f0d0523",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_234a1fe0830b",
+   "title": "space complexity",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/computer_science/space_complexity.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_234a1fe0830b",
+   "covers": [
+    {
+     "skill": "space_complexity",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78cdf203e610",
+   "title": "time complexity",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/computer_science/time_complexity.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_78cdf203e610",
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.5
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0765df5e7330",
+   "title": "project battleship",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/finishing_up_with_javascript/project_battleship.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0765df5e7330",
+   "covers": [
+    {
+     "skill": "x_tdd_cycle",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d102ce3c74fe",
+   "title": "form validation with javascript",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/javascript_in_the_real_world/form_validation_with_javascript.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d102ce3c74fe",
+   "covers": [
+    {
+     "skill": "x_js_form_validation_api",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1cffacfdd9fd",
+   "title": "linting",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/javascript_in_the_real_world/linting.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1cffacfdd9fd",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2520f8617b8",
+   "title": "classes",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/classes.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b2520f8617b8",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c57c988a4c69",
+   "title": "es6 modules",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/es6_modules.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c57c988a4c69",
+   "covers": [
+    {
+     "skill": "x_js_modules",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b7c663d27c5",
+   "title": "factory functions and module pattern",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/factory_functions_and_module_pattern.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9b7c663d27c5",
+   "covers": [
+    {
+     "skill": "factory_pattern",
+     "w": 0.5
+    },
+    {
+     "skill": "access_modifiers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7ebeec9d525",
+   "title": "object constructors",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/object_constructors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d7ebeec9d525",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.4
+    },
+    {
+     "skill": "inheritance_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef33ff3e68ef",
+   "title": "oop principles",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/oop_principles.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ef33ff3e68ef",
+   "covers": [
+    {
+     "skill": "solid_principles",
+     "w": 0.5
+    },
+    {
+     "skill": "inheritance_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4eb7327b9e08",
+   "title": "organizing code with objects",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/organizing_code_with_objects.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4eb7327b9e08",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_acb1df27b0dc",
+   "title": "project library",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/project_library.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_acb1df27b0dc",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4035f3f97096",
+   "title": "project restaurant page",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/project_restaurant_page.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4035f3f97096",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a5d082c5a07",
+   "title": "project tic tac toe",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/project_tic_tac_toe.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5a5d082c5a07",
+   "covers": [
+    {
+     "skill": "factory_pattern",
+     "w": 0.3
+    },
+    {
+     "skill": "singleton_pattern",
+     "w": 0.2
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2947de65234",
+   "title": "project todo list",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/organizing_your_javascript_code/project_todo_list.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e2947de65234",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68fc91a55ac8",
+   "title": "more testing",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/testing_javascript/more_testing.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68fc91a55ac8",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43990fd669b4",
+   "title": "project testing practice",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/testing_javascript/project_testing_practice.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_43990fd669b4",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.4
+    },
+    {
+     "skill": "black_white_box_testing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b803205fd81",
+   "title": "testing basics",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/javascript/testing_javascript/testing_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9b803205fd81",
+   "covers": [
+    {
+     "skill": "x_tdd_cycle",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b3e40ff21b5",
+   "title": "api basics",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/apis/api_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2b3e40ff21b5",
+   "covers": [
+    {
+     "skill": "x_rest_api_json",
+     "w": 0.5
+    },
+    {
+     "skill": "x_express_routing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a65c3b00f296",
+   "title": "api security",
+   "role": "teach",
+   "ord": 224,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/apis/api_security.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a65c3b00f296",
+   "covers": [
+    {
+     "skill": "x_token_authentication",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df78fc229c72",
+   "title": "project blog api",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/apis/project_blog_api.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_df78fc229c72",
+   "covers": [
+    {
+     "skill": "x_rest_api_json",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42a372a85d5e",
+   "title": "authentication basics",
+   "role": "teach",
+   "ord": 226,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/authentication/authentication_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_42a372a85d5e",
+   "covers": [
+    {
+     "skill": "x_http_cookies_sessions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90880399f13d",
+   "title": "project members only",
+   "role": "teach",
+   "ord": 227,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/authentication/project_members_only.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_90880399f13d",
+   "covers": [
+    {
+     "skill": "x_orm_models",
+     "w": 0.5
+    },
+    {
+     "skill": "x_authorization_access_rules",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7dd3c0d8426",
+   "title": "controllers",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/express/controllers.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a7dd3c0d8426",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd761ba72eef",
+   "title": "deployment",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/express/deployment.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fd761ba72eef",
+   "covers": [
+    {
+     "skill": "x_deploy_paas",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6be5a44c0f6",
+   "title": "forms and data handling",
+   "role": "teach",
+   "ord": 230,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/express/forms_and_data_handling.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e6be5a44c0f6",
+   "covers": [
+    {
+     "skill": "x_html_forms_server_validation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c228cbd7cb6",
+   "title": "introduction to express",
+   "role": "teach",
+   "ord": 234,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/express/introduction_to_express.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2c228cbd7cb6",
+   "covers": [
+    {
+     "skill": "x_express_app_middleware",
+     "w": 0.6
+    },
+    {
+     "skill": "x_express_routing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0da58d916ac",
+   "title": "project inventory application",
+   "role": "teach",
+   "ord": 235,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/express/project_inventory_application.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c0da58d916ac",
+   "covers": [
+    {
+     "skill": "x_express_forms_validation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1166c57a18d",
+   "title": "project mini message board",
+   "role": "teach",
+   "ord": 236,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/express/project_mini_message_board.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c1166c57a18d",
+   "covers": [
+    {
+     "skill": "x_express_templates_pages",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e18374600b13",
+   "title": "routing",
+   "role": "teach",
+   "ord": 237,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/express/routing.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e18374600b13",
+   "covers": [
+    {
+     "skill": "x_express_routing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bf42e33de94",
+   "title": "using postgresql",
+   "role": "teach",
+   "ord": 238,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/express/using_postgresql.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2bf42e33de94",
+   "covers": [
+    {
+     "skill": "x_node_postgres_queries",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f103cfd4f29",
+   "title": "views",
+   "role": "teach",
+   "ord": 239,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/express/views.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1f103cfd4f29",
+   "covers": [
+    {
+     "skill": "x_express_templates_pages",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1d640814791",
+   "title": "project odin book",
+   "role": "teach",
+   "ord": 241,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/final_project/project_odin_book.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f1d640814791",
+   "covers": [
+    {
+     "skill": "x_express_forms_validation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_node_postgres_queries",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f4f441d87f1",
+   "title": "debugging node",
+   "role": "teach",
+   "ord": 242,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/introduction_to_nodeJS/debugging_node.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f4f441d87f1",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77d8838ed927",
+   "title": "environment variables",
+   "role": "teach",
+   "ord": 243,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/introduction_to_nodeJS/environment_variables.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_77d8838ed927",
+   "covers": [
+    {
+     "skill": "x_env_config",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ec0a984a099",
+   "title": "getting started",
+   "role": "teach",
+   "ord": 244,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/introduction_to_nodeJS/getting_started.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4ec0a984a099",
+   "covers": [
+    {
+     "skill": "x_node_runtime",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc98d1653276",
+   "title": "introduction what is nodeJS",
+   "role": "teach",
+   "ord": 245,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/introduction_to_nodeJS/introduction_what_is_nodeJS.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fc98d1653276",
+   "covers": [
+    {
+     "skill": "x_node_runtime",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8a3bc121d31",
+   "title": "project basic informational site",
+   "role": "teach",
+   "ord": 246,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/introduction_to_nodeJS/project_basic_informational_site.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f8a3bc121d31",
+   "covers": [
+    {
+     "skill": "x_node_runtime",
+     "w": 0.6
+    },
+    {
+     "skill": "x_express_routing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6a4404ffd33",
+   "title": "prisma orm",
+   "role": "teach",
+   "ord": 247,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/orms/prisma_orm.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b6a4404ffd33",
+   "covers": [
+    {
+     "skill": "x_orm_models",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orm_queries",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47889ffecdda",
+   "title": "project file uploader",
+   "role": "teach",
+   "ord": 248,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/orms/project_file_uploader.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_47889ffecdda",
+   "covers": [
+    {
+     "skill": "x_express_file_uploads",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61876d375eea",
+   "title": "testing database operations",
+   "role": "teach",
+   "ord": 249,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/testing_express/testing_database_operations.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_61876d375eea",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c002d5f45e94",
+   "title": "testing routes and controllers",
+   "role": "teach",
+   "ord": 250,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/nodeJS/testing_express/testing_routes_and_controllers.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c002d5f45e94",
+   "covers": [
+    {
+     "skill": "x_api_integration_testing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_785234e091d2",
+   "title": "class based components",
+   "role": "teach",
+   "ord": 251,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/class_components/class_based_components.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_785234e091d2",
+   "covers": [
+    {
+     "skill": "x_react_class_components",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ba30fd3010b",
+   "title": "component lifecycle methods",
+   "role": "teach",
+   "ord": 252,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/class_components/component_lifecycle_methods.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9ba30fd3010b",
+   "covers": [
+    {
+     "skill": "x_react_class_components",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a2531ae87e1",
+   "title": "keys in react",
+   "role": "teach",
+   "ord": 255,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/getting_started_with_react/keys_in_react.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2a2531ae87e1",
+   "covers": [
+    {
+     "skill": "x_react_list_keys",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_841fe9cdf699",
+   "title": "passing data between components",
+   "role": "teach",
+   "ord": 256,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/getting_started_with_react/passing_data_between_components.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_841fe9cdf699",
+   "covers": [
+    {
+     "skill": "x_react_components_props",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e15e7a40ba8b",
+   "title": "react components",
+   "role": "teach",
+   "ord": 257,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/getting_started_with_react/react_components.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e15e7a40ba8b",
+   "covers": [
+    {
+     "skill": "x_react_components_props",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec578356fe51",
+   "title": "rendering techniques",
+   "role": "teach",
+   "ord": 258,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/getting_started_with_react/rendering_techniques.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ec578356fe51",
+   "covers": [
+    {
+     "skill": "x_react_components_props",
+     "w": 0.6
+    },
+    {
+     "skill": "x_react_list_keys",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5bafca75039",
+   "title": "what is jsx",
+   "role": "teach",
+   "ord": 259,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/getting_started_with_react/what_is_jsx.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f5bafca75039",
+   "covers": [
+    {
+     "skill": "x_jsx_syntax",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ffd7c20677b",
+   "title": "introduction to react",
+   "role": "teach",
+   "ord": 261,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/introduction/introduction_to_react.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ffd7c20677b",
+   "covers": [
+    {
+     "skill": "x_react_components_props",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f7ca39c7508",
+   "title": "managing state with context api",
+   "role": "teach",
+   "ord": 263,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/more_react_concepts/managing_state_with_context_api.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5f7ca39c7508",
+   "covers": [
+    {
+     "skill": "x_react_context",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fe5dad8016c",
+   "title": "reducing state",
+   "role": "teach",
+   "ord": 264,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/more_react_concepts/reducing_state.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4fe5dad8016c",
+   "covers": [
+    {
+     "skill": "x_react_use_reducer",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02f9c83b208d",
+   "title": "refs and memoization",
+   "role": "teach",
+   "ord": 265,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/more_react_concepts/refs_and_memoization.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_02f9c83b208d",
+   "covers": [
+    {
+     "skill": "x_react_memoization",
+     "w": 0.5
+    },
+    {
+     "skill": "x_react_effects_refs",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c4f9980e7a6",
+   "title": "project messaging app",
+   "role": "teach",
+   "ord": 266,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/react_and_the_backend/project_messaging_app.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c4f9980e7a6",
+   "covers": [
+    {
+     "skill": "x_token_authentication",
+     "w": 0.4
+    },
+    {
+     "skill": "x_react_server_state",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_794f5a672cec",
+   "title": "project wheres waldo a photo tagging app",
+   "role": "teach",
+   "ord": 267,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/react_and_the_backend/project_wheres_waldo_a_photo_tagging_app.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_794f5a672cec",
+   "covers": [
+    {
+     "skill": "x_rest_api_json",
+     "w": 0.5
+    },
+    {
+     "skill": "x_react_server_state",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd8df717b09d",
+   "title": "using ruby on rails for your backend",
+   "role": "teach",
+   "ord": 268,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/react_and_the_backend/using_ruby_on_rails_for_your_backend.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fd8df717b09d",
+   "covers": [
+    {
+     "skill": "x_rails_controllers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rails_routes_associations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bdd613687afe",
+   "title": "introduction to react testing",
+   "role": "teach",
+   "ord": 269,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/react_testing/introduction_to_react_testing.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bdd613687afe",
+   "covers": [
+    {
+     "skill": "x_unit_testing_react",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13d10ac85007",
+   "title": "mocking callbacks and components",
+   "role": "teach",
+   "ord": 270,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/react_testing/mocking_callbacks_and_components.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_13d10ac85007",
+   "covers": [
+    {
+     "skill": "x_react_component_mocking",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2eb6d291efdb",
+   "title": "how to deal with side effects",
+   "role": "teach",
+   "ord": 271,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/states_and_effects/how_to_deal_with_side_effects.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2eb6d291efdb",
+   "covers": [
+    {
+     "skill": "x_react_effects_refs",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b82450abb84",
+   "title": "introduction to state",
+   "role": "teach",
+   "ord": 272,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/states_and_effects/introduction_to_state.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3b82450abb84",
+   "covers": [
+    {
+     "skill": "x_react_state_events",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba830f3de785",
+   "title": "more on state",
+   "role": "teach",
+   "ord": 273,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/states_and_effects/more_on_state.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ba830f3de785",
+   "covers": [
+    {
+     "skill": "x_react_controlled_inputs",
+     "w": 0.6
+    },
+    {
+     "skill": "x_react_state_events",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7dffa8033703",
+   "title": "project cv application",
+   "role": "teach",
+   "ord": 274,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/states_and_effects/project_cv_application.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7dffa8033703",
+   "covers": [
+    {
+     "skill": "x_react_controlled_inputs",
+     "w": 0.6
+    },
+    {
+     "skill": "x_react_state_events",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ebabae4600a",
+   "title": "project memory card",
+   "role": "teach",
+   "ord": 275,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/states_and_effects/project_memory_card.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5ebabae4600a",
+   "covers": [
+    {
+     "skill": "x_react_server_state",
+     "w": 0.6
+    },
+    {
+     "skill": "x_react_effects_refs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51dfe52c2bdc",
+   "title": "fetching data in react",
+   "role": "teach",
+   "ord": 276,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/the_react_ecosystem/fetching_data_in_react.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_51dfe52c2bdc",
+   "covers": [
+    {
+     "skill": "x_react_server_state",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f33c803b6799",
+   "title": "project shopping cart",
+   "role": "teach",
+   "ord": 277,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/the_react_ecosystem/project_shopping_cart.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f33c803b6799",
+   "covers": [
+    {
+     "skill": "x_react_state_events",
+     "w": 0.5
+    },
+    {
+     "skill": "x_react_global_state",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70bcd099fecf",
+   "title": "react router",
+   "role": "teach",
+   "ord": 278,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/the_react_ecosystem/react_router.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_70bcd099fecf",
+   "covers": [
+    {
+     "skill": "x_react_router",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c69f0b5d5bad",
+   "title": "styling react applications",
+   "role": "teach",
+   "ord": 279,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/react/the_react_ecosystem/styling_react_applications.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c69f0b5d5bad",
+   "covers": [
+    {
+     "skill": "x_react_styling",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d28ce3debe87",
+   "title": "blocks",
+   "role": "teach",
+   "ord": 280,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/advanced_ruby/blocks.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d28ce3debe87",
+   "covers": [
+    {
+     "skill": "x_ruby_blocks_yield",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42ed35279ea7",
+   "title": "pattern matching",
+   "role": "teach",
+   "ord": 281,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/advanced_ruby/pattern_matching.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_42ed35279ea7",
+   "covers": [
+    {
+     "skill": "pattern_matching_adts",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3a36ac8f850",
+   "title": "project custom enumerables",
+   "role": "teach",
+   "ord": 282,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/advanced_ruby/project_custom_enumerables.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e3a36ac8f850",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d79192a97d2c",
+   "title": "rspec part one basics",
+   "role": "teach",
+   "ord": 284,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/automated_testing/rspec_part_one_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d79192a97d2c",
+   "covers": [
+    {
+     "skill": "x_rspec_specs",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58c6ca94bb3c",
+   "title": "rspec part two code sharing",
+   "role": "teach",
+   "ord": 285,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/automated_testing/rspec_part_two_code_sharing.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58c6ca94bb3c",
+   "covers": [
+    {
+     "skill": "x_rspec_specs",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50d8347b7636",
+   "title": "test driven development",
+   "role": "teach",
+   "ord": 286,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/automated_testing/test_driven_development.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_50d8347b7636",
+   "covers": [
+    {
+     "skill": "x_tdd_cycle",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c232c596417",
+   "title": "arrays",
+   "role": "teach",
+   "ord": 287,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/arrays.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2c232c596417",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e6fde9cff49",
+   "title": "basic data types",
+   "role": "teach",
+   "ord": 288,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/basic_data_types.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9e6fde9cff49",
+   "covers": [
+    {
+     "skill": "values_types",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac6bbb87ded2",
+   "title": "basic enumerable methods",
+   "role": "teach",
+   "ord": 289,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/basic_enumerable_methods.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ac6bbb87ded2",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5abbe1f6a25d",
+   "title": "conditional logic",
+   "role": "teach",
+   "ord": 290,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/conditional_logic.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5abbe1f6a25d",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d60d25646f70",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 291,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/debugging.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d60d25646f70",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c372e28cfc25",
+   "title": "hashes",
+   "role": "teach",
+   "ord": 292,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/hashes.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c372e28cfc25",
+   "covers": [
+    {
+     "skill": "x_ruby_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd1b44f36763",
+   "title": "input and output",
+   "role": "teach",
+   "ord": 293,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/input_and_output.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fd1b44f36763",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7c2b546175d",
+   "title": "loops",
+   "role": "teach",
+   "ord": 294,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/loops.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a7c2b546175d",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2cc1fdd33a0",
+   "title": "methods",
+   "role": "teach",
+   "ord": 295,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/methods.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e2cc1fdd33a0",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f0ed2ef3e91",
+   "title": "nested collections",
+   "role": "teach",
+   "ord": 296,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/nested_collections.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f0ed2ef3e91",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d016edf0bd96",
+   "title": "predicate enumerable methods",
+   "role": "teach",
+   "ord": 297,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/predicate_enumerable_methods.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d016edf0bd96",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0f64affdd6d",
+   "title": "variables",
+   "role": "teach",
+   "ord": 298,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby/variables.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e0f64affdd6d",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4ca9df2f5de",
+   "title": "project bubble sort",
+   "role": "teach",
+   "ord": 299,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby_projects/project_bubble_sort.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f4ca9df2f5de",
+   "covers": [
+    {
+     "skill": "bubble_sort",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7ed11da8bfd",
+   "title": "project caesar cipher",
+   "role": "teach",
+   "ord": 300,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby_projects/project_caesar_cipher.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e7ed11da8bfd",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_197442791e56",
+   "title": "project stock picker",
+   "role": "teach",
+   "ord": 301,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby_projects/project_stock_picker.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_197442791e56",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_814ae10ecb45",
+   "title": "project sub strings",
+   "role": "teach",
+   "ord": 302,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/basic_ruby_projects/project_sub_strings.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_814ae10ecb45",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_203e40c0fef7",
+   "title": "common data structures algorithms",
+   "role": "teach",
+   "ord": 304,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/computer_science/common_data_structures_algorithms.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_203e40c0fef7",
+   "covers": [
+    {
+     "skill": "ds_classification",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_abc384638932",
+   "title": "project binary search trees",
+   "role": "teach",
+   "ord": 306,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/computer_science/project_binary_search_trees.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_abc384638932",
+   "covers": [
+    {
+     "skill": "bst_search_insert",
+     "w": 0.6
+    },
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9473078b8017",
+   "title": "project knights travails",
+   "role": "teach",
+   "ord": 308,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/computer_science/project_knights_travails.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9473078b8017",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.5
+    },
+    {
+     "skill": "bfs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88a9ac175455",
+   "title": "project linked lists",
+   "role": "teach",
+   "ord": 309,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/computer_science/project_linked_lists.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_88a9ac175455",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5c93e1bfc92",
+   "title": "project recursion",
+   "role": "teach",
+   "ord": 310,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/computer_science/project_recursion.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a5c93e1bfc92",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.4
+    },
+    {
+     "skill": "merge_sort",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c81a371200f3",
+   "title": "recursive methods",
+   "role": "teach",
+   "ord": 311,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/computer_science/recursive_methods.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c81a371200f3",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0fdfb99bfe7",
+   "title": "space complexity",
+   "role": "teach",
+   "ord": 312,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/computer_science/space_complexity.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b0fdfb99bfe7",
+   "covers": [
+    {
+     "skill": "space_complexity",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f088b8396ab",
+   "title": "time complexity",
+   "role": "teach",
+   "ord": 313,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/computer_science/time_complexity.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f088b8396ab",
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.6
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d8db48df3f3",
+   "title": "project chess",
+   "role": "teach",
+   "ord": 315,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/conclusion/project_chess.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1d8db48df3f3",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.6
+    },
+    {
+     "skill": "inheritance_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7166e10046b6",
+   "title": "files and serialization",
+   "role": "teach",
+   "ord": 316,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/files_and_serialization/files_and_serialization.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7166e10046b6",
+   "covers": [
+    {
+     "skill": "c_file_open_close",
+     "w": 0.4
+    },
+    {
+     "skill": "c_file_text_io",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e8690d79928",
+   "title": "project hangman",
+   "role": "teach",
+   "ord": 317,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/files_and_serialization/project_hangman.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9e8690d79928",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_file_text_io",
+     "w": 0.3
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b92ecedf4acf",
+   "title": "linting and rubocop",
+   "role": "teach",
+   "ord": 322,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/object_oriented_programming_basics/linting_and_rubocop.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b92ecedf4acf",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb489f412f00",
+   "title": "managing ruby projects",
+   "role": "teach",
+   "ord": 323,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/object_oriented_programming_basics/managing_ruby_projects.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bb489f412f00",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.5
+    },
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cec3d11ada7a",
+   "title": "object oriented programming",
+   "role": "teach",
+   "ord": 324,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/object_oriented_programming_basics/object_oriented_programming.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cec3d11ada7a",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "access_modifiers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0dcc05a7c00b",
+   "title": "project mastermind",
+   "role": "teach",
+   "ord": 325,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/object_oriented_programming_basics/project_mastermind.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0dcc05a7c00b",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.4
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10002eb5bd97",
+   "title": "project tic tac toe",
+   "role": "teach",
+   "ord": 326,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/object_oriented_programming_basics/project_tic_tac_toe.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_10002eb5bd97",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.4
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0eb29886be30",
+   "title": "introduction to rspec",
+   "role": "teach",
+   "ord": 327,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/testing_ruby_with_rspec/introduction_to_rspec.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0eb29886be30",
+   "covers": [
+    {
+     "skill": "x_rspec_specs",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c5152d203b3",
+   "title": "project connect four",
+   "role": "teach",
+   "ord": 328,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/testing_ruby_with_rspec/project_connect_four.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8c5152d203b3",
+   "covers": [
+    {
+     "skill": "black_white_box_testing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2b424b5b3a4",
+   "title": "test driven development",
+   "role": "teach",
+   "ord": 329,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby/testing_ruby_with_rspec/test_driven_development.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e2b424b5b3a4",
+   "covers": [
+    {
+     "skill": "x_tdd_cycle",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bce8e9af3323",
+   "title": "active record basics",
+   "role": "teach",
+   "ord": 330,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/active_record_basics/active_record_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bce8e9af3323",
+   "covers": [
+    {
+     "skill": "x_orm_models",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dfdff458a5f",
+   "title": "basic associations",
+   "role": "teach",
+   "ord": 331,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/active_record_basics/basic_associations.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6dfdff458a5f",
+   "covers": [
+    {
+     "skill": "x_rails_routes_associations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef4657256cef",
+   "title": "basic validations",
+   "role": "teach",
+   "ord": 332,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/active_record_basics/basic_validations.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ef4657256cef",
+   "covers": [
+    {
+     "skill": "x_model_validations_callbacks",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7373c8c097e",
+   "title": "migrations",
+   "role": "teach",
+   "ord": 333,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/active_record_basics/migrations.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f7373c8c097e",
+   "covers": [
+    {
+     "skill": "x_schema_migrations",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_314f00dabb4d",
+   "title": "project micro reddit",
+   "role": "teach",
+   "ord": 334,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/active_record_basics/project_micro_reddit.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_314f00dabb4d",
+   "covers": [
+    {
+     "skill": "x_orm_models",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62aef0931f5b",
+   "title": "active record associations",
+   "role": "teach",
+   "ord": 335,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/advanced_forms_and_activerecord/active_record_associations.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_62aef0931f5b",
+   "covers": [
+    {
+     "skill": "x_rails_routes_associations",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orm_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13b3e4b45525",
+   "title": "active record callbacks",
+   "role": "teach",
+   "ord": 336,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/advanced_forms_and_activerecord/active_record_callbacks.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_13b3e4b45525",
+   "covers": [
+    {
+     "skill": "x_model_validations_callbacks",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f24006d1b28a",
+   "title": "active record queries",
+   "role": "teach",
+   "ord": 337,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/advanced_forms_and_activerecord/active_record_queries.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f24006d1b28a",
+   "covers": [
+    {
+     "skill": "x_orm_queries",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e026421d2c45",
+   "title": "forms advanced",
+   "role": "teach",
+   "ord": 338,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/advanced_forms_and_activerecord/forms_advanced.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e026421d2c45",
+   "covers": [
+    {
+     "skill": "x_rails_views",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffb01535f0c7",
+   "title": "project flight booker",
+   "role": "teach",
+   "ord": 339,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/advanced_forms_and_activerecord/project_flight_booker.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ffb01535f0c7",
+   "covers": [
+    {
+     "skill": "x_multi_step_forms",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1386fc3cfd7a",
+   "title": "project private events",
+   "role": "teach",
+   "ord": 340,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/advanced_forms_and_activerecord/project_private_events.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1386fc3cfd7a",
+   "covers": [
+    {
+     "skill": "x_rails_routes_associations",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orm_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_839edaab61ae",
+   "title": "apis and building your own",
+   "role": "teach",
+   "ord": 341,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/apis/apis_and_building_your_own.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_839edaab61ae",
+   "covers": [
+    {
+     "skill": "x_rest_api_json",
+     "w": 0.8
+    },
+    {
+     "skill": "x_http_request_response",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8be893919516",
+   "title": "project kittens api",
+   "role": "teach",
+   "ord": 342,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/apis/project_kittens_api.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8be893919516",
+   "covers": [
+    {
+     "skill": "x_rest_api_json",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_639f465bc4ec",
+   "title": "project pexels api",
+   "role": "teach",
+   "ord": 343,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/apis/project_pexels_api.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_639f465bc4ec",
+   "covers": [
+    {
+     "skill": "x_fetch_api",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_request_response",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86f81fc0f51c",
+   "title": "working with external apis",
+   "role": "teach",
+   "ord": 344,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/apis/working_with_external_apis.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_86f81fc0f51c",
+   "covers": [
+    {
+     "skill": "x_token_authentication",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09d7eda121c1",
+   "title": "asset pipeline",
+   "role": "teach",
+   "ord": 345,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/assets_and_navigation/asset_pipeline.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_09d7eda121c1",
+   "covers": [
+    {
+     "skill": "x_asset_pipeline",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_804fd054e1a8",
+   "title": "importmap",
+   "role": "teach",
+   "ord": 346,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/assets_and_navigation/importmap.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_804fd054e1a8",
+   "covers": [
+    {
+     "skill": "x_asset_pipeline",
+     "w": 0.5
+    },
+    {
+     "skill": "x_js_modules",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ed49c27d0e8",
+   "title": "form basics",
+   "role": "teach",
+   "ord": 348,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/forms_and_authentication/form_basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9ed49c27d0e8",
+   "covers": [
+    {
+     "skill": "x_rails_views",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rails_controllers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccc409ca8cf2",
+   "title": "project forms",
+   "role": "teach",
+   "ord": 349,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/forms_and_authentication/project_forms.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ccc409ca8cf2",
+   "covers": [
+    {
+     "skill": "x_rails_controllers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rails_views",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5d484d570a8",
+   "title": "project members only",
+   "role": "teach",
+   "ord": 350,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/forms_and_authentication/project_members_only.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e5d484d570a8",
+   "covers": [
+    {
+     "skill": "x_authorization_access_rules",
+     "w": 0.6
+    },
+    {
+     "skill": "x_token_authentication",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b24787a1e8ac",
+   "title": "sessions cookies authentication",
+   "role": "teach",
+   "ord": 351,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/forms_and_authentication/sessions_cookies_authentication.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b24787a1e8ac",
+   "covers": [
+    {
+     "skill": "x_http_cookies_sessions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b504fb2c1ac3",
+   "title": "web refresher",
+   "role": "teach",
+   "ord": 357,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/introduction/web_refresher.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b504fb2c1ac3",
+   "covers": [
+    {
+     "skill": "x_http_request_response",
+     "w": 0.7
+    },
+    {
+     "skill": "x_rest_api_json",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9f7f075f7f1",
+   "title": "advanced topics",
+   "role": "teach",
+   "ord": 359,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/mailers_advanced_topics/advanced_topics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c9f7f075f7f1",
+   "covers": [
+    {
+     "skill": "x_rails_routes_associations",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rails_views",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55b8b9eecc40",
+   "title": "project odin book",
+   "role": "teach",
+   "ord": 362,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/mailers_advanced_topics/project_odin_book.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_55b8b9eecc40",
+   "covers": [
+    {
+     "skill": "x_rails_controllers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rails_views",
+     "w": 0.3
+    },
+    {
+     "skill": "x_rails_routes_associations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a8fccf5a4b4",
+   "title": "controllers",
+   "role": "teach",
+   "ord": 365,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/rails_basics/controllers.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0a8fccf5a4b4",
+   "covers": [
+    {
+     "skill": "x_rails_controllers",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_144b33becd31",
+   "title": "deployment",
+   "role": "teach",
+   "ord": 366,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/rails_basics/deployment.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_144b33becd31",
+   "covers": [
+    {
+     "skill": "x_deploy_paas",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2150d2cc54e",
+   "title": "project store app",
+   "role": "teach",
+   "ord": 367,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/rails_basics/project_store_app.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f2150d2cc54e",
+   "covers": [
+    {
+     "skill": "x_rails_controllers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rails_views",
+     "w": 0.3
+    },
+    {
+     "skill": "x_rails_routes_associations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_868afef63373",
+   "title": "routing",
+   "role": "teach",
+   "ord": 368,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/rails_basics/routing.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_868afef63373",
+   "covers": [
+    {
+     "skill": "x_rails_routes_associations",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c39d242c1f1e",
+   "title": "views",
+   "role": "teach",
+   "ord": 369,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/rails_basics/views.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c39d242c1f1e",
+   "covers": [
+    {
+     "skill": "x_rails_views",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc55aecca17d",
+   "title": "css bundling",
+   "role": "teach",
+   "ord": 370,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/rails_sprinkles/css_bundling.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bc55aecca17d",
+   "covers": [
+    {
+     "skill": "x_css_tooling",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5822046bb207",
+   "title": "js bundling",
+   "role": "teach",
+   "ord": 371,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/rails_sprinkles/js_bundling.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5822046bb207",
+   "covers": [
+    {
+     "skill": "x_asset_pipeline",
+     "w": 0.6
+    },
+    {
+     "skill": "x_build_systems_ci",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cae09464be08",
+   "title": "stimulus js",
+   "role": "teach",
+   "ord": 372,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/rails_sprinkles/stimulus_js.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cae09464be08",
+   "covers": [
+    {
+     "skill": "x_stimulus_controllers",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0bea7e3fe97",
+   "title": "model testing",
+   "role": "teach",
+   "ord": 374,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/testing/model_testing.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e0bea7e3fe97",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb41aed58f11",
+   "title": "unit testing",
+   "role": "teach",
+   "ord": 375,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/ruby_on_rails/testing/unit_testing.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eb41aed58f11",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d47409d3b958",
+   "title": "introduction to the backend lesson",
+   "role": "teach",
+   "ord": 377,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/shared/the_back_end/introduction_to_the_backend_lesson.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d47409d3b958",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

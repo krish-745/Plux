@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "des_x_links_butterick",
+  "name": "butterick (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:butterick"
+ },
+ "resources": [
+  {
+   "id": "des_r_181110a6d740",
+   "title": "Practical Typography (Matthew Butterick)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://practicaltypography.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_line_height_and_line_length",
+     "w": 0.5
+    },
+    {
+     "skill": "des_typography_readability",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

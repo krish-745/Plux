@@ -1,0 +1,4501 @@
+[
+ {
+  "id": "n_mex23_2ab625_3ac4f1c4",
+  "course_id": "MEX23",
+  "from_source": "src_2ab625c30484",
+  "title": "Biaxial bending stress from two moments",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "unsymmetrical_bending_stress",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_566916_0f25791c",
+  "course_id": "MEX23",
+  "from_source": "src_566916afb9c9",
+  "title": "Bending stress formula and distribution",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_6dc6b5_a17ad480",
+  "course_id": "MEX23",
+  "from_source": "src_6dc6b5494e8a",
+  "title": "Spur gear tooth forces and torque",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "spur_gear_tooth_forces",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_6dc6b5_44701074",
+  "course_id": "MEX23",
+  "from_source": "src_6dc6b5494e8a",
+  "title": "Lewis bending stress equation derivation",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "gear_tooth_bending_lewis",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_6dc6b5_eec458f1",
+  "course_id": "MEX23",
+  "from_source": "src_6dc6b5494e8a",
+  "title": "Buckingham dynamic load on gear teeth",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "gear_dynamic_load_buckingham",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_6dc6b5_7f30e49c",
+  "course_id": "MEX23",
+  "from_source": "src_6dc6b5494e8a",
+  "title": "AGMA contact stress equations",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "gear_surface_wear_endurance",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_6dc6b5_0d889af3",
+  "course_id": "MEX23",
+  "from_source": "src_6dc6b5494e8a",
+  "title": "Bearing types and journal bearing action",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "lubrication_regimes_stribeck",
+    "w": 0.6
+   },
+   {
+    "skill": "rolling_bearing_selection",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_6dc6b5_2573d321",
+  "course_id": "MEX23",
+  "from_source": "src_6dc6b5494e8a",
+  "title": "Hydrodynamic theory and Reynolds equation",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "lubrication_regimes_stribeck",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_6dc6b5_7155415a",
+  "course_id": "MEX23",
+  "from_source": "src_6dc6b5494e8a",
+  "title": "Bearing characteristic number and friction regimes",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "lubrication_regimes_stribeck",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_5b9a2f15",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Limits, fits and tolerances introduction",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "limits_tolerance_grades",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_629c810b",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Shaft and hole fit types and limits",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "fit_clearance_interference",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_b5edd52c",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Standard tolerance grades and nomenclature",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "limits_tolerance_grades",
+    "w": 0.5
+   },
+   {
+    "skill": "hole_shaft_basis_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_5ac88d30",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Worked tolerance calculations for two fits",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "limits_tolerance_grades",
+    "w": 0.6
+   },
+   {
+    "skill": "fit_clearance_interference",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_5462e59d",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Normal and shear stress at a point",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "stress_tensor_cauchy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_66856ffa",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Strain at a point and Hooke's law",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.6
+   },
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_0555a54c",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Shear stress in single and double shear joints",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_5cda0364",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Flexure formula derivation from curvature",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_398819cb",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Shear flow in beams and torsion derivation",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "shear_flow_shear_centre",
+    "w": 0.4
+   },
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_9e62b00f",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Bearing stress and column buckling",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "key_shear_crushing_design",
+    "w": 0.5
+   },
+   {
+    "skill": "euler_column_buckling",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_9014955b",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Combined stress in shaft and pins example",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_95412315",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Combined stress in a curved beam",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "curved_beam_bending_stress",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_f693818d",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Design for strength and ductile failure",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.5
+   },
+   {
+    "skill": "strength_rigidity_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_bb2a8c0f",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Brittle fracture and load types",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_0611b445",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Stress cycles: fluctuating, reverse, repeated",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_570e800f",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Tresca maximum shear theory",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_2ca8c7a8",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Tresca hexagon and von Mises criterion",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.5
+   },
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_18352daf",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Torsion test and principal stress theory",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.4
+   },
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_20a02708",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Shaft failure problems using theories",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.4
+   },
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_aae6675e",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "von Mises torque solution for shaft",
+  "pages": [
+   33
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_0895dd05",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Tutorial shaft with bending and torsion",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_1babef_6a5c4749",
+  "course_id": "MEX23",
+  "from_source": "src_1babefd6c5a7",
+  "title": "Gearbox parts SolidWorks model and assembly",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "gearbox_subassembly_design",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_3b787e_9c46aadc",
+  "course_id": "MEX23",
+  "from_source": "src_3b787e3789f0",
+  "title": "Wear theory: Holm-Archard and junction growth",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.6
+   },
+   {
+    "skill": "dry_friction",
+    "w": 0.2
+   },
+   {
+    "skill": "principal_stresses_strains",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_3b787e_35a9267f",
+  "course_id": "MEX23",
+  "from_source": "src_3b787e3789f0",
+  "title": "Pin-on-disk machine and operating steps",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_3b787e_87f81ce6",
+  "course_id": "MEX23",
+  "from_source": "src_3b787e3789f0",
+  "title": "Wear rate, sliding velocity and contact stress",
+  "pages": [
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.6
+   },
+   {
+    "skill": "dry_friction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_3b787e_7cc53a5f",
+  "course_id": "MEX23",
+  "from_source": "src_3b787e3789f0",
+  "title": "Measured wear results and trend plots",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_d225ef79",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Brake dynamometer chassis, drive and inertia",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_c801f44f",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Brake mounting, actuation, speed and wet test",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_d9f3ecec",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Hydraulic brake, cooling and control software",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_d1125e58",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Rig technical specs and brake test schedule",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "tribology_friction_wear_test",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_606dd229",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Disk brake principle and annular pad theory",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "friction_clutch_torque_capacity",
+    "w": 0.4
+   },
+   {
+    "skill": "clutch_uniform_pressure_uniform_wear",
+    "w": 0.3
+   },
+   {
+    "skill": "brake_heat_generation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_a2de38_205bb0d3",
+  "course_id": "MEX23",
+  "from_source": "src_a2de38084a34",
+  "title": "Disk brake torque and pad worked examples",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "friction_clutch_torque_capacity",
+    "w": 0.5
+   },
+   {
+    "skill": "clutch_uniform_pressure_uniform_wear",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_f42b52_06e8cef1",
+  "course_id": "MEX23",
+  "from_source": "src_f42b5288c36d",
+  "title": "Gear and shaft assembly SolidWorks drawing",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "gearbox_subassembly_design",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_fe2e7a_7ceafc56",
+  "course_id": "MEX23",
+  "from_source": "src_fe2e7a30fa99",
+  "title": "Screw jack assembly parts and drawing",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "screw_jack_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_e5bf999f",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Worked shaft design problem (Prob 7)",
+  "pages": [
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.4
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.3
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_64bd0565",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Variable load and endurance strength",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "sn_curve_endurance_limit",
+    "w": 0.6
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_730556fb",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Marin factors and stress cycle types",
+  "pages": [
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.8
+   },
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_3cd4e657",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Fatigue experiments and mean-stress safe lines",
+  "pages": [
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "sn_curve_endurance_limit",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_172bd405",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Soderberg and Goodman criteria, ductile vs brittle",
+  "pages": [
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.4
+   },
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_6b5909b9",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Soderberg fatigue check of a shaft",
+  "pages": [
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.4
+   },
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.3
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_3173d3a4",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "More worked fatigue examples: holes and torque",
+  "pages": [
+   51
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.4
+   },
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.3
+   },
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_8ae21bf5",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Wear: zero wear and measurable wear",
+  "pages": [
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_ee42d3b2",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Wear mechanisms and adhesive junctions",
+  "pages": [
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.6
+   },
+   {
+    "skill": "dry_friction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_3bbdf831",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Mild and severe adhesive wear, Archard steps",
+  "pages": [
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_e6065d76",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Derivation of the Archard wear equation",
+  "pages": [
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_617ae0a8",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Abrasive wear: two-body and three-body models",
+  "pages": [
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_ebc15c90",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Erosive wear and material selection basics",
+  "pages": [
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.4
+   },
+   {
+    "skill": "material_selection_design",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_73143f_2cf3174d",
+  "course_id": "MEX23",
+  "from_source": "src_73143f3ed218",
+  "title": "Cast iron types: grey, white, malleable, nodular",
+  "pages": [
+   65,
+   66,
+   67
+  ],
+  "covers": [
+   {
+    "skill": "material_selection_design",
+    "w": 0.5
+   },
+   {
+    "skill": "cast_iron_graphite_forms",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_8e39e78e",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Limit, fit and tolerance basics",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fit_clearance_interference",
+    "w": 0.5
+   },
+   {
+    "skill": "limits_tolerance_grades",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_b26d3327",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Hole-basis and shaft-basis fit systems",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "hole_shaft_basis_systems",
+    "w": 0.6
+   },
+   {
+    "skill": "limits_tolerance_grades",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_13c0869b",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Standard tolerance grades for H7 and g6",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "limits_tolerance_grades",
+    "w": 0.7
+   },
+   {
+    "skill": "hole_shaft_basis_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_7dc45cc8",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "P7 fit check and simple stresses intro",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "fit_clearance_interference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_b3f6b0e7",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Stress at a point and stress tensor",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "stress_tensor_cauchy",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_48471f22",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Strain components and double shear stress",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.5
+   },
+   {
+    "skill": "generalised_hookes_law_isotropic",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_6c3d4f39",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Flexure formula for bending stress",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.6
+   },
+   {
+    "skill": "area_moment_of_inertia",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_79493aac",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Shear stress in bending from force balance",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "shear_flow_shear_centre",
+    "w": 0.7
+   },
+   {
+    "skill": "centroids",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_839b077b",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Torsional shear stress and angle of twist",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.7
+   },
+   {
+    "skill": "stress_strain_relation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_68ae02a4",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Summary of stress formulas and bearing stress",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "key_shear_crushing_design",
+    "w": 0.2
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_af259f56",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Combined axial, bending and torsion stresses",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.6
+   },
+   {
+    "skill": "axially_loaded_members",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_12e92dfa",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Design for strength: yield and fracture",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.5
+   },
+   {
+    "skill": "ductile_brittle_fracture_modes",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_8ed2247c",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Failure direction and variable load types",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "ductile_brittle_fracture_modes",
+    "w": 0.4
+   },
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_dc201b48",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Tresca maximum shear stress theory",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_30cc7d80",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Von Mises distortion energy derivation",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.7
+   },
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_2c88e027",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Allowable stress and factor of safety",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_4c90c2ce",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Exercise sheet 2 worked stress problems",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.4
+   },
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.3
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_d487f1d6",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Stress concentration factor and notch sensitivity",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.5
+   },
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_9734c5db",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Fatigue test and endurance limit from S-N",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "sn_curve_endurance_limit",
+    "w": 0.5
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_712fa574",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Marin factors: size and effective diameter",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_a6bcf5d2",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Temperature factor and fluctuating stress cycles",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.4
+   },
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_27b8e33b",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Fatigue criteria: Goodman, Soderberg, Gerber",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.6
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_40053c0f",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Fatigue stress concentration with Kf and Kt",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.7
+   },
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_8449ad4e",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Exercise sheet 3: stress concentration problems",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.4
+   },
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.3
+   },
+   {
+    "skill": "axially_loaded_members",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_7d3e58aa",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Wear classification: zero and measurable wear",
+  "pages": [
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_889a8b_d4859c3f",
+  "course_id": "MEX23",
+  "from_source": "src_889a8b190db5",
+  "title": "Adhesive wear mechanisms and tribo pairs",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_4f7bb238",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Adhesive wear and real contact area",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_29f1a5fd",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Adhesive wear junction growth steps",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_fca49873",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Archard wear equation and wear laws",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_bf23ab74",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Abrasive wear types and two-body law",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_3aa14ab2",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Three-body abrasion and erosive wear",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_50c9579d",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Bolt design under static tensile load",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "bolted_joint_external_load",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_9c6bbe54",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Prestressed bolts: stress checks and stiffness",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "bolt_preload_joint_stiffness",
+    "w": 0.6
+   },
+   {
+    "skill": "bolted_joint_external_load",
+    "w": 0.2
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_d8576e41",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Joint stiffness factor c and stress types",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "bolt_preload_joint_stiffness",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_ad574fa5",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Beam deflection and dynamic bolt design",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.4
+   },
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_431c6a74",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Endurance strength, Soderberg line, weld types",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "sn_curve_endurance_limit",
+    "w": 0.4
+   },
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.2
+   },
+   {
+    "skill": "fillet_weld_stress",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_82c72491",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Parallel fillet weld throat and shear",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "fillet_weld_stress",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_305c30c6",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Transverse fillet weld force balance",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "fillet_weld_stress",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_efc9002b",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Transverse fillet weld stress and interpretation",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "fillet_weld_stress",
+    "w": 0.7
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_a0f626f7",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Torsional weld stress and fatigue factors",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "welded_joint_bending_torsion",
+    "w": 0.6
+   },
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_7e475080",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Eccentrically loaded bolted joints in tension",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "bolted_joint_external_load",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_8e61de_45a8c770",
+  "course_id": "MEX23",
+  "from_source": "src_8e61ded055c3",
+  "title": "Von Mises check and eccentric butt weld",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "welded_joint_bending_torsion",
+    "w": 0.6
+   },
+   {
+    "skill": "von_mises_distortion_energy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_b66e5d_b594b41e",
+  "course_id": "MEX23",
+  "from_source": "src_b66e5d220157",
+  "title": "Combined axial, bending and torsion stresses",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.5
+   },
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.3
+   },
+   {
+    "skill": "normal_shear_stress",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_3f5773e1",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Completely reversed and cyclic stress basics",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_fe491d0d",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Fatigue failure and endurance limit definition",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "sn_curve_endurance_limit",
+    "w": 0.7
+   },
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_76c16fc4",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Endurance limit test and stress ratio",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "sn_curve_endurance_limit",
+    "w": 0.6
+   },
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_bab43240",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Load factors for axial and torsional loads",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_b7359596",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Surface finish factor for endurance limit",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_90db1f8a",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Size factor and other endurance factors",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_650adb11",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Endurance limit from UTS and factor of safety",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "sn_curve_endurance_limit",
+    "w": 0.5
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_59d8d936",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Stress concentration and piston rod example",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.4
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_c701f908",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Stress concentration at holes and notches",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.5
+   },
+   {
+    "skill": "hole_peak_stress_kt3",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_1d31d4f6",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Methods to reduce stress concentration",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_829e0cb6",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Fatigue design factors and Kt tables",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.6
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_054809df",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Kt tables for stepped shafts",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_629d815b",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Kt tables for torsion and grooves",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_86b8fb1b",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Kf tables for grooved shafts",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_b5ab2c60",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Worked example: stress concentration",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.7
+   },
+   {
+    "skill": "finite_width_hole_correction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_0ef9c48d",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Fatigue stress concentration and notch sensitivity",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_d0647b13",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Combined steady and variable stress overview",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_40b40e45",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Gerber method for combined stress",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_8270605f",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Goodman line derivation with correction factors",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_65850ee8",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Brittle, axial and torsional fatigue forms",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "shaft_fatigue_design",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_0b5468e5",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Soderberg method for combined stress",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.4
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_974fec87",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Minimum ultimate strength by three criteria",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.6
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_e51a3802",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Bar diameter under axial fluctuating load",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.6
+   },
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.2
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_a5bbd362",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Thickness and diameter by Soderberg",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_4a8d6f58",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Rod diameter under Soderberg with Kf",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.3
+   },
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_d0c8ccca",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Example: cyclic central load on bar",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_55b0a401",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Bar diameter by Goodman and Soderberg",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.4
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.3
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_28b187dc",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Factor of safety for fluctuating torque",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "shaft_fatigue_design",
+    "w": 0.5
+   },
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.3
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_9b772190",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Cantilever beam under reversed bending",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.4
+   },
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.3
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_683f59d8",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Simply supported beam, fluctuating load",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_4a491e8f",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Equivalent stresses for combined loading",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.5
+   },
+   {
+    "skill": "rankine_max_normal_stress",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_a2070dde",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Combined axial and bending equivalent stress",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.5
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_ae2f2996",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Bending stress from transverse load",
+  "pages": [
+   32
+  ],
+  "covers": [
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.4
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.3
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_8e5c7d99",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Diameter from equivalent normal stress",
+  "pages": [
+   33
+  ],
+  "covers": [
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.5
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_a171d8f1",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Shaft diameter from equivalent shear stress",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.5
+   },
+   {
+    "skill": "tresca_max_shear_theory",
+    "w": 0.3
+   },
+   {
+    "skill": "shaft_fatigue_design",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_23a4a997",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Pulley shaft bending and torsion with keyway",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.4
+   },
+   {
+    "skill": "keyway_stress_concentration",
+    "w": 0.4
+   },
+   {
+    "skill": "shaft_fatigue_design",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_a3ca9b26",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Shaft diameter with keyway, torsion",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.5
+   },
+   {
+    "skill": "keyway_stress_concentration",
+    "w": 0.3
+   },
+   {
+    "skill": "shaft_fatigue_design",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_3b85686c",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Soderberg form for axial and bending",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.5
+   },
+   {
+    "skill": "shaft_fatigue_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_d394522d",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Torsion and combined bending in shafts",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.4
+   },
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_cbca66a7",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Blower shaft example: data and Kt",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.4
+   },
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.3
+   },
+   {
+    "skill": "shaft_fatigue_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_b077dc9d",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Blower shaft: keyway versus fillet check",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.4
+   },
+   {
+    "skill": "keyway_stress_concentration",
+    "w": 0.3
+   },
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_105d8314",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Exercises 1 to 8: variable stress",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.4
+   },
+   {
+    "skill": "factor_of_safety_design",
+    "w": 0.3
+   },
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_ad67d3dc",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Exercises 9 to 13: shafts and beams",
+  "pages": [
+   41
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.4
+   },
+   {
+    "skill": "shaft_fatigue_design",
+    "w": 0.3
+   },
+   {
+    "skill": "stress_concentration_factor_kt",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_dbeb6a35",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Exercises 14 and 15, review questions",
+  "pages": [
+   42
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.5
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   },
+   {
+    "skill": "keyway_stress_concentration",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_c2ace8_9e93718f",
+  "course_id": "MEX23",
+  "from_source": "src_c2ace8c7d6d6",
+  "title": "Objective questions on fatigue and Kf",
+  "pages": [
+   43
+  ],
+  "covers": [
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.4
+   },
+   {
+    "skill": "sn_curve_endurance_limit",
+    "w": 0.3
+   },
+   {
+    "skill": "endurance_limit_marin_factors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_44386eac",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Wear and material choice basics",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fracture_wear_failure_design",
+    "w": 0.5
+   },
+   {
+    "skill": "material_selection_design",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_9748f803",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Cast iron types and designations",
+  "pages": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "cast_iron_graphite_forms",
+    "w": 0.8
+   },
+   {
+    "skill": "alloy_steel_alloying_elements",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_07161c78",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Wrought iron and plain carbon steel types",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "alloy_steel_alloying_elements",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_0babbd60",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Non-ferrous alloys of aluminium and copper",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "nonferrous_alloy_families",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_c7424d98",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Bolt design under static tensile load",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "bolted_joint_external_load",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_135b6b8e",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Prestressed bolts and combined stress checks",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "bolt_preload_joint_stiffness",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_73702aae",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Load sharing factor for prestressed joints",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "bolt_preload_joint_stiffness",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_967ff4da",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Bolt stresses under bending and dynamic load",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "bolted_joint_external_load",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_b48a69c0",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Fatigue checks for bolts and weld types",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "goodman_fluctuating_stress",
+    "w": 0.5
+   },
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_706facd1",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Butt weld and parallel fillet weld stress",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "fillet_weld_stress",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_52630ced",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Fillet weld design under combined loads",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "fillet_weld_stress",
+    "w": 0.6
+   },
+   {
+    "skill": "welded_joint_bending_torsion",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_a6d6523b",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Stress concentration in welds under variable load",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "fatigue_stress_concentration_kf",
+    "w": 0.5
+   },
+   {
+    "skill": "bolted_joint_external_load",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_c5db709f",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Eccentrically loaded joints and secondary shear",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "welded_joint_bending_torsion",
+    "w": 0.5
+   },
+   {
+    "skill": "bolted_joint_external_load",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_9e98e105",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Brake classification and energy dissipation",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "brake_heat_generation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_75891ccc",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Shoe brake pressure distribution",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "internal_expanding_shoe_brake",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_78a8df99",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Equivalent friction and shoe lever action",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "internal_expanding_shoe_brake",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_7a2b772c",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Shoe brake moments with two shoes",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "internal_expanding_shoe_brake",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_ecaae1ac",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Band brake tension ratio and torque",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "band_brake_torque",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_1271919a",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Shoe band brake with multiple blocks",
+  "pages": [
+   33
+  ],
+  "covers": [
+   {
+    "skill": "band_brake_torque",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_916ff08d",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Disk brake and uniform pressure theory",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "clutch_uniform_pressure_uniform_wear",
+    "w": 0.6
+   },
+   {
+    "skill": "brake_heat_generation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_caebc8a4",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Spur gear introduction and force analysis",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "spur_gear_tooth_forces",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_ada50387",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Lewis bending equation and dynamic load",
+  "pages": [
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "gear_tooth_bending_lewis",
+    "w": 0.6
+   },
+   {
+    "skill": "spur_gear_tooth_forces",
+    "w": 0.2
+   },
+   {
+    "skill": "gear_dynamic_load_buckingham",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_90c6c0e3",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "AGMA contact and bending stress equations",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "gear_surface_wear_endurance",
+    "w": 0.6
+   },
+   {
+    "skill": "gear_tooth_bending_lewis",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_cdca30dc",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Parallel sunk key crushing and shear",
+  "pages": [
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "key_shear_crushing_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_c06666ce",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Key size from shear and taper key",
+  "pages": [
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "key_size_selection",
+    "w": 0.6
+   },
+   {
+    "skill": "key_shear_crushing_design",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_1f06a9bb",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Shaft stress equations and fatigue criteria",
+  "pages": [
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.5
+   },
+   {
+    "skill": "shaft_fatigue_design",
+    "w": 0.3
+   },
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_5b7840d2",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Shaft stiffness and torsional rigidity example",
+  "pages": [
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "strength_rigidity_design",
+    "w": 0.5
+   },
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.3
+   },
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_0caabdbe",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Journal bearing friction and hydrodynamic theory",
+  "pages": [
+   52,
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "lubrication_regimes_stribeck",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_b00f1feb",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Reynolds assumptions and journal design steps",
+  "pages": [
+   55
+  ],
+  "covers": [
+   {
+    "skill": "lubrication_regimes_stribeck",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_ce01db_0a137aba",
+  "course_id": "MEX23",
+  "from_source": "src_ce01db13d4da",
+  "title": "Journal bearing friction design methods",
+  "pages": [
+   56,
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "lubrication_regimes_stribeck",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_d61745_5b2a8a47",
+  "course_id": "MEX23",
+  "from_source": "src_d61745f9c225",
+  "title": "Sign convention for bending stress",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_689e7b85",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Shaft types, materials and bending stress",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "material_selection_design",
+    "w": 0.4
+   },
+   {
+    "skill": "flexure_composite_pure_bending",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_0eeb1d21",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Axial, torsional and combined shaft stress",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "shaft_combined_bending_torsion",
+    "w": 0.5
+   },
+   {
+    "skill": "torsion_circular_shafts",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_8124537f",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Shaft stiffness and strength design",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "strength_rigidity_design",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_afb4e832",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Classes of keys and their uses",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "key_size_selection",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_582f1816",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Tangent keys and sunk key shear and crushing",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "key_shear_crushing_design",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_d1a46161",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Taper sunk key sizing from shaft torque",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "key_size_selection",
+    "w": 0.6
+   },
+   {
+    "skill": "key_shear_crushing_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_89671b59",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Brake and clutch torque, shoe brake classes",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "friction_clutch_torque_capacity",
+    "w": 0.3
+   },
+   {
+    "skill": "internal_expanding_shoe_brake",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_4c444560",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Energy dissipated while braking",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "brake_heat_generation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_f2e44416",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Band friction pressure and equivalent friction factor",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "band_brake_torque",
+    "w": 0.5
+   },
+   {
+    "skill": "internal_expanding_shoe_brake",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_cb0b5d81",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Lever-applied shoe brake and friction offset",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "internal_expanding_shoe_brake",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_8ee18285",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Self-locking, back stop and band tension ratio",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "band_brake_torque",
+    "w": 0.4
+   },
+   {
+    "skill": "internal_expanding_shoe_brake",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_e21a8949",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Band tension limit and differential band brake",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "band_brake_torque",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_9144beb3",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Self-locking band brake and shoe band start",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "band_brake_torque",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_61588e77",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Shoe band force balance and disc brake start",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "internal_expanding_shoe_brake",
+    "w": 0.6
+   },
+   {
+    "skill": "clutch_uniform_pressure_uniform_wear",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex23_e6aec8_7ce45ce9",
+  "course_id": "MEX23",
+  "from_source": "src_e6aec841b241",
+  "title": "Uniform pressure and wear, brake temperature rise",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "clutch_uniform_pressure_uniform_wear",
+    "w": 0.4
+   },
+   {
+    "skill": "brake_heat_generation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

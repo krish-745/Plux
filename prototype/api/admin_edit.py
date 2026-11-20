@@ -1,0 +1,630 @@
+"""p1.1 C1: admin edits that take effect (PS 6.1).
+
+Every edit here goes through the engine, so the students it touches are re-planned with the T7 admin-edit reason,
+and every edit leaves one row in `p1_admin_edits` (what, before, after, when, who was re-planned). An invalid edit is
+refused with a plain message and changes nothing.
+
+Four kinds: a student's profile, a score, a course's name and credits, a question's text, answer key or retired flag.
+
+Edits made in the database viewer (Adminer) bypass this API, and the planner's graph lives in memory. So a trigger on
+kg_courses, kg_questions and kg_answers queues each changed value in `p1_edit_queue` (skipped for this module's own
+writes), and `sync()` reprocesses the queue on the next admin read: the same validation, the same re-plan, the same
+audit row. A value that fails validation is put back. The student profiles and scores live in the engine's own
+store, not in Postgres, so the database viewer can't reach them; there is nothing to catch there.
+
+A reset (admin) restores the engine's own state. Edits written to the kg_* tables are undone by `sync()` too: it
+sees that the engine's log no longer holds the edit and writes the `before` value back.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import threading
+import time
+from decimal import Decimal
+
+from fastapi import APIRouter, HTTPException
+from psycopg.types.json import Jsonb
+from pydantic import BaseModel, Field
+
+from experiments.prototype_1_3.orchestrator import PlanInvalid
+
+from prototype.api import db, grading, kg_read, reasons
+from prototype.api.engine import World, world
+
+router = APIRouter(tags=["admin edits"])  # mounted under /api/admin by admin.router
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS p1_admin_edits (
+  id bigserial PRIMARY KEY,
+  at timestamptz NOT NULL DEFAULT now(),
+  source text NOT NULL,               -- admin (this API) | database (the viewer, via the trigger)
+  kind text NOT NULL,                 -- student | score | course | question
+  target text NOT NULL,
+  what text NOT NULL,                 -- one plain line
+  before jsonb, after jsonb,
+  replans jsonb NOT NULL DEFAULT '[]'::jsonb,   -- [{student, status, version}] for every student checked
+  status text NOT NULL DEFAULT 'applied',       -- applied | refused | reverted
+  message text
+);
+CREATE TABLE IF NOT EXISTS p1_edit_queue (
+  id bigserial PRIMARY KEY,
+  at timestamptz NOT NULL DEFAULT now(),
+  table_name text NOT NULL, row_id text NOT NULL, col text NOT NULL,
+  old_value text, new_value text,
+  processed_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS p1_edit_queue_open ON p1_edit_queue (id) WHERE processed_at IS NULL;
+CREATE TABLE IF NOT EXISTS p1_retired_questions (
+  question_id text PRIMARY KEY,
+  items jsonb NOT NULL DEFAULT '[]'::jsonb,     -- the catalogue items taken out, so un-retiring puts them back
+  at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p1_feed (               -- the live feed: each event once, in the order it was noticed
+  seq bigserial PRIMARY KEY,
+  kind text NOT NULL, src_key text NOT NULL, src_n bigint NOT NULL DEFAULT 0,
+  student_id text, day double precision,
+  at timestamptz NOT NULL DEFAULT now(),
+  text text NOT NULL,
+  data jsonb NOT NULL DEFAULT '{}'::jsonb,
+  UNIQUE (kind, src_key)
+);
+CREATE OR REPLACE FUNCTION p1_kg_edit_queue() RETURNS trigger AS $f$
+DECLARE o jsonb := to_jsonb(OLD); n jsonb := to_jsonb(NEW); c text;
+BEGIN
+  IF coalesce(current_setting('funda.api_edit', true), '') = 'on' THEN RETURN NEW; END IF;
+  FOREACH c IN ARRAY TG_ARGV LOOP
+    IF o->c IS DISTINCT FROM n->c THEN
+      INSERT INTO p1_edit_queue (table_name, row_id, col, old_value, new_value)
+      VALUES (TG_TABLE_NAME, coalesce(n->>'id', n->>'question_id'), c, o->>c, n->>c);
+    END IF;
+  END LOOP;
+  RETURN NEW;
+END $f$ LANGUAGE plpgsql;
+DROP TRIGGER IF EXISTS p1_kg_courses_edit ON kg_courses;
+CREATE TRIGGER p1_kg_courses_edit AFTER UPDATE ON kg_courses FOR EACH ROW EXECUTE FUNCTION p1_kg_edit_queue('name', 'credits');
+DROP TRIGGER IF EXISTS p1_kg_questions_edit ON kg_questions;
+CREATE TRIGGER p1_kg_questions_edit AFTER UPDATE ON kg_questions FOR EACH ROW EXECUTE FUNCTION p1_kg_edit_queue('question_text');
+DROP TRIGGER IF EXISTS p1_kg_answers_edit ON kg_answers;
+CREATE TRIGGER p1_kg_answers_edit AFTER UPDATE ON kg_answers FOR EACH ROW EXECUTE FUNCTION p1_kg_edit_queue('answer');
+"""
+
+_lock = threading.RLock()
+_state = {"kg": None, "at": 0.0}
+SYNC_EVERY = 1.0  # seconds: how often an admin read looks at the queue
+
+
+def _world() -> World:
+    return world()
+
+
+def _num(x):
+    return float(x) if isinstance(x, Decimal) else x
+
+
+# ---------------------------------------------------------------- writing kg_* as the API (the trigger stays quiet)
+
+def _pg_write(stmts: list[tuple[str, tuple]]) -> None:
+    with db.connect(autocommit=False) as conn:
+        conn.execute("SELECT set_config('funda.api_edit', 'on', true)")
+        for sql, args in stmts:
+            conn.execute(sql, args)
+        conn.commit()
+
+
+def _refresh_caches() -> None:
+    """The graph's readers keep rows in memory: let them read again."""
+    from prototype.api import onboarding
+
+    kg_read._ROWS = None
+    kg_read.course_names.cache_clear()
+    onboarding._items_by_micro.cache_clear()
+
+
+# ---------------------------------------------------------------- the audit log
+
+def _audit(w: World, source: str, kind: str, target: str, what: str, before, after, replans: dict[str, dict],
+           status: str = "applied", message: str | None = None) -> dict:
+    rows = [{"student": s, "status": r["status"], "version": r.get("version"), **({"error": r["error"]} if r.get("error") else {})}
+            for s, r in replans.items()][:300]
+    with db.cursor() as cur:
+        cur.execute("INSERT INTO p1_admin_edits (source, kind, target, what, before, after, replans, status, message) "
+                    "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id, at",
+                    (source, kind, target, what, Jsonb(before), Jsonb(after), Jsonb(rows), status, message))
+        r = cur.fetchone()
+    if status == "applied":  # the engine's own log carries the marker, so a reset (which empties it) is noticed
+        with w.lock:
+            w.store.log_admin("p1_audit", {"audit": r["id"], "kind": kind})
+            w.store.db.commit()
+    return _row({"id": r["id"], "at": r["at"], "source": source, "kind": kind, "target": target, "what": what,
+                 "before": before, "after": after, "replans": rows, "status": status, "message": message})
+
+
+def _row(r: dict) -> dict:
+    rp = r.get("replans") or []
+    return {"id": r["id"], "at": r["at"].isoformat(timespec="seconds") if hasattr(r["at"], "isoformat") else r["at"],
+            "source": r["source"], "kind": r["kind"], "target": r["target"], "what": r["what"],
+            "before": r["before"], "after": r["after"], "status": r["status"], "message": r.get("message"),
+            "students_checked": len(rp), "students_replanned": sum(1 for x in rp if x["status"] == "replanned"),
+            "replans": rp}
+
+
+def _result(row: dict, replans: dict[str, dict], extra: str = "") -> dict:
+    n = row["students_replanned"]
+    bad = [s for s, r in replans.items() if r["status"] in ("invalid", "failed")]
+    msg = (f"Done. {n} of {len(replans)} student plan{'s' if len(replans) != 1 else ''} changed"
+           f" (the reason on each: {reasons.sentence('T7_ADMIN_EDIT')[:-1].lower()})." if replans
+           else "Done. No student's plan was affected.")
+    if bad:
+        msg += f" {len(bad)} plan{'s' if len(bad) != 1 else ''} couldn't be rebuilt and {'were' if len(bad) != 1 else 'was'} kept as it was."
+    return {"ok": True, "audit": row, "replanned": n, "checked": len(replans), "message": msg + extra}
+
+
+def _refuse(msg: str):
+    raise HTTPException(422, msg)
+
+
+# ---------------------------------------------------------------- student profile
+
+class ProfileEdit(BaseModel):
+    goal_id: str | None = None
+    weekly_hours_available: float | None = None
+    year: int | None = None
+    self_declared_skills: dict[str, float] | None = None
+
+
+def _known(w: World, sid: str) -> None:
+    if "~" in sid or sid not in w.student_ids:
+        raise HTTPException(404, f"unknown student {sid}")
+
+
+@router.patch("/edit/student/{sid}")
+def edit_student(sid: str, body: ProfileEdit) -> dict:
+    """Change a student's goal, weekly hours, year or claimed skills. She is re-planned with the admin-edit reason."""
+    with _lock:
+        w = _world()
+        sync(w)
+        _known(w, sid)
+        changes = body.model_dump(exclude_none=True)
+        if not changes:
+            _refuse("Nothing to change: send at least one of goal_id, weekly_hours_available, year, self_declared_skills.")
+        hrs = changes.get("weekly_hours_available")
+        if hrs is not None and not (math.isfinite(hrs) and 0 < hrs <= 80):
+            _refuse("Weekly hours must be above 0 and at most 80.")
+        if "year" in changes and not 1 <= changes["year"] <= (w.profile(sid).last_semester + 1) // 2:
+            _refuse(f"Year must be between 1 and {(w.profile(sid).last_semester + 1) // 2}.")
+        goals = w.buddy.kg.goals
+        if "goal_id" in changes and changes["goal_id"] not in goals:
+            _refuse(f"Unknown goal {changes['goal_id']!r}. Goals: {', '.join(sorted(goals))}.")
+        sk = changes.get("self_declared_skills")
+        if sk is not None:
+            bad = sorted(k for k in sk if k not in w.buddy.kg.micro)
+            if bad:
+                _refuse(f"Not a topic in the catalogue: {', '.join(bad[:5])}.")
+            if any(not 0 <= v <= 1 for v in sk.values()):
+                _refuse("A claimed level is between 0 and 1.")
+        old = w.profile(sid)
+        if all(getattr(old, k) == v for k, v in changes.items()):
+            _refuse("That is already how the profile is. Nothing changed.")
+        try:
+            out = w.admin_set_profile(sid, changes)
+        except PlanInvalid as e:
+            _refuse(f"Refused: with that change {sid} can't be planned ({str(e)[:160]}). The profile is as it was.")
+        except Exception as e:  # noqa: BLE001
+            _refuse(f"Refused: {str(e)[:200]}")
+        what = "Profile of " + sid + ": " + "; ".join(f"{k.replace('_', ' ')} {_short(out['before'][k])} to {_short(out['after'][k])}" for k in changes)
+        row = _audit(w, "admin", "student", sid, what, out["before"], out["after"], {sid: out["replan"]})
+        return _result(row, {sid: out["replan"]})
+
+
+def _short(v) -> str:
+    if isinstance(v, dict):
+        return f"{len(v)} topic{'s' if len(v) != 1 else ''}"
+    return str(v)
+
+
+# ---------------------------------------------------------------- a score
+
+class ScoreIn(BaseModel):
+    student_id: str
+    event_id: int
+    score: float
+
+
+@router.post("/edit/score")
+def edit_score(body: ScoreIn) -> dict:
+    """Change one graded answer's score (0 to 100). Her beliefs are replayed and she is re-planned (T7)."""
+    with _lock:
+        w = _world()
+        sync(w)
+        _known(w, body.student_id)
+        if not (math.isfinite(body.score) and 0 <= body.score <= 100):
+            _refuse("A score is between 0 and 100.")
+        ev = next((e for e in w.store.events(body.student_id) if e.event_id == body.event_id), None)
+        if ev is None:
+            _refuse(f"{body.student_id} has no answer number {body.event_id}.")
+        if ev.raw_score == body.score:
+            _refuse("That score is already what's on record. Nothing changed.")
+        try:
+            res = w.admin_edit_score(body.student_id, body.event_id, body.score)
+        except PlanInvalid as e:
+            with w.lock:  # put the score back: a refused edit changes nothing
+                w.store.admin_edit_and_replay(body.student_id, body.event_id, ev.raw_score)
+            _refuse(f"Refused: with that score the plan can't be rebuilt ({str(e)[:160]}).")
+        rp = {body.student_id: {"status": "replanned" if res.get("changed") else "unchanged", "version": res.get("version")}}
+        what = f"Score of answer {body.event_id} for {body.student_id}: {ev.raw_score:g} to {body.score:g}"
+        row = _audit(w, "admin", "score", body.student_id, what, {"event_id": body.event_id, "score": ev.raw_score},
+                     {"event_id": body.event_id, "score": body.score}, rp)
+        return _result(row, rp)
+
+
+# ---------------------------------------------------------------- a course
+
+class CourseEdit(BaseModel):
+    name: str | None = None
+    credits: float | None = None
+
+
+def _course_rows(code: str) -> list[dict]:
+    with db.cursor() as cur:
+        cur.execute("SELECT id, name, credits, course_code FROM kg_courses WHERE course_code=%s OR id=%s", (code, code))
+        return [dict(r) for r in cur.fetchall()]
+
+
+def _apply_course(w: World, code: str, name: str | None, credits: float | None, reason_extra: str = "") -> tuple[dict, dict]:
+    """In memory: the planner's graph, then every student who plans this course. Returns (before/after, replans)."""
+    if code not in w.buddy.kg.courses:
+        return {"before": {}, "after": {}}, {}
+    d = w.admin_set_course(code, name, credits)
+    _refresh_caches()
+    sids = w.students_planning(code)
+    ch = [f"{k} {d['before'][k]} to {d['after'][k]}" for k in ("name", "credits") if d["before"][k] != d["after"][k]]
+    replans = w.admin_replan(sids, f"admin changed course {code}: " + ", ".join(ch) + reason_extra)
+    return d, replans
+
+
+@router.patch("/edit/course/{code}")
+def edit_course(code: str, body: CourseEdit) -> dict:
+    """Change a course's name or credits. Written to kg_courses, then the planner's graph, then every student who
+    plans the course is re-planned."""
+    with _lock:
+        w = _world()
+        sync(w)
+        rows = _course_rows(code)
+        if not rows:
+            raise HTTPException(404, f"No course {code!r} in the catalogue.")
+        if body.credits is not None and not (math.isfinite(body.credits) and 0 < body.credits <= 12):
+            _refuse("Credits must be above 0 and at most 12.")
+        if body.name is not None and len(body.name) > 160:
+            _refuse("A course name is at most 160 characters.")
+        name = (body.name or "").strip() or None
+        if body.name is not None and name is None:
+            _refuse("A course name can't be empty.")
+        if name is None and body.credits is None:
+            _refuse("Nothing to change: send a name or credits.")
+        cur = rows[0]
+        if (name is None or name == cur["name"]) and (body.credits is None or float(cur["credits"]) == body.credits):
+            _refuse("That is already how the course is. Nothing changed.")
+        before = {"name": cur["name"], "credits": _num(cur["credits"])}
+        after = {"name": name or cur["name"], "credits": body.credits if body.credits is not None else _num(cur["credits"])}
+        _pg_write([("UPDATE kg_courses SET name=%s, credits=%s WHERE course_code=%s OR id=%s",
+                    (after["name"], after["credits"], code, code))])
+        _, replans = _apply_course(w, cur["course_code"], name, body.credits)
+        ch = [f"{k} {before[k]} to {after[k]}" for k in ("name", "credits") if before[k] != after[k]]
+        row = _audit(w, "admin", "course", cur["course_code"], f"Course {cur['course_code']}: " + ", ".join(ch),
+                     before, after, replans)
+        return _result(row, replans)
+
+
+# ---------------------------------------------------------------- a question
+
+class QuestionEdit(BaseModel):
+    question_text: str | None = None
+    answer: str | None = None
+    retired: bool | None = None
+
+
+def _question(qid: str) -> dict | None:
+    with db.cursor() as cur:
+        cur.execute("SELECT q.id, q.format, q.question_text, a.answer, a.options FROM kg_questions q "
+                    "LEFT JOIN kg_answers a ON a.question_id = q.id WHERE q.id=%s AND q.kind='question'", (qid,))
+        r = cur.fetchone()
+    return dict(r) if r else None
+
+
+def _retired(qid: str) -> dict | None:
+    with db.cursor() as cur:
+        cur.execute("SELECT question_id, items FROM p1_retired_questions WHERE question_id=%s", (qid,))
+        r = cur.fetchone()
+    return dict(r) if r else None
+
+
+def _students_with(w: World, qid: str) -> list[str]:
+    """Students who answered this question, or whose plan holds it."""
+    out = set()
+    for (sid,) in w.store.db.execute("SELECT DISTINCT student_id FROM evidence_log WHERE payload_json LIKE ?", (f"%{qid}%",)):
+        out.add(sid)
+    for sid in w.student_ids:
+        latest = w.store.latest_plan(sid)
+        if latest and qid in json.dumps(latest[1], default=str):
+            out.add(sid)
+    return sorted(s for s in out if s in set(w.student_ids))
+
+
+def _check_key(q: dict, answer: str) -> str | None:
+    if not answer.strip():
+        return "An answer key can't be empty."
+    before = grading.parse_key(q["format"], q["answer"] or "", q["options"])
+    after = grading.parse_key(q["format"], answer, q["options"])
+    if before.gradable and not after.gradable:
+        return ("That answer key can't be read for this question, so it couldn't be graded any more. "
+                + ("Use the letter of an option, like B." if q["format"] == "mcq" else
+                   "Use letters like A, C." if q["format"] == "msq" else "Use one number." if q["format"] == "numeric" else ""))
+    return None
+
+
+@router.patch("/edit/question/{qid}")
+def edit_question(qid: str, body: QuestionEdit) -> dict:
+    """Change a question's text or answer key (written to kg_questions and kg_answers), or retire it (taken out of
+    every student's questions and plan) or bring it back. Students who answered it or plan it are re-planned."""
+    with _lock:
+        w = _world()
+        sync(w)
+        q = _question(qid)
+        if q is None:
+            raise HTTPException(404, f"No question {qid!r} in the catalogue.")
+        if len(body.question_text or "") > 8000 or len(body.answer or "") > 4000:
+            _refuse("That is too long: a question's text is at most 8000 characters, an answer key 4000.")
+        text = body.question_text.strip() if body.question_text is not None else None
+        if body.question_text is not None and not text:
+            _refuse("A question's text can't be empty.")
+        if body.answer is not None:
+            if q["answer"] is None:
+                _refuse("This question has no answer record to change.")
+            bad = _check_key(q, body.answer.strip())
+            if bad:
+                _refuse(bad)
+        ret = _retired(qid)
+        if body.retired is True and ret:
+            _refuse("This question is already retired.")
+        if body.retired is False and not ret:
+            _refuse("This question isn't retired.")
+        t_new = text if text is not None and text != (q["question_text"] or "") else None
+        a_new = body.answer.strip() if body.answer is not None and body.answer.strip() != (q["answer"] or "") else None
+        if t_new is None and a_new is None and body.retired is None:
+            _refuse("Nothing to change.")
+        if t_new is None and a_new is None and body.retired is not None and body.retired == bool(ret):
+            _refuse("Nothing to change.")
+        before, after, parts = {}, {}, []
+        stmts = []
+        if t_new is not None:
+            before["question_text"], after["question_text"] = q["question_text"], t_new
+            stmts.append(("UPDATE kg_questions SET question_text=%s WHERE id=%s", (t_new, qid)))
+            parts.append("text changed")
+        if a_new is not None:
+            before["answer"], after["answer"] = q["answer"], a_new
+            stmts.append(("UPDATE kg_answers SET answer=%s WHERE question_id=%s", (a_new, qid)))
+            parts.append("answer key changed")
+        affected = _students_with(w, qid)  # before retiring: the plan still holds it
+        if stmts:
+            _pg_write(stmts)
+        if body.retired is not None:
+            before["retired"], after["retired"] = bool(ret), body.retired
+            if body.retired:
+                items = w.admin_retire_question(qid, True)
+                _pg_write([("INSERT INTO p1_retired_questions (question_id, items) VALUES (%s, %s) "
+                            "ON CONFLICT (question_id) DO UPDATE SET items=EXCLUDED.items", (qid, Jsonb(items)))])
+                parts.append("retired")
+            else:
+                w.admin_retire_question(qid, False, ret["items"])
+                _pg_write([("DELETE FROM p1_retired_questions WHERE question_id=%s", (qid,))])
+                parts.append("brought back")
+        _refresh_caches()
+        replans = w.admin_replan(affected, f"admin edited question {qid}: " + ", ".join(parts))
+        row = _audit(w, "admin", "question", qid, f"Question {qid}: " + ", ".join(parts), before, after, replans)
+        return _result(row, replans)
+
+
+# ---------------------------------------------------------------- the audit log, and edits made in the viewer
+
+@router.get("/lookup/courses")
+def lookup_courses(q: str = "", limit: int = 20) -> dict:
+    """Find courses by code or name, for the edit form. Read only."""
+    like = f"%{q.strip()}%"
+    with db.cursor() as cur:
+        cur.execute("SELECT course_code AS code, name, credits FROM kg_courses WHERE course_code ILIKE %s OR name ILIKE %s "
+                    "ORDER BY course_code LIMIT %s", (like, like, max(1, min(limit, 50))))
+        rows = [{**dict(r), "credits": float(r["credits"]) if r["credits"] is not None else None} for r in cur.fetchall()]
+    return {"count": len(rows), "rows": rows}
+
+
+@router.get("/lookup/question/{qid}")
+def lookup_question(qid: str) -> dict:
+    """One question as the edit form shows it: text, answer key, options, retired or not. Read only."""
+    qrow = _question(qid)
+    if not qrow:
+        raise HTTPException(404, "No question with that id.")
+    return {**qrow, "retired": _retired(qid) is not None}
+
+
+@router.get("/lookup/questions")
+def lookup_questions(q: str = "", limit: int = 20) -> dict:
+    """Find questions by id or words in the text. Read only."""
+    like = f"%{q.strip()}%"
+    with db.cursor() as cur:
+        cur.execute("SELECT id, format, left(question_text, 140) AS text FROM kg_questions WHERE kind='question' AND "
+                    "(id ILIKE %s OR question_text ILIKE %s) ORDER BY id LIMIT %s", (like, like, max(1, min(limit, 50))))
+        rows = [dict(r) for r in cur.fetchall()]
+    return {"count": len(rows), "rows": rows}
+
+
+@router.get("/edits")
+def edits(limit: int = 50, after: int = 0) -> dict:
+    """The audit log, newest first. Reads the viewer's queued edits first, so they show up here too."""
+    with _lock:
+        sync(_world(), force=True)
+    limit = max(1, min(limit, 200))
+    with db.cursor() as cur:
+        cur.execute("SELECT * FROM p1_admin_edits WHERE id > %s ORDER BY id DESC LIMIT %s", (after, limit))
+        rows = [_row(dict(r)) for r in cur.fetchall()]
+        cur.execute("SELECT count(*) n FROM p1_admin_edits")
+        total = cur.fetchone()["n"]
+        cur.execute("SELECT count(*) n FROM p1_edit_queue WHERE processed_at IS NULL")
+        pending = cur.fetchone()["n"]
+    n_re = sum(r["students_replanned"] for r in rows)
+    w = _world()
+    tag = "Simulated" if all(w.is_seed(s) for s in w.student_ids) else "Mixed"
+    return {"title": "What has been edited, and what did it change?", "tag": tag,
+            "line": (f"{total} edit{'s' if total != 1 else ''} on record; the last {len(rows)} re-planned {n_re} student plan{'s' if n_re != 1 else ''}."
+                     if total else "No edits yet."),
+            "students": {"count": len(w.student_ids), "tag": tag},
+            "count": total, "pending": pending, "rows": rows,
+            "empty": None if total else "Edits to a profile, a score, a course or a question show up here, with the plans they changed."}
+
+
+def sync(w: World | None = None, force: bool = False) -> None:
+    """Make memory match the database: notice a reset, re-apply retired questions, reprocess edits made in the viewer.
+    Cheap when nothing is queued; called by the admin reads, at most once a second. Never raises."""
+    now = time.monotonic()
+    if not force and now - _state["at"] < SYNC_EVERY:
+        return
+    with _lock:
+        _state["at"] = now
+        try:
+            w = w or _world()
+            _revert_after_reset(w)
+            _reapply_retired(w)
+            _drain(w)
+        except Exception:  # noqa: BLE001 - an admin read must not fail because the queue did
+            import logging
+
+            logging.getLogger("funda.admin_edit").exception("sync failed")
+
+
+def _revert_after_reset(w: World) -> None:
+    """The engine's log is emptied by a reset. An applied edit whose marker is gone was undone in the engine; undo it
+    in kg_* too (the `before` value), and say so in the log."""
+    with w.lock:
+        marks = {json.loads(r[0]).get("audit") for r in w.store.db.execute("SELECT payload_json FROM admin_log WHERE action='p1_audit'")}
+    with db.cursor() as cur:
+        cur.execute("SELECT id, kind, target, before FROM p1_admin_edits WHERE status='applied' AND source IN ('admin','database') "
+                    "ORDER BY id DESC")
+        gone = [dict(r) for r in cur.fetchall() if r["id"] not in marks]
+    for r in gone:
+        b = r["before"] or {}
+        stmts: list[tuple[str, tuple]] = []
+        if r["kind"] == "course":
+            stmts.append(("UPDATE kg_courses SET name=%s, credits=%s WHERE course_code=%s OR id=%s",
+                          (b.get("name"), b.get("credits"), r["target"], r["target"])))
+            if r["target"] in w.buddy.kg.courses and b:
+                w.admin_set_course(r["target"], b.get("name"), b.get("credits"))  # memory too; no re-plan, the engine reset
+        elif r["kind"] == "question":
+            if "question_text" in b:
+                stmts.append(("UPDATE kg_questions SET question_text=%s WHERE id=%s", (b["question_text"], r["target"])))
+            if "answer" in b:
+                stmts.append(("UPDATE kg_answers SET answer=%s WHERE question_id=%s", (b["answer"], r["target"])))
+            if b.get("retired") is False:
+                ret = _retired(r["target"])
+                if ret:
+                    w.admin_retire_question(r["target"], False, ret["items"])
+                stmts.append(("DELETE FROM p1_retired_questions WHERE question_id=%s", (r["target"],)))
+        if stmts:
+            _pg_write(stmts)
+            _refresh_caches()
+        with db.cursor() as cur:
+            cur.execute("UPDATE p1_admin_edits SET status='reverted', message='Undone by a reset.' WHERE id=%s", (r["id"],))
+        _state["kg"] = None  # re-apply what is still retired
+
+
+def _reapply_retired(w: World) -> None:
+    """A new in-memory graph (a restart, a reset) has every question back: take the retired ones out again."""
+    if _state["kg"] == (id(w.kg), id(w.buddy.kg)):
+        return
+    with db.cursor() as cur:
+        cur.execute("SELECT question_id FROM p1_retired_questions")
+        qids = [r["question_id"] for r in cur.fetchall()]
+    for qid in qids:
+        w.admin_retire_question(qid, True)
+    _state["kg"] = (id(w.kg), id(w.buddy.kg))
+    if qids:
+        _refresh_caches()
+
+
+def _drain(w: World) -> None:
+    with db.cursor() as cur:
+        cur.execute("SELECT id, table_name, row_id, col, old_value, new_value FROM p1_edit_queue "
+                    "WHERE processed_at IS NULL ORDER BY id")
+        q = [dict(r) for r in cur.fetchall()]
+    if not q:
+        return
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for r in q:
+        groups.setdefault((r["table_name"], r["row_id"]), []).append(r)
+    for (table, row_id), items in groups.items():
+        try:
+            _process(w, table, row_id, items)
+        except Exception as e:  # noqa: BLE001
+            _audit(w, "database", "course" if table == "kg_courses" else "question", row_id,
+                   f"Edit in the database viewer to {table} {row_id}", None, None, {}, "refused",
+                   f"Could not be applied: {type(e).__name__}: {str(e)[:160]}")
+        with db.cursor() as cur:
+            cur.execute("UPDATE p1_edit_queue SET processed_at=now() WHERE id = ANY(%s)", ([i["id"] for i in items],))
+
+
+def _process(w: World, table: str, row_id: str, items: list[dict]) -> None:
+    first = {i["col"]: i["old_value"] for i in reversed(items)}  # the oldest old value per column
+    last = {i["col"]: i["new_value"] for i in items}  # the newest new value
+    if table == "kg_courses":
+        row = next(iter(_course_rows(row_id)), None)
+        if row is None:
+            return
+        code = row["course_code"]
+        name, cr = last.get("name", row["name"]), last.get("credits", row["credits"])
+        problem = None
+        if not (name or "").strip():
+            problem = "a course name can't be empty"
+        try:
+            if not 0 < float(cr) <= 12:
+                problem = problem or "credits must be above 0 and at most 12"
+        except (TypeError, ValueError):
+            problem = problem or "credits must be a number"
+        before = {k: (float(v) if k == "credits" and v is not None else v) for k, v in first.items()}
+        if problem:
+            _pg_write([("UPDATE kg_courses SET name=%s, credits=%s WHERE id=%s",
+                        (first.get("name", row["name"]), first.get("credits", row["credits"]), row_id))])
+            _audit(w, "database", "course", code, f"Edit to course {code} in the database viewer", before,
+                   {k: last[k] for k in last}, {}, "refused", f"Put back: {problem}.")
+            _refresh_caches()
+            return
+        d, replans = _apply_course(w, code, name.strip(), float(cr), " (made in the database viewer)")
+        ch = [f"{k} {d['before'].get(k)} to {d['after'].get(k)}" for k in ("name", "credits") if d["before"].get(k) != d["after"].get(k)]
+        _audit(w, "database", "course", code, f"Course {code}: " + (", ".join(ch) or "no change") + " (in the database viewer)",
+               d["before"] or before, d["after"] or {k: last[k] for k in last}, replans)
+        return
+    # kg_questions.question_text or kg_answers.answer
+    qid = row_id
+    q = _question(qid)
+    if q is None:
+        return
+    if "question_text" in last and not (last["question_text"] or "").strip():
+        _pg_write([("UPDATE kg_questions SET question_text=%s WHERE id=%s", (first["question_text"], qid))])
+        _audit(w, "database", "question", qid, f"Edit to question {qid} in the database viewer", {"question_text": first["question_text"]},
+               {"question_text": last["question_text"]}, {}, "refused", "Put back: a question's text can't be empty.")
+        _refresh_caches()
+        return
+    if "answer" in last:
+        old_q = {**q, "answer": first["answer"]}
+        bad = _check_key(old_q, (last["answer"] or "").strip())
+        if bad:
+            _pg_write([("UPDATE kg_answers SET answer=%s WHERE question_id=%s", (first["answer"], qid))])
+            _audit(w, "database", "question", qid, f"Edit to question {qid} in the database viewer", {"answer": first["answer"]},
+                   {"answer": last["answer"]}, {}, "refused", "Put back: " + bad)
+            _refresh_caches()
+            return
+    _refresh_caches()
+    affected = _students_with(w, qid)
+    parts = [{"question_text": "text changed", "answer": "answer key changed"}[c] for c in last]
+    replans = w.admin_replan(affected, f"admin edited question {qid}: " + ", ".join(parts) + " (made in the database viewer)")
+    _audit(w, "database", "question", qid, f"Question {qid}: " + ", ".join(parts) + " (in the database viewer)",
+           {c: first[c] for c in last}, {c: last[c] for c in last}, replans)

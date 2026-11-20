@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_circuits_overview",
+  "name": "Distill: circuits overview",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--circuits-overview"
+ },
+ "resources": [
+  {
+   "id": "r_347ef33f04ae",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--circuits-overview/blob/90a70188cb1c625b107a1d73c8c8d7687a472031/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_347ef33f04ae",
+   "covers": [
+    {
+     "skill": "x_circuits_reverse_engineering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

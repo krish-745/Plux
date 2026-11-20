@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "des_x_links_webaim",
+  "name": "webaim (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:webaim"
+ },
+ "resources": [
+  {
+   "id": "des_r_6b2b649d00a1",
+   "title": "WebAIM contrast checker",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://webaim.org/resources/contrastchecker/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_7c1daccbff49",
+   "title": "WebAIM articles",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://webaim.org/articles/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_screen_readers",
+     "w": 0.3
+    },
+    {
+     "skill": "des_keyboard_navigation",
+     "w": 0.2
+    },
+    {
+     "skill": "des_alt_text",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

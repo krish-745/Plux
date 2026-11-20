@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_mode",
+  "name": "mode (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:mode"
+ },
+ "resources": [
+  {
+   "id": "r_185f59ca0111",
+   "title": "Mode SQL tutorial for data analysis",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://mode.com/sql-tutorial/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}
