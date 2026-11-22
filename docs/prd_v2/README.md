@@ -31,23 +31,34 @@ Markers used everywhere:
 | --- | --- | --- |
 | `01-problem-and-strategy.md` | You need the why: the problem, what students told us, the market, our thesis and moat, the north star | none |
 | `02-scope-and-students.md` | You need what we declare to judges: programmes, goals, the ICP and segments, the students we build for, branch-to-goal fit | SCO, PER |
-| `03-experience.md` | You build or review anything a student sees or hears | LOOP, MOD, MOCK, VOX, YAP, BRD, DLY, PACK, TRL, ECO, CPY, LANG, AIR, MDL, OUT |
-| `03c-day-to-day-and-loops.md` | You need how a student uses Plux day to day and in the first month, or the product, retention and growth loops | CLS, REM, BUD, CAP, CHT |
-| `03b-plux.md` | You write anything Plux says, design her avatar or voice, or build the persona, abuse or dependence evals | PLX |
+| `03-experience.md` | You build or review anything a student sees or hears | LOOP, MOD, MOCK, VOX, YAP, BRD, TRL, CPY, LANG, AIR, MDL, OUT, NB, NAV, EXM, YOU |
+| `03d-rewards-and-comebacks.md` | You build or tune the daily deck, packs, points, the shop, chalk tiers, stamps, streaks or comebacks | DLY, PACK, ECO, WHEN, CMB |
+| `03c-day-to-day-and-loops.md` | You need how a student uses Plux day to day and in the first month, or the product, retention and growth loops | CLS, REM, BUD, CAP, CHT (REM-02 is in `03d`) |
+| `03b-plux.md` | You write anything Plux says, design her avatar or voice, or build the persona, abuse or dependence evals | PLX, MOOD |
+| `03e-data-first.md` | You build or review anything that shows, retrieves, reasons over or is tested against the graph: cards, the plan, Plux's lines, retrieval, tools, memory, question generation or evals | DAT, DSY |
+| `03f-plux-knows-you.md` | You build or review what Plux remembers, recalls or brings up later: the student model, memory writes, the semester arc, follow-ups, the session-start line, the What Plux knows view, forget, or the continuity, no-creep and forget evals | KNW |
 | `04-system.md` | You build the engine, the graph, the question bank, the agent, the model layer or the eval lab | ENG, KG, QB, AGT, LLM, EVL |
 | `04b-board-tools-and-todos.md` | You build the Board's tool calls and pointer, retrieval, or Plux's proactive to-dos | BT, L, TODO |
+| `04c-agent-and-tools.md` | You build Plux's turn loop, a lane, one of the twelve tools, the frontier block, the claim validator or the prompt layout | (AGT, DSY mechanisms) |
+| `04d-retrieval-and-memory.md` | You build how Plux finds and cites material, grounds a to-do, or stores and recalls memories by skill | (KG-03, KG-06, DSY mechanisms) |
+| `04e-engine-and-learning-math.md` | You build or tune belief, evidence weights, proof, levels, practice units, reviews, item selection, triggers or plan order | (ENG mechanisms) |
+| `04f-question-bank-pipeline.md` | You add, generate, check, release or calibrate questions, or write an item family | (QB mechanisms) |
+| `04h-contracts.md` | You code against a tool schema, a result shape, a new table or a file path named in `04c` to `04g` | (contracts) |
+| `04g-runtime-budgets-and-egress.md` | You add a model call, set a budget or timeout, add a service, or check what happens when something is down | (LLM mechanisms) |
 | `05-requirements.md` | You pick work: the P0 register, ranked, with an acceptance check a judge could run | R |
 | `05b-requirements-p1-p2.md` | The P1 and P2 register | R |
+| `05c-requirements-tech.md` | The tech-mechanism rows, R-246 on (P1, with the P0 ones noted in `05`) | R |
 | `06-measures-and-evals.md` | You write a metric, an eval or a benchmark | M |
 | `07-rubric-and-demo.md` | You check rubric coverage, script the demo or rehearse a judge's session | JDG, DEMO |
 | `08-tradeoffs-and-risks.md` | You weigh a trade-off or a risk | none |
 | `09-v1-to-v2-and-build.md` | You need what changes from v1, what we reuse, and the build order to 6 Dec | none |
 | `10-decisions-and-questions.md` | You need the answer we picked for each open question, the drift we found, and what we still need from the product lead | none |
+| `llm_v2/` | The Plux turn spec ("LLM_v2"): streaming, lanes, guard, validators, ledger, side questions, compaction, context budget, memory, preferences, plan edits, narrator, voice, onboarding, evals. Cited as "LLM_v2 §N": §0 to §3 in part a, §4 to §9 in b, §10 to §17 in c | none |
 | `research/` | Deep research behind each part, written by five research threads. Their requirement IDs are cited as `res01:USR-05` and so on | none |
 
 ## The product in one paragraph
 
-A buddy for engineering students at one institute. It knows two things a general chatbot does not: **the institute** (its courses, rules, calendar and past papers) and **what this student has actually proven**. It turns a goal (a software job, an MS abroad, the civil services, a startup) into a route through the student's own degree plus open resources, teaches in short sessions on an interactive Board or by voice, checks skills with the kind of test the goal itself will use (a timed set, a mock interview, a role play, an answer-writing drill), and changes the plan when the evidence changes. It is playful in the way Duolingo is, and honest in the way a good senior is.
+A buddy for engineering students at one institute. It knows two things a general chatbot does not: **the institute** (its courses, rules, calendar and past papers) and **what this student has actually proven**. It turns a goal (a software job, an MS abroad, the civil services, a startup) into a route through the student's own degree plus open resources, teaches in short sessions on an interactive Board or by voice, checks skills with the kind of test the goal itself will use (a timed set, a mock interview, a role play, an answer-writing drill), and changes the plan when the evidence changes. It is playful like the best learning games, and honest in the way a good senior is.
 
 ## What is new in v2, in twelve lines
 
@@ -55,7 +66,7 @@ A buddy for engineering students at one institute. It knows two things a general
 2. **Voice is a first-class way in.** Plux speaks Hinglish, with a personality,, running inside our Docker image (`03` §3.4, `04` §4.6).
 3. **"Just talk" mode** for students with no goal yet, or thinking of switching (`03` §3.5).
 4. **The Board generates lessons for any card** as a list of tool calls (`board_write`, `board_draw`, `board_zoom`, `board_point`, focus tags for the pointer), inside a component library whose answers code computes (`03` §3.6, `04b` Part A).
-5. **Daily cards and timed packs.** Swipe revision, one hard problem a day, and packs that open on a schedule (`03` §3.7).
+5. **Daily cards and timed packs.** Swipe revision, one hard problem a day, and packs that open on a schedule (`03d` §1).
 6. **The goal trail.** A top-to-bottom trail that ends in a trophy, with an easter egg past it (`03` §3.8).
 7. **Mastery has levels** a student can see and climb: Beginner, Intermediate, Advanced (`03` §3.2).
 8. **A question bank that grows safely.** Item families whose answers code computes, plus generated items that pass gates before any student sees them (`04` §4.3).
@@ -75,7 +86,7 @@ v0.2's eight principles stay (PRN-01 to PRN-08, `docs/product.md` §2). Two are 
 | PRN-03 | The agent proposes, code checks, the student decides | Kept. Also binds voice: a spoken turn goes through the same checks as a typed one |
 | PRN-04 | Explore first, converge on evidence | Kept. "Just talk" mode is its front door |
 | PRN-05 | One next step | Kept |
-| PRN-06 | Help is free | **Kept, against the brief's "points buy hints".** Hints stay free and lower evidence strength. Points buy other things (`03` §3.9) |
+| PRN-06 | Help is free | **Kept, against the brief's "points buy hints".** Hints stay free and lower evidence strength. Points buy other things (`03d` §2) |
 | PRN-07 | Show the model | Kept |
 | PRN-08 | No guilt | **Amended to "Playful, never guilty".** Humour, character and cheeky reminders are in. Shame, fake urgency and punishment stay out (`03` §3.10) |
 | PRN-09 | **Every action is a data point** [new] | We log before we model. Every attempt, hint, pause, swipe, skip and spoken turn becomes an event with a time and a source |

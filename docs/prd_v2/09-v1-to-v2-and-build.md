@@ -35,7 +35,7 @@ Today is 19 Nov; submission is **6 Dec**. 17 days, four slices. v2 is not anchor
 | Quick checks and one timed mock | Modalities per goal: timed sets, mocks, voice interviews, role plays, answer writing, vivas, teach-back (`03` §3.3) |
 | 10 stock Board scenes | A command runtime with focus tags and a pointer; generated lessons for any card, validated or stock (`04b` A) |
 | Outside steps from the plan | Proactive, grounded to-dos Plux finds in the graph and seed data (`04b` B) |
-| Points and streak | The Daily Deck, packs on proof-days, the trail with a cup, peek and 404, when-then plans, day-66 milestone (`03` §3.7 to §3.9) |
+| Points and streak | The Daily Deck, packs on proof-days, the trail with a cup, peek and 404, when-then plans, day-66 milestone (`03d` §1 to §3.9) |
 | Admin with a time machine | An eval lab: lever suite, held-out, baselines, oracle share, red team, admin clock, judge presets (`04` §4.8, `06`) |
 | 3 named students, 63 profiles | 150 profiles (120 dev, 30 held out), interview-anchored, with an ICP and segments (`02`) |
 | Text only | Voice cascade with a reflex lane, Hinglish conversation (`03` §3.4), if the spike passes |
@@ -78,6 +78,16 @@ Today is 19 Nov; submission is **6 Dec**. 17 days, four slices. v2 is not anchor
 | 5, 6, 1, 7 | Class recap from the timetable; reminders with `.ics` export; quick capture | R-161 to R-163 |
 | 1 | Copy deck and lint; trail extras; ghost run; solo rate | R-127, R-157 to R-159 |
 | 2 | Persona evals; red team loop; calibrated judges; 12-cell benchmark with baselines and oracle share | R-052, R-123, R-171 to R-173 |
+
+**Tech-mechanism rows by slice** (`05c`, specs in `04c` to `04g`):
+
+| Slice | Rows | Streams |
+| --- | --- | --- |
+| S1 | R-247, R-248 (units, evidence factors), R-256 (strict tools), R-262 (word-only retrieval), R-269 (call registry), R-272 (egress for every call) | 4, 5, 6, 7 |
+| S2 | R-278 first (the bank's fast lane, by 25 Nov), R-246 (engine shadow), R-249 to R-252, R-254 (picker, calibration, FSRS shadow, triggers, plan value), R-257 to R-259 (paths, persona block, claim validator), R-260, R-261, R-263 (grounding, frontier fuse, memory ids), R-264, R-266 to R-268 (families, gates, releases, G7 cells), R-270, R-271, R-273, R-276 | 2, 4, 5, 6, 7 |
+| S3 | R-253 (open-answer grading), R-255 (talk and role play), R-265 (distractor diagnosis), R-274, R-275 (cost and the mechanism map) | 2, 4, 5, 6 |
+
+Sizes, dependencies and the critical paths are in `05c` §5c.7; the bank's go/no-go is 27 Nov (`04f` §5b). The tech lead answers Q-UNIT, Q-TOOLS and Q-DATA-SYS by 23 Nov, and Q-ENGINE by 28 Nov from the shadow run (`04e` §1 runs either way).
 
 **2 Dec: P0 freeze.** Any P0 still red is escalated to both leads the same day, with the cut list in `08` §8.3.
 

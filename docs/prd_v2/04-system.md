@@ -3,7 +3,7 @@ part: 04
 title: The system
 owner: tech-lead (architecture), product-lead (what it must do)
 read_when: "You build the engine, the graph, the question bank, the agent, the model layer or the eval lab"
-depth: "This part fixes what each system must do and the split between code and model. How to build each lives with its stream and in research/02, 03 and 04."
+depth: "This part fixes what each system must do and the split between code and model, and keeps the canonical ids. How each is built (mechanism, interface, numbers, failure modes, evals) is in 04c to 04g; see §4.9."
 ---
 
 # 4. The system
@@ -36,7 +36,7 @@ Today (MVP 1.1, `experiments/prototype_1/` behind `prototype/api/engine.py`) [bu
 - **Triggers:** admin edit, goal switch, student override, struggle, completed but unproven, proven, goal out of reach.
 - **Planner:** CP-SAT with programme core and slots, odd and even offerings, prerequisites, credit caps, mutex pairs, and a minimal conflict set when nothing fits; an independent `verify.py`.
 
-v2 asks the engine for more. Each is a requirement in `05`; the method is `research/03_engine_evals.md`'s.
+v2 asks the engine for more. Each is a requirement in `05`. **Mechanism: `04e`** (one model with two branches for Q-ENGINE, belief, practice units, evidence weights, levels, item selection, reviews, triggers, plan ordering).
 
 | ID | Engine capability | Why |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ v2 asks the engine for more. Each is a requirement in `05`; the method is `resea
 
 **The constraint that shapes v2.** About 4,900 questions exist across the graphs, **all still `proposed`, none checked by a person** [built, `kg/*/questions/`]. 917 of 1,583 CSE skills have no question. Of the topics a goal needs, 61% (software) and 64% (AI) have no quick question, and only about a quarter have the two different questions the proof rule asks for (D019). Mechanical has no gradable question; Founder and Design have none. **Daily problems, mocks, mastery levels and proof all draw on this bank, so its size and trust gate most of v2.**
 
-Requirements (method in `research/02_knowledge_graph.md`):
+Requirements (method in `research/02_knowledge_graph.md`; **mechanism: `04f`**, the family interface, the gates with thresholds, releases and cost):
 
 - **QB-01 Item families with computed answers [new].** A template plus a small program that generates fresh values and computes the key (a tree insert, a SQL query on a seeded table, a probability, a contrast ratio). Infinite unseen variants, keys guaranteed by code. This is how the bank grows **without giving up the deterministic loop**.
 - **QB-02 Generated items pass gates before any student sees them.** At minimum: the key is recomputed or independently solved; several model solvers agree; distractors are each wrong for a stated reason; no near-duplicate; mapped to a skill and a difficulty estimate; a human samples a share. Items that fail stay `proposed` and unused.
@@ -66,29 +66,32 @@ Requirements (method in `research/02_knowledge_graph.md`):
 
 Facts [built]: plain Postgres tables queried with recursive SQL (D013); CSE 1,583 micro-skills in 402 topics (D018); ME as a second root sharing the first year (D014); Founder and Design as separate outside-only graphs, Design thin at 67 files (D016); Economics graph in progress (T029). Student-facing unit: three levels, course, topic, micro-skill; proof on micro-skills only (D018, proposed).
 
-v2 requirements (method in `research/02_knowledge_graph.md`):
+v2 requirements (method in `research/02_knowledge_graph.md`; practice units in `04e` §3, retrieval in `04d`):
 
 - **KG-01 Merge skills until each card is worth teaching.** The brief: about 2,000 skills leave too few resources and questions each. The **student-facing card is the L2 topic** (3 to 8 micro-skills, D018); proof is computed on **practice units**, the smallest run of neighbouring micro-skills inside one topic holding 5 or more gradable questions (6 skills at most), because 67% of CSE leaves can't be proven alone today (`research/02` §4; Q-UNIT, which changes D018 point 6). Micro-skills stay in storage and on screen.
 - **KG-02 A readiness report per goal and programme**: share of a goal's cards with a teaching source, a practice source, 3 or more questions, and a timestamped video segment. Shown in admin's Coverage view. Goals below a bar are declared "Supported", not "Deep" (`02` §2.3).
 - **KG-03 Timestamped citations.** NPTEL and YouTube transcripts let Plux cite the exact minute. Rule of thumb: cite a timestamp when pointing at one idea inside a long lecture; cite the whole video when it is short or entirely on topic. Policy in `research/02`.
 - **KG-04 New branches for v2 goals:** research skills (reading papers, technical writing, contacting faculty) for higher studies; UPSC optional-subject and general-studies outlines; an AI-native branch for every journey (AIR-01).
+- **KG-06 Data first** (product lead, 2026-11-21). The graph answers first and the model words it: graph-first retrieval, the student's frontier in context, no claim without a graph fact, memories keyed by skill, and evals made from edges. All programmes share one code path. See `03e` §3 (DSY-01 to DSY-10).
 - **KG-05 Faculty pages as seed data** for faculty matching (P14), public information only, no live fetch.
 
 ## 4.5 The agent
 
-Plux's turn architecture is specified in `LLM_v2` ("Plux, live", supplied by the product lead, to be filed at `docs/architecture/professor-live/`): one agent, one loop, at most ten tools, lanes (main, side, system), a guard before the model, sentence-level validators after it, a ledger so no turn is half-applied, append-only compaction, our own memory with a gate, profile preferences turned into fixed sentences, plan changes by tier, a narrator with hard limits, and evals graded by code. **v2 adopts it as the base.** v2 adds:
+Plux's turn architecture is specified in `LLM_v2` ("Plux, live", supplied by the product lead, filed in `docs/prd_v2/llm_v2/`: §0 to §3 in `llm_v2_a.md`, §4 to §9 in `llm_v2_b.md`, §10 to §17 in `llm_v2_c.md`): one agent, one loop, at most twelve tools (raised from ten, AGT-02), lanes (main, side, system), a guard before the model, sentence-level validators after it, a ledger so no turn is half-applied, append-only compaction, our own memory with a gate, profile preferences turned into fixed sentences, plan changes by tier, a narrator with hard limits, and evals graded by code. **v2 adopts it as the base.** v2 adds the items below; **mechanism: `04c`** (lanes, the twelve tool contracts, the frontier block, the claim validator, the prompt layout, and the additive changes to LLM_v2 as A1 to A7):
 
 - **AGT-01 More lanes:** `talk` (Just talk, more freedom, still no direct plan writes) and `roleplay` (a character with a brief, a rubric and its own voice; no plan tools).
-- **AGT-02 New tools** within the ten-tool ceiling: `start_modality(kind, card)` for mocks, interviews and role plays, and `explain_path(card)` that returns the goal-to-card-to-skill path for "why is this here?" (YAP-03).
+- **AGT-02 Two new tools, and a ceiling of twelve** (product lead, 2026-11-21; the tech lead confirms the design, Q-TOOLS). `start_modality(kind, card)` starts a mock, an interview or a role play, which is how Plux opens Arena. `explain_path(card, direction)` returns the goal-to-card-to-skill path for "why is this here?" (YAP-03). Notebook edits stay on `propose_change` (§3.15 NB-05) by design. The twelve stay consolidated: a new tool needs an eval case that the existing ones can't pass.
 - **AGT-03 Scenes as a tool output:** the Board generator is called as a structured-output call, not inside the chat loop.
-- **AGT-04 Character:** Plux's persona sheet (name, humour, habits, the three moods) is a fixed block in the system prompt, versioned, and evaluated for consistency (`research/05`).
+- **AGT-04 Character:** Plux's persona sheet (name, humour, habits, the three tones and the mood table, `03b` §3.1) is a fixed block in the system prompt, versioned, and evaluated for consistency (`research/05`).
 - **AGT-05 Disagree when it should.** An eval set of weak plans Plux must push back on (`research/01` §5).
 
 ## 4.6 Voice
 
-Product requirements are in `03` §3.4 (VOX-01 to VOX-06). Constraints for the build: inside the compose project, no GPU, total images under 5 GB, models baked in at build time and passing with no network, permissive licences recorded, and every model call (including speech, where possible) routed through LiteLLM. LLM_v2 §12 picked a cascade with push-to-talk and a spike first; the v2 brief asks for a two-stream, realtime-like design. Choice, latency budget and fallback: `research/04_voice_tech_genui.md`.
+Product requirements are in `03` §3.4 (VOX-01 to VOX-06). Constraints for the build: inside the compose project, no GPU, total images under 5 GB, models baked in at build time and passing with no network, permissive licences recorded, and every model call (including speech, where possible) routed through LiteLLM. LLM_v2 §12 picked a cascade with push-to-talk and a spike first; the v2 brief asks for a two-stream, realtime-like design. Choice, latency budget and fallback: `research/04_voice_tech_genui.md`; its call types, budgets and degraded mode sit with every other call in `04g`.
 
 ## 4.7 The model layer
+
+**Mechanism: `04g`** (every call type with its default, caps, timeout, schema and fallback; latency and cost budgets; the egress allowlist; degraded modes).
 
 - **LLM-01** Every model call goes through LiteLLM, configured by `LLM_MODEL`, `LLM_API_KEY`, `LLM_API_BASE` and `EMBEDDING_MODEL` (PS §5) [built]. No model names in code or image (I-503 found one in the image; to fix).
 - **LLM-02** Default **GPT-5.6 Luna at low effort**, stated in the README and `.env.example` as the model we tuned on (judges' answer). Luna, Terra and Sol at none, low, medium and high are the benchmark grid. Exact ids to confirm (`10` Q-MODEL).
@@ -109,4 +112,17 @@ MVP 1.1's admin is already strong [built]: an attention feed, per-student timeli
 - **EVL-05 Every lever editable**, every edit re-plans, and the change card names the edit (judges' answer).
 - **EVL-06 Hill-climb ready.** Each eval has a bar; when a bar passes two runs in a row it rises (the team's eval ratchet). Claude Code can run the suite from the command line and through MCP.
 
-Design of the cases, metrics and the benchmark plan: `research/03_engine_evals.md`.
+Design of the cases, metrics and the benchmark plan: `research/03_engine_evals.md`. Each mechanism's eval and bar: `06` §6.9.
+
+## 4.9 Where each mechanism lives
+
+| Ids here | Mechanism | Part |
+| --- | --- | --- |
+| ENG-01 to ENG-08, KG-01 (units), DSY-06 | Belief, evidence, proof, levels, selection, reviews, triggers, plan order | `04e` |
+| QB-01 to QB-06, DSY-07, DAT-07 | Families, generation queue, gates, trust, releases | `04f` |
+| AGT-01 to AGT-05, DSY-02 to DSY-04 | Lanes, tools, frontier, claim validator, prompt layout | `04c` |
+| KG-03, KG-06, DSY-01, DSY-05, `04b` B.4 step 2 | Graph-first retrieval, citations, memory by skill | `04d` |
+| LLM-01 to LLM-07, §4.6 voice budgets, PRN-12 | Call types, budgets, cost, egress, degraded modes | `04g` |
+| EVL-01 to EVL-06, DSY-08 | The eval for every mechanism | `06` §6.9 |
+| All of the above | Tool schemas, the result shape, new tables, file paths | `04h` |
+

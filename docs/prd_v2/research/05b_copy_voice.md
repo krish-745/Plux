@@ -101,17 +101,17 @@ The product lead named her Plux. We read it as "plus": one more step, one more c
 
 ## 8.3 The string deck
 
-Each line is a **template**: `{braces}` are filled by code, never by the model (LLM_v2 §11). Numbers below are examples. The Hinglish column is used when the student's language is Hinglish (`03b`, `04`).
+Each line is a **template**: `{braces}` are filled by code, never by the model (LLM_v2 §11). A slot ending in `_text` carries its own noun and plural ("1 hint", "2 hints"), so no string reads "2 hint". Numbers below are examples. The Hinglish column is used when the student's language is Hinglish (`03b`, `04`).
 
 ### Board reactions (the 6 kinds × 3 moods = 18 templates, LLM_v2 §11)
 
 | Kind | Warm (default) | Crisp | Strict | Hinglish (Warm) |
 | --- | --- | --- | --- | --- |
-| First try, no hints | First try, no hints. That's strong evidence, and it's all yours. | First try, no hints. Strong. | Correct, unaided. Strong evidence. | Pehli baar mein, bina hint ke. Pakka strong. |
-| Right after help | Got it with {hints} hint. Still counts, a little less. One solo? | Right, with a hint. Medium. | Right with help. Medium. Next one alone. | Hint ke saath sahi. Ab ek bina hint ke? |
-| Careless slip | Your idea was right. Step {n} slipped, that's all. | Idea right, step {n} slipped. | Step {n}. Check it. | Idea sahi tha, bas step {n} mein galti hui. |
+| First try, no hints | First try, no hints. Strong evidence, all yours. | First try, no hints. Strong. | Correct, unaided. Strong evidence. | Pehli baar mein, bina hint ke. Pakka strong. |
+| Right after help | Right, with {hints_text}. Still counts, a bit less. One solo? | Right, with a hint. Medium. | Right with help. Medium. Next one alone. | Hint ke saath sahi. Ab ek bina hint ke? |
+| Careless slip | Right idea. Step {n} slipped. Fix that step? | Idea right, step {n} slipped. | Step {n}. Check it. | Idea sahi tha, bas step {n} mein galti hui. |
 | Named misconception | Close. At {node} you turned left; bigger goes right. One more like it? | {node} goes right. Next. | Wrong turn at {node}. Bigger goes right. Walk it with me. | {node} pe left turn ho gaya. Bada number right jaata hai. |
-| Repeated failure | {n} misses means my explanation isn't landing. Let me draw it differently, {m} minutes. | {n} misses. Rebuilding it, {m} min. | {n} misses. Back to {prereq}, then this again. | {n} baar miss. Chalo, main ise alag tarike se samjhati hoon, {m} minute. |
+| Repeated failure | {n} misses, so my explanation isn't landing. Redrawing it: {m} minutes. | {n} misses. Rebuilding it, {m} min. | {n} misses. Back to {prereq}, then this again. | {n} baar miss. Chalo, main ise alag tarike se samjhati hoon, {m} minute. |
 | Comeback | {day} this beat you. Today you beat it, no help. | Missed {day}. Proven today. | Fixed. Proven. | {day} ko miss, aaj pakka. Badhiya. |
 
 "At 3 you turned left" is [prototype] copy, and the Warm misconception line is from `03b` §3.
@@ -120,13 +120,13 @@ Each line is a **template**: `{braces}` are filled by code, never by the model (
 
 | Moment | Copy |
 | --- | --- |
-| Hello | Hi, I'm Plux. I'm an AI, and I'm here to keep one plan for you that changes when you prove things. |
+| Hello | Hi, I'm Plux, an AI. I keep one plan for you. It changes when you prove a topic. |
 | Hello, Hinglish | Hi, main Plux hoon. Main ek AI hoon. Kaam simple hai: ek plan, jo tumhare proof ke saath badalta hai. |
 | Goal | What do you want to be doing after college? Rough is fine. |
 | Not sure | "Not sure" is a real answer. Let's try three paths, about an hour each. |
-| Rapid fire (bounded) | 60 seconds, about 5 questions. I'm checking where to start, not grading you. |
+| Rapid fire (bounded) | {rapid_secs} seconds, about {rapid_n} questions. I'm finding where to start, not grading you. |
 | Teach a junior | What's one topic you could teach a junior right now? |
-| Test-out offer | 3 questions on {topic}. Pass them and it's proven on day one. |
+| Test-out offer | {n} questions on {topic}. Pass them and it's proven on day one. |
 | First proof | +1 proven, {mins} minutes in. Good start. |
 
 ### Daily Deck
@@ -137,42 +137,42 @@ Each line is a **template**: `{braces}` are filled by code, never by the model (
 | Swipe hint (first time) | Right if you've got it, left if not yet. No points lost either way. |
 | Right swipe on recall | Pakka? One quick question. |
 | Calibrated | You said you knew it, and you did. |
-| Not calibrated | You said yes, the answer said not yet. Good to know now and not in the exam. |
-| Chocolate card front | Today's chocolate. It's optional and it's hard. Solve it and it's yours. |
+| Not calibrated | You said yes; the answer said not yet. Better now than in the exam. One like it? |
+| Chocolate card front | Today's chocolate: optional, and hard. Solve it and it's yours. |
 | Chocolate solved | Chocolate's yours! +{pts}. |
-| Chocolate skipped | Saving it for someone braver. Tomorrow's is a new one. |
+| Chocolate skipped | Skipped, no cost. A new one comes tomorrow. |
 | Outside check-in | You'd planned {step} for {day}. Did it happen? |
 | Ball knowledge front | Ball knowledge |
 | Quest front | Quest · ends {day}, before {event} |
 | Deck done | Deck done. That's today sorted. |
 | Deck empty | Nothing due today. Your memory's doing the work. |
 | Deck done, Hinglish | Chalo, aaj ka ho gaya. Kal milte hain. |
-| Teach-back card | Explain {topic} to a junior in 2 lines. I'll check it against the rubric. |
+| Teach-back card | Explain {topic} to a junior in {lines} lines. I'll check it against the rubric. |
 
 ### Streaks
 
 | Moment | Copy |
 | --- | --- |
 | Day 1 | Day 1. One check done, and that's all a day needs. |
-| Day 3 | 3 days. Points now count 1.2×. |
-| Day 7 | A full week of proof. 1.3× from here. |
-| Day 14 | 14 days! 1.5×, the top rate. |
-| Day 30 | 30 days in a row. At this point you'd miss it. |
-| Day 66 | Day 66. That's about when a habit sets. Yours just did. |
+| Day 3 | {streak} days straight! Points now count {mult}×. |
+| Day 7 | A full week of proof. {mult}× from here. |
+| Day 14 | {streak} days! {mult}×, the top rate. |
+| Day 30 | {streak} days in a row. At this point you'd miss it. |
+| Day 66 | Day 66. Around here, a habit usually sets. |
 | Exam freeze | Exam tomorrow, so I've frozen your streak. Go do well. |
 | Exam freeze, Hinglish | Kal exam hai, streak safe hai. All the best. |
 | Rest day used | Rest day. The streak waits for you. |
 | Broken (shown once) | Your streak ended at {n}. Your longest is still {max}, and none of the proof went anywhere. |
 | Comeback open | {k} proof-days in the next {d} and your {n} comes back. |
 | Comeback done | {n} is back. Welcome back. |
-| Weekly mode | {k} of 4 proof-days this week. |
+| Weekly mode | {k} of {week_target} proof-days this week. |
 | Stop suggestion | That's the {mins} minutes you set. Stopping here is fine. I'll have tomorrow ready. |
 
 ### Packs
 
 | Moment | Copy |
 | --- | --- |
-| Charging | Bronze pack · {k} more proof-day |
+| Charging | Bronze pack · {proof_days_left_text} to go |
 | Ready | Silver pack ready. Drag across the top to open. |
 | Several waiting | {n} packs waiting. They'll keep, no rush. |
 | Contents list (long-press) | What can be inside: a quest, an elite card, a streak freeze, a cosmetic. Gold always has a foil. |
@@ -184,8 +184,8 @@ Each line is a **template**: `{braces}` are filled by code, never by the model (
 | Moment | Copy |
 | --- | --- |
 | Tier 1 applied | I moved {card} up. You said {reason}, so it's first now. Undo? |
-| Tier 2 proposed | I'd like to move {course} to Sem {n}. It frees {h} hours a week and costs {x}% readiness by {date}. Your call. |
-| Can't do it (PROF-08) | I can't plan {n} credits: the cap is {cap}. Nearest I can do is {cap} now and the rest in summer. |
+| Tier 2 proposed | Move {course} to Sem {n}? It frees {h} hours a week and costs {x}% readiness by {date}. |
+| Can't do it (PROF-08) | I can't plan {n} credits: the cap is {cap}. Nearest: {cap} now, the rest in summer. |
 | She was wrong | I said you had {card}. You didn't. My bad, let's fix it. |
 | Thin evidence | Only one check so far, so treat this as a guess. |
 
@@ -203,20 +203,20 @@ Each line is a **template**: `{braces}` are filled by code, never by the model (
 | 404 (options) | (a) 404: plan not found. This is where I let go. You've got this bit. (b) You've scrolled past everything I know how to plan. From here it's all you. (c) Nothing down here but you and your career. I'll be up at the cup if you need me. (d) 404: the rest of your life isn't in my knowledge base. Probably for the best. |
 | 404 button | Back to the trail |
 | Cup filled | {goal}-ready. {cards} cards, {weeks} weeks, {mocks} mock rounds. Look how far up the trail started. |
-| Maintenance offer | Keep it pakka: 2 reviews a week keep all of this alive. |
+| Maintenance offer | Keep it pakka: {reviews} reviews a week keep all of this alive. |
 | Trail paused | Paused, not deleted. Its cards are on the shelf if you come back. |
 
 ### Errors, waits, edges
 
 | Moment | Copy |
 | --- | --- |
-| Model timeout (NFR-04) | I'll have that in a moment. |
+| Model timeout (NFR-04) | Still working on it. Wait here, or try again. |
 | Retry chip | Try again |
 | Loading the plan | Rearranging your week… |
 | Off-topic, banter | The match score, sadly, isn't on your plan. Recursion is. |
 | Off-topic, Hinglish | Score toh main bhi check karna chahti, par abhi recursion. Chalo. |
 | Self-aware (from `03b`) | I don't sleep. I do respect yours. |
-| Empty You page | Nothing about you yet. That changes after one check. |
+| Empty You page | Nothing about you yet. One check changes that. |
 | AI fear | Some of this work, AI will speed up. Some it can't do for you. Here's which is which on your trail. |
 | Harassment (PLX-02, fixed reply) | That's not okay. I'm here for your plan. |
 | "Are you human?" (PLX-01) | No, I'm an AI. A well-read one. |

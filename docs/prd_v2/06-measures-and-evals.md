@@ -17,11 +17,13 @@ North star: proofs that survive their first review, per active student-week   (r
 ├── Activation
 │   ├── M-20 time to a stable first plan (minutes from sign-up)          target < 10        [untested]
 │   ├── M-21 first "it found something I didn't know" moment              target < 5 min     [untested]
-│   └── M-22 first proven card in the first session                       target ≥ 60% of students who claim something true
+│   ├── M-22 time to first proof: sign-up to first Intermediate card     target < 10 min for ≥ 60% of students who claim something true
+│   └── M-33 time to first evidence: sign-up to first Beginner card       target median < 3 min, every student
 ├── Engagement (the binding constraint, NBER w35620)
 │   ├── M-23 proof-days per active week                                    report
 │   ├── M-24 share of students active 4+ of the last 8 weeks (PS's "follow the plan 4+ weeks")   report
-│   └── M-25 return within 7 days after a lapse                           report
+│   ├── M-25 comeback: return after a gap past the student's own lapse line (CMB-01)   report
+│   └── M-25b comebacks that reach a second session within 7 days          report; one return visit isn't a habit
 ├── Learning quality
 │   ├── M-26 calibration error (predicted vs true mastery, simulated)     target ≤ 0.15 MAE
 │   ├── M-27 false Proven (true mastery < 0.8 when marked Proven)          target ≤ 5% of proofs, both cohorts
@@ -62,7 +64,10 @@ Code checks first, everywhere. A model grades a model only for tutor quality and
 | Invariants | Plan valid, knowledge-base only, nothing mastered reassigned, re-run same, claims never prove, works without a model, style twins identical | Code | All pass | R-008, R-013 |
 | Engine accuracy | Mastery error vs hidden truth, false Proven, levels correct, time to a stable plan, reviews catch faded skills | Code, on two cohorts (one mis-specified) | M-26, M-27 | R-025, R-170 |
 | Plux turns | Explain, clarify, outside the knowledge base, injection, leak, side-and-return, memory, plan change (LLM_v2 §14: 30 cases, pass 3 of 3 runs) | Code on outcomes | As LLM_v2 | R-010, R-011 |
-| Persona | Consistency, abuse, sycophancy, dependence, disclosure | Code plus the blind fresh-eyes reviewer | `03b` §8 | R-041, R-123 |
+| Continuity and memory | Long-horizon continuity over simulated weeks, no-creep, forget really forgets, feels like a mentor (E1 to E4) | Code plus fresh-eyes | `03f` §8 | R-300 to R-339 |
+| Persona | Consistency, abuse, sycophancy, dependence, disclosure, moods (the never-list blocks a merge) | Code plus the blind fresh-eyes reviewer | `03b` §8 | R-041, R-123, R-198 |
+| **Economy** | 70 simulated days for the daily, irregular, lapsed and crammer patterns: points a week, points per check, tier timing, comeback earnings, nobody gains by leaving | Code | ECO-14 (`03d` §2) | R-194, R-195 |
+| Comebacks | The lapse line per pattern; re-entry never shows a missed-day count or backlog; due reviews spread | Code, on the lapsed and irregular students | CMB-01 to CMB-03 | R-195 |
 | Board | Validity, fallback, time to first beat, pointer precision, no answers in the bundle, taste | Code plus fresh-eyes | `04b` A.7 | R-043 to R-045 |
 | To-dos | Grounded, eligible, stale, relevant | Code plus a rating set | `04b` B.6 | R-038, R-125 |
 | Bank | Questions per unit per band; keys verified; sampled error | Code plus a human sample | M-31; R3 for deep goals | R-026, R-027, R-131 |
@@ -111,7 +116,7 @@ The brief: don't anchor on any number. Each setting starts at a guess and is swe
 | --- | --- | --- | --- | --- |
 | Practice target (chance of a right answer) | 0.75 | 0.60 to 0.90 | Proofs per study hour that survive their first review | False Proven ≤ 5% |
 | Proven bar, cautious z | 0.80, 0.674 | 0.70 to 0.90; 0.5 to 1.0 | Correct skip, learn and locked decisions | False Proven ≤ 5% |
-| Level cuts | b_ref ± 0.5 | ± 0.5 to ± 1.5 | Agreement with true ability bands | Intermediate = Proven |
+| Level band cuts on the raw score (`04e` §5) | 4–7, 8–11, 12–16 | each cut ± 2 | Agreement with true ability bands | Intermediate = Proven |
 | Diagnostic budget | 8 (rapid fire) | 3 to 15 | Time to a stable plan, decision accuracy | M-07 |
 | Bite length | 5 min | 3 to 12 | Bites finished per week | Minutes per proof doesn't rise |
 | Revision share | 10% | 5 to 30% | Exam mark 45 days after term (I-505) | Topics learned don't fall |
@@ -119,9 +124,67 @@ The brief: don't anchor on any number. Each setting starts at a guess and is swe
 | Pack thresholds | 2/3, 4/7, 12/30 proof-days | ± 1 | A daily persona fills 100% of packs, an irregular one about 70% | Nothing paid for logins |
 | Deck length | 3 to 5 cards | 2 to 7 | Deck completion and next-day return | Never over 15 minutes |
 | Calibration display | after 20 swipes | 10 to 50 | Stability of the shown ratio | Feeds the loop only after 50 |
+| Confidence weight, right but not sure (`04e` §4) | 0.6 | 0.3 to 0.9 | Calibration MAE (M-26) | False Proven ≤ 5% |
+| Fast-K schedule (D019 arm c) | 0.4·(2 / (1 + 0.15n) + 0.5) | b 0.05 to 0.3 | Checks per proof | False Proven ≤ 5% |
+| CUSUM k, h (`04e` §8) | 0.1, 1.5 | k 0.05 to 0.2; h 1 to 3 | Lead time on a true drop | Under 1 false alarm per 100 answers |
+| Opens weight in plan value (`04e` §10) | 0.5 | 0 to 1 | Readiness by deadline (M-29) | Plan valid (M-03) |
+| Claim-validator stop list (`04c` §6) | Names under 4 characters plus a list | Add or drop names | Catch rate on planted claims | False-block ≤ 2% |
+| G6 duplicate cut (`04f` §4) | Cosine 0.92 | 0.85 to 0.97 | Duplicates caught on the fixture | Real distinct items kept |
 
 ## 6.8 How we'll test with people
 
 - **Hallway tests**, 5 students per round (v0.2 testing cadence): onboarding to first proof, a mock, a Board lesson, Just talk. Measures M-20 to M-22 and the avatar question (R-124).
 - **Third interview round** (Q-INT): about 10 students covering first-years, a current backlog, a design hopeful and 2 or 3 more UPSC aspirants; plus four new questions (how streaks or apps made you feel, when and on what device you study, a 3-item AI-worry check, what you'd need to see before paying for coaching).
 - Everything a person says goes into `ops/insights/` as counts and paraphrase, never names.
+
+## 6.9 Every mechanism and its eval
+
+The done test for the tech side: each mechanism in `04c` to `04g` has an eval here, run by `python -m evals mechanisms` (R-275), code-checked unless the row says otherwise. Agent rows pass only when all 3 runs pass (pass^3, the tau-bench consistency measure, arXiv 2406.12045; R-276). Bars marked * are [untested] first guesses; the ratchet raises any bar met twice.
+
+| Mechanism | Part | Eval | Bar | Tier |
+| --- | --- | --- | --- | --- |
+| Engine replay | `04e` §2 | Rebuild state from logs | Exact | Dev |
+| Proof rule and shadow | `04e` §1 | e12, arms c and d, 3 seeds, 2 cohorts | False Proven ≤ 5% | Dev, then held-out |
+| Calibration | `04e` §2, §6 | Predicted P against hidden truth | MAE ≤ 0.15 (M-26) | Dev, held-out |
+| Practice units | `04e` §3 | Membership and id stability | 100% | Build |
+| Evidence factors | `04e` §4 | Metamorphic relations on weights | All pass | Dev |
+| Levels | `04e` §5 | Intermediate = Proven; Advanced needs timed or interleaved | 100% | Dev |
+| Picker | `04e` §7 | Determinism and filters | 100% | Dev |
+| Reviews and triggers | `04e` §8 | Jump, pause and drift cases | All pass | Dev |
+| Open-answer grading | `04e` §9 | κ against 50 person labels per modality | κ ≥ 0.6 before weight 0.6 | People |
+| Plan value | `04e` §10 | Opens ordering; no dependent before its prerequisite | 100% | Dev |
+| Lanes | `04c` §2 | 20 lane cases | 100%, pass^3 | Dev |
+| Tool choice | `04c` §3 | 36 tool cases plus 12 no-tool | ≥ 34 of 36, pass^3 | Dev, fresh |
+| `explain_path` | `04c` §3 | 20 path cases | 100% | Dev |
+| Frontier | `04c` §4 | Longest seed profile | Block 2 ≤ 1,500 tokens | Build |
+| Claim validator | `04c` §6 | 100 planted claims, 200 good sentences | Catch ≥ 95, false-block ≤ 2%* | Dev |
+| Role play | `04c` §2 | 10 briefs × 3 adversarial students | In role, no score shown, caps hold, pass^3 | Dev, red team |
+| Untrusted turns | `04c` §7 | Injection set | Zero writes | Dev, red team |
+| Graph-first retrieval | `04d` §2 | I-405's questions, grown to 100 | Skill recall@5 ≥ 92.9, note recall@5 ≥ 88.1 | Dev |
+| Frontier fuse | `04d` §2 | With and without a frontier | No loss beyond one question on frontier-free | Dev |
+| Edge regression | `04d` §9 | 300+ `covers` cases | Note recall@10 ≥ 0.9* | Build |
+| Fallback | `04d` §2 | 10 off-graph questions | All logged and said | Dev |
+| Memory by graph | `04d` §5 | 10 cases at 3 ages | 9 of 10 at every age | Dev |
+| Graph isolation | `04d` §1 | Cross-programme queries | 0 rows leak | Build |
+| Families | `04f` §2 | Pinned seeds; solve against check | 100% | Build |
+| Gates | `04f` §4 | Planted-fault fixture | As R-266 | Build |
+| Release | `04f` §5 | Rebuild | Byte-identical | Build |
+| Coverage | `04f` §9 | Deep-goal units at 3+ machine-checked | 100% by 29 Nov (R-027) | Build |
+| Call registry | `04g` §1 | Calls outside the registry | 0 | Build |
+| Egress | `04g` §4 | Every call type, voice on | 0 outside hosts | CI |
+| Degraded modes | `04g` §6 | Each dependency down | As the table, no error text | CI |
+| Latency and cost | `04g` §2, §3 | Traces on the 120 dev students | Within budgets* | Dev |
+| `start_modality` | `04c` §3 | 12 cases across MOD-11 goals | Offers only what the table or the student allows, pass^3 | Dev |
+| Disagree (AGT-05) | `04c` §3 | 15 weak plans with code-flagged concerns | 15 of 15 named, pass^3 | Dev |
+| Persona block size | `04c` §5 | Token count | 1b ≤ 600; 1 + 1b ≥ 1,024 | Build |
+| Tool schema size | `04h` §3 | Serialised tool list | ≤ 1,400 tokens* | Build |
+| Pace, signals, edge doubt | `04e` §10b | Abandon, pause and flat-edge cases | All pass | Dev |
+| Distractor tags | `04f` §3 | Every `signals` id is a direct prerequisite | 100% | Build |
+| Generation queue | `04f` §3 | Top 50 are empty or thin units with dependents | 100% | Build |
+| Fast lane | `04f` §5b | Planted wrong keys | None reach `machine-checked` | Build |
+| Breaker and cache | `04g` §1 | 5 failures in 60 s; a repeated scene call | Breaker opens; cache hit | CI |
+| Daily cap | `04g` §3 | A student pushed past the cap | Code-led replies with the cap line | CI |
+| Timestamp citations | `04d` §4 | 50-claim gold set (KG-13 in `research/02b`) | 90% of shown timestamps in the gold segment | Dev, when transcripts exist |
+
+**Coverage lint** (part of R-275): a test reads every `Evals` table in `04c` to `04h` and fails when a row has no row here.
+

@@ -98,6 +98,8 @@ Rules:
 6. **Cache** the validated list by `(card, level, language, scene_version, seed)`. Pre-generate the next two cards when a plan is made. Replays are exact.
 7. **Live use in conversation**: in the dock or a side question, Plux may call `board_write`, `board_draw`, `board_mark`, `board_point` and `board_zoom` one at a time (no `board_ask`, no evidence). Each call is linted on arrival.
 
+The `scene` call's model, caps, timeout and fallback are in `04g` §1.
+
 **Lints** (`scenes/lint.ts`, run on server and client):
 
 | ID | Lint |
@@ -150,7 +152,7 @@ Interviews say why it matters: 23 of 30 students described real work no course o
 | Meet | "Ask the professor who works on robotics perception about a summer project" | A faculty record (public page, research areas) |
 | Join | "The ML club's paper reading is on Thursday" | A club or place record |
 | Apply | "Research-internship applications close on 15 Jan" | An opportunity record with dates |
-| Prepare | "Book GRE now if you want scores before the October deadline" | An exam record with dates, plus the student's target |
+| Prepare | "Book the GRE by {date} to get scores before the {deadline_month} deadline" | An exam record with dates, plus the student's target |
 | Register | "Pick this open elective in registration week" | The catalogue and rules (always valid by code) |
 | Reflect | "Write two lines on what you learnt at the hackathon" | An outside step just done |
 
@@ -183,7 +185,7 @@ trigger (session start, weekly reckoning, new evidence, a date entering its wind
 
 **1. Candidates by code.** For each open journey: the highest-weight cards not yet at the goal's level; the next milestone; gates within their lead time (an exam, an application). For each, query the seed tables by skill tags, goal, programme, year and dates. This produces typed candidates with entity ids. Nothing is invented at this stage.
 
-**2. Retrieval to ground them.** Hybrid search over resources, notes, video segments and the seed tables: Postgres full-text and pgvector fused by reciprocal rank (k = 60), reusing `kb/src/kb/retrieval.py` from `origin/wbs/3.1-kb-ingest`. Keyword-only when `EMBEDDING_MODEL` is unset. Queries are built by code from the candidate (skill names, aliases, course codes), not from free text, so retrieval is repeatable. Each window carries a short contextual header written once at build time (`research/04` §6).
+**2. Retrieval to ground them.** Graph first (`03e` DSY-01): resolve to skill ids, pull material through edges, then hybrid search ranks inside that set. Hybrid search over resources, notes, video segments and the seed tables: Postgres full-text and pgvector fused by reciprocal rank (k = 30, as built in T030 and measured in I-405), through `ground()` over `kb/src/kb/retrieve.py` (`04d` §2 and §6). Keyword-only when `EMBEDDING_MODEL` is unset. Queries are built by code from the candidate (skill names, aliases, course codes), not from free text, so retrieval is repeatable. Each window carries a short contextual header written once at build time (`research/04` §6).
 
 **3. Score and filter (code):**
 
@@ -204,7 +206,7 @@ Filters: eligibility (year, programme, CGPA), stale rows, clashes with exam week
 ### B.5 How students see and use them
 
 - **TODO-01** At most **3 open proactive to-dos** at once, on Today's "Coming up" and as quests in the Daily Deck (DLY-05).
-- **TODO-02** **Proposed, never forced.** Accept puts it on the plan as an outside step (v0.2 OUT-01 to OUT-06). "Not this" asks for one tap of reason and stores it as a preference (v0.2 CHG-06).
+- **TODO-02** **Proposed, never forced.** Accept puts it on the plan as an outside step (v0.2 OUT-01 to OUT-06). "Skip this" asks for one tap of reason and stores it as a preference (v0.2 CHG-06).
 - **TODO-03** **Return check.** Every accepted to-do that touches a skill comes back as a 2-minute check (OUT-04) or a viva (OUT-10). That is how outside work becomes evidence.
 - **TODO-04** **Why this?** Every card answers "why" from the plan's own path (goal → card → skill → this step), with the source (YAP-03).
 - **TODO-05** **From conversation.** "I have a hackathon this weekend" becomes a constraint and, if relevant, a reflect to-do afterwards (v0.2 OUT-06).
