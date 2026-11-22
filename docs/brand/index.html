@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plux brand assets</title>
+<style>
+@font-face { font-family: "AlloText"; src: url(fonts/Allo-Text-14-420-40.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "AlloText"; src: url(fonts/Allo-Label-14-640-60.woff2) format("woff2"); font-weight: 700; }
+:root { --ground:#181410; --ink:#2a2016; --paper:#f6f0e4; --accent:#e6d6bb; --amber:#d8a25e; --line:#3a2f24; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--ground); color:var(--paper); font-family:"AlloText"; font-size:15px; line-height:1.5; }
+header, main { max-width:1280px; margin:0 auto; padding:0 24px; }
+header { padding-top:48px; padding-bottom:24px; }
+h1 { font-weight:700; font-size:32px; margin:0 0 8px; letter-spacing:-0.01em; }
+h2 { font-weight:700; font-size:20px; margin:48px 0 16px; }
+h3 { font-weight:700; font-size:15px; margin:0 0 6px; }
+p { margin:0 0 6px; color:var(--accent); max-width:72ch; }
+b { color:var(--paper); font-weight:700; }
+a { color:var(--amber); }
+.dim { color:#8a7a66; }
+.grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; }
+.card { background:#201a14; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.card.wide { grid-column:1 / -1; }
+.stage { background:#100c09; display:flex; align-items:center; justify-content:center; min-height:220px; padding:24px; }
+.stage img.fit { max-width:100%; max-height:520px; height:auto; display:block; }
+.stage.dual { padding:0; display:grid; grid-template-columns:1fr; }
+.half { display:flex; align-items:center; justify-content:center; padding:24px; }
+.half img { width:100%; max-width:300px; }
+.half.sky { background:linear-gradient(#120e0a 0%, #2e241a 50%, #6a5540 100%); }
+.half.paper { background:var(--paper); }
+.fav { display:flex; gap:32px; align-items:end; }
+.fav .nn { image-rendering:pixelated; }
+.icons { display:flex; gap:32px; align-items:end; }
+.meta { padding:16px 18px 18px; }
+.files { font-size:13px; }
+.rules li { color:var(--accent); margin-bottom:6px; }
+.ba img { max-width:100%; border-radius:10px; }
+@media (max-width: 860px) { .grid { grid-template-columns:1fr; } }
+</style></head><body>
+<header>
+<h1>Plux brand assets</h1>
+<p>Every file sits on the surface it was made for. Click a file name to open it. SVGs are vector (the mascot was traced from the 680 px cap; the type is Allo outlines). PNGs are 2× unless a fixed size is named.</p>
+</header>
+<main>
+<h2>The tassel fix</h2>
+<div class="ba"><img src="png/tassel_before_after.png" alt="Before: a cream wedge where the thread meets the brim. After: one solid amber shape." width="560"></div>
+<p>Left, the old file: the amber started at a flat cut 10 px below where the thread leaves the brim, so a cream wedge sat on top of the thread. Right: the cap is now vector, the tassel is one amber shape that runs under the brim, and the brim edge covers the join.</p>
+
+<h2>Spacing rules</h2>
+<ul class="rules">
+<li><b>Unit e</b> = the mascot's eye height = 92 source px = 0.168 of the mascot's width.</li>
+<li><b>Gap</b> from the brim tip to the opening brace = 2e (0.335 of the mascot's width). Same as the reference.</li>
+<li><b>Vertical</b>: the wordmark's x-height band is centred on the face window. The braces then centre on the mascot's box within 0.5 % of its height.</li>
+<li><b>Clear space</b>: 2e recommended, 1e minimum, measured from the lockup's box (cap top, descender of the p, brim tip, closing brace).</li>
+<li><b>Stacked</b>: wordmark at 62.5 % of the horizontal size, centred on the head; 1e from chin to brace top.</li>
+<li><b>Contrast on the gradient</b>: every mark stays above the beige end. At the lowest brace, amber is 4.2:1 (01), 4.0:1 (04), 4.8:1 (09).</li>
+</ul>
+
+<h2>Assets</h2>
+<div class="grid">
+<article class="card wide" id="01_logotype_gradient">
+  <div class="stage"><img src="svg/01_logotype_gradient.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>01_logotype_gradient</h3>
+  <p><b>Surface</b> walnut gradient. <b>Colour</b> cream #f6f0e4 mascot and word, amber #d8a25e tassel and braces, face knocked out to the gradient.</p>
+  <p><b>Layout</b> Horizontal. Lockup 1084 px wide, centred at x 50 %, y 41 %. Gap brim tip to brace = 2 eye heights = 0.335 of mascot width.</p>
+  <p><b>Measured clear space</b> 516 px (at the PNG's size) = 0.85 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/01_logotype_gradient.svg">01_logotype_gradient.svg</a> · <a href="png/01_logotype_gradient.png">01_logotype_gradient.png</a> <span class="dim">3200×2000</span></p></div>
+</article><article class="card wide" id="02_logotype_paper">
+  <div class="stage"><img src="svg/02_logotype_paper.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>02_logotype_paper</h3>
+  <p><b>Surface</b> paper #f6f0e4. <b>Colour</b> mascot #21180f, word ink #2a2016, amber tassel and braces, face knocked out to paper.</p>
+  <p><b>Layout</b> Horizontal, same geometry as 01. Clear space 2 eye heights (0.335 of mascot width) on every side; this is the artboard edge.</p>
+  <p><b>Measured clear space</b> 252 px (at the PNG's size) = 0.33 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/02_logotype_paper.svg">02_logotype_paper.svg</a> · <a href="png/02_logotype_paper.png">02_logotype_paper.png</a> <span class="dim">3200×1152</span></p></div>
+</article><article class="card wide" id="03_logotype_mono_dark">
+  <div class="stage"><img src="svg/03_logotype_mono_dark.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>03_logotype_mono_dark</h3>
+  <p><b>Surface</b> cream #f6f0e4 on ground #181410. <b>Colour</b> cream #f6f0e4 on ground #181410; face knocked out.</p>
+  <p><b>Layout</b> Horizontal, one colour. The mascot is the one-piece silhouette (tassel joined, no seam). Clear space 2 eye heights.</p>
+  <p><b>Measured clear space</b> 252 px (at the PNG's size), from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/03_logotype_mono_dark.svg">03_logotype_mono_dark.svg</a> · <a href="png/03_logotype_mono_dark.png">03_logotype_mono_dark.png</a> <span class="dim">3200×1152</span></p></div>
+</article><article class="card wide" id="03_logotype_mono_light">
+  <div class="stage"><img src="svg/03_logotype_mono_light.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>03_logotype_mono_light</h3>
+  <p><b>Surface</b> ink #21180f on paper #f6f0e4. <b>Colour</b> ink #21180f on paper #f6f0e4; face knocked out.</p>
+  <p><b>Layout</b> Horizontal, one colour. The mascot is the one-piece silhouette (tassel joined, no seam). Clear space 2 eye heights.</p>
+  <p><b>Measured clear space</b> 252 px (at the PNG's size), from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/03_logotype_mono_light.svg">03_logotype_mono_light.svg</a> · <a href="png/03_logotype_mono_light.png">03_logotype_mono_light.png</a> <span class="dim">3200×1152</span></p></div>
+</article><article class="card" id="04_stacked_gradient">
+  <div class="stage"><img src="svg/04_stacked_gradient.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>04_stacked_gradient</h3>
+  <p><b>Surface</b> walnut gradient. <b>Colour</b> cream mascot and word, amber tassel and braces.</p>
+  <p><b>Layout</b> Stacked, centred on the head (x 340 in the source). Wordmark at 62.5 % of the horizontal size; mascot chin to brace top = 1 eye height (0.168 of mascot width).</p>
+  <p><b>Measured clear space</b> 232 px (at the PNG's size) = 0.31 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/04_stacked_gradient.svg">04_stacked_gradient.svg</a> · <a href="png/04_stacked_gradient.png">04_stacked_gradient.png</a> <span class="dim">2400×2400</span></p></div>
+</article><article class="card" id="04_stacked_paper">
+  <div class="stage"><img src="svg/04_stacked_paper.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>04_stacked_paper</h3>
+  <p><b>Surface</b> paper #f6f0e4. <b>Colour</b> ink mascot #21180f, ink word #2a2016, amber tassel and braces.</p>
+  <p><b>Layout</b> Stacked, centred on the head (x 340 in the source). Wordmark at 62.5 % of the horizontal size; mascot chin to brace top = 1 eye height (0.168 of mascot width).</p>
+  <p><b>Measured clear space</b> 440 px (at the PNG's size) = 0.44 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/04_stacked_paper.svg">04_stacked_paper.svg</a> · <a href="png/04_stacked_paper.png">04_stacked_paper.png</a> <span class="dim">2400×2400</span></p></div>
+</article><article class="card" id="05_wordmark_dark">
+  <div class="stage"><img src="svg/05_wordmark_dark.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>05_wordmark_dark</h3>
+  <p><b>Surface</b> cream word, amber braces on ground #181410. <b>Colour</b> cream word, amber braces on ground #181410.</p>
+  <p><b>Layout</b> Wordmark alone. Clear space = half the height of the &quot;l&quot; on every side (about 2 eye-height equivalents).</p>
+  <p><b>Measured clear space</b> 271 px (at the PNG's size), from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/05_wordmark_dark.svg">05_wordmark_dark.svg</a> · <a href="png/05_wordmark_dark.png">05_wordmark_dark.png</a> <span class="dim">2400×1238</span></p></div>
+</article><article class="card" id="05_wordmark_paper">
+  <div class="stage"><img src="svg/05_wordmark_paper.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>05_wordmark_paper</h3>
+  <p><b>Surface</b> ink #2a2016 word, amber braces on paper. <b>Colour</b> ink #2a2016 word, amber braces on paper.</p>
+  <p><b>Layout</b> Wordmark alone. Clear space = half the height of the &quot;l&quot; on every side (about 2 eye-height equivalents).</p>
+  <p><b>Measured clear space</b> 271 px (at the PNG's size), from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/05_wordmark_paper.svg">05_wordmark_paper.svg</a> · <a href="png/05_wordmark_paper.png">05_wordmark_paper.png</a> <span class="dim">2400×1238</span></p></div>
+</article><article class="card" id="06_mascot">
+  <div class="stage dual"><div class="half sky"><img src="svg/06_mascot.svg" alt=""></div></div>
+  <div class="meta"><h3>06_mascot</h3>
+  <p><b>Surface</b> transparent. <b>Colour</b> cream #f6f0e4 body and eyes, amber tassel, face and background transparent.</p>
+  <p><b>Layout</b> Mascot centred in a square with half an eye height (0.084 of its width) of padding.</p>
+  <p><b>Measured clear space</b> 92 px (at the PNG's size) = 0.08 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/06_mascot.svg">06_mascot.svg</a> · <a href="png/06_mascot.png">06_mascot.png</a> <span class="dim">1280×1280</span></p></div>
+</article><article class="card" id="06_mascot_ink">
+  <div class="stage dual"><div class="half paper"><img src="svg/06_mascot_ink.svg" alt=""></div></div>
+  <div class="meta"><h3>06_mascot_ink</h3>
+  <p><b>Surface</b> transparent. <b>Colour</b> ink #21180f body and eyes, amber tassel, transparent (for light surfaces).</p>
+  <p><b>Layout</b> Mascot centred in a square with half an eye height (0.084 of its width) of padding.</p>
+  <p><b>Measured clear space</b> 92 px (at the PNG's size) = 0.08 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/06_mascot_ink.svg">06_mascot_ink.svg</a> · <a href="png/06_mascot_ink.png">06_mascot_ink.png</a> <span class="dim">1280×1280</span></p></div>
+</article><article class="card" id="07_app_icon">
+  <div class="stage"><div class="icons"><img src="png/07_app_icon_1024.png" width="256" alt=""><img src="png/07_app_icon_180.png" width="60" alt=""></div></div>
+  <div class="meta"><h3>07_app_icon</h3>
+  <p><b>Surface</b> paper tile, rounded (r = 22.4 % of the side), transparent corners. <b>Colour</b> paper tile #f6f0e4, ink mascot #21180f, amber tassel, face knocked out to paper.</p>
+  <p><b>Layout</b> Mascot 70 % of the tile wide, its box centred at y 49 % (a touch above centre so the cap does not feel heavy). Edge to mascot = 15 % of the tile.</p>
+  <p><b>Measured clear space</b> 153 px (at the PNG's size) = 0.21 of the mascot's width, from the mark's nearest edge to the tile edge.</p>
+  <p class="files"><a href="svg/07_app_icon.svg">07_app_icon.svg</a> · <a href="png/07_app_icon_1024.png">07_app_icon_1024.png</a> <span class="dim">1024×1024</span> · <a href="png/07_app_icon_180.png">07_app_icon_180.png</a> <span class="dim">180×180</span></p></div>
+</article><article class="card" id="07_app_icon_fullbleed">
+  <div class="stage"><div class="icons"><img src="png/07_app_icon_fullbleed.png" width="256" alt=""><img src="png/07_app_icon_fullbleed.png" width="120" alt=""></div></div>
+  <div class="meta"><h3>07_app_icon_fullbleed</h3>
+  <p><b>Surface</b> paper square, full bleed (for iOS, which masks its own corners). <b>Colour</b> as 07.</p>
+  <p><b>Layout</b> Same as 07 without corners.</p>
+  <p><b>Measured clear space</b> 153 px (at the PNG's size) = 0.21 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/07_app_icon_fullbleed.svg">07_app_icon_fullbleed.svg</a> · <a href="png/07_app_icon_fullbleed.png">07_app_icon_fullbleed.png</a> <span class="dim">1024×1024</span></p></div>
+</article><article class="card" id="08_favicon_16">
+  <div class="stage"><div class="fav"><img src="png/08_favicon_16.png" width="16" height="16" alt="" class="px1"><img src="png/08_favicon_16.png" width="128" height="128" alt="" class="nn"></div></div>
+  <div class="meta"><h3>08_favicon_16</h3>
+  <p><b>Surface</b> paper tile, r 18 %. <b>Colour</b> paper tile, ink mascot, amber tassel, paper eyes on a filled ink face.</p>
+  <p><b>Layout</b> Mascot 92 % of the tile wide (the brim nearly touches the edges). At 16 px the face window is filled ink and the eyes turn paper: the 1 px ink ring around an open face turned to grey mush.</p>
+  <p><b>Measured clear space</b> 1 px (at the PNG's size) = 0.07 of the mascot's width, from the mark's nearest edge to the tile edge.</p>
+  <p class="files"><a href="svg/08_favicon_16.svg">08_favicon_16.svg</a> · <a href="png/08_favicon_16.png">08_favicon_16.png</a> <span class="dim">16×16</span></p></div>
+</article><article class="card" id="08_favicon_32">
+  <div class="stage"><div class="fav"><img src="png/08_favicon_32.png" width="32" height="32" alt="" class="px1"><img src="png/08_favicon_32.png" width="256" height="256" alt="" class="nn"></div></div>
+  <div class="meta"><h3>08_favicon_32</h3>
+  <p><b>Surface</b> paper tile, r 18 %. <b>Colour</b> paper tile, ink mascot, amber tassel.</p>
+  <p><b>Layout</b> Mascot 92 % of the tile wide (the brim nearly touches the edges). Same drawing as the app icon.</p>
+  <p><b>Measured clear space</b> 1 px (at the PNG's size) = 0.03 of the mascot's width, from the mark's nearest edge to the tile edge.</p>
+  <p class="files"><a href="svg/08_favicon_32.svg">08_favicon_32.svg</a> · <a href="png/08_favicon_32.png">08_favicon_32.png</a> <span class="dim">32×32</span></p></div>
+</article><article class="card" id="08_favicon_48">
+  <div class="stage"><div class="fav"><img src="png/08_favicon_48.png" width="48" height="48" alt="" class="px1"><img src="png/08_favicon_48.png" width="384" height="384" alt="" class="nn"></div></div>
+  <div class="meta"><h3>08_favicon_48</h3>
+  <p><b>Surface</b> paper tile, r 18 %. <b>Colour</b> paper tile, ink mascot, amber tassel.</p>
+  <p><b>Layout</b> Mascot 92 % of the tile wide (the brim nearly touches the edges). Same drawing as the app icon.</p>
+  <p><b>Measured clear space</b> 2 px (at the PNG's size) = 0.05 of the mascot's width, from the mark's nearest edge to the tile edge.</p>
+  <p class="files"><a href="svg/08_favicon_48.svg">08_favicon_48.svg</a> · <a href="png/08_favicon_48.png">08_favicon_48.png</a> <span class="dim">48×48</span></p></div>
+</article><article class="card wide" id="09_readme_banner">
+  <div class="stage"><img src="svg/09_readme_banner.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>09_readme_banner</h3>
+  <p><b>Surface</b> walnut gradient (spanning 1.5x the height). <b>Colour</b> as 01.</p>
+  <p><b>Layout</b> Horizontal lockup 180 px tall (749 px wide), centred both ways. Side space 2.03 mascot widths; top and bottom 110 px = 3.1 eye heights.</p>
+  <p><b>Measured clear space</b> 110 px (at the PNG's size) = 0.52 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/09_readme_banner.svg">09_readme_banner.svg</a> · <a href="png/09_readme_banner_1600.png">09_readme_banner_1600.png</a> <span class="dim">1600×400</span> · <a href="png/09_readme_banner_3200.png">09_readme_banner_3200.png</a> <span class="dim">3200×800</span></p></div>
+</article><article class="card" id="10_social_avatar">
+  <div class="stage"><img src="svg/10_social_avatar.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>10_social_avatar</h3>
+  <p><b>Surface</b> walnut gradient. <b>Colour</b> cream mascot, amber tassel, face knocked out to the gradient.</p>
+  <p><b>Layout</b> Mascot 62 % of the width, box centred at y 45 %. All of it sits inside the 80 % circle, so circle crops are safe.</p>
+  <p><b>Measured clear space</b> 97 px (at the PNG's size) = 0.31 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/10_social_avatar.svg">10_social_avatar.svg</a> · <a href="png/10_social_avatar_512.png">10_social_avatar_512.png</a> <span class="dim">512×512</span> · <a href="png/10_social_avatar_1024.png">10_social_avatar_1024.png</a> <span class="dim">1024×1024</span></p></div>
+</article><article class="card wide" id="11a_appbar_compact">
+  <div class="stage"><img src="svg/11a_appbar_compact.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>11a_appbar_compact</h3>
+  <p><b>Surface</b> ground #181410 bar, 56 px tall. <b>Colour</b> cream mascot and word, amber tassel.</p>
+  <p><b>Layout</b> Mascot 32 px tall, 16 px from the left edge. &quot;plux&quot; without braces, gap 1.5 eye heights (0.25 of mascot width). x-height centred on the face window, as in every lockup.</p>
+  <p><b>Measured clear space</b> 21 px (at the PNG's size) = 0.27 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/11a_appbar_compact.svg">11a_appbar_compact.svg</a> · <a href="png/11a_appbar_compact.png">11a_appbar_compact.png</a> <span class="dim">720×112</span> · <a href="png/11a_appbar_compact@3x.png">11a_appbar_compact@3x.png</a> <span class="dim">1080×168</span></p></div>
+</article><article class="card" id="11b_braced_mark">
+  <div class="stage"><img src="svg/11b_braced_mark.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>11b_braced_mark</h3>
+  <p><b>Surface</b> ground #181410. <b>Colour</b> cream mascot, amber tassel and braces.</p>
+  <p><b>Layout</b> Braces drawn at the mascot box height, 0.75 eye heights from the brim tips. Mark 80 % of the square wide.</p>
+  <p><b>Measured clear space</b> 102 px (at the PNG's size) = 0.22 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/11b_braced_mark.svg">11b_braced_mark.svg</a> · <a href="png/11b_braced_mark_1024.png">11b_braced_mark_1024.png</a> <span class="dim">1024×1024</span> · <a href="png/11b_braced_mark_512.png">11b_braced_mark_512.png</a> <span class="dim">512×512</span></p></div>
+</article><article class="card wide" id="11c_tile_lockup">
+  <div class="stage"><img src="svg/11c_tile_lockup.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>11c_tile_lockup</h3>
+  <p><b>Surface</b> ground #181410. <b>Colour</b> paper tile with ink mascot and amber tassel; cream word, amber braces.</p>
+  <p><b>Layout</b> App-icon tile plus wordmark. Word box 62 % of the tile height, centred on the tile; tile to brace gap = 15 % of the tile (the same as the tile&#x27;s inner margin).</p>
+  <p><b>Measured clear space</b> 242 px (at the PNG's size) = 0.36 of the mascot's width, from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/11c_tile_lockup.svg">11c_tile_lockup.svg</a> · <a href="png/11c_tile_lockup.png">11c_tile_lockup.png</a> <span class="dim">3200×1452</span></p></div>
+</article><article class="card wide" id="00_spacing_spec">
+  <div class="stage"><img src="svg/00_spacing_spec.svg" alt="" class="fit"></div>
+  <div class="meta"><h3>00_spacing_spec</h3>
+  <p><b>Surface</b> ground #181410. <b>Colour</b> guides only.</p>
+  <p><b>Layout</b> Amber dashed box: recommended clear space, 2 eye heights. Faint dotted box: minimum, 1 eye height. Blue lines: face centre, x-height and baseline. Blue bar: the 2-eye-height gap. Amber square: one eye height.</p>
+  <p><b>Measured clear space</b> 51 px (at the PNG's size), from the mark's nearest edge to the artboard edge.</p>
+  <p class="files"><a href="svg/00_spacing_spec.svg">00_spacing_spec.svg</a> · <a href="png/00_spacing_spec.png">00_spacing_spec.png</a> <span class="dim">3200×1220</span></p></div>
+</article>
+</div>
+<h2>Wordmark at wght 756, ROND 71</h2>
+<p>The original logo's wordmark fits Allo opsz 14, wght 756, ROND 71 best (mean overlap 0.996 for p, l, u and x; 760/75 scores 0.987). The set above uses 760/75. Side by side:</p>
+<div class="ba"><img src="wordmark_756_71/compare_current_vs_756_71.png" alt="Current 760/75 wordmark above the 756/71 variant" width="1000"></div>
+<p class="files"><a href="wordmark_756_71/wordmark_756_71_gradient.svg">wordmark_756_71_gradient.svg</a> · <a href="wordmark_756_71/wordmark_756_71_gradient.png">wordmark_756_71_gradient.png</a> <span class="dim">3200×1600</span></p>
+<p style="margin:48px 0">Favicons also come as one <a href="png/favicon.ico">favicon.ico</a> (16, 32, 48) and a scalable <a href="svg/08_favicon.svg">08_favicon.svg</a>.</p>
+</main></body></html>
