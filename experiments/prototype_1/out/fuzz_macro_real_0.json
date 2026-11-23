@@ -1,0 +1,52 @@
+{
+ "world": "real",
+ "seed": 0,
+ "cases": 15,
+ "slowest": [
+  {
+   "idx": 14,
+   "ms": 104307,
+   "outcome": "INFEASIBLE_RELAXED",
+   "requests": 1
+  },
+  {
+   "idx": 10,
+   "ms": 1233,
+   "outcome": "INFEASIBLE_RELAXED",
+   "requests": 3
+  },
+  {
+   "idx": 8,
+   "ms": 1226,
+   "outcome": "INFEASIBLE_RELAXED",
+   "requests": 2
+  },
+  {
+   "idx": 4,
+   "ms": 1069,
+   "outcome": "INFEASIBLE_RELAXED",
+   "requests": 2
+  },
+  {
+   "idx": 5,
+   "ms": 495,
+   "outcome": "INFEASIBLE_RELAXED",
+   "requests": 2
+  }
+ ],
+ "outcomes": {
+  "INFEASIBLE_RELAXED": 8,
+  "OK": 7
+ },
+ "cases_with_a_problem": 0,
+ "violation_rate": 0.0,
+ "planted_cases": 4,
+ "planted_found": 4,
+ "ms": {
+  "p50": 7.1,
+  "p99": 1232.6,
+  "max": 104307.4
+ },
+ "minimality_check_skipped": 4,
+ "failures": []
+}

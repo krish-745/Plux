@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "harness": "sim-1@47df556",
-  "engine": "b928b39"
+  "harness": "sim-1@unknown",
+  "engine": "11bb740"
  },
  "start": 0.85,
  "days": 120,
@@ -37,50 +37,6 @@
       "retained": 0.4338800705467372,
       "days_under": 67.93439153439154
      }
-    },
-    "2": {
-     "fixed": {
-      "reviews_per_card": 40.91005291005291,
-      "retained": 0.10811287477954144,
-      "days_under": 107.02645502645503
-     },
-     "sm2": {
-      "reviews_per_card": 47.096296296296295,
-      "retained": 0.1048589065255732,
-      "days_under": 107.41693121693122
-     },
-     "fsrs": {
-      "reviews_per_card": 49.356613756613754,
-      "retained": 0.11335097001763668,
-      "days_under": 106.39788359788359
-     },
-     "hlr": {
-      "reviews_per_card": 120,
-      "retained": 0.43229276895943564,
-      "days_under": 68.12486772486773
-     }
-    },
-    "3": {
-     "fixed": {
-      "reviews_per_card": 41.46137566137566,
-      "retained": 0.10849206349206349,
-      "days_under": 106.98095238095237
-     },
-     "sm2": {
-      "reviews_per_card": 47.75661375661376,
-      "retained": 0.10540564373897707,
-      "days_under": 107.35132275132275
-     },
-     "fsrs": {
-      "reviews_per_card": 51.70582010582011,
-      "retained": 0.11184303350970018,
-      "days_under": 106.57883597883598
-     },
-     "hlr": {
-      "reviews_per_card": 120,
-      "retained": 0.4374514991181658,
-      "days_under": 67.5058201058201
-     }
     }
    }
   },
@@ -114,50 +70,6 @@
       "reviews_per_card": 120,
       "retained": 0.23062610229276895,
       "days_under": 92.32486772486773
-     }
-    },
-    "2": {
-     "fixed": {
-      "reviews_per_card": 45.98835978835979,
-      "retained": 0.07888888888888888,
-      "days_under": 110.53333333333333
-     },
-     "sm2": {
-      "reviews_per_card": 52.85079365079365,
-      "retained": 0.07900352733686067,
-      "days_under": 110.51957671957672
-     },
-     "fsrs": {
-      "reviews_per_card": 53.7978835978836,
-      "retained": 0.0797442680776014,
-      "days_under": 110.43068783068783
-     },
-     "hlr": {
-      "reviews_per_card": 120,
-      "retained": 0.23222222222222222,
-      "days_under": 92.13333333333334
-     }
-    },
-    "3": {
-     "fixed": {
-      "reviews_per_card": 47.06560846560846,
-      "retained": 0.07890652557319223,
-      "days_under": 110.53121693121693
-     },
-     "sm2": {
-      "reviews_per_card": 53.79153439153439,
-      "retained": 0.07895943562610229,
-      "days_under": 110.52486772486772
-     },
-     "fsrs": {
-      "reviews_per_card": 56.13650793650794,
-      "retained": 0.08097883597883598,
-      "days_under": 110.28253968253968
-     },
-     "hlr": {
-      "reviews_per_card": 120,
-      "retained": 0.2320458553791887,
-      "days_under": 92.15449735449735
      }
     }
    }
@@ -193,50 +105,6 @@
       "retained": 0.7368165784832451,
       "days_under": 31.582010582010582
      }
-    },
-    "2": {
-     "fixed": {
-      "reviews_per_card": 11.228571428571428,
-      "retained": 0.8532716049382716,
-      "days_under": 17.607407407407408
-     },
-     "sm2": {
-      "reviews_per_card": 13.132275132275133,
-      "retained": 0.6282539682539683,
-      "days_under": 44.60952380952381
-     },
-     "fsrs": {
-      "reviews_per_card": 16.79153439153439,
-      "retained": 0.44375661375661374,
-      "days_under": 66.74920634920635
-     },
-     "hlr": {
-      "reviews_per_card": 30.024338624338625,
-      "retained": 0.7399470899470899,
-      "days_under": 31.206349206349206
-     }
-    },
-    "3": {
-     "fixed": {
-      "reviews_per_card": 11.307936507936509,
-      "retained": 0.8427248677248678,
-      "days_under": 18.873015873015873
-     },
-     "sm2": {
-      "reviews_per_card": 13.02010582010582,
-      "retained": 0.6432010582010582,
-      "days_under": 42.81587301587302
-     },
-     "fsrs": {
-      "reviews_per_card": 17.276190476190475,
-      "retained": 0.44537037037037036,
-      "days_under": 66.55555555555556
-     },
-     "hlr": {
-      "reviews_per_card": 30.014814814814816,
-      "retained": 0.7364902998236331,
-      "days_under": 31.62116402116402
-     }
     }
    }
   },
@@ -270,50 +138,6 @@
       "reviews_per_card": 47.2984126984127,
       "retained": 0.8397707231040564,
       "days_under": 19.227513227513228
-     }
-    },
-    "2": {
-     "fixed": {
-      "reviews_per_card": 12.871957671957672,
-      "retained": 0.6488888888888888,
-      "days_under": 42.13333333333333
-     },
-     "sm2": {
-      "reviews_per_card": 15.838095238095239,
-      "retained": 0.4836067019400353,
-      "days_under": 61.96719576719577
-     },
-     "fsrs": {
-      "reviews_per_card": 20.00952380952381,
-      "retained": 0.3628218694885362,
-      "days_under": 76.46137566137565
-     },
-     "hlr": {
-      "reviews_per_card": 46.81375661375662,
-      "retained": 0.8416931216931217,
-      "days_under": 18.996825396825397
-     }
-    },
-    "3": {
-     "fixed": {
-      "reviews_per_card": 13.011640211640211,
-      "retained": 0.6561552028218695,
-      "days_under": 41.26137566137566
-     },
-     "sm2": {
-      "reviews_per_card": 15.839153439153439,
-      "retained": 0.4997442680776014,
-      "days_under": 60.03068783068783
-     },
-     "fsrs": {
-      "reviews_per_card": 21.164021164021165,
-      "retained": 0.37549382716049384,
-      "days_under": 74.94074074074074
-     },
-     "hlr": {
-      "reviews_per_card": 47.03386243386243,
-      "retained": 0.8398853615520282,
-      "days_under": 19.213756613756615
      }
     }
    }

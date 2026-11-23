@@ -1,0 +1,19 @@
+{
+ "world": "mock",
+ "seed": 1,
+ "cases": 5000,
+ "outcomes": {
+  "INFEASIBLE_RELAXED": 2495,
+  "OK": 2505
+ },
+ "cases_with_a_problem": 0,
+ "violation_rate": 0.0,
+ "planted_cases": 919,
+ "planted_found": 919,
+ "ms": {
+  "p50": 0.9,
+  "p99": 8.4,
+  "max": 31.2
+ },
+ "failures": []
+}

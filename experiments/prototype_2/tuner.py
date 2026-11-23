@@ -7,6 +7,7 @@
 3. engine/fsrs.py fit_pooled fits the weights on the fit group, starting from the active set.
 4. engine/fsrs.py adopt_if_better compares on the held-out group: the fit goes live (a new active row in
    p2_fsrs_params) only if it beats both the active weights and the review ladder.
+   Cards a finished course started are left out (ONBOARDING.md 4.5).
 5. Then each student's stability scale (engine/personal.py) is fitted against the weights now active.
 Below `tune_min_reviews` reviews it does nothing.
 """
@@ -32,10 +33,16 @@ def held_out(student_id: str, share: float) -> bool:
 
 
 def histories(conn: psycopg.Connection) -> dict[str, list[list[Review]]]:
-    """student -> that student's cards, each a time-ordered list of reviews."""
+    """student -> that student's cards, each a time-ordered list of reviews. A card a finished course started
+    (ONBOARDING.md 4.5) is left out: its first logged review is not the card's start, which FSRS's fit assumes."""
     cards: dict[tuple[str, str], list[Review]] = defaultdict(list)
-    for student, skill, at, passed, grade, event_id in store.review_rows(conn):
+    from_course: set[tuple[str, str]] = set()
+    for student, skill, at, passed, grade, event_id, course in store.review_rows(conn):
+        if course:
+            from_course.add((student, skill))
         cards[(student, skill)].append(Review(at, passed, "answer", grade, event_id))
+    for k in from_course:
+        del cards[k]
     out: dict[str, list[list[Review]]] = defaultdict(list)
     for (student, _), h in sorted(cards.items()):
         out[student].append(h)

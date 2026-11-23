@@ -121,3 +121,56 @@ CREATE TABLE IF NOT EXISTS p2_item_param (
     n_answers   integer NOT NULL,
     PRIMARY KEY (version, question_id)
 );
+
+-- ---------------------------------------------------------------------------------------------- onboarding (ONBOARDING.md 2)
+-- Raw facts with their source, never computed guesses, each stamped with when we learned it: a starting guess uses only
+-- facts recorded by the moment it is worked out, so replay stays exact when Stage B adds facts later.
+
+ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'record'
+    CHECK (source IN ('record', 'you_said'));
+ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS recorded_at timestamptz;  -- NULL: known from completed_at on
+
+-- Append-only: the latest row recorded by a moment is the profile at that moment.
+CREATE TABLE IF NOT EXISTS p2_student_profile (
+    student_id      text NOT NULL REFERENCES p2_student (student_id) ON DELETE CASCADE,
+    recorded_at     timestamptz NOT NULL,
+    programme       text,                      -- kg_courses.programmes key: cse, aids, me
+    year            smallint CHECK (year BETWEEN 1 AND 6),
+    semester        smallint CHECK (semester BETWEEN 1 AND 12),
+    not_passed      text[] NOT NULL DEFAULT '{}',  -- earlier compulsory courses the student says they have not passed
+    hours_per_week  real CHECK (hours_per_week >= 0),
+    session_minutes real CHECK (session_minutes >= 0),
+    constraints     jsonb NOT NULL DEFAULT '{}',   -- for the planner only; never touches mastery
+    source          text NOT NULL DEFAULT 'you_said',
+    PRIMARY KEY (student_id, recorded_at)
+);
+
+-- Append-only: the latest row per goal recorded by a moment says whether it is a goal then.
+CREATE TABLE IF NOT EXISTS p2_goal (
+    student_id  text NOT NULL REFERENCES p2_student (student_id) ON DELETE CASCADE,
+    goal_id     text NOT NULL,
+    recorded_at timestamptz NOT NULL,
+    active      boolean NOT NULL DEFAULT true,
+    is_leading  boolean NOT NULL DEFAULT false,
+    source      text NOT NULL DEFAULT 'you_said',
+    PRIMARY KEY (student_id, goal_id, recorded_at)
+);
+
+-- Append-only: the latest row per target (a skill or a course) recorded by a moment is the claim then.
+CREATE TABLE IF NOT EXISTS p2_claim (
+    student_id  text NOT NULL REFERENCES p2_student (student_id) ON DELETE CASCADE,
+    target_id   text NOT NULL,
+    recorded_at timestamptz NOT NULL,
+    level       text NOT NULL CHECK (level IN ('confident', 'rusty', 'never', 'withdrawn')),
+    source      text NOT NULL DEFAULT 'you_said',
+    PRIMARY KEY (student_id, target_id, recorded_at)
+);
+
+ALTER TABLE p2_answer_log ADD COLUMN IF NOT EXISTS context text NOT NULL DEFAULT 'practice'
+    CHECK (context IN ('practice', 'onboarding'));
+-- True on the first answer of a card a finished course started (ONBOARDING.md 4.5): the tuner leaves those cards out.
+ALTER TABLE p2_answer_log ADD COLUMN IF NOT EXISTS fsrs_from_course boolean NOT NULL DEFAULT false;
+CREATE INDEX IF NOT EXISTS p2_answer_log_onboarding ON p2_answer_log (student_id, id) WHERE context = 'onboarding';
+-- Spreading reads y, weight, b and c back from the log, and replay must match live exactly: keep them at full precision.
+ALTER TABLE p2_answer_log ALTER COLUMN y TYPE double precision, ALTER COLUMN weight TYPE double precision,
+    ALTER COLUMN a TYPE double precision, ALTER COLUMN b TYPE double precision, ALTER COLUMN c TYPE double precision;

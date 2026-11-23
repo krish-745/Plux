@@ -1,0 +1,9 @@
+**/__pycache__/**
+__pycache__
+*.pyc
+**/*.pyc
+*.egg-info/**
+funda_planner.egg-info/**
+funda.db
+experiments/synth_e2e/**
+kg/**

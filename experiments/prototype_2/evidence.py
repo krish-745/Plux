@@ -1,7 +1,8 @@
 """One event -> observations, one per skill (ARCHITECTURE.md 5.2). Replaces prototype 1's normalizer.py.
 
 Two kinds of event:
-* AnswerEvent: one question answered. Right or wrong, never a score in between. Hints, a slow answer and the
+* AnswerEvent: one question answered, or "I haven't covered this" (a miss at full weight, guessing floor 0).
+  Right or wrong, never a score in between. Hints, a slow answer and the
   question's tag weight lower how much it counts (w); a fast wrong answer is a random click (w = 0); only the first
   attempt is evidence.
 * AggregateEvent: a total score on a paper (exam, assignment, project): the share right counts as one observation per
@@ -18,6 +19,8 @@ from datetime import datetime
 from experiments.prototype_2.config import Config
 from experiments.prototype_2.item_params import ItemParams
 
+CONTEXTS = ("practice", "onboarding")
+
 
 @dataclass(frozen=True)
 class AnswerEvent:
@@ -30,14 +33,22 @@ class AnswerEvent:
     attempt: int = 1
     time_spent_s: float | None = None
     expected_time_s: float | None = None
+    not_covered: bool = False  # "I haven't covered this": a miss at full weight with no guessing (ONBOARDING.md 3)
+    context: str = "practice"  # practice | onboarding: only onboarding answers spread (ONBOARDING.md 6.1)
 
     kind = "answer"
+
+    def __post_init__(self) -> None:
+        if self.not_covered and self.correct:
+            raise ValueError("an answer marked 'I haven't covered this' cannot be right")
+        if self.context not in CONTEXTS:
+            raise ValueError(f"context must be one of {CONTEXTS}")
 
     def to_json(self) -> dict:
         return {"kind": self.kind, "event_id": self.event_id, "student_id": self.student_id,
                 "question_id": self.question_id, "correct": self.correct, "at": self.at.isoformat(),
                 "hints": self.hints, "attempt": self.attempt, "time_spent_s": self.time_spent_s,
-                "expected_time_s": self.expected_time_s}
+                "expected_time_s": self.expected_time_s, "not_covered": self.not_covered, "context": self.context}
 
 
 @dataclass(frozen=True)
@@ -65,7 +76,8 @@ def event_from_json(d: dict) -> Event:
     at = datetime.fromisoformat(d["at"])
     if d["kind"] == "answer":
         return AnswerEvent(d["event_id"], d["student_id"], d["question_id"], d["correct"], at, d["hints"], d["attempt"],
-                           d["time_spent_s"], d["expected_time_s"])
+                           d["time_spent_s"], d["expected_time_s"], d.get("not_covered", False),
+                           d.get("context", "practice"))
     if d["kind"] == "aggregate":
         return AggregateEvent(d["event_id"], d["student_id"], at, d["score"], d["skills"], d["paper_weight"],
                               d["difficulty"])
@@ -98,6 +110,8 @@ def answer_weight(e: AnswerEvent, cfg: Config) -> tuple[float, str]:
     """How much one answer counts before the tag weight, and why it is less than 1."""
     if e.attempt > 1:
         return 0.0, "retry"
+    if e.not_covered:
+        return 1.0, "not covered"  # full weight: time and hints say nothing about a skill not yet met
     r = time_ratio(e)
     if r is not None and r < cfg.rapid_ratio and not e.correct:
         return 0.0, "rapid guess"
@@ -113,8 +127,10 @@ def from_answer(e: AnswerEvent, item: ItemParams, tags: dict[str, float], cfg: C
     r = time_ratio(e)
     slow = r is not None and r > cfg.slow_ratio
     fast = r is not None and r < cfg.fast_ratio
-    return [Observation(skill, 1.0 if e.correct else 0.0, w0 * tw, item.a, item.b, item.c, e.question_id,
-                        memory_event=w0 > 0, passed=e.correct and w0 > 0, hinted_or_slow=e.hints > 0 or slow,
+    c = 0.0 if e.not_covered else item.c  # no guessing on a question the student chose not to try
+    return [Observation(skill, 1.0 if e.correct else 0.0, w0 * tw, item.a, item.b, c, e.question_id,
+                        memory_event=w0 > 0, passed=e.correct and w0 > 0,
+                        hinted_or_slow=(e.hints > 0 or slow) and not e.not_covered,
                         fast=fast, note=note)
             for skill, tw in sorted(tags.items()) if tw > 0]
 

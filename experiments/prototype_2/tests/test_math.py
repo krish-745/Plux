@@ -122,15 +122,17 @@ def test_event_json_round_trip():
     assert evidence.event_from_json(g.to_json()) == g
 
 
-def test_prior_order_and_aging():
+def test_legacy_prior_order_and_aging():
+    """The old if-else, kept as the evaluation's baseline arm (prior_mode = "legacy")."""
+    cfg = Config(var_max=1.5)
     fresh = prior.CourseGrade("C", 0.9, T0)
     old = prior.CourseGrade("C", 0.9, T0 - timedelta(days=400))
-    p_fresh = prior.initial(0.5, [fresh], [], T0, CFG)
-    assert p_fresh.theta == pytest.approx(belief.logit(0.825) + 0.5) and p_fresh.var == CFG.var_grade
-    assert prior.initial(0.5, [old], [], T0, CFG).var == pytest.approx(min(CFG.var_max, 0.55 + 0.8))
-    assert prior.initial(0.5, [prior.CourseGrade("C", 0.4, T0), fresh], [], T0, CFG).source == "grade:C"
-    assert prior.initial(0.5, [], [1.0, 2.0], T0, CFG) == prior.Prior(1.5, CFG.var_prereq, "prereqs")
-    assert prior.initial(0.5, [], [], T0, CFG) == prior.Prior(0.5, CFG.var_max, "none")
+    p_fresh = prior.legacy_initial(0.5, [fresh], [], T0, cfg)
+    assert p_fresh.theta == pytest.approx(belief.logit(0.825) + 0.5) and p_fresh.var == cfg.var_grade
+    assert prior.legacy_initial(0.5, [old], [], T0, cfg).var == pytest.approx(min(cfg.var_max, 0.55 + 0.8))
+    assert prior.legacy_initial(0.5, [prior.CourseGrade("C", 0.4, T0), fresh], [], T0, cfg).source == "grade:C"
+    assert prior.legacy_initial(0.5, [], [1.0, 2.0], T0, cfg) == prior.Prior(1.5, cfg.var_prereq, "prereqs")
+    assert prior.legacy_initial(0.5, [], [], T0, cfg) == prior.Prior(0.5, cfg.var_max, "none")
 
 
 def test_fsrs_step_by_step_matches_engine_replay():

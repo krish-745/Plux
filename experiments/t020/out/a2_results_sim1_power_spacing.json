@@ -2,15 +2,13 @@
  "experiment": "A2",
  "stage": "mastery",
  "baseline": "fixed",
- "harness": "sim-1@47df556 (sim1_power_spacing)",
+ "harness": "sim-1@unknown (sim1_power_spacing)",
  "arms": {
   "fixed": {
    "complexity": 1,
    "metrics": {
     "reviews_per_card": [
-     13.435,
-     12.872,
-     13.012
+     13.435
     ]
    }
   },
@@ -18,9 +16,7 @@
    "complexity": 2,
    "metrics": {
     "reviews_per_card": [
-     16.063,
-     15.838,
-     15.839
+     16.063
     ]
    }
   },
@@ -28,9 +24,7 @@
    "complexity": 3,
    "metrics": {
     "reviews_per_card": [
-     21.238,
-     20.01,
-     21.164
+     21.238
     ]
    }
   },
@@ -38,9 +32,7 @@
    "complexity": 3,
    "metrics": {
     "reviews_per_card": [
-     47.298,
-     46.814,
-     47.034
+     47.298
     ]
    }
   }

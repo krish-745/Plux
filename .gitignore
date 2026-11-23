@@ -14,3 +14,13 @@ External Scrapped Data (source archives)/
 
 # local-only notes (over the docs size limit)
 local/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.egg-info/

@@ -64,7 +64,7 @@ def test_a_clean_student_reaches_proven_and_gets_a_due_date(pg, bank):
 def test_a_good_recent_grade_needs_fewer_answers(pg, bank):
     eng = Engine(pg)
     eng.set_grades("graded", [CourseGrade(bank["course"], 0.9, T0 - timedelta(days=30))])
-    assert eng.read("graded", bank["skill"], T0).prior_source == f"grade:{bank['course']}"
+    assert f"grade:{bank['course']}" in eng.read("graded", bank["skill"], T0).prior_source
     with_grade, _ = drill(eng, "graded", bank["open"], True, T0)
     without, _ = drill(eng, "nograde", bank["open"], True, T0)
     assert with_grade < without
@@ -162,14 +162,17 @@ def test_a_total_score_moves_ability_but_never_proves(pg, bank):
 
 
 def test_prerequisites_seed_a_new_skill(pg, bank):
+    """A tested prerequisite pulls the new skill's starting guess one way: strong basics pull up gently."""
     eng = Engine(pg)
     at = T0
     for q in bank["prereq_open"][:4]:
         eng.on_event(ans("s", q, True, at))
         at += timedelta(hours=1)
-    pre_theta = eng.read("s", bank["prereq"], at).theta
+    pre = eng.read("s", bank["prereq"], at)
     v = eng.read("s", bank["skill_with_prereq"], at)
-    assert v.prior_source == "prereqs" and v.theta == pytest.approx(pre_theta)
+    fresh = eng.read("nobody", bank["skill_with_prereq"], at)
+    assert f"prereq:{bank['prereq']}" in v.prior_source
+    assert pre.theta - pre.state.b_ref > 0 and v.theta > fresh.theta and v.var < fresh.var
 
 
 def test_events_are_idempotent_and_must_arrive_in_order(pg, bank):

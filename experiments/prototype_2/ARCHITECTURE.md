@@ -75,6 +75,7 @@ store.py         Postgres reads and writes
 Hints lower the weight w, never a. Lowering a flattens the curve, so a strong student's hinted right answer would move θ more than an unhinted one.
 
 ### 5.3 Starting point (`prior.py`)
+Replaced on 19 Nov by the starting guess in `ONBOARDING.md` 4: a typical-student start (θ₀ = b_ref + μ_pop, var₀ = σ_pop² = 1.0) plus precision-weighted pulls from grades, earlier compulsory courses, tested prerequisites (one-way) and the student's own level, then onboarding spreading. A finished course starts the skill's FSRS card, so forgetting before the first answer is counted through FSRS only. The old rule (below) is kept as `prior_mode = "legacy"` for the evaluation only.
 - Course grade g: θ₀ = logit(0.5g + 0.375) + b_ref. var₀ = 0.55, growing by 0.002 per day since the course, capped at 1.5.
 - No grade, but prerequisites have estimates: θ₀ = mean θ of the prerequisites, var₀ = 1.2.
 - Nothing known: θ₀ = b_ref, var₀ = 1.5.
