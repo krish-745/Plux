@@ -1,0 +1,98 @@
+{
+"CS|objective|derived": [
+839,
+160
+],
+"CS|numeric|derived": [
+254,
+48
+],
+"CS|open|authentic": [
+757,
+144
+],
+"CS|objective|authentic": [
+312,
+59
+],
+"CS|numeric|authentic": [
+124,
+24
+],
+"Engineering basics|numeric|derived": [
+94,
+18
+],
+"Engineering basics|objective|derived": [
+198,
+38
+],
+"Sciences|objective|derived": [
+81,
+15
+],
+"Sciences|numeric|derived": [
+37,
+12
+],
+"Humanities|objective|derived": [
+17,
+12
+],
+"Humanities|numeric|derived": [
+1,
+1
+],
+"Maths|objective|derived": [
+65,
+12
+],
+"Maths|numeric|derived": [
+49,
+12
+],
+"Engineering basics|open|authentic": [
+119,
+23
+],
+"Sciences|open|authentic": [
+68,
+13
+],
+"Sciences|numeric|authentic": [
+59,
+12
+],
+"Engineering basics|numeric|authentic": [
+108,
+21
+],
+"Engineering basics|objective|authentic": [
+40,
+12
+],
+"Humanities|open|authentic": [
+23,
+12
+],
+"Humanities|objective|authentic": [
+15,
+12
+],
+"Maths|numeric|authentic": [
+14,
+12
+],
+"Maths|open|authentic": [
+99,
+19
+],
+"Maths|objective|authentic": [
+31,
+12
+],
+"Sciences|objective|authentic": [
+12,
+12
+]
+}

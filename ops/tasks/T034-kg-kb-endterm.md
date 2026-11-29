@@ -1,0 +1,70 @@
+---
+id: T034
+type: task
+owner: tech-1
+status: open
+stream: 4
+feeds: [2, 3, 5, 6]
+assigned_by: product-lead
+links: [R-351, R-354, R-363, R-365, R-366, R-367, R-368, R-369, R-378, KG-07, KG-09, Q-EDGES, T041]
+updated: 2026-11-29
+---
+# T034: The knowledge graph and base for six deep goals
+
+**Why:**
+- The knowledge base is 15% of the score: accurate, complete, consistent, current, traceable.
+- The product lead raised Quant, Designer (UX, UI, AX), Founder and the GATE route to Deep, and UPSC and MS abroad to Strong (`02` §2.3, `03g`).
+- Today every edge is `proposed`, the vectors are the wrong size, and Founder and Design have 0 gradable questions.
+
+**A. Foundations (first):**
+1. **Embeddings at 768:** re-embed the seed with text-embedding-3 at 768 through LiteLLM. Then:
+   - rerun the small vs large bake-off and I-405 at 768, and report next to the 256 numbers;
+   - re-tune G6's duplicate threshold;
+   - ship the vectors tagged with model and dimension.
+2. **The ~35 skills (journey cards), frozen.** The list is in `evals/students/cards.yaml`; the product lead names the two cuts from 37. Give each skill a definition, a level scale and a CS2023 or ESCO anchor (≥ 90%).
+3. **Fix the known defects:**
+   - 438 goal edges point at skills missing from the seed;
+   - 84 goal skills exist in no graph;
+   - D016 and D018 disagree on skill size (with the tech lead).
+4. **Sources through:** every fact keeps its source, page or row and `as_of` (masked locator, `10` §10.1c).
+5. **Load T033's tables** (minor, open_elective, rule, online_course) and add the graph checks DQ-03 to DQ-05 (cycles, term order, cross-source agreement).
+6. **Audit sampler** for T035: about 150 stratified edges plus the 35 skills. It writes the labels back and computes Wilson intervals and κ.
+
+**B. Goal graphs for the deep goals:**
+
+**Inputs.** The card-by-card source map is `docs/sources/deep-goals/source-map.yaml`. It lists, for each card, its learn, prove and mock sources, its proof type, and the generation specs (`gen:`) for gaps. T041 (stream 3) collects the outside sources and hands over the manifest and coverage.md. This task:
+- loads them;
+- builds every `gen:` spec in `bank/families/`, each with a code-checked key or a planted list (STU-01);
+- adds the 16 `proposed` cards once the product lead freezes them.
+
+7. **Quant:** a goal node over the ~300 quant-related skills already in the seed, plus estimation, market making, options basics, and betting and Kelly. Item families go in a new `bank/families/` (Q-FAMILY): dice, coins, cards, urns, expected value, conditional probability, combinatorics, sequences, mental arithmetic. Exact answers come from `fractions` and SymPy, cross-checked by enumeration or Monte Carlo, and an item is dropped on any disagreement. Write every item ourselves; never copy from prep books.
+8. **Designer:** extend the design graph (71 skills) with a UX research branch and an AX branch: tool descriptions, confirm and undo, failure and hand-off, showing uncertainty, conversation design.
+9. **Founder:** extend the founder graph (69 skills) with a numbers branch: unit economics, runway, market sizing, pricing.
+10. **UPSC:** a general-studies outline, CSAT (quant and reasoning, reusing the quant families), and an optional-subject chooser.
+    - NCERT is linked, never copied.
+    - Official prelims papers and keys are used only once their reuse terms are checked; until then, write items in the official format.
+11. **Higher studies:** map the GATE CS syllabus onto the CSE graph, and a GATE-format paper. GRE quant comes from the quant families. Add a research-skills branch.
+12. Run ME's 1,185 and Econ's 1,029 unkeyed questions through the `04f` gates. Build practice units for CSE leaves (Q-UNIT).
+
+**C. Campus data, anonymised (KG-09, `03g` §5):**
+
+13. Collect it. Stream 3's scraper (`scraping/src/` on `origin/wbs/3.2-site-scraper`) can be reused:
+    - faculty research areas, open positions and courses taught;
+    - the incubation cell's programmes, cycles and eligibility;
+    - clubs and competitions by domain and season;
+    - the event calendar (placements, fests) by month.
+14. Ship it with neutral labels ("Prof. A (machine learning)", "the entrepreneurship cell", "the robotics club"). Never ship names, photos, paper titles or links. The mapping and snapshots stay gitignored. `scripts/anonymity-check.sh` must pass.
+
+**Needs a person, not a script:**
+- the audit labels (product lead, T035);
+- licence and reuse checks, and the permission asks: listed in T041 and in the map's `needs_a_person`. NPTEL's footer says CC BY-NC-SA, and NIOS shows no open licence, so NIOS is link only;
+- where the timed transcripts live (Q-DATA).
+
+**Done when:**
+- 768 vectors ship and the seed plus volumes stay under 2 GB.
+- R-354 meets its bar.
+- DQ-02, DQ-03 and DQ-13 to DQ-15 pass.
+- KG-02's readiness report shows every Deep goal meeting the Deep rule in `02` §2.3 for its map, material, course links and code-checked proof. The rubric half comes from T040.
+- The campus seed passes the anonymity check.
+
+**Not in scope:** new-course processing (on hold), the planner (stream 5), and Studio's interface (T039).

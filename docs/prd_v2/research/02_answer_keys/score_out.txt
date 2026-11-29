@@ -1,0 +1,29 @@
+audit n 100 {'ok': 98, 'amb': 1, 'ctx': 1}
+flagged adjudicated 75 Counter({'NEEDS_MISSING_CONTEXT': 33, 'CORRECT': 24, 'AMBIGUOUS': 9, 'BROKEN_QUESTION': 3, 'KEY_PARTLY_WRONG': 3, 'WRONG_KEY': 3})
+haiku->sonnet on flagged [(('NEEDS_MISSING_CONTEXT', 'NEEDS_MISSING_CONTEXT'), 33), (('AMBIGUOUS', 'CORRECT'), 13), (('NEEDS_MISSING_CONTEXT', 'CORRECT'), 8), (('AMBIGUOUS', 'AMBIGUOUS'), 5), (('WRONG_KEY', 'BROKEN_QUESTION'), 2), (('NEEDS_MISSING_CONTEXT', 'AMBIGUOUS'), 2), (('KEY_PARTLY_WRONG', 'KEY_PARTLY_WRONG'), 2), (('BROKEN_QUESTION', 'CORRECT'), 2), (('WRONG_KEY', 'AMBIGUOUS'), 2), (('KEY_PARTLY_WRONG', 'CORRECT'), 1), (('BROKEN_QUESTION', 'BROKEN_QUESTION'), 1), (('AMBIGUOUS', 'WRONG_KEY'), 1)]
+
+## overall
+all                          sample  715 pop  3416 | not usable  9.3% [7%-12%] | key wrong  0.9% [0%-2%] | ambiguous  2.2% | missing context/broken  6.2%
+
+## department
+CS                           sample  435 pop  2286 | not usable  7.3% [5%-10%] | key wrong  1.1% [0%-3%] | ambiguous  2.6% | missing context/broken  3.5%
+Engineering basics           sample  112 pop   559 | not usable 22.2% [15%-31%] | key wrong  0.9% [0%-5%] | ambiguous  1.6% | missing context/broken 19.7%
+Maths                        sample   67 pop   258 | not usable  5.7% [2%-14%] | key wrong  0.0% [0%-5%] | ambiguous  0.8% | missing context/broken  4.9%
+Sciences                     sample   64 pop   257 | not usable  4.0% [1%-12%] | key wrong  0.0% [0%-6%] | ambiguous  0.8% | missing context/broken  3.2%
+Humanities                   sample   37 pop    56 | not usable  4.7% [1%-17%] | key wrong  0.0% [0%-9%] | ambiguous  4.1% | missing context/broken  0.7%
+
+## type
+objective                    sample  344 pop  1610 | not usable  5.2% [3%-8%] | key wrong  0.6% [0%-2%] | ambiguous  2.5% | missing context/broken  2.1%
+open                         sample  211 pop  1066 | not usable 13.8% [10%-19%] | key wrong  1.5% [1%-4%] | ambiguous  2.4% | missing context/broken 10.0%
+numeric                      sample  160 pop   740 | not usable 11.9% [8%-18%] | key wrong  0.7% [0%-4%] | ambiguous  1.4% | missing context/broken  9.8%
+
+## source
+authentic                    sample  387 pop  1781 | not usable 14.9% [12%-19%] | key wrong  1.2% [0%-3%] | ambiguous  2.6% | missing context/broken 11.1%
+derived                      sample  328 pop  1635 | not usable  3.3% [2%-6%] | key wrong  0.6% [0%-2%] | ambiguous  1.8% | missing context/broken  0.8%
+
+## source x type
+('derived', 'objective')     sample  237 pop  1200 | not usable  3.4% [2%-7%] | key wrong  0.9% [0%-3%] | ambiguous  1.7% | missing context/broken  0.8%
+('authentic', 'open')        sample  211 pop  1066 | not usable 13.8% [10%-19%] | key wrong  1.5% [1%-4%] | ambiguous  2.4% | missing context/broken 10.0%
+('derived', 'numeric')       sample   91 pop   435 | not usable  2.9% [1%-9%] | key wrong  0.0% [0%-4%] | ambiguous  2.1% | missing context/broken  0.8%
+('authentic', 'objective')   sample  107 pop   410 | not usable 10.3% [6%-18%] | key wrong  0.0% [0%-3%] | ambiguous  4.6% | missing context/broken  5.7%
+('authentic', 'numeric')     sample   69 pop   305 | not usable 24.7% [16%-36%] | key wrong  1.7% [0%-8%] | ambiguous  0.5% | missing context/broken 22.5%

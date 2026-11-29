@@ -1,7 +1,7 @@
 ---
 id: status
 type: status
-updated: 2026-11-13
+updated: 2026-11-17
 ---
 # Status
 
@@ -66,3 +66,4 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | The ME OCR (T015 part 9) sends exam papers and solutions to Datalab, against the CLAUDE.md never-list. tech-1 overrides it, as was done for CSE. Default: go ahead with Datalab. Other choice: ME text from local extraction only, with thinner coverage | product-lead, tech-lead |
 | Goal nodes for ME: should ME get goals, and which? None are built until this is decided (T015) | product-lead |
 | `scripts/anonymity-check.sh` fails on `Co-Authored-By` lines in old commits on main (`a83367c`, `2d61429`, `22cfc8d`, `9ba7ecf`, `01cada0`). Clearing them means rewriting main's history before a submission push | tech-lead |
+| A Mechanical student with a software goal (the PRD lead student, and the first persona in PS Appendix A). D016 says she is served from the CSE skill pool, but the prototype 1.1 plan listed that case as empty and plans her degree on CSE courses until the one-world-per-programme step (C0). Default, for speed: C0 stays after core and the demo leads with a CSE student. Other choice: bring C0 into the 29 Nov slice, about 2 days in stream 5 `make_world`. Also open from D016: which CS courses a non-CS student may register for. Detail: `docs/architecture/prototype-1-1-part8-review-and-revised-order.md` point 7b, on `wbs/2.5-prototype-1-1` | product-lead, tech-lead, with tech-2 |

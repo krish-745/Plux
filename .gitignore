@@ -23,3 +23,7 @@ docs/SETUP-windows.md
 pipeline/course_aliases.json
 # reading material: other people's papers, not ours to ship
 kg/*.pdf
+
+
+# private source manifests: real institute-named hosts and snapshots (brain constraints.data.institute)
+docs/sources/private/
