@@ -40,7 +40,7 @@
   .solid svg { width: 46%; }
 
   .grain { background: radial-gradient(120% 90% at 30% 20%, #3a2e22, #181410 70%); }
-  .grain::before { content: ''; position: absolute; inset: 0; background: url(../../../public/assets/ascii/card-back-dither.webp) center / 18% repeat; opacity: 0.07; image-rendering: pixelated; }
+  .grain::before { content: ''; position: absolute; inset: 0; background: url(alt/card-back-dither.webp) center / 18% repeat; opacity: 0.07; image-rendering: pixelated; }
   .grain .label { position: relative; font: 600 22px ui-sans-serif, system-ui; color: var(--paper); }
 
   .scan::after { content: ''; position: absolute; left: 0; right: 0; height: 18%; top: -20%; background: linear-gradient(transparent, rgb(216 162 94 / 0.35), transparent); mix-blend-mode: screen; animation: scan 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
@@ -67,12 +67,26 @@
   <div class="key"><span><b>export</b> real devault file, sized for the app</span><span>grab: a screen grab of devault's preview, for judging only</span><span>DRAFT: made from today's icons; redone once the Allo or Kubai set is picked</span></div>
 
   <section>
+    <h2>Picked · House style: one wind</h2>
+    <p class="why">Every asset drifts the same way at the same strength, taken from the Today wordmark loop: Drift, detail 110, amount 40, distance 45, direction 180° (pixels trail left, so the mark leans forward in reading direction), shimmer 40. Short and slow. Icon tiles follow once the icon set is picked.</p>
+    <div class="grid">
+      <figure><div class="well"><video src="../../../public/assets/ascii/today-drift-wordmark.mp4" autoplay muted loop playsinline></video></div><figcaption><strong>Today background</strong><span>Braced wordmark, loop</span><i class="tag ex">148 KB</i></figcaption></figure>
+      <figure><div class="well"><video src="../../../public/assets/ascii/card-back-drift-loop.mp4" autoplay muted loop playsinline></video></div><figcaption><strong>Card back, open</strong><span>Braced mark, loop</span><i class="tag ex">97 KB</i></figcaption></figure>
+      <figure><div class="well"><img src="../../../public/assets/ascii/card-back-drift@2x.webp" alt=""></div><figcaption><strong>Card back, at rest</strong><span>Braced mark, still</span><i class="tag ex">5–12 KB</i></figcaption></figure>
+      <figure><div class="well"><video src="../../../public/assets/ascii/pack-drift.mp4" autoplay muted loop playsinline></video></div><figcaption><strong>Pack and onboarding</strong><span>Mascot, loop</span><i class="tag ex">150–185 KB</i></figcaption></figure>
+      <figure><div class="well"><img src="../../../public/assets/ascii/card-field-drift@2x.webp" alt=""></div><figcaption><strong>Card art field</strong><span>Mascot, still (also the reduced-motion frame)</span><i class="tag ex">5–17 KB</i></figcaption></figure>
+    </div>
+  </section>
+
+  <h2 style="margin-top:56px">Alternatives considered</h2>
+
+  <section>
     <h2>1 · Pixel: Dither, Bricks, Shade blocks</h2>
     <p class="why">Hard square pixels. Reads as "game cartridge" and stays crisp at any size. Best for card backs, packs and badges.</p>
     <div class="grid">
-      <figure><div class="well"><img src="../../../public/assets/ascii/card-back-dither.webp" alt=""></div><figcaption><strong>Dither, Bayer 4</strong><span>Braced mark</span><i class="tag ex">export · 3 KB</i></figcaption></figure>
-      <figure><div class="well"><img src="../../../public/assets/ascii/pack-face-dither.webp" alt=""></div><figcaption><strong>Dither, Bayer 8</strong><span>Mascot</span><i class="tag ex">export · 4 KB</i></figcaption></figure>
-      <figure class="draft"><div class="well"><img src="../../../public/assets/ascii/empty-dither-flag.webp" alt=""></div><figcaption><strong>Dither, Noise</strong><span>Flag icon</span><i class="tag ex">export · 1 KB</i></figcaption></figure>
+      <figure><div class="well"><img src="alt/card-back-dither.webp" alt=""></div><figcaption><strong>Dither, Bayer 4</strong><span>Braced mark</span><i class="tag ex">export · 3 KB</i></figcaption></figure>
+      <figure><div class="well"><img src="alt/pack-face-dither.webp" alt=""></div><figcaption><strong>Dither, Bayer 8</strong><span>Mascot</span><i class="tag ex">export · 4 KB</i></figcaption></figure>
+      <figure class="draft"><div class="well"><img src="alt/empty-dither-flag.webp" alt=""></div><figcaption><strong>Dither, Noise</strong><span>Flag icon</span><i class="tag ex">export · 1 KB</i></figcaption></figure>
       <figure><div class="well"><img src="braced-bricks.webp" alt=""></div><figcaption><strong>Bricks</strong><span>Braced mark</span><i class="tag">grab</i></figcaption></figure>
       <figure class="draft"><div class="well"><img src="book-shade.webp" alt=""></div><figcaption><strong>Shade blocks</strong><span>Book icon</span><i class="tag">grab</i></figcaption></figure>
     </div>
@@ -82,7 +96,7 @@
     <h2>2 · Dots: Round dots, Braille</h2>
     <p class="why">Soft, LED-sign feel. Friendlier than pixels; good for the card art field and empty states.</p>
     <div class="grid">
-      <figure><div class="well"><img src="../../../public/assets/ascii/card-field-dots.webp" alt=""></div><figcaption><strong>Round dots</strong><span>Mascot</span><i class="tag ex">export · 28 KB</i></figcaption></figure>
+      <figure><div class="well"><img src="alt/card-field-dots.webp" alt=""></div><figcaption><strong>Round dots</strong><span>Mascot</span><i class="tag ex">export · 28 KB</i></figcaption></figure>
       <figure class="draft"><div class="well"><img src="book-dots.webp" alt=""></div><figcaption><strong>Round dots</strong><span>Book icon</span><i class="tag">grab</i></figcaption></figure>
       <figure><div class="well"><img src="mascot-braille.webp" alt=""></div><figcaption><strong>Braille</strong><span>Mascot</span><i class="tag">grab</i></figcaption></figure>
     </div>
@@ -104,10 +118,10 @@
     <h2>4 · Motion: Drift, Particle, Film</h2>
     <p class="why">The living ones. Drift peels pixels off one side; Particle is a glowing swarm. Shipped as a short MP4 loop with a still for reduced motion.</p>
     <div class="grid">
-      <figure><div class="well"><video src="../../../public/assets/ascii/pack-drift.mp4" autoplay muted loop playsinline></video></div><figcaption><strong>Drift loop</strong><span>Mascot</span><i class="tag ex">export · 271 KB after build</i></figcaption></figure>
-      <figure><div class="well"><video src="../../../public/assets/ascii/today-drift-wordmark.mp4" autoplay muted loop playsinline></video></div><figcaption><strong>Drift loop</strong><span>Braced wordmark</span><i class="tag ex">export · 232 KB after build</i></figcaption></figure>
-      <figure><div class="well"><video src="../../../public/assets/ascii/onboarding-particle.mp4" autoplay muted loop playsinline></video></div><figcaption><strong>Particle loop</strong><span>Mascot</span><i class="tag ex">export · too big yet (1.5 MB)</i></figcaption></figure>
-      <figure class="draft"><div class="well"><img src="../../../public/assets/ascii/empty-drift-lock.webp" alt=""></div><figcaption><strong>Drift still</strong><span>Lock icon</span><i class="tag ex">export · 8 KB</i></figcaption></figure>
+      <figure><div class="well"><video src="alt/pack-drift.mp4" autoplay muted loop playsinline></video></div><figcaption><strong>Drift loop</strong><span>Mascot</span><i class="tag ex">export · 271 KB after build</i></figcaption></figure>
+      <figure><div class="well"><video src="../../../public/assets/ascii/today-drift-wordmark.mp4" autoplay muted loop playsinline></video></div><figcaption><strong>Drift loop</strong><span>Braced wordmark (picked)</span><i class="tag ex">export · 148 KB after build</i></figcaption></figure>
+      <figure><div class="well"><video src="alt/onboarding-particle.mp4" autoplay muted loop playsinline></video></div><figcaption><strong>Particle loop</strong><span>Mascot</span><i class="tag ex">export · too big yet (1.5 MB)</i></figcaption></figure>
+      <figure class="draft"><div class="well"><img src="alt/empty-drift-lock.webp" alt=""></div><figcaption><strong>Drift still</strong><span>Lock icon</span><i class="tag ex">export · 8 KB</i></figcaption></figure>
       <figure class="draft"><div class="well"><img src="lock-particle.webp" alt=""></div><figcaption><strong>Particle still</strong><span>Lock icon</span><i class="tag">grab</i></figcaption></figure>
       <figure><div class="well"><img src="wordmark-film.webp" alt=""></div><figcaption><strong>Film</strong><span>Braced wordmark</span><i class="tag">grab</i></figcaption></figure>
     </div>
@@ -117,11 +131,11 @@
     <h2>5 · Ideas you haven't asked for (our CSS on top, no devault needed)</h2>
     <p class="why">Hover the first and last. These cost a few lines of CSS and add the "little life" without shipping more video.</p>
     <div class="grid">
-      <figure><div class="well wipe"><img class="a" src="../../../public/assets/ascii/card-back-dither.webp" alt=""><div class="solid b"><svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#f6f0e4">{•}</text></svg></div></div><figcaption><strong>Wipe reveal</strong><span>Hover: pixels resolve into the clean mark. For a card being opened or a badge earned.</span></figcaption></figure>
+      <figure><div class="well wipe"><img class="a" src="alt/card-back-dither.webp" alt=""><div class="solid b"><svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#f6f0e4">{•}</text></svg></div></div><figcaption><strong>Wipe reveal</strong><span>Hover: pixels resolve into the clean mark. For a card being opened or a badge earned.</span></figcaption></figure>
       <figure><div class="well grain"><span class="label">Biology · Ch 4</span></div><figcaption><strong>Grain surface</strong><span>The dither as a 9% texture behind real UI. Replaces glassmorphism with a printed, tactile ground.</span></figcaption></figure>
-      <figure><div class="well scan"><img src="../../../public/assets/ascii/pack-face-dither.webp" alt=""></div><figcaption><strong>Amber scan</strong><span>A warm band sweeps a still. Life from one gradient; good for "Plux is thinking".</span></figcaption></figure>
-      <figure class="draft"><div class="well breathe"><img src="../../../public/assets/ascii/empty-dither-book.webp" alt=""></div><figcaption><strong>Breathe</strong><span>A slow glow pulse on an empty-state icon, so the empty page doesn't feel dead.</span></figcaption></figure>
-      <figure><div class="well stack"><img src="mascot-classic.webp" alt=""><img src="../../../public/assets/ascii/card-field-dots.webp" alt=""></div><figcaption><strong>Style swap</strong><span>Hover: characters become dots. One subject, two textures, for a state change (locked → open).</span></figcaption></figure>
+      <figure><div class="well scan"><img src="alt/pack-face-dither.webp" alt=""></div><figcaption><strong>Amber scan</strong><span>A warm band sweeps a still. Life from one gradient; good for "Plux is thinking".</span></figcaption></figure>
+      <figure class="draft"><div class="well breathe"><img src="alt/empty-dither-book.webp" alt=""></div><figcaption><strong>Breathe</strong><span>A slow glow pulse on an empty-state icon, so the empty page doesn't feel dead.</span></figcaption></figure>
+      <figure><div class="well stack"><img src="mascot-classic.webp" alt=""><img src="alt/card-field-dots.webp" alt=""></div><figcaption><strong>Style swap</strong><span>Hover: characters become dots. One subject, two textures, for a state change (locked → open).</span></figcaption></figure>
     </div>
   </section>
 </main>

@@ -1,15 +1,20 @@
 {
-  "$comment": "One row per asset. `input` is a file in inputs/ (made by prep). `style` and `set` are devault's own control names and values, set by hand. `kind`: still exports a transparent WebP (background Clear); loop exports an MP4 on black, shown with mix-blend-mode: screen so the black drops out on our dark grounds. `w` is the CSS width it is drawn at, so build makes 1x and 2x. Optional `crf` trades loop quality for size. An input named icon-* makes the recipe a draft until the icon set is picked.",
+  "$comment": "One row per asset. `input` is a file in inputs/ (made by prep). `style` and `set` are devault's own control names and values, set by hand; a recipe without them takes `house`. `kind`: still exports a transparent WebP (background Clear); loop exports an MP4 on black, shown with mix-blend-mode: screen so the black drops out on our dark grounds. `w` is the CSS width it is drawn at, so build makes 1x and 2x. `from` reuses another recipe's devault export at a new size, so one export feeds several surfaces. Optional `crf` trades loop quality for size. An input named icon-* makes the recipe a draft until the icon set is picked.",
+  "house": {
+    "$why": "One wind. Every asset drifts the same way at the same strength, taken from the Today wordmark loop the product lead picked: pixels trail left (180 degrees), so the mark reads as moving forward in reading direction. Short and slow. Never downward (reads as melting) and never a different direction per asset (reads as random).",
+    "style": "Drift",
+    "set": { "Detail (columns)": 110, "Amount": 40, "Distance": 45, "Direction": 180, "Shimmer": 40 }
+  },
   "recipes": [
-    {"id": "card-back-dither", "input": "braced_mark.png", "style": "Dither", "set": {"Dither pattern": "Bayer 4", "Detail (columns)": 96}, "kind": "still", "w": 320, "use": "Holo card back: a faint dithered braced mark behind the back's art"},
-    {"id": "card-field-dots", "input": "mascot.png", "style": "Round dots", "set": {"Detail (columns)": 72}, "kind": "still", "w": 320, "use": "Card art field: dotted mascot under the drawing"},
-    {"id": "pack-face-dither", "input": "mascot.png", "style": "Dither", "set": {"Dither pattern": "Bayer 8", "Detail (columns)": 110}, "kind": "still", "w": 360, "use": "Pack wrapper face"},
-    {"id": "pack-drift", "input": "mascot.png", "style": "Drift", "set": {"Amount": 55, "Distance": 70, "Direction": 200, "Shimmer": 60}, "kind": "loop", "w": 360, "use": "Pack wrapper while it sways: pixels peel off the mascot"},
-    {"id": "onboarding-particle", "input": "mascot.png", "style": "Particle", "set": {"Drift": 45, "Splash": 50, "Gather": 75, "Depth": 60}, "kind": "loop", "w": 960, "crf": 36, "use": "Onboarding background: Plux as a glowing particle swarm"},
-    {"id": "onboarding-particle-still", "input": "mascot.png", "style": "Particle", "set": {"Drift": 45, "Splash": 50, "Gather": 75, "Depth": 60}, "kind": "still", "w": 960, "use": "Onboarding background, reduced-motion still"},
-    {"id": "today-drift-wordmark", "input": "wordmark_paper.png", "style": "Drift", "set": {"Amount": 40, "Distance": 45, "Direction": 180, "Shimmer": 40}, "kind": "loop", "w": 720, "use": "Today / empty-state background: the wordmark drifting apart"},
-    {"id": "empty-dither-book", "input": "icon-book.png", "style": "Dither", "set": {"Dither pattern": "Noise", "Detail (columns)": 64}, "kind": "still", "w": 200, "use": "Empty state: nothing to read yet"},
-    {"id": "empty-dither-flag", "input": "icon-flag.png", "style": "Dither", "set": {"Dither pattern": "Noise", "Detail (columns)": 64}, "kind": "still", "w": 200, "use": "Empty state: no goal set"},
-    {"id": "empty-drift-lock", "input": "icon-lock.png", "style": "Drift", "set": {"Amount": 45, "Distance": 50, "Direction": 90, "Shimmer": 50}, "kind": "still", "w": 200, "use": "Locked card state"}
+    { "id": "today-drift-wordmark", "input": "wordmark_paper.png", "kind": "loop", "w": 720, "use": "Today background: the braced wordmark drifting. The reference loop the house style was taken from" },
+    { "id": "card-back-drift", "input": "braced_mark.png", "kind": "still", "w": 320, "use": "Holo card back, at rest" },
+    { "id": "card-back-drift-loop", "input": "braced_mark.png", "kind": "loop", "w": 320, "use": "Holo card back while hovered or opened. Only one card plays at a time" },
+    { "id": "pack-drift", "input": "mascot.png", "kind": "loop", "w": 360, "use": "Pack wrapper while it sways" },
+    { "id": "onboarding-drift", "from": "pack-drift", "input": "mascot.png", "kind": "loop", "w": 960, "crf": 32, "use": "Onboarding background: Plux drifting" },
+    { "id": "card-field-drift", "input": "mascot.png", "kind": "still", "w": 320, "use": "Card art field, and the reduced-motion still for the pack" },
+    { "id": "onboarding-drift-still", "from": "card-field-drift", "input": "mascot.png", "kind": "still", "w": 960, "use": "Onboarding background, reduced-motion still" },
+    { "id": "empty-drift-book", "input": "icon-book.png", "kind": "still", "w": 200, "use": "Empty state: nothing to read yet. Icon swaps when the set is picked" },
+    { "id": "empty-drift-flag", "input": "icon-flag.png", "kind": "still", "w": 200, "use": "Empty state: no goal set. Icon swaps when the set is picked" },
+    { "id": "empty-drift-lock", "input": "icon-lock.png", "kind": "still", "w": 200, "use": "Locked card state. Icon swaps when the set is picked" }
   ]
 }

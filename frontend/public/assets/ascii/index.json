@@ -1,94 +1,10 @@
 {
   "assets": [
     {
-      "id": "card-back-dither",
-      "kind": "still",
-      "w": 320,
-      "use": "Holo card back: a faint dithered braced mark behind the back's art",
-      "style": "Dither",
-      "input": "braced_mark.png",
-      "draft": false,
-      "sizes": {
-        "card-back-dither.webp": 3220,
-        "card-back-dither@2x.webp": 6740
-      },
-      "over": []
-    },
-    {
-      "id": "card-field-dots",
-      "kind": "still",
-      "w": 320,
-      "use": "Card art field: dotted mascot under the drawing",
-      "style": "Round dots",
-      "input": "mascot.png",
-      "draft": false,
-      "sizes": {
-        "card-field-dots.webp": 26536,
-        "card-field-dots@2x.webp": 26536
-      },
-      "over": []
-    },
-    {
-      "id": "pack-face-dither",
-      "kind": "still",
-      "w": 360,
-      "use": "Pack wrapper face",
-      "style": "Dither",
-      "input": "mascot.png",
-      "draft": false,
-      "sizes": {
-        "pack-face-dither.webp": 3808,
-        "pack-face-dither@2x.webp": 7280
-      },
-      "over": []
-    },
-    {
-      "id": "pack-drift",
-      "kind": "loop",
-      "w": 360,
-      "use": "Pack wrapper while it sways: pixels peel off the mascot",
-      "style": "Drift",
-      "input": "mascot.png",
-      "draft": false,
-      "sizes": {
-        "pack-drift.mp4": 277597,
-        "pack-drift-poster.webp": 11592
-      },
-      "over": []
-    },
-    {
-      "id": "onboarding-particle",
-      "kind": "loop",
-      "w": 960,
-      "use": "Onboarding background: Plux as a glowing particle swarm",
-      "style": "Particle",
-      "input": "mascot.png",
-      "draft": false,
-      "sizes": {
-        "onboarding-particle.mp4": 143372,
-        "onboarding-particle-poster.webp": 24968
-      },
-      "over": []
-    },
-    {
-      "id": "onboarding-particle-still",
-      "kind": "still",
-      "w": 960,
-      "use": "Onboarding background, reduced-motion still",
-      "style": "Particle",
-      "input": "mascot.png",
-      "draft": false,
-      "sizes": {
-        "onboarding-particle-still.webp": 8838,
-        "onboarding-particle-still@2x.webp": 8838
-      },
-      "over": []
-    },
-    {
       "id": "today-drift-wordmark",
       "kind": "loop",
       "w": 720,
-      "use": "Today / empty-state background: the wordmark drifting apart",
+      "use": "Today background: the braced wordmark drifting. The reference loop the house style was taken from",
       "style": "Drift",
       "input": "wordmark_paper.png",
       "draft": false,
@@ -99,44 +15,86 @@
       "over": []
     },
     {
-      "id": "empty-dither-book",
+      "id": "card-back-drift",
       "kind": "still",
-      "w": 200,
-      "use": "Empty state: nothing to read yet",
-      "style": "Dither",
-      "input": "icon-book.png",
-      "draft": true,
-      "sizes": {
-        "empty-dither-book.webp": 1052,
-        "empty-dither-book@2x.webp": 1980
-      },
-      "over": []
-    },
-    {
-      "id": "empty-dither-flag",
-      "kind": "still",
-      "w": 200,
-      "use": "Empty state: no goal set",
-      "style": "Dither",
-      "input": "icon-flag.png",
-      "draft": true,
-      "sizes": {
-        "empty-dither-flag.webp": 760,
-        "empty-dither-flag@2x.webp": 1458
-      },
-      "over": []
-    },
-    {
-      "id": "empty-drift-lock",
-      "kind": "still",
-      "w": 200,
-      "use": "Locked card state",
+      "w": 320,
+      "use": "Holo card back, at rest",
       "style": "Drift",
-      "input": "icon-lock.png",
-      "draft": true,
+      "input": "braced_mark.png",
+      "draft": false,
       "sizes": {
-        "empty-drift-lock.webp": 2424,
-        "empty-drift-lock@2x.webp": 2424
+        "card-back-drift.webp": 11814,
+        "card-back-drift@2x.webp": 4654
+      },
+      "over": []
+    },
+    {
+      "id": "card-back-drift-loop",
+      "kind": "loop",
+      "w": 320,
+      "use": "Holo card back while hovered or opened. Only one card plays at a time",
+      "style": "Drift",
+      "input": "braced_mark.png",
+      "draft": false,
+      "sizes": {
+        "card-back-drift-loop.mp4": 99649,
+        "card-back-drift-loop-poster.webp": 5650
+      },
+      "over": []
+    },
+    {
+      "id": "pack-drift",
+      "kind": "loop",
+      "w": 360,
+      "use": "Pack wrapper while it sways",
+      "style": "Drift",
+      "input": "mascot.png",
+      "draft": false,
+      "sizes": {
+        "pack-drift.mp4": 189026,
+        "pack-drift-poster.webp": 9674
+      },
+      "over": []
+    },
+    {
+      "id": "onboarding-drift",
+      "kind": "loop",
+      "w": 960,
+      "use": "Onboarding background: Plux drifting",
+      "style": "Drift",
+      "input": "mascot.png",
+      "draft": false,
+      "sizes": {
+        "onboarding-drift.mp4": 153577,
+        "onboarding-drift-poster.webp": 9674
+      },
+      "over": []
+    },
+    {
+      "id": "card-field-drift",
+      "kind": "still",
+      "w": 320,
+      "use": "Card art field, and the reduced-motion still for the pack",
+      "style": "Drift",
+      "input": "mascot.png",
+      "draft": false,
+      "sizes": {
+        "card-field-drift.webp": 17660,
+        "card-field-drift@2x.webp": 4970
+      },
+      "over": []
+    },
+    {
+      "id": "onboarding-drift-still",
+      "kind": "still",
+      "w": 960,
+      "use": "Onboarding background, reduced-motion still",
+      "style": "Drift",
+      "input": "mascot.png",
+      "draft": false,
+      "sizes": {
+        "onboarding-drift-still.webp": 4970,
+        "onboarding-drift-still@2x.webp": 4970
       },
       "over": []
     }

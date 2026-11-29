@@ -35,7 +35,9 @@ const OUT = join(here, '../../public/assets/ascii')
 /** Bytes. A still is drawn small and dithered, so it compresses hard; a loop is a few seconds of video. */
 export const BUDGET = { still: 48_000, loop: 700_000, poster: 60_000 }
 
-const { recipes } = JSON.parse(await readFile(join(here, 'recipes.json'), 'utf8'))
+const book = JSON.parse(await readFile(join(here, 'recipes.json'), 'utf8'))
+/** Every recipe takes the house style unless it names its own `style` and `set`. */
+const recipes = book.recipes.map((r) => ({ ...book.house, ...r, set: r.set ?? book.house?.set }))
 /** Icon-based outputs are drafts until the product lead picks an icon set. */
 export const isDraft = (r) => r.input.startsWith('icon-')
 
@@ -93,7 +95,7 @@ async function build(ids, n) {
   await mkdir(OUT, { recursive: true })
   const todo = recipes.filter((r) => !ids.length || ids.includes(r.id))
   const results = await pool(todo, n, async (r) => {
-    const src = await find(r.id)
+    const src = await find(r.from ?? r.id)
     if (!src) return { id: r.id, missing: true }
     const files = r.kind === 'loop' ? await loop(r, src) : await still(r, src)
     const sizes = Object.fromEntries(await Promise.all(files.map(async (f) => [f.slice(OUT.length + 1), (await stat(f)).size])))
@@ -118,7 +120,9 @@ async function collect(id) {
   const files = (await readdir(dl)).filter((f) => f.startsWith('devault-ascii-'))
   if (!files.length) throw new Error('no devault export in Downloads')
   const withTime = await Promise.all(files.map(async (f) => [f, (await stat(join(dl, f))).mtimeMs]))
-  const [newest] = withTime.sort((a, b) => b[1] - a[1])[0]
+  const [newest, at] = withTime.sort((a, b) => b[1] - a[1])[0]
+  // A stale file means the export never landed; never pass an old one off as this recipe.
+  if (Date.now() - at > 5 * 60_000) throw new Error(`newest devault export (${newest}) is over 5 minutes old: export again`)
   await mkdir(EXPORTS, { recursive: true })
   const to = join(EXPORTS, `${id}${extname(newest)}`)
   await rename(join(dl, newest), to)
@@ -128,7 +132,7 @@ async function collect(id) {
 /** Recipes whose export is missing or older than the input it was made from. */
 async function todo() {
   const need = []
-  for (const r of recipes) {
+  for (const r of recipes.filter((x) => !x.from)) {
     const src = await find(r.id)
     const input = await stat(join(here, 'inputs', r.input)).catch(() => null)
     if (!src) need.push([r, 'no export'])
