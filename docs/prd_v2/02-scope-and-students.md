@@ -140,8 +140,8 @@ The PS asks for 50 to 100 or more, varied enough that the product can't be hand-
 
 **Built on a branch, awaiting tech-pm review [2026-11-29]: 162 profiles. 132 for development and seed data, 30 held out** under a second seed with opaque ids, never committed and never tuned on (`04` §4.8). The 132 are the frozen v1 set (63: 60 generated plus Riya, Kabir and Meher, pinned for T010) and **cohort 150** (69 new, `evals/students/cohort150/` on branch `wbs/2.2-cohort-150`, not yet merged). Each has a hidden answer key. `check_cohort150.py` passes, and planted faults fail it. v1 gave 42 of 63 empty plans because most sat on branches outside the graph (cohort v2 review).
 
-**Two shortfalls, stated plainly:**
-- **Plannable:** 85% counting the provisional Quant, UPSC and Higher studies journeys, but **68% on the four journeys with frozen cards, under the 80% bar**. The card freeze closes it.
+**Where it stands:**
+- **Plannable:** 85% with the 16 deep-goal cards the product lead froze on 2026-11-29, above the 80% bar; 68% on the four original journeys alone.
 - **Not yet visible in a product:** the v1 harness adapter and stream 5's pull read only the v1 folders. The PRD v2 seed loader must read `cohort150/` too, or a judge can't pick S1024 (R-373).
 
 | Group | v1 | New | Purpose |
@@ -162,7 +162,7 @@ The PS asks for 50 to 100 or more, varied enough that the product can't be hand-
 
 **Interview-anchored vs synthetic.** All 162 are synthetic; none is a real record. No transcript text enters the repo. The 9 v1 anchors stay flagged `needs_review` for tech-pm. More interview anchors need coded traits per interview, supplied by tech-pm and never as transcripts.
 
-**Provisional cards.** Quant, UPSC and Higher studies have no frozen cards, so `evals/students/cards_provisional.yaml` adds 16 cards and 3 journeys, all marked provisional, with ids taken from the T041 source map. When the product lead freezes the card list, that file is edited and the cohort is regenerated in one command.
+**Deep-goal cards (frozen 2026-11-29).** `evals/students/cards_deep_goals.yaml` adds the 16 frozen cards and 3 journeys (Quant, UPSC, Higher studies), with ids from the T041 source map (`10` §10.1c). They sit apart from `cards.yaml` so the frozen v1 students don't move.
 
 **Dynamic over semesters [new, 2026-11-29; R-344 to R-346].** The PS asks for adaptation "over multiple semesters" with goal changes, and the guidelines list changing goals and interest that conflicts with evidence as edge cases. Three additions to the hidden truth and the simulator:
 - **`interest_true` and `interest_phase`** per goal in the hidden file, so the eval can check IVE-01 to IVE-05 against a known answer [built on the branch for the 69 new students, with the IVE case recomputed by the check].

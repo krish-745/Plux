@@ -49,7 +49,7 @@ Markers used everywhere:
 | `05-requirements.md` | You pick work: the P0 register, ranked, with an acceptance check a judge could run | R |
 | `05b-requirements-p1-p2.md` | The P1 and P2 register | R |
 | `05c-requirements-tech.md` | The tech-mechanism rows, R-246 on (P1, with the P0 ones noted in `05`) | R |
-| `05d-requirements-endterm.md` | Rows from the endterm guidelines, R-340 to R-377 (P1, 2026-11-29) | R |
+| `05d-requirements-endterm.md` | Rows from the endterm guidelines, R-340 to R-378 (P1, 2026-11-29) | R |
 | `06-measures-and-evals.md` | You write a metric, an eval or a benchmark | M |
 | `07-rubric-and-demo.md` | You check rubric coverage, script the demo or rehearse a judge's session | JDG, DEMO |
 | `08-tradeoffs-and-risks.md` | You weigh a trade-off or a risk | none |

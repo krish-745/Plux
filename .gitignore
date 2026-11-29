@@ -11,3 +11,6 @@
 # scraped open courseware corpus and its source archives (13.5 GB + 8.5 GB): never commit
 External Scrapped Data/
 External Scrapped Data (source archives)/
+
+# private source manifests: real institute-named hosts and snapshots (brain constraints.data.institute)
+docs/sources/private/

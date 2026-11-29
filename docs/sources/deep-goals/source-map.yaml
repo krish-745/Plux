@@ -1,0 +1,1113 @@
+# Deep-goal source map: skill -> source -> how we collect it.
+# Owner: stream 3 (tech-3). Collected by T041; processed by T034 (stream 4) and T040 (product lead).
+# PRD v2: 03g §4 (goals and sizes), 04 KG-07 (cards), 05d R-378, 10 §10.1c.
+#
+# THIS FILE IS A MAP, NOT DATA. Nothing here was downloaded. Each source was checked on
+# 2026-11-29 by opening its landing, licence or index page only (verified_by: page),
+# or from search results (verified_by: search), or not at all (none).
+#
+# Vocabulary (same as stream 3's V4 list, docs/sources/rawData/externalSourcesNewV4.md §2 on wbs/3.3-source-registry):
+#   status:  ship (open licence; may become seed data) | ship_nc (non-commercial; tag nc:true)
+#            verify (licence not confirmed: NEVER download; check first, else falls to link)
+#            link (store title, URL and our own summary only) | not_usable (paid or closed; listed so nobody retries)
+#   method:  A OCW zip | B git clone | C direct file | D polite page crawl | E dump filter | F API | G bulk files
+#            H exercise normalisation | I link record | GEN generate from a spec (no outside text copied)
+#            (A-I are ScrapMethods.md §3 on wbs/3.3-source-registry; the share check is its §4.I.1)
+#   proof:   code (answer computed or measured by code) | known (planted-answer task, STU-01)
+#            kappa (rubric; Practised until its κ gate passes, STU-03) | viva (outside evidence + viva, STU-04)
+#   effort_h is collection effort in person-hours (or agent-hours for GEN); risk is low | med | high.
+#
+# URL rule: public third-party URLs are kept here (attribution needs them, as in V4).
+# Hosts named after an institute (the GATE organiser sites) are masked as <gate-organiser-host>;
+# the real host goes in the gitignored docs/sources/private/ manifest (brain constraints.research.sources).
+
+version: 1
+as_of: 2026-11-29
+
+sources:
+  # ---------- quant ----------
+  ocw_18_05:
+    title: "18.05 Introduction to Probability and Statistics (Spring 2022)"
+    publisher: MIT OpenCourseWare
+    url: https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/
+    licence: CC BY-NC-SA 4.0
+    status: ship_nc
+    verified_by: page
+    format: HTML + PDF problem sets, exams
+    items: "problem sets and exams, each with solutions (not counted)"
+    answers: yes
+    available: yes
+    method: A
+    effort_h: 3
+    risk: low
+    note: "Use for learn notes and as a style reference. Prove items are still GEN, so the shipped bank stays free of NC text."
+  ocw_6_041sc:
+    title: "6.041SC Probabilistic Systems Analysis and Applied Probability (Fall 2013)"
+    publisher: MIT OpenCourseWare
+    url: https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/
+    licence: CC BY-NC-SA 4.0
+    status: ship_nc
+    verified_by: page
+    format: HTML + PDF, recitation and tutorial problems with solutions
+    items: "~25 problem sets and recitations with solutions (not counted)"
+    answers: yes
+    available: yes
+    method: A
+    effort_h: 3
+    risk: low
+  ocw_15_401:
+    title: "15.401 Finance Theory I (Fall 2008)"
+    publisher: MIT OpenCourseWare
+    url: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/
+    licence: CC BY-NC-SA 4.0
+    status: ship_nc
+    verified_by: page
+    format: HTML + PDF lectures, optional problem sets with solutions, exams
+    items: "syllabus covers forwards, futures and options valuation; problem sets and exams with solutions"
+    answers: yes
+    available: yes
+    method: A
+    effort_h: 2
+    risk: low
+    note: "Fills the options-basics learn gap. Already in V4's ship_nc Sloan list."
+  grinstead_snell:
+    title: "Introduction to Probability (Grinstead and Snell)"
+    publisher: Chance project, Dartmouth
+    url: https://chance.dartmouth.edu/teaching_aids/books_articles/probabilityccc_book/book.html
+    licence: "GNU GPL per the landing page; earlier lists said GNU FDL"
+    status: verify
+    verified_by: page
+    format: PDF book; odd-numbered answers PDF linked from the same page
+    items: "12 chapters; answers to odd exercises only"
+    answers: partial
+    available: yes
+    method: C
+    effort_h: 2
+    risk: med
+    note: "Check the licence page inside the PDF before downloading (V4 §9 item 2 already lists it)."
+  openstax_intro_stats_2e:
+    title: "Introductory Statistics 2e"
+    publisher: OpenStax
+    url: https://openstax.org/books/introductory-statistics-2e/pages/preface
+    licence: CC BY-NC-SA 4.0
+    status: ship_nc
+    verified_by: page
+    format: HTML + PDF; end-of-chapter exercises, answers to odd ones
+    items: "13 chapters, several hundred exercises (not counted)"
+    answers: partial
+    available: yes
+    method: C
+    effort_h: 2
+    risk: med
+    note: "2e is NC (not CC BY). OpenStax's citation page asks for permission before AI training; we don't train, but record the clause."
+  openintro_stats:
+    title: "OpenIntro Statistics 4th ed."
+    publisher: OpenIntro
+    url: https://www.openintro.org/book/os/
+    licence: "unclear on the page (CC BY-SA reported)"
+    status: verify
+    verified_by: search
+    format: PDF, LaTeX
+    items: "odd answers in the book; full solutions only for verified teachers"
+    answers: partial
+    available: yes
+    method: C
+    effort_h: 1
+    risk: med
+  project_euler:
+    title: "Project Euler problems"
+    publisher: Project Euler
+    url: https://projecteuler.net/copyright
+    licence: "CC BY-NC-SA 4.0 for problem text; solutions may not be published"
+    status: link
+    verified_by: page
+    format: HTML
+    items: "~900 problems"
+    answers: no
+    available: yes
+    method: I
+    effort_h: 0.5
+    risk: low
+    note: "Link a short list for stretch practice only. Never copy or publish answers."
+  jane_street_puzzles:
+    title: "Jane Street puzzles"
+    publisher: Jane Street
+    url: https://www.janestreet.com/puzzles/
+    licence: all rights reserved
+    status: link
+    verified_by: page
+    format: HTML
+    items: "monthly archive"
+    answers: no
+    available: yes
+    method: I
+    effort_h: 0.5
+    risk: low
+  zetamac_format:
+    title: "Arithmetic drill format (Zetamac)"
+    publisher: Zetamac
+    url: https://arithmetic.zetamac.com/
+    licence: "none stated"
+    status: link
+    verified_by: page
+    format: web game; 120 s default, + - x / with set ranges
+    items: n/a
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 0.5
+    risk: low
+    note: "We copy the format (time, operations, ranges) into our own generator. No content."
+  kelly_1956:
+    title: "A New Interpretation of Information Rate (Kelly, 1956)"
+    publisher: Bell System Technical Journal; IEEE DOI 10.1109/TIT.1956.1056803
+    url: https://doi.org/10.1109/TIT.1956.1056803
+    licence: "publisher copyright"
+    status: link
+    verified_by: search
+    format: PDF via DOI
+    items: 1 paper
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 0.2
+    risk: low
+  stat110:
+    title: "Stat 110 strategic practice with solutions"
+    publisher: Harvard Stat 110
+    url: https://projects.iq.harvard.edu/stat110
+    licence: unclear (403 to automated fetch)
+    status: verify
+    verified_by: none
+    format: PDF
+    items: unknown
+    answers: "yes (reported)"
+    available: unknown
+    method: I
+    effort_h: 0.5
+    risk: med
+  candidate_reports_quant:
+    title: "Public candidate write-ups of quant online tests and interviews"
+    publisher: various (forums, blogs)
+    url: null
+    licence: per item
+    status: link
+    verified_by: none
+    format: HTML
+    items: "formats only (time, item count, topics), labelled 'reported'"
+    answers: n/a
+    available: unknown
+    method: I
+    effort_h: 2
+    risk: med
+    note: "Pick 3 to 5 by hand; each passes the share check. Copy no questions."
+
+  # ---------- design ----------
+  wcag22:
+    title: "Web Content Accessibility Guidelines (WCAG) 2.2"
+    publisher: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    licence: W3C Document License
+    status: ship
+    verified_by: page
+    format: HTML
+    items: "86 success criteria, incl. 1.4.3 contrast and 2.5.8 target size"
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 2
+    risk: low
+    note: "The thresholds that code measures in M12 and the accessibility card come from here."
+  wai_easy_checks:
+    title: "WAI Easy Checks"
+    publisher: W3C WAI
+    url: https://www.w3.org/WAI/test-evaluate/easy-checks/
+    licence: "footer: W3C permissive licence rules apply unless noted (document licence not named)"
+    status: verify
+    verified_by: page
+    format: HTML
+    items: "13 checks"
+    answers: no
+    available: yes
+    method: D
+    effort_h: 1
+    risk: low
+  act_rules:
+    title: "W3C ACT Rules (accessibility test rules with passed and failed examples)"
+    publisher: W3C WAI
+    url: https://www.w3.org/WAI/standards-guidelines/act/rules/
+    licence: "footer only; document licence not named"
+    status: verify
+    verified_by: page
+    format: HTML
+    items: "rule pages; passed/failed examples not confirmed from the index"
+    answers: "yes if examples exist (known-answer items)"
+    available: yes
+    method: D
+    effort_h: 2
+    risk: med
+    note: "If each rule has passed and failed examples, these are ready-made known-answer items for the accessibility card."
+  govuk_design_system:
+    title: "GOV.UK Design System (components, patterns, error and empty states)"
+    publisher: Government Digital Service
+    url: https://design-system.service.gov.uk/
+    licence: Open Government Licence v3.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: "~35 components and ~30 patterns, each with when-to-use and research notes"
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 3
+    risk: low
+    note: "Best open source for interaction states and form errors (M12 planted flaws, M14 flows)."
+  govuk_service_manual_research:
+    title: "GOV.UK Service Manual: user research"
+    publisher: Government Digital Service
+    url: https://www.gov.uk/service-manual/user-research
+    licence: Open Government Licence v3.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: "~25 guides (planning, recruiting, running sessions, analysis)"
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 2
+    risk: low
+  eighteenf_methods:
+    title: "18F Methods / 18F Guides"
+    publisher: GSA 18F
+    url: https://github.com/18F/guides
+    licence: "CC0 1.0 (repo, reported)"
+    status: verify
+    verified_by: search
+    format: Markdown in a git repo
+    items: "~50 method cards (discover, decide, make, validate)"
+    answers: n/a
+    available: "partial (methods.18f.gov did not resolve; repo archived)"
+    method: B
+    effort_h: 1
+    risk: med
+  material3:
+    title: "Material Design 3 guidelines"
+    publisher: Google
+    url: https://m3.material.io/
+    licence: "Apache 2.0 or CC BY 4.0 (stated on the getting-started page)"
+    status: ship
+    verified_by: page
+    format: HTML
+    items: "foundations (layout, type, colour), ~30 components"
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 2
+    risk: med
+    note: "Recheck which pages carry which licence before copying text."
+  nng_heuristics:
+    title: "10 Usability Heuristics for User Interface Design"
+    publisher: Nielsen Norman Group
+    url: https://www.nngroup.com/articles/ten-usability-heuristics/
+    licence: "all rights reserved; the page allows using the heuristics with credit"
+    status: link
+    verified_by: page
+    format: HTML
+    items: "10 heuristics"
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 0.3
+    risk: low
+    note: "M13 grades against the ten heuristics by name, in our own words, with a link."
+  laws_of_ux:
+    title: "Laws of UX"
+    publisher: Laws of UX (independent author)
+    url: https://lawsofux.com/
+    licence: unclear (no licence on the home page)
+    status: link
+    verified_by: page
+    format: HTML
+    items: "~30 laws"
+    answers: no
+    available: yes
+    method: I
+    effort_h: 0.3
+    risk: low
+    note: "Each law also has a citable original paper (Fitts 1954, Hick 1952, Miller 1956); MCQs are written by us from those."
+  ocw_ui_design:
+    title: "MIT OCW user interface design course (6.813/6.831 slugs 404)"
+    publisher: MIT OpenCourseWare
+    url: null
+    licence: "CC BY-NC-SA 4.0 if found"
+    status: verify
+    verified_by: none
+    format: unknown
+    items: unknown
+    answers: unknown
+    available: "no (both known slugs 404)"
+    method: A
+    effort_h: 0.5
+    risk: med
+    note: "Search ocw.mit.edu for the live slug; drop the row if none exists."
+  pair_guidebook:
+    title: "People + AI Guidebook"
+    publisher: Google PAIR
+    url: https://pair.withgoogle.com/guidebook/
+    licence: unclear (page did not render)
+    status: verify
+    verified_by: none
+    format: HTML
+    items: "6 chapters, worksheets, patterns"
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 0.5
+    risk: med
+    note: "Main AX learn source. Link until its licence is read."
+  hax_guidelines:
+    title: "Guidelines for Human-AI Interaction (18 guidelines) and HAX Toolkit"
+    publisher: Microsoft Research
+    url: https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction/
+    licence: "site terms of use; no open licence"
+    status: link
+    verified_by: page
+    format: HTML; CHI 2019 paper
+    items: "18 guidelines; 33 design patterns for 8 of them"
+    answers: partial
+    available: yes
+    method: I
+    effort_h: 0.5
+    risk: low
+    note: "M15's AX scenarios are written by us against these guidelines (cited, not copied)."
+  apple_hig:
+    title: "Apple Human Interface Guidelines"
+    publisher: Apple
+    url: https://developer.apple.com/design/human-interface-guidelines/
+    licence: "Apple terms (not read)"
+    status: link
+    verified_by: none
+    format: HTML
+    items: n/a
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 0.2
+    risk: low
+  uicrit:
+    title: "UICrit: design critiques of mobile UIs (UIST 2024)"
+    publisher: Google Research
+    url: https://github.com/google-research-datasets/uicrit
+    licence: CC BY 4.0 (repo)
+    status: ship
+    verified_by: page
+    format: JSON + screenshots
+    items: "11,344 critiques on ~1,000 mobile screens"
+    answers: "partial (critiques as labels)"
+    available: "yes (repo archived, read-only since Jan 2026)"
+    method: B
+    effort_h: 1
+    risk: med
+    note: "Use the critique text and categories as a TAXONOMY and label reference only. The screens are third-party app screenshots: ship none."
+  zenodo_heuristic_eval:
+    title: "Expert vs AI heuristic evaluation responses (Zenodo record 16540426)"
+    publisher: Zenodo
+    url: https://zenodo.org/records/16540426
+    licence: unclear (not checked)
+    status: verify
+    verified_by: search
+    format: CSV, ~10 MB
+    items: small
+    answers: "yes (expert issue lists)"
+    available: yes
+    method: C
+    effort_h: 1
+    risk: med
+    note: "The only open expert-issue-list set found. If CC BY, it calibrates M13's recall scoring."
+  rico:
+    title: "Rico mobile UI dataset"
+    publisher: Interaction Mining
+    url: https://interactionmining.org/rico
+    licence: "copyright notice not read"
+    status: not_usable
+    verified_by: page
+    format: JSON + screenshots
+    items: "66k screens"
+    answers: no
+    available: yes
+    method: I
+    effort_h: 0
+    risk: high
+    note: "Third-party app screenshots. Our planted screens are built from our own components (03g §4)."
+
+  # ---------- founder ----------
+  openstax_entrepreneurship:
+    title: "Entrepreneurship"
+    publisher: OpenStax
+    url: https://openstax.org/books/entrepreneurship/pages/preface
+    licence: "CC BY-NC-SA 4.0 (preface; search results said CC BY)"
+    status: ship_nc
+    verified_by: page
+    format: HTML + PDF; review, discussion and case questions per chapter
+    items: "15 chapters"
+    answers: "partial (answer guide is instructor-only)"
+    available: yes
+    method: C
+    effort_h: 2
+    risk: med
+    note: "Citation page asks permission before AI training; we don't train, but record the clause (needs-a-person to confirm RAG use is fine)."
+  openstax_principles_finance:
+    title: "Principles of Finance (1st ed. CC BY 4.0; 2e CC BY-NC-SA 4.0)"
+    publisher: OpenStax
+    url: https://openstax.org/books/principles-finance/pages/preface
+    licence: "1e CC BY 4.0; 2e CC BY-NC-SA 4.0"
+    status: verify
+    verified_by: search
+    format: HTML + PDF
+    items: "time value of money, cash flow, working capital chapters (not counted)"
+    answers: partial
+    available: yes
+    method: C
+    effort_h: 1
+    risk: med
+    note: "Prefer 1e (CC BY) for runway and cash-flow notes."
+  openstax_accounting_v1:
+    title: "Principles of Accounting, Volume 1"
+    publisher: OpenStax
+    url: null
+    licence: "unclear (details URL 404)"
+    status: verify
+    verified_by: none
+    format: HTML + PDF
+    items: unknown
+    answers: unknown
+    available: "yes (title exists)"
+    method: C
+    effort_h: 0.5
+    risk: med
+  ocw_15_390:
+    title: "15.390 New Enterprises (Spring 2013)"
+    publisher: MIT OpenCourseWare
+    url: https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/
+    licence: CC BY-NC-SA 4.0
+    status: ship_nc
+    verified_by: page
+    format: HTML assignments
+    items: "12 assignments, no solutions"
+    answers: no
+    available: yes
+    method: A
+    effort_h: 1
+    risk: low
+    note: "V4 lists ~20 more Sloan courses (15.356, 15.358, ...); reuse those rows, don't re-list."
+  wikipedia_company_histories:
+    title: "Wikipedia articles on company decisions (factual basis for decision cases)"
+    publisher: Wikimedia
+    url: https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+    licence: CC BY-SA 4.0
+    status: ship
+    verified_by: page
+    format: HTML / API
+    items: "pick 20 decisions with a documented outcome"
+    answers: "the documented outcome only"
+    available: yes
+    method: F
+    effort_h: 4
+    risk: med
+    note: "The key is 'what the company did and what followed', labelled historical outcome. Never call it an expert answer."
+  ubc_open_cases:
+    title: "Open Case Studies"
+    publisher: University of British Columbia
+    url: https://cases.open.ubc.ca/
+    licence: "CC BY 4.0 (reported)"
+    status: verify
+    verified_by: search
+    format: HTML cases + teaching guide
+    items: "mostly sustainability and ethics, few business cases"
+    answers: partial
+    available: yes
+    method: D
+    effort_h: 1
+    risk: med
+    note: "Use as the template for our case format; few cases fit."
+  yc_library:
+    title: "YC Startup School and Startup Library"
+    publisher: Y Combinator
+    url: https://www.ycombinator.com/library
+    licence: "no reuse statement"
+    status: link
+    verified_by: page
+    format: HTML, video
+    items: n/a
+    answers: no
+    available: yes
+    method: I
+    effort_h: 0.5
+    risk: low
+  paul_graham_essays:
+    title: "Paul Graham essays"
+    publisher: paulgraham.com
+    url: https://paulgraham.com/articles.html
+    licence: "no reuse statement"
+    status: link
+    verified_by: page
+    format: HTML
+    items: "~200 essays"
+    answers: no
+    available: yes
+    method: I
+    effort_h: 0.3
+    risk: low
+  steve_blank:
+    title: "Steve Blank: customer development, Lean LaunchPad"
+    publisher: steveblank.com
+    url: https://steveblank.com/
+    licence: "none named"
+    status: link
+    verified_by: page
+    format: HTML
+    items: n/a
+    answers: no
+    available: yes
+    method: I
+    effort_h: 0.3
+    risk: low
+  cs183b:
+    title: "How to Start a Startup (Stanford CS183B, 2014)"
+    publisher: Stanford
+    url: null
+    licence: "videos under Creative Commons (reported; version unknown)"
+    status: verify
+    verified_by: search
+    format: video
+    items: "~20 lectures"
+    answers: no
+    available: "yes (class site 404; mirrors exist)"
+    method: I
+    effort_h: 0.5
+    risk: med
+  mom_test:
+    title: "The Mom Test (book)"
+    publisher: commercial publisher
+    url: null
+    licence: all rights reserved
+    status: not_usable
+    verified_by: search
+    format: book
+    items: 1
+    answers: no
+    available: "paid"
+    method: I
+    effort_h: 0
+    risk: low
+    note: "Paid book. M17's planted-question types are our own list, cited to the idea, not copied."
+  hbs_cases:
+    title: "Harvard Business Publishing cases"
+    publisher: Harvard Business Publishing
+    url: https://www.hbsp.harvard.edu/
+    licence: sold per case
+    status: not_usable
+    verified_by: page
+    format: PDF
+    items: n/a
+    answers: n/a
+    available: paid
+    method: I
+    effort_h: 0
+    risk: low
+  startup_india:
+    title: "Startup India learning programme, DPIIT recognition, Seed Fund"
+    publisher: DPIIT (Government of India)
+    url: https://www.startupindia.gov.in/
+    licence: "unclear (403 to automated fetch)"
+    status: link
+    verified_by: none
+    format: HTML
+    items: n/a
+    answers: no
+    available: unknown
+    method: I
+    effort_h: 0.5
+    risk: low
+    note: "Already a V4 link row (A8)."
+  open_market_data:
+    title: "Open figures for market sizing and Fermi reference values (World Bank Open Data, data.gov.in under GODL-India)"
+    publisher: World Bank; Government of India
+    url: https://data.worldbank.org/
+    licence: "World Bank CC BY 4.0 (reported); GODL-India for data.gov.in (reported)"
+    status: verify
+    verified_by: search
+    format: CSV / API
+    items: "pick ~40 reference figures (population, households, phone users, colleges)"
+    answers: "yes (the figure is the reference value)"
+    available: yes
+    method: F
+    effort_h: 3
+    risk: med
+    note: "Each sizing or estimation item stores the figure, its table and year, so code can score within a tolerance band."
+
+  # ---------- UPSC ----------
+  upsc_question_papers:
+    title: "UPSC previous year question papers (Civil Services prelims and mains, 2026 and archive)"
+    publisher: Union Public Service Commission
+    url: https://www.upsc.gov.in/exam-documents/question-papers/
+    licence: "UPSC website policy: reproduction free of charge AFTER taking proper permission, accurately, source acknowledged"
+    status: verify
+    verified_by: page
+    format: PDF
+    items: "49 papers on the current page incl. CSE prelims and mains 2026; archives"
+    answers: no
+    available: yes
+    method: I
+    effort_h: 1
+    risk: high
+    note: "Link records only until UPSC grants permission (a person writes the request). Until then we write items in the official format."
+  upsc_answer_keys:
+    title: "UPSC prelims answer keys"
+    publisher: Union Public Service Commission
+    url: null
+    licence: same website policy
+    status: verify
+    verified_by: page
+    format: PDF
+    items: "not found on 2026-11-29 (the answer-keys page lists recruitment tests only)"
+    answers: yes
+    available: "not located"
+    method: I
+    effort_h: 1
+    risk: high
+    note: "Find by hand under 'Previous Exam Details'."
+  upsc_annual_reports:
+    title: "UPSC annual reports (optional-subject success data)"
+    publisher: Union Public Service Commission
+    url: https://www.upsc.gov.in/annual-reports/
+    licence: same website policy
+    status: link
+    verified_by: page
+    format: PDF
+    items: "one per year"
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 2
+    risk: med
+    note: "A person reads the optional-subject table and types the figures with page refs (facts, not text)."
+  upsc_notification:
+    title: "Civil Services Examination notification (exam scheme, marks, negative marking)"
+    publisher: Union Public Service Commission
+    url: https://www.upsc.gov.in/
+    licence: same website policy
+    status: link
+    verified_by: none
+    format: PDF
+    items: 1 per year
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 1
+    risk: med
+    note: "The mock's scheme (GS I 100 x 2, CSAT 80 x 2.5, -1/3, CSAT 33%) is still *lead*; a person confirms it from the 2026 notification."
+  ncert_textbooks:
+    title: "NCERT textbooks"
+    publisher: NCERT
+    url: https://ncert.nic.in/textbook.php
+    licence: "copyright NCERT; free to read, no republication"
+    status: link
+    verified_by: search
+    format: PDF
+    items: "classes 6 to 12"
+    answers: no
+    available: yes
+    method: I
+    effort_h: 1
+    risk: low
+    note: "Link chapters from the GS outline. Never copy text."
+  nios_material:
+    title: "NIOS senior secondary study material"
+    publisher: NIOS
+    url: https://www.nios.ac.in/
+    licence: "protected by Indian copyright law (no open licence seen)"
+    status: link
+    verified_by: page
+    format: HTML, PDF
+    items: n/a
+    answers: no
+    available: partial
+    method: I
+    effort_h: 0.5
+    risk: low
+    note: "03g said 'only where its file says CC BY-NC-SA'; none seen, so link only."
+  prs_india:
+    title: "PRS Legislative Research (bill summaries, budget and policy analysis)"
+    publisher: PRS Legislative Research
+    url: https://prsindia.org/
+    licence: CC BY 4.0
+    status: ship
+    verified_by: page
+    format: HTML, PDF
+    items: "thousands of bill and policy summaries"
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 4
+    risk: low
+    note: "Best open base for polity, economy and current-affairs notes and for the cited sentence behind each prelims item."
+  pib:
+    title: "Press Information Bureau releases"
+    publisher: Government of India
+    url: https://pib.gov.in/
+    licence: "copyright policy reported as 'reproduce accurately, acknowledge'; not read (403)"
+    status: verify
+    verified_by: search
+    format: HTML
+    items: "daily releases"
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 0.5
+    risk: med
+  constitution_text:
+    title: "Constitution of India (official text)"
+    publisher: Legislative Department, Government of India
+    url: https://legislative.gov.in/
+    licence: "not read (403); acts are reproducible under Indian Copyright Act s.52(1)(q) (to confirm)"
+    status: verify
+    verified_by: none
+    format: PDF
+    items: "1 text"
+    answers: n/a
+    available: unknown
+    method: C
+    effort_h: 1
+    risk: med
+  indiabudget:
+    title: "Union Budget and Economic Survey"
+    publisher: Ministry of Finance
+    url: https://www.indiabudget.gov.in/
+    licence: "not read (403)"
+    status: verify
+    verified_by: none
+    format: PDF
+    items: "yearly"
+    answers: n/a
+    available: unknown
+    method: I
+    effort_h: 0.5
+    risk: med
+  wikipedia_gs:
+    title: "Wikipedia articles for history, geography, environment and science facts"
+    publisher: Wikimedia
+    url: https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+    licence: CC BY-SA 4.0
+    status: ship
+    verified_by: page
+    format: HTML / API
+    items: "per article; pick by the GS outline"
+    answers: n/a
+    available: yes
+    method: F
+    effort_h: 4
+    risk: med
+    note: "Each generated prelims item stores the sentence its key rests on (STU-01). Share-alike applies to the items."
+  nptel_humanities:
+    title: "NPTEL courses for GS: Indian economy, Indian business history (titles from search)"
+    publisher: NPTEL
+    url: https://nptel.ac.in/
+    licence: "CC BY-NC-SA (site footer)"
+    status: link
+    verified_by: page
+    format: video, transcripts
+    items: "2 to 3 courses"
+    answers: partial
+    available: yes
+    method: I
+    effort_h: 1
+    risk: low
+    note: "V4 keeps NPTEL as course-page links; pick courses by hand (title, weeks, URL). Write no coordinator names."
+
+  # ---------- higher studies ----------
+  gate_official_papers:
+    title: "GATE master question papers and answer keys (organiser site rotates yearly)"
+    publisher: GATE organising institute
+    url: null
+    locator: "<gate-organiser-host>/QPs-answer-keys.html (2026); real hosts in docs/sources/private/"
+    licence: "no terms stated on the 2026 site"
+    status: verify
+    verified_by: page
+    format: PDF
+    items: "CS paper per year, 65 questions, with keys"
+    answers: yes
+    available: yes
+    method: I
+    effort_h: 1
+    risk: high
+    note: "Link records until reuse is confirmed. GATE-format mocks are assembled from our CSE bank meanwhile."
+  gate_syllabus:
+    title: "GATE CS syllabus and paper pattern"
+    publisher: GATE organising institute
+    url: null
+    locator: "<gate-organiser-host>/exam-papers-and-syllabus.html (2026)"
+    licence: "no terms stated"
+    status: link
+    verified_by: page
+    format: PDF
+    items: "1 syllabus; pattern page"
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 1
+    risk: low
+    note: "A person maps each syllabus line to CSE graph nodes (facts, not text)."
+  gate_overflow:
+    title: "GATE Overflow"
+    publisher: community site
+    url: https://gateoverflow.in/
+    licence: unclear (403)
+    status: link
+    verified_by: none
+    format: HTML
+    items: n/a
+    answers: "community answers"
+    available: unknown
+    method: I
+    effort_h: 0.2
+    risk: med
+  ets_gre_outline:
+    title: "GRE General Test quantitative content outline; POWERPREP"
+    publisher: ETS
+    url: https://www.ets.org/gre/test-takers/general-test/prepare/powerprep.html
+    licence: "ETS copyright; not redistributable"
+    status: link
+    verified_by: search
+    format: HTML
+    items: "4 content areas; 2 free practice tests (ETS account)"
+    answers: no
+    available: yes
+    method: I
+    effort_h: 0.3
+    risk: low
+    note: "Our GRE items are GEN from the quant families, matched to the outline."
+  openstax_writing_guide:
+    title: "Writing Guide with Handbook"
+    publisher: OpenStax
+    url: https://openstax.org/books/writing-guide/pages/preface
+    licence: "CC BY-NC-SA 4.0 (preface; search results said CC BY)"
+    status: ship_nc
+    verified_by: page
+    format: HTML + PDF
+    items: "full book incl. research and argument chapters"
+    answers: n/a
+    available: yes
+    method: C
+    effort_h: 1
+    risk: low
+    note: "Learn source for the SOP and paper-summary rubric anchors."
+  keshav_read_paper:
+    title: "How to Read a Paper (Keshav, 2007)"
+    publisher: ACM SIGCOMM CCR; DOI 10.1145/1273445.1273458
+    url: https://doi.org/10.1145/1273445.1273458
+    licence: ACM copyright
+    status: link
+    verified_by: search
+    format: PDF via DOI
+    items: 1 paper
+    answers: n/a
+    available: yes
+    method: I
+    effort_h: 0.2
+    risk: low
+  ocw_tech_comm:
+    title: "MIT OCW technical communication (RES.16-9960, or archived 21W.732)"
+    publisher: MIT OpenCourseWare
+    url: null
+    licence: "CC BY-NC-SA (archived copies); current course not checked"
+    status: verify
+    verified_by: search
+    format: HTML
+    items: unknown
+    answers: partial
+    available: partial
+    method: A
+    effort_h: 0.5
+    risk: med
+  faculty_pages:
+    title: "Our institute's faculty pages (campus data, KG-09)"
+    publisher: the institute
+    url: null
+    locator: "<institute-host>/… (private manifest)"
+    licence: public pages; anonymised on load
+    status: link
+    verified_by: none
+    format: HTML
+    items: "research areas, open positions, courses taught"
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 4
+    risk: high
+    note: "Collected by T034 step 13 with stream 3's scraper; ships only with neutral labels (03g §5)."
+
+# ------------------------------------------------------------------
+# Generation specs: what we write ourselves where no open source has answers.
+# Every item keeps a known answer checked by code, or a planted list (STU-01).
+# Owner of the generator: stream 4 (bank/families/, T034 step 7); content review: T040.
+gen:
+  fam_probability:   {cards: [probability, q_combinatorics_ev], items: 150, check: "fractions + SymPy, cross-checked by enumeration or Monte Carlo; drop on disagreement"}
+  fam_statistics:    {cards: [statistics], items: 80, check: "code computes from a seeded sample"}
+  fam_mental_maths:  {cards: [q_mental_arithmetic, u_csat], items: "unbounded (generator)", check: "exact arithmetic; 80-in-8 format, Zetamac-style ranges"}
+  fam_sequences:     {cards: [q_mental_arithmetic, u_csat, h_gre_quant], items: 60, check: "rule-generated, unique continuation checked by code"}
+  fam_estimation:    {cards: [q_estimation, f_market_sizing], items: 40, check: "reference value from open_market_data; scored within a log-tolerance band"}
+  fam_options_kelly: {cards: [q_options_and_betting], items: 60, check: "payoffs, put-call parity, Kelly fraction computed by code"}
+  game_market_making: {cards: [q_market_making], items: "1 engine + 20 seeded scenarios", check: "hidden fair value; P&L, spread and inventory by code (M20)"}
+  mock_quant_test:   {cards: [q_online_test], items: "3 forms", check: "assembled from the families above"}
+  planted_screens:   {cards: [visual_hierarchy, layout_spacing, colour_contrast, d_accessibility, design_critique, usability_testing], items: 30, check: "3 to 6 planted flaws each; code measures fixes (M12); issue list by the team's designer (needs a person)"}
+  flows:             {cards: [wireframing, prototyping], items: 15, check: "graph checks: dead ends, error and empty states, back paths (M14)"}
+  ax_scenarios:      {cards: [d_agent_experience], items: 10, check: "scripted runs on our harness (M15), against HAX guidelines"}
+  research_plans:    {cards: [d_ux_research, usability_testing], items: 10, check: "planted flaws: leading tasks, wrong sample, no success measure"}
+  design_mcq:        {cards: [laws_of_ux, d_ux_research, d_accessibility], items: 120, check: "key anchored to a cited source sentence (WCAG, GOV.UK, original papers); person checks a 10% sample"}
+  interview_scripts: {cards: [customer_interviews], items: 15, check: "planted leading, hypothetical and pitching questions (M17 part 1)"}
+  sim_customers:     {cards: [customer_interviews, picking_a_segment], items: 10, check: "5 hidden facts each; code counts facts surfaced (M17 part 2)"}
+  decision_cases:    {cards: [framing_a_problem, picking_a_segment, prioritising], items: 20, check: "historical outcome from Wikipedia; team-written reasons; labelled historical, not expert"}
+  numbers_cases:     {cards: [unit_economics, metrics, getting_users, f_market_sizing, prioritising], items: 70, check: "Sheet recomputes every cell (M16)"}
+  prelims_items:     {cards: [u_gs_prelims], items: 300, check: "key anchored to a cited sentence from PRS, Wikipedia or the Constitution text; 4 options; person checks 10%"}
+  csat_items:        {cards: [u_csat], items: 200, check: "quant families + reading passages from Wikipedia with code-checked or anchored keys"}
+  mains_prompts:     {cards: [u_mains_writing], items: 40, check: "our prompts in the official format; M23 code checks structure; content is kappa-gated"}
+  gate_mock:         {cards: [h_gate_cs], items: "3 forms x 65", check: "assembled from the CSE bank in GATE's MCQ/MSQ/NAT mix; NAT keys computed"}
+  gre_quant:         {cards: [h_gre_quant], items: 100, check: "from the quant families, matched to the ETS outline"}
+
+  # added after review: specs for open-work cards and "notes we write" where no open source teaches the card
+  proof_problems:    {cards: [q_combinatorics_ev], items: 30, check: "M22: final answers computed by code; working is kappa-gated"}
+  roleplay_briefs:   {cards: [q_combinatorics_ev, u_interview, h_research_and_sop], items: 15, check: "M5/M6 briefs: 5 probability interviews, 5 UPSC boards, 5 professors; each with 3 to 5 hidden facts or must-ask points counted by code"}
+  pitch_panel:       {cards: [pitching, mock_investor_round], items: "2 investor characters + 10 probe scripts", check: "M19: code checks the pitch covers the 6 required parts; quality stays Practised"}
+  viva_briefs:       {cards: [design_tool, case_study, first_version], items: 12, check: "M8 viva question sets per artefact type; outside evidence counts after the viva (STU-04)"}
+  sop_prompts:       {cards: [h_research_and_sop], items: 10, check: "SOP and paper-summary prompts; code checks structure and word limits; content kappa-gated"}
+  notes_estimation:     {cards: [q_estimation], items: "6 notes", check: "Fermi method notes we write; every figure cited to open_market_data"}
+  notes_market_making:  {cards: [q_market_making], items: "5 notes", check: "notes we write from the game's own rules (M20); no open course teaches this"}
+  notes_csat:           {cards: [u_csat], items: "8 notes", check: "reasoning and comprehension notes we write; numeracy reuses the quant notes"}
+  notes_upsc_interview: {cards: [u_interview], items: "3 notes", check: "format notes from the official notification only; candidate reports labelled reported"}
+  notes_gate_aptitude:  {cards: [h_gate_cs], items: "4 notes", check: "general aptitude and engineering-maths notes we write; CS topics come from the seed"}
+
+# Labelled sets that only people can make (for STU-03 kappa gates and planted lists).
+needs_a_person:
+  designer_issue_lists:  {goal: designer, items: 30, who: "team designer", for: planted_screens}
+  critique_labels:       {goal: designer, items: 50, who: "T040", for: "M13 severity kappa gate"}
+  design_key_checks:     {goal: designer, items: 12, who: "T035", for: "10% of design_mcq keys"}
+  pitch_labels:          {goal: founder, items: 50, who: "T040", for: "M19 (stays Practised by design)"}
+  case_reviews:          {goal: founder, items: 20, who: "T040", for: "decision_cases reasons, read once"}
+  mains_labels:          {goal: upsc, items: 50, who: "T040", for: "M23 kappa gate"}
+  prelims_key_checks:    {goal: upsc, items: 50, who: "T035", for: "10% of prelims_items and csat_items keys"}
+  sop_labels:            {goal: higher_studies, items: 50, who: "T040", for: "SOP rubric kappa gate"}
+  permission_asks:       {goal: all, items: 4, who: "product lead", for: "UPSC papers and keys, GATE organiser papers, OpenStax AI-use clause, PAIR licence"}
+# ------------------------------------------------------------------
+# Cards. existing = in evals/students/cards.yaml (origin/wbs/2.1-synthetic-profiles).
+# proposed = one of the ~16 new KG-07 cards; the product lead freezes the list.
+goals:
+  quant:
+    sco: SCO-17
+    target: Deep
+    size_days: 3
+    cards:
+      probability:          {state: existing, subskills: [conditional probability, Bayes, distributions], learn: [ocw_18_05, ocw_6_041sc, openstax_intro_stats_2e], prove: [fam_probability], mock: [mock_quant_test], proof: code}
+      statistics:           {state: existing, subskills: [estimation, hypothesis tests, regression basics], learn: [ocw_18_05, openstax_intro_stats_2e], prove: [fam_statistics], mock: [mock_quant_test], proof: code}
+      linear_algebra:       {state: existing, subskills: [from the seed's maths graph], learn: [seed], prove: [seed], mock: [], proof: code, note: "already in the seed (AI journey)"}
+      q_mental_arithmetic:  {state: proposed, subskills: [speed arithmetic, fractions and percentages, sequences], learn: [zetamac_format], prove: [fam_mental_maths, fam_sequences], mock: [mock_quant_test], studio: [M21], proof: code}
+      q_combinatorics_ev:   {state: proposed, subskills: [counting, expected value, linearity, dice coins cards urns], learn: [ocw_6_041sc, grinstead_snell], prove: [fam_probability], mock: [mock_quant_test], studio: [M22, M5], prove_extra: [proof_problems, roleplay_briefs], proof: code}
+      q_estimation:         {state: proposed, subskills: [Fermi estimates, sanity checks], learn: [notes_estimation, open_market_data], prove: [fam_estimation], mock: [mock_quant_test], proof: code}
+      q_market_making:      {state: proposed, subskills: [two-sided quotes, inventory skew, updating on flow], learn: [notes_market_making], prove: [game_market_making], mock: [mock_quant_test], studio: [M20], proof: code}
+      q_options_and_betting: {state: proposed, subskills: [payoffs, put-call parity, Kelly sizing], learn: [ocw_15_401, kelly_1956], prove: [fam_options_kelly], mock: [mock_quant_test], proof: code}
+    mock: {name: "Quant online test", spec: "8-min sprint, 15 probability and EV items, sequences, a market-making round", from: [mock_quant_test], formats: [candidate_reports_quant]}
+
+  designer:
+    sco: SCO-14
+    target: Deep
+    size_days: 4
+    cards:
+      visual_hierarchy:    {state: existing, learn: [material3, govuk_design_system], prove: [planted_screens], studio: [M12], proof: known}
+      layout_spacing:      {state: existing, learn: [material3], prove: [planted_screens], studio: [M12], proof: code}
+      colour_contrast:     {state: existing, learn: [wcag22], prove: [planted_screens, design_mcq], studio: [M12], proof: code}
+      laws_of_ux:          {state: existing, learn: [laws_of_ux, nng_heuristics], prove: [design_mcq], proof: code}
+      usability_testing:   {state: existing, learn: [govuk_service_manual_research, eighteenf_methods], prove: [research_plans, planted_screens], studio: [M13], proof: known}
+      wireframing:         {state: existing, learn: [govuk_design_system], prove: [flows], studio: [M14], proof: code}
+      design_tool:         {state: existing, learn: [material3], prove: [viva_briefs], studio: [M8], proof: viva, note: "outside work in a design tool, confirmed by viva"}
+      case_study:          {state: existing, learn: [openstax_writing_guide, govuk_service_manual_research], prove: [viva_briefs], studio: [M8], proof: kappa}
+      design_critique:     {state: existing, learn: [nng_heuristics, uicrit], prove: [planted_screens], studio: [M13], proof: known, note: "recall vs the planted list; severity stays kappa-gated"}
+      customer_interviews: {state: existing, learn: [govuk_service_manual_research], prove: [interview_scripts, sim_customers], studio: [M17], proof: known}
+      framing_a_problem:     {state: existing, learn: [eighteenf_methods], prove: [decision_cases], studio: [M18], proof: kappa}
+      prototyping:         {state: existing, learn: [govuk_design_system], prove: [flows], studio: [M14], proof: code}
+      d_ux_research:       {state: proposed, subskills: [planning, recruiting, synthesis, research ops], learn: [govuk_service_manual_research, eighteenf_methods], prove: [research_plans, design_mcq], proof: known}
+      d_accessibility:     {state: proposed, subskills: [contrast, target size, focus order, error identification], learn: [wcag22, wai_easy_checks, act_rules], prove: [design_mcq, planted_screens], studio: [M12], proof: code}
+      d_agent_experience:  {state: proposed, subskills: [tool and capability descriptions, confirm and undo, failure and hand-off, showing uncertainty, conversation design], learn: [pair_guidebook, hax_guidelines], prove: [ax_scenarios], studio: [M15], proof: code}
+    mock: {name: "Design exercise, 45 min", spec: "critique a planted screen, fix it, write the rationale", from: [planted_screens]}
+
+  founder:
+    sco: SCO-13
+    target: Deep
+    size_days: "3 to 4"
+    cards:
+      framing_a_problem:     {state: existing, learn: [openstax_entrepreneurship, steve_blank], prove: [decision_cases], studio: [M18], proof: kappa}
+      customer_interviews: {state: existing, learn: [steve_blank, yc_library], prove: [interview_scripts, sim_customers], studio: [M17], proof: known}
+      picking_a_segment:     {state: existing, learn: [openstax_entrepreneurship], prove: [sim_customers, decision_cases], proof: known}
+      metrics:             {state: existing, learn: [yc_library, openstax_entrepreneurship], prove: [numbers_cases], studio: [M16], proof: code}
+      prioritising:        {state: existing, learn: [openstax_entrepreneurship], prove: [numbers_cases, decision_cases], proof: code}
+      prototyping:         {state: existing, learn: [govuk_design_system], prove: [flows], studio: [M14], proof: code}
+      unit_economics:      {state: existing, subskills: [CAC, LTV, payback, runway, pricing], learn: [openstax_principles_finance, ocw_15_390], prove: [numbers_cases], studio: [M16], proof: code}
+      getting_users:       {state: existing, learn: [paul_graham_essays, yc_library], prove: [numbers_cases], proof: code, note: "funnel and channel maths"}
+      pitching:            {state: existing, learn: [yc_library, cs183b], prove: [pitch_panel], studio: [M19], proof: kappa, note: "Practised only by design"}
+      first_version:       {state: existing, learn: [yc_library], prove: [viva_briefs], studio: [M8], proof: viva}
+      mock_investor_round: {state: existing, learn: [yc_library], prove: [pitch_panel], studio: [M19], proof: kappa}
+      f_market_sizing:     {state: proposed, subskills: [top-down, bottom-up, TAM SAM SOM], learn: [openstax_entrepreneurship, open_market_data], prove: [fam_estimation, numbers_cases], studio: [M16], proof: code}
+    mock: {name: "Founder day", spec: "15-min numbers case, hidden-fact customer interview, 3-min pitch", from: [numbers_cases, sim_customers]}
+    campus: "incubation cell, clubs, competitions, events: T034 step 13 (03g §5)"
+
+  upsc:
+    sco: SCO-16
+    target: Strong
+    size_days: 3
+    cards:
+      u_gs_prelims:     {state: proposed, subskills: [polity, history and culture, geography and environment, economy, science and tech, current affairs], learn: [prs_india, ncert_textbooks, wikipedia_gs, nptel_humanities, constitution_text, pib, indiabudget], prove: [prelims_items], mock: [prelims_items], links: [upsc_question_papers, upsc_answer_keys], proof: code}
+      u_csat:           {state: proposed, subskills: [numeracy, reasoning, reading comprehension, data interpretation], learn: [notes_csat, openstax_intro_stats_2e, zetamac_format], prove: [csat_items, fam_mental_maths], studio: [M21], proof: code}
+      u_mains_writing:  {state: proposed, subskills: [answer structure, essay, ethics case answers], learn: [prs_india, openstax_writing_guide], prove: [mains_prompts], studio: [M23], links: [upsc_question_papers], proof: kappa}
+      u_interview:      {state: proposed, learn: [upsc_notification, notes_upsc_interview], prove: [roleplay_briefs], studio: [M5], proof: kappa, note: "the optional-subject chooser reads upsc_annual_reports; it's a tool, not a card"}
+    mock: {name: "Prelims format", spec: "GS I 100 x 2, -1/3; CSAT 80 x 2.5, qualifying 33% (scheme still *lead*: confirm from upsc_notification)", from: [prelims_items, csat_items]}
+
+  higher_studies:
+    sco: SCO-15
+    target: "Deep for GATE; Strong for MS"
+    size_days: 2
+    cards:
+      h_gate_cs:          {state: proposed, subskills: [engineering maths, general aptitude, the CSE graph's GATE sections], learn: [gate_syllabus, seed, notes_gate_aptitude], prove: [gate_mock, seed], mock: [gate_mock], links: [gate_official_papers, gate_overflow], proof: code, note: "learn and prove for CS topics come from the existing CSE seed"}
+      h_gre_quant:        {state: proposed, learn: [ets_gre_outline, openstax_intro_stats_2e], prove: [gre_quant], proof: code}
+      h_research_and_sop: {state: proposed, subskills: [reading a paper, summarising, SOP, faculty match], learn: [keshav_read_paper, openstax_writing_guide, ocw_tech_comm, faculty_pages], prove: [sop_prompts, roleplay_briefs], studio: [M6], proof: kappa}
+    mock: {name: "GATE-format mock; GRE quant section", from: [gate_mock, gre_quant]}
+
+# ------------------------------------------------------------------
+# Depth check (02 §2.3, five criteria). This map can move three of them: material, graded proof, mock.
+# Goal map and course links are T034's. Graded proof = cards whose proof is code or known.
+verdict:
+  quant:     {cards: 8,  graded: 8,  share: "100%", mock: GEN, verdict: "Deep once T041 + T034 step 7 land"}
+  designer:  {cards: 15, graded: 12, share: "80%",  mock: GEN, verdict: "Deep only on three conditions: the team designer writes the 30 issue lists; laws_of_ux keys (model-written, anchored to a cited sentence, 10% checked) are accepted as code-graded; and no card is lost. Without them: 11/15 = 73%, Strong"}
+  founder:   {cards: 12, graded: 8,  share: "67%",  mock: GEN, verdict: "Strong (a finding, not a decision). Route to 10/12 = 83%: framing_a_problem as a known-answer case pick (+1) and STU-04 viva counted as graded proof for first_version (+1), the product lead's call. picking_a_segment rests on historical-outcome cases, so it is soft"}
+  upsc:      {cards: 4,  graded: 2,  share: "50%",  mock: GEN, verdict: "Strong, as declared: prelims and CSAT proven, mains and interview Practised until their kappa gates"}
+  gate:      {cards: "h_gate_cs + the CSE cards", graded: all, share: "100%", mock: GEN, verdict: "Deep (the CSE bank already exists)"}
+  ms_abroad: {cards: 2, graded: 1, share: "50%", mock: GEN, verdict: "Strong, as declared (gre_quant code; research_and_sop kappa)"}
+
+# Per goal, computed by check_map.py (sources and specs can be shared between goals, so rows overlap).
+budget:
+  quant:          {collect_h: 15.7, gen_items: 435, person_items: 0,   size_days: 3}
+  designer:       {collect_h: 16.6, gen_items: 242, person_items: 92,  size_days: 4}
+  founder:        {collect_h: 11.6, gen_items: 182, person_items: 70,  size_days: "3 to 4"}
+  upsc:           {collect_h: 18.5, gen_items: 555, person_items: 100, size_days: 3}
+  higher_studies: {collect_h: 10.2, gen_items: 125, person_items: 50,  size_days: 2}
+fit_before_6_dec: >-
+  Collection (~73 h with overlaps) and code-checked generation fit in the 03g sizes.
+  People do not: 312 labels and checks plus 4 permission asks in 7 days.
+  Order: designer issue lists and critique labels first (they decide Designer Deep),
+  then the prelims key checks, then mains. Pitch and SOP labels last: those cards stay
+  Practised either way, so no verdict changes.
+
+totals:
+  sources: 62
+  by_status: {ship: 8, ship_nc: 7, verify: 21, link: 23, not_usable: 3}
+  gen_items: "1,397 fixed items, plus 25 notes we write, the mental-maths generator, the market-making engine, 3 quant forms and 3 GATE forms"
+  needs_a_person: "312 labels or checks + 4 permission asks"
+  missing: "0 cards without a learn source and a prove source or spec. 21 sources are verify (not downloadable until a person reads the licence). 10 card entries have only viva or rubric proof by design (they count as Practised): designer design_tool, case_study, framing_a_problem; founder framing_a_problem, pitching, first_version, mock_investor_round; upsc u_mains_writing, u_interview; higher_studies h_research_and_sop"

@@ -6,7 +6,7 @@ status: open
 stream: 4
 feeds: [2, 3, 5, 6]
 assigned_by: product-lead
-links: [R-351, R-354, R-363, R-365, R-366, R-367, R-368, R-369, KG-07, KG-09, Q-EDGES]
+links: [R-351, R-354, R-363, R-365, R-366, R-367, R-368, R-369, R-378, KG-07, KG-09, Q-EDGES, T041]
 updated: 2026-11-29
 ---
 # T034: The knowledge graph and base for six deep goals
@@ -32,6 +32,11 @@ updated: 2026-11-29
 
 **B. Goal graphs for the deep goals:**
 
+**Inputs.** The card-by-card source map is `docs/sources/deep-goals/source-map.yaml`. It lists, for each card, its learn, prove and mock sources, its proof type, and the generation specs (`gen:`) for gaps. T041 (stream 3) collects the outside sources and hands over the manifest and coverage.md. This task:
+- loads them;
+- builds every `gen:` spec in `bank/families/`, each with a code-checked key or a planted list (STU-01);
+- adds the 16 `proposed` cards once the product lead freezes them.
+
 7. **Quant:** a goal node over the ~300 quant-related skills already in the seed, plus estimation, market making, options basics, and betting and Kelly. Item families go in a new `bank/families/` (Q-FAMILY): dice, coins, cards, urns, expected value, conditional probability, combinatorics, sequences, mental arithmetic. Exact answers come from `fractions` and SymPy, cross-checked by enumeration or Monte Carlo, and an item is dropped on any disagreement. Write every item ourselves; never copy from prep books.
 8. **Designer:** extend the design graph (71 skills) with a UX research branch and an AX branch: tool descriptions, confirm and undo, failure and hand-off, showing uncertainty, conversation design.
 9. **Founder:** extend the founder graph (69 skills) with a numbers branch: unit economics, runway, market sizing, pricing.
@@ -52,7 +57,7 @@ updated: 2026-11-29
 
 **Needs a person, not a script:**
 - the audit labels (product lead, T035);
-- licence and reuse checks for official GATE and UPSC papers, NPTEL text and NIOS files;
+- licence and reuse checks, and the permission asks: listed in T041 and in the map's `needs_a_person`. NPTEL's footer says CC BY-NC-SA, and NIOS shows no open licence, so NIOS is link only;
 - where the timed transcripts live (Q-DATA).
 
 **Done when:**

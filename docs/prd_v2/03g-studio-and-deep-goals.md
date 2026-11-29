@@ -75,6 +75,18 @@ These add to MOD-10 (`03` §3.3); MOD-11's defaults per goal are in §4 below.
 | **UPSC** (SCO-16) | A general-studies outline, CSAT, an optional-subject chooser, and the interview | Links to NCERT (link only: NCERT text is copyrighted, so we never redistribute it); our own summaries; NIOS material only where its file says CC BY-NC-SA | Prelims and CSAT mocks (M4) with negative marking; M21 for CSAT numeracy; M23; M5 (the interview board) | **Prelims format**: GS paper I (100 × 2 marks, −1/3 per wrong answer) and CSAT (80 × 2.5 marks, −0.83, qualifying at 33%). These figures are from coaching sources (*lead*); check them against the official notification | Official past papers and answer keys **only once their reuse terms are confirmed**; until then, items we write in the official format. Optional-subject choices from the annual reports (verify first). 50 human-labelled mains answers for the κ gate | 3 days |
 | **Higher studies** (SCO-15) | GATE CS = the CSE graph; MS = GRE quant, a research-skills branch and the SOP | Board; worked SOPs; a paper-summary walkthrough | GATE: M3 and M4 from the CSE bank plus official papers (licence checked). MS: GRE quant from the quant families, an SOP in Pad (rubric), a professor role play (M6) | **GATE-format mock**; GRE quant section | GATE past papers and keys (terms checked); **faculty pages** with neutral names (§5) | 2 days |
 
+**Where each card's data comes from (2026-11-29).** `docs/sources/deep-goals/source-map.yaml` maps every card to its sources, card by card. It covers learn, prove and mock material, each source's licence and status, the collection method, and a generation spec wherever no open source has answers. T041 (stream 3) collects it and T034 loads it (R-378). What the check found:
+- **UPSC:** its website policy allows reuse only "after taking proper permission". Official papers stay links, and prelims items are written by us in the official format until the product lead's ask is answered.
+- **GATE:** the 2026 organiser site has papers and keys but states no reuse terms, so they stay links too.
+- **NIOS:** shows no open licence, so it's link only.
+- **Options basics:** this learn gap is filled by MIT OCW 15.401 (CC BY-NC-SA).
+- **Founder (a finding, not a decision):** the target stays Deep, but the count is **8 of 12 cards code-graded (67%)**, under the 80% bar. The route to 10 of 12 (83%):
+  - make `framing_a_problem` a known-answer case pick;
+  - count viva-checked outside work (STU-04) as graded proof for `first_version`, which is the product lead's call.
+  - `picking_a_segment` rests on historical-outcome cases, so it is soft.
+- **Designer:** reaches Deep at exactly 80% (12 of 15). That needs the team's designer to write the 30 planted-flaw issue lists, and the `laws_of_ux` keys (model-written, anchored to a cited sentence, 10% checked by a person) to be accepted as code-graded. Without that it's 73%, which is Strong.
+- **People are the bottleneck:** 312 labels and checks plus 4 permission asks, in 7 days. The order to do them in is in the map's `fit_before_6_dec`.
+
 **MOD-11 additions (defaults).**
 
 | Goal | Offered first | Also offered |

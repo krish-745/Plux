@@ -65,6 +65,8 @@ The organisers' endterm submission guidelines (due 6 Dec) were read against this
 | **Studio** for open work, inside Arena; planted-flaw and hidden-fact tasks first; rubric scores stay Practised until a κ gate passes | Model judges miss most expert-found design issues and agree with themselves at about κ 0.5 (arXiv 2506.16345, *lead*) | `03g` §1, §2 | Tech lead (graders), design |
 | **Campus data collected and anonymised**: faculty, incubation cell, clubs, events | Appendix A personas 2 and 4 need them; neutral labels keep anonymity | `04` KG-09; `03g` §5; R-369 | Tech-3, tech-1 |
 | **Brain-session review folded in**: endterm gotchas in `docs/ps-checklist.md` | Cheap, judge-visible fixes | R-373 to R-377 | Tech-3, tech-lead |
+| **Deep-goal source map**: every card mapped to sources and generation specs; collect, don't scrape (T041 for tech-3, T034 for tech-1). finding: Founder counts 8 of 12 cards code-graded, under the Deep bar; the route to 10 of 12 is in `03g` §4 | "Map it all, make sure it's available" | `03g` §4; R-378 | Tech-3; product lead for the 4 permission asks |
+| **Deep-goal cards frozen** (product lead, 2026-11-29): 16 cards join the 37. Quant: `q_mental_arithmetic`, `q_combinatorics_ev`, `q_estimation`, `q_market_making`, `q_options_and_betting`. Designer: `d_ux_research`, `d_accessibility`, `d_agent_experience`. Founder: `f_market_sizing`. UPSC: `u_gs_prelims`, `u_csat`, `u_mains_writing`, `u_interview`. Higher studies: `h_gate_cs`, `h_gre_quant`, `h_research_and_sop` | Ids follow the source map, so every card has a source or a spec; the synthetic cohort is keyed to them and is 85% plannable | `04` KG-07; `evals/students/cards_deep_goals.yaml` on `wbs/2.2-cohort-150` | The 2 cuts from the 37 are still open |
 | **On hold**: new-course processing; the persona additions (Q-PERSONA-ADD) | The product lead's call | §10.3 | Product lead |
 
 ## 10.2 Numbers we challenged
@@ -171,6 +173,9 @@ Each has our recommendation. Ranked by how much later work depends on it.
 
 | Where | What disagrees | Proposed fix |
 | --- | --- | --- |
+| `02` SCO-13 vs the source map | SCO-13 targets Founder Deep; the map gives 8 of 12 cards code-graded (67%), under the 80% bar | Product lead: accept Strong, or count STU-04 viva as graded proof (`03g` §4) |
+| `02` SCO-16 vs the source map | SCO-16 says prelims mocks come from official answer keys; the keys weren't found on the UPSC site, and its policy needs permission before reuse | Items written by us in the official format until the ask is answered (`03g` §4) |
+| Brief vs the source map's URL rule | The brief said all URLs go in the private manifest; public third-party URLs stay in the committed map (attribution needs them, and a gitignored file never reaches tech-3). Only institute-named hosts are masked | Keep; product lead to confirm |
 | Brief vs PRN-06, PTS-08 | Points buying hints | Q-HINT |
 | Brief vs PRN-08, NOT-04 | Duolingo-style pressure, timed packs | PRN-08 amended; no leaderboards; packs never expire |
 | Brief vs D012, D016 | UPSC and higher studies emphasis vs Design as the third family | Q-GOAL |
