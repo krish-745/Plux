@@ -2,6 +2,7 @@
  * The board: one lesson, taught out loud, a beat at a time. The script below is the Vue version's, unchanged in shape:
  * its state lives in one valtio store per board, so the async teaching loop reads pause, speed and side questions live.
  */
+import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { proxy } from 'valtio/vanilla'
 import Chapters from './Chapters'
@@ -1672,7 +1673,9 @@ export default function LearnBoard({ card }: { card?: string }) {
         )}
 
         {S.btw && (
-          <div className="btw" role="dialog" aria-label="Side question">
+          /* beside the lesson, not over it: focus stays in the composer, and the board's own Escape order closes it */
+          <Dialog open modal={false} dismissible={false}>
+          <DialogContent inline initialFocus="none" className="btw" aria-label="Side question">
             <header>
               <small>btw · lesson paused here</small>
               <button className="ghost" aria-label="Close and go back" onClick={() => (S.btw = null)}>
@@ -1690,7 +1693,8 @@ export default function LearnBoard({ card }: { card?: string }) {
             >
               Keep as a note
             </button>
-          </div>
+          </DialogContent>
+          </Dialog>
         )}
 
         <div
