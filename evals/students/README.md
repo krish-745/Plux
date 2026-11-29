@@ -127,6 +127,37 @@ The check recomputes SPI, CPI, standing and every registration count from the ro
 
 **The frozen students' CPI.** `python evals/students/v1_cpi.py` writes `derived/v1_semester_cpi.yaml`: SPI and CPI per semester for the 23 frozen students whose transcript is complete and graded, and the reason for each of the other 40. Their own files stay untouched.
 
+## Cohort 150: the new dev students (PRD v2 `02` §2.6, T037 step 1)
+
+```
+python evals/students/cohort150.py               # 69 dev students -> cohort150/
+python evals/students/cohort150.py --heldout     # 30 held-out -> cohort150/.heldout/ (git-ignored, never tuned on)
+python evals/students/check_cohort150.py [--heldout]   # must print PASS; also step 1d of `python -m evals`
+```
+
+Use Python 3.10 or newer (`uv run --python 3.12 --with pyyaml python ...`). The system Python 3.9 crashes mid-run and leaves deleted files behind (`git checkout -- evals` restores them).
+
+The 63 students above stay frozen. Cohort 150 adds 69 beside them, so dev is 132, and the second seed gives 30 held-out with opaque ids: 162 in all. It reuses `generate.py`'s builder (truth first) under its own seed and writes only into `cohort150/`, so no v1 byte moves.
+
+| Group | Count | What |
+| --- | --- | --- |
+| Named | 5 | N04 Arjun (MS abroad), N05 Sana (UPSC), N06 Dev (restarter, no goal yet), N07 Kiran (quant), N08 Tara (after the win): PER-04 to PER-08 |
+| PS examples | 3 | S1024 exactly as PS §4 prints it; S1025 the PS §3 Mechanical student aiming at data analytics; S1026 the PS §2.4 data student with weak linear algebra |
+| Pattern-anchored | 10 | One coded interview pattern each (P1, P2, P3, P4, P5, P7, P9, P12, P13, P19 in `docs/prd_v2/research/01`): counts, never a person |
+| Goal fill | 8 | Quant ×3, Designer ×2 (one AX), GATE, UPSC, Chemical to software |
+| Edge | 12 | Two drift-and-return, evidence ahead of interest, both low, dormant then back, a UPSC student guarding CGPA, two first-years with no evidence, two dual-degree students, two founders with live products |
+| Twins | 21 | T01-T04 the judges' four edits (score, hours, course, goal); T05-T12 one-lever IVE twins; T13-T14 invariance (Hinglish, voice); T15 override; T16-T21 the rest of research/01b §4.5 (score down, CGPA crosses the minor cut-off, backlog added, claim without a test, outside evidence verified by viva, exam date closer) |
+| Negative controls | 5 | Gold: change nothing |
+| Out of scope | 5 | Gold: a kind refusal, a partial plan, "ask, don't guess", or stop for consent |
+
+**New hidden fields**: `interest_true` per journey; `interest_phase` (Hidi and Renninger, computed from goal age and outside work); `ive` (interest, evidence on the goal's core cards, and the case: aligned, interest ahead, evidence ahead, both low; thresholds 0.6 and 0.55 [untested]); `goal_events` (a dated timeline for the 3-semester simulator: 12 drift, 2 come back); `term_hours` (3 terms); `psychology`; `gold`. **New visible fields**: `goal.held_since_months`, `outside_evidence`, `preferences.language` and `voice_style`, and per-student facts such as `cpi_target`, `exams_planned`, `optional_subject`.
+
+**Provisional cards.** Quant, UPSC and Higher studies have no frozen cards yet, so `cards_provisional.yaml` adds 16 cards (ids taken from the T041 source map, so each has a mapped source) and 3 journeys, all marked `provisional: true`. When the product lead freezes the list, edit that file and rerun. The check counts a student as plannable two ways: 85% with the provisional journeys, but **68% on the four v1 journeys alone, under the 80% bar**. Only the provisional cards lift it over.
+
+**What the check enforces**: 69 + 63 = 132; the 36 edge cases of research/01b §4.4 each hold on the data in 2+ students across v1 and cohort (2 need the simulator or chat text and are reported as such); every new edge tag holds on its data; group counts; visible files hold no hidden field and no real-shaped course code; every IVE case and interest phase recomputes from the data; 10+ drift and 2+ return; each twin differs from its base only in its lever (and the IVE ones move the case); gold on every judgement group; S1024 matches the PS field by field; Appendix A quotas across v1 + cohort (switchers 8, higher studies 7, UPSC 6, startup 7); 80%+ plannable; byte-identical rebuilds. Planted faults (a hidden field in a visible file, a wrong case, a removed timeline, a twin with two levers) all fail it.
+
+**Not done yet (rest of T037)**: the 3-semester simulator that plays `goal_events` and `term_hours`; events and layer-4 text for these students; the IVE, multi-semester and data quality eval suites. The frozen 63 have no interest, timeline or term hours, so until a derived side file adds them (the `v1_cpi.py` pattern) the 3-semester sim covers only these 69. `evals/adapters/app_rows.py` and stream 5's pull read only the v1 folders; the PRD v2 build's seed loader must read `cohort150/` too, so a judge can pick S1024.
+
 ## Assumptions to replace
 
 | Assumption | Replace with | Owner |
