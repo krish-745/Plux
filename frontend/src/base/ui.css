@@ -162,3 +162,14 @@
 :is(.t-check, .mv-tick)[data-slot='checkbox'], .t-toggle[data-slot='switch'] { cursor: pointer; }
 .mv-tick[data-disabled] { cursor: default; }
 :is(.t-check, .t-toggle, .mv-tick):focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+/* CheckSheet: the .flag sheet over the .mv-scrim, now a ui-sdk Dialog (focus trap, Escape, scroll lock, focus return) */
+.mv-scrim[data-slot='dialog-backdrop'] { transition: opacity 150ms var(--ease-settle); }
+.mv-scrim[data-slot='dialog-backdrop'][data-ending-style] { opacity: 0; }
+.mv-sheet[data-slot='dialog-content'] {
+  position: fixed; z-index: 81; left: 50%; top: 50%; translate: -50% -50%; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+  overflow-y: auto; text-align: left; color: var(--text); transition: opacity 150ms var(--ease-settle), scale 150ms var(--ease-settle);
+}
+.mv-sheet[data-slot='dialog-content'][data-ending-style] { opacity: 0; scale: 0.98; }
+.mv-sheet[data-slot='dialog-content']:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) { .mv-sheet[data-slot='dialog-content'][data-ending-style] { scale: 1; } }
