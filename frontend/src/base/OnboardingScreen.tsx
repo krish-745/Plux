@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Checkbox } from '@ui-sdk/react/checkbox'
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
 import Dim from './Dim'
 import Guide, { type GuideHandle } from './Guide'
@@ -233,17 +234,19 @@ export default function OnboardingScreen() {
     if (step === 'sharpen') setFits([...examples])
     go(1)
   }
-  function tap(e: React.SyntheticEvent, beat: 'hop' | 'nod' | 'cheer' | 'tilt' = 'nod') {
-    guide.current?.lookAt(e.currentTarget as Element)
+  function tap(e: React.SyntheticEvent | Element, beat: 'hop' | 'nod' | 'cheer' | 'tilt' = 'nod') {
+    guide.current?.lookAt(e instanceof Element ? e : (e.currentTarget as Element))
     guide.current?.react(beat)
   }
+  /* a radio picked by click or arrow key: the guide looks at the one now checked */
+  const picked = (group: string, id: string) => document.querySelector(`[data-pick='${group}'] [data-value='${id}']`) ?? document.body
   /* ONB-04 on /mvp: up to three journeys in all, the picked tile leading. "Not sure" is an answer too. */
   function toggleAlso(id: JourneyId) {
     prefs.notSure = false
     if (prefs.also.includes(id)) prefs.also = prefs.also.filter((x) => x !== id)
     else if (prefs.also.length < 2) prefs.also = [...prefs.also, id]
   }
-  function pickGoal(id: PersonaId, e: React.MouseEvent) {
+  function pickGoal(id: PersonaId, e: Element) {
     if (mvp) prefs.also = prefs.also.filter((x) => x !== id)
     if (goal !== id) {
       setClaims([])
@@ -262,10 +265,10 @@ export default function OnboardingScreen() {
       setFly('')
     }, 300)
   }
-  function pickVoice(id: string, e: React.MouseEvent) {
+  function pickVoice(id: string, e: Element) {
     setVoice(id)
     if (mvp) prefs.voice = id as Voice
-    guide.current?.lookAt(e.currentTarget)
+    guide.current?.lookAt(e)
     guide.current?.feel(VOICE_MOOD[id]!)
   }
   function pickAnswer(o: string, e: React.MouseEvent) {
@@ -403,9 +406,9 @@ export default function OnboardingScreen() {
                     <h1 className="t-stagger-line t-stagger-line--1">What do you want to be ready for?</h1>
                     <p className="sub t-stagger-line t-stagger-line--2">{called}, your whole plan points at this. You can change it later and keep your progress.</p>
                   </div>
-                  <div className="tiles two">
+                  <RadioGroup className="tiles two" data-pick="goal" aria-label="What do you want to be ready for?" value={goal || null} onValueChange={(v) => v && pickGoal(v as PersonaId, picked('goal', v))}>
                     {GOALS.map((g, i) => (
-                      <button key={g.id} className={cx('pick persona', { on: goal === g.id })} aria-pressed={goal === g.id} style={{ '--i': i } as CSSProperties} onClick={(e) => pickGoal(g.id, e)}>
+                      <Radio key={g.id} value={g.id} data-value={g.id} className={cx('pick persona', { on: goal === g.id })} style={{ '--i': i } as CSSProperties}>
                         <Dim name={g.art} size={72} />
                         <b>{g.t}</b>
                         <small>{g.s}</small>
@@ -414,9 +417,9 @@ export default function OnboardingScreen() {
                             <i key={x}>{x}</i>
                           ))}
                         </span>
-                      </button>
+                      </Radio>
                     ))}
-                  </div>
+                  </RadioGroup>
                   {mvp && goal && (
                     <div className="mv-also" data-req="ONB-04">
                       <p id="mv-also-h">
@@ -468,17 +471,17 @@ export default function OnboardingScreen() {
               ) : step === 'voice' ? (
                 <>
                   <h1 className="center">How should I sound?</h1>
-                  <div className="voices">
+                  <RadioGroup className="voices" data-pick="voice" aria-label="How should I sound?" value={voice || null} onValueChange={(v) => v && pickVoice(v, picked('voice', v))}>
                     {VOICES.map((v) => (
-                      <button key={v.id} className={cx('voice', { on: voice === v.id })} aria-pressed={voice === v.id} onClick={(e) => pickVoice(v.id, e)}>
+                      <Radio key={v.id} value={v.id} data-value={v.id} className={cx('voice', { on: voice === v.id })}>
                         <span className="voice-head">
                           <b>{v.id}</b>
                           <small>{v.line}</small>
                         </span>
                         <span className="voice-says">{LINES[goal || 'sde'][v.id]!(called)}</span>
-                      </button>
+                      </Radio>
                     ))}
-                  </div>
+                  </RadioGroup>
                   <div className="voice-row">
                     Voice on{' '}
                     <Switch
@@ -599,24 +602,24 @@ export default function OnboardingScreen() {
                   <div ref={reveal} className="t-stagger">
                     <h1 className="t-stagger-line t-stagger-line--1">How much time on a normal day?</h1>
                   </div>
-                  <div className="tiles four">
+                  <RadioGroup
+                    className="tiles four"
+                    aria-label="How much time on a normal day?"
+                    value={time || null}
+                    onValueChange={(v) => {
+                      if (!v) return
+                      setTime(v)
+                      guide.current?.feel(TIMES.find((t) => t.id === v)!.mood)
+                    }}
+                  >
                     {TIMES.map((t, i) => (
-                      <button
-                        key={t.id}
-                        className={cx('pick', { on: time === t.id })}
-                        aria-pressed={time === t.id}
-                        style={{ '--i': i } as CSSProperties}
-                        onClick={() => {
-                          setTime(t.id)
-                          guide.current?.feel(t.mood)
-                        }}
-                      >
+                      <Radio key={t.id} value={t.id} className={cx('pick', { on: time === t.id })} style={{ '--i': i } as CSSProperties}>
                         <Dim name={t.art} size={48} />
                         <b>{t.id}</b>
                         <small>{t.line}</small>
-                      </button>
+                      </Radio>
                     ))}
-                  </div>
+                  </RadioGroup>
                   <div className="ob-rows centre">
                     <div>
                       <small>Open electives you have left</small>
