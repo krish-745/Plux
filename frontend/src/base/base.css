@@ -1,3 +1,6 @@
+/* Allo (OFL, fonts/Allo-OFL.txt) is the Plux brand face, one variable file: opsz 9-32, wght 100-900, ROND 0-100.
+   The brand sets it in three voices (docs/brand/notes.md): text 420 / ROND 40, labels 640 / ROND 60, wordmark 760 / ROND 75. */
+@font-face { font-family: 'Allo'; src: url('./fonts/AlloVariable.woff2') format('woff2-variations'), url('./fonts/AlloVariable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Virgil'; src: url('./fonts/Virgil.woff2') format('woff2'); font-display: swap; }
 /*
  * Funda's interface runs on Caddy's design system, measured from its live product.
@@ -7,8 +10,12 @@
  * DialKit writes the variables at the end of this block.
  */
 :root {
-  --ui: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
-  --board: 'Virgil', 'Onest Variable', system-ui, sans-serif;
+  --ui: 'Allo', ui-sans-serif, system-ui, sans-serif;
+  --board: 'Virgil', 'Allo', system-ui, sans-serif;
+  --rond-text: 40;
+  --rond-label: 60;
+  --rond-title: 75;
+  --brand-amber: #d8a25e;
   /* Theme writes every one of these from the chosen palette. These are the first paint. */
   --ground: #1e1e1e;
   --ground-rgb: 30 30 30;
@@ -271,7 +278,11 @@ a.row-card:active, button.row-card:active { transform: scale(0.98); }
 .ask-chips button:hover, .any button:hover, .why:hover { color: var(--text); background: rgb(255 255 255 / 0.16); transform: translateY(-1px); }
 .ask-chips button:active, .any button:active, .why:active { transform: scale(0.97); }
 
-/* Type: bold titles, loose body, the way Caddy sets them, in Onest. */
+/* Type: bold titles, loose body, the way Caddy sets them, in Allo. Roundness steps up from body to labels to titles,
+   the same three voices as the brand. font-variation-settings is inherited whole, so each role sets its own. */
+body { font-family: var(--ui); font-optical-sizing: auto; font-variation-settings: 'ROND' var(--rond-text); }
+button, .pill, label, small, .save { font-variation-settings: 'ROND' var(--rond-label); }
+h1, h2, h3 { font-variation-settings: 'ROND' var(--rond-title); }
 .land-hero h1, .land h2, .h-say h1, .plan-head h1, .you-right h1, .onb h1, .h-side h2 { font-weight: 700; letter-spacing: -0.01em; }
 .you-right h3 { font-size: 24px; line-height: 30px; letter-spacing: 0.3px; }
 .focus h2, .rule, .scaffold, .notyet, .rung, .swipe, .guess-card h2, .tree text, .demo-tree text, .voice-says, .meet-line, .h-words, .pick-why, .lm-say, .demo-bubble { font-family: var(--board); font-weight: 400; word-spacing: var(--board-word); letter-spacing: var(--board-letter); }
@@ -1263,3 +1274,6 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 
 .pick.persona { --cut: var(--ground); --dim-a: var(--accent); }
 .pick.persona.on { --cut: var(--paper); }
+
+/* Dev tools share the bottom-right corner: Agentation's toolbar sits on the edge, DialKit's panel above it. */
+.dialkit-panel[data-position='bottom-right'] { bottom: 72px; }

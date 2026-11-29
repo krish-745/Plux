@@ -9,7 +9,7 @@ import { theme } from './theme'
 export const BOARD_FONTS: Record<string, string> = {
   /* The look of a Manim scene: TeX-like serif on clean strokes. System faces only, nothing fetched. */
   Manim: "'Latin Modern Roman', 'CMU Serif', 'STIX Two Text', 'Cambria Math', Georgia, serif",
-  Virgil: "'Virgil', 'Onest Variable', system-ui, sans-serif",
+  Virgil: "'Virgil', 'Allo', system-ui, sans-serif",
   Gaegu: "'Gaegu', cursive",
   'Instrument Serif': "'Instrument Serif', Georgia, serif",
   Geist: "'Geist Variable', system-ui, sans-serif",
@@ -18,6 +18,7 @@ export const BOARD_FONTS: Record<string, string> = {
 }
 
 const UI_FONTS: Record<string, string> = {
+  Allo: "'Allo', system-ui, sans-serif",
   Onest: "'Onest Variable', system-ui, sans-serif",
   Gabarito: "'Gabarito Variable', system-ui, sans-serif",
   Geist: "'Geist Variable', system-ui, sans-serif"
@@ -78,7 +79,7 @@ export function useDials() {
       'Bloom blur': [6, 0, 28, 1]
     },
     Type: {
-      'UI font': { type: 'select', options: Object.keys(UI_FONTS), default: 'Onest' }
+      'UI font': { type: 'select', options: Object.keys(UI_FONTS), default: 'Allo' }
     },
     Surfaces: {
       Radius: [24, 8, 44, 1],
@@ -129,7 +130,7 @@ export function useDials() {
     s.setProperty('--bloom-amt', String(d['Prompt bar']['Bloom strength']))
     s.setProperty('--bloom-blur', `${d['Prompt bar']['Bloom blur']}px`)
     s.setProperty('--logo-h', `${d.Surfaces['Logo height']}px`)
-    s.setProperty('--ui', UI_FONTS[d.Type['UI font'] as string] ?? UI_FONTS.Onest!)
+    s.setProperty('--ui', UI_FONTS[d.Type['UI font'] as string] ?? UI_FONTS.Allo!)
     s.setProperty('--r-card', `${d.Surfaces.Radius}px`)
     s.setProperty('--hi', String(d.Surfaces['Button top light']))
     s.setProperty('--board', BOARD_FONTS[d.Board.Font as string] ?? BOARD_FONTS.Virgil!)

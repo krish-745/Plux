@@ -13,7 +13,11 @@ const TENSION = 1 / 6
 export interface Tone {
   body: string
   face: string
+  /** The brand tassel is amber on every surface (docs/brand/notes.md); a tone overrides it only where amber would vanish. */
+  tassel?: string
 }
+
+export const TASSEL_AMBER = '#d8a25e'
 
 export const TONES: Record<string, Tone> = {
   Ink: { body: '#1e1e1e', face: '#f4f1ec' },
@@ -24,7 +28,7 @@ export const TONES: Record<string, Tone> = {
   Navy: { body: '#254b84', face: '#ddebf6' },
   Pine: { body: '#457958', face: '#e8f5e5' },
   Maroon: { body: '#40242b', face: '#f9f2ae' },
-  Marigold: { body: '#c9742a', face: '#f9f2ae' }
+  Marigold: { body: '#c9742a', face: '#f9f2ae', tassel: '#f9f2ae' }
 }
 
 export type V = [number, number]
@@ -251,17 +255,18 @@ export function paint(ctx: CanvasRenderingContext2D, frame: BotFrame, px: number
   const pts = parsePoints(frame.bodyPath)
   const fit = fitRest(pts)
   const body = outline(pts, fit)
-  ctx.globalAlpha = frame.bodyAlpha
-  ctx.fillStyle = tone.body
-  ctx.fill(body)
-  ctx.globalAlpha = 1
-
+  /* The tassel goes down first, so the brim's edge covers where the thread leaves the cap: no seam, as in the brand mascot. */
   if (fit.near > 0.01) {
     const gaze = frame.eyes.length
       ? frame.eyes.reduce((sum, e) => sum + Number(e.matrix.match(NUM)![4]), 0) / frame.eyes.length - fit.fx[2]!
       : 0
-    drawTassel(ctx, fit, (-gaze / (fit.fx[0]! || 1)) * 0.7, fit.near * frame.bodyAlpha, tone.body)
+    drawTassel(ctx, fit, (-gaze / (fit.fx[0]! || 1)) * 0.7, fit.near * frame.bodyAlpha, tone.tassel ?? TASSEL_AMBER)
   }
+
+  ctx.globalAlpha = frame.bodyAlpha
+  ctx.fillStyle = tone.body
+  ctx.fill(body)
+  ctx.globalAlpha = 1
 
   if (frame.notch) {
     ctx.globalCompositeOperation = 'destination-out'

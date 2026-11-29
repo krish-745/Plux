@@ -159,8 +159,8 @@ Details and the reasoning behind each are in [docs/architecture.md](docs/archite
 `src/bot/profiles.ts` is produced by `tools/extract-profiles.py` (see [docs/measurements.md](docs/measurements.md)).
 Don't edit it by hand; regenerate it.
 
-`public/favicon.svg` is what `engine.sample(1)` returns for `idle`; `favicon.ico` and `apple-touch-icon.png` are
-rasterised from it.
+`public/favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are the Plux brand icons, copied from `docs/brand/` (`08_favicon.svg`,
+`png/favicon.ico`, `png/07_app_icon_180.png`). Re-copy them when the brand set changes.
 
 ## The browser pane
 
