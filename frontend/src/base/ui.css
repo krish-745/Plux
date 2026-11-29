@@ -151,3 +151,9 @@
 :is(.t-tabs, .t-tabs.quiet) :is(.t-tabs-pill:not([data-visible]), .t-tabs-pill[data-activation-direction='none']) { transition: none; }
 :is(.t-tabs, .t-tabs.quiet) .t-tabs-pill:not([data-visible]) { opacity: 0; }
 .t-tab:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+/* Radio groups that kept their old look: the chips, voices, Fork's lead and the You swatches */
+.mv-time-set { display: contents; }
+:is(.mv-time-chip, .mv-voice-opt, .swatch)[data-slot='radio'] { font-family: inherit; cursor: pointer; }
+:is(.mv-voice-opt, .mv-lead .pill):focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.swatch[data-slot='radio']:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }

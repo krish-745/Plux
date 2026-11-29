@@ -91,7 +91,7 @@ describe('/mvp screens', () => {
   it('Plan reads near to far, with History apart, and a forecast', async () => {
     mvp(<MapScreen />)
     expect(screen.getByText(/Likely \d+–\d+% by then/)).toBeTruthy()
-    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Today', 'This week', 'Journey', 'Degree']))
+    expect(screen.getAllByRole('radio').map((t) => t.textContent)).toEqual(expect.arrayContaining(['Today', 'This week', 'Journey', 'Degree']))
     fireEvent.click(screen.getByRole('button', { name: 'Which courses feed these?' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Open the Data Structures skills' }))
     expect(await screen.findByRole('navigation', { name: 'Where you are' })).toBeTruthy()
@@ -111,9 +111,9 @@ describe('/mvp screens', () => {
     expect(screen.getByText('You said, 3 Nov', { exact: false })).toBeTruthy()
     // One question per view: proof and observations sit on their own tabs.
     expect(screen.queryByRole('button', { name: 'This is wrong' })).toBeNull()
-    fireEvent.click(screen.getByRole('tab', { name: 'What I’ve noticed' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'What I’ve noticed' }))
     expect(screen.getAllByText('What I’ve noticed').length).toBeGreaterThan(1)
-    fireEvent.click(screen.getByRole('tab', { name: 'Your proof' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'Your proof' }))
     expect(screen.getAllByRole('button', { name: 'This is wrong' }).length).toBeGreaterThan(0)
     fireEvent.click(screen.getAllByRole('button', { name: 'I know this' })[0]!)
     expect(screen.getByRole('dialog')).toBeTruthy()

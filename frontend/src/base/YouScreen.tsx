@@ -1,4 +1,5 @@
 /** You: your own professor, and everything it knows about you. */
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
@@ -84,11 +85,11 @@ export default function YouScreen() {
             </div>
           </div>
         </TiltCard>
-        <div className="swatches" role="radiogroup" aria-label="Your colour">
+        <RadioGroup className="swatches" aria-label="Your colour" value={theme.accentId} onValueChange={(v) => v && colour(v)}>
           {COLOURS().map((c) => (
-            <button key={c.id} className={cx('swatch', { on: theme.accentId === c.id })} role="radio" aria-checked={theme.accentId === c.id} aria-label={c.label} style={{ background: c.dot }} onClick={() => colour(c.id)} />
+            <Radio key={c.id} value={c.id} className={cx('swatch', { on: theme.accentId === c.id })} aria-label={c.label} style={{ background: c.dot }} />
           ))}
-        </div>
+        </RadioGroup>
       </aside>
 
       <section className="you-right">
