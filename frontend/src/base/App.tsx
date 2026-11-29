@@ -15,6 +15,12 @@ import './transitions.css'
 import './bencho.css'
 import './base.css'
 import './ui.css'
+import './look-desk.css'
+import './look-ascii.css'
+import { look } from './look'
+import DeskGround from './DeskGround'
+import AsciiField from './AsciiField'
+import { useTrack } from './store'
 import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
@@ -90,14 +96,18 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
   useEffect(() => (mvp ? startPersist() : undefined), [mvp])
   const Current = list.find((s) => s.id === screen)!.c
   const inApp = ['today', 'map', 'you', 'fork'].includes(screen)
+  useEffect(() => {
+    document.documentElement.dataset.screen = screen
+  }, [screen])
   /* G1: on /mvp the screen strip and the dials are dev tools, shown only with ?dev in the URL. Every screen still opens by its hash. */
+  useTrack(look)
   const [dev] = useState(() => !mvp || new URLSearchParams(location.search).has('dev'))
 
   return (
     <Mvp.Provider value={mvp}>
       {inApp && (
         <div className="app-stage">
-          <Sky />
+          {look.look !== 'desk' ? <Sky /> : look.ground === 'toner' ? <DeskGround /> : <AsciiField />}
         </div>
       )}
       {inApp && <TopBar screen={screen} />}

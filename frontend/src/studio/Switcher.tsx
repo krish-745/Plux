@@ -4,9 +4,11 @@
  * screen that exists and the views PRD v2 still needs (their briefs, #todo/<id>), then the other screens and the
  * Studio's labs. Dev only (App shows it with ?dev on /mvp). Built on ui-sdk's Menu: arrows, typeahead, Escape.
  */
-import { Menu, MenuContent, MenuGroup, MenuGroupLabel, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger } from '@ui-sdk/react/menu'
+import { Menu, MenuContent, MenuGroup, MenuGroupLabel, MenuItem, MenuItemIndicator, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger } from '@ui-sdk/react/menu'
 import { PLACES, viewById } from './plan'
 import { STUDIO_SUBS } from './subs'
+import { GROUNDS, ICON_SETS, LOOKS, look } from '@/base/look'
+import { useTrack } from '@/base/store'
 
 const DOT: Record<string, string> = { Exists: 'ok', Partial: 'part', Missing: 'miss' }
 const dot = (status: string) => DOT[status.split(' ')[0]!] ?? 'else'
@@ -42,6 +44,7 @@ export default function Switcher({ screen, screens }: { screen: string; screens:
   const at = here(screen, screens)
   const current = location.hash
   const has = new Set(screens.map((s) => s.id))
+  useTrack(look)
 
   return (
     <Menu>
@@ -137,6 +140,67 @@ export default function Switcher({ screen, screens }: { screen: string; screens:
             </MenuItem>
           </MenuSubContent>
         </MenuSub>
+        <MenuSeparator className="ui-menu-sep" />
+        <MenuGroup>
+          <MenuGroupLabel className="ui-menu-label">A/B</MenuGroupLabel>
+          <MenuSub>
+            <MenuSubTrigger className="ui-menu-item">
+              <span className="ui-menu-text">Look</span>
+              <small className="ui-menu-meta">{LOOKS.find((l) => l.id === look.look)?.label}</small>
+              <Chevron />
+            </MenuSubTrigger>
+            <MenuSubContent className="ui-menu sw-menu" sideOffset={4} collisionPadding={12}>
+              <MenuRadioGroup value={look.look} onValueChange={(v) => (look.look = v as never)}>
+                {LOOKS.map((l) => (
+                  <MenuRadioItem key={l.id} value={l.id} className="ui-menu-item">
+                    <MenuItemIndicator className="sw-tick">
+                      <i className="rs-dot ok" aria-hidden="true" />
+                    </MenuItemIndicator>
+                    <span className="ui-menu-text">{l.label}</span>
+                  </MenuRadioItem>
+                ))}
+              </MenuRadioGroup>
+            </MenuSubContent>
+          </MenuSub>
+          <MenuSub>
+            <MenuSubTrigger className="ui-menu-item">
+              <span className="ui-menu-text">Icons</span>
+              <small className="ui-menu-meta">{ICON_SETS.find((l) => l.id === look.icons)?.label}</small>
+              <Chevron />
+            </MenuSubTrigger>
+            <MenuSubContent className="ui-menu sw-menu" sideOffset={4} collisionPadding={12}>
+              <MenuRadioGroup value={look.icons} onValueChange={(v) => (look.icons = v as never)}>
+                {ICON_SETS.map((l) => (
+                  <MenuRadioItem key={l.id} value={l.id} className="ui-menu-item">
+                    <MenuItemIndicator className="sw-tick">
+                      <i className="rs-dot ok" aria-hidden="true" />
+                    </MenuItemIndicator>
+                    <span className="ui-menu-text">{l.label}</span>
+                  </MenuRadioItem>
+                ))}
+              </MenuRadioGroup>
+            </MenuSubContent>
+          </MenuSub>
+          <MenuSub>
+            <MenuSubTrigger className="ui-menu-item">
+              <span className="ui-menu-text">Ground</span>
+              <small className="ui-menu-meta">{GROUNDS.find((l) => l.id === look.ground)?.label}</small>
+              <Chevron />
+            </MenuSubTrigger>
+            <MenuSubContent className="ui-menu sw-menu" sideOffset={4} collisionPadding={12}>
+              <MenuRadioGroup value={look.ground} onValueChange={(v) => (look.ground = v as never)}>
+                {GROUNDS.map((l) => (
+                  <MenuRadioItem key={l.id} value={l.id} className="ui-menu-item">
+                    <MenuItemIndicator className="sw-tick">
+                      <i className="rs-dot ok" aria-hidden="true" />
+                    </MenuItemIndicator>
+                    <span className="ui-menu-text">{l.label}</span>
+                  </MenuRadioItem>
+                ))}
+              </MenuRadioGroup>
+            </MenuSubContent>
+          </MenuSub>
+        </MenuGroup>
       </MenuContent>
     </Menu>
   )

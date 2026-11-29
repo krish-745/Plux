@@ -10,7 +10,9 @@ const config: NextConfig = {
   devIndicators: false,
   // Off: the canvas, WebGL and timer code was written for single mounts (Vue has no double-invoke), and a
   // second dev mount would lose the sky's WebGL context.
-  reactStrictMode: false
+  reactStrictMode: false,
+  // Kubai's barrel lists 800+ icons; only the few we import should reach the bundle.
+  experimental: { optimizePackageImports: ['kubai-icons-react'] }
 }
 
 export default config

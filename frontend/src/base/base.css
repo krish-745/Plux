@@ -132,13 +132,9 @@ small { font-size: 12.5px; }
 @keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes write-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
-@keyframes float-a { 0%, 100% { translate: 0 0; } 50% { translate: calc(var(--drift-far) * 0.6) calc(var(--drift-far) * -1); } }
-@keyframes dots { 0%, 100% { opacity: 0.3; } 33% { opacity: 1; } }
 @keyframes digit { from { opacity: 0; transform: translateY(40%); filter: blur(2px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes word { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
 @keyframes gain { 0% { opacity: 0; transform: translateY(6px) scale(0.8); } 25% { opacity: 1; transform: translateY(-8px) scale(1.1); } 100% { opacity: 0; transform: translateY(-30px); } }
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-@keyframes glow { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.14); opacity: 0.9; } }
 
 .fade-up { animation: fade-up var(--dur-up) var(--ease-up) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
 .pop-in { animation: pop-in var(--dur-pop) var(--ease-pop) both; }
@@ -278,13 +274,14 @@ a.row-card:active, button.row-card:active { transform: scale(0.98); }
 .m-pop { position: absolute; top: 40px; left: -70px; display: grid !important; gap: 8px; padding: 12px 14px; border-radius: 20px; background: var(--row); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); white-space: nowrap; opacity: 0; transform: translateY(-4px) scale(0.97); transform-origin: 40% 0; pointer-events: none; transition: opacity 150ms ease, transform 220ms var(--ease-settle); }
 .m-flame:hover .m-pop, .m-flame:focus .m-pop { opacity: 1; transform: none; }
 .m-week { display: flex; gap: 5px; }
-.m-week i { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--row-up); color: var(--soft); font: 700 11px var(--ui); scale: 0.6; transition: scale 280ms var(--ease-spring); transition-delay: calc(var(--i) * 30ms); }
+.m-week i { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--row-up); color: var(--soft); font: 700 11px var(--ui); scale: 0.6; transition: scale 240ms var(--ease-spring); }
 .m-week i.on { background: var(--c-mar); color: var(--c-mar-ink); }
 .m-flame:hover .m-week i, .m-flame:focus .m-week i { scale: 1; }
 
 /* The one mascot: top right on Plan and You, centre stage on Today. It flies between the two. */
-.mascot { position: fixed; z-index: 31; left: calc(100vw - 92px); top: 8px; width: 132px; height: 132px; transform: scale(0.5); transform-origin: 0 0; transition: left 700ms var(--ease-settle), top 700ms var(--ease-settle), transform 700ms var(--ease-settle); }
-.mascot.centre { left: calc(50vw - 105px); top: clamp(44px, 7vh, 64px); transform: scale(1.6); }
+/* It flies on translate (the compositor), never left/top. --mx/--my say where it sits. */
+.mascot { --mx: calc(100vw - 92px); --my: 8px; position: fixed; z-index: 31; left: 0; top: 0; width: 132px; height: 132px; translate: var(--mx) var(--my); transform: scale(0.5); transform-origin: 0 0; transition: translate 560ms var(--ease-settle), transform 560ms var(--ease-settle); }
+.mascot.centre { --mx: calc(50vw - 105px); --my: clamp(44px, 7vh, 64px); transform: scale(1.6); }
 .nb { white-space: nowrap; }
 
 .ask-chips button, .any button, .why { height: 34px; padding: 0 13px; border-radius: 80px; background: var(--glass); border: 1px solid var(--glass-line); color: var(--soft); font-size: 13.5px; font-weight: 700; letter-spacing: normal; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); }
@@ -827,7 +824,7 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 .leave > * { flex: none; }
 .leave a { opacity: 0; transform: translateX(14px) scale(0.72); pointer-events: none; transition: transform 160ms var(--ease-settle) 160ms, opacity 110ms ease 160ms; }
 .leave:is(:hover, :focus-within, .open) { width: calc(48px + var(--leave)); transition-delay: 0ms; }
-.leave:is(:hover, :focus-within, .open) a { opacity: 1; transform: none; pointer-events: auto; transition: transform 280ms var(--ease-spring) calc(var(--i) * 40ms), opacity 160ms ease calc(var(--i) * 40ms); }
+.leave:is(:hover, :focus-within, .open) a { opacity: 1; transform: none; pointer-events: auto; transition: transform 280ms var(--ease-spring), opacity 160ms ease; }
 .tools-r > .tools, .tools-r > .board-meters { transition: transform 240ms var(--ease-settle) 160ms, opacity 160ms ease 160ms; }
 .tools-r:has(.leave:is(:hover, :focus-within, .open)) > .tools { transform: translateX(-120px); transition-delay: 0ms; }
 .tools-r:has(.leave:is(:hover, :focus-within, .open)) > .board-meters { opacity: 0; transform: translateX(-120px); pointer-events: none; transition-delay: 0ms; }
@@ -972,12 +969,12 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 .navp-bar.open .tabbar ul::before { opacity: 0; }
 .navp-bar.open .tabbar { pointer-events: none; }
 .navp-bar:not(.open) > .tool, .navp-bar:not(.open) > .end { opacity: 0; visibility: hidden; pointer-events: none; }
-.navp-bar.open > .tool { animation: tool-in 320ms var(--ease-spring) calc(130ms + var(--i) * 32ms) both; }
+.navp-bar.open > .tool { animation: tool-in 280ms var(--ease-spring) 120ms both; }
 @keyframes tool-in { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
 .navp-chips { position: absolute; bottom: calc(100% + 10px); display: flex; gap: 6px; white-space: nowrap; pointer-events: none; }
 .navp.open .navp-chips { pointer-events: auto; }
 .navp-chips button { opacity: 0; translate: 0 8px; scale: 0.96; height: 34px; padding: 0 13px; border-radius: 80px; background: var(--glass); border: 1px solid var(--glass-line); color: var(--soft); font-size: 13.5px; font-weight: 700; letter-spacing: normal; box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); transition: opacity 120ms ease, translate 160ms ease, scale 160ms ease, background var(--press) ease, color var(--press) ease; }
-.navp.open .navp-chips button { opacity: 1; translate: 0 0; scale: 1; transition: opacity 260ms ease calc(220ms + var(--i) * 45ms), translate 420ms var(--ease-spring) calc(220ms + var(--i) * 45ms), scale 420ms var(--ease-spring) calc(220ms + var(--i) * 45ms), background var(--press) ease, color var(--press) ease; }
+.navp.open .navp-chips button { opacity: 1; translate: 0 0; scale: 1; transition: opacity 200ms ease 160ms, translate 320ms var(--ease-spring) 160ms, scale 320ms var(--ease-spring) 160ms, background var(--press) ease, color var(--press) ease; }
 .navp-chips button:hover { color: var(--text); background: rgb(255 255 255 / 0.16); }
 
 /* The bloom. It grows from nothing at the bottom centre until the whole page sits inside its solid part; the crest rides up with it and is carried off the top. */
@@ -1015,7 +1012,7 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 .learn.boards-on .stage { margin-left: 264px; box-shadow: -14px 0 36px rgb(0 0 0 / 0.22); }
 .b-tools { display: flex; gap: 0; margin: 0 0 14px 11px; }
 .b-tools .ghost { opacity: 0; scale: 0.72; filter: blur(4px); transition: opacity 120ms ease, scale 160ms ease, filter 120ms ease, background var(--press) ease, color var(--press) ease, transform var(--press) ease; }
-.boards.open .b-tools .ghost { opacity: 1; scale: 1; filter: none; transition: opacity 240ms ease calc(150ms + var(--i) * 45ms), scale 380ms var(--ease-spring) calc(150ms + var(--i) * 45ms), filter 240ms ease calc(150ms + var(--i) * 45ms), background var(--press) ease, color var(--press) ease, transform var(--press) ease; }
+.boards.open .b-tools .ghost { opacity: 1; scale: 1; filter: none; transition: opacity 200ms ease 120ms, scale 300ms var(--ease-spring) 120ms, filter 200ms ease 120ms, background var(--press) ease, color var(--press) ease, transform var(--press) ease; }
 .board-new { display: flex; align-items: center; gap: 8px; width: 100%; height: 38px; padding: 0 12px; border-radius: 14px; font-size: 14.5px; font-weight: 700; color: var(--text); background: var(--glass-on); }
 .board-new:hover { background: rgb(255 255 255 / 0.12); }
 .board-new:active { transform: scale(0.98); }

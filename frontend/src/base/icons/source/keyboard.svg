@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="type" data-waive-gap="keys sit exactly 4 apart; the .01 dot nub is a cap trick">
+  <path d="M12 5L17 5C19.121 5 20.182 5 20.841 5.659C21.5 6.318 21.5 7.379 21.5 9.5L21.5 14.5C21.5 16.621 21.5 17.682 20.841 18.341C20.182 19 19.121 19 17 19L7 19C4.879 19 3.818 19 3.159 18.341C2.5 17.682 2.5 16.621 2.5 14.5L2.5 9.5C2.5 7.379 2.5 6.318 3.159 5.659C3.818 5 4.879 5 7 5Z"/>
+  <circle cx="7" cy="9.5" r="0.3"/>
+  <circle cx="12" cy="9.5" r="0.3"/>
+  <circle cx="17" cy="9.5" r="0.3"/>
+  <path d="M8 15H16"/>
+</svg>

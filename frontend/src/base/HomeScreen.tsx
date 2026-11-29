@@ -2,10 +2,11 @@
  * Home: the professor in the middle with the one thing to do next, and a place to talk to it right underneath.
  * What's coming sits on its left, the cards you're collecting on its right, and it reacts to whichever you touch.
  */
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import CardStack from './CardStack'
 import Face from './Face'
 import Icon from './Icon'
+import Develop from './Develop'
 import SkillCard from './SkillCard'
 import { openSkill } from '@/mvp/holo/skill'
 import Stream from './Stream'
@@ -145,7 +146,9 @@ export default function HomeScreen() {
         ) : (
         <>
         <div key={now.id} ref={reveal} className={cx('h-say t-stagger', { 'mv-swap': mvp })}>
-          <h1 className="t-stagger-line t-stagger-line--1">{now.title}</h1>
+          <Develop id={`today-${now.id}`}>
+            <h1 className="t-stagger-line t-stagger-line--1">{now.title}</h1>
+          </Develop>
         </div>
         <p key={mvp ? `${now.id}-words` : undefined} className={cx('h-words', { 'mv-swap': mvp })}>
           <Stream key={said} text={said} />
@@ -167,7 +170,7 @@ export default function HomeScreen() {
         ) : (
           <Tabs label="How long have you got?" options={options} value={picked} quiet onChange={pick} />
         )}
-        <a href={startHref} className="pill accent go t-learn" onPointerEnter={() => feel('right')}>
+        <StartButton href={startHref}>
           <SwapText text={now.cta} />
           <span className="t-learn-chevron">
             <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
@@ -175,7 +178,7 @@ export default function HomeScreen() {
               <path className="t-learn-arm t-learn-arm-bot" d="M10 8L6 12" />
             </svg>
           </span>
-        </a>
+        </StartButton>
         {mvp && (
           <div className="mv-else" data-req="HOME-01">
             {offering ? (
@@ -311,5 +314,52 @@ export default function HomeScreen() {
       </section>
       )}
     </main>
+  )
+}
+
+/**
+ * The day's one action, as a state sequence (after withAnimationUI's sync button, saved on marked.dev):
+ * press, and the pill pulls in to a short bar that fills with Allo dots like type being set, then closes to a
+ * round badge with a check, then the lesson opens. About 0.9 s from press to page. Reduced motion goes straight there.
+ */
+/** The Start handoff: the sky's glyph ramp (Sky.tsx) as one wave across the pill. */
+const RAMP = ' .·:-=+*#%'
+const WAVE_CELLS = 18
+const WAVE_STEP = 14 // ms between cells: the crest crosses the pill in about 250 ms
+const WAVE_CELL = 130 // ms the crest spends on one cell
+const WAVE_MS = WAVE_CELLS * WAVE_STEP + WAVE_CELL
+function StartButton({ href, children }: { href: string; children: ReactNode }) {
+  const el = useRef<HTMLAnchorElement>(null)
+  const wave = useRef<HTMLSpanElement>(null)
+  const [state, setState] = useState<'idle' | 'go'>('idle')
+  const go = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (state !== 'idle' || e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    e.preventDefault()
+    setState('go')
+    // One pass of the sky's glyph ramp across the pill, left to right, then the lesson opens.
+    const t0 = performance.now()
+    const frame = (now: number) => {
+      const t = now - t0
+      const cells = wave.current?.children
+      if (cells) {
+        for (let i = 0; i < cells.length; i++) {
+          const x = (t - i * WAVE_STEP) / WAVE_CELL // 0..1 while the crest passes this cell
+          const d = x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x)
+          const c = cells[i]
+          if (c) c.textContent = RAMP[Math.round(d * (RAMP.length - 1))] ?? ' '
+        }
+      }
+      if (t < WAVE_MS) requestAnimationFrame(frame)
+      else location.hash = href.replace(/^#/, '')
+    }
+    requestAnimationFrame(frame)
+  }
+  return (
+    <a ref={el} href={href} className="pill accent go t-learn seq" data-state={state} aria-busy={state !== 'idle'} onPointerEnter={() => feel('right')} onClick={go}>
+      {children}
+      <span ref={wave} className="seq-wave" aria-hidden="true">
+        {Array.from({ length: WAVE_CELLS }, (_, i) => <i key={i}> </i>)}
+      </span>
+    </a>
   )
 }
