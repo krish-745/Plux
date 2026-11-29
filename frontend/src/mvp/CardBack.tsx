@@ -16,16 +16,12 @@ import { evidence, evidenceFor } from './evidence'
 
 const STRENGTH = { strong: 'Strong', medium: 'Medium', weak: 'Weak' } as const
 
-/** A small progress ring, the Plan's way of saying how far a branch has come. */
-function Ring({ of, done }: { of: number; done: number }) {
-  const c = 2 * Math.PI * 6
-  return (
-    <svg className="mv-cb-ring" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2" />
-      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray={`${(c * done) / Math.max(of, 1)} ${c}`} transform="rotate(-90 8 8)" />
-    </svg>
-  )
-}
+/** The branch's mark in its chip: a plain dot (a part-drawn ring read as a loading spinner). */
+const Dot = () => (
+  <svg className="mv-cb-ring" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true">
+    <circle cx="8" cy="8" r="5" fill="currentColor" />
+  </svg>
+)
 
 export default function CardBack({ skill, proof = skill.proof }: { skill: Skill; proof?: Proof }) {
   useTrack(evidence)
@@ -36,13 +32,15 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
   const taught = skill.courses.filter((c) => !c.open)
   const free = skill.courses.filter((c) => c.open)
   const act = cardAction(skill, proof)
+  /* what to read: the skill's own courses, the free ones first, at most two */
+  const reads = [...free, ...taught].slice(0, 2)
 
   return (
-    <div className={cx('mv-cb', proof, skill.weight, { locked })} aria-label={`${skill.t}, ${locked ? 'locked' : PROOF_WORD[proof]}`}>
+    <div className={cx('mv-cb', proof, skill.weight, { locked, hug: !reads.length })} aria-label={`${skill.t}, ${locked ? 'locked' : PROOF_WORD[proof]}`}>
       <div className="mv-cb-in">
       <header className="mv-cb-head">
         <span className="mv-cb-name">
-          <span className="mv-cb-weight">{WEIGHT_WORD[skill.weight]}</span>
+          {skill.weight !== 'core' && <span className="mv-cb-weight">{WEIGHT_WORD[skill.weight]}</span>}
           <b>{skill.t}</b>
           <small>
             <ProofGlyph proof={proof} />
@@ -72,24 +70,29 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
         )}
       </section>
 
-      {(taught.length > 0 || free.length > 0 || branch) && (
-        <section className="mv-cb-chips" aria-label="Where it is taught and where it counts">
-          {taught.map((c) => (
-            <i key={c.code} title={c.t}>
-              {c.code}
-            </i>
-          ))}
-          {free.map((c) => (
-            <i key={c.code} className="free" title={`${c.t}, free to read`}>
-              {c.code}
-            </i>
-          ))}
-          {branch && (
-            <i className="goal" title={`Counts toward ${goalName()}`}>
-              <Ring of={inBranch.length} done={inBranch.filter((s) => s.proof === 'proven').length} />
-              {branch.t}
-            </i>
-          )}
+      {reads.length > 0 && (
+        <section className="mv-cb-sec">
+          <h3>Resources</h3>
+          <ul className="mv-cb-reads">
+            {reads.map((c) => (
+              <li key={c.code + c.t} className={cx({ free: c.open })}>
+                <b>{c.t}</b>
+                <small>
+                  {c.code}
+                  {c.open ? ' · free to read' : ' · your course'}
+                </small>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {branch && (
+        <section className="mv-cb-chips" aria-label="Where it counts">
+          <i className="goal" title={`Counts toward ${goalName()}: ${inBranch.filter((s) => s.proof === 'proven').length} of ${inBranch.length} proven`}>
+            <Dot />
+            {branch.t}
+          </i>
         </section>
       )}
 

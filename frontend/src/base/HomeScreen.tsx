@@ -7,6 +7,7 @@ import CardStack from './CardStack'
 import Face from './Face'
 import Icon from './Icon'
 import SkillCard from './SkillCard'
+import { openSkill } from '@/mvp/holo/skill'
 import Stream from './Stream'
 import SwapText from './SwapText'
 import Tabs from './Tabs'
@@ -257,7 +258,7 @@ export default function HomeScreen() {
             {proven()} proven{mvp && view === 'cards' ? '. A card counts as proven after two clean passes, one of them fresh and done alone.' : ''}
           </p>
         )}
-        <CardStack cards={deck} scale={mvp && view === 'cards' ? 0.7 : 1} face={(card, big) => <SkillCard skill={card} big={big} />} />
+        <CardStack cards={deck} scale={mvp && view === 'cards' ? 0.7 : 1} face={(card, big) => <SkillCard skill={card} big={big} />} takeover={mvp ? (card, el, rot) => openSkill(el, card, rot) : undefined} />
 
         {mvp && view === 'cards' ? (
           <CardsCollection />

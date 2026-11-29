@@ -249,10 +249,12 @@ export interface CardStackProps<T> {
   scale?: number;
   face: (card: T, big: boolean) => ReactNode;
   onOpen?: (card: T) => void;
+  /* Funda /mvp: someone else shows the card in view (the holo layer); the stack only says which card and where it sits */
+  takeover?: (card: T, from: HTMLElement, rot: number) => void;
   ref?: Ref<CardStackHandle | null>;
 }
 
-export default function CardStack<T>({ cards, spread = 85, bounce = 5, scatter = 0, corner = 14, scale = 1, face, onOpen, ref }: CardStackProps<T>) {
+export default function CardStack<T>({ cards, spread = 85, bounce = 5, scatter = 0, corner = 14, scale = 1, face, onOpen, takeover, ref }: CardStackProps<T>) {
   const n = clamp(Math.round(cards.length), 3, MAX);
   const sc = clamp(scatter, 0, 100) / 100;
   const [still] = useState(stillness);
@@ -298,6 +300,12 @@ export default function CardStack<T>({ cards, spread = 85, bounce = 5, scatter =
     if (live.current.view) return;
     closing.current = false;
     const id = live.current.deck[live.current.n - 1 - i]!;
+    const el = faces.current[i];
+    if (takeover && el) {
+      takeover(cards[id]!, el, poses.current[i]?.rot ?? 0);
+      onOpen?.(cards[id]!);
+      return;
+    }
     const v = { id, from: poseOf(i) };
     live.current.view = v;
     setView(v);

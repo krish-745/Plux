@@ -8,6 +8,8 @@ import { PROOF_WORD, activeBranches, canExtend, extend, impactOf, journey, maths
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { feel } from './theme'
+import { useMvp } from '@/mvp/edition'
+import { openSkill } from '@/mvp/holo/skill'
 
 type Ask = { b: Branch; act: Shelf | 'restore'; impact: Impact }
 const MOOD: Record<Skill['proof'], MoodId> = { proven: 'proven', practising: 'listening', fading: 'notYet', new: 'notStarted', claimed: 'sheepish' }
@@ -18,10 +20,17 @@ export default function JourneyTree() {
   const [ask, setAsk] = useState<Ask | null>(null)
   const [sel, setSel] = useState<Skill | null>(null)
   const [short, setShort] = useState('')
+  const mvp = useMvp()
 
   function open(s: Skill, e: React.MouseEvent) {
     setAsk(null)
     setShort('')
+    /* /mvp: the card itself opens, large and in the light */
+    if (mvp) {
+      setSel(null)
+      feel(MOOD[s.proof], e.currentTarget)
+      return openSkill(e.currentTarget, s)
+    }
     setSel(sel?.id === s.id ? null : s)
     feel(MOOD[s.proof], e.currentTarget)
   }
@@ -75,7 +84,7 @@ export default function JourneyTree() {
             <TransitionGroup tag="ol" name="jt-card" className="jt-cards">
               {skillsOf(b).map((s) => (
                 <li key={s.id}>
-                  <button className={cx('sc-slot', { picked: sel?.id === s.id })} aria-label={`${s.t}: ${PROOF_WORD[s.proof]}`} onClick={(e) => open(s, e)}>
+                  <button className={cx('sc-slot', { picked: sel?.id === s.id, 'hc-opener': mvp })} aria-label={`${s.t}: ${PROOF_WORD[s.proof]}`} onClick={(e) => open(s, e)}>
                     <SkillCard skill={s} />
                   </button>
                 </li>

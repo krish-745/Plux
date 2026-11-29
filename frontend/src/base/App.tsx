@@ -15,6 +15,8 @@ import './transitions.css'
 import './bencho.css'
 import './base.css'
 import '@/mvp/mvp.css'
+import '@/mvp/holo/holo.css'
+import '@/mvp/holo/pack.css'
 import './theme'
 import { DialRoot } from 'dialkit'
 import { useEffect, useState } from 'react'
@@ -33,9 +35,10 @@ import ForkScreen from '@/mvp/ForkScreen'
 import { Mvp } from '@/mvp/edition'
 import { edition } from './journey'
 import LessonsScreen from '@/scenes/LessonsScreen'
-import { OpenCardStatic } from '@/mvp/openCard'
-import CardsReview from '@/mvp/CardsReview'
 import { startPersist } from '@/mvp/persist'
+import OpenCardLayer from '@/mvp/holo/OpenCard'
+import PackLayer from '@/mvp/holo/Pack'
+import DevScreen from '@/mvp/holo/DevScreen'
 import '@/scenes/scenes.css'
 import '@/studio/studio.css'
 import StudioScreen from '@/studio/StudioScreen'
@@ -52,7 +55,7 @@ const SCREENS = [
 ]
 /* Only on /mvp: the generated lessons, the checkpoint screen and the admin page. */
 /* On /mvp the Board takes a card (#board/<card>) and plays its lesson; #lessons/<card> is kept as an alias. */
-const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Card art', c: CardsReview }, { id: 'studio', label: 'Studio', c: StudioScreen }, { id: 'todo', label: 'To design', c: TodoScreen }]
+const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Card art', c: DevScreen }, { id: 'studio', label: 'Studio', c: StudioScreen }, { id: 'todo', label: 'To design', c: TodoScreen }]
 /** The hash names the screen; anything after a slash is for the screen itself (`#board/bst`). */
 const read = (list: typeof SCREENS) => {
   const id = location.hash.slice(1).split('/')[0]
@@ -99,7 +102,9 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       <Transition name="page" mode="out-in">
         <Current key={screen === 'studio' || screen === 'todo' ? hash : screen} />
       </Transition>
-      {mvp && <OpenCardStatic />}
+      {/* /mvp: the open card flies over every screen, so it sits outside the page transition's transformed box */}
+      {mvp && <PackLayer />}
+      {mvp && <OpenCardLayer />}
       {dev && <ReviewStrip key={hash} screen={screen} screens={list.filter((s) => !['studio', 'todo', 'dev', 'lessons'].includes(s.id))} mvp={mvp} />}
       {dev && <DialRoot position="bottom-right" theme="dark" defaultOpen={false} />}
     </Mvp.Provider>
