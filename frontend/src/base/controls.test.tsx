@@ -85,3 +85,24 @@ describe('VoicePick', () => {
     prefs.voice = 'Warm'
   })
 })
+
+describe('Onboarding goal tiles', () => {
+  it('are one named radio group that arrow keys move through', async () => {
+    const { default: OnboardingScreen } = await import('./OnboardingScreen')
+    render(<OnboardingScreen />)
+    fireEvent.click(screen.getByRole('button', { name: 'Sounds good' }))
+    fireEvent.change(screen.getByRole('textbox', { name: 'First name' }), { target: { value: 'Asha' } })
+    for (const box of screen.getAllByRole('checkbox')) if (box.getAttribute('aria-checked') !== 'true') fireEvent.click(box)
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    const group = await screen.findByRole('radiogroup', { name: 'What do you want to be ready for?' })
+    expect(group.dataset.pick).toBe('goal')
+    const [first, second] = [...group.querySelectorAll<HTMLElement>('[role=radio]')]
+    fireEvent.click(first!)
+    expect(first!.getAttribute('aria-checked')).toBe('true')
+    expect(first!.classList.contains('on')).toBe(true)
+    act(() => first!.focus())
+    fireEvent.keyDown(first!, { key: 'ArrowRight' })
+    expect(second!.getAttribute('aria-checked')).toBe('true')
+    expect(first!.getAttribute('aria-checked')).toBe('false')
+  })
+})
