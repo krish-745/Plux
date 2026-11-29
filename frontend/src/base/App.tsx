@@ -27,7 +27,6 @@ import Sky from './Sky'
 import TopBar from './TopBar'
 import YouScreen from './YouScreen'
 import { Transition } from './Transition'
-import { cx } from './cx'
 import { useDials } from './dials'
 import AdminScreen from '@/mvp/AdminScreen'
 import ForkScreen from '@/mvp/ForkScreen'
@@ -38,6 +37,10 @@ import { OpenCardStatic } from '@/mvp/openCard'
 import CardsReview from '@/mvp/CardsReview'
 import { startPersist } from '@/mvp/persist'
 import '@/scenes/scenes.css'
+import '@/studio/studio.css'
+import StudioScreen from '@/studio/StudioScreen'
+import TodoScreen from '@/studio/TodoScreen'
+import ReviewStrip from '@/studio/ReviewStrip'
 
 const SCREENS = [
   { id: 'landing', label: 'Landing', c: LandingScreen },
@@ -49,7 +52,7 @@ const SCREENS = [
 ]
 /* Only on /mvp: the generated lessons, the checkpoint screen and the admin page. */
 /* On /mvp the Board takes a card (#board/<card>) and plays its lesson; #lessons/<card> is kept as an alias. */
-const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Card art', c: CardsReview }]
+const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Card art', c: CardsReview }, { id: 'studio', label: 'Studio', c: StudioScreen }, { id: 'todo', label: 'To design', c: TodoScreen }]
 /** The hash names the screen; anything after a slash is for the screen itself (`#board/bst`). */
 const read = (list: typeof SCREENS) => {
   const id = location.hash.slice(1).split('/')[0]
@@ -62,9 +65,12 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
   useDials()
   const list = mvp ? MVP_SCREENS : SCREENS
   const [screen, setScreen] = useState(() => read(list))
+  /* The Studio and the briefs draw a different page per sub-hash, so they re-key on the whole hash. */
+  const [hash, setHash] = useState(() => location.hash)
   useEffect(() => {
     const sync = () => {
       setScreen(read(list))
+      setHash(location.hash)
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', sync)
@@ -91,19 +97,10 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       )}
       {inApp && <TopBar screen={screen} />}
       <Transition name="page" mode="out-in">
-        <Current key={screen} />
+        <Current key={screen === 'studio' || screen === 'todo' ? hash : screen} />
       </Transition>
       {mvp && <OpenCardStatic />}
-      {dev && (
-        <nav className="proto" aria-label="Prototype screens">
-          {mvp && <span className="mv-badge-nav">MVP</span>}
-          {list.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className={cx({ on: screen === s.id })}>
-              {s.label}
-            </a>
-          ))}
-        </nav>
-      )}
+      {dev && <ReviewStrip key={hash} screen={screen} screens={list.filter((s) => !['studio', 'todo', 'dev', 'lessons'].includes(s.id))} mvp={mvp} />}
       {dev && <DialRoot position="bottom-right" theme="dark" defaultOpen={false} />}
     </Mvp.Provider>
   )
