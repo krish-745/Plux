@@ -8,7 +8,7 @@ The 63 v1 students (S001-S060, N01-N03) are frozen for T010 and stay where they 
 make the 120 dev students; the 30 held-out come from a second seed with opaque ids and are never tuned on.
 
 Reuses generate.py's builder (truth first, every visible field derived from it), with three additions:
-  * provisional cards and journeys for Quant, UPSC and Higher studies, plus AX cards (cards_provisional.yaml);
+  * the 16 deep-goal cards (frozen 2026-11-29) and journeys for Quant, UPSC and Higher studies (cards_deep_goals.yaml);
   * hidden interest, its phase (Hidi and Renninger), the interest-vs-evidence case (02 §2.4b), a dated goal
     timeline for the 3-semester simulator, hours per term, and psychology levers (research/01b §4.2);
   * gold for twins, negative controls and out-of-scope students.
@@ -36,15 +36,15 @@ SEED_HELDOUT = 15_2026_999
 AS_OF = "2026-11-29"
 INT_HI, EV_HI = 0.6, 0.55  # interest and evidence thresholds for the four IVE cases [untested]
 
-# ---------------------------------------------------------------- cards and goals (provisional, merged)
+# ---------------------------------------------------------------- cards and goals (37 frozen v1 cards + 16 frozen deep-goal cards, merged)
 
-PROV = yaml.safe_load((HERE / "cards_provisional.yaml").read_text(encoding="utf-8"))
+DEEP = yaml.safe_load((HERE / "cards_deep_goals.yaml").read_text(encoding="utf-8"))
 CARDS = copy.deepcopy(G.CARDS)
-CARDS["journeys"].update(PROV["journeys"])
-for cid, extra in PROV["extends"].items():
+CARDS["journeys"].update(DEEP["journeys"])
+for cid, extra in DEEP["extends"].items():
     CARDS["cards"][cid]["journeys"].update(extra)
-CARDS["cards"].update(PROV["cards"])
-PROVISIONAL_JOURNEYS = set(PROV["journeys"])
+CARDS["cards"].update(DEEP["cards"])
+DEEP_JOURNEYS = set(DEEP["journeys"])
 SUPPORTED_V1 = {"sde", "ai", "founder", "designer"}
 
 GOALS = dict(G.GOALS)
@@ -250,11 +250,11 @@ def add_layer(sid, spec, vis, hid):
     m = hid["meta"]
     m["cohort"] = "cohort150"
     m["pattern_anchor"] = spec.get("pattern")
-    m["goal_journey_provisional"] = j in PROVISIONAL_JOURNEYS
+    m["goal_journey_deep"] = j in DEEP_JOURNEYS
     for ec in m["edge_cases"]:
         if ec["case"] not in G.PRD_EDGES + G.I001_EDGES:
             ec["source"] = "PRD v2 02 §2.6, research/01b §4.4"
-    vis["catalogue_ref"] = G.CATALOGUE_REF + "; provisional cards: evals/students/cards_provisional.yaml"
+    vis["catalogue_ref"] = G.CATALOGUE_REF + "; deep-goal cards: evals/students/cards_deep_goals.yaml"
 
 
 def apply_overlays(sid, spec, vis, hid):

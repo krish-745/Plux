@@ -14,7 +14,7 @@ meta:
   appendix_a_persona: null
   cohort: cohort150
   pattern_anchor: null
-  goal_journey_provisional: true
+  goal_journey_deep: true
   twin_of: C013
   lever: override
   judges_edit: false

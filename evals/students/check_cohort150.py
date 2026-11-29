@@ -152,6 +152,10 @@ def main():
     groups = Counter(h["meta"]["group"] for h in hid.values())
     ok(dict(groups) == GROUPS, f"group counts {dict(groups)} != {GROUPS}")
     ok(len(vis) + len(v1_hidden) == NEW_DEV + 63, "dev total is the frozen 63 plus the new set")
+    # an unquoted comma in a {name: ...} flow map splits the name and leaves null keys behind
+    for sec, entries in C.DEEP.items():
+        for k, e in (entries or {}).items() if isinstance(entries, dict) else []:
+            ok(not (isinstance(e, dict) and None in e.values()), f"cards_deep_goals.yaml {sec}.{k}: null key, quote the name")
 
     # 2. visible files carry only what a student could give; hidden truth never leaks
     for sid, v in vis.items():
@@ -300,7 +304,7 @@ def main():
         fb = v["goal"].get("fallback") or {}
         return v["goal"]["journey"] in journeys or fb.get("journey") in journeys
 
-    with_prov = sum(plannable(v, C.SUPPORTED_V1 | C.PROVISIONAL_JOURNEYS) for v in every)
+    with_prov = sum(plannable(v, C.SUPPORTED_V1 | C.DEEP_JOURNEYS) for v in every)
     v1_only = sum(plannable(v, C.SUPPORTED_V1) for v in every)
     ok(with_prov / len(every) >= 0.8, f"plannable {with_prov}/{len(every)} below 80%")
 
@@ -325,7 +329,7 @@ def main():
     print(f"cohort150 {len(vis)} + frozen v1 {len(v1_hidden)} = {len(vis) + len(v1_hidden)} dev; groups {dict(groups)}")
     print(f"IVE cases (non-twin): {dict(cases)}; drift {len(drift)}, drift and return {len(back)} ({', '.join(back)})")
     print(f"Appendix A (v1 + cohort): {dict((k, ap[k]) for k in APPENDIX_A_MIN)}")
-    print(f"plannable: {with_prov}/{len(every)} ({with_prov / len(every):.0%}) counting the provisional journeys; "
+    print(f"plannable: {with_prov}/{len(every)} ({with_prov / len(every):.0%}) with the frozen deep-goal journeys; "
           f"{v1_only}/{len(every)} ({v1_only / len(every):.0%}) on the four v1 journeys alone")
     print(f"twin levers: {dict(levers)}")
     print(f"36 edge cases, students where each holds: {edge_counts}")

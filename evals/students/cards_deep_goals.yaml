@@ -1,0 +1,42 @@
+# The 16 deep-goal cards, FROZEN by the product lead on 2026-11-29 (PRD v2 `04` KG-07, `10` §10.1c).
+# They extend the 37 in cards.yaml for Quant, UPSC, Higher studies, Designer (UX research, accessibility, AX) and
+# Founder (market sizing). Ids and granularity follow the deep-goal source map (docs/sources/deep-goals/source-map.yaml,
+# T041), so every card has a mapped source or a generation spec.
+# Kept apart from cards.yaml on purpose: the frozen v1 students (generate.py) must not see them, or their bytes move.
+# Read by cohort150.py. A change now needs the product lead; then rerun cohort150.py and check_cohort150.py.
+# weight per journey: C core, S support. `extends` adds a journey weight to an existing card in cards.yaml.
+
+journeys:
+  quant: {name: Quant (trading or research), bar: Quant-OA-ready, frozen: 2026-11-29}
+  upsc: {name: Civil services (UPSC), bar: Prelims-ready, frozen: 2026-11-29}
+  higher_studies: {name: "Higher studies (GATE, M.Tech, MS)", bar: Application-ready, frozen: 2026-11-29}
+
+extends:  # existing cards that also count for a new journey
+  probability:     {quant: C, higher_studies: S}
+  statistics:      {quant: C}
+  linear_algebra:  {quant: S, higher_studies: S}
+  arrays:          {higher_studies: S}
+  graphs:          {higher_studies: S}
+
+cards:
+  # Quant (SCO-17): answers are numbers, so code checks every key
+  q_mental_arithmetic:   {name: Mental arithmetic (80 in 8), domain: quant, journeys: {quant: C, upsc: S}, frozen: 2026-11-29}
+  q_combinatorics_ev:    {name: Combinatorics and expected value, domain: quant, journeys: {quant: C}, frozen: 2026-11-29}
+  q_estimation:          {name: Estimation and Fermi problems, domain: quant, journeys: {quant: S}, frozen: 2026-11-29}
+  q_market_making:       {name: Market making, domain: quant, journeys: {quant: C}, frozen: 2026-11-29}
+  q_options_and_betting: {name: Options and betting, domain: quant, journeys: {quant: S}, frozen: 2026-11-29}
+  # Designer (SCO-14): UX research, accessibility and AX on top of the v1 design cards
+  d_ux_research:         {name: UX research, domain: design, journeys: {designer: C}, frozen: 2026-11-29}
+  d_accessibility:       {name: Accessibility, domain: design, journeys: {designer: C}, frozen: 2026-11-29}
+  d_agent_experience:    {name: "Agent experience (failure, hand-off, confirmation)", domain: design, journeys: {designer: C}, frozen: 2026-11-29}
+  # Founder (SCO-13)
+  f_market_sizing:       {name: Market sizing, domain: business, journeys: {founder: C}, frozen: 2026-11-29}
+  # Civil services (SCO-16): prelims and CSAT deep, mains rubric-proven
+  u_gs_prelims:          {name: General studies (prelims), domain: civics, journeys: {upsc: C}, frozen: 2026-11-29}
+  u_csat:                {name: CSAT aptitude and reasoning, domain: quant, journeys: {upsc: C}, frozen: 2026-11-29}
+  u_mains_writing:       {name: Mains answer writing, domain: civics, journeys: {upsc: C}, frozen: 2026-11-29}
+  u_interview:           {name: Interview board, domain: civics, journeys: {upsc: S}, frozen: 2026-11-29}
+  # Higher studies (SCO-15): GATE route deep, MS abroad strong
+  h_gate_cs:             {name: GATE CS mock, domain: research, journeys: {higher_studies: C}, frozen: 2026-11-29}
+  h_gre_quant:           {name: GRE quant, domain: quant, journeys: {higher_studies: S}, frozen: 2026-11-29}
+  h_research_and_sop:    {name: Research reading and the SOP, domain: research, journeys: {higher_studies: C}, frozen: 2026-11-29}

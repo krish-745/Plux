@@ -14,7 +14,7 @@ meta:
   appendix_a_persona: null
   cohort: cohort150
   pattern_anchor: P2
-  goal_journey_provisional: false
+  goal_journey_deep: false
 bar: 0.8
 aptitude:
   sde: 0.34

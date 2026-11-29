@@ -16,7 +16,7 @@ meta:
   appendix_a_persona: switch_to_software
   cohort: cohort150
   pattern_anchor: null
-  goal_journey_provisional: false
+  goal_journey_deep: false
   twin_of: C018
   lever: cgpa_crosses_minor
   judges_edit: false
