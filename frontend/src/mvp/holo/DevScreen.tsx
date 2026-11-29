@@ -8,7 +8,8 @@ const page = () => location.hash.slice(1).split('/')[1] ?? ''
 export default function DevScreen() {
   const [at, setAt] = useState(page)
   useEffect(() => {
-    const on = () => setAt(page())
+    /* only while #dev is the screen: leaving it, the out-transition must not swap in the card art (its reveal opens a pack) */
+    const on = () => location.hash.startsWith('#dev') && setAt(page())
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)
   }, [])

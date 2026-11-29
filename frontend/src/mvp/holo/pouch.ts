@@ -110,8 +110,8 @@ export function mountPack(o: PackOpts) {
   flow.append(rays)
   if (!o.fan) flow.style.display = 'none'
   const pack = el('div', 'pk-pack')
-  const front = el('div', 'pk-skin pk-front', `<span class="pk-tag">Tear here ⟶</span><span class="pk-lips"><i class="pk-lip"></i></span><span class="pk-series">${esc(o.series)}</span><b class="pk-mark">${esc(o.mark)}</b>${o.emboss ? `<span class="pk-emboss" aria-hidden="true">${o.emboss}</span>` : ''}<span class="pk-foot pk-l">Funda</span><span class="pk-foot pk-r">1 card</span>`)
-  const back = el('div', 'pk-skin pk-back', '<i class="pk-fin"></i><b class="pk-mark pk-sm">Funda</b><p class="pk-blurb">One card, earned</p>')
+  const front = el('div', 'pk-skin pk-front', `<span class="pk-tag">Tear here ⟶</span><span class="pk-lips"><i class="pk-lip"></i></span><span class="pk-series">${esc(o.series)}</span><b class="pk-mark">${esc(o.mark)}</b>${o.emboss ? `<span class="pk-emboss" aria-hidden="true">${o.emboss}</span>` : ''}<span class="pk-foot pk-l">plux</span><span class="pk-foot pk-r">1 card</span>`)
+  const back = el('div', 'pk-skin pk-back', '<i class="pk-fin"></i><b class="pk-mark pk-sm">plux</b><p class="pk-blurb">One card, earned</p>')
   front.setAttribute('aria-hidden', 'true')
   back.setAttribute('aria-hidden', 'true')
   const flap = el('div', 'pk-flap')

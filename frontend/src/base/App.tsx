@@ -14,6 +14,7 @@ import './dialkit.css'
 import './transitions.css'
 import './bencho.css'
 import './base.css'
+import './ui.css'
 import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
@@ -29,6 +30,7 @@ import Sky from './Sky'
 import TopBar from './TopBar'
 import YouScreen from './YouScreen'
 import { Transition } from './Transition'
+import { cx } from './cx'
 import { useDials } from './dials'
 import AdminScreen from '@/mvp/AdminScreen'
 import ForkScreen from '@/mvp/ForkScreen'
@@ -43,7 +45,7 @@ import '@/scenes/scenes.css'
 import '@/studio/studio.css'
 import StudioScreen from '@/studio/StudioScreen'
 import TodoScreen from '@/studio/TodoScreen'
-import ReviewStrip from '@/studio/ReviewStrip'
+import Switcher from '@/studio/Switcher'
 
 const SCREENS = [
   { id: 'landing', label: 'Landing', c: LandingScreen },
@@ -105,7 +107,16 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       {/* /mvp: the open card flies over every screen, so it sits outside the page transition's transformed box */}
       {mvp && <PackLayer />}
       {mvp && <OpenCardLayer />}
-      {dev && <ReviewStrip key={hash} screen={screen} screens={list.filter((s) => !['studio', 'todo', 'dev', 'lessons'].includes(s.id))} mvp={mvp} />}
+      {dev && mvp && <Switcher key={hash} screen={screen} screens={list} />}
+      {dev && !mvp && (
+        <nav className="proto" aria-label="Prototype screens">
+          {list.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className={cx({ on: screen === s.id })}>
+              {s.label}
+            </a>
+          ))}
+        </nav>
+      )}
       {dev && <DialRoot position="bottom-right" theme="dark" defaultOpen={false} />}
     </Mvp.Provider>
   )
