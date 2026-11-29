@@ -1,0 +1,69 @@
+/* The Studio and the review strip. Dev surfaces: plain, readable, on the app's tokens. */
+
+/* Review strip: places on the bottom row, the active place's planned views above it. */
+.proto.rs { left: 140px; flex-direction: column; align-items: flex-start; gap: 3px; max-width: calc(100vw - 240px); opacity: 0.55; font-size: 11.5px; }
+.proto.rs:hover { opacity: 1; }
+.rs-places, .rs-views { display: flex; gap: 1px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.rs-views { padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+.rs-k { align-self: center; padding: 2px 7px; color: var(--faint); font-weight: 700; white-space: nowrap; }
+.proto.rs a { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.proto.rs a.rs-new { color: var(--faint); font-style: italic; }
+.proto.rs a.rs-new.on { color: var(--text); }
+.proto.rs a.rs-studio { color: var(--brand-amber); font-weight: 700; }
+.rs-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+.rs-dot.ok { background: var(--c-pis); }
+.rs-dot.part { background: var(--brand-amber); }
+.rs-dot.miss { background: transparent; box-shadow: inset 0 0 0 1px var(--soft); }
+
+.studio { min-height: 100dvh; max-width: 920px; margin: 0 auto; padding: 40px 32px 140px; color: var(--text); background: var(--ground); }
+.studio.wide { max-width: none; }
+.studio h1 { margin: 28px 0 6px; font-size: 40px; line-height: 1.1; text-wrap: balance; }
+.studio h2 { margin: 0 0 10px; font-size: 20px; }
+.st-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.st-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 80px; background: var(--glass); border: 1px solid var(--glass-line); }
+.st-tabs a { padding: 6px 14px; border-radius: 80px; color: var(--soft); font-size: 14px; font-weight: 700; transition: background-color 150ms, color 150ms; }
+.st-tabs a.on { background: var(--paper); color: var(--ground); }
+.st-lede { margin: 0 0 28px; color: var(--soft); font-size: 18px; text-wrap: pretty; }
+.st-note { margin: 0 0 16px; color: var(--soft); font-size: 15px; max-width: 64ch; text-wrap: pretty; }
+.st-empty { padding-top: 30vh; text-align: center; color: var(--soft); }
+.studio a:not(.pill):not(.st-lab):not(.st-tabs a) { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+
+.st-labs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.studio a.st-lab { display: grid; gap: 6px; padding: 20px; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); color: var(--text); text-decoration: none; transition: transform 150ms, background-color 150ms; }
+.st-lab:hover { background: var(--row-up); }
+.st-lab:active { transform: scale(0.98); }
+.st-lab b { font-size: 18px; }
+.st-lab small { color: var(--soft); font-size: 14px; }
+
+.st-plan { columns: 2 380px; column-gap: 24px; }
+.st-place { break-inside: avoid; margin-bottom: 24px; padding: 16px; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
+.st-place ul { margin: 0; padding: 0; list-style: none; }
+.studio .st-place a { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; text-decoration: none; font-size: 14.5px; }
+.st-place a:hover { background: var(--row-up); }
+.st-place a span { flex: 1; }
+.st-place a small { color: var(--faint); font-variant-numeric: tabular-nums; }
+
+.st-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 80px; background: var(--glass); border: 1px solid var(--glass-line); font-size: 12.5px; font-weight: 700; vertical-align: middle; }
+.st-chip.new { background: var(--brand-amber); color: var(--ground); border: 0; }
+.st-chip.s-missing { box-shadow: inset 0 0 0 1px var(--soft); background: transparent; }
+.st-chip.s-partial { background: color-mix(in srgb, var(--brand-amber) 30%, transparent); }
+.st-chip.s-exists { background: color-mix(in srgb, var(--c-pis) 30%, transparent); }
+.st-chips { display: flex; gap: 6px; margin-bottom: 24px; }
+
+.todo { max-width: 720px; }
+.st-kicker { margin: 40px 0 0; color: var(--faint); font-size: 14px; font-weight: 700; }
+.st-brief { padding: 22px; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
+.st-brief h2 { font-size: 13px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.st-brief p { margin: 0 0 20px; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.st-brief p:last-child { margin-bottom: 0; }
+.st-rows { font-variant-numeric: tabular-nums; color: var(--soft); }
+.st-step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0; font-size: 14.5px; }
+.st-foot { color: var(--faint); font-size: 13.5px; }
+
+.st-exp { margin-top: 36px; }
+.st-live { display: grid; justify-items: center; gap: 22px; padding: 36px 20px; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
+.st-live-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+.st-grid figure { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 110px; margin: 0; padding: 16px; border-radius: 18px; background: var(--row); border: 0.5px solid var(--row-line); }
+.st-grid figcaption { color: var(--soft); font-size: 13px; }
+.st-grid.moods { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
