@@ -135,6 +135,7 @@ The brief: don't anchor on any number. Each setting starts at a guess and is swe
 
 - **Hallway tests**, 5 students per round (v0.2 testing cadence): onboarding to first proof, a mock, a Board lesson, Just talk. Measures M-20 to M-22 and the avatar question (R-124).
 - **Third interview round** (Q-INT): about 10 students covering first-years, a current backlog, a design hopeful and 2 or 3 more UPSC aspirants; plus four new questions (how streaks or apps made you feel, when and on what device you study, a 3-item AI-worry check, what you'd need to see before paying for coaching).
+- **Quantitative survey [new, 2026-11-29]** (R-353, T036). A short anonymous form shared by the product lead's team. Target N ≥ 60 in 3 days. It gives the marginals the profiles are checked against (year, branch, goal family, weekly hours, CGPA band, study tools, interest-vs-evidence and goal-change rates), the `survey_summary.pdf` the guidelines ask for, and the baseline for DQ-16. The 30 interviews stay the qualitative half; the summary reports both, as counts.
 - Everything a person says goes into `ops/insights/` as counts and paraphrase, never names.
 
 ## 6.9 Every mechanism and its eval
@@ -184,7 +185,47 @@ The done test for the tech side: each mechanism in `04c` to `04g` has an eval he
 | Fast lane | `04f` §5b | Planted wrong keys | None reach `machine-checked` | Build |
 | Breaker and cache | `04g` §1 | 5 failures in 60 s; a repeated scene call | Breaker opens; cache hit | CI |
 | Daily cap | `04g` §3 | A student pushed past the cap | Code-led replies with the cap line | CI |
+| Interest vs evidence | `02` §2.4b | 8 one-lever twins, 2 invariance twins, 1 override (IVE-01 to IVE-06) | 11 of 11, pass^3; copy lint 0 trait or group words | Dev, held-out |
+| Multi-semester | `02` §2.6 | 3-semester runs for 20 dev students incl. 10 goal drifters; plan valid at every boundary; mastered skills kept on a goal switch; every change has a reason | 100%* | Dev |
+| Studio and open work | `03g` §6 | Planted-flaw, hidden-fact, AX scripted runs, market game, item families, rubric κ gates | As `03g` §6 | Dev, People |
+| Data quality suite | `06` §6.10 | DQ-01 to DQ-16 on the release seed | As §6.10 | Build |
 | Timestamp citations | `04d` §4 | 50-claim gold set (KG-13 in `research/02b`) | 90% of shown timestamps in the gold segment | Dev, when transcripts exist |
 
 **Coverage lint** (part of R-275): a test reads every `Evals` table in `04c` to `04h` and fails when a row has no row here.
+
+## 6.10 The data quality report [new, 2026-11-29]
+
+The guidelines ask for a `data_quality_report` and a schema that show "how its accuracy and completeness were checked". The bar is current best practice, not "we checked it". Owner: stream 2 (tech-pm) for the suite. The **human-verified sample audit is owned by the product lead** (T035), done before submission.
+
+**Shape.**
+- A one-page scorecard comes first, then the table of checks with pass rate, bar and status, then known issues with an owner, then a changelog. This follows the Data Cards Playbook's "Ask and Audit" structure (Pushkarna et al., FAccT 2022, arXiv 2204.01075, *seen*).
+- A machine-readable manifest: Croissant JSON-LD, plus Croissant-RAI for the synthetic profiles (MLCommons, arXiv 2403.19546 and 2407.16883, *seen*).
+- Headings use ISO/IEC 25012's dimension names. The standard sets no thresholds, so the bars below are ours (*lead*).
+- Accuracy is reported from **stratified samples with Wilson 95% intervals** where we sample (DQ-07), and as a full check where the set is small (DQ-06). Stratified sampling cuts annotation cost by 60 to 80% (Gao et al., PVLDB 2019, arXiv 1907.09657, *seen*).
+- Where a model labels, its agreement with people is reported as Cohen's κ with a confusion matrix and abstentions, never as raw agreement.
+
+| ID | Dimension | Check | Bar* |
+| --- | --- | --- | --- |
+| DQ-01 | Validity | Every course, rule and minor row passes the JSON Schema (enums for mode and type) | 100% |
+| DQ-02 | Integrity | Course codes unique; prerequisite and slot codes resolve | 0 failures |
+| DQ-03 | Integrity | Prerequisite graph acyclic (Tarjan SCC; SHACL can't express it) | 0 cycles |
+| DQ-04 | Consistency | Credits, title and semester agree across curriculum PDF, course page and graph | 100%, exceptions listed |
+| DQ-05 | Consistency | A prerequisite is offered in an earlier or same-parity term | 100% or listed |
+| DQ-06 | Accuracy | **Human check of every rule value** against its quoted clause (about 30, T033 and T035). This is a census, not a sample (30 of 30 would only give a Wilson lower bound of 0.89) | 100% verified |
+| DQ-07 | Accuracy | **Human audit** of about 150 stratified course→skill and goal→skill edges, plus the 35 frozen skills (T035) | Wilson lower bound ≥ 0.85 |
+| DQ-08 | Accuracy | The model tagger against DQ-07's sample | κ ≥ 0.6 |
+| DQ-09 | Accuracy | Answer keys: two blind solvers agree with the key (G3, `04f`) | ≥ 95% on released items |
+| DQ-10 | Completeness | Per declared programme: courses with syllabus, objectives, credits, prerequisites and type | ≥ 95% core; electives reported |
+| DQ-11 | Completeness | Goal skills with 2 or more gradable, released questions | Reported per goal; Software and AI first |
+| DQ-12 | Completeness | The four rules the guidelines name (credit limit, minor eligibility, online credit, prerequisite) present, or marked "not published" | 4 of 4 |
+| DQ-13 | Currentness | Every source carries `as_of`; the catalogue matches the current semester | 100% |
+| DQ-14 | Traceability | Facts with a source and a page or row (the `sources.csv` rule, `10` §10.1c) | 100% |
+| DQ-15 | Bank hygiene | Near-duplicate items (cosine ≥ 0.9 at 768) and items needing a missing figure | < 2% duplicates; figure items not released |
+| DQ-16 | Profiles | Every PS edge case in 2 or more profiles; ≥ 80% plannable; no interview-anchored profile matches its interviewee on more than k quasi-identifiers; marginals within range of the survey (R-353) | All pass |
+
+**Left out on purpose, and said under known limits:**
+- Item difficulty and discrimination statistics, because they need real student responses.
+- Membership-inference tests, which don't fit profiles generated from levers. DQ-16's re-identification check covers the real risk.
+
+Bars marked * are first guesses; the ratchet raises any bar met twice.
 

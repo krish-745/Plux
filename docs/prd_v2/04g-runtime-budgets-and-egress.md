@@ -24,7 +24,7 @@ A call has a declared type, a prompt version, a schema, a timeout, a priority an
 | `scene` | Board lesson (`04b` A.5) | Luna, low | 6,000 / 2,500 | 20 s, first beat streamed | Strict JSON command list | One repair, then the verified stock lesson |
 | `todo_card` | to-do pipeline (`04b` B.4 step 4) | Luna, low | 1,500 / 200 | 6 s | JSON card | The candidate is dropped |
 | `grade_open` | M5 to M8, three runs (`04e` §9) | Terra, low (the grading floor, R-046) [untested] | 3,000 / 300 | 15 s each, async | JSON rubric scores | `ungraded`, weight 0, feedback without a score |
-| `embed_query` | `ground()` (`04d` §3) | `EMBEDDING_MODEL`, 256 dimensions | 1 query | 1 s | Vector | Word-only search |
+| `embed_query` | `ground()` (`04d` §3) | `EMBEDDING_MODEL`, 768 dimensions | 1 query | 1 s | Vector | Word-only search |
 | `stt`, `tts` | voice cascade (LLM_v2 §12) | The local speech service | 30 s clip / one sentence | 2× clip length / 700 ms | Text / WAV | Text only |
 
 **Offline call types** run in the build or the eval lab, never in a student's request: `qgen`, `gate_solve`, `gate_judge`, `examinee` (`04f` §4), `red_team` (Sol, high, Q-SOL), `judge` (`06` §6.5). They carry the same wrapper, so cost and failures are logged the same way.
@@ -85,7 +85,7 @@ The door's daily cap per student is 300,000 tokens [untested]. Past it, every su
 | `speech` | sherpa-onnx with the spike's models, if the spike passes | At most 1.2 GB (LLM_v2 §12) |
 | `mcp` | Dev profile only | Not in the judged build |
 
-Total stays under 5 GB with the database counted (Q-5GB is still open with the organisers). CPU only, `linux/amd64`, base images by digest, lockfiles with hashes.
+Images total under 5 GB with the database counted; **seed data and volumes together stay around 2 GB** (soft limit). CPU only, **`linux/arm64`** on the evaluation hardware (8 cores, 32 GB RAM), with `linux/amd64` also built for the team's machines; base images by digest, lockfiles with hashes. Every image, including speech models and any ONNX runtime, must have an arm64 build (settled 2026-11-29 from the organisers' endterm guidelines; Q-5GB closed, `10` §10.1c).
 
 ## 6. When something is down
 

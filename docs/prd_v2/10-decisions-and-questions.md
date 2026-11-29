@@ -44,6 +44,29 @@ The product lead asked for the tech side planned end to end and delegated the de
 | Item families as a new path owned by stream 4, run in a sandbox | Keys by code is the only way the bank grows without losing the deterministic loop | `04f` §2; R-264 | Tech-1 (Q-FAMILY) |
 | A call registry: every model call declares type, caps, timeout, schema and fallback | One place to audit cost, egress and fallbacks | `04g` §1; R-269 | Tech lead, tech-3 |
 
+### 10.1c Endterm guidelines (2026-11-29)
+
+The organisers' endterm submission guidelines (due 6 Dec) were read against this PRD. The product lead decided the rows below, or delegated them ("do the conflict settlement"). The tech rows still need the tech lead, as in §10.1b.
+
+| Decision | Why | Where | Needs |
+| --- | --- | --- | --- |
+| **Embeddings at 768 dimensions** (text-embedding-3, small or large, through LiteLLM). I-405's numbers were measured at 256 and are re-measured before anyone quotes them | The guidelines name 768 | `04d` §1, §3; `04f` G6; R-351 | Tech lead, tech-1 |
+| **linux/arm64** on 8 cores and 32 GB RAM; amd64 also built. Images under 5 GB; **seed data and volumes around 2 GB** (soft limit). Q-5GB is closed | The guidelines name arm64 and the 2 GB soft limit; our docs said amd64 | `04g` §5; R-001; R-352 | Tech-3 |
+| **GPT 5.x models with at least 200K context** for every default and benchmark cell; `gpt-6-luna` is replaced; a start-up probe hides models under 200K | The guidelines say evaluation uses GPT 5.x with a 200K minimum | `03` §3.12; `04` LLM-02; R-003 | Tech lead (exact ids, Q-MODEL) |
+| **`sources.csv` follows the agreed citation rule** (`constraints.data.institute`). Each row has the document title, section or page, retrieval date, the snapshot's SHA-256, and a locator with the host masked (`<institute-host>/…`). Real URLs stay in the private manifest outside the submission. We ask the organisers whether the masked host is acceptable (Q-HOST) | "Traceable to source" against the rule never to name the institute; the rule already exists, so we don't invent a new one | R-350; `06` DQ-14 | Tech-3 |
+| **Skills shown as three tiers**: the ~35 journey cards are "skills" (**frozen**; the product lead may audit them), L2 topics are "modules", L3 are "micro-skills" | The guidelines' words, with no change to storage | `04` KG-07; R-354 | Tech-1 (D018's owners for any level change) |
+| **Data quality report with a human-verified sample**, owned by the product lead | Best practice is sampled accuracy with intervals | `06` §6.10; R-347, R-348; T035 | Product lead; tech-pm |
+| **Interest vs evidence**: two signals, four cases, a probe sprint, overrides with their cost. No weighted score | No published weight exists, and a weight hides the trade-off | `02` §2.4b; R-340 to R-343 | Tech-2 (engine), tech-lead (copy and agent) |
+| **Multi-semester simulation** now: hidden interest, goal events, 3 semesters, a timeline | The rubric's "over multiple semesters"; the guidelines' changing goals | `02` §2.6; `05d` R-344 to R-346; JDG-17 | Tech-pm, tech-2 |
+| **Minors, open electives, rules and online credit** are top priority, as data | Appendix A persona 1 and the demo depend on them; there are 0 rows today | `04` KG-08; R-349; T033 | Tech-3, tech-1 |
+| **A quantitative survey** beside the 30 interviews | The guidelines want a survey summary; we have 0 responses | `06` §6.8; R-353; T036 | Product lead |
+| **Deep goals raised** (later the same day): Quant, Designer (UX, UI, AX), Founder and the GATE route are **targeted** Deep (declared only once KG-02 passes); UPSC and MS abroad go Strong; MBA and consulting get guidance only. Depth now has a written rule | "Go full on"; quant is the most provable goal (answers are numbers; up to ~300 related skills in the seed, 43 with 2 or more answered questions) | `02` §2.3; `03g`; R-355 to R-372 | Each stream owner |
+| **ICP changed** (confirmed by the product lead): the mismatched student; the CS placement student becomes the control case | Every team builds for the CS placement student; the mismatch case is where only we can help | `02` §2.7 | Product lead |
+| **Studio** for open work, inside Arena; planted-flaw and hidden-fact tasks first; rubric scores stay Practised until a κ gate passes | Model judges miss most expert-found design issues and agree with themselves at about κ 0.5 (arXiv 2506.16345, *lead*) | `03g` §1, §2 | Tech lead (graders), design |
+| **Campus data collected and anonymised**: faculty, incubation cell, clubs, events | Appendix A personas 2 and 4 need them; neutral labels keep anonymity | `04` KG-09; `03g` §5; R-369 | Tech-3, tech-1 |
+| **Brain-session review folded in**: endterm gotchas in `docs/ps-checklist.md` | Cheap, judge-visible fixes | R-373 to R-377 | Tech-3, tech-lead |
+| **On hold**: new-course processing; the persona additions (Q-PERSONA-ADD) | The product lead's call | §10.3 | Product lead |
+
 ## 10.2 Numbers we challenged
 
 | Number in the brief or v0.2 | What we found | What the PRD now says |
@@ -69,10 +92,10 @@ Each has our recommendation. Ranked by how much later work depends on it.
 | --- | --- | --- | --- |
 | Q-FRONT | Which frontend is the judged app: MVP 1.1's `prototype/web` or the design prototype's? (with the tech lead) | One Next.js app: MVP 1.1's routes and API as the base, the design prototype's Board, holo pack, avatar and trail ported in. Decide by 21 Nov | Every S2 row depends on it; the two frontends aren't supersets of each other (`09` §9.1) |
 | Q-ENGINE | Build v2 on prototype 2's engine (research branch)? (tech lead) | Yes | Calibration, exact replay, one ability per skill (`research/03`) |
-| Q-GOAL | Which goals, at what depth? | Deep: Software, AI, and core-branch → AI or data, then software. Supported: Founder, Designer. Supported-light: Higher studies (about 3 days) and UPSC (about 2 days, raised after round two). Proposal: Quant or finance as P2, or ahead of Designer if you prefer | `02` §2.3, §2.7. Of 30: quant or finance 8, higher studies 7, UPSC 2, design 0 |
+| Q-GOAL | **Settled 2026-11-29** (§10.1c): see `02` §2.3. Old question: which goals, at what depth? | (Old recommendation, superseded: Deep for Software, AI and the switcher; Supported for Founder and Designer; Supported-light for higher studies and UPSC; Quant as P2) | `02` §2.3, §2.7. Of 30: quant or finance 8, higher studies 7, UPSC 2, design 0 |
 | Q-UNIT | Prove on practice units (neighbouring micro-skills with 5 or more questions) instead of each micro-skill? (with tech-1 and the tech lead) | Yes, as an interim until the bank grows; micro-skills stay visible | 67% of CSE leaves can't be proven today; changes D018 point 6 |
 | Q-HINT | Points for hints, against PRN-06 | Free on every goal card; points only on optional cards | `03d` §2 |
-| Q-MODEL | Exact model ids | Confirm: the brief says GPT-5.6 Luna; the MVP's `.env.example` says `gpt-6-luna`; the voice demo used `openai/gpt-5.6-luna` | Must be right in the README and `.env.example` |
+| Q-MODEL | Exact model ids | **Narrowed 2026-11-29**: they must be GPT 5.x with at least 200K context (guidelines), so `gpt-6-luna` is out. Confirm `openai/gpt-5.6-luna` (used by the voice demo) and Luna's context window with the probe | Must be right in the README and `.env.example` |
 | Q-VOICE | Voice: is a cascade with a reflex lane what you mean by "two streams"? In the judged image or the demo video only? Indus has one voice and weak English: OK for English teaching narration, or a second English voice? | Cascade yes; decide image versus video on 25 Nov after the speech-to-text spike; test Indus English with 20 sentences | True speech-to-speech needs a GPU (`research/04`) |
 | Q-DATA | Where are the timed NPTEL and YouTube transcripts, and may we ship NPTEL text? | Share the location; whole-video citations until then | None are in git |
 | Q-ROBOT | Our one Chemical interviewee wants robotics, which no graph covers. Make robotics a goal, or keep it "goal outside the graph" with AI as the side goal? | Outside the graph for v2, with AI and data as the side goal; robotics as a Later goal | No graph; one interview |
@@ -91,7 +114,7 @@ Each has our recommendation. Ranked by how much later work depends on it.
 | Q-TRADEMARK | Run a trademark and app-store check on "Plux" before it ships? | Yes; a near match ("Class Plx+") exists | `research/05` §10 |
 | Q-MCP | MCP | Dev-only server in compose, off in the judged build | Runtime MCP adds nothing and risks egress |
 | Q-KEYS | Who checks a sample of answer keys each release? | One person, a few hours a week | Every key is model-written today |
-| Q-5GB | Has the 5 GB limit (including the database image) been confirmed in writing? | Ask the organisers | D003 and I-401 disagree |
+| Q-5GB | **Closed 2026-11-29** by the guidelines: images under 5 GB, seed data and volumes around 2 GB (soft) | | `04g` §5 |
 | Q-INT | Run a third round of about 10 on the gaps (first-years, a current backlog, design, 2 or 3 more UPSC), with four new questions? | Yes | Round two filled UPSC and Chemical a little (2 and 1); psychology still rests on papers |
 | Q-PCT | Show cohort percentiles ("ahead of 70%")? | No | No ranking (NOT-04) |
 | Q-SOL | May the red team use Sol at high effort? | Yes, capped per run | The costliest cell |
@@ -121,6 +144,10 @@ Each has our recommendation. Ranked by how much later work depends on it.
 | Q-BANK-COST | Run G7 on Luna and Terra only until 29 Nov, Sol's cells after? (tech-pm, tech-1) | Yes | Most of G7's cost is Sol; coverage by 29 Nov matters more (`04f` §7) |
 | Q-FAMILY | Where do item families live, and who owns them: a new `bank/families/` path in stream 4? (tech-1) | Yes | `kg/*` is stream 4's; a family is content with code (`04f` §2) |
 | Q-RECALL-AGE | `03f` §6.4's weights miss R-239 for a memory about 60 days old (no shared word, so relevance 0). Raise the frontier weight, or exempt graph matches from the 0.35 floor? (`03f`'s owner) | **Resolved 2026-11-21 by `03f`'s owner:** one of the 3 recall slots is kept for the best graph match (depth 1), exempt from the floor (`03f` §6.4, LLM_v2 §8) | The point of DSY-05 is recall with no shared word (`04d` §5) |
+| Q-HOST | Ask the organisers: may `sources.csv` mask the institute's host (`<institute-host>/path`) and rely on SHA-256 hashes for traceability? | Yes, ask now | Traceability against anonymity (§10.1c) |
+| Q-DEMO2 | The guidelines want the **full journey for two or three dissimilar goals**. Today only Riya runs every step; Arjun (higher studies) gets 20 seconds without Practise or Demonstrate Mastery. **Updated 2026-11-29 after the deep-goal decision:** make **Kiran (quant)** the second full loop. A rapid-fire probability check, a plan inside the degree, item-family practice, the 80-in-8 sprint, a weak online-test mock that opens a sprint, and a market-making round as proof. Every step is code-graded. Then Kabir (founder, Appendix A's own) as the third loop: a numbers case, a hidden-fact customer and a Founder day mock. Risk: quant shares maths skills with AI, so a judge may not read it as dissimilar; the founder loop is the safer second if the Studio graders land in time | Yes, quant second and founder third; swap them if R-366 lands first. Arjun moves to a judge preset | Software from Mechanical and AI are close goals; Founder and Designer have 0% gradable questions, so their proof is by rubric only |
+| Q-PERSONA-ADD | **Parked by the product lead (2026-11-29).** A proposal that grew past Appendix A's goal-based personas. Only one item is a goal persona the survey surfaced: **quant or finance** (8 of 30, PER-07, R-201). The rest are profile types already covered as edge cases (§2.6): core branch → AI or data (SCO-12), interest ahead of evidence and the reverse, low CGPA with strong outside evidence (1 of 30), a campus-role holder whose meetings break plans (2 of 30), a goal drifter, and an out-of-programme student | Revisit after the survey | Personas stay goal-based |
+| Q-NEWCOURSE | **On hold (product lead, 2026-11-29).** New-course processing (guidelines): process only that course, tag it to skills, update its embeddings, edges and plans, or mark it unmapped and say so | Revisit after S3 | An endterm must-have, missing from this PRD |
 | Q-PPR | Spike personalised PageRank against the frontier fuse? (tech-1) | Yes, 30 minutes, P2 | No head-to-head at our graph size was found (`04d` §2; R-277) |
 
 ## 10.4 Decisions that could flip with more interviews
@@ -129,11 +156,11 @@ Each has our recommendation. Ranked by how much later work depends on it.
 
 | Decision | Rests on | After round two | Flips if a third round shows |
 | --- | --- | --- | --- |
-| The ICP is the gate-facing student who starts and stops (`02` §2.7) | P1, P6, P11, P13 | **Strengthened**: start-stop is now the strongest pattern (9 of 10) | Most students have no dated gate, or practise steadily |
+| The ICP is the mismatched student (`02` §2.7; changed 2026-11-29 from the gate-facing student) | P5, P10, P11; 9 of 30 switchers; 10 of 30 changed goals | Start-stop held (9 of 10) | The survey (T036) shows few mismatched students |
 | UPSC depth | 0 of 20, then 2 of 30 | **Flipped**: raised from plan only to supported-light; their need is free structure that survives exam season | No more UPSC aspirants; then back to plan only |
 | Course-pattern practice | 2 of round two said AI quizzes don't match their course | **New** P1 (R-165) | Students don't care where questions come from |
-| Quant or finance as the top unserved goal (R-201) | 8 of 30 | Held | The share falls well below a quarter |
-| Designer as Supported (D012) | 0 of 30 (3 tried design on the side) | Held, flagged | Still none; then propose Quant ahead of it (your call) |
+| Quant targeted Deep (R-363; was R-201) | 8 of 30 | Held | The survey's quant share falls well below a quarter |
+| Designer targeted Deep (2026-11-29; D012 kept it in scope) | 0 of 30 (3 tried design on the side) | Raised by the product lead, flagged | The survey shows almost no design demand |
 | Mocks as P0 | 1 of 8 takes mocks | Held | Many take mocks |
 | Rapid fire as the diagnostic | 2 of 4 failed a basic | Held | Claims match tested level |
 | Hinglish conversation | Most of round two was in Hinglish or Hindi | **Strengthened** | Students prefer English with Plux |
@@ -183,5 +210,9 @@ Each has our recommendation. Ranked by how much later work depends on it.
 | `05b` R-193 vs `05c` R-256, R-257 | R-193 places the twelve tools in S3; their strict schemas are S1 and `explain_path` S2 | R-193's slice follows `05c` §5c.7 when its owner next edits `05b` |
 | `05b` R-235 vs `05c` R-260 | R-235 says a fallback is logged "with its query"; R-260 logs a hash, never the text | R-260 wins (no student text in logs); R-235's wording follows |
 | `04` QB-04 vs `04e` §1 | QB-04's 60% coverage switch back to plain bar + Elo wasn't in the engine spec | Added to `04e` §1; checked at the 27 Nov go/no-go (`04f` §5b) |
+| Endterm guidelines vs `04d`, `04g`, R-001, R-003 | 256 dims against 768; amd64 against arm64; `gpt-6-luna` against GPT 5.x; 5 GB against a 2 GB soft limit for seed and volumes | **Settled 2026-11-29** (§10.1c) |
+| `04` KG-01 vs KG-07 | KG-01 calls the L2 topic "the student-facing card"; the guidelines' "skills" are the ~35 journey cards | KG-07 sets the judge-facing words; KG-01's wording follows when its owner next edits it |
+| `09` build order vs `05d` | R-340 to R-377 are in no slice list yet | Add all of them to S3 in `09`. Owners are still needed for R-346 (admin timeline), R-352 (arm64) and the `.env.example` model id (stream 7, tech-3) |
+| `docs/prd_v2` on local main vs `origin/main` | Local main has two PRD v2 commits (22 Nov) that aren't on origin, so teammates can't read parts 03d to 05c | The product lead pushes main |
 | LLM_v2 §7 vs `04c` §5 | Block 1b (persona, 600) pushed the blocks to 8,600 against an 8,000 cap | Block 4 goes from 3,000 to 2,400 (`04c` A9) |
 

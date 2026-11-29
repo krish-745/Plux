@@ -33,9 +33,9 @@ These close the gaps the prototype-vs-PS review found (I-503) and the hard const
 
 | ID | Requirement | Acceptance check | Part | Sources | Stream | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| R-001 | `docker compose up` from a **fresh clone** starts everything on linux/amd64, no GPU, images under 5 GB in total | CI job: clean clone, `docker compose up -d`, `/api/health` green within 5 minutes; image sizes summed under 5 GB; job fails if any seed file is missing from git | `09` | I-503 rank 1, PS §6 | 7 (with 4, 2) | H |
+| R-001 | `docker compose up` from a **fresh clone** starts everything on **linux/arm64** (8 cores, 32 GB RAM; amd64 also built), no GPU, images under 5 GB in total, **seed data and volumes about 2 GB** (soft) | CI job on an arm64 runner: clean clone, `docker compose up -d`, `/api/health` green within 5 minutes; image sizes summed under 5 GB; seed files plus named volumes after first start under 2 GB, or the overage stated in the README; job fails if any seed file is missing from git | `09` | I-503 rank 1, PS §6 | 7 (with 4, 2) | H |
 | R-002 | No outbound call except the configured model provider | The egress test patches `socket.connect` and fails on any host outside the allowlist; runs with tracing off, voice on and voice off; browser network panel shows no outside host on any screen | `04` §4.7 | PS §5, §6; D015 | 7 | H |
-| R-003 | Tested model stated: `.env.example` defaults to **GPT-5.6 Luna, effort low** (exact id confirmed, Q-MODEL), README says so; **no model name** in code or image | `grep` over source and image layers finds model names only in `.env.example` and the README | `04` §4.7 | Judges' answer; I-503 B2 | 7, 6 | H |
+| R-003 | Tested model stated: `.env.example` defaults to **GPT-5.6 Luna, effort low** (a GPT-5.x id with at least 200K context, per the endterm guidelines; exact id confirmed, Q-MODEL), and `EMBEDDING_MODEL` to text-embedding-3 at 768 dimensions; README says so; **no model name** in code or image | `grep` over source and image layers finds model names only in `.env.example` and the README | `04` §4.7 | Judges' answer; I-503 B2 | 7, 6 | H |
 | R-004 | LiteLLM pinned to one exact version, installed by hash, not a known-compromised version | Lockfile shows one version with a hash; CI fails on 1.82.7, 1.82.8 or 1.107.0 | `04` §4.7 | res04:LLM-01; team memory | 7 | E, H |
 | R-005 | Seed data as plain files loaded at start, plus a reset that restores the original state | Hash 18 views before and after `reset`: identical (I-503 A9 method) | `09` | PS §6 | 7 | H |
 | R-006 | **150 synthetic students**: 120 seeded, 30 held out with hidden keys the app can't read; at least 80% plannable; every PS edge case in 2 or more | `check.py` prints 120 / 30 / plannable share / edge-case table; a test proves the app process can't open the hidden folder | `02` §2.6 | res01:USR-06; PS §4 | 2 | D, P |
@@ -50,7 +50,7 @@ These close the gaps the prototype-vs-PS review found (I-503) and the hard const
 
 ## 5.3 P0: the ICP loop (slice S2)
 
-The gate-facing student's whole problem: find what they don't know, plan around the gate, rehearse it, adapt (`02` §2.7).
+The ICP's whole problem (the mismatched student, `02` §2.7; most also face a gate): find what they don't know, plan around the gate, rehearse it, adapt (`02` §2.7).
 
 | ID | Requirement | Acceptance check | Part | Sources | Stream | Tags |
 | --- | --- | --- | --- | --- | --- | --- |

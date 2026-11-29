@@ -113,7 +113,11 @@ The brief: outside the Board, students should demonstrate mastery in different w
 | Founder | M6 (investor, customer), M8 | M9 | M4 |
 | Designer | M2 (measured scenes), M6 (design critique), M8 | M9 | M4 |
 
+For Quant, Designer, Founder and civil services, the defaults in `03g` §4 replace these rows (2026-11-29).
+
 Then the student's own record adjusts it: someone who freezes in voice gets text-first interviews and a gentler ramp; someone who aces quick checks gets pushed to timed and spoken modalities sooner. **MOD-12** A student can always ask for any modality; the defaults only decide what is offered.
+
+**Open work** (design, founder, quant reasoning, UPSC mains) is proven in **Studio**, with modalities M12 to M23 and the grading rule STU-01 to STU-05 (`03g`).
 
 **MOCK-01 Mock tests are scheduled, not random.** The plan places mocks before real dates (an online assessment window, a GRE booking, UPSC prelims), and a weak mock opens a sprint (v0.2 ADP-10). Interviews (F3) show students postpone mocks until the last month; the plan brings the first one forward and makes it short.
 
@@ -227,7 +231,7 @@ Moved to `03d-rewards-and-comebacks.md` §2 (2026-11-21). IDs are unchanged: ECO
 | MDL-04 | **Floors** | Grading, plan proposals and scene writing never run below a floor effort set in env; a student's "Quick" applies to chat only | Set from the eval lab |
 | — | Session length, tone, resource style (video first or text first), modality preferences | | From onboarding |
 
-The student sees one control, **Quick, Balanced or Deep**, mapped to efforts through env, with a speed hint from our own traces ("usually about 2 s"), never a price. A model menu appears only when more than one model is listed. Voice caps the thinker at low effort for latency. Admin and the eval lab see every model by every effort (`research/04` §4). Judges and the eval lab see the exact model and effort. Exact model ids are to confirm: the brief says "GPT 5.6 Luna", the prototype's `.env.example` says `gpt-6-luna` (`10` Q-MODEL).
+The student sees one control, **Quick, Balanced or Deep**, mapped to efforts through env, with a speed hint from our own traces ("usually about 2 s"), never a price. A model menu appears only when more than one model is listed. Voice caps the thinker at low effort for latency. Admin and the eval lab see every model by every effort (`research/04` §4). Judges and the eval lab see the exact model and effort. Every listed model must be GPT-5.x with at least 200K context (endterm guidelines); the prototype's `gpt-6-luna` is replaced. Exact id strings to confirm (`10` Q-MODEL).
 
 ## 3.13 Making outside work visible
 
@@ -252,7 +256,7 @@ The brief: work done outside is invisible, so the system can't tell who is ahead
 | Today | What do I do now? | One thing at a time, in this order: the question (LOOP-28), the one next step [v0.2], then one line, "Also waiting", with counts for the deck, packs and changes, each opening from there. The exam countdown (EXM-02) sits in the header |
 | Plan | Where am I going, and why this order? | The trail, the degree view, the skills graph, history [v0.2 + trail] |
 | Board | Learn it | Generated lessons [v0.2 + BRD-20] |
-| **Arena** [new] | Prove it under real conditions | Mocks, voice interviews and role plays offered for this goal; past results with feedback |
+| **Arena** [new] | Prove it under real conditions | Mocks, voice interviews and role plays offered for this goal; **Studio** for open work (`03g` §2); past results with feedback |
 | **Notebook** [new] | Keep what I learnt | The goal and mix views, every notebook, version history (§3.15) |
 | You | What does Plux know about me? | What Plux thinks you know (YOU-10), weeks kept, comebacks and the stamp book (ECO-11, CMB-02), chalk tier (ECO-12), points and the shop, sources, settings, the Quick, Balanced or Deep control |
 | Admin and eval lab | For judges | `04` §4.8 |

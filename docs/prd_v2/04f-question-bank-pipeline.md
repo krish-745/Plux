@@ -72,7 +72,7 @@ A release runs every gate on every new or changed item and on a stored key when 
 | G3 Two blind solves | Luna and Terra at low effort solve without the key | Both match (numeric within a relative 10⁻⁶ or the stated rounding; MCQ exact) | Q1, Q3 | 2 |
 | G4 Code check | SymPy for numeric and symbolic; unit tests for code; the family's `check` | Pass | Q1 and Q2 numeric and code | 0 |
 | G5 One right answer | A judge scores every option 0 to 10, twice, options shuffled | The key leads the next option by 3 or more both times | MCQ, MSQ | 2 |
-| G6 Not a duplicate | Cosine on the 256-dimension vectors against the unit's bank; token Jaccard | Cosine < 0.92 and Jaccard < 0.8 | All | 0 (embedding only) |
+| G6 Not a duplicate | Cosine on the 768-dimension vectors (threshold re-tuned at 768) against the unit's bank; token Jaccard | Cosine < 0.92 and Jaccard < 0.8 | All | 0 (embedding only) |
 | G7 Model examinees | Luna, Terra and Sol at none, low and medium effort answer the item | Not answered wrong by all 9 (held for a person); not "weaker cells beat stronger" by 3 or more (suspect) | New items | 9 |
 | G8 Person sample | A stratified 10% per release in the admin review queue | Sampled error ≤ 3%, else the release fails (M-31) | All | 0 |
 | G9 After launch | Item health (`04e` §6): share correct, point-biserial, 2 student reports | Not flagged | Live bank | 0 |

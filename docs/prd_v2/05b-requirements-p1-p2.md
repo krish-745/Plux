@@ -196,7 +196,7 @@ Asked for by the product lead (2026-11-21): a mentor who remembers, picks up thr
 | --- | --- | --- | --- | --- | --- |
 | R-245 | **Show its neighbours** (DAT-05): a two-step map of what feeds and leans on a skill | The map never shows more than two steps each way; every node carries its proof word | `03e` §2 | `research/07` §2.7 | 1 |
 | R-200 | (Moved to R-167, P1, after round two) | | | | |
-| R-201 | Quant or finance goal node over existing maths and CS skills, plus a puzzles bank (Q-GOAL) | Kiran's plan lists probability, statistics and algorithms units with practice | `02` §2.7 | 6 of 20 interviews | 4 |
+| R-201 | **Superseded by R-363 (P1, 2026-11-29).** Quant or finance goal node over existing maths and CS skills, plus a puzzles bank (Q-GOAL) | Kiran's plan lists probability, statistics and algorithms units with practice | `02` §2.7 | 6 of 20 interviews | 4 |
 | R-202 | Point to ask on the Board | Tapping a node and asking "what is this?" gets an answer about that node | `04b` A.4 | res04:GEN-05 | 1, 6 |
 | R-203 | **Bet your confidence** on optional questions (LOOP-24, changed 2026-11-21; replaces the predict-your-score tap) | Predicted and actual logged; error shown on You | `03` §3.11b | res01:USR-15 | 5, 1 |
 | R-204 | After the win: an offer opens the next horizon | Marking an offer adds next-horizon steps instead of ending the plan | `03` §3.13 | res01:USR-16 | 5 |
