@@ -31,7 +31,7 @@ export default function CheckSheet({ title, lead, questions, onDone, onClose }: 
   return (
     <Dialog open={open} onOpenChange={setOpen} onOpenChangeComplete={(o) => !o && onClose()}>
       <DialogBackdrop className="mv-scrim" />
-      <DialogContent className="flag mv-sheet" aria-label={title}>
+      <DialogContent className="flag mv-sheet">
         <header>
           <small>{done ? 'Result' : `Question ${at + 1} of ${questions.length} · ${q!.level}`}</small>
           <DialogClose className="mv-x" aria-label="Close">
