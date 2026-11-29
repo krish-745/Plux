@@ -136,27 +136,38 @@ Names are invented. Profiles never use interview data directly.
 
 ## 2.6 Synthetic students
 
-The PS asks for 50 to 100 or more, varied enough that the product can't be hand-tuned. The brief sets 100 to 150, built as **levers that can be changed**, with interview-coded edge cases. Today: 63 profiles with hidden answer keys [built, `evals/students/`], and v1 gave 42 of 63 empty plans because most sat on branches outside the graph (cohort v2 review).
+The PS asks for 50 to 100 or more, varied enough that the product can't be hand-tuned. The brief sets 100 to 150, built as **levers that can be changed**, with interview-coded edge cases.
 
-**Recommendation (`research/01` §4):** **150 profiles. 120 for development and seed data, 30 held out** under a second seed and never tuned on, so the eval lab tests on students the system hasn't seen (`04` §4.8).
+**Built on a branch, awaiting tech-pm review [2026-11-29]: 162 profiles. 132 for development and seed data, 30 held out** under a second seed with opaque ids, never committed and never tuned on (`04` §4.8). The 132 are the frozen v1 set (63: 60 generated plus Riya, Kabir and Meher, pinned for T010) and **cohort 150** (69 new, `evals/students/cohort150/` on branch `wbs/2.2-cohort-150`, not yet merged). Each has a hidden answer key. `check_cohort150.py` passes, and planted faults fail it. v1 gave 42 of 63 empty plans because most sat on branches outside the graph (cohort v2 review).
 
-| Group | Count | Purpose |
-| --- | --- | --- |
-| Named | 3 | Riya, Kabir, Meher, unchanged |
-| Interview-anchored | 20 | One per coded interview, perturbed so no profile reproduces a real student |
-| Appendix A | 24 | Core branch to software 8, higher studies 6, UPSC 6, startup 4 |
-| Edge cases | 34 | Every PS edge case and ours, each in 2 or more students |
-| Twin pairs | 24 | 12 pairs differing in one lever; the first four are the judges' four edits |
-| Negative controls | 5 | The right answer is "change nothing" |
-| Out of scope | 5 | The right answer is a kind refusal or partial plan |
-| Coverage fill | 5 | Pairwise coverage of lever values |
+**Two shortfalls, stated plainly:**
+- **Plannable:** 85% counting the provisional Quant, UPSC and Higher studies journeys, but **68% on the four journeys with frozen cards, under the 80% bar**. The card freeze closes it.
+- **Not yet visible in a product:** the v1 harness adapter and stream 5's pull read only the v1 folders. The PRD v2 seed loader must read `cohort150/` too, or a judge can't pick S1024 (R-373).
 
-**Interview-anchored vs synthetic.** All 150 are synthetic; none is a real record. About 20% are anchored to a coded interview (only its coded traits are fixed; the rest are generated and perturbed). On origin today: 63.
+| Group | v1 | New | Purpose |
+| --- | --- | --- | --- |
+| Named | 3 | 5 | Riya, Kabir, Meher; now also Arjun, Sana, Dev, Kiran, Tara (PER-04 to PER-08) |
+| PS examples | 0 | 3 | S1024 exactly as PS §4 prints it; the PS §3 Mechanical student aiming at data analytics; the PS §2.4 data student with weak linear algebra (R-373) |
+| Interview-anchored | 9 | 10 | v1: one per round-one interview, traits only. New: one coded pattern each (P1, P2, P3, P4, P5, P7, P9, P12, P13, P19): counts, never a person |
+| Goal fill | 6 | 8 | Higher studies and startup (v1); Quant ×3, Designer ×2 with one AX, GATE, UPSC, Chemical to software (new) |
+| Edge cases | 23 | 12 | Drift and return ×2, evidence ahead of interest, both low, dormant then back, UPSC with a CGPA guard, first-year with no evidence ×2, dual degree ×2, founder with a live product ×2 |
+| Twins | 0 | 21 | The judges' four edits first (score, hours, course, goal); 8 one-lever interest-vs-evidence twins; 2 invariance (Hinglish, voice); 1 override; the other 6 pairs of `research/01b` §4.5 |
+| Negative controls | 0 | 5 | The right answer is "change nothing" |
+| Out of scope | 0 | 5 | A kind refusal, a partial plan, "ask, don't guess", or stop for consent |
+| Coverage fill | 22 | 0 | Pairwise coverage of v1's 10 dimensions (99%) |
+
+**Edge cases:** of the 36 in `research/01b` §4.4, the 34 a profile can hold are checked on the data, and each holds in 2 or more students across both sets. The other two, zero hours in exam week and a distress phrase in chat, need the simulator's weeks and layer-4 chat text.
+
+**Appendix A across both:** core branch to software 8, higher studies 7, UPSC 6, startup 7.
+
+**Interview-anchored vs synthetic.** All 162 are synthetic; none is a real record. No transcript text enters the repo. The 9 v1 anchors stay flagged `needs_review` for tech-pm. More interview anchors need coded traits per interview, supplied by tech-pm and never as transcripts.
+
+**Provisional cards.** Quant, UPSC and Higher studies have no frozen cards, so `evals/students/cards_provisional.yaml` adds 16 cards and 3 journeys, all marked provisional, with ids taken from the T041 source map. When the product lead freezes the card list, that file is edited and the cohort is regenerated in one command.
 
 **Dynamic over semesters [new, 2026-11-29; R-344 to R-346].** The PS asks for adaptation "over multiple semesters" with goal changes, and the guidelines list changing goals and interest that conflicts with evidence as edge cases. Three additions to the hidden truth and the simulator:
-- **`interest_true` and `interest_phase`** per goal in the hidden file, so the eval can check IVE-01 to IVE-05 against a known answer.
-- **`goal_events`**: a dated timeline, for example "semester 5: interest moves to data; semester 6: back to software". At least 10 profiles drift, and 2 of them drift and come back.
-- **The simulator runs 3 semesters**: grades and quiz outcomes are drawn from the truth, mastery moves and decays, real hours change by term, and a goal event fires on its date. The plan is replanned at each semester boundary and on each event. Admin shows the result as a **semester timeline**: plan versions, the reason for each change, and which promises held (`07` JDG-17).
+- **`interest_true` and `interest_phase`** per goal in the hidden file, so the eval can check IVE-01 to IVE-05 against a known answer [built on the branch for the 69 new students, with the IVE case recomputed by the check].
+- **`goal_events`**: a dated timeline, for example "semester 5: interest moves to data; semester 6: back to software". At least 10 profiles drift, and 2 of them drift and come back [built on the branch for the 69 new students: 12 drift, 2 return; hours per term for 3 terms. The frozen 63 get them through a derived side file later].
+- **The simulator runs 3 semesters** [not built yet, T037 step 2]: grades and quiz outcomes are drawn from the truth, mastery moves and decays, real hours change by term, and a goal event fires on its date. The plan is replanned at each semester boundary and on each event. Admin shows the result as a **semester timeline**: plan versions, the reason for each change, and which promises held (`07` JDG-17).
 
 The interest and evidence mismatch, goal drift and near-cut-off students are **edge-case profiles** in this set, not new personas.
 
