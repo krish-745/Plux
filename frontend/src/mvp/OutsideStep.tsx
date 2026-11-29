@@ -3,6 +3,7 @@
  * weak evidence ("you said so"). On return a two-minute check turns the tick into proof. A step with nothing to check
  * gets one question instead, and the answer is kept as a memory.
  */
+import { Checkbox } from '@ui-sdk/react/checkbox'
 import { useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -34,19 +35,16 @@ export default function OutsideStep() {
 
   return (
     <div className={cx('row-card mv-out', stage)} data-req="OUT-01 OUT-02 OUT-03 OUT-04 OUT-05">
-      <button
+      <Checkbox
         className="mv-tick"
-        role="checkbox"
-        aria-checked={stage !== 'todo'}
         aria-label={`Done: ${step.t}`}
+        checked={stage !== 'todo'}
         disabled={stage !== 'todo'}
-        onClick={(e) => {
-          setStage('ticked')
-          feel('saved', e.currentTarget)
-        }}
+        onCheckedChange={(on) => on && setStage('ticked')}
+        onClick={(e) => feel('saved', e.currentTarget)}
       >
         {stage !== 'todo' && <Icon name="check" size={16} />}
-      </button>
+      </Checkbox>
       <span className="row-copy">
         <b>{step.t}</b>
         <small>{sub}</small>

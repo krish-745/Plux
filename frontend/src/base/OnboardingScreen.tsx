@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Checkbox } from '@ui-sdk/react/checkbox'
+import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
 import Dim from './Dim'
 import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
@@ -371,15 +373,7 @@ export default function OnboardingScreen() {
                   </div>
                   <input value={name} onChange={(e) => setName(e.target.value)} className="big-field" placeholder="First name" aria-label="First name" autoFocus />
                   <div className="stack">
-                    <button
-                      className="option t-check"
-                      role="checkbox"
-                      aria-checked={adult}
-                      onClick={(e) => {
-                        setAdult(!adult)
-                        tap(e)
-                      }}
-                    >
+                    <Checkbox className="option t-check" checked={adult} onCheckedChange={(c) => setAdult(c === true)} onClick={tap}>
                       <span className="box">
                         <svg viewBox="0 0 24 24">
                           <path d="M6 13l4 4 8-9" />
@@ -389,16 +383,8 @@ export default function OnboardingScreen() {
                         <b>I’m 18 or over</b>
                         <small>Younger students get a restricted mode.</small>
                       </span>
-                    </button>
-                    <button
-                      className="option t-check"
-                      role="checkbox"
-                      aria-checked={consent}
-                      onClick={(e) => {
-                        setConsent(!consent)
-                        tap(e)
-                      }}
-                    >
+                    </Checkbox>
+                    <Checkbox className="option t-check" checked={consent} onCheckedChange={(c) => setConsent(c === true)} onClick={tap}>
                       <span className="box">
                         <svg viewBox="0 0 24 24">
                           <path d="M6 13l4 4 8-9" />
@@ -408,7 +394,7 @@ export default function OnboardingScreen() {
                         <b>Use my answers to plan for me</b>
                         <small>You can see, change or delete anything later.</small>
                       </span>
-                    </button>
+                    </Checkbox>
                   </div>
                 </>
               ) : step === 'goal' ? (
@@ -495,19 +481,18 @@ export default function OnboardingScreen() {
                   </div>
                   <div className="voice-row">
                     Voice on{' '}
-                    <button
+                    <Switch
                       className={cx('t-toggle', { 'is-init': toggled })}
-                      role="switch"
-                      aria-checked={voiceOn}
                       aria-label="Voice on"
                       data-on={voiceOn}
-                      onClick={() => {
-                        setVoiceOn(!voiceOn)
+                      checked={voiceOn}
+                      onCheckedChange={(on) => {
+                        setVoiceOn(on)
                         setToggled(true)
                       }}
                     >
-                      <span className="t-toggle-thumb" />
-                    </button>
+                      <SwitchThumb className="t-toggle-thumb" />
+                    </Switch>
                   </div>
                 </>
               ) : step === 'background' ? (
