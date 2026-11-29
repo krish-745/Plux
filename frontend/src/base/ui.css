@@ -139,3 +139,15 @@
 .sw-new { margin-left: 7px; padding: 1px 6px; border-radius: 80px; background: color-mix(in srgb, var(--brand-amber) 28%, transparent); color: var(--brand-amber); font-size: 11px; font-weight: 700; }
 .sw-studio { color: var(--brand-amber); }
 .sw-open { font-weight: 700; }
+
+/* Tabs.tsx: the base.css .t-tabs pill, placed by SegmentedControlIndicator instead of measured by hand */
+.t-tab { border: 0; background: none; font-family: inherit; cursor: pointer; }
+.t-tab[data-checked] { color: var(--text); }
+/* :is() matches the weight of base.css's `.t-tabs.quiet .t-tabs-pill` */
+:is(.t-tabs, .t-tabs.quiet) .t-tabs-pill[data-slot] {
+  top: var(--segmented-control-indicator-top); height: var(--segmented-control-indicator-height);
+  width: var(--segmented-control-indicator-width); transform: translateX(var(--segmented-control-indicator-left));
+}
+:is(.t-tabs, .t-tabs.quiet) :is(.t-tabs-pill:not([data-visible]), .t-tabs-pill[data-activation-direction='none']) { transition: none; }
+:is(.t-tabs, .t-tabs.quiet) .t-tabs-pill:not([data-visible]) { opacity: 0; }
+.t-tab:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
