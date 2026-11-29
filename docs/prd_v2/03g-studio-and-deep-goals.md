@@ -85,7 +85,7 @@ These add to MOD-10 (`03` §3.3); MOD-11's defaults per goal are in §4 below.
   - count viva-checked outside work (STU-04) as graded proof for `first_version`, which is the product lead's call.
   - `picking_a_segment` rests on historical-outcome cases, so it is soft.
 - **Designer:** reaches Deep at exactly 80% (12 of 15). That needs the team's designer to write the 30 planted-flaw issue lists, and the `laws_of_ux` keys (model-written, anchored to a cited sentence, 10% checked by a person) to be accepted as code-graded. Without that it's 73%, which is Strong.
-- **People are the bottleneck:** 312 labels and checks plus 4 permission asks, in 7 days. The order to do them in is in the map's `fit_before_6_dec`.
+- **People are the bottleneck:** 312 labels and checks, in 7 days. There are no permission asks: the licence pass on 2026-11-29 made UPSC and GATE papers, OpenStax and the PAIR guidebook link-only, under the PS's rule of public institute information, open licences or consented data only (T041). The order to do them in is in the map's `fit_before_6_dec`.
 
 **MOD-11 additions (defaults).**
 

@@ -27,7 +27,7 @@ Don't restate them here.
 - Raw downloads go to `~/funda-corpus/deep-goals/<source-key>/`, one empty folder per source, never into git. Never run a script that came inside a download.
 - A host named after an institute stays masked. The real host goes in the gitignored `docs/sources/private/` folder only.
 - Write no person's name, coordinator name or email anywhere in the repo.
-- Don't contact any site owner or organiser. Permission asks are the product lead's (below).
+- Don't contact any site owner or organiser. There are no permission asks (below).
 
 **Auto steps:**
 1. Run `python3 docs/sources/deep-goals/check_map.py`. It must PASS before you start and after every edit to the map.
@@ -36,17 +36,16 @@ Don't restate them here.
    - write one manifest row with `field: <goal>`, the licence, `nc: true` for ship_nc, the SHA-256, `as_of`, and the map key;
    - keep only the parts the map's cards point at. For example, keep 15.401's options lectures and problem sets, not the whole course.
 3. For each `link` source, run the share check, then write a link record with our own one-line summary. If the check fails, write the row to `logs/excluded.jsonl` and set the map row to `not_usable` with the reason.
-4. Normalise exercises that come with answers (method H) into the exercise schema, keeping `answers: partial` honest. This applies to OCW solutions, OpenStax odd answers and WCAG ACT examples if their licence clears.
+4. Normalise exercises that come with answers (method H) into the exercise schema, keeping `answers: partial` honest. This applies to OCW solutions and WCAG ACT examples if their licence clears (not OpenStax: link-only).
 5. Write the per-card coverage report a new coverage.md beside the map: for each card, the learn, prove and mock rows collected, what's missing, and which GEN spec covers the gap.
 6. Update the map: set `verified_by: page`, `available` and the real `items` count for each row you touched, and re-run the check.
 
 **Needs a person (the agent lists these in the coverage report and stops on them):**
-- **Licence checks** that turn `verify` rows into ship, link or not_usable: Grinstead and Snell (GPL or FDL), OpenIntro, WAI and ACT pages, 18F, Material 3 page by page, the PAIR guidebook, the Zenodo record, the OpenStax Finance 1e and Accounting pages, UBC cases, PIB, the Constitution text, the budget site, the OCW UI and technical-writing slugs, and CS183B. Open each licence page in a browser; several government sites block scripts.
-- **Permission asks** (product lead, `needs_a_person.permission_asks`):
-  - UPSC's papers and keys (its policy allows reuse "after taking proper permission");
-  - GATE papers from the organiser;
-  - OpenStax's AI-use clause;
-  - the PAIR licence.
+- **Licence checks** that turn `verify` rows into ship, link or not_usable: Grinstead and Snell (GPL or FDL), WAI and ACT pages, 18F, Material 3 page by page, the Zenodo record, UBC cases, PIB, the Constitution text, the budget site, the OCW UI and technical-writing slugs, and CS183B. Open each licence page in a browser; several government sites block scripts.
+- **No permission asks** (licence pass, 2026-11-29). Asking UPSC or the GATE organiser is out of reach, so all four are link-only:
+  - UPSC papers and keys, and GATE papers: link records. Students take the real paper on the official site and may report their own score. Our mocks copy the format, never the text.
+  - OpenStax: every preface bars "ingestion into" LLMs or generative AI offerings without written permission, and our retrieval puts text into an LLM. Its books are link-only; MIT OCW (15.390, 15.401, 18.05, tech comm) and Grinstead and Snell replace them as learn sources.
+  - PAIR guidebook: no licence on the page. We write our own `notes_ax` from the ideas and cite PAIR and HAX as links.
 - **Facts typed by a person:**
   - the UPSC 2026 exam scheme from the notification (the mock's marks are still *lead*);
   - the optional-subject table from the latest annual report;
