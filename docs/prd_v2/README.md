@@ -34,7 +34,7 @@ Markers used everywhere:
 | `03-experience.md` | You build or review anything a student sees or hears | LOOP, MOD, MOCK, VOX, YAP, BRD, TRL, CPY, LANG, AIR, MDL, OUT, NB, NAV, EXM, YOU |
 | `03d-rewards-and-comebacks.md` | You build or tune the daily deck, packs, points, the shop, chalk tiers, stamps, streaks or comebacks | DLY, PACK, ECO, WHEN, CMB |
 | `03c-day-to-day-and-loops.md` | You need how a student uses Plux day to day and in the first month, or the product, retention and growth loops | CLS, REM, BUD, CAP, CHT (REM-02 is in `03d`) |
-| `03b-plux.md` | You write anything Plux says, design her avatar or voice, or build the persona, abuse or dependence evals | PLX, MOOD |
+| `03b-plux.md` | You write anything Plux says, design its avatar or voice, or build the persona, abuse or dependence evals | PLX, MOOD |
 | `03e-data-first.md` | You build or review anything that shows, retrieves, reasons over or is tested against the graph: cards, the plan, Plux's lines, retrieval, tools, memory, question generation or evals | DAT, DSY |
 | `03f-plux-knows-you.md` | You build or review what Plux remembers, recalls or brings up later: the student model, memory writes, the semester arc, follow-ups, the session-start line, the What Plux knows view, forget, or the continuity, no-creep and forget evals | KNW |
 | `03g-studio-and-deep-goals.md` | You build or grade work a multiple-choice question can't test (Studio: Canvas, Pad, Sheet, Talk, Game; modalities M12 to M23), or you need what makes Quant, Designer, Founder, UPSC and higher studies deep, or how campus data stays anonymous | STU |
@@ -74,7 +74,7 @@ A buddy for engineering students at one institute. It knows two things a general
 8. **A question bank that grows safely.** Item families whose answers code computes, plus generated items that pass gates before any student sees them (`04` §4.3).
 9. **The admin page becomes an eval lab.** Hidden test students, adversarial profiles, model-against-model runs, results in Langfuse (`04` §4.8).
 10. **A model and effort picker**, defaulting to GPT-5.6 Luna at low effort (`03` §3.12).
-11. **Plux, a woman mentor with a character**: who she is, why she helps, her moods, her limits (`03b-plux.md`).
+11. **Plux, a mentor with a character and no gender**: who it is, why it helps, its moods, its limits (`03b-plux.md`).
 12. **Plux finds things for you to do outside the product** (a lecture moment, a professor, a hackathon, an exam booking), grounded in the graphs and seed data, and checks them when you come back (`04b` Part B).
 
 ## Principles

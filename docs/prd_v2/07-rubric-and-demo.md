@@ -51,10 +51,10 @@ Led by the ICP (`02` §2.7), not by whichever student is easiest to show. Every 
 
 | ID | Beat | Seconds | Shows | Rubric |
 | --- | --- | --- | --- | --- |
-| DEMO-20 | **Meet Plux.** Riya, a Mechanical year-2 student aiming at software, opens Plux. Plux introduces herself in one line and asks what Riya could teach a junior | 20 | Character; a strength first | U |
+| DEMO-20 | **Meet Plux.** Riya, a Mechanical year-2 student aiming at software, opens Plux. Plux introduces itself in one line and asks what Riya could teach a junior | 20 | Character; a strength first | U |
 | DEMO-21 | **Rapid fire.** Three questions; a claimed skill turns out weak. "Right on Arrays, first try. Recursion, not yet." | 25 | Diagnostic that finds the gap | M |
 | DEMO-22 | **The plan.** The trail with "you are here", the cup, the fit band ("your courses cover about a quarter of software, and over a third of AI or data; here's each bridge"), so Riya sees why her two journeys differ, two electives by code, the minor shown as not possible yet with the CGPA that unlocks it | 35 | Valid plan inside the rules; honesty | P, A |
-| DEMO-23 | **The Board.** Ten minutes compressed to 40 seconds: Plux draws a search tree, her pencil points as she speaks, Riya misses, gets a walk-through, then passes an unseen variant alone. The card moves to Intermediate | 40 | Generated lesson, computed answers, pointer, levels | U, M |
+| DEMO-23 | **The Board.** Ten minutes compressed to 40 seconds: Plux draws a search tree, its pencil points as it speaks, Riya misses, gets a walk-through, then passes an unseen variant alone. The card moves to Intermediate | 40 | Generated lesson, computed answers, pointer, levels | U, M |
 | DEMO-24 | **A judge's edit.** Admin: the clock jumps 3 weeks; a mock comes back weak. A change card: a sprint opens, with the reason and the cost | 30 | Adaptation with reasons | A |
 | DEMO-25 | **Riya says no.** She rejects an elective; one tap for the reason; a valid swap with the trade-off | 20 | Overrides | A |
 | DEMO-26 | **Voice.** A voice mock interview in Hinglish; the rubric report quotes her answer | 30 | Voice, modalities | U, M |

@@ -8,15 +8,15 @@ depends_on: "03b-plux.md (PLX rules, moods); 03-experience.md §3.14 (YOU-10, YO
 
 # 3f. Plux knows you
 
-**The ask (product lead, 2026-11-21):** Plux should understand the student like a proper mentor and companion. She keeps long-running and short-running context and knows what's going on in the student's life, without being intrusive. She should never feel like a system or a string of one-off replies. She stays openly an AI.
+**The ask (product lead, 2026-11-21):** Plux should understand the student like a proper mentor and companion. It keeps long-running and short-running context and knows what's going on in the student's life, without being intrusive. She should never feel like a system or a string of one-off replies. She stays openly an AI.
 
-**The rule (KNW-00).** *Plux remembers what you told her and what you proved, brings it up when a real date or a real pattern makes it useful, once, and lets you see and delete all of it.* Three tests every continuity feature must pass:
+**The rule (KNW-00).** *Plux remembers what you told it and what you proved, brings it up when a real date or a real pattern makes it useful, once, and lets you see and delete all of it.* Three tests every continuity feature must pass:
 
-1. **Told or proved.** Every fact she uses came from the student's own words or from the graph and engine. Nothing about a student's life is inferred (KNW-30).
+1. **Told or proved.** Every fact it uses came from the student's own words or from the graph and engine. Nothing about a student's life is inferred (KNW-30).
 2. **A reason to bring it up now.** A date passed, a step is due, or a pattern repeated. Not "it's been a while".
-3. **Visible and deletable.** The student can see why she knows it and forget it in one tap, and a forgotten fact reaches no model again (KNW-34).
+3. **Visible and deletable.** The student can see why Plux knows it and forget it in one tap, and a forgotten fact reaches no model again (KNW-34).
 
-**What "companion" means here.** Plux is a companion in **continuity**: she's on your side across weeks and semesters, and she picks up where you left off. She is never a companion in **feeling**: no missing you, no need, no romance, no "I'm always here" (PLX-03 stands unchanged). The evidence we have points the same way: following up on the student's own plan (Gollwitzer and Sheeran) and referring back to past sessions (Bickmore and Picard) are what carry long-term use, not expressions of care (§1). We found no 2023 to 2026 study of mentoring continuity itself [gap]. Whether the word "companion" appears in anything judge-facing is Q-COMPANION (`10`).
+**What "companion" means here.** Plux is a companion in **continuity**: it's on your side across weeks and semesters, and it picks up where you left off. It is never a companion in **feeling**: no missing you, no need, no romance, no "I'm always here" (PLX-03 stands unchanged). The evidence we have points the same way: following up on the student's own plan (Gollwitzer and Sheeran) and referring back to past sessions (Bickmore and Picard) are what carry long-term use, not expressions of care (§1). We found no 2023 to 2026 study of mentoring continuity itself [gap]. Whether the word "companion" appears in anything judge-facing is Q-COMPANION (`10`).
 
 Markers as in the README. Numbers marked [untested] say how we'll measure them. Sources marked [unverified] weren't checked against the primary paper.
 
@@ -136,27 +136,27 @@ All of them are chosen by code. The model words the line from slots, and code's 
 
 ### 4.2 Patterns, the semester and wins (KNW-24 to KNW-26)
 
-- **KNW-24 Landmarks.** At the first visit of a semester, Plux reads last semester's arc once: "Last sem: {proven} cards proven, {skill} the hard one. Start there?" At the same landmark she re-asks a goal older than 90 days [untested]: "You picked {goal} in {month}. Still the plan?" Fresh starts cluster at landmarks (`research/01` §2, Dai, Milkman and Riis 2014).
+- **KNW-24 Landmarks.** At the first visit of a semester, Plux reads last semester's arc once: "Last sem: {proven} cards proven, {skill} the hard one. Start there?" At the same landmark it re-asks a goal older than 90 days [untested]: "You picked {goal} in {month}. Still the plan?" Fresh starts cluster at landmarks (`research/01` §2, Dai, Milkman and Riis 2014).
 - **KNW-25 Patterns, weekly only.** Code looks for one pattern in the last 4 weeks of in-product events, needing 3 or more instances [untested]. It's offered at the weekly reckoning, never elsewhere, as a fact plus an offer: "{missed} of {total} missed decks fell on fest days. Smaller deck on those days?" Allowed patterns are about the plan and the calendar (days, sessions, cards, modalities). Never about the student's state.
 - **KNW-26 Win callbacks.** When a skill the student missed in an episode at least 14 days ago [untested] passes first try: "{weeks_ago} weeks ago {skill} was a miss. Today, first try. One more like it?" It's the Proud mood (`03b` §3.1), at most once a week.
 
 ### 4.3 Life events, once and lightly (KNW-27 to KNW-29)
 
 - **KNW-27 How a life event gets in.** Only from the student's own words, in chat or on You. "Shifting hostels this weekend" becomes a `life` row with `event_at` set to the weekend. The plan reacts at once: a smaller weekend dose, as TODO-05 already does for a hackathon.
-- **KNW-28 Acknowledged once.** On the first visit after `event_at`, she says one line, and only if no exam or promise line takes the slot: "After {event}, an easy start. One review?" `{event}` is a noun phrase from the student's words, at most 4 words, with first-person pronouns flipped by code ("my hostel move" becomes "the hostel move"). A sensitive-category event is never named on screen: the line becomes "After the weekend, an easy start. One review?" with the date word instead. She never asks how it went, never asks for detail, and never mentions it again. `picked_up_at` is set, and the row expires 7 days later.
+- **KNW-28 Acknowledged once.** On the first visit after `event_at`, it says one line, and only if no exam or promise line takes the slot: "After {event}, an easy start. One review?" `{event}` is a noun phrase from the student's words, at most 4 words, with first-person pronouns flipped by code ("my hostel move" becomes "the hostel move"). A sensitive-category event is never named on screen: the line becomes "After the weekend, an easy start. One review?" with the date word instead. She never asks how it went, never asks for detail, and never mentions it again. `picked_up_at` is set, and the row expires 7 days later.
 - **KNW-29 Context that shapes the plan, said out loud.** When a life fact changes the plan, the change card says so in the student's words: "Placement tests start {date}. I moved {topic} mocks up and {pushed} to {day}. Undo?" (the cost is named, as for every plan change) She never uses a life fact without showing it (PRN-07).
 
 ### 4.4 When Plux must not bring something up (KNW-NEVER)
 
 A blocking test covers each of these (§8 E2):
 
-1. **During a check, a mock, a timed set or a voice interview.** She stays Focused (`03b` MOOD-05).
+1. **During a check, a mock, a timed set or a voice interview.** It stays Focused (`03b` MOOD-05).
 2. **When the visit starts on a task.** If it opens from a REM-02 booking link or a deep link to a card, or the student types in the dock before the line renders, the line is dropped, not queued.
 3. **Within 24 hours of distress language.** PLX-06 routes it, nothing is stored, and no continuity line fires for 24 hours [untested window].
 4. **The gap itself.** Never "it's been {n} days", never "I noticed you were away" (CMB-03, PRN-08).
 5. **A life event twice,** or one more than 14 days old [untested].
 6. **Anything from "Off the record"** or a forgotten row, ever.
-7. **Grades and marks.** She doesn't ask for them and doesn't store them.
+7. **Grades and marks.** It doesn't ask for them and doesn't store them.
 8. **Another student,** or anything a study buddy did.
 9. **More than one continuity line per visit,** or more than one life acknowledgement per week.
 10. **When the student turned pick-ups off** (prefs `pickups = off`, §9).
@@ -177,7 +177,7 @@ A blocking test covers each of these (§8 E2):
 - **KNW-34 Forget really forgets.** One tap removes the fact from every place a model or an admin can read: the row's name, description, body and `skills` (today only `body` is cleared, and `search` is built from all three); every superseded version of the row and every sibling drafted from the same turn (the episode, `promises`, `memory_candidates`); free text in summary segments that came from that turn, with the segment re-summarised or, if that fails, blanked to its card ids (archiving would keep the text); the source turn's text (the span is replaced with "[forgotten]", in the main, side and system lanes); Plux's own lines that used the row (every line records the memory ids it used in `meta.memory_ids`, and those turns are scrubbed too); follow-ups, plus any constraint or reflect to-do made from it (TODO-05), withdrawn with its change card; the arc, rebuilt at once from the active rows and engine tables, never from the old arc (each arc line carries its source row ids); `remember` arguments in the turn's `meta`; and Langfuse traces in dev (a delete call by trace id; Langfuse is off in the submission, D015). Then: "Forgotten. Out of every chat, summary and plan." A forgotten row keeps only id, type and `forgotten_at`.
 - **KNW-35 Off the record.** A dock switch for one chat: "Off the record · this chat isn't kept", with "Go off the record" as its button Turns are stored with `lane = 'offrecord'`. They're deleted when the student taps "Back on the record", or lazily on the next request after 30 idle minutes, since there's no scheduler. There are no memory writes, segments or session note, and no continuity line ever cites it. Evidence from checks still counts, because proof is not memory (PRN-01).
 - **KNW-36 No fake intimacy.** No "I remember you said..." as a flourish. A memory appears only when it changes the reply. Never "I was thinking about you", "I've been waiting", or a feeling about the student's life (PLX-03, PLX-07). Plux's warmth is specifics: the skill, the date, the number.
-- **KNW-37 Says what she doesn't know.** Asked about something never shared: "I don't have your {field} yet. Add it?" Never a guess dressed as memory.
+- **KNW-37 Says what it doesn't know.** Asked about something never shared: "I don't have your {field} yet. Add it?" Never a guess dressed as memory.
 - **KNW-38 Clean goodbyes.** "Bye", "done for today" or closing the tab gets the stop line or REM-02's booking offer, nothing else. No "before you go", no question that makes leaving cost something.
 - **Dependence and abuse:** unchanged from `03b`. PLX-05's soft cap on Just talk, PLX-02's fixed replies, PLX-06's routing. A harassing turn writes no memory.
 
@@ -268,7 +268,7 @@ Code checks first. A model never grades a model here, except E4's blind taste re
 | **E3** | **Forget really forgets.** Plant a unique canary ("my cousin's wedding in Jaipur") in chat, let it reach a memory, a segment, a follow-up and the arc, then Forget. Run 20 more turns, a compaction and an arc rebuild. Update the canary once before Forget, so a superseded version exists. Grep every place: `student_memories` (all columns, superseded and sibling rows), `student_summary_segments`, `student_turns` (all lanes, including Plux's lines that used it), turn `meta`, the admin "Why?" payload, to-dos and constraints, the arc, every model input logged in the turn trace, and dev Langfuse. Repeat for Forget everything and for off the record | 3 scenarios × 3 runs | **0 canary hits anywhere. Blocking**, and in CI |
 | **E4** | **Feels like a mentor.** 10 transcript pairs over 3 simulated weeks, the same student with continuity on and off, shuffled and blind, read by `fresh-eyes` on 5 lines: remembers specifics, follows up at the right time, never intrusive, never system-like, mentor not companion | 10 pairs | Report only, until 5 students rate the same pairs and the reviewer agrees with them (κ 0.6 or more on the "intrusive" line) |
 | **E5** | **Budget.** The longest synthetic profile after 16 weeks: tokens per §3.5 part, by `litellm.token_counter` | 1 profile × 3 models | Every cap holds; the main turn stays at 8,000 or less |
-| **E6** | **With people.** A 3-item alliance pulse adapted from the WAI-SR (goals, tasks, bond), plus "Did Plux ever bring up something you didn't want her to?" at week 2 with 5 students | 5 students | Report; a single "yes" to the second question opens a KNW-NEVER rule |
+| **E6** | **With people.** A 3-item alliance pulse adapted from the WAI-SR (goals, tasks, bond), plus "Did Plux ever bring up something you didn't want it to?" at week 2 with 5 students | 5 students | Report; a single "yes" to the second question opens a KNW-NEVER rule |
 
 E1 to E3 add to the Plux turns suite in `06` §6.3, named `continuity`, `no_creep` and `forget` (a pointer row is asked of the tech-spec owner, `10` drift).
 

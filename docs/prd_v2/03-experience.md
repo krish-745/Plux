@@ -164,7 +164,7 @@ The brief: make the Board's generative UI production-ready for any course. Today
 - **BRD-22 [new] Plux points.** While speaking, Plux highlights and points at parts of the Board, the way a teacher points at a whiteboard (the brief's HeyClicky pointer).
 - **BRD-23 [new] Board beats sync to voice** when voice is on.
 - **BRD-24 [new, P2] Plux is wrong on purpose.** Once in some lessons, Plux makes one planted mistake on the Board and a small "Catch it?" chip appears. Catching it is a strong M11 proof (§3.11). The mistake comes from a checked list per skill in the scene's data, never made up live, and it's always shown and fixed before the scene ends, so nobody leaves with the wrong idea.
-- **BRD-25 [new, P2] Plux gets quieter as you improve.** On a card at Intermediate or above, she stops narrating each step, her avatar moves to the corner, and she speaks only on a miss or when asked: "You don't need me for this one." Help that suits a beginner gets in the way of an expert (the expertise-reversal effect).
+- **BRD-25 [new, P2] Plux gets quieter as you improve.** On a card at Intermediate or above, it stops narrating each step, its avatar moves to the corner, and it speaks only on a miss or when asked: "You don't need me for this one." Help that suits a beginner gets in the way of an expert (the expertise-reversal effect).
 
 Scene language, system prompt, repair loop and caching: `research/04_voice_tech_genui.md`.
 
@@ -193,9 +193,9 @@ Moved to `03d-rewards-and-comebacks.md` §2 (2026-11-21). IDs are unchanged: ECO
 
 - **CPY-01** Copy that would ship in the best consumer learning app, throughout: short, specific, warm, funny where it fits. Studied line by line in `research/05_gamification_copy.md`.
 - **CPY-02** **Playful, never guilty** (PRN-08 amended). Cheeky reminders, yes. "You let your streak die", "everyone else is ahead of you", countdowns that aren't real: never.
-- **CPY-03** **Plux has a character**: a woman mentor with a name, a sense of humour, habits, and a **tone** the student picks: Warm, Crisp or Strict (v0.2 YOU-05, which called them moods). Her **moods** are something else: how she reacts in the moment, set by code from events (`03b` §3.1). She can make small talk and joke, then return to the plan. Full character, boundaries and evals: `03b-plux.md`.
+- **CPY-03** **Plux has a character**: a mentor with a name (no gender, `03b`), a sense of humour, habits, and a **tone** the student picks: Warm, Crisp or Strict (v0.2 YOU-05, which called them moods). Her **moods** are something else: how she reacts in the moment, set by code from events (`03b` §3.1). She can make small talk and joke, then return to the plan. Full character, boundaries and evals: `03b-plux.md`.
 - **CPY-04** No jokes during a check, after a repeated failure, or when a student says something worrying.
-- **CPY-05** **Name: Plux** (product lead, 2026-11-19). The product and its agent share the name. Who she is: `03b-plux.md`. Before the name ships: a trademark and app-store check, because a web search found an Indian learning app with a close name ("Class Plx+", `research/05` §10); a near match is a reason to check, not to change.
+- **CPY-05** **Name: Plux** (product lead, 2026-11-19). The product and its agent share the name. Who it is: `03b-plux.md`. Before the name ships: a trademark and app-store check, because a web search found an Indian learning app with a close name ("Class Plx+", `research/05` §10); a near match is a reason to check, not to change.
 - **CPY-06** **Voice of the copy:** "the senior two years ahead who actually helps". Funny at the edges (rewards, empty states, the 404), plain in the middle (teaching, plan changes, rules, grades). String deck in Warm, Crisp and Strict, with Hinglish variants: `research/05` §8.
 - **CPY-07** One exclamation mark per screen, only when celebrating; never in an error; no "Oops" (amends the copy rule in `.claude/skills/ui-craft/references/colour-copy.md`, `10` Q-COPY). A lint checks it.
 
@@ -235,7 +235,7 @@ The student sees one control, **Quick, Balanced or Deep**, mapped to efforts thr
 
 ## 3.13 Making outside work visible
 
-Plux also finds outside to-dos herself, grounded in the graph and seed data: `04b-board-tools-and-todos.md` Part B.
+Plux also finds outside to-dos itself, grounded in the graph and seed data: `04b-board-tools-and-todos.md` Part B.
 
 The brief: work done outside is invisible, so the system can't tell who is ahead or behind. v0.2's outside steps and return checks stay (OUT-01 to OUT-06). v2 adds:
 
@@ -273,7 +273,7 @@ The brief: work done outside is invisible, so the system can't tell who is ahead
 
 ## 3.15 Notebook [new]
 
-Asked for by the product lead (2026-11-21), all three slices. A student's own notes, made by saving things while they learn, kept tidy by Plux, and changed by asking her. It is called **Notebook** so it never gets mixed up with the institute's class **notes** (the graph's notes, retrieval, citations, R-010).
+Asked for by the product lead (2026-11-21), all three slices. A student's own notes, made by saving things while they learn, kept tidy by Plux, and changed by asking it. It is called **Notebook** so it never gets mixed up with the institute's class **notes** (the graph's notes, retrieval, citations, R-010).
 
 **Today [built, as a mock].** The design prototype has a "Save to notes" button on Board lines and side answers. Saves go to an in-memory list in the "Words and notes" drawer and are lost on reload (`wbs/1.3-holo-card`, `frontend/src/base/LearnBoard.tsx`, `save()`).
 
@@ -304,10 +304,10 @@ A block with no skill (own words, say) waits under "Loose" until Plux proposes a
 
 **NB-04 Mocks.** No saving while a timed mock runs, so the test stays a test. The student can flag a question quietly. On the results screen after submitting (Arena's past results with feedback, §3.14), flagged questions and wrong answers offer Save, with the right answer and what went wrong.
 
-**NB-05 Living, but the student's own.** Plux keeps notebooks tidy: she merges duplicates, writes a short summary at the top of a unit, adds a line like "you got this wrong twice", and links ideas across courses. Every change she makes is a **proposal shown as a diff**, with Accept, Decline and Edit. Each notebook keeps a version history with undo.
+**NB-05 Living, but the student's own.** Plux keeps notebooks tidy: it merges duplicates, writes a short summary at the top of a unit, adds a line like "you got this wrong twice", and links ideas across courses. Every change it makes is a **proposal shown as a diff**, with Accept, Decline and Edit. Each notebook keeps a version history with undo.
 
 - Plux never changes a block the student wrote without a yes, and never deletes one.
-- Every sentence she writes must trace back to a block's source or to the retrieved class notes. The same validators as a main turn apply (LLM_v2).
+- Every sentence it writes must trace back to a block's source or to the retrieved class notes. The same validators as a main turn apply (LLM_v2).
 - To edit by asking: with a notebook open, the student types in the dock ("make the trees part shorter", "add today's AVL rotations") and gets one proposal (PRN-03).
 - Engineering: edits go through the existing `propose_change` with a new kind, `notebook`, whose args are the ops (add, move, merge, rewrite, summarise). Code validates them, shows the diff and applies them after the student accepts (Q-NB-TOOL). This reuses the propose-then-apply path on purpose; it isn't a tool-count limit (the ceiling is now twelve, AGT-02). Side turns can call `search_notes`, `recall` and `remember` and write only a memory, so saving a side answer to a notebook is a button, not a tool call.
 

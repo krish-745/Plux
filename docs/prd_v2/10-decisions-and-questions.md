@@ -11,14 +11,14 @@ read_when: "You need the answer we picked for each open question, the numbers we
 
 | Decision | Where it lands |
 | --- | --- |
-| The product and its agent are named **Plux**; Plux has a woman's persona with a full character | `03b-plux.md`; "the Professor" is replaced everywhere in v2 |
+| The product and its agent are named **Plux**; Plux has a full character and no gender (woman persona dropped, product lead 2026-11-30); its face stays as it is | `03b-plux.md`; "the Professor" is replaced everywhere in v2 |
 | Plux proactively suggests to-dos outside the product, grounded in the graphs, with a strong retrieval design | `04b` Part B; R-038, R-125 |
 | The Board's pointer comes from GenUI tool calls with focus tags (`board_clear`, `board_write`, `board_zoom` and more) | `04b` Part A; R-043 to R-045 |
 | Appendix A is the floor; add the personas where the alpha is, and name the ICP | `02` §2.7 |
 | Default model GPT-5.6 Luna at low effort; Luna, Terra and Sol at every effort for benchmarks | `03` §3.12; `06` §6.4 |
 | Interview pain points and analysis may be written into prompts and the repo | `01` §1.2 (counts and paraphrase; no names) |
 | Every number in the brief is a starting guess to challenge | §10.2 |
-| **Notebook** (2026-11-21): save from the Board, questions, mock reviews and side answers into living notebooks per course, goal or mix, kept tidy by Plux and edited by asking her; all three slices (A save and sort, B Plux edits and notes on request, C mistakes and cheat sheet). **P1**, confirmed by the product lead the same day | `03` §3.15; R-178 to R-186 |
+| **Notebook** (2026-11-21): save from the Board, questions, mock reviews and side answers into living notebooks per course, goal or mix, kept tidy by Plux and edited by asking it; all three slices (A save and sort, B Plux edits and notes on request, C mistakes and cheat sheet). **P1**, confirmed by the product lead the same day | `03` §3.15; R-178 to R-186 |
 
 | **Proof words** (2026-11-21): the Plan node's four words everywhere (Not started, In progress, Shaky, Proven), each with a code-filled evidence line; "You said so" retired | `03` §3.2 MOD-08; R-190 |
 | **Navigation** (2026-11-21): a left rail with Today, Plan, Board, Arena, Notebook and You; the dock everywhere, with Talk as a mode; a changes tray with undo | `03` §3.14 NAV-01 to NAV-06; R-187 to R-189 |
@@ -110,7 +110,8 @@ Each has our recommendation. Ranked by how much later work depends on it.
 | Q-COUNT | 150 synthetic students (120 dev including 30 interview anchors, 30 held out)? | Yes; 98 of 120 plannable (82%) today | Research 03 proposed 120 |
 | Q-PROOF | Proof rule in the demo while the bank is thin | Fast-K bar + Elo (D019 option 3) | False Proven near zero, about half the checks of plain bar + Elo |
 | Q-LVL | Level names: Advanced or Hard? Intermediate = today's Proven? | Advanced; yes | "Hard" reads as a difficulty |
-| Q-PERSONA | Plux's avatar: approve the direction in `03b` §5 (stylised ink sphere, hair silhouette with her pencil, no stereotyped props), tested with five students? | Yes | The current avatar doesn't read as a woman |
+| Q-PERSONA | **Settled 2026-11-30 by the product lead:** no woman persona; Plux keeps its current face (the ink face in a cap, `03b` §5). Old question: approve a hair-and-pencil avatar tested with five students? | (Superseded) | The face already matches the brand mascot |
+| Q-VOICE | The voice chosen in testing (Indus Pocket TTS) is a woman's voice. Keep it now that Plux has no gender, or pick a voice that reads as neither? | Keep it for the demo; revisit only if students read Plux as a woman | Only one Hinglish voice passed testing (`research/04` §2.5) |
 | Q-CHOC | What exactly is a "chocolate problem"? | One optional hard problem a day on a topic already proven, with a shareable result line | No public definition found |
 | Q-PRN | Amend PRN-08 to "Playful, never guilty" and add PRN-09 to PRN-12? | Yes | README principles |
 | Q-COPY | One exclamation mark per screen, only when celebrating? | Yes | Tiny, literal celebrations need it (copy-voice) |

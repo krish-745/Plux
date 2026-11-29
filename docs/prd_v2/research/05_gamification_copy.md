@@ -6,7 +6,7 @@ Markers follow the PRD: **[prototype]** exists in the design prototype, **[new]*
 
 **Files in this track.** This file is the overview, decisions and requirements. `05b_copy_voice.md` is Plux's copy and voice guide and the string deck. `05c_trail_modalities_ideas.md` covers the goal trail, modalities, ideas and what we don't copy. `05d_engagement_build_spec.md` is the build spec: tables, engine modules, routes, tests, every number challenged, game reward containers, and admin levers.
 
-**Second pass, 2026-11-19 evening.** Renamed to Plux, with the copy deck rewritten in her voice and matched to `03b-plux.md`. Deeper research on Duolingo copy and game reward containers. These rules changed: no pack shelf cap, calibration needs 20 judgments to show and 50 to count, a 66-day habit milestone, no card subtype twice in 3 days, and a new when-then plan (WHEN-01).
+**Second pass, 2026-11-19 evening.** Renamed to Plux, with the copy deck rewritten in its voice and matched to `03b-plux.md`. Deeper research on Duolingo copy and game reward containers. These rules changed: no pack shelf cap, calibration needs 20 judgments to show and 50 to count, a 66-day habit milestone, no card subtype twice in 3 days, and a new when-then plan (WHEN-01).
 
 Internal document. Copy strings here are drafts for the product. Anything moved into a judge-facing deliverable needs the `/humanizer` pass and `scripts/anonymity-check.sh`.
 
@@ -21,7 +21,7 @@ Internal document. Copy strings here are drafts for the product. Anything moved 
 5. **The goal trail** [new] runs top to bottom, ends in a cup, the cup opens career fun facts, a hard overscroll reveals a faded "season 2" of the career, and the very bottom is a 404 that says this is where we let go. It is a view of the plan, not a second data structure.
 6. **Modality follows the gate, not a "learning style".** Each journey gets the practice formats its real assessment uses (timed sets, voice mock interviews, role-play, case rounds, answer writing). Research does not support matching to visual or auditory learners (Pashler et al. 2008), so we don't.
 7. **Copy: one voice, tone that moves with the moment.** This is the core of Duolingo's method as far as we could verify it. The voice we propose is "the senior two years ahead who actually helps": funny at the edges (rewards, empty states, the 404), plain in the middle (teaching, plan changes, rules, grades). §8 has a full string deck in Warm, Crisp and Strict, with Hinglish variants.
-8. **Name: Plux**, for the product and the agent, settled by the product lead. Plux is a woman. Her character lives in the PRD's persona bible, and her voice in `05b_copy_voice.md`. We give the invented word a meaning in the copy: Plux is the "+1", one more step, one more card proven (§10).
+8. **Name: Plux**, for the product and the agent, settled by the product lead. Plux has no gender (updated by the product lead, 2026-11-30; it was a woman before). Its character lives in the PRD's persona bible, and its voice in `05b_copy_voice.md`. We give the invented word a meaning in the copy: Plux is the "+1", one more step, one more card proven (§10).
 
 ---
 
@@ -206,7 +206,7 @@ The clock, simulated behaviour, streak mode, calibration, deck size, pack thresh
 
 ## 10. The name: Plux
 
-**Decided by the product lead (updated brief, 2026-11-19).** The product and the agent are both **Plux**, and Plux is a woman. Her full character (who she is, why she helps) belongs to the PRD writer's persona bible (PRD v2 §3.10, VOX-07). This track owns the copy and voice guide that applies it (`05b_copy_voice.md`).
+**Decided by the product lead (updated brief, 2026-11-19).** The product and the agent are both **Plux**, and Plux has no gender (updated 2026-11-30). Its full character (who it is, why it helps) belongs to the PRD writer's persona bible (PRD v2 §3.10, VOX-07). This track owns the copy and voice guide that applies it (`05b_copy_voice.md`).
 
 **What to do about the risks the first search found:**
 
@@ -216,7 +216,7 @@ The clock, simulated behaviour, streak mode, calibration, deck size, pack thresh
 | A biosignals company called PLUX (from memory, not verified) | Different industry | No action for the hackathon |
 | No built-in meaning | Plux is an invented word | **Give it one in the copy.** Plux reads as "plus": always one more step, the +1 to whatever you can do today. That ties to PRN-05 (one next step) and to proof ("+1 card proven"). A small "+" mark can do work in the UI: "+1 proven", "+30", "+1 day" |
 
-**Why one name for product and agent.** Students talk to a someone, not a something. When the app and the character share a name, every screen is her voice: "Plux moved Databases up" reads as a person taking a decision, which is what PRN-03 wants (the agent proposes, the student decides). Duolingo keeps them apart (Duolingo and Duo). We don't need to, because we have one character and no cast.
+**Why one name for product and agent.** Students talk to a someone, not a something. When the app and the character share a name, every screen is its voice: "Plux moved Databases up" reads as a person taking a decision, which is what PRN-03 wants (the agent proposes, the student decides). Duolingo keeps them apart (Duolingo and Duo). We don't need to, because we have one character and no cast.
 
 **Hinglish words stay in the copy.** "Pakka" was the earlier name pick; it now lives on as one of Plux's words ("Pehli baar mein. Pakka.").
 

@@ -29,7 +29,7 @@ Today is 19 Nov; submission is **6 Dec**. 17 days, four slices. v2 is not anchor
 
 | v1 (MVP 1.1 and PRD v0.2) | v2 |
 | --- | --- |
-| "The Professor", a round buddy in a cap | **Plux**, a woman mentor with a written character, moods and limits (`03b`) |
+| "The Professor", a round buddy in a cap | **Plux**, the same face in a cap, now with a written character, moods and limits (`03b`) |
 | One diagnostic at onboarding | Rapid fire, placement per card, weekly probes, surprise re-checks, landmark re-checks (LOOP-20) |
 | Proven or not | Levels (Beginner, Intermediate, Advanced) by evidence type, the goal's required level, "not checkable yet" (`03` §3.2) |
 | Quick checks and one timed mock | Modalities per goal: timed sets, mocks, voice interviews, role plays, answer writing, vivas, teach-back (`03` §3.3) |
@@ -54,7 +54,7 @@ Today is 19 Nov; submission is **6 Dec**. 17 days, four slices. v2 is not anchor
 | 5 | Proof rule fast-K; "not checkable yet" where the bank is thin; levels data model; event schema v2; confidence tap; existing validity and determinism evals kept green on all 150 students | R-013, R-023 to R-025, R-030, R-031 |
 | 4 | Trust status on every item; `needs_figure` flag; practice units (if Q-UNIT); readiness table; start keying deep-goal units | R-026, R-039, R-130 |
 | 2 | 150 profiles with hidden keys; style twins; lever suite skeleton; held-out hash | R-006, R-008, R-050, R-051 |
-| 1 | README scope section; plain-word change cards; Plux character into `persona/plux.md`; three avatar variants | R-009, R-014, R-124 |
+| 1 | README scope section; plain-word change cards; Plux character into `persona/plux.md` | R-009, R-014, R-124 |
 | Both leads | Answer Q-FRONT, Q-ENGINE, Q-GOAL, Q-UNIT, Q-HINT, Q-MODEL | `10` |
 
 ### S2 The ICP loop: 24 to 28 Nov
