@@ -252,7 +252,20 @@ a.row-card:active, button.row-card:active { transform: scale(0.98); }
 .scene { min-height: 100dvh; padding: 96px 40px 118px; color: var(--on); }
 .mark { display: inline-flex; align-items: center; color: var(--paper); --cut: var(--ground); transition: opacity 150ms; }
 .mark:hover { opacity: 0.8; }
-.logo { display: block; overflow: visible; height: var(--logo-h); width: auto; }
+/* The logo (Logo.tsx): a window as wide as the variant, over one SVG that holds every part. 478 is the frame's height,
+   1966 its widest variant. Letters lead and slide; the mascot fades in from 92% with a little blur; braces only fade
+   and settle. All together, one duration, the settle curve (choreograph: one object, one timing family). */
+.logo { display: block; position: relative; overflow: hidden; height: var(--logo-h); width: calc(var(--logo-h) * var(--lw) / 478); transition: width 280ms var(--ease-settle); }
+.logo svg { display: block; height: 100%; width: calc(var(--logo-h) * 1966 / 478); overflow: visible; }
+.logo .lg-word { transition: transform 280ms var(--ease-settle), opacity 200ms ease-out; }
+.logo .lg-mascot, .logo .lg-brace { transform-box: fill-box; transform-origin: center; transition: opacity 220ms ease-out, transform 280ms var(--ease-settle), filter 220ms ease-out; }
+.logo .lg-mascot.off { opacity: 0; transform: scale(0.92); filter: blur(30px); }
+.logo .lg-brace.off { opacity: 0; transform: scale(0.85); }
+.logo .lg-word.off { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .logo, .logo .lg-word, .logo .lg-mascot, .logo .lg-brace { transition: opacity 200ms ease-out; }
+  .logo .lg-mascot.off, .logo .lg-brace.off { transform: none; filter: none; }
+}
 .top { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(28px, 4vw, 56px); padding-right: 116px; color: var(--on); pointer-events: none; }
 .top.no-m { padding-right: clamp(28px, 4vw, 56px); }
 .top > * { pointer-events: auto; }
@@ -1276,4 +1289,5 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
 .pick.persona.on { --cut: var(--paper); }
 
 /* Dev tools share the bottom-right corner: Agentation's toolbar sits on the edge, DialKit's panel above it. */
-.dialkit-panel[data-position='bottom-right'] { bottom: 72px; }
+.dialkit-panel[data-position='bottom-right'] { bottom: 72px; max-height: calc(100dvh - 72px - 16px); }
+.dialkit-panel[data-position='bottom-right'] .dialkit-panel-inner:not([data-folding='true']) { max-height: calc(100dvh - 72px - 16px); overflow-y: auto; }

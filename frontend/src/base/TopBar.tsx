@@ -163,7 +163,7 @@ export default function TopBar({ screen }: { screen: string }) {
     <>
       <header className={cx('top', { 'no-m': home })}>
         <a href="#today" className="mark" aria-label="Funda home">
-          <Logo height={26} />
+          <Logo />
         </a>
         <div className="meters">
           <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>

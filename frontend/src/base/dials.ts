@@ -2,6 +2,7 @@
 import { useDialKit } from 'dialkit'
 import { useEffect } from 'react'
 import { lesson } from './lesson'
+import { LOGO_VARIANTS, logo, type LogoVariant } from './logoStore'
 import { BUTTON_STYLES, PALETTES } from './palettes'
 import { skyDials } from './skyDials'
 import { theme } from './theme'
@@ -84,6 +85,7 @@ export function useDials() {
     Surfaces: {
       Radius: [24, 8, 44, 1],
       'Logo height': [26, 16, 44, 1],
+      Logo: { type: 'select', options: LOGO_VARIANTS, default: 'auto' },
       'Button top light': [0.25, 0, 0.5, 0.01]
     },
     Board: {
@@ -130,6 +132,7 @@ export function useDials() {
     s.setProperty('--bloom-amt', String(d['Prompt bar']['Bloom strength']))
     s.setProperty('--bloom-blur', `${d['Prompt bar']['Bloom blur']}px`)
     s.setProperty('--logo-h', `${d.Surfaces['Logo height']}px`)
+    logo.override = d.Surfaces.Logo as LogoVariant
     s.setProperty('--ui', UI_FONTS[d.Type['UI font'] as string] ?? UI_FONTS.Allo!)
     s.setProperty('--r-card', `${d.Surfaces.Radius}px`)
     s.setProperty('--hi', String(d.Surfaces['Button top light']))

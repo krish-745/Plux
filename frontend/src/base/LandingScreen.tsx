@@ -99,7 +99,7 @@ export default function LandingScreen() {
 
       <header className="land-nav">
         <a className="mark" href="#landing" aria-label="Funda home">
-          <Logo height={26} />
+          <Logo />
         </a>
         <div className="land-right">
           <a href="#today" className="glass-btn">

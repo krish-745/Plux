@@ -1,8 +1,9 @@
-import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
 import { defaultCycle } from '@/bot/cycles'
 import { BotEngine } from '@/bot/engine'
 import { EXPRESSION_BY_ID } from '@/bot/expressions'
 import { RAYON } from '@/bot/repere'
+import { logo } from '@/base/logoStore'
 import { SHAPE_BY_ID } from '@/bot/skins'
 import { clamp, easings } from '@/bot/math'
 import { STATE_BY_ID, type StateId } from '@/bot/states'
@@ -34,7 +35,38 @@ const blocks = () => defaultCycle().blocks.filter((b) => !CUT.has(b.state))
 export default function FundaAvatar({ state, size = 320, expression = 'neutre', tone = 'Ink', frozenAt, playing = false, follow = false, onStateChange, className, ref }: FundaAvatarProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const dpr = typeof window === 'undefined' ? 1 : Math.min(window.devicePixelRatio || 1, 2)
-  const px = Math.round(size * dpr)
+  /* A parent may scale the avatar with a CSS transform (Today grows the guide 1.6x), which the canvas can't see.
+     Measure what it really occupies and draw at that size, in quarter steps so it settles instead of chasing. */
+  const [zoom, setZoom] = useState(1)
+  const px = Math.round(size * dpr * zoom)
+  useEffect(() => {
+    const id = setInterval(() => {
+      const el = canvas.current
+      if (!el) return
+      const w = el.getBoundingClientRect().width
+      if (w === 0) return
+      const want = Math.min(3, Math.max(1, Math.ceil((w / size) * 4) / 4))
+      setZoom((z) => (z === want ? z : want))
+    }, 300)
+    return () => clearInterval(id)
+  }, [size])
+
+  /* The logo drops its mascot while an avatar is on screen (brand rule, Logo.tsx), so count the visible ones. */
+  useEffect(() => {
+    const el = canvas.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    let seen = false
+    const io = new IntersectionObserver(([e]) => {
+      const now = !!e?.isIntersecting
+      if (now !== seen) logo.avatars += now ? 1 : -1
+      seen = now
+    })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      if (seen) logo.avatars -= 1
+    }
+  }, [])
 
   // Everything the frame loop reads, kept current without re-subscribing.
   const props = useRef({ state, tone, frozenAt, playing, follow, px, onStateChange })
@@ -178,5 +210,5 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tone, px])
 
-  return <canvas ref={canvas} className={className} width={px} height={px} style={{ width: `${size}px`, height: `${size}px` }} role="img" aria-label="Funda avatar" />
+  return <canvas ref={canvas} className={className} width={px} height={px} style={{ width: `${size}px`, height: `${size}px` }} role="img" aria-label="Plux" />
 }
