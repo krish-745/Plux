@@ -1,0 +1,507 @@
+[
+  {
+    "id": "probability_01",
+    "kind": "probability",
+    "title": "Two heads in a row",
+    "scenario": "A fair coin is tossed until HH appears.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "expectation_variance"
+    ],
+    "points": [
+      {
+        "id": "states",
+        "triggers": [
+          "no head",
+          "one head"
+        ],
+        "expected": "Track whether the last toss was a head.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "equations",
+        "triggers": [
+          "equation",
+          "recurrence"
+        ],
+        "expected": "Set E0 = 1 + (E0 + E1)/2 and E1 = 1 + E0/2.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "six",
+          "6 tosses"
+        ],
+        "expected": "Solving gives six expected tosses.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_02",
+    "kind": "probability",
+    "title": "Positive test",
+    "scenario": "A condition affects 1% of people. A test has 90% sensitivity and 95% specificity.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "conditional_probability_bayes"
+    ],
+    "points": [
+      {
+        "id": "prior",
+        "triggers": [
+          "prior",
+          "base rate"
+        ],
+        "expected": "Use prior 0.01.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "false positives",
+        "triggers": [
+          "false positive",
+          "specificity"
+        ],
+        "expected": "False positive probability is 0.05.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "posterior",
+        "triggers": [
+          "posterior",
+          "bayes"
+        ],
+        "expected": "The positive predictive value is 0.009/(0.009+0.0495), about 15.4%.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_03",
+    "kind": "probability",
+    "title": "Two draws",
+    "scenario": "A bag has 3 red and 2 blue balls. Draw two without replacement.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "conditional_probability_bayes"
+    ],
+    "points": [
+      {
+        "id": "first",
+        "triggers": [
+          "first draw",
+          "3/5"
+        ],
+        "expected": "First red probability is 3/5.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "second",
+        "triggers": [
+          "second draw",
+          "2/4"
+        ],
+        "expected": "After a red, the second red probability is 2/4.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "result",
+        "triggers": [
+          "3/10",
+          "0.3"
+        ],
+        "expected": "Multiply to obtain 3/10.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_04",
+    "kind": "probability",
+    "title": "Indicator counts",
+    "scenario": "Four fair coins are tossed. Find the expected number of heads.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "discrete_expectation_linearity"
+    ],
+    "points": [
+      {
+        "id": "indicator",
+        "triggers": [
+          "indicator",
+          "each coin"
+        ],
+        "expected": "Define an indicator for each head.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "linearity",
+        "triggers": [
+          "linearity",
+          "sum expectations"
+        ],
+        "expected": "Sum expectations without requiring independence.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "result",
+        "triggers": [
+          "two heads",
+          "expected number is 2"
+        ],
+        "expected": "Four times one half is two.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_05",
+    "kind": "probability",
+    "title": "At least one",
+    "scenario": "Three independent fair coin tosses are made. Find the chance of at least one head.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "conditional_probability_bayes"
+    ],
+    "points": [
+      {
+        "id": "complement",
+        "triggers": [
+          "complement",
+          "no heads"
+        ],
+        "expected": "Use the complement of no heads.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "independence",
+        "triggers": [
+          "independent",
+          "multiply"
+        ],
+        "expected": "Multiply three half probabilities.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "result",
+        "triggers": [
+          "7/8",
+          "0.875"
+        ],
+        "expected": "Subtract 1/8 from one to obtain 7/8.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "professor_01",
+    "kind": "professor",
+    "title": "Meeting about reliable machine learning",
+    "scenario": "An MS applicant meets a professor whose lab studies reliable machine learning.",
+    "persona": {
+      "role": "Professor",
+      "research_area": "reliable machine learning",
+      "style": "Welcomes specific questions about the lab."
+    },
+    "skills": [],
+    "points": [
+      {
+        "id": "project",
+        "triggers": [
+          "recent project",
+          "recent work"
+        ],
+        "expected": "Ask about a specific recent project in reliable machine learning.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "fit",
+        "triggers": [
+          "my work",
+          "my project"
+        ],
+        "expected": "Connect a concrete prior experience to the lab work.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "plan",
+        "triggers": [
+          "funding",
+          "timeline"
+        ],
+        "expected": "Ask about funding or the application timeline.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "professor_02",
+    "kind": "professor",
+    "title": "Meeting about robot perception",
+    "scenario": "An MS applicant meets a professor whose lab studies robot perception.",
+    "persona": {
+      "role": "Professor",
+      "research_area": "robot perception",
+      "style": "Welcomes specific questions about the lab."
+    },
+    "skills": [],
+    "points": [
+      {
+        "id": "project",
+        "triggers": [
+          "recent project",
+          "recent work"
+        ],
+        "expected": "Ask about a specific recent project in robot perception.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "fit",
+        "triggers": [
+          "my work",
+          "my project"
+        ],
+        "expected": "Connect a concrete prior experience to the lab work.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "plan",
+        "triggers": [
+          "funding",
+          "timeline"
+        ],
+        "expected": "Ask about funding or the application timeline.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "professor_03",
+    "kind": "professor",
+    "title": "Meeting about privacy-preserving data analysis",
+    "scenario": "An MS applicant meets a professor whose lab studies privacy-preserving data analysis.",
+    "persona": {
+      "role": "Professor",
+      "research_area": "privacy-preserving data analysis",
+      "style": "Welcomes specific questions about the lab."
+    },
+    "skills": [],
+    "points": [
+      {
+        "id": "project",
+        "triggers": [
+          "recent project",
+          "recent work"
+        ],
+        "expected": "Ask about a specific recent project in privacy-preserving data analysis.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "fit",
+        "triggers": [
+          "my work",
+          "my project"
+        ],
+        "expected": "Connect a concrete prior experience to the lab work.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "plan",
+        "triggers": [
+          "funding",
+          "timeline"
+        ],
+        "expected": "Ask about funding or the application timeline.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "professor_04",
+    "kind": "professor",
+    "title": "Meeting about accessible interfaces",
+    "scenario": "An MS applicant meets a professor whose lab studies accessible interfaces.",
+    "persona": {
+      "role": "Professor",
+      "research_area": "accessible interfaces",
+      "style": "Welcomes specific questions about the lab."
+    },
+    "skills": [],
+    "points": [
+      {
+        "id": "project",
+        "triggers": [
+          "recent project",
+          "recent work"
+        ],
+        "expected": "Ask about a specific recent project in accessible interfaces.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "fit",
+        "triggers": [
+          "my work",
+          "my project"
+        ],
+        "expected": "Connect a concrete prior experience to the lab work.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "plan",
+        "triggers": [
+          "funding",
+          "timeline"
+        ],
+        "expected": "Ask about funding or the application timeline.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "professor_05",
+    "kind": "professor",
+    "title": "Meeting about distributed systems",
+    "scenario": "An MS applicant meets a professor whose lab studies distributed systems.",
+    "persona": {
+      "role": "Professor",
+      "research_area": "distributed systems",
+      "style": "Welcomes specific questions about the lab."
+    },
+    "skills": [],
+    "points": [
+      {
+        "id": "project",
+        "triggers": [
+          "recent project",
+          "recent work"
+        ],
+        "expected": "Ask about a specific recent project in distributed systems.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "fit",
+        "triggers": [
+          "my work",
+          "my project"
+        ],
+        "expected": "Connect a concrete prior experience to the lab work.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      },
+      {
+        "id": "plan",
+        "triggers": [
+          "funding",
+          "timeline"
+        ],
+        "expected": "Ask about funding or the application timeline.",
+        "probes": [
+          "What specifically interests you?",
+          "How would you follow up?"
+        ]
+      }
+    ]
+  }
+]
