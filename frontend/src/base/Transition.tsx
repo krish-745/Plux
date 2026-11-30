@@ -43,7 +43,13 @@ function run(el: Element, name: string, phase: Phase, done: () => void) {
   let timer = 0
   let raf = 0
   let over = false
-  el.classList.add(from, active)
+  /* Enter: settle on the from-state before the transition is switched on. A screen that measures itself in its own
+     layout effect (they run before this one) has already resolved the element at full opacity; adding from and
+     active together would then animate visible → from → to, so the enter never showed. /mvp only: / is frozen as it
+     is, bug included. */
+  el.classList.add(from)
+  if (phase === 'enter' && document.documentElement.dataset.edition === 'mvp') void (el as HTMLElement).offsetHeight
+  el.classList.add(active)
   const finish = () => {
     if (over) return
     over = true

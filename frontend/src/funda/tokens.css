@@ -99,5 +99,6 @@
 html[data-edition='mvp'] {
   --m-out: cubic-bezier(0.23, 1, 0.32, 1);
   --m-in: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-settle: cubic-bezier(0.23, 1, 0.32, 1);
+  /* --ease-settle is not overridden here: DialKit writes it inline on <html> (base/dials.ts), and it is .22,1,.36,1,
+     close enough that the dial stays the owner. */
 }
