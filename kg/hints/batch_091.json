@@ -1,0 +1,202 @@
+{
+  "g_design_mcq_0017": {
+    "nudge": "Consider the full action sequence without a pointer.",
+    "step": "The button must first be reachable. Then consider how its action can be invoked."
+  },
+  "g_design_mcq_0018": {
+    "nudge": "Opening the menu is only the first part of the task.",
+    "step": "Trace what happens after the menu opens using only the keyboard."
+  },
+  "g_design_mcq_0019": {
+    "nudge": "A keyboard user must be able to leave an interaction.",
+    "step": "Trace the focus path after the dialog closes and look for a way out."
+  },
+  "g_design_mcq_0020": {
+    "nudge": "Consider whether the same playback control is available without a mouse.",
+    "step": "The user needs to reach the pause control and perform its action."
+  },
+  "g_design_mcq_0021": {
+    "nudge": "Follow the form in the order a person fills it out.",
+    "step": "Compare the position of the address field with the premature jump to submit."
+  },
+  "g_design_mcq_0022": {
+    "nudge": "A modal interaction should be reachable when it appears.",
+    "step": "The currently focused control is behind the dialog. Consider where keyboard input should go next."
+  },
+  "g_design_mcq_0023": {
+    "nudge": "Think about the order of work within this step.",
+    "step": "A user normally completes the current fields before advancing. Compare that sequence with the tab order."
+  },
+  "g_design_mcq_0024": {
+    "nudge": "Recall where the user was before opening the dialog.",
+    "step": "If the original control remains available, it can provide a familiar point of orientation."
+  },
+  "g_design_mcq_0025": {
+    "nudge": "Follow the destination promised by the summary link.",
+    "step": "The link names a particular error. Compare that target with the footer receiving focus."
+  },
+  "g_design_mcq_0026": {
+    "nudge": "Contrast depends on the difference between foreground and background.",
+    "step": "Consider the relative luminance of the two colours rather than their hue alone."
+  },
+  "g_design_mcq_0027": {
+    "nudge": "Calculate the ratio before comparing it with the stated threshold.",
+    "step": "Use $(L_1+0.05)/(L_2+0.05)$ with relative luminance and the lighter colour first. Do not round to the threshold before deciding."
+  },
+  "g_design_mcq_0028": {
+    "nudge": "Calculate the contrast ratio for the two colours.",
+    "step": "Convert the sRGB values to relative luminance, then compare $(L_1+0.05)/(L_2+0.05)$ with the stated minimum."
+  },
+  "g_design_mcq_0029": {
+    "nudge": "Compare each dimension with the required square.",
+    "step": "The target has equal width and height. Check whether the required square fits inside those dimensions."
+  },
+  "g_design_mcq_0030": {
+    "nudge": "Check whether the minimum square fits within the target.",
+    "step": "Compare the target?s width and height separately with the stated minimum."
+  },
+  "g_design_mcq_0031": {
+    "nudge": "A research method should serve a particular uncertainty.",
+    "step": "Before selecting activities, identify what the team needs to learn."
+  },
+  "g_design_mcq_0032": {
+    "nudge": "Connect the study topic to a decision the team faces.",
+    "step": "Compare the urgency and uncertainty of the decisions about payment and search."
+  },
+  "g_design_mcq_0033": {
+    "nudge": "A useful study objective allows an unexpected result.",
+    "step": "The current wording assumes the answer. Reframe it around what happens when people attempt checkout."
+  },
+  "g_design_mcq_0034": {
+    "nudge": "Match the activity to the behaviour being investigated.",
+    "step": "The decision concerns finding a form. Consider what evidence would show whether someone can locate it."
+  },
+  "g_design_mcq_0035": {
+    "nudge": "Questions are useful when tied to a decision.",
+    "step": "Identify what the team will decide and what it does not yet know before evaluating the interview guide."
+  },
+  "g_design_mcq_0036": {
+    "nudge": "Consider the range of people who will use the service.",
+    "step": "Digital confidence varies across users. Compare that variation with the characteristics of the proposed participants."
+  },
+  "g_design_mcq_0037": {
+    "nudge": "Who is missing from a sample drawn only from successful completers?",
+    "step": "A person who stopped midway cannot meet the recruitment condition. Consider how that affects the evidence."
+  },
+  "g_design_mcq_0038": {
+    "nudge": "The sample should reflect relevant ways people access the service.",
+    "step": "Some users rely on assistive technology. Consider whether the study includes their actual tools and needs."
+  },
+  "g_design_mcq_0039": {
+    "nudge": "Compare the sample?s location with the service?s reach.",
+    "step": "A single office may share circumstances that differ from other regions. Consider what experiences might be missing."
+  },
+  "g_design_mcq_0040": {
+    "nudge": "Screen for experience that relates to the task.",
+    "step": "Identify the real activity the service supports before selecting a recruitment criterion."
+  },
+  "g_design_mcq_0041": {
+    "nudge": "A small round is part of an iterative process.",
+    "step": "Gather observations from the sessions, then consider how to check whether changes resolve the problems."
+  },
+  "g_design_mcq_0042": {
+    "nudge": "A small sample can reveal issues without proving complete coverage.",
+    "step": "Different participants and tasks may encounter different problems. Consider what a single round can and cannot establish."
+  },
+  "g_design_mcq_0043": {
+    "nudge": "Different workflows can expose different usability issues.",
+    "step": "Map the two user groups to their tasks before deciding who needs to take part."
+  },
+  "g_design_mcq_0044": {
+    "nudge": "A change can introduce new difficulties or leave the original issue unresolved.",
+    "step": "The navigation has changed since testing. Consider what evidence would show how people use the revised version."
+  },
+  "g_design_mcq_0045": {
+    "nudge": "Distinguish discovering issues from estimating a population rate.",
+    "step": "A handful of observations can vary widely by chance. Consider a study designed for the precision the decision requires."
+  },
+  "g_design_mcq_0046": {
+    "nudge": "A neutral task describes a goal without naming the route.",
+    "step": "Look for a prompt that lets the participant choose which control to use."
+  },
+  "g_design_mcq_0047": {
+    "nudge": "Ask about an actual experience without suggesting a judgement.",
+    "step": "Compare questions about a recent event with those that assume how the participant felt."
+  },
+  "g_design_mcq_0048": {
+    "nudge": "Avoid embedding an evaluation in the question.",
+    "step": "The original wording suggests the button was easy to find. Consider an open question about the participant?s process."
+  },
+  "g_design_mcq_0049": {
+    "nudge": "Invite the participant?s reasoning without supplying a direction.",
+    "step": "The pause is observable, but its cause is unknown. Consider a neutral prompt about what is happening for them."
+  },
+  "g_design_mcq_0050": {
+    "nudge": "Findability depends on the participant choosing a route.",
+    "step": "The instruction names both a location and an action. Consider what evidence that removes from the test."
+  },
+  "g_design_mcq_0051": {
+    "nudge": "Look for a pattern while retaining a link to the evidence.",
+    "step": "Several observations concern eligibility information. Consider grouping them and checking what happened in each session."
+  },
+  "g_design_mcq_0052": {
+    "nudge": "Differences between participants can be informative.",
+    "step": "Keep the two accounts distinguishable while examining their circumstances and the relevant session context."
+  },
+  "g_design_mcq_0053": {
+    "nudge": "A defensible finding needs traceable supporting evidence.",
+    "step": "The notes may describe related errors. Group them, then inspect the circumstances in which each occurred."
+  },
+  "g_design_mcq_0054": {
+    "nudge": "Separate the observation from a hypothesis about its cause.",
+    "step": "Confusion was seen, but its source is uncertain. Record what happened before deciding how strongly to state an explanation."
+  },
+  "g_design_mcq_0055": {
+    "nudge": "Consider evidence that challenges a finding as well as evidence that supports it.",
+    "step": "For each finding, trace observations back to their circumstances before comparing the strength of the evidence."
+  },
+  "g_design_mcq_0056": {
+    "nudge": "Consent is tied to how research material will be used.",
+    "step": "The new study has a different purpose. Compare it with what participants originally agreed to."
+  },
+  "g_design_mcq_0057": {
+    "nudge": "Participation and recording are separate choices.",
+    "step": "The participant accepts the session but not recording. Consider another way to capture only what was agreed."
+  },
+  "g_design_mcq_0058": {
+    "nudge": "Personal details require controlled access and a defined lifetime.",
+    "step": "Identify who needs the notes and check the agreed handling and retention arrangements."
+  },
+  "g_design_mcq_0059": {
+    "nudge": "Participants need enough information before agreeing.",
+    "step": "The question concerns future handling of a recording. Consider who can see it, how it will be used, and how long it remains."
+  },
+  "g_design_mcq_0060": {
+    "nudge": "Participation should remain voluntary throughout.",
+    "step": "The participant has asked to stop. Consider what information they need about the data already collected."
+  },
+  "g_design_mcq_0061": {
+    "nudge": "Two distinct errors require clear identification.",
+    "step": "A single generic message does not tell the user which issue belongs to which field. Examine how each could be described."
+  },
+  "g_design_mcq_0062": {
+    "nudge": "A format hint should remain available while someone types.",
+    "step": "The placeholder disappears during entry. Consider where persistent guidance can be placed."
+  },
+  "g_design_mcq_0063": {
+    "nudge": "The two images have different purposes.",
+    "step": "The photo is the link?s only content; the flourish is decorative. Consider what each contributes to understanding or action."
+  },
+  "g_design_mcq_0064": {
+    "nudge": "Consider both operating the choices and leaving the menu.",
+    "step": "The trigger works from the keyboard, but the rest of the interaction must also be usable. Trace the focus path to its end."
+  },
+  "g_design_mcq_0065": {
+    "nudge": "The plan needs coverage of both audiences and a neutral goal.",
+    "step": "Compare who is recruited with the study?s two groups, then inspect whether the task gives away a route."
+  },
+  "g_design_mcq_0066": {
+    "nudge": "Treat recording and later reuse as separate consent questions.",
+    "step": "The participant has agreed to notes but declined recording. Consider what the original consent permits for a different study."
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "g_design_mcq_0117": {
+    "nudge": "Consider how a composite widget separates Tab navigation from movement within it.",
+    "step": "The arrow keys already reach individual days. First consider how many times the calendar itself needs to appear in the Tab sequence."
+  },
+  "g_design_mcq_0118": {
+    "nudge": "Does the result depend on the route of the drag or its destination?",
+    "step": "A card can be identified by its current column and desired destination. Consider a keyboard action that specifies that destination."
+  },
+  "g_design_mcq_0119": {
+    "nudge": "Think about ways to prevent an accidental single-character command.",
+    "step": "The shortcut currently responds outside a particular control. Consider how restricting its activation or changing its key combination could help."
+  },
+  "g_design_mcq_0120": {
+    "nudge": "Ask whether the icon adds meaning beyond the button text.",
+    "step": "The visible words already tell a screen reader what the button does. Examine which element contributes the extra announcement."
+  },
+  "g_design_mcq_0121": {
+    "nudge": "Compare the destination and accessible name of each link.",
+    "step": "Both links go to the same product. Consider how to retain a clickable image without creating two separate stops."
+  },
+  "g_design_mcq_0122": {
+    "nudge": "A complex chart needs both identification and access to its information.",
+    "step": "A short label can tell readers what the chart is about. Consider where the detailed patterns and values could be presented accessibly."
+  },
+  "g_design_mcq_0123": {
+    "nudge": "Distinguish the symbol?s appearance from the information it represents.",
+    "step": "A colour and shape describe what is drawn, but do not explain the compliance state. Look for a way to communicate that state in words."
+  },
+  "g_design_mcq_0124": {
+    "nudge": "Think about both discovering errors and returning to the fields to correct them.",
+    "step": "The banner identifies two problems, but users may not encounter it after submission. Consider focus and navigation before deciding how to mark the fields."
+  },
+  "g_design_mcq_0125": {
+    "nudge": "Compare identifying a failure with helping someone correct it.",
+    "step": "The current message reports a problem but does not explain the requirement. Consider what guidance a user needs while editing the field."
+  },
+  "g_design_mcq_0126": {
+    "nudge": "Check the minimum target size and the spacing exception separately.",
+    "step": "The buttons are smaller than the stated minimum. Their centres are 20 pixels apart; compare that distance with the spacing test."
+  },
+  "g_design_mcq_0127": {
+    "nudge": "Follow what a sighted user sees after entering a value.",
+    "step": "The accessible name is available to assistive technology. Check whether the visible format guidance remains during entry and review."
+  },
+  "g_design_mcq_0128": {
+    "nudge": "Examine both the entry method and the time allowed.",
+    "step": "Blocking paste removes a common way to enter credentials. Separately, consider the effort of switching apps within the time limit."
+  },
+  "g_design_mcq_0129": {
+    "nudge": "Compare how urgently the two kinds of updates need to interrupt.",
+    "step": "An assertive announcement can interrupt current speech. Consider the effect of repeating that interruption every five seconds."
+  },
+  "g_design_mcq_0130": {
+    "nudge": "The competing explanations call for different kinds of evidence.",
+    "step": "A technical failure may leave traces in system logs. Consider what additional observation would reveal whether people understand the rules."
+  },
+  "g_design_mcq_0131": {
+    "nudge": "What can a handful of sessions reveal, and what can it estimate reliably?",
+    "step": "Four successes out of five describe this sample. Consider how much the proportion would change if just one more person failed."
+  },
+  "g_design_mcq_0132": {
+    "nudge": "Compare both layouts using the same realistic task.",
+    "step": "If everyone sees one design first, practice may affect the second result. Consider how the study can account for that order effect."
+  },
+  "g_design_mcq_0133": {
+    "nudge": "Compare the test setup with the conditions of the people being studied.",
+    "step": "The plan assumes a desktop and a fast connection. Ask whether either assumption might hide a difficulty in the real setting."
+  },
+  "g_design_mcq_0134": {
+    "nudge": "Separate exploratory questions from decisions about an existing interface.",
+    "step": "Discovering unmet needs and measuring a task ask participants to do different things. Consider which decision needs evidence first."
+  },
+  "g_design_mcq_0135": {
+    "nudge": "Consider what familiarity with the system does to test behaviour.",
+    "step": "People who build the software may already know its labels and shortcuts. Identify who encounters the leave form without that knowledge."
+  },
+  "g_design_mcq_0136": {
+    "nudge": "Who can actually see the recruitment banner?",
+    "step": "A visitor must reach the confirmation page before seeing the invitation. Compare that requirement with the group the study wants to understand."
+  },
+  "g_design_mcq_0137": {
+    "nudge": "Compare the recruited panel with the range of people using the service.",
+    "step": "Frequent beta testers may be unusually practiced with interfaces. Check whether other rider needs and levels of experience are represented."
+  },
+  "g_design_mcq_0138": {
+    "nudge": "Separate second-hand context from observing the people affected.",
+    "step": "Support agents can describe recurring problems they hear about. Consider what they cannot directly show about an older person using the portal."
+  },
+  "g_design_mcq_0139": {
+    "nudge": "A yes-or-no self-rating hides many different experiences.",
+    "step": "Two people of the same age can use different devices or assistive tools. Consider screening for actual tasks and access needs."
+  },
+  "g_design_mcq_0140": {
+    "nudge": "Look for variation in real invoicing work, not merely participant availability.",
+    "step": "Invoice volume can change how people use the flow. Consider recruiting across that variation using recent experience as a screen."
+  },
+  "g_design_mcq_0141": {
+    "nudge": "Consider both the sensitivity of the recording and the scope of consent.",
+    "step": "The raw video contains identifying and financial information. First decide who needs access to that material to communicate the findings."
+  },
+  "g_design_mcq_0142": {
+    "nudge": "The person whose information appeared did not agree to the study.",
+    "step": "Stop further exposure first. Then consider what needs to happen to any captured segment containing the letter."
+  },
+  "g_design_mcq_0143": {
+    "nudge": "Use the retention promise to distinguish raw personal data from anonymous findings.",
+    "step": "Names and email addresses identify participants. Compare the age of that material with the deletion period promised in consent."
+  },
+  "g_design_mcq_0144": {
+    "nudge": "A participant must be free to withdraw without a penalty.",
+    "step": "The participant has asked to stop. Consider how to address both their immediate concern about benefits and the information already collected."
+  },
+  "g_design_mcq_0145": {
+    "nudge": "Compare predictions about an imagined feature with accounts of real behaviour.",
+    "step": "The question asks someone to forecast a future habit. Think of a recent budgeting event that could reveal what they actually do."
+  },
+  "g_design_mcq_0146": {
+    "nudge": "What evidence is lost when the facilitator points to a specific destination?",
+    "step": "The participant has not yet found the control. Consider a prompt that reveals their expectations without supplying a route."
+  },
+  "g_design_mcq_0147": {
+    "nudge": "Inspect the assumptions embedded in the adjectives on both sides of the comparison.",
+    "step": "The wording characterises the old menu before the participant responds. Look for a similar assumption about the new panel."
+  },
+  "g_design_mcq_0148": {
+    "nudge": "Distinguish an observed past event from predictions and leading questions.",
+    "step": "One prompt asks someone to forecast a purchase. Compare that evidence with a prompt about a specific action they have already taken."
+  },
+  "g_design_mcq_0149": {
+    "nudge": "Look for words that prescribe feelings, actions, or evaluations.",
+    "step": "A task can state a goal without naming the control to use. Examine the rest of the wording for assumptions about the participant?s reaction."
+  },
+  "g_design_mcq_0150": {
+    "nudge": "Consider the power dynamic after a participant criticises a design.",
+    "step": "The designer responds with a justification. Ask how that might affect the participant?s willingness to raise another concern."
+  },
+  "g_design_mcq_0151": {
+    "nudge": "Separate what participants did from what they said afterwards.",
+    "step": "Several people selected the wrong link during the task. Consider what that observed behaviour reveals, then decide how to use the later praise."
+  },
+  "g_design_mcq_0152": {
+    "nudge": "Consider how categories chosen in advance can shape what gets noticed.",
+    "step": "The columns mirror planned features before the notes are read. Ask what happens to evidence that does not fit those categories."
+  },
+  "g_design_mcq_0153": {
+    "nudge": "Look for a shared purpose behind the different workarounds.",
+    "step": "Each person preserves information outside the form before submitting. Consider why that might matter at the point of commitment."
+  },
+  "g_design_mcq_0154": {
+    "nudge": "Frequency is only one part of severity.",
+    "step": "The typo is noticed more often, but the other issue prevents a key task. Compare the consequences for affected users."
+  },
+  "g_design_mcq_0155": {
+    "nudge": "Ask what each source can tell you about the same point in the flow.",
+    "step": "Analytics locates the drop-off. The sessions add observations about what users encounter there; consider how the two pieces fit together."
+  },
+  "g_design_mcq_0156": {
+    "nudge": "Separate the observed problem from a proposed interface.",
+    "step": "The evidence concerns difficulty with billing codes. Check whether the colour and position of a widget were actually established by that evidence."
+  },
+  "g_design_mcq_0157": {
+    "nudge": "Keep the time saving while addressing the possibility of extraction errors.",
+    "step": "Automatic extraction supplies initial values. Consider what a user needs to do when one of those values is wrong."
+  },
+  "g_design_mcq_0158": {
+    "nudge": "Consider what happens to entered data when authentication expires.",
+    "step": "A longer timeout may reduce interruptions but does not preserve work if one occurs. Think about what must survive the sign-in boundary."
+  },
+  "g_design_mcq_0159": {
+    "nudge": "Order setup by what a new user needs for the first useful task.",
+    "step": "Some settings support later capabilities. Consider whether those choices must all be made before the user can try the workspace."
+  }
+}

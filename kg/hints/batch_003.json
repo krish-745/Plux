@@ -1,0 +1,202 @@
+{
+ "g_gre_geometry_0043": {
+  "nudge": "Find the width and the height of the rectangle from its coordinates, then see the diagonal as the hypotenuse of a right triangle.",
+  "step": "The width is the gap between the x-values, $10-(-2)$, so it is $12$. The height is the gap between the y-values, $4-(-1)$. A diagonal joins opposite corners, so it is the hypotenuse of a right triangle with legs $12$ and that height. Apply the Pythagorean theorem to that triangle and finish from there."
+ },
+ "g_gre_geometry_0044": {
+  "nudge": "Treat the origin and the point as opposite corners of a right triangle. What are its two legs?",
+  "step": "The horizontal leg runs from $0$ to $6$, and the vertical leg runs from $0$ to $8$. With both legs known, the distance is the hypotenuse of that triangle. Option D is $6^2+8^2$ before the square root is taken, so it is a squared distance and not the distance."
+ },
+ "g_gre_geometry_0045": {
+  "nudge": "Angles in a triangle add up to a fixed total. Find that total and subtract the two known angles.",
+  "step": "The three angles of any triangle sum to $180^\\circ$. Subtract the two given angles, $50^\\circ$ and $60^\\circ$, from that total to get the third angle. Then compare that value with $65^\\circ$ to decide which quantity is larger."
+ },
+ "g_gre_geometry_0046": {
+  "nudge": "Perimeter and area are different kinds of measure, so use the formula for each one. Which formula fits which?",
+  "step": "The perimeter of a square is four times the side, so start with $4$ times the side length $6$. For the area, multiply the side by itself. Compute both values, then compare them."
+ },
+ "g_gre_geometry_0047": {
+  "nudge": "Distance from the origin follows the same rule for every point. Use one formula for both distances.",
+  "step": "Use the distance formula from $A(0,0)$ to each point. For $AB$, the horizontal and vertical gaps are $3$ and $4$. For $AC$, the gaps are $-4$ and $3$; the sign drops out once you square each gap. Work out both squared sums before you compare."
+ },
+ "g_gre_geometry_0048": {
+  "nudge": "A fixed perimeter fixes only the sum of the two sides. Ask how the area can change while that sum stays the same.",
+  "step": "Let the sides be $a$ and $b$. The perimeter gives $a+b$ as a fixed value. Try a pair of sides that are close to equal, then a very lopsided pair with the same sum. Compute the area for each pair and see whether it lies above or below $21$."
+ },
+ "g_gre_geometry_0049": {
+  "nudge": "Find the horizontal and vertical gaps between the two points first. Those gaps tell you what the distance is.",
+  "step": "The horizontal gap is $5-1$ and the vertical gap is $5-2$. Those gaps are the legs of a right triangle whose hypotenuse is $PQ$. Apply the Pythagorean theorem to those legs, then compare the square root you get with $4$."
+ },
+ "g_gre_geometry_0050": {
+  "nudge": "The interior angle of a regular polygon depends only on how many sides it has. Recall the general formula for that angle.",
+  "step": "For a regular polygon with $n$ sides, the interior angle is $(n-2)\\times 180^\\circ \\div n$. Start by putting $n=5$ into that formula, then do the same with $n=6$ and compare."
+ },
+ "g_gre_geometry_0051": {
+  "nudge": "Both solids share the same base radius, so the only question is how the heights and the one-third factor interact.",
+  "step": "The cylinder's volume is base area times height. The cone's volume is one-third of base area times height. Substitute the cone height $3h_{\\text{cyl}}$ into the cone formula and simplify the coefficient of $\\pi r^2 h_{\\text{cyl}}$ on each side."
+ },
+ "g_gre_geometry_0052": {
+  "nudge": "Two sides fix only a range for the third side. Think about the triangle inequality.",
+  "step": "The third side must be shorter than the sum of the other two sides and longer than their difference. Write both bounds for $XZ$ using $5$ and $8$. Then check whether the value $7$ sits inside that range or outside it."
+ },
+ "g_gre_geometry_0053": {
+  "nudge": "Use the distance from the origin to set up one equation linking $4$ and $y$.",
+  "step": "Write the distance formula from $(0,0)$ to $(4,y)$ and set it equal to $5$. Square both sides to get an equation in $y^2$. Solve for $y^2$, and remember that $y$ is positive when you take the root."
+ },
+ "g_gre_geometry_0054": {
+  "nudge": "In a 30-60-90 triangle the three sides follow a fixed ratio. Which side is the short leg in that ratio?",
+  "step": "The sides are in the ratio $1 : \\sqrt{3} : 2$. The short leg, opposite $30^\\circ$, is the \"1\" part. Find the scale factor that turns that $1$ into the given short leg, then apply the same scale factor to the hypotenuse's part of the ratio."
+ },
+ "g_gre_geometry_0055": {
+  "nudge": "The diagonal of the inscribed square is the same length as the circle's diameter. Use that link to get the radius.",
+  "step": "Draw the diagonal of the square through its centre. With side $4$, the diagonal is the hypotenuse of a right triangle with legs $4$ and $4$. That diagonal equals the circle's diameter, so halve it to get the radius. Then compare the circle's area with the square's."
+ },
+ "g_gre_geometry_0056": {
+  "nudge": "One equation fixes $a+b$, but $AB$ depends on $a$ and $b$ separately. Try two pairs that satisfy the sum.",
+  "step": "Write $AB$ with the distance formula as $\\sqrt{a^2+b^2}$. Try a pair where $a$ and $b$ are equal, then a pair where one of them is $0$. Compute $a^2+b^2$ for each pair and compare with $5^2$."
+ },
+ "g_gre_geometry_0057": {
+  "nudge": "A radius is the distance from the centre to a point on the circle, so use the distance formula for each circle.",
+  "step": "For $C_1$, find the distance from $(0,0)$ to $(3,4)$. For $C_2$, find the distance from $(1,1)$ to $(4,4)$. In each case take the gap in x and the gap in y, square them, add, and take the root."
+ },
+ "g_gre_geometry_0058": {
+  "nudge": "The base lies on the x-axis, so its length is easy to read. Which vertical distance is the height?",
+  "step": "The side from $(0,0)$ to $(6,0)$ is the base, so its length is $6$. The height is the vertical distance from the point $(2,5)$ to the x-axis. Use the area formula one-half times base times height, then compare with $18$."
+ },
+ "g_gre_geometry_0059": {
+  "nudge": "A chord, the radius and the distance from the centre to the chord form a right triangle. Which side is the hypotenuse?",
+  "step": "For chord $AB$, the radius $10$ is the hypotenuse, the distance $6$ is one leg, and half the chord is the other leg. Use the Pythagorean theorem to find half of $AB$, then double it. Keep $CD=16$ in mind for the comparison."
+ },
+ "g_mental_maths_0001": {
+  "nudge": "Adding a number that ends in 8 is easiest if you first make a full ten.",
+  "step": "Take 2 from the 8 and add it to 22 to reach a round number in the twenties. Then add what is left of the 8 to finish."
+ },
+ "g_mental_maths_0002": {
+  "nudge": "Subtract in parts, and pick a part that lands on a round number.",
+  "step": "Take 4 from 24 first to reach 20. Then take what remains of the 6 from that round number."
+ },
+ "g_mental_maths_0003": {
+  "nudge": "Nine is one short of ten, so a round-up trick helps here.",
+  "step": "Add 1 to 29 to reach 30, which is an easy base. Then add the rest of the 9 to that base."
+ },
+ "g_mental_maths_0004": {
+  "nudge": "Break the 6 into smaller pieces so the subtraction lands on a round number.",
+  "step": "Subtract 1 from 31 to reach 30. Then subtract the rest of the 6 from 30."
+ },
+ "g_mental_maths_0005": {
+  "nudge": "Break the 7 into a part that finishes the tens and a small remainder.",
+  "step": "Add 6 to 34 to reach the next round ten. Then add what is left of the 7."
+ },
+ "g_mental_maths_0006": {
+  "nudge": "Start in the ones column, where the subtraction happens.",
+  "step": "Work out 8 minus 5 in the ones column. Keep the tens digit of 38 unchanged and combine the two parts."
+ },
+ "g_mental_maths_0007": {
+  "nudge": "Start with the ones column, and check whether the addition carries into the tens.",
+  "step": "Add 4 to the 1 in the ones column. If the total stays below ten, the tens digit does not change."
+ },
+ "g_mental_maths_0008": {
+  "nudge": "Look at the ones digit first. Is it big enough to subtract from?",
+  "step": "The ones digit is 3 and you need to take away 4, so you cannot do it directly. Borrow one ten from the tens digit, then subtract in the ones column."
+ },
+ "g_mental_maths_0009": {
+  "nudge": "Look for the nearest round ten above 45 and see how far you must go.",
+  "step": "Add 5 to 45 to reach 50, which is a round number. Then work out how much of the 6 is still left to add."
+ },
+ "g_mental_maths_0010": {
+  "nudge": "Subtracting from a round number is easy if you count back in small steps.",
+  "step": "Take 1 off 50 to reach 49, which crosses into the forties. Then count how many steps are left from there."
+ },
+ "g_mental_maths_0011": {
+  "nudge": "Only the ones digit changes in this sum, so focus on the last digit.",
+  "step": "Add 3 to the ones digit 2. The total stays below ten, so the tens digit is unchanged."
+ },
+ "g_mental_maths_0012": {
+  "nudge": "Subtracting a single digit from 56 touches only the ones digit, unless it crosses a ten.",
+  "step": "Compare the ones digit 6 with 3. Since 6 is at least 3, the subtraction stays inside the same ten, so the tens digit stays at 5."
+ },
+ "g_mental_maths_0013": {
+  "nudge": "59 is one short of 60, so a round-up trick helps.",
+  "step": "Add 1 to 59 to reach 60. Then add what is left of the 7 to that round number."
+ },
+ "g_mental_maths_0014": {
+  "nudge": "Move to a round number first, then subtract what is left.",
+  "step": "Take 1 from 61 to reach 60. Then take the remaining 2 from 60, which is easy."
+ },
+ "g_mental_maths_0015": {
+  "nudge": "Adding 8 is easiest by bridging the next ten.",
+  "step": "Add 6 to 64 to reach 70. Then add the rest of the 8 to finish."
+ },
+ "g_mental_maths_0016": {
+  "nudge": "Look at the ones digit first, since the subtraction only touches it here.",
+  "step": "Take 5 from the ones digit 7. The result stays in the same ten, so the tens digit stays at 6."
+ },
+ "g_mental_maths_0017": {
+  "nudge": "Adding 9 is the same as adding 10 and then taking 1 away.",
+  "step": "Add 10 to 71 first, which changes only the tens digit. Then correct the result by taking 1 away."
+ },
+ "g_mental_maths_0018": {
+  "nudge": "Split the 6 into two equal parts so you land on a round number.",
+  "step": "Subtract 3 from 73 to reach 70. Then take the remaining 3 from 70."
+ },
+ "g_mental_maths_0019": {
+  "nudge": "Adding a small number to a number that ends in 5 is quick if you watch the ones digit.",
+  "step": "Add 2 to the ones digit 5. Check whether the total stays in the same ten before you write the answer."
+ },
+ "g_mental_maths_0020": {
+  "nudge": "Take the ones digit away first, then look at what the tens digit becomes.",
+  "step": "Take 8 from the ones column first. Then consider what the tens column becomes and finish the subtraction from there."
+ },
+ "g_mental_maths_0021": {
+  "nudge": "Halving is the same as splitting into two equal parts.",
+  "step": "Split 46 into 40 and 6. Halve 40 first, then halve 6, and add the two results."
+ },
+ "g_mental_maths_0022": {
+  "nudge": "Multiplying by 9 is easiest as multiplying by 10 and then taking one copy away.",
+  "step": "Work out $26 \\times 10$ first. Then subtract one copy of $26$ from that result."
+ },
+ "g_mental_maths_0023": {
+  "nudge": "Break 15 into easier parts before you multiply.",
+  "step": "Write $15 = 10 + 5$. Find $28 \\times 10$ first, then find $28 \\times 5$ as half of $28 \\times 10$. Add the two products."
+ },
+ "g_mental_maths_0024": {
+  "nudge": "Division by 7 is easier when you break 224 into parts that 7 divides evenly.",
+  "step": "Split $224$ into $210 + 14$. Divide $210$ by $7$ first, then divide $14$ by $7$ and add the two quotients."
+ },
+ "g_mental_maths_0025": {
+  "nudge": "Split 35 into a tens part and a units part before tripling.",
+  "step": "Write $35 = 30 + 5$. Multiply each part by $3$ separately, then add the two products."
+ },
+ "g_mental_maths_0026": {
+  "nudge": "Use the same split trick: multiplying by 10 and by 5 is quick.",
+  "step": "Write $15 = 10 + 5$. Find $36 \\times 10$ first, then find $36 \\times 5$ as half of $36 \\times 10$, and add."
+ },
+ "g_mental_maths_0027": {
+  "nudge": "Dividing by 4 is the same as halving twice.",
+  "step": "Halve 156 once to get the first half. Then halve that result again to finish."
+ },
+ "g_mental_maths_0028": {
+  "nudge": "Multiplying by 9 is easiest by going to 10 and subtracting one copy.",
+  "step": "Work out $44 \\times 10$, then subtract one $44$ from that result."
+ },
+ "g_mental_maths_0029": {
+  "nudge": "Split 13 into 10 and 3 before multiplying.",
+  "step": "Find $45 \\times 10$ first, then find $45 \\times 3$. Add the two products."
+ },
+ "g_mental_maths_0030": {
+  "nudge": "Estimate the quotient first by thinking of a nearby multiple of 9.",
+  "step": "$9 \\times 50$ is a bit more than 441, so the quotient is a bit less than 50. Check how far $9 \\times 50$ is above 441, then work out the exact quotient from that gap."
+ },
+ "g_mental_maths_0031": {
+  "nudge": "Split 51 into a round part and a small part before multiplying.",
+  "step": "Write $51 = 50 + 1$. Multiply $50 \\times 6$ first, then add $1 \\times 6$."
+ },
+ "g_mental_maths_0032": {
+  "nudge": "Split 16 into 10 and 6, then multiply in parts.",
+  "step": "Write $16 = 10 + 6$. Work out $56 \\times 10$ first, then find $56 \\times 6$ by splitting it into $50 \\times 6$ and $6 \\times 6$."
+ },
+ "g_mental_maths_0033": {
+  "nudge": "Split 177 into parts that 3 divides easily.",
+  "step": "Write $177 = 150 + 27$. Divide $150$ by $3$, then divide $27$ by $3$, and add the two quotients."
+ }
+}

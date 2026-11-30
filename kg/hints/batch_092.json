@@ -1,0 +1,202 @@
+{
+  "g_design_mcq_0067": {
+    "nudge": "Consider the physical difficulty of hitting a small control.",
+    "step": "Compare the size and reach of the target with the space available around it."
+  },
+  "g_design_mcq_0068": {
+    "nudge": "Consider how users scan a large set of choices.",
+    "step": "Identify related actions first, then consider how their presentation can make the menu easier to navigate."
+  },
+  "g_design_mcq_0069": {
+    "nudge": "Think about how people remember a long sequence for a short time.",
+    "step": "Break the code into recognisable parts while preserving the complete sequence."
+  },
+  "g_design_mcq_0070": {
+    "nudge": "Think about expectations built by other shopping sites.",
+    "step": "A basket symbol commonly has an established meaning. Compare that expectation with the destructive action here."
+  },
+  "g_design_mcq_0071": {
+    "nudge": "Who already has the information needed to perform the calculation?",
+    "step": "The rate and subtotal are known to the system. Consider how it can use them while allowing the customer to review the result."
+  },
+  "g_design_mcq_0072": {
+    "nudge": "Separate visual appeal from the ability to complete a task.",
+    "step": "Participants praised the appearance, yet some failed to book. Examine those failures before drawing conclusions about usability."
+  },
+  "g_design_mcq_0073": {
+    "nudge": "Look at the spatial relationship between the label and its intended control.",
+    "step": "A nearby label can be read as belonging to the wrong switch. Compare its distance from each control."
+  },
+  "g_design_mcq_0074": {
+    "nudge": "What does the user need to know immediately after clicking?",
+    "step": "The operation is not finished yet, but the click has been accepted. Consider feedback that communicates that distinction."
+  },
+  "g_design_mcq_0075": {
+    "nudge": "Consider what someone needs to know after placing an order.",
+    "step": "A blank page leaves the outcome uncertain. Identify the information that would make the end of the flow understandable."
+  },
+  "g_design_mcq_0076": {
+    "nudge": "A warning must be encountered before the risky action.",
+    "step": "Locate the point where the safety information becomes necessary, and consider how skimming affects its visibility."
+  },
+  "g_design_mcq_0077": {
+    "nudge": "Look at the visual boundaries around the elements.",
+    "step": "A border encloses a chart and controls together. Consider how that enclosure affects the perceived relationship."
+  },
+  "g_design_mcq_0078": {
+    "nudge": "Separate acknowledgement from the eventual search result.",
+    "step": "There is a delay after submission. Consider what feedback can confirm the input was received during that delay."
+  },
+  "g_design_mcq_0079": {
+    "nudge": "Consider whether a memory experiment directly sets a universal menu size.",
+    "step": "Menus support recognition as well as recall. Assess the labels, organisation, and task before choosing a limit."
+  },
+  "g_design_mcq_0080": {
+    "nudge": "Pointing difficulty depends on more than one property of a target.",
+    "step": "Compare target width and travel distance for both actions, then consider how each is used."
+  },
+  "g_design_mcq_0081": {
+    "nudge": "Count the added interactions as well as the choices per screen.",
+    "step": "A single labelled selector exposes twelve choices; the alternative adds several transitions. Compare the complete selection task."
+  },
+  "g_design_mcq_0082": {
+    "nudge": "Think about the expectations created by a familiar symbol.",
+    "step": "A search icon suggests a particular action. Compare that expectation with the consequence of activating it here."
+  },
+  "g_design_mcq_0083": {
+    "nudge": "Which parts of the time-zone calculation can the system handle?",
+    "step": "The tool knows the scheduling context. Consider how conversion could reduce effort while still letting users inspect the relevant zones."
+  },
+  "g_design_mcq_0084": {
+    "nudge": "Appearance ratings and payment completion measure different things.",
+    "step": "The payment form has a measurable abandonment problem. Investigate where it occurs independently of the visual scores."
+  },
+  "g_design_mcq_0085": {
+    "nudge": "Compare the grouping cues created by proximity and boundaries.",
+    "step": "One field is near another but is enclosed elsewhere. Identify the intended grouping before changing the conflicting cues."
+  },
+  "g_design_mcq_0086": {
+    "nudge": "Consider both the strongest moment and the final moment of the flow.",
+    "step": "A pleasant ending does not erase a severe failure. Identify what caused the interruption as well as what users see at completion."
+  },
+  "g_design_mcq_0087": {
+    "nudge": "Distinguish an active upload from a completed one.",
+    "step": "Nothing currently acknowledges the action. Consider how the interface could show the operation?s current state."
+  },
+  "g_design_mcq_0088": {
+    "nudge": "The warehouse category is an internal concept.",
+    "step": "Customers can only provide information they know. Consider how the system could interpret a familiar description for its own workflow."
+  },
+  "g_design_mcq_0089": {
+    "nudge": "Think about recovery from an accidental action.",
+    "step": "The project is no longer visible in the list. Consider a direct way to reverse the most recent change."
+  },
+  "g_design_mcq_0090": {
+    "nudge": "Compare the terms used for the same object across screens.",
+    "step": "A user must infer whether folder and shelf mean the same thing. Consider how naming can reduce that inference."
+  },
+  "g_design_mcq_0091": {
+    "nudge": "Prevent the invalid choice as close to entry as possible.",
+    "step": "The problem is discovered only after submission. Consider how the date control can make the constraint clear earlier."
+  },
+  "g_design_mcq_0092": {
+    "nudge": "Recognition relies on seeing choices rather than recalling details.",
+    "step": "The user currently reconstructs every filter from memory. Consider how a previous combination could be made visible."
+  },
+  "g_design_mcq_0093": {
+    "nudge": "An acknowledgement says an operation began, not whether it succeeded.",
+    "step": "The spinner communicates activity but remains the same after failure. Consider what a user needs to see when the operation ends."
+  },
+  "g_design_mcq_0094": {
+    "nudge": "Use terms that communicate direction to the customer.",
+    "step": "The accounting labels are being interpreted in reverse. Consider how a plain description can coexist with precise accounting detail."
+  },
+  "g_design_mcq_0095": {
+    "nudge": "Recovery must remain reachable when the user needs it.",
+    "step": "The action can still be reversed after navigation, but its control is gone. Trace the user?s path during that recovery window."
+  },
+  "g_design_mcq_0096": {
+    "nudge": "Compare the consequences of the two actions.",
+    "step": "Archive and permanent deletion are different outcomes even though they share an icon. Consider how controls can communicate that distinction consistently."
+  },
+  "g_design_mcq_0097": {
+    "nudge": "A repeated number may not help identify its owner.",
+    "step": "Before sending, users need to verify the intended recipient. Consider what information would make that check meaningful."
+  },
+  "g_design_mcq_0098": {
+    "nudge": "Make the current state available without requiring memory.",
+    "step": "The selections are retained inside the drawer. Consider how users could recognise them while viewing the results."
+  },
+  "g_design_mcq_0099": {
+    "nudge": "Support speed for experts while keeping actions discoverable.",
+    "step": "A labelled button helps someone unfamiliar with shortcuts. Consider how an additional keyboard path could serve frequent users."
+  },
+  "g_design_mcq_0100": {
+    "nudge": "Minimalism concerns competing emphasis, not simply deleting data.",
+    "step": "Identify the information needed for the task, then examine which decorative elements compete with the overdue balance."
+  },
+  "g_design_mcq_0101": {
+    "nudge": "Consider both the error message and what happens to the entered data.",
+    "step": "A generic message does not identify the problem. Review what the user needs to correct one field without starting over."
+  },
+  "g_design_mcq_0102": {
+    "nudge": "Help is most useful near the moment a person needs it.",
+    "step": "The preparation applies to a rare import. Consider where guidance would be discoverable for that task without distracting others."
+  },
+  "g_design_mcq_0103": {
+    "nudge": "Starting and succeeding are different states.",
+    "step": "A check appears before the result is known. Consider how the interface could represent progress and possible failure separately."
+  },
+  "g_design_mcq_0104": {
+    "nudge": "Can the user recognise the selected records from the confirmation?",
+    "step": "Internal IDs may be accurate but unfamiliar. Consider what identifying information would support a meaningful review."
+  },
+  "g_design_mcq_0105": {
+    "nudge": "Consider how to communicate the error without relying on colour.",
+    "step": "The field is marked, but the user lacks an expected format. Think about a textual cue that identifies the problem and helps fix it."
+  },
+  "g_design_mcq_0106": {
+    "nudge": "A shortcut should not take over a familiar browser command.",
+    "step": "The visible control serves discovery. Consider how an efficient keyboard alternative could avoid the existing conflict."
+  },
+  "g_design_mcq_0107": {
+    "nudge": "Compare each calculated contrast ratio with its own threshold.",
+    "step": "For a pair of relative luminances, use $(L_1+0.05)/(L_2+0.05)$ with the lighter luminance first. Treat the body text and large heading separately."
+  },
+  "g_design_mcq_0108": {
+    "nudge": "Both pairs use the normal-text threshold.",
+    "step": "Convert each sRGB colour to relative luminance, then compute $(L_1+0.05)/(L_2+0.05)$ for each pair before comparing with 4.5."
+  },
+  "g_design_mcq_0109": {
+    "nudge": "Calculate the ratios; similar-looking colours can fall on different sides of a threshold.",
+    "step": "For each pair, calculate relative luminance and divide the lighter luminance plus 0.05 by the darker luminance plus 0.05."
+  },
+  "g_design_mcq_0110": {
+    "nudge": "Different text sizes use different thresholds.",
+    "step": "First calculate a ratio for each foreground and background pair. Then compare normal text and large text against their respective stated limits."
+  },
+  "g_design_mcq_0111": {
+    "nudge": "Text and non-text components have different stated limits.",
+    "step": "Calculate the contrast ratio of each pair from relative luminance. Use 4.5 for the text tokens and 3.0 for the focus border."
+  },
+  "g_design_mcq_0112": {
+    "nudge": "Classify the text sizes and the border before comparing ratios.",
+    "step": "The regular subheading uses the normal-text limit stated in the question. Calculate its ratio and apply the appropriate limit to each remaining pair."
+  },
+  "g_design_mcq_0113": {
+    "nudge": "Keyboard navigation follows document order.",
+    "step": "The expanded panel is visually near its trigger but placed elsewhere in the document. Trace where Tab goes in that order."
+  },
+  "g_design_mcq_0114": {
+    "nudge": "Compare the visual task sequence with the document sequence.",
+    "step": "The summary comes first in the HTML even though shipping appears first visually. Consider how that affects keyboard traversal."
+  },
+  "g_design_mcq_0115": {
+    "nudge": "The element that opened the dialog no longer exists.",
+    "step": "Returning focus to a removed button is impossible. Identify a nearby surviving location that preserves context."
+  },
+  "g_design_mcq_0116": {
+    "nudge": "A client-side transition needs to communicate the new location.",
+    "step": "The heading and content change without a page reload. Consider where focus should go so keyboard users can discover the new view."
+  }
+}

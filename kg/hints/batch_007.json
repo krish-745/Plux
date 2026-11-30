@@ -1,0 +1,202 @@
+{
+ "g_mental_maths_sprint_0064": {
+  "nudge": "Find one tenth of 780 first, then scale it up by seven.",
+  "step": "One tenth of 780 is 78. Multiply that by 7 to finish."
+ },
+ "g_mental_maths_sprint_0065": {
+  "nudge": "Pad 2.6 with a zero so the hundredths line up before you subtract.",
+  "step": "Write 2.6 as 2.60. Subtract the hundredths first, borrowing from the tenths if you need to."
+ },
+ "g_mental_maths_sprint_0066": {
+  "nudge": "Line up the decimal places, and check which digit is too small to subtract from.",
+  "step": "Write 2.9 as 2.90. In the hundredths column 0 is smaller than 5, so borrow one tenth first."
+ },
+ "g_mental_maths_sprint_0067": {
+  "nudge": "Pad 3.2 with a zero, then subtract from the hundredths column first.",
+  "step": "Write 3.2 as 3.20. Subtract 1.25 starting in the hundredths column, borrowing if needed."
+ },
+ "g_mental_maths_sprint_0068": {
+  "nudge": "Pad 3.3 so the subtraction starts in the hundredths column.",
+  "step": "Write 3.3 as 3.30. Subtract the hundredths first, borrowing a tenth if you need to."
+ },
+ "g_mental_maths_sprint_0069": {
+  "nudge": "Pad 4.0 so the hundredths line up with 1.50.",
+  "step": "Write 4.0 as 4.00 and subtract the hundredths first. Borrow carefully across the zeros."
+ },
+ "g_mental_maths_sprint_0070": {
+  "nudge": "Pad 4.4 to two decimal places before subtracting.",
+  "step": "Write 4.4 as 4.40. Subtract the hundredths first, then the tenths, then the units."
+ },
+ "g_mental_maths_sprint_0071": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Take 2 from the units digit 4. Keep the decimal part .5 unchanged."
+ },
+ "g_mental_maths_sprint_0072": {
+  "nudge": "Pad 4.8 so the hundredths line up, then start there.",
+  "step": "Write 4.8 as 4.80. Subtract the hundredths first, borrowing a tenth if you need to."
+ },
+ "g_mental_maths_sprint_0073": {
+  "nudge": "Write 0.50 as 0.5 so the tenths can be compared directly.",
+  "step": "Write 0.50 as 0.5. Subtract the tenths first, then the units."
+ },
+ "g_mental_maths_sprint_0074": {
+  "nudge": "Pad 5.9 to two decimal places before subtracting 1.75.",
+  "step": "Write 5.9 as 5.90 and start the subtraction in the hundredths column."
+ },
+ "g_mental_maths_sprint_0075": {
+  "nudge": "Pad 6.2 so the hundredths line up with 2.25.",
+  "step": "Write 6.2 as 6.20. Subtract the hundredths first, borrowing a tenth if needed."
+ },
+ "g_mental_maths_sprint_0076": {
+  "nudge": "Write 0.50 as 0.5 and look at the tenths digits.",
+  "step": "Write 0.50 as 0.5. In the tenths column 4 is smaller than 5, so borrow one unit first."
+ },
+ "g_mental_maths_sprint_0077": {
+  "nudge": "Pad 6.9 to two decimal places before subtracting.",
+  "step": "Write 6.9 as 6.90 and start in the hundredths column."
+ },
+ "g_mental_maths_sprint_0078": {
+  "nudge": "Write 0.50 as 0.5 before subtracting.",
+  "step": "Write 0.50 as 0.5. Subtract the tenths first, then the units."
+ },
+ "g_mental_maths_sprint_0079": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Take 2 from the units digit 7. Keep the decimal part unchanged."
+ },
+ "g_mental_maths_sprint_0080": {
+  "nudge": "Write 1.50 as 1.5 so the tenths line up.",
+  "step": "Write 1.50 as 1.5. Subtract the units first, then the tenths."
+ },
+ "g_mental_maths_sprint_0081": {
+  "nudge": "Only the units digit is affected by a 5 subtraction here.",
+  "step": "Subtract 5 from the units digit 5 first. Then check what the tens digit becomes."
+ },
+ "g_mental_maths_sprint_0082": {
+  "nudge": "Add 3 to 27 to reach a round number first.",
+  "step": "Add 3 to 27 to reach 30. Then add the rest of the 8."
+ },
+ "g_mental_maths_sprint_0083": {
+  "nudge": "Take 10 away first, then correct for the extra you removed.",
+  "step": "Take 10 from 30 to reach 20. Then add back the 2 you took too many."
+ },
+ "g_mental_maths_sprint_0084": {
+  "nudge": "Adding 9 is adding 10 and then subtracting 1.",
+  "step": "Add 10 to 34 first, then take 1 away from the result."
+ },
+ "g_mental_maths_sprint_0085": {
+  "nudge": "Add 1 to 39 to reach a round number first.",
+  "step": "Add 1 to 39 to reach 40. Then add the remaining 4 of the 5."
+ },
+ "g_mental_maths_sprint_0086": {
+  "nudge": "Take 3 from 43 to reach a round number first.",
+  "step": "Take 3 from 43 to reach 40. Then subtract the rest of the 5 from 40."
+ },
+ "g_mental_maths_sprint_0087": {
+  "nudge": "Add 4 to 46 to reach a round number first.",
+  "step": "Add 4 to 46 to reach 50. Then add the remaining 3 of the 7."
+ },
+ "g_mental_maths_sprint_0088": {
+  "nudge": "Count back from 49 in small steps and keep track of the remaining steps.",
+  "step": "Take 1 from 49 to reach 48. Then count how many of the 4 are still left to take away."
+ },
+ "g_mental_maths_sprint_0089": {
+  "nudge": "Only the units digit is affected by subtracting 2.",
+  "step": "Take 2 from the units digit 6. Keep the tens digit unchanged."
+ },
+ "g_mental_maths_sprint_0090": {
+  "nudge": "Add 1 to 59 to reach a round number first.",
+  "step": "Add 1 to 59 to reach 60. Then add the rest of the 5."
+ },
+ "g_mental_maths_sprint_0091": {
+  "nudge": "Subtract 9 as subtracting 10 and then adding 1 back.",
+  "step": "Subtract 10 from 61 first, then add 1 back to the result."
+ },
+ "g_mental_maths_sprint_0092": {
+  "nudge": "Adding 9 is adding 10 and then subtracting 1.",
+  "step": "Add 10 to 64 first, then take 1 away from the result."
+ },
+ "g_mental_maths_sprint_0093": {
+  "nudge": "Add 1 to 69 to reach a round number first.",
+  "step": "Add 1 to 69 to reach 70. Then add the remaining 2 of the 3."
+ },
+ "g_mental_maths_sprint_0094": {
+  "nudge": "Take 2 from 72 to reach a round number first.",
+  "step": "Take 2 from 72 to reach 70. Then take the remaining 6 from 70."
+ },
+ "g_mental_maths_sprint_0095": {
+  "nudge": "Adding 2 to the units digit 6 may or may not reach the next ten.",
+  "step": "Add 2 to the units digit 6. Check whether the total reaches ten, and carry if it does."
+ },
+ "g_mental_maths_sprint_0096": {
+  "nudge": "Take 8 from 78 first to reach a round number, then correct.",
+  "step": "Take 8 from 78 to reach 70. Then add back the 3 you removed too many."
+ },
+ "g_mental_maths_sprint_0097": {
+  "nudge": "Think of 25 as one quarter of 100.",
+  "step": "Think of 25 as one quarter of 100 and multiply that quarter by 4."
+ },
+ "g_mental_maths_sprint_0098": {
+  "nudge": "Split 15 into 10 and 5 before multiplying by 27.",
+  "step": "Find $27 \\times 10$ first, then $27 \\times 5$ as half of $27 \\times 10$. Add the two products."
+ },
+ "g_mental_maths_sprint_0099": {
+  "nudge": "Split 155 into parts that 5 divides evenly.",
+  "step": "Write $155 = 150 + 5$. Divide 150 by 5 first, then divide 5 by 5, and add the two quotients."
+ },
+ "g_mental_maths_sprint_0100": {
+  "nudge": "Split 34 into a tens part and a units part before multiplying by 7.",
+  "step": "Write $34 = 30 + 4$. Multiply each part by 7 separately, then add the two products."
+ },
+ "g_mental_maths_sprint_0101": {
+  "nudge": "Find how many 7s fit into 28 first, then use the zero.",
+  "step": "Find how many 7s fit into 28 first. Then account for the extra zero in 280."
+ },
+ "g_mental_maths_sprint_0102": {
+  "nudge": "Multiplying by 5 is half of multiplying by 10.",
+  "step": "Find $43 \\times 10$ first, then halve that product."
+ },
+ "g_mental_maths_sprint_0103": {
+  "nudge": "Split 12 into 10 and 2 before multiplying by 46.",
+  "step": "Find $46 \\times 10$ first, then $46 \\times 2$. Add the two products."
+ },
+ "g_mental_maths_sprint_0104": {
+  "nudge": "Dividing by 5 is the same as doubling and then dividing by 10.",
+  "step": "Divide 250 by 10 first, then double that result."
+ },
+ "g_mental_maths_sprint_0105": {
+  "nudge": "Write 17 as 20 minus 3 before multiplying by 56.",
+  "step": "Find $56 \\times 20$ first, then subtract $3 \\times 56$ from that product."
+ },
+ "g_mental_maths_sprint_0106": {
+  "nudge": "Dividing by 8 is the same as halving three times.",
+  "step": "Halve 464 once to get the first half. Keep halving until you have divided by 8."
+ },
+ "g_mental_maths_sprint_0107": {
+  "nudge": "Multiply 6 by 5 first, then put back the zero from 60.",
+  "step": "Work out $6 \\times 5$ first, then restore the zero from 60 to scale the answer."
+ },
+ "g_mental_maths_sprint_0108": {
+  "nudge": "Split 17 into 10 and 7 before multiplying by 65.",
+  "step": "Find $65 \\times 10$ first, then $65 \\times 7$ as $60 \\times 7$ plus $5 \\times 7$."
+ },
+ "g_mental_maths_sprint_0109": {
+  "nudge": "Write 69 as 70 minus 1 so you can use a round number.",
+  "step": "Multiply 70 by 7 first, then subtract one 7 from that product."
+ },
+ "g_mental_maths_sprint_0110": {
+  "nudge": "Split 13 into 10 and 3 before multiplying by 72.",
+  "step": "Find $72 \\times 10$ first, then $72 \\times 3$. Add the two products."
+ },
+ "g_mental_maths_sprint_0111": {
+  "nudge": "Split 616 into parts that 8 divides evenly.",
+  "step": "Write $616 = 560 + 56$. Divide 560 by 8 first, then divide 56 by 8 and add the two quotients."
+ },
+ "g_mental_maths_sprint_0112": {
+  "nudge": "Multiply 8 by 7 first, then put back the zero from 80.",
+  "step": "Work out $8 \\times 7$ first, then restore the zero from 80 to scale the answer."
+ },
+ "g_mental_maths_sprint_0113": {
+  "nudge": "Split 14 into 10 and 4 before multiplying by 26.",
+  "step": "Find $26 \\times 10$ first, then $26 \\times 4$ by doubling twice. Subtract 40 and divide by 10."
+ }
+}
