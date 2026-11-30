@@ -13,6 +13,7 @@ import { COLOURS, setAccent, theme } from './theme'
 import { useMvp } from '@/mvp/edition'
 import { PROOF4 } from '@/mvp/proof4'
 import DataToggle from '@/mvp/DataToggle'
+import Rewards from '@/mvp/Rewards'
 import { Heatmap, Memory, Reads, Settings, SOURCES, ThinksYouKnow } from '@/mvp/YouMore'
 
 type Know = { k: string; v: string; i: string; c: string }
@@ -33,7 +34,7 @@ export default function YouScreen() {
   const [knows, setKnows] = useState(knowsFor)
   /* /mvp: one question per view, like the Board. What I know is first because it's what the student can correct. */
   /* /mvp (PRD v2 §3.14): what Plux thinks you know comes first, then your proof, what it keeps, and settings. */
-  const [part, setPart] = useState<'think' | 'proof' | 'keep' | 'settings' | 'know'>(mvp ? 'think' : 'know')
+  const [part, setPart] = useState<'think' | 'proof' | 'keep' | 'stamps' | 'settings' | 'know'>(mvp ? 'think' : 'know')
   const show = (k: typeof part) => !mvp || part === k
   const key = `${journey.personaId}|${persona().aim}`
   const seen = useRef(key)
@@ -111,6 +112,7 @@ export default function YouScreen() {
                 { id: 'think', label: 'What you know' },
                 { id: 'proof', label: 'Your proof' },
                 { id: 'keep', label: 'What I keep' },
+                { id: 'stamps', label: 'Stamps and chalk' },
                 { id: 'settings', label: 'Settings' }
               ]}
               value={part}
@@ -182,6 +184,7 @@ export default function YouScreen() {
         </div>
         </>
         )}
+        {mvp && part === 'stamps' && <Rewards />}
         {mvp && part === 'settings' && <Settings />}
         {mvp && <DataToggle />}
       </section>

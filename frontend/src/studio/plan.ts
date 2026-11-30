@@ -421,42 +421,42 @@ export const PLACES: Place[] = [
       {
         "id": "you-what-plux-thinks-you-know",
         "name": "What Plux thinks you know",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "YOU-10, R-221",
-        "lacking": "\"What I know about you\" and \"Correct this\" exist. Needs the four proof words, why (\"2 passes, last 18 days ago\"), \"That's wrong\" starting a 60-second check",
-        "pri": "D1"
+        "lacking": "Four proof words with the why line, \"That's wrong\" opening a 60-second check",
+        "pri": "—"
       },
       {
         "id": "you-what-plux-knows-memory",
         "name": "What Plux knows (memory)",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "KNW-33, KNW-34, YOU-12, R-305",
-        "lacking": "\"What I've noticed\" exists. Needs sections, source line per row, Edit, Forget, Keep, Pick-ups and Memory switches, Forget everything with its one confirmation, the empty state",
-        "pri": "D1"
+        "lacking": "Sections, a source line per row, Edit, Forget, Keep, Pick-ups and Memory switches, Forget everything with one confirmation, the empty state",
+        "pri": "—"
       },
       {
         "id": "you-stamp-book-chalk-tiers-shop",
         "name": "Stamp book, chalk tiers, shop",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "ECO-02, ECO-11, ECO-12, R-194",
-        "lacking": "Stamps, tiers, wallet, shop with limits",
-        "pri": "D2"
+        "lacking": "You → Stamps and chalk: the tier from the lifetime total (100 × n², stars past 10), the stamp book with counts (Board and Game stamps collect into it), the shop with its limits; spending never lowers the tier. Kept across reloads",
+        "pri": "—"
       },
       {
         "id": "you-sure-and-right-solo-rate",
         "name": "Sure and right, solo rate",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "DLY-06, AIR-05, R-033, R-127",
-        "lacking": "Two small reads after enough data",
-        "pri": "D0 (R-033)"
+        "lacking": "Two rings on Your proof, waiting until 20 sure answers and 5 solo tries",
+        "pri": "—"
       },
       {
         "id": "you-settings",
         "name": "Settings",
-        "status": "Partial",
-        "rows": "PLX-09, MDL-01 to MDL-04, R-046",
-        "lacking": "Tone exists (VoicePick). Needs Quick, Balanced, Deep with a speed hint; model menu only when more than one model; language",
-        "pri": "D0 (R-046)"
+        "status": "Exists",
+        "rows": "PLX-09, MDL-01 to MDL-04, LANG-01, R-046",
+        "lacking": "Quick, Balanced, Deep with a speed hint and the chat-only line; the model menu only with more than one model; the conversation language (English, Hinglish, Hindi) with teaching kept English; tone",
+        "pri": "—"
       }
     ]
   },

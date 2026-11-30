@@ -31,6 +31,7 @@ import { isCached, loadScene, prewarm, type Generate, type Loaded } from '@/scen
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
 import { isSaved, notebook, saveLine, saveScene } from '@/mvp/notebook'
+import { collect } from '@/mvp/economy'
 import { useTrack } from './store'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
@@ -635,6 +636,8 @@ function createBoard(mvp = false) {
     const proven = meetsBar(evidenceFor(sc().card))
     if (proven) add({ tier: 1, title: `${sc().title}: proven on the Board`, why: `Two strong passes, one an unseen one done alone.${got ? ` +${got} points.` : ''}`, source: 'The Board', state: 'applied' })
     S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got, stamp: stampFor(S.sEvidence, proven, claimed, proven && was !== 'proven' && was !== 'fading') }
+    /* ECO-11: the stamp also goes in the stamp book on You */
+    if (S.sResult.stamp) collect(S.sResult.stamp)
     S.earned = got
     if (got) {
       S.gain = `+${got}`

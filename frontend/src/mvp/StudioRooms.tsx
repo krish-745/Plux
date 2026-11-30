@@ -12,6 +12,7 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { addResult } from './arena'
+import { collect } from './economy'
 import { record } from './evidence'
 import { log } from './log'
 import { notebook } from './notebook'
@@ -144,8 +145,11 @@ function Game() {
   const [before, setBefore] = useState<typeof ghost.best>(null)
   const at = picks.length
   const finish = (p: (number | null)[]) => {
+    const now = sprintScore(items, p)
     setBefore(ghost.best)
-    keepBest(sprintScore(items, p), log.today)
+    /* ECO-11: past your own best (never on the first run, which has no ghost to beat) */
+    if (ghost.best && now.score > ghost.best.score) collect('Beat your ghost')
+    keepBest(now, log.today)
     setPhase('done')
   }
   useEffect(() => {
