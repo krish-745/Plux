@@ -5,7 +5,7 @@
  * answers and says so (R-012, R-271, PRN-12).
  */
 import Icon from '@/base/Icon'
-import { MascotIcon } from '@/base/Icon'
+import { ModelDown, NotPossible, OverCap } from '@/base/ds/States'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { approve, decline, find, log, NOT_THIS } from './log'
@@ -94,17 +94,16 @@ function Answer({ t, s, onAsk, onSurface }: { t: Extract<Turn, { kind: 'reply' }
   const state = !c || c.state === 'proposed' ? 'open' : c.state === 'approved' ? 'approved' : c.state === 'undone' ? 'undone' : 'declined'
   return (
     <>
-      {t.plain && (
-        <p className="fa-plain" role="status">
-          <span className="an-chip">Plain mode</span> The model isn’t answering. This comes from your plan, not a guess.
-        </p>
-      )}
       {s.phase !== 'words' && !onSurface && (
         <p className="fa-tool" role="status">
           <span className="ui-status" data-state="working" aria-hidden="true" />
           {s.phase === 'slow' ? 'Slower than usual. Still on it.' : (t.tool?.doing ?? 'Thinking it through')}
         </p>
       )}
+      {t.plain ? (
+        /* R-012, PRN-12: the model isn't answering, so code does, and says so (Lustre's state). */
+        <ModelDown reply={r.text} />
+      ) : (
       <p className="mv-reply-text fa-stream" aria-live="polite">
         {s.parts.slice(0, s.n).map((p, i) => (
           <span key={i} className="fa-sent">
@@ -112,6 +111,7 @@ function Answer({ t, s, onAsk, onSurface }: { t: Extract<Turn, { kind: 'reply' }
           </span>
         ))}
       </p>
+      )}
 
       {s.done && (
         <div className="fa-made">
@@ -189,30 +189,13 @@ function Answer({ t, s, onAsk, onSurface }: { t: Extract<Turn, { kind: 'reply' }
 /** R-011: what was asked, the rule that blocks it, and the nearest option with what it gives up. */
 function Blocked({ t }: { t: Extract<Turn, { kind: 'blocked' }> }) {
   const [taken, setTaken] = useState(false)
-  return (
-    <>
-      <p className="mv-reply-text">{t.text}</p>
-      <div className="fa-rule">
-        <span className="an-chip">Rule {t.rule.id}</span>
-        <b>{t.rule.t}</b>
-        <small>{t.rule.source}</small>
-      </div>
-      <div className="fa-near">
-        <span className="an-eyebrow">Nearest option</span>
-        <b>{t.nearest.charAt(0).toUpperCase() + t.nearest.slice(1)}</b>
-        {t.gives && <p>{t.gives}</p>}
-        {taken ? (
-          <span className="ui-status" data-state="done" role="status">
-            Proposed. It waits on Today for your yes.
-          </span>
-        ) : (
-          <button type="button" className="pill small accent" onClick={() => (takeNearest(t), setTaken(true))}>
-            Propose this
-          </button>
-        )}
-      </div>
-    </>
-  )
+  if (taken)
+    return (
+      <span className="ui-status" data-state="done" role="status">
+        Proposed. It waits on Today for your yes.
+      </span>
+    )
+  return <NotPossible rule={`${t.rule.t} (Rule ${t.rule.id}).`} option={t.nearest.charAt(0).toUpperCase() + t.nearest.slice(1)} cost={t.gives || 'nothing else'} onTake={() => (takeNearest(t), setTaken(true))} />
 }
 
 /** Quick capture: filed by code, with Undo. Costs no words, so it works on a capped day too. */
@@ -243,16 +226,5 @@ function Captured({ t }: { t: Extract<Turn, { kind: 'captured' }> }) {
 
 /** R-271: the day's words are spent. The plan, cards and notes still work, because none of them wait on a model. */
 function Capped() {
-  return (
-    <div className="fa-capped">
-      <MascotIcon size={28} className="an-plux" />
-      <div>
-        <p className="mv-reply-text">Out of words for today. Your plan still works. Open it?</p>
-        <small>Notes still save. Words come back tomorrow morning.</small>
-      </div>
-      <a className="pill small accent" href="#map">
-        Open your plan
-      </a>
-    </div>
-  )
+  return <OverCap look="reply" onOpen={() => (location.hash = 'map')} />
 }
