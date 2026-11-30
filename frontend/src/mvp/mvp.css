@@ -458,7 +458,8 @@
 .mv-topnav { --rest: 300px; position: absolute; left: 50%; top: 50%; translate: calc(var(--rest) / -2) -50%; }
 .mv-topnav[data-ready] { transition: translate 260ms var(--ease-settle); }
 .mv-topnav ul { display: flex; align-items: center; gap: 2px; height: 48px; margin: 0; padding: 3px; list-style: none; border-radius: 80px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
-[data-look='ascii'] .mv-topnav ul { border-color: var(--quiet-line); background: var(--quiet-fill); box-shadow: none; }
+/* No outline: the bar is a piece of matte card stock lifted off the page, and its edge is where its shadow starts. */
+[data-look='ascii'] .mv-topnav ul { border-color: transparent; background: color-mix(in srgb, var(--stock) 82%, transparent); box-shadow: 0 1px 2px rgb(0 0 0 / 0.28), 0 10px 26px -10px rgb(0 0 0 / 0.65); }
 .mv-topnav a { display: inline-flex; align-items: center; height: 40px; padding: 0 10px; border-radius: 80px; color: var(--icon); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, scale 150ms var(--ease-settle); }
 .mv-topnav a svg { flex: none; transition: scale 240ms var(--ease-spring); }
 /* The name folds to nothing with a grid track, so the capsule's width follows it with no measuring. */
