@@ -11,6 +11,7 @@ import random
 from bank.common import write_items
 from bank.families.design_mcq.items_harder import ITEMS_HARDER
 from bank.families.design_mcq.items_laws import ITEMS_LAWS
+from bank.families.design_mcq.items_gaps import ITEMS_GAPS
 
 W3C = 'Copyright (c) World Wide Web Consortium. https://www.w3.org/copyright/document-license-2023/'
 BASE = 'https://www.w3.org/WAI/WCAG22/Understanding/'
@@ -289,6 +290,7 @@ HARDER = [
 ITEMS.extend(HARDER)
 ITEMS.extend(ITEMS_LAWS)
 ITEMS.extend(ITEMS_HARDER)
+ITEMS.extend(ITEMS_GAPS)
 
 
 def generate(seed=0):

@@ -145,3 +145,16 @@ kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider
 ..................................................................       [100%]
 66 passed in 1.19s
 ```
+
+---
+
+# Design MCQ spread gaps: three rounds
+
+Added **75** original items in three batches of 25, expanding the family from 159 to **234** items. The baseline had **52** skill-band gaps across the 20 long-tail skills listed in the earlier design MCQ table above. After the additions, `check_spread` reports **4** gaps:
+
+- `des_visual_hierarchy_contrast`: medium 1/2.
+- `des_visual_hierarchy_proximity`: easy 1/2, medium 0/2, hard 0/2.
+
+At seed 0, difficulty bands are 92 easy, 71 medium and 71 hard; answer positions are A 53, B 57, C 55 and D 69. The generator test asserts the exact remaining gaps.
+
+Verification: `kb\.venv\Scripts\python.exe -m bank.families.design_mcq.gen` and `kb\.venv\Scripts\python.exe -m pytest -q bank -p no:cacheprovider` completed successfully (84 passed). No network or model API calls were used; source pages were not independently rechecked during this round.
