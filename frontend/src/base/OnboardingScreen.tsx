@@ -14,9 +14,17 @@ import { reveal } from './reveal'
 import { useTrack } from './store'
 import { useMvp } from '@/mvp/edition'
 import { JOURNEYS, prefs, type JourneyId, type Voice } from '@/mvp/prefs'
+import TeachJunior, { type Taught } from '@/mvp/onboarding/TeachJunior'
+import RapidFire from '@/mvp/onboarding/RapidFire'
+import type { Answer } from '@/mvp/onboarding/bank'
 
 const STEPS = ['meet', 'who', 'goal', 'sharpen', 'background', 'claim', 'check', 'time', 'voice', 'reveal'] as const
 const SECTION_ENDS = [3, 7, 10]
+/* /mvp (LOOP-23, LOOP-20, R-197): the teach-a-junior opener comes right after the consent step, so a first proof lands
+   before the goal question; rapid fire takes the check's place. Three sections still: you, your goal, your week. */
+const MVP_STEPS = ['meet', 'who', 'teach', 'goal', 'sharpen', 'background', 'claim', 'rapid', 'time', 'voice', 'reveal'] as const
+const MVP_SECTION_ENDS = [4, 8, 11]
+type StepId = (typeof STEPS)[number] | (typeof MVP_STEPS)[number]
 const GOALS: { id: PersonaId; art: string; t: string; s: string; prev: string[] }[] = [
   { id: 'sde', art: 'code', t: 'Software engineer', s: 'Placements, backend, product companies', prev: ['Search trees', 'Databases', 'Mock rounds'] },
   { id: 'pm', art: 'sprout', t: 'Product or founder', s: 'Build something people actually want', prev: ['Customer interviews', 'Metrics', 'Pitching'] }
@@ -27,6 +35,7 @@ const EXAMPLES_OF: Record<PersonaId, string[]> = {
 }
 const CLAIMS_OF: Record<PersonaId, string[]> = { sde: ['arrays', 'recursion', 'bst', 'sched', 'sql'], pm: ['problem', 'interviews', 'metrics', 'proto', 'pitch'] }
 const skillOf = (id: string) => Object.values(PERSONAS).flatMap((p) => p.branches).flatMap((b) => b.skills).find((x) => x.id === id)!
+const skillOfMaybe = (id: string) => Object.values(PERSONAS).flatMap((p) => p.branches).flatMap((b) => b.skills).some((x) => x.id === id)
 const BRANCHES = ['Computer Science', 'Electronics', 'Mechanical', 'Chemical', 'Civil', 'Other']
 const YEARS = ['1st year', '2nd year', '3rd year', '4th year']
 const ELECTIVES = ['None', '1', '2', '3 or more']
@@ -70,10 +79,10 @@ const TIMES = [
   { id: 'A proper sit-down', line: 'An hour or more', art: 'lamp', mood: 'proven' as MoodId }
 ]
 /** These steps drop the card: big tiles straight on the sky, Continue right under them. */
-const OPEN = ['goal', 'background', 'claim', 'time', 'check']
+const OPEN = ['goal', 'background', 'claim', 'time', 'check', 'teach', 'rapid']
 /** What it looks like while each step is up. */
-const STEP_MOOD: Partial<Record<(typeof STEPS)[number], MoodId>> = { who: 'listening', goal: 'asking', sharpen: 'asking', background: 'listening', claim: 'asking', check: 'asking' }
-const MISSING: Record<string, string> = { who: 'Tick both to carry on', goal: 'Pick one', background: 'Pick your branch and year', voice: 'Pick how I should sound', time: 'Pick a time and your electives', check: 'Pick an answer. “Don’t know” counts', sharpen: 'Answer the last one first', reveal: 'Nearly there' }
+const STEP_MOOD: Partial<Record<StepId, MoodId>> = { who: 'listening', goal: 'asking', sharpen: 'asking', background: 'listening', claim: 'asking', check: 'asking', teach: 'asking', rapid: 'asking' }
+const MISSING: Record<string, string> = { who: 'Tick both to carry on', goal: 'Pick one', background: 'Pick your branch and year', voice: 'Pick how I should sound', time: 'Pick a time and your electives', check: 'Pick an answer. “Don’t know” counts', sharpen: 'Answer the last one first', reveal: 'Nearly there', teach: 'Pick a topic, or Nothing yet', rapid: 'Answer this one first' }
 const VOICE_MOOD: Record<string, MoodId> = { Warm: 'right', Crisp: 'listening', Strict: 'strict' }
 const MEET = ['Stuck on a problem? Show me.', "I'll explain it another way until it clicks.", 'And you can just talk to me, any time.']
 /* Small flat objects drifting round the card. */
@@ -86,7 +95,12 @@ export default function OnboardingScreen() {
   useTrack(journey, prefs)
   const mvp = useMvp()
   const [at, setAt] = useState(0)
-  const step = STEPS[at]!
+  const steps: readonly StepId[] = mvp ? MVP_STEPS : STEPS
+  const ends = mvp ? MVP_SECTION_ENDS : SECTION_ENDS
+  const step = steps[at]!
+  /* /mvp: what the opener proved, and whether rapid fire has stopped */
+  const [taught, setTaught] = useState<Taught | null>(null)
+  const [fired, setFired] = useState(false)
   const [dir, setDir] = useState(1)
 
   const guide = useRef<GuideHandle>(null)
@@ -152,7 +166,7 @@ export default function OnboardingScreen() {
   const [revealAt, setRevealAt] = useState(0)
   const open = OPEN.includes(step)
   const called = name.trim() || 'Riya'
-  const rise = 0.22 + (at / (STEPS.length - 1)) * 0.78
+  const rise = 0.22 + (at / (steps.length - 1)) * 0.78
   const shownExample = examples[fits.length] ?? null
 
   const ready = (() => {
@@ -165,6 +179,8 @@ export default function OnboardingScreen() {
       case 'time': return !!time && !!electives
       case 'check': return !!answer && (answer === DONT || !!sure)
       case 'reveal': return revealAt >= REVEAL_STEPS.length
+      case 'teach': return !!taught
+      case 'rapid': return fired
       default: return true
     }
   })()
@@ -175,7 +191,7 @@ export default function OnboardingScreen() {
   })()
   const fill = (() => {
     let start = 0
-    return SECTION_ENDS.map((end) => {
+    return ends.map((end) => {
       const v = Math.max(0, Math.min(1, (at + 1 - start) / (end - start)))
       start = end
       return v
@@ -190,7 +206,7 @@ export default function OnboardingScreen() {
 
   function go(d: number) {
     setDir(d)
-    setAt((a) => Math.max(0, Math.min(STEPS.length - 1, a + d)))
+    setAt((a) => Math.max(0, Math.min(steps.length - 1, a + d)))
   }
   function next() {
     if (!ready) {
@@ -200,6 +216,8 @@ export default function OnboardingScreen() {
     }
     if (step === 'reveal') {
       dealt.forEach((d) => d.note !== 'Not tested yet' && setProof(d.skill.id, d.proof, d.note))
+      /* the opener's card, when the goal has it: a proof stands, Beginner evidence is In progress */
+      if (taught?.card && taught.outcome.word !== 'Not started' && skillOfMaybe(taught.card)) setProof(taught.card, taught.outcome.word === 'Proven' ? 'proven' : 'practising', taught.outcome.ev)
       location.hash = 'today'
     } else if (step === 'check' && !results.length) recordAnswer()
     else {
@@ -292,6 +310,9 @@ export default function OnboardingScreen() {
     wrap.current?.classList.remove('is-error')
     shaker.current?.classList.remove('is-error')
     guide.current?.react('perk')
+    /* a step entered again starts over, so Continue waits for its own answers */
+    if (step === 'teach') setTaught(null)
+    if (step === 'rapid') setFired(false)
     if (step !== 'reveal') return
     setRevealAt(0)
     let n = 0
@@ -361,11 +382,31 @@ export default function OnboardingScreen() {
             <main key={step} className={cx('float-body', `at-${step}`)}>
               {step === 'meet' ? (
                 <>
-                  <h1>Meet your professor.</h1>
+                  <h1>{mvp ? 'Hi, I’m Plux.' : 'Meet your professor.'}</h1>
                   <p className="meet-line">
                     <Stream text={line} />
                   </p>
+                  {/* PLX-01, R-041: a fixed line, not one of the lines that stream past */}
+                  {mvp && (
+                    <p className="ob-ai" data-req="PLX-01">
+                      <span className="ob-ai-tag">AI</span>
+                      Plux is an AI, not a person. It can be wrong, so it shows its working.
+                    </p>
+                  )}
                 </>
+              ) : step === 'teach' ? (
+                <TeachJunior onDone={setTaught} feel={(m) => guide.current?.feel(m)} look={(el) => guide.current?.lookAt(el)} />
+              ) : step === 'rapid' ? (
+                <RapidFire
+                  goal={goal || 'sde'}
+                  tested={taught?.card}
+                  feel={(m) => guide.current?.feel(m)}
+                  look={(el) => guide.current?.lookAt(el)}
+                  onDone={(a: Answer[]) => {
+                    setResults(a.map((x) => ({ q: x.q, right: x.pick === x.q.right, guess: false })))
+                    setFired(true)
+                  }}
+                />
               ) : step === 'who' ? (
                 <>
                   <div ref={reveal} className="t-stagger">

@@ -26,9 +26,9 @@ These cut across every place. Fix them first, or every screen below needs rework
 
 | View | Status | Rows | What's lacking | Pri |
 | --- | --- | --- | --- | --- |
-| Hello, AI disclosure | Partial | PLX-01, R-041 | "Meet your professor" exists; no fixed "Plux is an AI" line; still says professor | D0 |
-| Teach-a-junior opener and test-out | Missing | LOOP-23, R-021 | The first screen after hello. 3-question test-out on the named topic, first proof under 3 min. Needs a "claim nothing" path to a micro-lesson | **D0** |
-| Rapid fire | Partial | LOOP-20, LOOP-21, R-020 | `check` step has 2 questions. Needs 3 to 8, early stop, no score shown, voice or text, a "found one gap" moment | **D0** |
+| Hello, AI disclosure | Exists | PLX-01, R-041 | Built 2026-11-30: "Hi, I'm Plux." and a fixed line under the streamed ones, "Plux is an AI, not a person. It can be wrong, so it shows its working." Wording waits on the lead's sign-off | D0 |
+| Teach-a-junior opener and test-out | Exists | LOOP-23, R-021 | Built 2026-11-30 (src/mvp/onboarding): after consent, six topics or "Nothing yet"; 3 questions, no marks mid-way; the earned card turns on a tap and says the time code measured. 3 of 3 proves at Intermediate (bank.ts outcomeOf). Nothing yet teaches arrays in a minute, then one question | **D0** |
+| Rapid fire | Exists (text only) | LOOP-20, LOOP-21, R-020 | Built 2026-11-30: up to 7 or 8 questions, highest weight first; stops at the first gap after 3; a strip of cells, no score; the gap card is dealt with "Found one gap". Voice answers wait on the voice spike (an egress-free speech engine) | **D0** |
 | Goal pick, "Not sure yet" | Partial | YAP-01 | Goal tiles exist. "Not sure yet" must open Just talk and end in 2 or 3 trial journeys | D1 |
 | Interest vs evidence, fit band | Missing | IVE-01, R-022, R-340 | Side-by-side per goal, no fit score; "how much your courses cover" | D1 |
 | When-then moment, week target | Missing | WHEN-01, ECO-04, R-160 | Moment chips ("after dinner"), 2 to 7 proof-days a week | D2 |

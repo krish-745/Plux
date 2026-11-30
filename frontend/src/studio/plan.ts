@@ -29,25 +29,25 @@ export const PLACES: Place[] = [
       {
         "id": "onboarding-hello-ai-disclosure",
         "name": "Hello, AI disclosure",
-        "status": "Partial",
+        "status": "Exists",
         "rows": "PLX-01, R-041",
-        "lacking": "\"Meet your professor\" exists; no fixed \"Plux is an AI\" line; still says professor",
+        "lacking": "Built 2026-11-30: \"Hi, I'm Plux.\" and a fixed line under the streamed ones, \"Plux is an AI, not a person. It can be wrong, so it shows its working.\" Wording waits on the lead's sign-off",
         "pri": "D0"
       },
       {
         "id": "onboarding-teach-a-junior-opener-and-test-out",
         "name": "Teach-a-junior opener and test-out",
-        "status": "Missing",
+        "status": "Exists",
         "rows": "LOOP-23, R-021",
-        "lacking": "The first screen after hello. 3-question test-out on the named topic, first proof under 3 min. Needs a \"claim nothing\" path to a micro-lesson",
+        "lacking": "Built 2026-11-30 (src/mvp/onboarding): after consent, six topics or \"Nothing yet\"; 3 questions, no marks mid-way; the earned card turns on a tap and says the time code measured. 3 of 3 proves at Intermediate (bank.ts outcomeOf). Nothing yet teaches arrays in a minute, then one question",
         "pri": "D0"
       },
       {
         "id": "onboarding-rapid-fire",
         "name": "Rapid fire",
-        "status": "Partial",
+        "status": "Exists (text only)",
         "rows": "LOOP-20, LOOP-21, R-020",
-        "lacking": "check step has 2 questions. Needs 3 to 8, early stop, no score shown, voice or text, a \"found one gap\" moment",
+        "lacking": "Built 2026-11-30: up to 7 or 8 questions, highest weight first; stops at the first gap after 3; a strip of cells, no score; the gap card is dealt with \"Found one gap\". Voice answers wait on the voice spike (an egress-free speech engine)",
         "pri": "D0"
       },
       {

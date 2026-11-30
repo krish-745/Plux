@@ -1,0 +1,143 @@
+/*
+ * Onboarding on /mvp: the hello's AI line, the teach-a-junior opener and rapid fire (TeachJunior.tsx, RapidFire.tsx).
+ * Built on the onboarding's own open-step look (base.css: .ob-card.open, .pick, .sub) and the matte stock of
+ * look-ascii.css. Tokens from base.css (--em-*, --fs-*, --sp-*, --dur-*). Motion: transform and opacity, ease-out on
+ * enter, under 300 ms except the card turn (a once-only reveal the student does). Reduced motion keeps fades only.
+ */
+
+/* ---------- Hello: the fixed AI line (PLX-01). Quiet, but always there ---------- */
+.ob-ai { margin: var(--sp-5) auto 0; max-width: 300px; text-align: center; color: var(--em-3); font-size: var(--fs-meta); line-height: 1.4; text-wrap: balance; }
+.ob-ai-tag { display: inline-grid; place-items: center; height: 18px; margin-right: 6px; padding: 0 6px; vertical-align: 1px; border-radius: 6px; color: var(--em-2); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.18); }
+
+/* ---------- Step heights on the open stage ---------- */
+.ob-card.is-teach { --open-h: 468px; }
+.ob-card.is-rapid { --open-h: 476px; }
+@media (max-height: 820px) { .ob-card.is-teach { --open-h: 430px; } .ob-card.is-rapid { --open-h: 440px; } }
+
+.tj { display: grid; justify-items: center; gap: var(--sp-4); }
+.tj-head { display: grid; justify-items: center; gap: 0; }
+.tj .sub { margin-top: var(--sp-2); }
+
+/* ---------- The six topics: three across, the "Nothing yet" way out under them ---------- */
+.tj-topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(600px, 100%); margin-top: var(--sp-3); }
+.tj-topic.pick { min-height: 104px; gap: 10px; }
+.tj-topic .dim { --dim-a: var(--accent); }
+.tj-nothing { display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 10px 18px; border-radius: var(--r-chip); color: var(--em-2); font-weight: 700; transition: color var(--dur-tap) ease, background-color var(--dur-tap) ease, scale var(--dur-tap) var(--ease-out-strong); }
+.tj-nothing small { color: var(--em-3); font-weight: 500; font-size: var(--fs-meta); }
+.tj-nothing:active { scale: 0.96; }
+@media (hover: hover) and (pointer: fine) { .tj-nothing:hover { color: var(--em-1); background: rgb(var(--paper-rgb) / 0.05); } }
+
+/* ---------- Pips: where you are, never how you did ---------- */
+.tj-pips { display: inline-flex; align-items: center; gap: var(--sp-3); margin: 0; color: var(--em-3); font-size: var(--fs-meta); font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.tj-pip-row { display: inline-flex; gap: 5px; }
+.tj-pip-row i { width: 22px; height: 6px; border-radius: 6px; background: rgb(var(--paper-rgb) / 0.12); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.4); }
+.tj-pip-row i::after { content: ''; display: block; height: 100%; border-radius: inherit; background: var(--paper); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-swap) var(--ease-out-strong); }
+.tj-pip-row i[data-on]::after { transform: scaleX(1); }
+.tj-pip-row i[data-now] { background: rgb(var(--paper-rgb) / 0.22); }
+
+/* ---------- One question ---------- */
+.tj-q { display: grid; justify-items: center; gap: var(--sp-3); width: min(680px, 100%); animation: tj-in var(--dur-enter) var(--ease-out-strong) both; }
+.tj-lead { margin: 0; color: var(--em-3); font-size: var(--fs-meta); font-weight: 700; }
+.ob-card.open .tj-ask { margin: 0; max-width: 24em; font-size: clamp(26px, 2.3vw, 32px); line-height: 1.18; font-weight: 720; letter-spacing: -0.01em; text-wrap: balance; }
+.tj-code { margin: 2px 0 0; padding: 12px 22px; border-radius: 18px; background: var(--stock-sunk, var(--deep)); box-shadow: var(--sunk, inset 0 0 0 1px var(--line)); color: var(--em-1); text-align: left; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.tj-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: var(--sp-2); }
+.tj-opts.long { grid-template-columns: minmax(0, 1fr); width: min(460px, 100%); }
+.tj-opt.pick { position: relative; min-height: 76px; padding: 12px 16px; animation-delay: calc(var(--i, 0) * 30ms); }
+.tj-opts.long .tj-opt.pick { min-height: 56px; justify-items: start; text-align: left; padding-left: 48px; }
+.tj-opt kbd, .tj-dont kbd { font: 600 11px/1 var(--ui); color: var(--em-4); }
+.tj-opt kbd { position: absolute; top: 10px; left: 12px; }
+.tj-opts.long .tj-opt kbd { top: 50%; left: 18px; translate: 0 -50%; }
+.tj-opt.pick.on kbd { color: rgb(30 30 30 / 0.45); }
+.tj-opt.pick:disabled:not(.on) { opacity: 0.45; transition: opacity var(--dur-swap) ease; }
+.tj-opt.pick:disabled { cursor: default; transform: none; }
+.tj-dont { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 16px; border-radius: var(--r-chip); color: var(--em-3); font-size: 15px; font-weight: 700; transition: color var(--dur-tap) ease, background-color var(--dur-tap) ease, scale var(--dur-tap) var(--ease-out-strong); }
+.tj-dont:active:not(:disabled) { scale: 0.96; }
+.tj-dont.on { color: var(--ground); background: var(--paper); }
+.tj-dont:disabled:not(.on) { opacity: 0.4; }
+@media (hover: hover) and (pointer: fine) { .tj-dont:not(:disabled):hover { color: var(--em-1); background: rgb(var(--paper-rgb) / 0.05); } }
+:is(.tj-topic, .tj-opt, .tj-dont, .tj-nothing, .tj-card):focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+
+@keyframes tj-in { from { opacity: 0; transform: translateY(10px) scale(0.985); filter: blur(4px); } }
+
+/* ---------- Claim nothing: one idea, drawn, in under a minute ---------- */
+.tj-lesson { display: grid; justify-items: center; gap: var(--sp-3); margin-top: var(--sp-4); }
+.tj-lesson p { margin: 0; max-width: 30em; color: var(--em-2); font-size: 17px; line-height: 1.45; text-wrap: balance; }
+.tj-cells { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tj-cells li { display: grid; justify-items: center; gap: 6px; animation: tj-in var(--dur-enter) var(--ease-out-strong) both; animation-delay: calc(80ms + var(--i) * 70ms); }
+.tj-cells b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; font-size: 24px; font-weight: 720; font-variant-numeric: tabular-nums; background: linear-gradient(var(--stock-up, var(--row-up)), var(--stock-up, var(--row-up))) padding-box, var(--rim, none) border-box; border: 1px solid transparent; box-shadow: var(--raised, var(--glass-near)); }
+.tj-cells small { color: var(--em-3); font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* ---------- The earned card: face down until the student turns it ---------- */
+.tj-done { gap: var(--sp-5); padding-top: var(--sp-2); }
+.tj-card { position: relative; width: 236px; aspect-ratio: 3 / 4; border-radius: 22px; perspective: 1100px; cursor: pointer; }
+.tj-card.turned { cursor: default; }
+.tj-card-in { position: absolute; inset: 0; display: block; border-radius: inherit; transform-style: preserve-3d; transition: transform var(--dur-turn) var(--ease-out-strong); }
+.tj-card.turned .tj-card-in { transform: rotateY(180deg); }
+.tj-face { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: 10px; padding: 22px 18px; border-radius: inherit; border: 1px solid transparent; backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: center; box-shadow: var(--raised-hi, var(--glass-far)); }
+.tj-back { background: linear-gradient(var(--stock, var(--row)), var(--stock, var(--row))) padding-box, var(--rim, none) border-box; }
+.tj-back b { position: relative; font-size: 20px; font-weight: 720; }
+.tj-back small { position: relative; color: var(--em-2); font-size: var(--fs-meta); font-weight: 700; }
+/* the weave: the sky's glyphs, set in a block, the way a card back carries a pattern */
+.tj-weave { position: absolute; inset: 12px; border-radius: 14px; opacity: 0.5; background-image: radial-gradient(circle at 50% 50%, rgb(var(--paper-rgb) / 0.22) 1px, transparent 1.6px); background-size: 9px 9px; mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 38%, #000 70%); }
+.tj-front { transform: rotateY(180deg); gap: 8px; background: var(--paper); color: var(--ink-on-paper, #1a1612); --cut: var(--paper); }
+.tj-front .tj-art { display: grid; place-items: center; width: 88px; height: 88px; margin-bottom: 4px; border-radius: 22px; background: rgb(0 0 0 / 0.05); color: var(--ink-on-paper, #1a1612); }
+.tj-front .tj-art .dim { --dim-a: var(--sky-2); }
+.tj-name { font-size: 22px; font-weight: 750; letter-spacing: -0.01em; }
+.tj-word { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 750; }
+.tj-word i { padding: 3px 8px; border-radius: 6px; font-style: normal; font-size: 12px; font-weight: 750; letter-spacing: 0.02em; background: rgb(0 0 0 / 0.07); }
+.tj-card.proven .tj-word { color: #2f5a2a; }
+.tj-card.proven .tj-word i { background: color-mix(in srgb, var(--c-pis) 55%, transparent); color: #254b3a; }
+.tj-ev { color: rgb(26 22 18 / 0.62); font-size: 13px; line-height: 1.35; text-wrap: balance; }
+.tj-time { color: rgb(26 22 18 / 0.45); font: 600 12px/1 var(--ui); font-variant-numeric: tabular-nums; }
+/* After the turn, the word lands a beat later, like a stamp. */
+.tj-card.turned .tj-word { animation: tj-stamp 260ms var(--ease-out-strong) 300ms both; }
+@keyframes tj-stamp { from { opacity: 0; transform: scale(1.12); } }
+.tj-after { min-height: 28px; margin: 0; color: var(--em-1); font-size: 19px; font-weight: 650; text-wrap: balance; opacity: 0; transform: translateY(6px); transition: opacity var(--dur-enter) var(--ease-out-strong) 420ms, transform var(--dur-enter) var(--ease-out-strong) 420ms; }
+.tj-after.on { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .tj-card:not(.turned) .tj-card-in { transition: transform var(--dur-turn) var(--ease-out-strong); }
+  .tj-card:not(.turned):hover .tj-card-in { transform: rotateY(-8deg) translateY(-4px); }
+}
+.tj-card:not(.turned):active .tj-card-in { transform: scale(0.98); transition-duration: var(--dur-tap); }
+
+/* ---------- Rapid fire: the strip, then the gap ---------- */
+.rf { gap: var(--sp-3); }
+.rf-strip { display: flex; gap: 6px; margin: 0 0 var(--sp-1); padding: 0; list-style: none; }
+.rf-strip li { display: grid; place-items: center; width: 30px; height: 38px; border-radius: 9px; background: var(--stock-sunk, var(--deep)); box-shadow: var(--sunk, inset 0 0 0 1px var(--line)); color: var(--em-4); font: 700 15px/1 ui-monospace, SFMono-Regular, Menlo, monospace; transition: opacity var(--dur-swap) ease, color var(--dur-swap) ease; }
+.rf-strip li[data-state='in'] { color: var(--em-1); }
+.rf-strip li[data-state='in'] span { animation: rf-land var(--dur-swap) var(--ease-out-strong) both; }
+.rf-strip li[data-state='now'] { color: var(--em-2); }
+.rf-strip li[data-state='now'] span { animation: rf-blink 1s steps(1) infinite; }
+.rf-strip li[data-state='skip'] { opacity: 0.35; }
+.rf-strip li[data-state='gap'] { color: var(--ground); background: var(--signal); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 0 22px var(--signal-soft); }
+.rf-strip li[data-state='gap'] span { animation: rf-land 320ms var(--ease-out-strong) both; }
+@keyframes rf-land { from { opacity: 0; transform: translateY(-6px) scale(1.2); } }
+@keyframes rf-blink { 50% { opacity: 0; } }
+.rf-rule { margin: 0; color: var(--em-3); font-size: var(--fs-meta); font-weight: 600; }
+
+.rf-found { display: flex; align-items: center; justify-content: center; gap: var(--sp-7); width: min(700px, 100%); margin-top: var(--sp-4); text-align: left; }
+.rf-found .rf-copy { flex: 0 1 380px; }
+.rf-card { flex: none; display: block; position: relative; width: 168px; aspect-ratio: 3 / 4; border-radius: 18px; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.7); animation: rf-deal 420ms var(--ease-out-strong) 120ms both; }
+.rf-card .sc { border-radius: 18px; }
+@keyframes rf-deal { from { opacity: 0; transform: translateY(18px) rotate(-4deg) scale(0.94); } }
+.rf-copy { display: grid; gap: var(--sp-2); animation: tj-in var(--dur-enter) var(--ease-out-strong) 220ms both; }
+.rf-copy.centre { flex-basis: auto; justify-items: center; text-align: center; }
+.ob-card.open .rf-copy h1 { font-size: clamp(30px, 2.6vw, 38px); }
+.ob-card.open .rf-copy .sub { margin-top: 0; }
+.rf-why { color: var(--em-3); font-size: var(--fs-meta); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tj-q, .tj-cells li, .rf-copy { animation-name: tj-fade; }
+  .rf-card { animation-name: tj-fade; }
+  .rf-strip li span { animation: none !important; }
+  .tj-card-in { transition: none; }
+  .tj-card .tj-face { transition: opacity 200ms ease; }
+  .tj-card.turned .tj-card-in { transform: none; }
+  .tj-card .tj-front { transform: none; opacity: 0; }
+  .tj-card.turned .tj-front { opacity: 1; }
+  .tj-card.turned .tj-back { opacity: 0; }
+  .tj-card.turned .tj-word { animation: none; }
+  .tj-after { transform: none; transition: opacity 200ms ease; }
+  .tj-card:not(.turned):hover .tj-card-in, .tj-card:not(.turned):active .tj-card-in { transform: none; }
+}
+@keyframes tj-fade { from { opacity: 0; } }
