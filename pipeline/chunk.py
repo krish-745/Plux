@@ -5,68 +5,16 @@ Reads work/03_clean/, writes work/04_chunks/<sha>.json for every notes file that
 Consecutive pages under the same heading are grouped and cut at ~600 words.
 Papers are not chunked here: the tagger marks where each question starts and link.py cuts them.
 """
-import json, re
+import json, re, sys
 from pathlib import Path
 from paths import SFX, WORK  # noqa: E402  work/<graph>/, see paths.py
 
 REPO = Path(__file__).resolve().parent.parent
 CLEAN = WORK / "03_clean"
 CHUNKS = WORK / f"04_chunks{SFX}"
-PAGE = re.compile(r"^<!-- page (\d+) -->$")
-HEADING = re.compile(r"^#{1,4}\s+\**(.+?)\**\s*$")
-MAX_WORDS = 600
-
-
-def pages_of(md):
-    pages, cur, n = [], [], 1
-    for line in md.splitlines():
-        if m := PAGE.match(line.strip()):
-            if cur:
-                pages.append((n, "\n".join(cur).strip()))
-            cur, n = [], int(m.group(1))
-        else:
-            cur.append(line)
-    if cur:
-        pages.append((n, "\n".join(cur).strip()))
-    return [p for p in pages if p[1]]
-
-
-def split_page(text):
-    """A single page over MAX_WORDS (a long text page, or a page of captions) is cut at its headings, packed up to MAX_WORDS."""
-    if len(text.split()) <= MAX_WORDS:
-        return [text]
-    blocks, cur = [], []
-    for line in text.splitlines():
-        if HEADING.match(line.strip()) and cur:
-            blocks.append("\n".join(cur))
-            cur = []
-        cur.append(line)
-    blocks.append("\n".join(cur))
-    out, acc = [], ""
-    for b in blocks:
-        if acc and len((acc + "\n" + b).split()) > MAX_WORDS:
-            out.append(acc)
-            acc = ""
-        acc = (acc + "\n" + b).strip("\n") if acc else b
-    out.append(acc)
-    return out
-
-
-def split_notes(pages):
-    chunks, cur = [], None
-    pages = [(n, part) for n, text in pages for part in split_page(text)]
-    for page_no, text in pages:
-        h = next((m.group(1).strip() for l in text.splitlines() if (m := HEADING.match(l.strip()))), None)
-        words = len(text.split())
-        new_topic = h and (cur is None or h.lower().rstrip(" -—:0123456789()") != cur["title"].lower().rstrip(" -—:0123456789()"))
-        if cur is None or (new_topic and cur["words"] > 40) or cur["words"] + words > MAX_WORDS:
-            cur = {"title": h or (cur["title"] if cur else "untitled"), "pages": [], "parts": [], "words": 0}
-            chunks.append(cur)
-        cur["pages"].append(page_no)
-        cur["parts"].append(text)
-        cur["words"] += words
-    return [{"pid": f"n{i}", "kind": "notes", "title": c["title"][:120], "pages": c["pages"],
-             "text": "\n\n".join(c["parts"])} for i, c in enumerate(chunks, 1)]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kb" / "src"))
+# pages_of and split_notes live in kb/src/kb/ingest/text.py, shared with live uploads
+from kb.ingest.text import HEADING, MAX_WORDS, pages_of, split_notes, split_page  # noqa: E402,F401
 
 
 def main():

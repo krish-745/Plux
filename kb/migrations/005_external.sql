@@ -3,7 +3,9 @@
 
 ALTER TABLE kg_nodes ADD COLUMN IF NOT EXISTS origin text;
 ALTER TABLE kg_nodes DROP CONSTRAINT IF EXISTS kg_nodes_origin_check;
-ALTER TABLE kg_nodes ADD CONSTRAINT kg_nodes_origin_check CHECK (origin IN ('internal', 'external'));
+-- 'upload' (live uploads, 015) is allowed here too: every migration re-runs on start, so this line must accept rows
+-- that later migrations allow
+ALTER TABLE kg_nodes ADD CONSTRAINT kg_nodes_origin_check CHECK (origin IN ('internal', 'external', 'upload'));
 ALTER TABLE kg_nodes DROP CONSTRAINT IF EXISTS kg_nodes_kind_check;
 ALTER TABLE kg_nodes ADD CONSTRAINT kg_nodes_kind_check
     CHECK (kind IN ('course', 'topic', 'skill', 'question', 'stem', 'note', 'goal', 'area', 'resource'));
