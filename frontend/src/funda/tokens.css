@@ -92,6 +92,18 @@
   --danger-rgb: 240 160 140;
 }
 
+/* The header's bare tiles (/mvp): places, streak and points. Built on base.css's paper and ground. */
+:root {
+  --tile: 44px;
+  --tile-r: 12px;
+  --tile-ink: rgb(var(--paper-rgb) / 0.56);
+  --tile-ink-meta: rgb(var(--paper-rgb) / 0.78);
+  --tile-ink-hi: var(--paper);
+  --tile-hover: rgb(var(--paper-rgb) / 0.06);
+  --tile-on: rgb(var(--paper-rgb) / 0.11);
+  --header-fade: linear-gradient(180deg, rgb(var(--ground-rgb) / 0.55), rgb(var(--ground-rgb) / 0));
+}
+
 /*
  * /mvp only: the brief's ease-out, and no ease-in. / keeps its curves exactly as they were.
  * --m-in stays a name so existing exits still resolve, but on /mvp it is the same ease-out, used at the exit time.

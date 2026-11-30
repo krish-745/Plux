@@ -1,5 +1,5 @@
 /** The tabs inside the floating bar: bold icon over a small bold label, one soft pill that slides. The bar around them belongs to TopBar, because it turns into the prompt. */
-import { useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import Icon from './Icon'
 import { useMvp } from '@/mvp/edition'
 
@@ -27,26 +27,13 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
     prev.current = at
   }
   /* /mvp's top nav: bare icon tiles centred in the header, the page you're on on a soft square. Pointing at (or tabbing
-     to) a tile widens it to show its name. The bar centres on its folded width (`--rest`, measured here), so a name only
-     ever grows to the right and the icon under the cursor never moves. The name stays in the DOM when folded, so it is
-     still the link's accessible name. */
-  const bar = useRef<HTMLUListElement>(null)
-  useLayoutEffect(() => {
-    if (!top) return
-    const ul = bar.current
-    if (!ul) return
-    const measure = () => {
-      const clips = [...ul.querySelectorAll<HTMLElement>('.mv-tn-label > span')]
-      ul.parentElement!.style.setProperty('--rest', `${ul.offsetWidth - clips.reduce((w, c) => w + c.offsetWidth, 0)}px`)
-      ul.parentElement!.dataset.ready = ''
-    }
-    measure()
-    document.fonts?.ready.then(measure)
-  }, [top, at])
+     to) a tile widens it to show its name. The bar stays centred on its live width (mvp.css: translate -50%), so as a
+     name grows the tiles on both sides move outward by the same amount; nothing here measures. The name stays in the
+     DOM when folded, so it is still the link's accessible name. */
   if (top)
     return (
       <nav className="mv-topnav" aria-label="Sections">
-        <ul ref={bar}>
+        <ul>
           {tabs.map((t) => (
             <li key={t.id}>
               <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>

@@ -453,58 +453,63 @@
 
 /* ── The header on /mvp: one line, nothing boxed. The mark on the left, the places in the middle, the streak and points
       on the right, all on the same 40px tiles. A soft fade behind it keeps it readable when a page scrolls under. ── */
-html[data-edition='mvp'] header.top { transition: padding-right 560ms var(--ease-settle); }
-html[data-edition='mvp'] header.top::before { content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(var(--ground-rgb) / 0.55), rgb(var(--ground-rgb) / 0)); }
+html[data-edition='mvp'] header.top { transition: padding-right var(--shell, 460ms) var(--m-out); }
+html[data-edition='mvp'] header.top::before { content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none; background: var(--header-fade); }
 
-/* The places: bare icon tiles, the page you're on on a soft square. Pointing at (or tabbing to) a tile widens it to show
-   its name. The bar centres on its folded width (--rest, measured in TabBar), so a name only grows to the right and the
-   icon under the cursor never moves; changing page re-centres it with one short glide. */
-.mv-topnav { --rest: 280px; position: absolute; left: 50%; top: 50%; translate: calc(var(--rest) / -2) -50%; }
-.mv-topnav[data-ready] { transition: translate 260ms var(--ease-settle); }
-.mv-topnav ul { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.mv-topnav a { display: inline-flex; align-items: center; height: 40px; padding: 0 10px; border-radius: 12px; color: rgb(var(--paper-rgb) / 0.56); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color 150ms ease, background-color 150ms ease, scale 150ms var(--ease-settle); }
-.mv-topnav a svg { flex: none; transition: scale 200ms var(--ease-settle); }
-/* The name folds to nothing with a grid track, so the tile's width follows it with no measuring. */
-.mv-tn-label { display: grid; grid-template-columns: 0fr; transition: grid-template-columns 150ms var(--ease-settle); }
-.mv-tn-label > span { min-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; filter: blur(2px); translate: -4px 0; transition: opacity 100ms ease, filter 100ms ease, translate 150ms var(--ease-settle); }
-/* The name's own box keeps its gap whether folded or not, so its width can be measured at rest. */
-.mv-tn-label > span > span { display: block; width: max-content; padding: 0 2px 0 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.1px; }
-/* Open: arriving is a touch slower than leaving, and the words land just after the room opens for them. */
-.mv-topnav a:focus-visible .mv-tn-label { grid-template-columns: 1fr; transition-duration: 220ms; }
-.mv-topnav a:focus-visible .mv-tn-label > span { opacity: 1; filter: none; translate: 0 0; transition: opacity 180ms ease 40ms, filter 180ms ease 40ms, translate 220ms var(--ease-settle); }
-@media (hover: hover) and (pointer: fine) {
-  .mv-topnav a:hover .mv-tn-label { grid-template-columns: 1fr; transition-duration: 220ms; }
-  .mv-topnav a:hover .mv-tn-label > span { opacity: 1; filter: none; translate: 0 0; transition: opacity 180ms ease 40ms, filter 180ms ease 40ms, translate 220ms var(--ease-settle); }
-  .mv-topnav a:hover { color: var(--paper); background: rgb(var(--paper-rgb) / 0.06); }
-  /* The icon answers the pointer first, a small lift before the name arrives. */
-  .mv-topnav a:not(.on):hover svg { scale: 1.06; }
+/*
+ * The places: bare icon tiles, the page you're on on a soft square (Lustre, Fork C). Pointing at (or tabbing to) a tile
+ * widens it to show its name. The bar stays centred on its live width: translate -50% is read from the width every frame,
+ * so as a name opens the tiles on both sides move outward by the same amount, and nothing has to be measured or glide.
+ * Tiles are --tile tall (the 44 px target), with --tile-r corners; hover is colour only, press is --press-btn.
+ */
+.mv-topnav { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.mv-topnav ul { display: flex; align-items: center; gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.mv-topnav a {
+  display: inline-flex; align-items: center; height: var(--tile); padding: 0 var(--sp-12); border-radius: var(--tile-r);
+  color: var(--tile-ink); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: color var(--m-hover) var(--m-out), background-color var(--m-hover) var(--m-out), scale var(--m-release) var(--m-out);
 }
-.mv-topnav a:active { scale: 0.96; }
+.mv-topnav a svg { flex: none; }
+/* The name folds to nothing with a grid track, so the tile's width follows it with no measuring. Closing is quicker than
+   opening, and the words fade out before the room closes on them. */
+.mv-tn-label { display: grid; grid-template-columns: 0fr; transition: grid-template-columns var(--m-exit) var(--m-out); }
+.mv-tn-label > span { min-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; filter: blur(var(--m-blur)); transition: opacity var(--m-press) var(--m-out), filter var(--m-press) var(--m-out); }
+.mv-tn-label > span > span { display: block; width: max-content; padding: 0 var(--sp-2) 0 var(--sp-8); font-size: var(--t-small); font-weight: 700; letter-spacing: 0.1px; }
+/* Open: the room opens in --m-pop and the words land 40 ms in, once there is room for them. */
+.mv-topnav a:focus-visible .mv-tn-label { grid-template-columns: 1fr; transition-duration: var(--m-pop); }
+.mv-topnav a:focus-visible .mv-tn-label > span { opacity: 1; filter: none; transition: opacity var(--m-pop) var(--m-out) var(--m-step), filter var(--m-pop) var(--m-out) var(--m-step); }
+@media (hover: hover) and (pointer: fine) {
+  .mv-topnav a:hover .mv-tn-label { grid-template-columns: 1fr; transition-duration: var(--m-pop); }
+  .mv-topnav a:hover .mv-tn-label > span { opacity: 1; filter: none; transition: opacity var(--m-pop) var(--m-out) var(--m-step), filter var(--m-pop) var(--m-out) var(--m-step); }
+  .mv-topnav a:hover { color: var(--tile-ink-hi); background: var(--tile-hover); }
+}
+.mv-topnav a:active { scale: var(--press-btn); transition-duration: var(--m-press); }
 /* Where you are: the one lit tile in the header. */
-.mv-topnav a.on, .mv-topnav a.on:hover { color: var(--paper); background: rgb(var(--paper-rgb) / 0.11); }
-.mv-topnav a:focus-visible { outline: 2px solid var(--ring, var(--accent)); outline-offset: 2px; }
+.mv-topnav a.on, .mv-topnav a.on:hover { color: var(--tile-ink-hi); background: var(--tile-on); }
+.mv-topnav a:focus-visible { outline: var(--ring-w) solid var(--ring, var(--brand-amber)); outline-offset: var(--ring-gap); }
 
 /* The streak and points: the same tiles as the places, no badge around them. */
-html[data-edition='mvp'] header.top .meters { gap: 2px; height: 40px; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-html[data-edition='mvp'] header.top .meters > span { height: 40px; padding: 0 10px; gap: 6px; border-radius: 12px; color: rgb(var(--paper-rgb) / 0.78); font-size: 14px; cursor: default; transition: color 150ms ease, background-color 150ms ease; }
+html[data-edition='mvp'] header.top .meters { gap: var(--sp-2); height: var(--tile); padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-edition='mvp'] header.top .meters > span { height: var(--tile); padding: 0 var(--sp-12); gap: var(--sp-6); border-radius: var(--tile-r); color: var(--tile-ink-meta); font-size: var(--t-small); font-variant-numeric: tabular-nums; cursor: default; transition: color var(--m-hover) var(--m-out), background-color var(--m-hover) var(--m-out); }
 @media (hover: hover) and (pointer: fine) {
-  html[data-edition='mvp'] header.top .meters > span:hover { color: var(--paper); background: rgb(var(--paper-rgb) / 0.06); }
+  html[data-edition='mvp'] header.top .meters > span:hover { color: var(--tile-ink-hi); background: var(--tile-hover); }
 }
-html[data-edition='mvp'] header.top .m-pop { top: 46px; left: -60px; }
+html[data-edition='mvp'] header.top .m-pop { top: calc(var(--tile) + var(--sp-6)); left: -60px; }
 
 /* The mark: the vector logo, no drift. It morphs between the braced word (Today, where the big professor is the mascot)
-   and the mascot beside the word (everywhere else) as you move, and it answers a pointer: the braces open, the mascot
-   tips its cap. */
+   and the mascot beside the word (everywhere else) as you move: a place change, so it takes --m-enter. It answers a
+   pointer: the braces open, the mascot tips its cap. */
 html[data-edition='mvp'] header.top .mark:hover { opacity: 1; }
-html[data-edition='mvp'] header.top .logo { transition: width 280ms var(--ease-settle), opacity 300ms ease-out, translate 300ms var(--ease-settle), scale 150ms var(--ease-settle); }
+html[data-edition='mvp'] header.top .logo { transition: width var(--m-enter) var(--m-out), opacity var(--m-enter) var(--m-out), translate var(--m-enter) var(--m-out), scale var(--m-release) var(--m-out); }
 @starting-style { html[data-edition='mvp'] header.top .logo { opacity: 0; translate: 0 -4px; } }
-html[data-edition='mvp'] header.top .logo :is(.lg-mascot, .lg-brace) { transition: opacity 220ms ease-out, transform 280ms var(--ease-settle), filter 220ms ease-out, rotate 260ms var(--ease-settle), translate 260ms var(--ease-settle); }
+html[data-edition='mvp'] header.top .logo :is(.lg-mascot, .lg-brace) { transition: opacity var(--m-pop) var(--m-out), transform var(--m-enter) var(--m-out), filter var(--m-pop) var(--m-out), rotate var(--m-trail) var(--m-out), translate var(--m-trail) var(--m-out); }
 @media (hover: hover) and (pointer: fine) {
   html[data-edition='mvp'] header.top .mark:hover .lg-mascot:not(.off) { rotate: -8deg; }
   html[data-edition='mvp'] header.top .mark:hover .lg-brace:first-child { translate: -44px 0; }
   html[data-edition='mvp'] header.top .mark:hover .lg-brace:last-child { translate: 44px 0; }
 }
-html[data-edition='mvp'] header.top .mark:active .logo { scale: 0.97; }
+html[data-edition='mvp'] header.top .mark:active .logo { scale: var(--press-btn); transition-duration: var(--m-press); }
+html[data-edition='mvp'] header.top .mark:focus-visible { outline: var(--ring-w) solid var(--ring, var(--brand-amber)); outline-offset: var(--ring-gap); border-radius: var(--tile-r); }
 
 /* The dock at rest on /mvp: the ask bar itself, one capsule that opens into the prompt in place. */
 [data-edition='mvp'] .navp-bar.dock { transition: width var(--morph) var(--ease-settle), height var(--morph) var(--ease-settle), background var(--morph) ease, border-color var(--morph) ease; }
@@ -519,6 +524,7 @@ html[data-edition='mvp'] header.top .mark:active .logo { scale: 0.97; }
 
 @media (prefers-reduced-motion: reduce) {
   .mv-topnav, .mv-topnav a, .mv-topnav a svg, .mv-tn-label, .mv-tn-label > span, .mv-dock-rest, html[data-edition='mvp'] header.top { transition-property: opacity, color, background-color; }
+  .mv-topnav a:active, html[data-edition='mvp'] header.top .mark:active .logo { scale: 1; }
   .mv-tn-label > span { filter: none; translate: 0 0; }
   html[data-edition='mvp'] header.top .logo :is(.lg-mascot, .lg-brace) { rotate: none !important; translate: none !important; }
 }

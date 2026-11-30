@@ -375,6 +375,6 @@ html[data-edition='mvp'] :is(.mv-else-btn, .mv-see, .mv-link)::after { content: 
 
 @media (prefers-reduced-motion: reduce) {
   html[data-edition='mvp'] :is(a, button).row-card:active,
-  html[data-edition='mvp'] :is(.ch-card, .course.opens, .board-new, .mv-reply-step, .mv-askbar, .spl-arrow, .pill, .go.seq):active { scale: 1; }
+  html[data-edition='mvp'] :is(.ch-card, .course.opens, .board-new, .mv-reply-step, .spl-arrow, .pill, .go.seq):active { scale: 1; }
   html[data-edition='mvp'] :is(.ghost, .tool, .round, .h-tool, .corner, .mv-x, .swatch, .glass-btn, .t-tab, .chip, .pick, .tabbar a, .ask-chips button, .any button, .why, .mv-time-chip, .mv-voice-opt, .mv-also-opt, .mv-opt, .mv-else-opt, .mv-else-btn):active { transform: none; }
 }
